@@ -1389,6 +1389,7 @@ function heroPick(){if(!S.pickHero||$('#heropick'))return;const d=document.creat
  document.body.appendChild(d)}
 
 
+function t2Snap(){const P=T2P[T2.pan];if(!P||!P.mask||t2Walk(P,T2.x,T2.y))return;let best=null,bd=9;for(let a=-12;a<=12;a++)for(let b=-12;b<=12;b++){const x=T2.x+a/96,y=T2.y+b/64;if(t2Walk(P,x,y)){const d=a*a+b*b;if(d<bd*bd||best===null){if(best===null||d<best[2])best=[x,y,d]}}}if(best){T2.x=best[0];T2.y=best[1]}}
 function t2Walk(P,x,y){if(!P.mask)return true;if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length,gx=Math.floor(x*W),gy=Math.floor(y*H);return gy>=0&&gy<H&&gx>=0&&gx<W&&M[gy][gx]==='1'}
 /* ===== 탄광 광맥 (날마다 무작위 배치) ===== */
 const ORE_K=['gold','silver','blue','purple','red','green','rock'],ORE_N={gold:'금 광맥',silver:'은 광맥',blue:'사파이어 광맥',purple:'자수정 광맥',red:'루비 광맥',green:'에메랄드 광맥',rock:'바위'};
@@ -1560,10 +1561,10 @@ let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];const U=[...['plaza
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d}" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르면 들어가요 · 건물을 누르면 걸어가서 들어가요</p><button class="gearb" data-act="record" title="저장 · 설정" aria-label="저장 · 설정">${ic('gear')}</button></section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb" data-act="record" title="저장 · 설정" aria-label="저장 · 설정">${ic('gear')}</button></section></div>`;
  const cv=$('#town2');
  const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(P).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])]};
- cv.addEventListener('click',e=>{const [x,y,o]=hit(e);if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];T2.face=0;t2Open(o)}else if(x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
+ cv.addEventListener('click',e=>{const [x,y,o]=hit(e);if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
  cv.addEventListener('mousemove',e=>{const [,,o]=hit(e);cv.style.cursor=o?'pointer':'default';cv.title=o?o.n:''});
  cancelAnimationFrame(TA);T2.lastT=performance.now();const loop=t=>{if(SCREEN!=='village'||!$('#town2'))return;TA=requestAnimationFrame(loop);t2Tick(t);t2Draw(t)};TA=requestAnimationFrame(loop)}
 function t2Tick(t){const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
@@ -1596,7 +1597,7 @@ function rVillage(){
  const tip=PH_TIP[S.phase];
  const [VW,VH]=sizeTown();buildTown();
  const lab=b=>{const B2=BLD.find(x=>x.id===b.id);let p;if(b.id==='cave')p=iso(4.6,4.6,62);else if(b.id==='farm')p=iso(21,21,26);else p=iso(B2.x+B2.w/2,B2.y+B2.d/2,B2.H+B2.rh+6);return`<button class="tl" data-act="place" data-v="${b.id}" aria-label="${b.n}" title="${b.n}${B2&&B2.lv?' Lv.'+B2.lv:''}" style="left:${p[0]/TW*100}%;top:${p[1]/TH*100}%">${ic(b.id)}${B2&&B2.lv>1?`<i class="tlv">${B2.lv}</i>`:''}</button>`};
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르면 들어가요 · 건물을 누르면 걸어가서 들어가요</p>${qmenuHtml()}<button class="gearb" data-act="record" title="저장 · 설정" aria-label="저장 · 설정">${ic('gear')}</button></section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb" data-act="record" title="저장 · 설정" aria-label="저장 · 설정">${ic('gear')}</button></section></div>`;
  const cv=$('#town');
  cv.addEventListener('mousemove',e=>{const id=townHit(e);if(id!==HOV)setHov(id);const tt=$('#ttip'),n=hovName(id);tt.hidden=!n;if(n){const r=cv.getBoundingClientRect();tt.textContent=n;tt.style.left=(e.clientX-r.left+14)+'px';tt.style.top=(e.clientY-r.top+10)+'px'}});
  cv.addEventListener('mouseleave',()=>{setHov(null);$('#ttip').hidden=true});
