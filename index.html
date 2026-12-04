@@ -1367,7 +1367,7 @@ function t2H(P){if(P!==T2P.mine)return P.h;return P.h.concat(mineNodes().map((o,
 function mineDraw(x,r,t){const im=GIMG('assets/mine/ore.png?v=1');if(!im.complete||!im.naturalWidth)return;const w=r.w*.05;
  for(const o of mineNodes()){if(o.done)continue;const ci=ORE_K.indexOf(o.k),row=o.sh?1:0,col=o.sh?ci:ci,px=r.ox+o.x*r.w,py=r.oy+o.y*r.h;x.save();x.imageSmoothingEnabled=true;if(o.sh){x.globalAlpha=.75+.25*Math.sin(t/250+o.x*20)}x.drawImage(im,col*128,row*128,128,128,px-w/2,py-w*.9,w,w);x.restore()}}
 /* ===== 대장간 (UI) ===== */
-const FG={tab:'craft',in:{g:2000,w:20,i:10,e:0},eu:false,ein:{g:1000,w:10,i:5,e:0},eeu:false,sel:null};
+const FG={tab:'craft',in:{g:0,w:0,i:0,e:0},eu:false,ein:{g:0,w:0,i:0,e:0},eeu:false,sel:null};
 const fgS=()=>{S.fcraft=S.fcraft||[null,null];return S.fcraft};
 const FGR={g:['gold',500,500],w:['wood',10,10],i:['ore',5,5],e:['dust',1,1]};
 const fgHave=k=>k==='g'?S.gold:k==='w'?(S.res.wood||0):k==='i'?(S.ore||0):(S.res.dust||0);
@@ -1382,7 +1382,7 @@ function enOdds(it,I,eu){const en=it.en||0,need=(1+en)*(400+it.lv*80),v=(I.g/nee
 function openForge(){FG.tab=FG.tab||'craft';fgR();clearInterval(openForge.iv);openForge.iv=setInterval(()=>{if(!$('#fgov'))return clearInterval(openForge.iv);fgUpd()},500)}
 function fgUpd(){fgS().forEach((x,i)=>{const t=$('#fgt'+i);if(!x||!t)return;const done=Date.now()>=x.t0+x.dur;if(done&&!t.dataset.d)return fgR();if(!done)t.textContent=fmtT(x.t0+x.dur-Date.now())})}
 const fgIcon=it=>it?wIcon(it,'fgi'):'';
-function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'assets/forge/craft.jpg?v=2':'assets/forge/enh.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H);
+function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'assets/forge/craft.jpg?v=3':'assets/forge/enh.jpg?v=4',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H);
  const res=[[800,118],[1060,90],[1290,98],[1520,80]].map(([x,w],i)=>`<div class="uival fgv" style="${X(x+(isC?0:6),26,w,32)}">${numF(fgHave('gwie'[i]))}</div>`).join('');
  let h=`<button class="uix" style="${X(1600,80,56,56)}" data-fg="close">✕</button>${res}<button class="fgtab ${isC?'on':''}" style="${X(20,205,245,80)}" data-fg="tab" data-v="craft"></button><button class="fgtab ${isC?'':'on'}" style="${X(20,305,245,78)}" data-fg="tab" data-v="enh"></button>`;
  const inRow=(I,key,eu,ys,xm,xv,xp,w)=>['g','w','i','e'].map((k,i)=>{const y=ys[i];return`<button class="alpm" style="${X(xm,y-25,52,50)}" data-fg="${key}-" data-v="${k}"></button><div class="alv fgin ${k==='e'&&!eu?'off':''}" style="${X(xv,y-20,w,40)}">${numF(I[k])}</div><button class="alpm" style="${X(xp,y-25,52,50)}" data-fg="${key}+" data-v="${k}"></button>`}).join('');
@@ -1489,7 +1489,7 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 
 window.__ev=src=>eval(src);
 function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
-let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];const U=[...['plaza','north','south','east','west','rest','lab','camp','mine','smithy','pfarm'].map(p=>'assets/town/'+p+'.jpg?v=3'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=2','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=3','assets/mine/ore.png?v=1'];
+let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];const U=[...['plaza','north','south','east','west','rest','lab','camp','mine','smithy','pfarm'].map(p=>'assets/town/'+p+'.jpg?v=3'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=3','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=4','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d}" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
