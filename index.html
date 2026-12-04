@@ -392,7 +392,7 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .mqh span{font-size:13px;color:#ff9a9a;font-weight:800}
 .mqhint{opacity:.85;text-shadow:0 1px 2px #000}
 .mqx{background:#fff1!important;border:1px solid #fff5!important;color:#fff!important;border-radius:10px!important;padding:4px 14px!important;font-size:13px!important}
-</style></head><body>
+.fmpt{width:100%;height:100%;display:block;background:url(assets/farm/pot.png?v=1) 0 0/300% 100% no-repeat;filter:drop-shadow(0 .2cqw .2cqw #0008)}.fmpt.t1{background-position:50% 0}.fmpt.t2{background-position:100% 0;animation:fmgold 1.2s ease-in-out infinite}@keyframes fmgold{50%{filter:drop-shadow(0 0 .8cqw #ffe060) brightness(1.15)}}.fmx{position:absolute;right:4%;top:2%;font-size:1.1cqw;font-weight:900;color:#fff;background:#c0502a;border-radius:.6cqw;padding:0 .3cqw;box-shadow:0 .1cqw .2cqw #0008}</style></head><body>
 <header id="top"></header><main id="main"></main><div id="battle" hidden></div><div id="modal" hidden></div><div id="toast"></div>
 <script>
 {
@@ -1427,12 +1427,12 @@ function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=2',W,H),X
  h+=T(672,48,348,64,'감자 농장','fmtitle')+T(730,118,210,34,'농장 미니게임','fmsub')+T(303,180,130,58,'감자<br>농장','fmbadge');
  h+=T(500,168,690,94,done?`오늘 농사 끝! 감자 <b>${f.got}</b>개를 거뒀어요${f.got>=f.goal?' · 목표 달성 보너스!':''}<br>내일 아침에 다시 와 주세요.`:f.on?`칸을 눌러 <b>${{seed:'씨감자 심기',water:'물 주기',fert:'비료 주기'}[FM.tool]}</b> · 다 자란 감자(✨)를 누르면 <b>방향키 액션</b>으로 뽑아요!<br>3턴마다 심은 감자가 저절로 한 단계 자라요.`:'서울 감자농장에 온 걸 환영해!<br>씨감자를 심고, 물과 비료로 키워서 감자를 수확해 보세요.<br>준비됐으면 아래 버튼을 눌러요!','fmwel');
  h+=T(292,308,136,36,'밭 정보','fmhd')+T(272,366,175,60,'밭 크기<br><small>7 × 7 (49칸)</small>','fmrow')+T(272,441,175,54,`감자 목표<br><small>${f.got} / ${f.goal}개</small>`,'fmrow')+T(272,514,175,54,`남은 턴<br><small>${f.turn}턴</small>`,'fmrow');
- h+=T(288,606,124,38,'보상','fmhd')+T(288,656,200,66,`수확한 감자는 모두 창고로!<br>목표 달성 시 골드 ${80+fl('farm')*30}`,'fmrw');
+ h+=T(288,606,124,38,'보상','fmhd')+T(288,656,200,66,`황금 감자 ×5 · 쌍둥이 ×2<br>목표 달성 시 골드 ${80+fl('farm')*30}`,'fmrw');
  h+=T(1262,304,158,38,'농사 도구','fmhd');
  h+=[['seed',368,'씨감자',f.seed],['water',430,'물뿌리개',f.water],['fert',494,'비료',f.fert]].map(([k,y,n,c])=>`<button class="fmtool ${FM.tool===k?'on':''}" style="${X(1185,y-8,300,50)}" data-fm="tool" data-v="${k}"></button>`+T(1262,y,125,32,n,'fmtn')+T(1450,y+2,24,28,c,'fmcnt')).join('');
- h+=T(1262,562,158,36,'작물 현황','fmhd')+T(1250,615,215,40,`심은 칸 : ${cnt.pl} / 49`,'fmst')+T(1250,660,215,40,`자라는 중 : ${cnt.gr}`,'fmst')+T(1250,705,215,40,`수확 가능 : ${cnt.rd}`,'fmst');
+ h+=T(1262,562,158,36,'작물 현황','fmhd')+T(1250,615,215,40,`심은 칸 : ${cnt.pl} / 49`,'fmst')+T(1250,660,215,40,`자라는 중 : ${cnt.gr}`,'fmst')+T(1250,705,215,40,`수확 가능 : ${cnt.rd}${f.g.some((v,i)=>v===4&&fmKind(f,i)===2)?' 🌟':''}`,'fmst');
  const cw=(1118-560)/7,chh=(788-300)/7;
- h+=f.g.map((v,i)=>`<button class="fmplot s${v}" style="${X(560+(i%7)*cw,300+Math.floor(i/7)*chh,cw,chh)}" data-fm="plot" data-v="${i}" ${f.on!==1?'disabled':''}>${v===1?'<i class="fmseed"></i>':v===2?'<i class="fmsp sm"></i>':v===3?'<i class="fmsp"></i>':v===4?'<i class="fmsp"></i><i class="fmpot">'+II('potato')+'</i>':''}</button>`).join('');
+ h+=f.g.map((v,i)=>`<button class="fmplot s${v}" style="${X(560+(i%7)*cw,300+Math.floor(i/7)*chh,cw,chh)}" data-fm="plot" data-v="${i}" ${f.on!==1?'disabled':''}>${v===1?'<i class="fmseed"></i>':v===2?'<i class="fmsp sm"></i>':v===3?'<i class="fmsp"></i>':v===4?`<i class="fmpt t${fmKind(f,i)}"></i>${fmKind(f,i)?`<b class="fmx">×${[1,2,5][fmKind(f,i)]}</b>`:''}`:''}</button>`).join('');
  h+=`<button class="fmgo ${done?'off':''}" style="${X(640,830,425,78)}" data-fm="go"></button>`+T(745,838,260,60,done?'오늘은 끝!':f.on?'농사 끝내기':'농사 시작!','fmgot');
  st.innerHTML=h;
  st.onclick=e=>{const t=e.target.closest('[data-fm]');if(!t)return;const a=t.dataset.fm,v=t.dataset.v;
@@ -1449,18 +1449,20 @@ function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=2',W,H),X
 function fmEnd(){const f=fmS();if(f.on!==1)return;f.on=2;const mul=S.bonus&&S.bonus.day===S.day&&S.bonus.farm?2:1,n=f.got*mul;S.food.p+=n;let g=0;if(f.got>=f.goal){g=80+fl('farm')*30;S.gold+=g}S.farmed=true;S.rec.harvest=(S.rec.harvest||0)+n;save();render();fmR();
  toast(`🥔 감자 ${n}개 수확!${mul>1?' (풍작 2배)':''}${g?` · 목표 달성 골드 +${g}`:''}`)}
 
+
+function fmKind(f,i){f.kk=f.kk||{};if(f.g[i]!==4){delete f.kk[i];return 0}if(f.kk[i]==null){const r=Math.random(),gl=.06+(fl('farm')||1)*.01;f.kk[i]=r<gl?2:r<gl+.24?1:0}return f.kk[i]}
 /* 감자 수확 방향키 액션 */
 const QA={u:'↑',d:'↓',l:'←',r:'→'},QK_={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
 let FQ=null;
-function fmQte(i){const f=fmS(),n=3+Math.min(3,Math.floor(f.got/4)),seq=Array.from({length:n},()=>pick(['u','d','l','r'])),lim=2200+n*500;
+function fmQte(i){const f=fmS(),n=3+fmKind(f,i)+Math.min(2,Math.floor(f.got/6)),seq=Array.from({length:n},()=>pick(['u','d','l','r'])),lim=2200+n*500;
  FQ={i,seq,k:0,t0:performance.now(),lim};const st=$('#fmov .uist');let q=document.createElement('div');q.id='fmq';st.appendChild(q);fmQdraw();
  const tick=()=>{if(!FQ)return;const left=FQ.lim-(performance.now()-FQ.t0),b=$('#fmqbar');if(b)b.style.width=Math.max(0,left/FQ.lim*100)+'%';if(left<=0)return fmQend(false);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 function fmQdraw(){const q=$('#fmq');if(!q||!FQ)return;const KI={u:0,d:1,l:2,r:3};q.innerHTML=`<div class="fmqw"><div class="fmqf"><div class="fmqin"><b>방향키를 순서대로 눌러요!</b><div class="fmqs">${FQ.seq.map((d,j)=>`<i class="qk ${j<FQ.k?'ok':j===FQ.k?'now':''}" style="background-position-x:${KI[d]*25}%"></i>`).join('')}</div><div class="fmqt"><i id="fmqbar"></i></div></div></div><div class="fmqp">${['u','d','l','r'].map(d=>`<button class="qk" data-q="${d}" style="background-position:${KI[d]*25}% 100%!important"></button>`).join('')}</div></div>`;
  q.querySelectorAll('[data-q]').forEach(b=>b.onclick=e=>{e.stopPropagation();fmQkey(b.dataset.q)})}
 function fmQkey(d){if(!FQ)return;if(FQ.seq[FQ.k]===d){FQ.k++;try{SFX.play('hit')}catch(e){}if(FQ.k>=FQ.seq.length)return fmQend(true);fmQdraw()}else fmQend(false)}
 function fmQend(ok){const f=fmS(),q=FQ;FQ=null;const el=$('#fmq');if(el)el.remove();if(!q)return;
- if(ok){const fast=performance.now()-q.t0<q.lim*.5,n=(Math.random()<.25?2:1)+(fast?1:0);f.g[q.i]=0;f.got+=n;if(Math.random()<.1){S.food.s=(S.food.s||0)+1;toast('🍠 고구마도 하나 나왔어요!')}toast(fast?`✨ 퍼펙트! 감자 ${n}개`:`🥔 감자 ${n}개 수확!`)}
- else{f.g[q.i]=3;toast('앗, 감자가 덜 뽑혔어요… 조금 더 키워서 다시 도전!')}
+ if(ok){const fast=performance.now()-q.t0<q.lim*.5,kd=fmKind(f,q.i),mul=[1,2,5][kd],n=mul+(fast?1:0);f.g[q.i]=0;delete f.kk[q.i];f.got+=n;if(kd===2)try{SFX.play('lvup')}catch(e){};if(Math.random()<.1){S.food.s=(S.food.s||0)+1;toast('🍠 고구마도 하나 나왔어요!')}toast(`${kd===2?'🌟 황금 감자! ':kd===1?'🥔🥔 쌍둥이 감자! ':''}${fast?'퍼펙트! ':''}감자 ${n}개 수확!`)}
+ else{f.g[q.i]=3;if(f.kk)delete f.kk[q.i];toast('앗, 감자가 덜 뽑혔어요… 조금 더 키워서 다시 도전!')}
  f.turn--;f.tick++;if(f.tick%3===0)f.g=f.g.map(x=>x>=1&&x<=3?x+1:x);save();if(f.turn<=0)return fmEnd();fmR()}
 addEventListener('keydown',e=>{if(!FQ)return;const d=QK_[e.key];if(!d)return;e.preventDefault();e.stopImmediatePropagation();fmQkey(d)},true);
 
