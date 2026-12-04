@@ -372,16 +372,26 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .fmqs .qk.ok{opacity:1;filter:hue-rotate(60deg) saturate(1.3) brightness(1.05);transform:scale(.9)}
 @keyframes qpulse{50%{filter:drop-shadow(0 0 .8cqw #ffd040) brightness(1.15)}}
 .fmqt{width:80%;height:.9cqw;background:#c8a070;border-radius:1cqw;overflow:hidden;box-shadow:inset 0 .15cqw 0 #8a6040}.fmqt i{display:block;height:100%;background:linear-gradient(90deg,#e8503a,#ffd040);width:100%}
-.fmqp{display:flex;gap:1cqw}.fmqp .qk{position:static!important;width:7cqw;height:7cqw;cursor:pointer}.fmqp .qk:active{transform:scale(.92)}#mqov{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14vh;background:#0004;cursor:pointer}
-.mqb{width:min(560px,90vw);background:linear-gradient(#4a2a5a,#2a1838);border:3px solid #c8a0e8;border-radius:18px;padding:16px 22px;color:#fff;text-align:center;box-shadow:0 10px 30px #000a;display:flex;flex-direction:column;gap:8px}
-.mqb>b{font-size:22px}.mqb small{opacity:.85}.mqb kbd{background:#fff2;border:1px solid #fff6;border-radius:4px;padding:0 5px;font-size:12px}
-.mqg{position:relative;height:34px;border-radius:17px;background:#1a1020;border:2px solid #8a6aa8;overflow:hidden;transition:box-shadow .1s}
-.mqg.good{box-shadow:0 0 14px #8aff8a}.mqg.perf{box-shadow:0 0 20px #ffe060}.mqg.bad{box-shadow:0 0 14px #ff5a5a;animation:mqsh .2s}
-@keyframes mqsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.mqz{position:absolute;top:0;bottom:0;background:#5ad06a}.mqzp{position:absolute;top:0;bottom:0;background:#ffe060}
-.mqn{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 8px #fff}
-.mqh{display:flex;gap:6px;justify-content:center;align-items:center;font-size:22px}.mqh i{font-style:normal;opacity:.3}.mqh i.ok{opacity:1}.mqh span{font-size:13px;color:#ff9a9a}
-.mqx{align-self:center;background:#fff1!important;border:1px solid #fff5!important;color:#fff!important;border-radius:10px!important;padding:4px 14px!important;font-size:13px!important}
+.fmqp{display:flex;gap:1cqw}.fmqp .qk{position:static!important;width:7cqw;height:7cqw;cursor:pointer}.fmqp .qk:active{transform:scale(.92)}#mqov{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:#0a0614b8;cursor:pointer}
+.mqb{width:min(760px,94vw);display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;container-type:inline-size}
+.mqt{font-size:clamp(16px,3.2cqw,24px);font-weight:900;color:#ffe9a8;text-shadow:0 2px 0 #4a2a5a,0 0 8px #000}
+.mqf{position:relative;width:100%;aspect-ratio:1190/386;background:url(assets/mine/gauge.png?v=1) 0 0/100% 144.04% no-repeat;filter:drop-shadow(0 8px 16px #000a)}
+.mqg{position:absolute;left:12.6%;width:75.8%;top:52.6%;height:11.4%;border-radius:999px;overflow:visible}
+.mqg.good{filter:drop-shadow(0 0 10px #8aff8a)}.mqg.perf{filter:drop-shadow(0 0 14px #ffe060)}.mqg.bad{animation:mqsh .22s}
+@keyframes mqsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mqz{position:absolute;top:-10%;bottom:-10%;background:radial-gradient(ellipse at center,#9aff8acc,#5ad06a99 60%,#5ad06a33);border-left:3px solid #ffd060;border-right:3px solid #ffd060;box-shadow:0 0 14px #b8ff9a}
+.mqzp{position:absolute;top:-10%;bottom:-10%;background:#ffe880cc;box-shadow:0 0 10px #fff2a0}
+.mqn{position:absolute;top:-165%;width:4.4cqw;aspect-ratio:72/80;margin-left:-2.2cqw;background:url(assets/mine/gauge.png?v=1) 85.7% 82.1%/1652.8% 695% no-repeat;filter:drop-shadow(0 0 5px #e8b0ff)}
+.mqn::after{content:'';position:absolute;left:50%;top:95%;height:5.2cqw;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px #fff}
+.mqpf{position:absolute;left:50%;top:-6%;width:40%;aspect-ratio:470/105;transform:translate(-50%,0) scale(.4);opacity:0;background:url(assets/mine/gauge.png?v=1) 54.6% 86.7%/253.2% 529.5% no-repeat;pointer-events:none}
+.mqpf.on{animation:mqpf .7s ease-out}
+@keyframes mqpf{0%{opacity:0;transform:translate(-50%,10%) scale(.4)}25%{opacity:1;transform:translate(-50%,-20%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-25%) scale(1)}100%{opacity:0;transform:translate(-50%,-40%) scale(1)}}
+.mqrow{display:flex;align-items:center;gap:14px}
+.mqsp{width:min(200px,30cqw);aspect-ratio:383/155;background:url(assets/mine/gauge.png?v=1) 0 97.5%/310.7% 358.7% no-repeat!important;border:0!important;box-shadow:none!important;cursor:pointer}.mqsp:active{transform:scale(.94)}
+.mqh{display:flex;gap:6px;align-items:center}.mqh .mqi{display:block;width:34px;height:34px;background:url(assets/mine/gauge.png?v=1) 78.3% 81.6%/1586.7% 722.1% no-repeat;opacity:.3;filter:grayscale(1)}.mqh .mqi.ok{opacity:1;filter:none}
+.mqh span{font-size:13px;color:#ff9a9a;font-weight:800}
+.mqhint{opacity:.85;text-shadow:0 1px 2px #000}
+.mqx{background:#fff1!important;border:1px solid #fff5!important;color:#fff!important;border-radius:10px!important;padding:4px 14px!important;font-size:13px!important}
 </style></head><body>
 <header id="top"></header><main id="main"></main><div id="battle" hidden></div><div id="modal" hidden></div><div id="toast"></div>
 <script>
@@ -1458,13 +1468,13 @@ addEventListener('keydown',e=>{if(!FQ)return;const d=QK_[e.key];if(!d)return;e.p
 let MQ=null;
 function mineDig(i){const o=mineNodes()[i];if(!o||o.done||MQ)return;const hard={rock:0,silver:1,gold:2,green:2,blue:3,purple:3,red:4}[o.k]||0,zw=Math.max(.1,.24-hard*.03),hits=o.k==='rock'?1:o.sh?3:2;
  MQ={i,o,zw,z0:.15+Math.random()*(.7-zw),hits,got:0,miss:0,p:0,dir:1,sp:.9+hard*.18,t:performance.now()};
- const d=document.createElement('div');d.id='mqov';d.innerHTML=`<div class="mqb"><b>⛏ ${ORE_N[o.k]}${o.sh?' ✨':''}</b><small>막대가 초록 칸에 왔을 때 <kbd>Space</kbd> · <kbd>Z</kbd> · 클릭!</small><div class="mqg"><i class="mqz"></i><i class="mqzp"></i><i class="mqn"></i></div><div class="mqh"></div><button class="mqx">그만두기</button></div>`;document.body.appendChild(d);
+ const d=document.createElement('div');d.id='mqov';d.innerHTML=`<div class="mqb"><div class="mqt">${ORE_N[o.k]}${o.sh?' ✨':''}</div><div class="mqf"><div class="mqg"><i class="mqz"></i><i class="mqzp"></i><i class="mqn"></i></div><i class="mqpf"></i></div><div class="mqrow"><button class="mqsp"></button><div class="mqh"></div></div><small class="mqhint">빛나는 칸에 바늘이 왔을 때 Space · Z · 클릭!</small><button class="mqx">그만두기</button></div>`;d.querySelector('.mqsp').onclick=e=>{e.stopPropagation();mqHit()};document.body.appendChild(d);
  d.querySelector('.mqx').onclick=e=>{e.stopPropagation();mqEnd(true)};d.onclick=()=>mqHit();mqDraw();
  const tick=t=>{if(!MQ)return;const dt=Math.min(.05,(t-MQ.t)/1000);MQ.t=t;MQ.p+=MQ.dir*MQ.sp*dt;if(MQ.p>1){MQ.p=1;MQ.dir=-1}if(MQ.p<0){MQ.p=0;MQ.dir=1}const n=d.querySelector('.mqn');if(n)n.style.left=(MQ.p*100)+'%';requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 function mqDraw(){const d=$('#mqov');if(!d||!MQ)return;const z=d.querySelector('.mqz'),zp=d.querySelector('.mqzp');z.style.left=MQ.z0*100+'%';z.style.width=MQ.zw*100+'%';const pw=MQ.zw*.3;zp.style.left=(MQ.z0+MQ.zw/2-pw/2)*100+'%';zp.style.width=pw*100+'%';
- d.querySelector('.mqh').innerHTML=Array.from({length:MQ.hits},(_,j)=>`<i class="${j<MQ.got?'ok':''}">⛏</i>`).join('')+(MQ.miss?` <span>실수 ${MQ.miss}/2</span>`:'')}
+ d.querySelector('.mqh').innerHTML=Array.from({length:MQ.hits},(_,j)=>`<i class="mqi ${j<MQ.got?'ok':''}"></i>`).join('')+(MQ.miss?` <span>실수 ${MQ.miss}/2</span>`:'')}
 function mqHit(){if(!MQ)return;const p=MQ.p,c=MQ.z0+MQ.zw/2,inZ=p>=MQ.z0&&p<=MQ.z0+MQ.zw,perf=Math.abs(p-c)<=MQ.zw*.15,g=$('#mqov .mqg');
- if(inZ){MQ.got++;MQ.perf=(MQ.perf||0)+(perf?1:0);try{SFX.play(perf?'crit':'hit')}catch(e){}g.classList.remove('bad');g.classList.add(perf?'perf':'good');setTimeout(()=>g&&g.classList.remove('good','perf'),180);
+ if(inZ){MQ.got++;MQ.perf=(MQ.perf||0)+(perf?1:0);try{SFX.play(perf?'crit':'hit')}catch(e){}g.classList.remove('bad');g.classList.add(perf?'perf':'good');setTimeout(()=>g&&g.classList.remove('good','perf'),180);if(perf){const pf=$('#mqov .mqpf');if(pf){pf.classList.remove('on');void pf.offsetWidth;pf.classList.add('on')}}
   if(MQ.got>=MQ.hits)return mqEnd(false);MQ.zw=Math.max(.08,MQ.zw*.85);MQ.z0=.1+Math.random()*(.8-MQ.zw);MQ.sp*=1.12}
  else{MQ.miss++;try{SFX.play('miss')}catch(e){}g.classList.add('bad');setTimeout(()=>g&&g.classList.remove('bad'),220);if(MQ.miss>=2){toast('광석이 부서져 버렸어요… 다음 광맥을 노려 봐요');const o=MQ.o;o.done=1;save();return mqEnd(true,true)}}
  mqDraw()}
@@ -1477,7 +1487,7 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 
 window.__ev=src=>eval(src);
 function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
-let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];const U=[...['plaza','north','south','east','west','rest','lab','camp','mine','smithy','pfarm'].map(p=>'assets/town/'+p+'.jpg?v=3'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/craft.jpg?v=2','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=3','assets/mine/ore.png?v=1'];
+let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];const U=[...['plaza','north','south','east','west','rest','lab','camp','mine','smithy','pfarm'].map(p=>'assets/town/'+p+'.jpg?v=3'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=2','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=3','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d}" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
