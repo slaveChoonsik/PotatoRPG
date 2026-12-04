@@ -1311,7 +1311,7 @@ function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=1',W,
 const AL={g:0,p:0};
 const alS=()=>{S.alc=S.alc||{sl:[null,null]};return S.alc};
 const alDur=(g,p)=>Math.round(30+g*.3+p*6)*1000;
-function alOdds(g,p){const v=g+p*20;return{L:Math.min(.08,v/30000),E:Math.min(.3,v/8000),R:Math.min(.6,v/3000)}}
+function alOdds(g,p){const v=g+p*20;return{L:Math.min(.04,v/60000),E:Math.min(.3,v/8000),R:Math.min(.6,v/3000)}}
 function alRoll(g,p){const o=alOdds(g,p),r=Math.random(),gr=r<o.L?'L':r<o.L+o.E?'E':r<o.L+o.E+o.R?'R':(Math.random()<.3?'C':'N');
  const top=Math.max(1,...S.roster.map(m=>m.lv)),busy=(alS().sl||[]).filter(Boolean).map(x=>x.m&&x.m.uq);
  const free=gg=>Object.keys(UNIQ).filter(k=>!UNIQ[k].starter&&(UNIQ[k].gr||'L')===gg&&!S.roster.some(r=>r.uq===k)&&!busy.includes(k)&&!(S.uqDead||[]).includes(k));
