@@ -392,7 +392,14 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .mqh span{font-size:13px;color:#ff9a9a;font-weight:800}
 .mqhint{opacity:.85;text-shadow:0 1px 2px #000}
 .mqx{background:#fff1!important;border:1px solid #fff5!important;color:#fff!important;border-radius:10px!important;padding:4px 14px!important;font-size:13px!important}
-.fmpt{width:100%;height:100%;display:block;background:url(assets/farm/pot.png?v=1) 0 0/300% 100% no-repeat;filter:drop-shadow(0 .2cqw .2cqw #0008)}.fmpt.t1{background-position:50% 0}.fmpt.t2{background-position:100% 0;animation:fmgold 1.2s ease-in-out infinite}@keyframes fmgold{50%{filter:drop-shadow(0 0 .8cqw #ffe060) brightness(1.15)}}.fmx{position:absolute;right:4%;top:2%;font-size:1.1cqw;font-weight:900;color:#fff;background:#c0502a;border-radius:.6cqw;padding:0 .3cqw;box-shadow:0 .1cqw .2cqw #0008}</style></head><body>
+.fmpt{width:100%;height:100%;display:block;background:url(assets/farm/pot.png?v=1) 0 0/300% 100% no-repeat;filter:drop-shadow(0 .2cqw .2cqw #0008)}.fmpt.t1{background-position:50% 0}.fmpt.t2{background-position:100% 0;animation:fmgold 1.2s ease-in-out infinite}@keyframes fmgold{50%{filter:drop-shadow(0 0 .8cqw #ffe060) brightness(1.15)}}.fmx{position:absolute;right:4%;top:2%;font-size:1.1cqw;font-weight:900;color:#fff;background:#c0502a;border-radius:.6cqw;padding:0 .3cqw;box-shadow:0 .1cqw .2cqw #0008}#ptov .cscell.ptc{border-radius:.9cqw!important;overflow:hidden;box-shadow:none!important}
+#ptov .cscell.ptc img,#ptov .ptslot img,#ptov .csport img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;transform:scale(1.24);transform-origin:50% 45%}#ptov .csport{overflow:hidden;border-radius:.8cqw}
+#ptov .cscell.ptc img.pxi{object-fit:contain;transform:scale(1.2);transform-origin:50% 45%}
+#ptov .cscell.ptc span{font-size:.9cqw;padding:.4cqw 0 .15cqw}
+#ptov .cscell.ptc.inp{box-shadow:inset 0 0 0 .25cqw #ffd060!important}
+#ptov .cscell.ptc.sel{box-shadow:inset 0 0 0 .3cqw #fff,0 0 1cqw #ffd060!important}
+.ystar{color:#ffc61a;text-shadow:0 .12cqw 0 #a86a00,0 0 .4cqw #fff6}
+</style></head><body>
 <header id="top"></header><main id="main"></main><div id="battle" hidden></div><div id="modal" hidden></div><div id="toast"></div>
 <script>
 {
@@ -1262,7 +1269,7 @@ function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=1',W,
  <button class="cssort" style="${X(813,207,145,51)}" data-cs="sort" title="정렬 방향 바꾸기">${CS.asc?'<i>▲</i>':''}</button>${cells}
  <button class="ckar" style="${X(920,295,44,50)}" data-cs="up"></button><button class="ckar" style="${X(920,710,44,44)}" data-cs="dn"></button>
  <div class="csport" style="${X(1024,247,158,158)}">${m?`<img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt="">`:''}</div>
- <div class="csstar" style="${X(1198,280,152,46)}">${m?`<span style="color:${GRADE[m.gr||'N'].c}">${'★'.repeat(g)}</span><span class="off">${'★'.repeat(5-g)}</span>`:''}</div>
+ <div class="csstar" style="${X(1198,280,152,46)}">${m?`<span class="ystar">${'★'.repeat(g)}</span>`:''}</div>
  <div class="csnm" style="${X(1207,335,200,42)}">${m?`${esc(m.name)} <small>Lv.${m.lv}</small>`:'용병을 골라요'}</div>
  ${[['pw',''],['sp','%'],['cr','%']].map(([k,u],i)=>`<div class="csv" style="${X(1279,[525,596,666][i],122,41)}">${s?(k==='sp'?'+':'')+s[k]+u:'-'}</div>`).join('')}
  <button class="csgo" style="${X(570,797,396,80)}" data-cs="go" ${m?'':'disabled'}></button>
@@ -1319,8 +1326,8 @@ function ptList(){const jb=m=>JOBS[m.job]||{},bs=m=>jb(m).base||m.base,sh=m=>['k
 function openParty(){PT.off=0;PT.sel=S.party[0]||null;ptR()}
 function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=ptList();
  const rows=Math.max(1,Math.ceil(L.length/5));PT.off=Math.max(0,Math.min(PT.off,rows-3));
- const xs=[149,295,440,586,732],ys=[292,430,567];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
-  cells+=`<button class="cscell ptc ${PT.sel===m.id?'sel':''} ${bad?'bad':''}" style="${X(xs[k%5]+4,ys[Math.floor(k/5)]+4,124,114)};--gc:${GRADE[m.gr||'N'].c}" data-pt="pick" data-v="${m.id}" title="${esc(m.name)}${bad?' · 부상이 심해 출전 불가':''}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><em>Lv.${m.lv}</em>${pi>=0?`<b class="csat">${pi+1}</b>`:''}<i class="ptheart ${m.fav?'on':''}" data-pt="fav" data-v="${m.id}" title="즐겨찾기 (공용 숙소 침대에 누워 있어요)">${m.fav?'♥':'♡'}</i><span>${esc(m.name)}</span></button>`}
+ const xs=[154,300,445,591,737],ys=[297,433,570];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
+  cells+=`<button class="cscell ptc ${PT.sel===m.id?'sel':''} ${pi>=0?'inp':''} ${bad?'bad':''}" style="${X(xs[k%5],ys[Math.floor(k/5)],118,109)}" data-pt="pick" data-v="${m.id}" title="${esc(m.name)} Lv.${m.lv}${pi>=0?' · 파티 '+(pi+1)+'번':''}${bad?' · 부상이 심해 출전 불가':''}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><i class="ptheart ${m.fav?'on':''}" data-pt="fav" data-v="${m.id}" title="즐겨찾기 (공용 숙소 침대에 누워 있어요)">${m.fav?'♥':'♡'}</i><span>${esc(m.name)}</span></button>`}
  const sl=[970,1115,1258,1402].map((x,i)=>{const m=S.roster.find(z=>z.id===S.party[i]);return m?`<button class="ptslot" style="${X(x+10,318,106,104)}" data-pt="out" data-v="${i}" title="${esc(m.name)} 빼기"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><span>${esc(m.name)}</span></button>`:''}).join('');
  const tr=[[157,196,113,56],[281,196,72,56],[361,196,72,56],[442,196,74,56],[522,196,76,56],[603,196,76,56],[684,196,82,56]],TB=['all','sw','sh','rg','hl','bw','mg'];
  const tabs=TB.map((t,i)=>`<button class="cstab ${PT.tab===t?'on':''}" style="${X(...tr[i])}" data-pt="tab" data-v="${t}" title="${['전체','전사','방어(기사·탱커)','도적','사제·음유시인','궁수','마법사'][i]}"></button>`).join('');
@@ -1329,7 +1336,7 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),
  <button class="cssort" style="${X(806,198,124,52)}" data-pt="sort" title="정렬 방향 바꾸기">${PT.asc?'<i>▲</i>':''}</button>${cells}
  <button class="ckar" style="${X(885,286,38,46)}" data-pt="up"></button><button class="ckar" style="${X(885,658,38,46)}" data-pt="dn"></button>${sl}
  <div class="csport" style="${X(980,508,150,155)}">${m?`<img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt="">`:''}</div>
- <div class="csstar pts" style="${X(1158,500,290,44)}">${m?`<span style="color:${GRADE[m.gr||'N'].c}">${'★'.repeat(g)}</span><span class="off">${'★'.repeat(5-g)}</span><b>${esc(m.name)} <small>Lv.${m.lv}</small></b>`:'<b class="dim">용병을 골라요</b>'}</div>
+ <div class="csstar pts" style="${X(1158,500,290,44)}">${m?`<span class="ystar">${'★'.repeat(g)}</span><b>${esc(m.name)} <small>Lv.${m.lv}</small></b>`:'<b class="dim">용병을 골라요</b>'}</div>
  <div class="csv ptv" style="${X(1380,571,142,36)}">${m?`${esc((j&&j.role)||'')} · ${esc((j&&j.n)||'')}`:'-'}</div><div class="csv ptv" style="${X(1380,633,142,36)}">${m?numF(mPow(m)):'-'}</div>
  ${m?`<button class="ptfav ${m.fav?'on':''}" style="${X(1452,486,82,66)}" data-pt="fav" title="즐겨찾기 — 춘식이 수용소 공용 숙소에 서 있어요">${m.fav?'♥':'♡'}</button>`:''}
  <button class="ptbtn" style="${X(414,747,368,80)}" data-pt="auto"></button><button class="ptbtn" style="${X(830,744,424,86)}" data-pt="done"></button>
