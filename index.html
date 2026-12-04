@@ -367,7 +367,7 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .fmqin>b{font-size:1.9cqw;color:#6a3a18;font-weight:900}
 .fmqs{display:flex;gap:.8cqw;justify-content:center}
 .qk{display:block;background:url(assets/farm/qte.png?v=2) 0 100%/500% 352.6% no-repeat!important;font-style:normal}
-.fmqs .qk{border:0!important;box-shadow:none!important;outline:0;width:6.2cqw;height:6.2cqw;opacity:.55;filter:grayscale(.4);transition:transform .1s}
+.fmqs .qk{border:0!important;box-shadow:none!important;outline:0;width:min(6.2cqw,calc(34cqw / var(--n)));height:min(6.2cqw,calc(34cqw / var(--n)));opacity:.55;filter:grayscale(.4);transition:transform .1s}
 .fmqs .qk.now{opacity:1;filter:none;transform:scale(1.18);animation:qpulse .6s ease-in-out infinite}
 .fmqs .qk.ok{opacity:1;filter:hue-rotate(60deg) saturate(1.3) brightness(1.05);transform:scale(.9)}
 @keyframes qpulse{50%{filter:drop-shadow(0 0 .8cqw #ffd040) brightness(1.15)}}
@@ -1457,14 +1457,14 @@ let FQ=null;
 function fmQte(i){const f=fmS(),n=3+fmKind(f,i)+Math.min(2,Math.floor(f.got/6)),seq=Array.from({length:n},()=>pick(['u','d','l','r'])),lim=2200+n*500;
  FQ={i,seq,k:0,t0:performance.now(),lim};const st=$('#fmov .uist');let q=document.createElement('div');q.id='fmq';st.appendChild(q);fmQdraw();
  const tick=()=>{if(!FQ)return;const left=FQ.lim-(performance.now()-FQ.t0),b=$('#fmqbar');if(b)b.style.width=Math.max(0,left/FQ.lim*100)+'%';if(left<=0)return fmQend(false);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
-function fmQdraw(){const q=$('#fmq');if(!q||!FQ)return;const KI={u:0,d:1,l:2,r:3};q.innerHTML=`<div class="fmqw"><div class="fmqf"><div class="fmqin"><b>방향키를 순서대로 눌러요!</b><div class="fmqs">${FQ.seq.map((d,j)=>`<i class="qk ${j<FQ.k?'ok':j===FQ.k?'now':''}" style="background-position-x:${KI[d]*25}%"></i>`).join('')}</div><div class="fmqt"><i id="fmqbar"></i></div></div></div><div class="fmqp">${['u','d','l','r'].map(d=>`<button class="qk" data-q="${d}" style="background-position:${KI[d]*25}% 100%!important"></button>`).join('')}</div></div>`;
+function fmQdraw(){const q=$('#fmq');if(!q||!FQ)return;const KI={u:0,d:1,l:2,r:3};q.innerHTML=`<div class="fmqw"><div class="fmqf"><div class="fmqin"><b>방향키를 순서대로 눌러요!</b><div class="fmqs" style="--n:${FQ.seq.length}">${FQ.seq.map((d,j)=>`<i class="qk ${j<FQ.k?'ok':j===FQ.k?'now':''}" style="background-position:${KI[d]*25}% 100%!important"></i>`).join('')}</div><div class="fmqt"><i id="fmqbar"></i></div></div></div><div class="fmqp">${['u','d','l','r'].map(d=>`<button class="qk" data-q="${d}" style="background-position:${KI[d]*25}% 100%!important"></button>`).join('')}</div></div>`;
  q.querySelectorAll('[data-q]').forEach(b=>b.onclick=e=>{e.stopPropagation();fmQkey(b.dataset.q)})}
 function fmQkey(d){if(!FQ)return;if(FQ.seq[FQ.k]===d){FQ.k++;try{SFX.play('hit')}catch(e){}if(FQ.k>=FQ.seq.length)return fmQend(true);fmQdraw()}else fmQend(false)}
 function fmQend(ok){const f=fmS(),q=FQ;FQ=null;const el=$('#fmq');if(el)el.remove();if(!q)return;
  if(ok){const fast=performance.now()-q.t0<q.lim*.5,kd=fmKind(f,q.i),mul=[1,2,5][kd],n=mul+(fast?1:0);f.g[q.i]=0;delete f.kk[q.i];f.got+=n;if(kd===2)try{SFX.play('lvup')}catch(e){};if(Math.random()<.1){S.food.s=(S.food.s||0)+1;toast('🍠 고구마도 하나 나왔어요!')}toast(`${kd===2?'🌟 황금 감자! ':kd===1?'🥔🥔 쌍둥이 감자! ':''}${fast?'퍼펙트! ':''}감자 ${n}개 수확!`)}
  else{f.g[q.i]=3;if(f.kk)delete f.kk[q.i];toast('앗, 감자가 덜 뽑혔어요… 조금 더 키워서 다시 도전!')}
  f.turn--;f.tick++;if(f.tick%3===0)f.g=f.g.map(x=>x>=1&&x<=3?x+1:x);save();if(f.turn<=0)return fmEnd();fmR()}
-addEventListener('keydown',e=>{if(!FQ)return;const d=QK_[e.key];if(!d)return;e.preventDefault();e.stopImmediatePropagation();fmQkey(d)},true);
+addEventListener('keydown',e=>{if(!FQ)return;const d=QK_[e.key];if(!d)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||performance.now()-FQ.t0<150)return;fmQkey(d)},true);
 
 /* 광석 캐기 게이지 타이밍 */
 let MQ=null;
