@@ -3989,7 +3989,7 @@ function genUlt(x,g,F,t,fade,T,ux,uy,tx,ty){const im=GIMG('assets/fx/atk2.png?v=
  x.restore();if(t>300&&t<340)uShake(3)}
 const SHEETNR={raindrops:1,groundpound:1};
 const SHEETU={groundpound:'grok',rosebloom:'rose',pollyheal:'polly',raindrops:'bitdol',doccure:'doctor',pompom:'cutie',rinacut:'rina',dragonfist:'yong',lotusfan:'doyun',tideguard:'nerio'};
-function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=1');if(!im.complete||!im.naturalWidth)return;const C=256;
+function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=2');if(!im.complete||!im.naturalWidth)return;const C=256;
  const sp=(row,fr,cx,cy,w,a,rot,anc,flip)=>{if(a<=0)return;x.save();x.globalAlpha=Math.min(1,a)*fade;x.translate(cx,cy);if(rot)x.rotate(rot);if(flip)x.scale(-1,1);x.imageSmoothingEnabled=true;x.drawImage(im,fr*C,row*C,C,C,-w/2,anc?-w:-w/2,w,w);x.restore()};
  const ph=(t0,dur)=>{const k=(t-t0)/dur;return k<0?-1:k},fi=k=>Math.min(3,Math.floor(k*4));
  const pts=F.ally?(g.allies&&g.allies.length?g.allies:[[g.ux,g.uy]]):(g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]]);
