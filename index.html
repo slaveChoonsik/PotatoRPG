@@ -3823,7 +3823,7 @@ function fogLayer(x,T,cx,cy,zone){if(!D)return;const C=FOGC[zone]||FOGC.cave,t=p
 const UFXI=k=>GIMG('assets/u/fx_'+k+'.png');
 const UCUT=760;
 setTimeout(()=>{[...['md_p0','md_p1','md_p2','md_ring','md_pillar','md_ribbon','md_wing'],...['bw0','bw1','bw2','bw3','bw4','bw5','bw6','bwr','ar0','ar1','ar2','ar3','beam','hit'].map(k=>'is_'+k),...['a1','a3','u1','u4'].map(k=>'ch_'+k),...['c1','c3','cage','cage2'].map(k=>'kk_'+k),...['s1','s2','s3','s4'].map(k=>'nk_'+k),...['t1','t3','t4'].map(k=>'tl_'+k),...['p1','p2','p3','p4'].map(k=>'br_'+k),'noel_raise','noel_sh','noel_b1','noel_b2','cutie_c','cutie_plush','gs_shot','gs_ch','gs_feather','gs_burst','cs_a1','cs_a2','cs_a3','cs_a4','cs_end','ber_f1','ber_f2','kaf_c','kaf_lily'].forEach(UFXI);GIMG('assets/fx/atk2.png?v=16');['cutie','gungsung','chunsik','ber','kafne','pirate','chunsam','chunbae','minsik','banjjak','grok','rose','polly','bitdol','doyun','yong','nerio','rina','kail','doctor'].forEach(n=>GIMG('assets/u/'+n+'_full.png'+(FV[n]||'')))},500);
-const UFX={pompom:{n:'응원 솜 대방출',who:'cutie',dur:UCUT+2000,d0:UCUT+1050,dt:40,col:'#ff8ac8',c2:'#fff2a8'},
+const UFX={pompom:{n:'응원 솜 대방출',who:'cutie',ally:1,dur:UCUT+2300,d0:UCUT+880,dt:40,col:'#ff8ac8',c2:'#fff2a8'},
  ishtar:{n:'이슈타르의 별비',who:'gungsung',dur:UCUT+2300,d0:UCUT+620,dt:90,col:'#a888ff',c2:'#e8dcff'},
  samdo:{n:'삼도천 · 그림자 나룻배',who:'chunsik',dur:UCUT+2000,d0:UCUT+330,dt:150,col:'#ff3a4a',c2:'#2a0a10'},
  hwaryeon:{n:'천화난무',who:'ber',dur:UCUT+2300,d0:UCUT+260,dt:90,col:'#ff8a30',c2:'#ffe08a'},
@@ -3832,12 +3832,12 @@ const UFX={pompom:{n:'응원 솜 대방출',who:'cutie',dur:UCUT+2000,d0:UCUT+10
  leafrain:{n:'숲바람 화살비',who:'chunbae',gen:1,c:[45,47,46],dur:UCUT+1900,d0:UCUT+500,dt:60,col:'#70f0a0',c2:'#e0ffe8'},
  whirlpool:{n:'소용돌이 물결베기',who:'minsik',gen:1,c:[48,50,49],dur:UCUT+1900,d0:UCUT+500,dt:60,col:'#80c8ff',c2:'#e0f0ff'},
  encorest:{n:'앵콜 스테이지',who:'banjjak',gen:1,ally:1,c:[55,53,52],dur:UCUT+1900,d0:UCUT+700,dt:40,col:'#c890ff',c2:'#f4e8ff'},
- lotusfan:{n:'백화난무',who:'doyun',gen:1,c:[72,73,74],dur:UCUT+1700,d0:UCUT+450,dt:40,col:'#d8d0ff',c2:'#ffffff'},
- tideguard:{n:'물결의 수호',who:'nerio',gen:1,ally:1,c:[80,83,81],dur:UCUT+1800,d0:UCUT+600,dt:40,col:'#80c8ff',c2:'#e8f6ff'},
- rinacut:{n:'가르기',who:'rina',gen:1,c:[85,84,87],dur:UCUT+1600,d0:UCUT+450,dt:40,col:'#ffd98a',c2:'#fff6d8'},
+ lotusfan:{n:'백화난무',who:'doyun',gen:1,c:[72,73,74],dur:UCUT+2300,d0:UCUT+880,dt:40,col:'#d8d0ff',c2:'#ffffff'},
+ tideguard:{n:'물결의 수호',who:'nerio',gen:1,ally:1,c:[80,83,81],dur:UCUT+2300,d0:UCUT+880,dt:40,col:'#80c8ff',c2:'#e8f6ff'},
+ rinacut:{n:'가르기',who:'rina',gen:1,c:[85,84,87],dur:UCUT+2300,d0:UCUT+880,dt:40,col:'#ffd98a',c2:'#fff6d8'},
  doccure:{n:'전체 치료',who:'doctor',gen:1,ally:1,c:[92,93,94],dur:UCUT+1800,d0:UCUT+600,dt:40,col:'#a8ff6a',c2:'#f0ffe0'},
  kailcut:{n:'참격',who:'kail',gen:1,c:[89,90,91],dur:UCUT+1600,d0:UCUT+450,dt:40,col:'#ffd060',c2:'#fff4c0'},
- dragonfist:{n:'용의 기세',who:'yong',gen:1,c:[76,79,78],dur:UCUT+1700,d0:UCUT+450,dt:40,col:'#ffd040',c2:'#fff4c0'},
+ dragonfist:{n:'용의 기세',who:'yong',gen:1,c:[76,79,78],dur:UCUT+2300,d0:UCUT+880,dt:40,col:'#ffd040',c2:'#fff4c0'},
  raindrops:{n:'빗방울 세례',who:'bitdol',gen:1,c:[71,69,70],dur:UCUT+1800,d0:UCUT+500,dt:60,col:'#80c8ff',c2:'#e0f4ff'},
  pollyheal:{n:'위로의 꽃밭',who:'polly',gen:1,ally:1,c:[66,64,67],dur:UCUT+1800,d0:UCUT+600,dt:40,col:'#b8f070',c2:'#f0ffe0'},
  rosebloom:{n:'만개하는 장미 정원',who:'rose',gen:1,c:[61,63,60],dur:UCUT+1800,d0:UCUT+500,dt:40,col:'#ff6a8a',c2:'#ffe0e8'},
@@ -3987,6 +3987,17 @@ function genUlt(x,g,F,t,fade,T,ux,uy,tx,ty){const im=GIMG('assets/fx/atk2.png?v=
   for(let r=0;r<3;r++){const e2=e-r*380;if(e2<0||e2>700)continue;const k=e2/700;sp(c[0],cx,cy-6,T*(1+k*.9),k<.3?k/.3:1-(k-.3)/.7,r*1.1)}
   if(e>200)sp(c[1],cx,cy-4,T*1.5*Math.min(1,(e-200)/250),e<1300?1:1-(e-1300)/300,(e/700))});
  x.restore();if(t>300&&t<340)uShake(3)}
+const SHEETU={pompom:'cutie',rinacut:'rina',dragonfist:'yong',lotusfan:'doyun',tideguard:'nerio'};
+function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=1');if(!im.complete||!im.naturalWidth)return;const C=256;
+ const sp=(row,fr,cx,cy,w,a,rot,anc,flip)=>{if(a<=0)return;x.save();x.globalAlpha=Math.min(1,a)*fade;x.translate(cx,cy);if(rot)x.rotate(rot);if(flip)x.scale(-1,1);x.imageSmoothingEnabled=true;x.drawImage(im,fr*C,row*C,C,C,-w/2,anc?-w:-w/2,w,w);x.restore()};
+ const ph=(t0,dur)=>{const k=(t-t0)/dur;return k<0?-1:k},fi=k=>Math.min(3,Math.floor(k*4));
+ const pts=F.ally?(g.allies&&g.allies.length?g.allies:[[g.ux,g.uy]]):(g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]]);
+ {const k=ph(0,640);if(k>=0&&k<1.25)sp(0,fi(Math.min(.99,k)),ux,uy+4,T*4,k>1?1-(k-1)/.25:1,0,1)}
+ pts.forEach(([px,py],j)=>{const cx=px*T+16,cy=py*T+28,d=j*90;
+  {const k=ph(420+d,480);if(k>=0&&k<1){const sx=ux,sy=uy-T*.7,ex=cx,ey=cy-T*.6,q=k*k*(3-2*k),mx=sx+(ex-sx)*q,my=sy+(ey-sy)*q-Math.sin(k*Math.PI)*T*.6,same=Math.hypot(ex-sx,ey-sy)<T*.5;if(!same){const ang=Math.atan2(ey-sy,ex-sx),fl=Math.abs(ang)>Math.PI/2;sp(1,fi(k),mx,my,T*2.8,1,fl?ang+Math.PI:ang,0,fl)}}}
+  {const k=ph(860+d,520);if(k>=0&&k<1.2)sp(2,fi(Math.min(.99,k)),cx,cy-T*.6,T*3.2,k>1?1-(k-1)/.2:1);if(k>=0&&k<.08)uShake(2)}
+  {const k=ph(1280+d,640);if(k>=0&&k<1.4)sp(3,fi(Math.min(.99,k)),cx,cy+4,T*4.2,k>1?1-(k-1)/.4:1,0,1)}
+ })}
 function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performance.now(),e=now-g.at;if(e>F.dur){D.ufx=null;document.body.classList.remove('ulting');return}
  const M=x.getTransform(),W=cv.width,H=cv.height,fade=e<180?e/180:e>F.dur-450?(F.dur-e)/450:1,T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*(g.k==='samdo'?.78:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
@@ -3996,7 +4007,7 @@ function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performan
  const u=D.units.find(z=>z.id===g.uid&&z.on);
  const drawMe=a=>{if(u){x.globalAlpha=a;drawUnit(x,u,T);x.globalAlpha=1}};
  if(t>=0){
- if(F.gen)genUlt(x,g,F,t,fade,T,ux,uy,tx,ty);else if(g.k==='pompom'){
+ if(SHEETU[g.k]){sheetUlt(x,g,F,t,fade,T,ux,uy);drawMe(1)}else if(F.gen)genUlt(x,g,F,t,fade,T,ux,uy,tx,ty);else if(g.k==='pompom'){
   glow(x,ux,uy-T*.6,T*2.6,'rgba(255,150,210,A)',fade*.6);
   uPose(x,'cutie_c',ux,uy+3-Math.abs(Math.sin(t/140))*3,.95,fade);
   for(let i=0;i<10;i++){const p=P[i],k=(t/900+p.a)%1,an=p.b*6.28;x.fillStyle=i%2?'#fff4b0':'#ffc0e4';x.globalAlpha=fade*(1-k);x.beginPath();x.arc(ux+Math.cos(an)*T*(1+k*1.6),uy-T*1.2-k*T*1.5+Math.sin(an)*T*.5,2.5,0,7);x.fill()}
