@@ -2314,7 +2314,7 @@ function hit(u,t,m,o={}){
  if(!t||t.hp<=0)return 0;
  let a=u.atk*(u.st.atkUp?1.3:1)*(u.st.rage?2-u.hp/u.maxhp:1)*(u.m&&hasQ(u.m,'coward')&&u.hp/u.maxhp<=.3?.7:1),d=o.pierce?0:t.def*(t.st.armBreak?.5:1);
  let v=Math.max(1,a*m-d*.6)*(.9+Math.random()*.2);if(t.boss&&u.m&&u.m.uq==='ber')v*=1.4;const cr=Math.random()<u.crit+(o.crit||0)+(u.st.cheer?.15:0);if(cr)v*=1.6;
- if(t.defending)v*=.5;if(t.st.wall)v*=.6;if(t.tr==='armor'){if(!(D&&D.skillHit))v*=.5;else if(o.pierce)v*=1.2}if(D&&SCREEN==='dungeon'&&t.boss)v=bossDmg(u,t,v,cr);if(D&&t.tele&&D.skillHit&&u.side==='a'){t.tele=null;t.tcd=2;dpop(t.id,'저지!','crit')}v=Math.round(v);if(t.st.thorns&&u.side!==t.side&&u.hp>0&&v>0&&D){const rf=Math.max(1,Math.round(v*.3));u.hp=Math.max(0,u.hp-rf);dpop(u.id,'반사 '+rf,'dmg')}if(t.st.shield&&t.st.shield.v>0){const ab=Math.min(t.st.shield.v,v);t.st.shield.v-=ab;v-=ab;if(t.st.shield.v<=0){delete t.st.shield;log(`${t.name}의 보호막이 깨졌어요`)}}t.hp=Math.max(0,t.hp-v);fx(t,(cr?'치명! ':'')+(v||'막힘'),cr?'crit':'dmg');if(D&&SCREEN==='dungeon'){fxHit(t,cr);if(u.side==='a'&&!D.skillHit)gGain(u,cr?30:22);if(t.side==='a')gGain(t,8)}
+ if(t.defending)v*=.5;if(t.st.wall)v*=.6;if(t.tr==='armor'){if(!(D&&D.skillHit))v*=.5;else if(o.pierce)v*=1.2}if(D&&SCREEN==='dungeon'&&t.boss)v=bossDmg(u,t,v,cr);if(D&&t.tele&&D.skillHit&&u.side==='a'){t.tele=null;t.tcd=2;dpop(t.id,'저지!','crit')}v=Math.round(v);if(t.st.thorns&&u.side!==t.side&&u.hp>0&&v>0&&D){const rf=Math.max(1,Math.round(v*.3));u.hp=Math.max(0,u.hp-rf);dpop(u.id,'반사 '+rf,'dmg')}if(t.st.shield&&t.st.shield.v>0){const ab=Math.min(t.st.shield.v,v);t.st.shield.v-=ab;v-=ab;if(t.st.shield.v<=0){delete t.st.shield;log(`${t.name}의 보호막이 깨졌어요`)}}if(window.TESTGOD&&t.side==='a')v=0;t.hp=Math.max(0,t.hp-v);fx(t,(cr?'치명! ':'')+(v||'막힘'),cr?'crit':'dmg');if(D&&SCREEN==='dungeon'){fxHit(t,cr);if(u.side==='a'&&!D.skillHit)gGain(u,cr?30:22);if(t.side==='a')gGain(t,8)}
  if(t.hp<=0){t.st={};t.defending=false;log(`${t.name} 쓰러짐`)}return v;
 }
 function heal(t,amt){if(!t||t.hp<=0)return;const v=Math.round(amt);if(D&&SCREEN==='dungeon'){SFX.play('heal');const [hx,hy]=C32(t);fxAdd({t:'rise',x:hx,y:hy,glyph:'+',pal:PAL.heal,n:3,dur:600})}t.hp=Math.min(t.maxhp,t.hp+v);fx(t,'+'+v,'heal')}
@@ -4269,7 +4269,30 @@ let TUTQ=[];
 function tut(id){if(!S)return;S.tips=S.tips||[];if(S.tips.includes(id)||!TUT[id])return;S.tips.push(id);save();TUTQ.push(id);if(TUTQ.length===1)tutShow()}
 function tutShow(){const id=TUTQ[0];if(!id)return;let el=document.querySelector('.tutor');if(el)el.remove();el=document.createElement('div');el.className='tutor';el.innerHTML=`<span style="font-size:20px">💡</span><span><b>${TUT[id][0]}</b><small>${TUT[id][1]}</small></span><button>알겠어요</button>`;document.body.appendChild(el);
  const next=()=>{el.remove();TUTQ.shift();if(TUTQ.length)setTimeout(tutShow,250)};el.querySelector('button').onclick=next;setTimeout(()=>{if(el.isConnected)next()},9000)}
-ACT.raid=()=>raidModal();ACT.novice=()=>startNovice();ACT.mart=()=>startMart();ACT.cafe=()=>startCafe();ACT.t2go=v=>t2Go(v);window.__t2={T2,T2P,rTown2,t2Rect,t2Draw,stop:()=>cancelAnimationFrame(TA)};ACT.oldtown=()=>{S.oldTown=!S.oldTown;save();closeModal();render()};
+ACT.raid=()=>raidModal();ACT.novice=()=>startNovice();ACT.mart=()=>startMart();ACT.cafe=()=>startCafe();
+/* ===== 테스트 모드 (주소 뒤에 ?test) ===== */
+const TESTMODE=/[?&]test/.test(location.search);
+function testPanel(){const D3=[1,2,3],C5=[1,2,3,4,5],b=(a,v,t)=>`<button data-act="${a}" data-v="${v}">${t}</button>`;
+ modal(`<div class="mhead"><h2>🧪 테스트 메뉴</h2><button data-act="close">닫기</button></div>
+ <div class="mc"><b>자원</b><div class="row">${b('tst','gold','골드 +10만')}${b('tst','mats','재료·광석·감자 듬뿍')}${b('tst','lv','파티 Lv30')}${b('tst','all3','3성 전원 획득')}${b('tst','gear','방어구·무기 샘플')}</div></div>
+ <div class="mc"><b>전투</b><div class="row">${b('tst','god',window.TESTGOD?'무적 끄기':'무적 켜기')}${b('tst','kill','현재 층 적 전부 처치')}${b('tst','stairs','계단 앞으로 이동')}</div></div>
+ <div class="mc"><b>디저트카페 바로가기</b><div class="row">${C5.map(f=>b('tstgo','cafe|'+f,f+'층'+(f===5?' (보스)':''))).join('')}</div></div>
+ <div class="mc"><b>마트 바로가기</b><div class="row">${D3.map(f=>b('tstgo','mart|'+f,f+'층'+(f===3?' (보스)':''))).join('')}</div></div>
+ <div class="mc"><b>마을 장소 바로가기</b><div class="row">${Object.keys(T2P).map(k=>b('tstpan',k,T2P[k].n||k)).join('')}</div></div>`,'wide')}
+ACT.tstp=()=>testPanel();
+ACT.tst=v=>{
+ if(v==='gold')S.gold+=100000;
+ if(v==='mats'){for(const k of Object.keys(S.res||{}))S.res[k]=(S.res[k]||0)+50;S.res.iore=(S.res.iore||0)+50;S.ore=(S.ore||0)+50;S.food.p+=50;S.food.s+=30;S.pots.heal+=10;S.keys=(S.keys||0)+5}
+ if(v==='lv')S.roster.forEach(m=>{m.lv=Math.max(m.lv,30);m.hp=stats(m).hp});
+ if(v==='all3'){for(const [k,u] of Object.entries(UNIQ)){if(u.gr!=='R'||S.roster.some(m=>m.uq===k))continue;const m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.roster.push(m)}}
+ if(v==='gear'){for(const id of ['helm','heavy','light','robe','glove','boots','cape'])for(const r of [0,2,4]){const it=rollItem(RECIPE.find(x=>x.id===id),5);it.rar=r;S.items.push(it)}for(let i=0;i<4;i++)S.items.push(mkWpn2())}
+ if(v==='god')window.TESTGOD=!window.TESTGOD;
+ if(D&&v==='kill'){D.units.filter(u=>u.side==='e'&&!u.boss).forEach(u=>{u.hp=0;u.on=false});D.units=D.units.filter(u=>u.side!=='e'||u.boss);if(SCREEN==='dungeon'){hud();draw()}}
+ if(D&&v==='stairs'){const fr=freeNear(D.sx,D.sy+1,3)||freeNear(D.sx,D.sy,4);if(fr){place(D.lead,...fr);syncLead(false);hud();draw()}}
+ save();closeModal();if(SCREEN!=='dungeon')render();toast('테스트: 적용했어요')};
+ACT.tstgo=v=>{const [k,f]=v.split('|');window.TESTGOD=true;S.phase='morning';closeModal();(k==='cafe'?startCafe:startMart)();if(D&&+f>1){D.floor=+f;genFloor();hud();draw()}toast(`테스트: ${k==='cafe'?'디저트카페':'마트'} ${f}층 · 무적 켜짐`)};
+ACT.tstpan=v=>{closeModal();if(SCREEN==='dungeon'){D=null}SCREEN='village';const P=T2P[v];T2.pan=v;const e=P.exit||[.5,.9];T2.x=e[0];T2.y=e[1]-.04;T2.goal=null;render()};
+if(TESTMODE)setInterval(()=>{if(!document.getElementById('tstbtn')){const b=document.createElement('button');b.id='tstbtn';b.textContent='🧪 테스트';b.dataset.act='tstp';b.style.cssText='position:fixed;left:10px;bottom:120px;z-index:9000;padding:8px 12px;border-radius:12px;background:#5a2a7a;color:#fff;border:2px solid #d8a8ff;font-weight:bold;cursor:pointer';document.body.appendChild(b)}},1000);ACT.t2go=v=>t2Go(v);window.__t2={T2,T2P,rTown2,t2Rect,t2Draw,stop:()=>cancelAnimationFrame(TA)};ACT.oldtown=()=>{S.oldTown=!S.oldTown;save();closeModal();render()};
 const MSH=(k,n)=>({ws:'assets/mart/'+k+'.png?v=1',S:120,wf:{d:Array.from({length:Math.min(4,n)},(_,i)=>i),u:Array.from({length:Math.min(4,n)},(_,i)=>i),l:Array.from({length:Math.min(4,n)},(_,i)=>i)},src:'assets/mart/'+k+'_full.png?v=1'});
 EN.mcart={...EN.slime,n:'폭주 카트',hp:Math.round(EN.slime.hp*1.0*1.15),atk:Math.round(EN.slime.atk*1.0*1.1),xp:Math.round(EN.slime.xp*1.3),gd:[4,8],grid:null,...MSH('mcart',9)};
 EN.mbox={...EN.slime,n:'택배 상자',hp:Math.round(EN.slime.hp*1.2*1.15),atk:Math.round(EN.slime.atk*0.9*1.1),xp:Math.round(EN.slime.xp*1.3),gd:[4,8],grid:null,...MSH('mbox',9)};
