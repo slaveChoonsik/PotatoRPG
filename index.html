@@ -2679,7 +2679,7 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  const sts=Object.keys(u.st).filter(k=>STN[k]);if(sts.length)stIcons(x,sts,cx,vy*T-T*.5)}
 
 function drawUnit(x,u,T){
- const now=performance.now();if(u.big){bigDraw(x,u,T,now);if(u.hp<u.maxhp&&u.intro){}return}let [vx,vy]=vpos(u);if(D.harp&&D.harp.u===u.id)vy-=.42;if(u.lt&&now-u.lt<160){const k=(now-u.lt)/160,m=k<.5?k*2:(1-k)*2,[dx,dy]=D4[u.ld]||[0,0];vx+=dx*.3*m;vy+=dy*.3*m}
+ if(D&&D.ufx&&D.ufx.uid===u.id&&SHEETU[D.ufx.k]&&!window.__um&&performance.now()-D.ufx.at>=UCUT)return;const now=performance.now();if(u.big){bigDraw(x,u,T,now);if(u.hp<u.maxhp&&u.intro){}return}let [vx,vy]=vpos(u);if(D.harp&&D.harp.u===u.id)vy-=.42;if(u.lt&&now-u.lt<160){const k=(now-u.lt)/160,m=k<.5?k*2:(1-k)*2,[dx,dy]=D4[u.ld]||[0,0];vx+=dx*.3*m;vy+=dy*.3*m}
  {const hs=String(u.id).charCodeAt(1)||0;vy+=Math.sin(now/420+hs)*.03;if(u.ax!=null){const e=(now-(u.at||0))/STEP;if(e>=0&&e<1)vy-=Math.sin(e*Math.PI)*.1}if(u.hitAt&&now-u.hitAt<220){const k=(now-u.hitAt)/220;vx+=Math.sin(k*38)*.06*(1-k);if(Math.floor(now/55)%2)x.globalAlpha=.45}}
  const cx=vx*T+16,by=vy*T+T;x.imageSmoothingEnabled=false;
  x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(cx,by-3,u.boss?14:9,3,0,0,7);x.fill();
@@ -3999,6 +3999,22 @@ function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+
   {const k=ph(860+d,520);if(k>=0&&k<1.2)sp(2,fi(Math.min(.99,k)),cx,cy-T*.6,T*3.2,k>1?1-(k-1)/.2:1);if(k>=0&&k<.08)uShake(2)}
   {const k=ph(1280+d,640);if(k>=0&&k<1.4)sp(3,fi(Math.min(.99,k)),cx,cy+4,T*4.2,k>1?1-(k-1)/.4:1,0,1)}
  })}
+function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u.m.uq&&UNIQ[u.m.uq],AF=uq&&uq.wf&&uq.wf.a,AL=AF?AF.length*ATKF:400;
+ const ally=!!F.ally,tx=g.tx*T+16,ux=g.ux*T+16,dir=Math.sign(tx-ux)||((u.face===1)?-1:1);
+ let ox=0,oy=0,sc=1;const E=k=>k<0?0:k>1?1:k*k*(3-2*k);
+ if(ally){// 지원형: 제자리에서 떠올라 빙글 → 착지
+  const up=t<300?E(t/300):t<1500?1:1-E((t-1500)/350);oy=-up*T*.55-Math.sin(t/120)*T*.06*up;sc=1+.18*up;
+  if(t>=0&&t<1600)u.atkAt=now-(t%AL);u.atkL=dir<0}
+ else{// 공격형: 웅크림 → 대상에게 돌진 → 타격 → 복귀
+  const dist=Math.min(Math.abs(tx-ux),T*2.4);
+  if(t<380){const k=t/380;ox=-dir*T*.25*E(k);oy=0;sc=1+.08*Math.sin(k*Math.PI)}
+  else if(t<860){const k=E((t-380)/480);ox=-dir*T*.25*(1-k)+dir*dist*.75*k;oy=-Math.sin(k*Math.PI)*T*.5;sc=1.15}
+  else if(t<1500){ox=dir*dist*.75+Math.sin((t-860)/40)*2;oy=0;sc=1.15}
+  else if(t<1900){const k=E((t-1500)/400);ox=dir*dist*.75*(1-k);oy=-Math.sin(k*Math.PI)*T*.35;sc=1.15-.15*k}
+  if(t>=380&&t<1500)u.atkAt=now-((t-380)%AL);u.atkL=dir<0}
+ const by=g.uy*T+T;x.save();x.translate(ux+ox,by+oy);x.scale(sc,sc);x.translate(-ux,-by);
+ if(oy<-2){x.save();x.globalAlpha=.3;x.fillStyle='#000';x.beginPath();x.ellipse(ux+ox,by-3-oy,11,3.5,0,0,7);x.restore()}
+ window.__um=1;drawUnit(x,u,T);window.__um=0;x.restore()}
 function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performance.now(),e=now-g.at;if(e>F.dur){D.ufx=null;document.body.classList.remove('ulting');return}
  const M=x.getTransform(),W=cv.width,H=cv.height,fade=e<180?e/180:e>F.dur-450?(F.dur-e)/450:1,T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*(g.k==='samdo'?.78:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
@@ -4008,7 +4024,7 @@ function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performan
  const u=D.units.find(z=>z.id===g.uid&&z.on);
  const drawMe=a=>{if(u){x.globalAlpha=a;drawUnit(x,u,T);x.globalAlpha=1}};
  if(t>=0){
- if(SHEETU[g.k]){sheetUlt(x,g,F,t,fade,T,ux,uy);drawMe(1)}else if(F.gen)genUlt(x,g,F,t,fade,T,ux,uy,tx,ty);else if(g.k==='pompom'){
+ if(SHEETU[g.k]){if(!F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy);ultMove(x,u,g,F,t,T);if(F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy)}else if(F.gen)genUlt(x,g,F,t,fade,T,ux,uy,tx,ty);else if(g.k==='pompom'){
   glow(x,ux,uy-T*.6,T*2.6,'rgba(255,150,210,A)',fade*.6);
   uPose(x,'cutie_c',ux,uy+3-Math.abs(Math.sin(t/140))*3,.95,fade);
   for(let i=0;i<10;i++){const p=P[i],k=(t/900+p.a)%1,an=p.b*6.28;x.fillStyle=i%2?'#fff4b0':'#ffc0e4';x.globalAlpha=fade*(1-k);x.beginPath();x.arc(ux+Math.cos(an)*T*(1+k*1.6),uy-T*1.2-k*T*1.5+Math.sin(an)*T*.5,2.5,0,7);x.fill()}
