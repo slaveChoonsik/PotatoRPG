@@ -4001,10 +4001,17 @@ function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+
   {const k=ph(860+d,520);if(k>=0&&k<1.2)sp(2,fi(Math.min(.99,k)),cx,SHEETGH[g.k]?cy+4:cy+T*.9,T*3.2*Z,k>1?1-(k-1)/.2:1,0,1);if(k>=0&&k<.08)uShake(2)}
   {const k=ph(1280+d,640);if(k>=0&&k<1.4)sp(3,fi(Math.min(.99,k)),cx,cy+4,T*4.2*Z,k>1?1-(k-1)/.4:1,0,1)}
  })}
+function stageUlt(x,g,F,t,fade,T,ux,uy,part){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=4');if(!im.complete||!im.naturalWidth)return;const C=256,Z=SHEETSC[g.k]||1;
+ const sp=(row,fr,cx,cy,w,a)=>{if(a<=0)return;x.save();x.globalAlpha=Math.min(1,a)*fade;x.imageSmoothingEnabled=true;x.drawImage(im,fr*C,row*C,C,C,cx-w/2,cy-w,w,w);x.restore()};
+ if(part==='stage'){const w=T*4.2*Z;
+  if(t<1300){const k=Math.min(.999,t/700);sp(0,Math.floor(k*4),ux,uy+6,w,t>1150?1-(t-1150)/150:1)}
+  if(t>=1150){sp(3,3,ux,uy+6,w,t<1300?(t-1150)/150:1)}}
+ else{const pts=(g.allies||[]).filter(([ax,ay])=>!(ax===g.ux&&ay===g.uy));pts.forEach(([px,py],j)=>{const k=(t-700-j*90)/600;if(k<0||k>1.2)return;sp(2,Math.min(3,Math.floor(k*4)),px*T+16,py*T+34,T*3*Z,k>1?1-(k-1)/.2:1)})}}
 function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u.m.uq&&UNIQ[u.m.uq],AF=uq&&uq.wf&&uq.wf.a,AL=AF?AF.length*ATKF:400;
  const ally=!!F.ally,tx=g.tx*T+16,ux=g.ux*T+16,dir=Math.sign(tx-ux)||((u.face===1)?-1:1);
  let ox=0,oy=0,sc=1;const E=k=>k<0?0:k>1?1:k*k*(3-2*k);
- if(ally){// 지원형: 제자리에서 떠올라 빙글 → 착지
+ if(g.k==='encorest'){const up=t<700?E(t/700):t<2050?1:1-E((t-2050)/250);oy=-up*T*.95*(SHEETSC[g.k]||1);sc=1+.12*up+Math.sin(t/180)*.02*up;if(t>=200&&t<2050)u.atkAt=now-(t%AL);u.atkL=dir<0}
+ else if(ally){// 지원형: 제자리에서 떠올라 빙글 → 착지
   const up=t<300?E(t/300):t<1500?1:1-E((t-1500)/350);oy=-up*T*.55-Math.sin(t/120)*T*.06*up;sc=1+.18*up;
   if(t>=0&&t<1600)u.atkAt=now-(t%AL);u.atkL=dir<0}
  else{// 공격형: 웅크림 → 대상에게 돌진 → 타격 → 복귀
@@ -4026,7 +4033,7 @@ function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performan
  const u=D.units.find(z=>z.id===g.uid&&z.on);
  const drawMe=a=>{if(u){x.globalAlpha=a;drawUnit(x,u,T);x.globalAlpha=1}};
  if(t>=0){
- if(SHEETU[g.k]){if(!F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy);ultMove(x,u,g,F,t,T);if(F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy)}else if(F.gen)genUlt(x,g,F,t,fade,T,ux,uy,tx,ty);else if(g.k==='pompom'){
+ if(g.k==='encorest'){stageUlt(x,g,F,t,fade,T,ux,uy,'stage');stageUlt(x,g,F,t,fade,T,ux,uy,'hit');ultMove(x,u,g,F,t,T)}else if(SHEETU[g.k]){if(!F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy);ultMove(x,u,g,F,t,T);if(F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy)}else if(F.gen)genUlt(x,g,F,t,fade,T,ux,uy,tx,ty);else if(g.k==='pompom'){
   glow(x,ux,uy-T*.6,T*2.6,'rgba(255,150,210,A)',fade*.6);
   uPose(x,'cutie_c',ux,uy+3-Math.abs(Math.sin(t/140))*3,.95,fade);
   for(let i=0;i<10;i++){const p=P[i],k=(t/900+p.a)%1,an=p.b*6.28;x.fillStyle=i%2?'#fff4b0':'#ffc0e4';x.globalAlpha=fade*(1-k);x.beginPath();x.arc(ux+Math.cos(an)*T*(1+k*1.6),uy-T*1.2-k*T*1.5+Math.sin(an)*T*.5,2.5,0,7);x.fill()}
