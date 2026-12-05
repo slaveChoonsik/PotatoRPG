@@ -3987,16 +3987,17 @@ function genUlt(x,g,F,t,fade,T,ux,uy,tx,ty){const im=GIMG('assets/fx/atk2.png?v=
   for(let r=0;r<3;r++){const e2=e-r*380;if(e2<0||e2>700)continue;const k=e2/700;sp(c[0],cx,cy-6,T*(1+k*.9),k<.3?k/.3:1-(k-.3)/.7,r*1.1)}
   if(e>200)sp(c[1],cx,cy-4,T*1.5*Math.min(1,(e-200)/250),e<1300?1:1-(e-1300)/300,(e/700))});
  x.restore();if(t>300&&t<340)uShake(3)}
+const SHEETGH={kailcut:1,groundpound:1,rosebloom:1,pollyheal:1,raindrops:1,doccure:1,tideguard:1};
 const SHEETNR={raindrops:1,groundpound:1,kailcut:1};
 const SHEETU={kailcut:'kail',groundpound:'grok',rosebloom:'rose',pollyheal:'polly',raindrops:'bitdol',doccure:'doctor',pompom:'cutie',rinacut:'rina',dragonfist:'yong',lotusfan:'doyun',tideguard:'nerio'};
-function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=2');if(!im.complete||!im.naturalWidth)return;const C=256;
+function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=3');if(!im.complete||!im.naturalWidth)return;const C=256;
  const sp=(row,fr,cx,cy,w,a,rot,anc,flip)=>{if(a<=0)return;x.save();x.globalAlpha=Math.min(1,a)*fade;x.translate(cx,cy);if(rot)x.rotate(rot);if(flip)x.scale(-1,1);x.imageSmoothingEnabled=true;x.drawImage(im,fr*C,row*C,C,C,-w/2,anc?-w:-w/2,w,w);x.restore()};
  const ph=(t0,dur)=>{const k=(t-t0)/dur;return k<0?-1:k},fi=k=>Math.min(3,Math.floor(k*4));
  const pts=F.ally?(g.allies&&g.allies.length?g.allies:[[g.ux,g.uy]]):(g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]]);
  {const k=ph(0,640);if(k>=0&&k<1.25)sp(0,fi(Math.min(.99,k)),ux,uy+4,T*4,k>1?1-(k-1)/.25:1,0,1)}
  pts.forEach(([px,py],j)=>{const cx=px*T+16,cy=py*T+28,d=j*90;
   {const k=ph(420+d,480);if(k>=0&&k<1){const sx=ux,sy=uy-T*.7,ex=cx,ey=cy-T*.6,q=k*k*(3-2*k),mx=sx+(ex-sx)*q,my=sy+(ey-sy)*q-Math.sin(k*Math.PI)*T*.6,same=Math.hypot(ex-sx,ey-sy)<T*.5;if(!same){const ang=Math.atan2(ey-sy,ex-sx),fl=Math.abs(ang)>Math.PI/2;if(SHEETNR[g.k])sp(1,fi(k),mx,my,T*2.8,1,0,0,ex<sx);else sp(1,fi(k),mx,my,T*2.8,1,fl?ang+Math.PI:ang,0,fl)}}}
-  {const k=ph(860+d,520);if(k>=0&&k<1.2)sp(2,fi(Math.min(.99,k)),cx,cy-T*.6,T*3.2,k>1?1-(k-1)/.2:1);if(k>=0&&k<.08)uShake(2)}
+  {const k=ph(860+d,520);if(k>=0&&k<1.2)sp(2,fi(Math.min(.99,k)),cx,SHEETGH[g.k]?cy+4:cy+T*.9,T*3.2,k>1?1-(k-1)/.2:1,0,1);if(k>=0&&k<.08)uShake(2)}
   {const k=ph(1280+d,640);if(k>=0&&k<1.4)sp(3,fi(Math.min(.99,k)),cx,cy+4,T*4.2,k>1?1-(k-1)/.4:1,0,1)}
  })}
 function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u.m.uq&&UNIQ[u.m.uq],AF=uq&&uq.wf&&uq.wf.a,AL=AF?AF.length*ATKF:400;
