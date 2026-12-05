@@ -3990,7 +3990,7 @@ function genUlt(x,g,F,t,fade,T,ux,uy,tx,ty){const im=GIMG('assets/fx/atk2.png?v=
 const SHEETGH={kailcut:1,groundpound:1,rosebloom:1,pollyheal:1,raindrops:1,doccure:1,tideguard:1};
 const SHEETNR={raindrops:1,groundpound:1,kailcut:1};
 const SHEETU={kailcut:'kail',groundpound:'grok',rosebloom:'rose',pollyheal:'polly',raindrops:'bitdol',doccure:'doctor',pompom:'cutie',rinacut:'rina',dragonfist:'yong',lotusfan:'doyun',tideguard:'nerio'};
-function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=3');if(!im.complete||!im.naturalWidth)return;const C=256;
+function sheetUlt(x,g,F,t,fade,T,ux,uy){const im=GIMG('assets/ufx/'+SHEETU[g.k]+'.png?v=4');if(!im.complete||!im.naturalWidth)return;const C=256;
  const sp=(row,fr,cx,cy,w,a,rot,anc,flip)=>{if(a<=0)return;x.save();x.globalAlpha=Math.min(1,a)*fade;x.translate(cx,cy);if(rot)x.rotate(rot);if(flip)x.scale(-1,1);x.imageSmoothingEnabled=true;x.drawImage(im,fr*C,row*C,C,C,-w/2,anc?-w:-w/2,w,w);x.restore()};
  const ph=(t0,dur)=>{const k=(t-t0)/dur;return k<0?-1:k},fi=k=>Math.min(3,Math.floor(k*4));
  const pts=F.ally?(g.allies&&g.allies.length?g.allies:[[g.ux,g.uy]]):(g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]]);
