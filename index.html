@@ -1408,17 +1408,17 @@ function openMdet(id){const m=byId(id);if(!m)return;closeModal();const W=1448,H=
  const art=q?'assets/u/'+m.uq+'_full.png'+(FV[m.uq]||''):mercSpr(m).url,gs=GST[m.gr||'N']||2;
  let h=`<button class="uix mdx" style="${X(1360,28,62,58)}" data-md="close">✕</button>`;
  h+=`<div class="mdtt" style="${X(360,48,728,80)}"><b>${esc(m.name)}</b><small>${'★'.repeat(gs)} · ${esc(q&&q.title||j.n||'')}</small></div>`;
- h+=`<div class="mdart" style="${X(82,212,372,494)}"><img src="${art}" alt=""></div><div class="mdlv" style="${X(218,180,104,44)}">Lv.${m.lv}</div>`;
+ h+=`<div class="mdart" style="${X(104,250,328,440)}"><img src="${art}" alt=""></div><div class="mdlv" style="${X(218,180,104,44)}">Lv.${m.lv}</div>`;
  const hpM=sx.hp,hp=Math.min(hpM,m.hp??hpM),xpN=xpNeed(m.lv);
- h+=`<div class="mdbar" style="${X(80,764,380,38)}"><i style="width:${hp/hpM*100}%;background:linear-gradient(#7ef08a,#2fb04a)"></i><span>체력 ${numF(hp)} / ${numF(hpM)}</span></div>`;
- h+=`<div class="mdbar" style="${X(80,836,380,38)}"><i style="width:${Math.min(100,(m.xp||0)/xpN*100)}%;background:linear-gradient(#ffe27a,#e0a020)"></i><span>경험치 ${numF(m.xp||0)} / ${numF(xpN)}</span></div>`;
+ h+=`<div class="mdbar" style="${X(92,772,356,24)}"><i style="width:${hp/hpM*100}%;background:linear-gradient(#7ef08a,#2fb04a)"></i><span>체력 ${numF(hp)} / ${numF(hpM)}</span></div>`;
+ h+=`<div class="mdbar" style="${X(92,844,356,24)}"><i style="width:${Math.min(100,(m.xp||0)/xpN*100)}%;background:linear-gradient(#ffe27a,#e0a020)"></i><span>경험치 ${numF(m.xp||0)} / ${numF(xpN)}</span></div>`;
  const SL=[['h',512,237],['a',512,398],['g',512,572],['b',515,728],['w',810,237],['k',812,398],['n',810,572],['c',808,728]];
  for(const [sl,x,y] of SL){const it=m.eq&&itemById(m.eq[sl]);h+=`<button class="mdsl ${it?'on':''}" style="${X(x,y,110,110)};--gc:${it?RAR[it.rar].c:'transparent'}" data-md="eq" title="${SLOTN[sl]}">${it?(it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc))+`<em>★${it.wt!=null?(it.wst||1):Math.min(5,(it.rar||0)+1)}</em><b>+${it.en||0}</b>`:`<small>${SLOTN[sl]}</small>`}</button>`}
  const R=[['공격력',sx.atk],['방어력',sx.def],['최대 체력',sx.hp],['속도',sx.spd],['치명타',Math.round((sx.crit||0)*100)+'%'],['직업',j.n||'-']];
  R.forEach(([k,v],i)=>h+=`<div class="mdst" style="${X(995,222+i*60,364,42)}"><span>${k}</span><b>${typeof v==='number'?numF(Math.round(v)):v}</b></div>`);
  const uk=ultOf(m),ul=skLv(m,uk),qk=(m.qk||[]).map(k=>QK[k]).filter(Boolean),Ps=PERS[m.ps];
  h+=`<button class="mdbox" style="${X(992,638,168,214)}" data-md="ult">${II('sk_'+uk,'big')}<b>${SK[uk].n}</b><small>궁극기 Lv.${ul}</small>${spLeft(m)>0&&ul<5?'<em>강화 가능</em>':''}</button>`;
- h+=`<div class="mdbox" style="${X(1192,638,168,214)}"><b>패시브</b>${qk.length?qk.map(o=>`<small>· ${o.n}</small>`).join(''):'<small class="dim">없음</small>'}${Ps?`<small>· 성격 ${Ps.n}</small>`:''}</div>`;
+ h+=`<div class="mdbox" style="${X(1192,638,168,214)}"><b>특성</b>${qk.length?qk.map(o=>`<small>· ${o.n}</small>`).join(''):'<small class="dim">없음</small>'}${Ps?`<small>· 성격 ${Ps.n}</small>`:''}</div>`;
  h+=`<button class="mdbtn" style="${X(336,942,360,76)}" data-md="party" ${idx<0&&!canSortie(m)?'disabled':''}>${idx>=0?`출전 ${idx+1}번 · 빼기`:'출전시키기'}</button><button class="mdbtn" style="${X(758,942,360,76)}" data-md="eq">장비 바꾸기</button>`;
  st.innerHTML=h;
  st.onclick=e=>{const t=e.target.closest('[data-md]');if(!t)return;const a=t.dataset.md;
