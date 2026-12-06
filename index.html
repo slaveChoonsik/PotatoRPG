@@ -1648,7 +1648,7 @@ function mercCard(m,extra=''){
 }
 function advOpts(m){const aw=Object.entries(JOBS).filter(([,j])=>j.aw&&j.aw===m.uq&&j.from===m.job);if(m.uq&&Object.values(JOBS).some(j=>j.aw===m.uq))return aw;return Object.entries(JOBS).filter(([,j])=>j.from===m.job&&!j.uq)}
 function advReq(m){const t=JOBS[m.job].tier+1;return t===1?{lv:10,gold:200,mark:0}:{lv:25,gold:1000,mark:1}}
-function canAdv(m){if(!advOpts(m).length)return false;const r=advReq(m);return m.lv>=r.lv&&S.gold>=r.gold&&S.marks>=r.mark}
+function canAdv(m){return false;if(!advOpts(m).length)return false;const r=advReq(m);return m.lv>=r.lv&&S.gold>=r.gold&&S.marks>=r.mark}
 const P={
  inn(){EQBACK='inn';
   const slot=i=>{const m=byId(S.party[i]);return`<div class="pslot">${m?`<img class="px" src="${mercSpr(m).url}" alt=""><span><b>${esc(m.name)}</b><small>${JOBS[m.job].n} Lv.${m.lv}</small></span>`:'<small class="dim">빈 자리</small>'}<em>${i+1}</em></div>`};
@@ -2896,7 +2896,7 @@ Object.assign(P,{
   <p class="dim">용병을 누르면 능력치·특성·스킬·장비를 볼 수 있어요. 출전 순서 1번이 앞장서요.</p><div class="rlist">${S.roster.map(row).join('')}</div>`,'wide')},
  mdet(id){const m=byId(id);if(!m)return P.roster();EQBACK='mdet:'+id;const idx=S.party.indexOf(m.id),G=GTYPE[m.gt||'bal'],Ps=PERS[m.ps];
   const eqs=SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`<div class="eqr"><b>${SLOTN[sl]}</b> ${it?`${itName(it)}<small>${itStat(it)}</small>`:'<small class="dim">비어 있음</small>'}</div>`}).join('');
-  modal(`<div class="mhead"><h2>${esc(m.name)}</h2><div class="row"><button data-act="tp2" data-v="${m.id}" ${idx>=0?'class="pri"':''} ${idx<0&&!canSortie(m)?'disabled':''}>${idx>=0?`출전 ${idx+1}번 · 빼기`:'출전시키기'}</button><button data-act="eqm" data-v="${m.id}">장비 바꾸기</button>${canAdv(m)?`<button class="pri" data-act="adv" data-v="${m.id}">전직</button>`:''}<button data-act="open" data-v="roster">목록</button></div></div>
+  modal(`<div class="mhead"><h2>${esc(m.name)}</h2><div class="row"><button data-act="tp2" data-v="${m.id}" ${idx>=0?'class="pri"':''} ${idx<0&&!canSortie(m)?'disabled':''}>${idx>=0?`출전 ${idx+1}번 · 빼기`:'출전시키기'}</button><button data-act="eqm" data-v="${m.id}">장비 바꾸기</button><button data-act="open" data-v="roster">목록</button></div></div>
   <div class="cards">${mercCard(m)}<div class="mc"><b>성격 · ${Ps?Ps.n:'-'}</b><small>${Ps?Ps.d:''}</small><b>성장 성향 · ${G.n}</b><small>${G.d} (레벨업 때 체력 ×${G.g[0]} · 공격 ×${G.g[1]} · 방어 ×${G.g[2]} · 속도 ×${G.g[3]})</small>
   <b>컨디션</b><small>${condHtml(m)} ${COND[condOf(m)].d}</small><small>피로 ${m.fat||0} · 연속 출전하면 쌓이고, 쉬는 날 풀려요</small>
   <b>성장</b><small>Lv.${m.lv} / ${MAX_LV} · 다음 레벨까지 ${xpNeed(m.lv)-m.xp} · 경험치 배율 ×${xpMul(m).toFixed(2)}</small>${advOpts(m).length?`<small>${canAdv(m)?'지금 전직할 수 있어요 (여관)':`전직 조건: Lv.${advReq(m).lv}`}</small>`:''}
