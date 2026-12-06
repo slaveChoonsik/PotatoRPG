@@ -1405,7 +1405,7 @@ queueMicrotask(()=>{P.bag=t=>{closeModal();openBag(t&&{wpn:'wpn',arm:'arm',acc:'
 
 /* ===== 용병 상세 UI (assets/ui/mdet.jpg 1448x1086) ===== */
 function openMdet(id){const m=byId(id);if(!m)return;closeModal();const W=1448,H=1086,st=uiOv('mdov','assets/ui/mdet.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),q=m.uq&&UNIQ[m.uq],j=JOBS[m.job]||{},sx=stats(m),idx=S.party.indexOf(m.id);
- const art=q?'assets/u/'+m.uq+'_full.png'+(FV[m.uq]||''):mercSpr(m).url,gs=GST[m.gr||'N']||2;
+ const MINI={kail:1,rina:1},art=q?(MINI[m.uq]?'assets/u/'+m.uq+'_mini.png?v=1':'assets/u/'+m.uq+'_full.png'+(FV[m.uq]||'')):mercSpr(m).url,gs=GST[m.gr||'N']||2;
  let h=`<button class="uix mdx" style="${X(1360,28,62,58)}" data-md="close">✕</button>`;
  h+=`<div class="mdtt" style="${X(360,48,728,80)}"><b>${esc(m.name)}</b><small>${'★'.repeat(gs)} · ${esc(q&&q.title||j.n||'')}</small></div>`;
  h+=`<div class="mdart" style="${X(104,250,328,440)}"><img src="${art}" alt=""></div><div class="mdlv" style="${X(218,180,104,44)}">Lv.${m.lv}</div>`;
