@@ -2757,7 +2757,12 @@ function drawUnit(x,u,T){
  else{const d=EN[u.type];if(d.ws&&walkDraw(x,u,d,vx,vy,T,now));else if(d.img){const im=FIMG(d.img);if(im.complete&&im.naturalWidth){const w=u.boss?46:28,h=w*im.naturalHeight/im.naturalWidth,hp=enHop(u,now),fl=u.face===1;x.imageSmoothingEnabled=true;x.save();x.translate(cx,by-hp.y);if(fl)x.scale(-1,1);x.scale(hp.sx,hp.sy);x.drawImage(im,-w/2,-h,w,h);x.restore()}}else{const im=enSpr(u.type).im,hp=enHop(u,now),sz=u.boss?40:28;if(im.complete){x.save();x.translate(cx,by-hp.y);if(u.face===3)x.scale(-1,1);x.scale(hp.sx,hp.sy);x.drawImage(im,-sz/2,-sz+(u.boss?-6:0)+2,sz,sz);x.restore()}}}
 
  if(u.hp<u.maxhp&&!window.__um){const w=24,k=u.hp/u.maxhp;x.fillStyle='#000b';x.fillRect(cx-w/2,vy*T-(u.boss?12:2),w,4);x.fillStyle=u.side==='a'?(k>.5?'#6be37a':k>.25?'#ffc24a':'#ff6a5a'):'#ff6a5a';x.fillRect(cx-w/2,vy*T-(u.boss?12:2),w*k,4)}
- if(u.st.shield&&u.st.shield.v>0){const di=GIMG('assets/ufx/angel.png?v=1');x.save();if(di.complete&&di.naturalWidth){x.globalAlpha=.6;x.imageSmoothingEnabled=true;const w=T*1.7;x.drawImage(di,3*256,3*256,256,256,cx-w/2,vy*T+T+4-w,w,w)}else{x.globalAlpha=.3;x.fillStyle='rgba(255,230,140,.25)';x.strokeStyle='#ffe27a';x.lineWidth=1.5;x.beginPath();x.ellipse(cx,vy*T+T-13,13,15,0,0,7);x.fill();x.stroke()}x.restore()}
+ if(u.st.shield&&u.st.shield.v>0){const now2=performance.now(),cy2=vy*T+T-14,rr=T*.62,pu=1+.03*Math.sin(now2/260);x.save();
+  const g=x.createRadialGradient(cx,cy2-3,rr*.2,cx,cy2,rr*pu);g.addColorStop(0,'rgba(255,245,200,.05)');g.addColorStop(.75,'rgba(255,220,120,.22)');g.addColorStop(1,'rgba(255,200,80,.45)');
+  x.fillStyle=g;x.beginPath();x.ellipse(cx,cy2,rr*pu,rr*1.08*pu,0,0,7);x.fill();
+  x.globalAlpha=.85;x.strokeStyle='#ffe27a';x.lineWidth=1.6;x.stroke();
+  x.globalAlpha=.55;x.strokeStyle='#fff8d8';x.lineWidth=1;x.beginPath();x.ellipse(cx-rr*.25,cy2-rr*.45,rr*.32,rr*.18,-.5,Math.PI*1.05,Math.PI*1.85);x.stroke();
+  x.restore()}
  const sts=Object.keys(u.st).filter(k=>STN[k]);if(sts.length&&stIcons(x,sts,cx,vy*T));else if(sts.length){x.fillStyle={poison:'#b06ad8',burn:'#ff8a3a',freeze:'#8ad8ff',slow:'#8a9ad8'}[sts[0]]||'#ffd86a';x.beginPath();x.arc(cx+10,vy*T+6,3,0,7);x.fill()}
  if(u.side==='e'&&u.aware&&!u.boss&&now%1000<500){}
  x.globalAlpha=1;
