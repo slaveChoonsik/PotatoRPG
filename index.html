@@ -4324,7 +4324,7 @@ const MIMG=k=>GIMG('assets/fx/'+k+'.png');
 function mDraw(x,k,cx,by,w,a,anchorY=1){const im=MIMG(k);if(!im.complete||!im.naturalWidth)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=Math.max(0,Math.min(1,a));x.imageSmoothingEnabled=false;x.drawImage(im,cx-w/2,by-h*anchorY,w,h);x.restore()}
 const EXSEQ=['met/imp0','met/imp1','met/ex2','met/ex3','met/ex4','met/ex5','met/ex6','met/ex7','met/ex0','met/ex1','met/ex8'];
 setTimeout(()=>{['lotus',...EXSEQ,'met/sp0','met/cr4','fire/ring','fire/f1','fire/f2','fire/f3','fire/f6',...[1,2,3,4,5].map(n=>'met/fall'+n)].forEach(k=>MIMG(k))},300);
-function drgFx(x,cv){if(!D||!D.drg)return;const g=D.drg,now=performance.now(),e=now-g.at,DUR=DRG_IMP+60+42*LOTUS_F+450;if(e>DUR){D.drg=null;return}
+function drgFx(x,cv){if(!D||!D.drg)return;const g=D.drg,now=performance.now(),e=now-g.at,DUR=DRG_IMP+60+42*LOTUS_F+1500;if(e>DUR){D.drg=null;return}
  if(!g.sh){g.sh=1;for(const p of (D.pops||[]))if(p.at<=now&&now-p.at<400&&p.c!=='skill')p.at=g.at+DRG_IMP}
  const M=x.getTransform(),W=cv.width,H=cv.height,fade=e<250?e/250:e>DUR-500?(DUR-e)/500:1,T=32;
  if(!g.st){const iv=M.inverse(),p=iv.transformPoint(new DOMPoint(W*.8,H*.1));g.st={x:p.x,y:p.y}}
@@ -4349,6 +4349,9 @@ function drgFx(x,cv){if(!D||!D.drg)return;const g=D.drg,now=performance.now(),e=
   const n=Math.floor((k-60)/LOTUS_F);if(n>=0&&n<42){const im=MIMG('lotus');if(im.complete&&im.naturalWidth){const cw=220,ch=190,w=T*5.4,h=w*ch/cw,sx=(n%7)*cw,sy=Math.floor(n/7)*ch,dx=tx-w/2,dy=ty+T*.75-h;
    x.save();x.imageSmoothingEnabled=true;x.globalAlpha=fade;x.drawImage(im,sx,sy,cw,ch,dx,dy,w,h);
    if(n>3&&n<34){x.globalCompositeOperation='lighter';x.globalAlpha=fade*.28;x.drawImage(im,sx,sy,cw,ch,dx,dy,w,h)}x.restore()}}}
+ // 5) 마무리: 붉은 꽃잎 폭발 (도야 전용 이펙트)
+ {const t0=DRG_IMP+60+30*LOTUS_F,k=(e-t0)/1500;if(k>=0&&k<1){const im=GIMG('assets/fx/doya_bloom.png?v=1');if(im.complete&&im.naturalWidth){const gr=k<.25?1-Math.pow(1-k/.25,3):1,a=k<.12?k/.12:k>.7?1-(k-.7)/.3:1,w=T*6.2*(.55+.45*gr)*(1+.04*Math.sin(now/90)),h=w*im.naturalHeight/im.naturalWidth;
+  x.save();x.imageSmoothingEnabled=true;x.globalAlpha=fade*a;x.drawImage(im,tx-w/2,ty+T*.9-h*.92+(k>.7?-(k-.7)*T*1.2:0),w,h);x.globalCompositeOperation='lighter';x.globalAlpha=fade*a*.12*(1+.5*Math.sin(now/70));x.drawImage(im,tx-w/2,ty+T*.9-h*.92,w,h);x.restore();if(k<.03)uShake(4)}}}
  x.restore();
  x.save();x.setTransform(1,0,0,1,0,0);if(e>=DRG_IMP&&e<DRG_IMP+200){x.globalAlpha=(1-(e-DRG_IMP)/200)*.28;x.fillStyle='#ffb060';x.fillRect(0,0,W,H)}
  if(e>200){const k=Math.min(1,(e-200)/300);x.globalAlpha=fade*k;x.textAlign='center';const s=Math.min(W,H)/700;x.font=`900 ${Math.round(40*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.lineWidth=7*s;x.strokeStyle='#3a0400';x.strokeText('홍련 운석',W/2,H*.14);const tg=x.createLinearGradient(0,H*.14-40*s,0,H*.14);tg.addColorStop(0,'#ffe0a0');tg.addColorStop(1,'#ff4a20');x.fillStyle=tg;x.fillText('홍련 운석',W/2,H*.14)}
