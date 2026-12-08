@@ -4057,13 +4057,13 @@ function ufxCut(x,W,H,F,e,uid){if(e>UCUT)return;const s=Math.min(W,H)/700,inn=uE
  x.strokeStyle='#ffffff';for(let i=0;i<22;i++){const yy=cy-bh*.45+((i*37)%100)/100*bh*.9,len=W*(.08+((i*13)%7)/30),xx=W-((e*1.8*(1+(i%5)/4)+i*173)%(W*1.4));x.globalAlpha=(1-out)*.35;x.lineWidth=(1+(i%3))*s;x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+len,yy-len*.08);x.stroke()}
  x.restore();
  // 큰 일러스트(획득 이미지)에서 상반신을 떼어 띠 안에 표시
- const big=ACQIMG[F.who]?GIMG('assets/acq/'+F.who+'.jpg'):null;
+ const big=null; // 투명 배경 큰 일러스트(_full.png) 사용
  if(big&&big.complete&&big.naturalWidth){const IW=big.naturalWidth,IH=big.naturalHeight,sx=IW*.04,sy=IH*.12,sw=IW*.58,sh=IH*.52,bw=W*.62,bx=W*.38+(1-inn)*W*.6-out*W*.15+e*.015*s,top=cy-bh/2-H*.10,bot=cy+bh/2+H*.10,dh=bot-top,dw=dh*sw/sh;
   x.save();x.globalAlpha=1-out;x.beginPath();x.moveTo(bx,top+H*.035);x.lineTo(W*1.3,top-H*.02);x.lineTo(W*1.3,bot-H*.02);x.lineTo(bx-W*.06,bot+H*.035);x.closePath();x.clip();
   x.imageSmoothingEnabled=true;const ix=bx-W*.06+(bw+W*.06-dw)/2;x.drawImage(big,sx,sy,sw,sh,ix,top-H*.02,dw,dh+H*.06);
   const fg=x.createLinearGradient(bx-W*.06,0,bx+W*.12,0);fg.addColorStop(0,F.col+'ff');fg.addColorStop(1,F.col+'00');x.fillStyle=fg;x.globalAlpha=(1-out)*.55;x.fillRect(bx-W*.08,top-H*.05,W*.22,dh+H*.12);x.restore();
   x.save();x.globalAlpha=1-out;x.strokeStyle=F.col;x.lineWidth=4*s;x.beginPath();x.moveTo(bx,top+H*.035);x.lineTo(bx-W*.06,bot+H*.035);x.stroke();x.strokeStyle='#fff';x.lineWidth=1.5*s;x.stroke();x.restore()}
- else{const im=GIMG('assets/u/'+F.who+'_full.png'+(FV[F.who]||''));if(im.complete&&im.naturalWidth){const h=H*.74,w=h*im.naturalWidth/im.naturalHeight,px=W*.66+(1-inn)*W*.5-out*W*.15+e*.02*s,py=cy+bh/2+H*.05-h;
+ else{const im=GIMG('assets/u/'+F.who+'_full.png'+(FV[F.who]||''));if(im.complete&&im.naturalWidth){const h=H*.86,w=h*im.naturalWidth/im.naturalHeight,px=W*.68+(1-inn)*W*.5-out*W*.15+e*.02*s,py=cy+bh/2+H*.05-h;
   x.save();x.globalAlpha=(1-out)*.5;x.filter='brightness(0) blur(2px)';x.drawImage(im,px-w/2+10*s,py+8*s,w,h);x.restore();
   x.save();x.globalAlpha=1-out;x.imageSmoothingEnabled=true;x.drawImage(im,px-w/2,py,w,h);x.restore()}}
  // 이름
