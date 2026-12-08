@@ -3713,7 +3713,7 @@ function harpMake(u,gal){const seg=[],rnd=Math.random;
  const stars=Array.from({length:140},()=>({x:rnd(),y:rnd(),r:rnd()*1.6+.4,p:rnd()*6,b:rnd()<.12}));
  const notes=Array.from({length:10},(_,i)=>({x:(rnd()-.5)*.7,d:400+i*120+rnd()*200,c:['♪','♫','♬'][i%3]}));
  return{gal,at:performance.now(),uid:u.id,seg,stars:gal?stars.concat(Array.from({length:120},()=>({x:rnd(),y:rnd(),r:rnd()*1.4+.3,p:rnd()*6,b:rnd()<.08}))):stars,notes,top:-.24}}
-function harpFx(x,cv){if(!D||!D.hfx)return;const f=D.hfx,now=performance.now(),e=now-f.at,DUR=2600;if(e>DUR){D.hfx=null;return}
+function harpFx(x,cv){if(!D||!D.hfx)return;const f=D.hfx,now=performance.now(),e=now-f.at,DUR=(()=>{const z=D.units.find(q=>q.id===f.uid);return z&&CIRC[z.m&&z.m.uq]?3600:2600})();if(e>DUR){D.hfx=null;return}
  const u=D.units.find(z=>z.id===f.uid);if(!u)return;if(CIRC[u.m&&u.m.uq]){circOnly(x,u,e,DUR);return}
  const W=cv.width,H=cv.height,S=Math.min(W,H)*1.15,p={x:W/2,y:H*.86},fade=e<250?e/250:e>DUR-500?(DUR-e)/500:1;
  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade;
@@ -3764,7 +3764,7 @@ function holyCircle(x,M,u,e,fade,big){const im=GIMG('assets/fx/holy_circle.png')
  // 별빛 폭발: 시전자 위로 곧게 선 큰 별
  if(e>=380&&e<1000){const k=(e-380)/620,n=5+Math.min(2,Math.floor(k*3));const w=D_*(.5+.4*k);x.save();x.translate(cx,cy-T*1.2);x.globalAlpha=fade*(1-Math.max(0,k-.6)/.4);x.drawImage(im,n*256,0,256,256,-w/2,-w/2,w,w);x.globalCompositeOperation='lighter';x.globalAlpha*=.6;x.drawImage(im,n*256,0,256,256,-w/2,-w/2,w,w);x.restore()}
  x.restore()}
-function genFx(x,cv){if(!D||!D.gfx)return;const f=D.gfx,now=performance.now(),e=now-f.at,DUR=2500;if(e>DUR){D.gfx=null;return}
+function genFx(x,cv){if(!D||!D.gfx)return;const f=D.gfx,now=performance.now(),e=now-f.at,DUR=(()=>{const z=D.units.find(q=>q.id===f.uid);return z&&CIRC[z.m&&z.m.uq]?3600:2500})();if(e>DUR){D.gfx=null;return}
  const u=D.units.find(z=>z.id===f.uid),M=x.getTransform(),W=cv.width,H=cv.height,sc=M.a,fade=e<200?e/200:e>DUR-450?(DUR-e)/450:1;
  if(u&&CIRC[u.m&&u.m.uq]){circOnly(x,u,e,DUR);return}
  const scr=(wx,wy)=>M.transformPoint(new DOMPoint(wx*32+16,wy*32+24));
@@ -4256,7 +4256,7 @@ function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performan
  x.save();x.setTransform(M);
  const u=D.units.find(z=>z.id===g.uid&&z.on);
  const drawMe=a=>{if(u){x.globalAlpha=a;drawUnit(x,u,T);x.globalAlpha=1}};
- if(t>=0){ultCirc(x,u,t,e,F.dur,T,ux,uy);if(CIRK[g.k]);else
+ if(t>=0){ultCirc(x,u,t,e,F.dur,T,ux,uy,g.tx<g.ux);if(CIRK[g.k]);else
  if(g.k==='broadside'){pirateUlt(x,g,F,t,fade,T,ux,uy,'cast');pirateUlt(x,g,F,t,fade,T,ux,uy,'lock');pirateUlt(x,g,F,t,fade,T,ux,uy,'boom');ultMove(x,u,g,F,t,T);pirateUlt(x,g,F,t,fade,T,ux,uy,'fall')}else if(g.k==='encorest'){stageUlt(x,g,F,t,fade,T,ux,uy,'stage');stageUlt(x,g,F,t,fade,T,ux,uy,'hit');D.units.filter(z=>z.side==='a'&&z.on&&z.hp>0&&z.id!==g.uid&&(g.allies||[]).some(([ax,ay])=>ax===z.x&&ay===z.y)).sort((p,q)=>p.y-q.y).forEach(z=>drawUnit(x,z,T));stageUlt(x,g,F,t,fade,T,ux,uy,'buff');stageUlt(x,g,F,t,fade,T,ux,uy,'fw');ultMove(x,u,g,F,t,T);stageUlt(x,g,F,t,fade,T,ux,uy,'banner')}else if(SHEETU[g.k]){if(!F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy);ultMove(x,u,g,F,t,T);if(F.ally)sheetUlt(x,g,F,t,fade,T,ux,uy)}else if(F.gen){const RING={};if(RING[g.k]){const im=GIMG('assets/fx/'+RING[g.k]+'.png?v=1');if(im.complete&&im.naturalWidth){const gr=Math.min(1,t/450),a=fade*(t>2200?Math.max(0,1-(t-2200)/400):1),w=T*5.2*(.5+.5*(1-Math.pow(1-gr,3))),h=w*im.naturalHeight/im.naturalWidth;x.save();x.imageSmoothingEnabled=true;x.globalAlpha=a;x.drawImage(im,ux-w/2,uy+8-h*(g.k==='spadeace'?.5:.85),w,h);x.globalCompositeOperation='lighter';x.globalAlpha=a*.2*(1+Math.sin(t/90));x.drawImage(im,ux-w/2,uy+8-h*(g.k==='spadeace'?.5:.85),w,h);x.restore();(g.foes||[]).forEach(([px,py],j)=>{const k=(t-900-j*80)/700;if(k<0||k>1.2)return;const w2=T*2.4*(.6+.4*Math.min(1,k*3)),h2=w2*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=fade*(k>1?1-(k-1)/.2:1);x.drawImage(im,px*T+16-w2/2,py*T+30-h2*(g.k==='spadeace'?.5:.85),w2,h2);x.restore();if(k<.05)uShake(2)})}}genUlt(x,g,F,t,fade,T,ux,uy,tx,ty)}else if(g.k==='pompom'){
   glow(x,ux,uy-T*.6,T*2.6,'rgba(255,150,210,A)',fade*.6);
   uPose(x,'cutie_c',ux,uy+3-Math.abs(Math.sin(t/140))*3,.95,fade);
@@ -4330,10 +4330,12 @@ function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performan
 
  if(!F.nocut)ufxCut(x,W,H,F,e,g.uid);x.restore()}
 const CIRK={hwaryeon:1,samdo:1,ishtar:1,vow:1,kafheal:1,heartshot:1,shadowmark:1,goldmelody:1,spadeace:1,icefort:1};
+for(const k in CIRK){const F=UFX[k];if(F)F.dur=(F.nocut?0:UCUT)+3600}
 const CIRC={"ber":[207,192,16,0.877,0.995],"bluff":[266,164,16,0.818,0.989],"noel":[232,179,16,0.852,0.996],"chunsik":[255,169,16,0.83,0.988],"seokju":[213,199,16,0.878,0.995],"gungsung":[258,168,16,0.828,0.981],"mudi":[268,166,16,0.822,0.966],"assn":[255,159,16,0.823,0.969],"jeogyeok":[211,202,16,0.882,0.986],"kafne":[260,160,16,0.816,0.992],"kokyo":[232,160,16,0.835,0.996],"tissue":[256,153,16,0.812,0.988],"doya":[258,187,16,0.843,0.996],"kokyo_dome":[269,179,16,0.818,0.829]};
-function ultCirc(x,u,t,e,dur,T,ux,uy){const k=u&&u.m&&u.m.uq,c=k&&CIRC[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'.png?v=2');if(!im.complete||!im.naturalWidth)return;const [fw,fh,n,cy,cf]=c;
- const a=Math.min(1,t/250)*Math.min(1,Math.max(0,(dur-e)/450)),fi=Math.floor(t/75)%n,dw=T*5/cf,dh=dw*fh/fw,sw=im.naturalWidth/n;
- x.save();x.imageSmoothingEnabled=true;x.globalAlpha=a;x.drawImage(im,fi*sw,0,sw,im.naturalHeight,ux-dw/2,uy+4-dh*cy,dw,dh);x.restore()}
+const CFLIP={gungsung:1};
+function ultCirc(x,u,t,e,dur,T,ux,uy,fl){const k=u&&u.m&&u.m.uq,c=k&&CIRC[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'.png?v=2');if(!im.complete||!im.naturalWidth)return;const [fw,fh,n,cy,cf]=c;
+ const a=Math.min(1,t/250)*Math.min(1,Math.max(0,(dur-e)/450)),span=dur-(e-t),fi=Math.min(n-1,Math.max(0,Math.floor(t/Math.max(90,(span-520)/n)))),dw=T*5/cf,dh=dw*fh/fw,sw=im.naturalWidth/n;
+ x.save();x.imageSmoothingEnabled=true;x.globalAlpha=a;x.translate(ux,uy+4);if(!!CFLIP[k]!==!!fl)x.scale(-1,1);x.drawImage(im,fi*sw,0,sw,im.naturalHeight,-dw/2,-dh*cy,dw,dh);x.restore()}
 function circOnly(x,u,e,DUR){if(!u)return;const M=x.getTransform(),W=x.canvas.width,H=x.canvas.height,fade=e<200?e/200:e>DUR-450?Math.max(0,(DUR-e)/450):1;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*.66;x.fillStyle='#090712';x.fillRect(0,0,W,H);x.restore();x.save();x.setTransform(M);const [vx,vy]=vpos(u);ultCirc(x,u,e,e,DUR,32,vx*32+16,vy*32+28);drawUnit(x,u,32);x.restore()}
 /* 코쿄 보호막: 아군 몸에 방패 돔(png 시트) — 0~7 생성, 8~11 유지 반복 */
 function domeDraw(x,u,cx,fy,T){const im=GIMG('assets/fx/circ/kokyo_dome.png?v=2');if(!im.complete||!im.naturalWidth)return;const [fw,fh,n,cy,cf]=CIRC.kokyo_dome,sw=im.naturalWidth/n,el=Math.max(0,performance.now()-(u.st.shield.at||0)),fi=el<720?Math.floor(el/90):8+Math.floor((el-720)/140)%4,dw=T*1.7/cf,dh=dw*fh/fw;
