@@ -504,7 +504,11 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .u2act .asm{width:calc(var(--u)*5.2);height:calc(var(--u)*5.7);background:0 0/100% 100%}
 .u2act .aw{right:calc(var(--u)*24.5);bottom:calc(var(--u)*2.2);background-image:url(assets/ui2/b_wait.png)}.u2act .aw:active{background-image:url(assets/ui2/b_wait_on.png)}
 .u2act .as{right:calc(var(--u)*24.5);bottom:calc(var(--u)*8.6);background-image:url(assets/ui2/b_swap.png)}.u2act .as:active{background-image:url(assets/ui2/b_swap_on.png)}
-.u2act .u2slot{width:calc(var(--u)*5.6)!important;height:calc(var(--u)*5.6)!important;border-radius:50%}
+.u2act .u2slot{width:calc(var(--u)*5.8)!important;height:calc(var(--u)*5.8)!important;border-radius:50%;background:radial-gradient(circle at 50% 35%,#8a4aa8,#4a2260 70%)!important;box-shadow:0 0 0 calc(var(--u)*.28) #e9b866,0 0 0 calc(var(--u)*.45) #6a3a20,0 calc(var(--u)*.3) calc(var(--u)*.6) #0008;filter:none}
+.u2act .u2slot .ii.sk{width:80%!important;height:80%!important;clip-path:circle(46% at 50% 50%);image-rendering:auto}
+.u2act .u2slot.rdy{box-shadow:0 0 0 calc(var(--u)*.28) #ffe08a,0 0 0 calc(var(--u)*.45) #6a3a20,0 0 calc(var(--u)*1.4) #ff8ad0}
+.u2act .u2slot .ring{inset:4%}
+.u2act .u2slot .no{bottom:calc(var(--u)*-.9)}
 .u2act .u2slot:nth-of-type(1){right:calc(var(--u)*14.6);bottom:calc(var(--u)*2.6)}
 .u2act .u2slot:nth-of-type(2){right:calc(var(--u)*13.6);bottom:calc(var(--u)*9.4)}
 .u2act .u2slot:nth-of-type(3){right:calc(var(--u)*9.2);bottom:calc(var(--u)*14.6)}
@@ -2489,7 +2493,7 @@ const ease=t=>t<0?0:t>1?1:t;
 function vpos(o){const t=ease((performance.now()-(o.at||0))/STEP);return o.ax==null?[o.x,o.y]:[o.ax+(o.x-o.ax)*t,o.ay+(o.y-o.ay)*t]}
 function ppos(){return vpos({x:D.px,y:D.py,ax:D.pax,ay:D.pay,at:D.pat})}
 const pMoving=()=>D&&performance.now()-(D.pat||0)<STEP;
-const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1+(D.mart?4:0),.42)]};
+const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,.42)]};
 function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||!D)return;DRAF=requestAnimationFrame(f);
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
  draw()};DRAF=requestAnimationFrame(f)}
@@ -2598,7 +2602,7 @@ function buildGround(){
  D.gc=cv;
 }
 function drawForest(x,T,cx,cy,bob){
- x.fillStyle='#0b120a';x.fillRect(cx*T,cy*T,VW*32,VH*32);if(D.mart){const im=GIMG(MFLR()),m_=MG();x.imageSmoothingEnabled=false;if(im.complete&&im.naturalWidth)x.drawImage(im,3*T,3*T,m_.W*T,m_.H*T);else im.onload=()=>{if(SCREEN==='dungeon')draw()};if(D.floor===1&&!DT()){const ex=(3+17.5)*T,ey=(3+16.55)*T,fs=Math.round(T*.42);x.save();x.font=`bold ${fs}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.textBaseline='middle';const w=x.measureText('입구').width+fs*1.1;x.fillStyle='rgba(60,20,70,.88)';x.beginPath();x.roundRect(ex-w/2,ey-fs*.75,w,fs*1.5,fs*.75);x.fill();x.lineWidth=Math.max(2,T*.05);x.strokeStyle='#ffd8f4';x.stroke();x.fillStyle='#fff';x.fillText('입구',ex,ey+1);x.restore()}}else{if(!D.gc)buildGround();x.imageSmoothingEnabled=false;{const sw=Math.min(VW*32,D.W*32-cx*T),sh=Math.min(VH*32,D.H*32-cy*T);x.drawImage(D.gc,cx*T*2,cy*T*2,sw*2,sh*2,cx*T,cy*T,sw,sh)}}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.fillStyle='#0b120a';x.fillRect(cx*T,cy*T,VW*32,VH*32);if(D.mart){const im=GIMG(MFLR()),m_=MG();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(im.complete&&im.naturalWidth)x.drawImage(im,3*T,3*T,m_.W*T,m_.H*T);else im.onload=()=>{if(SCREEN==='dungeon')draw()};if(D.floor===1&&!DT()){const ex=(3+17.5)*T,ey=(3+16.55)*T,fs=Math.round(T*.42);x.save();x.font=`bold ${fs}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.textBaseline='middle';const w=x.measureText('입구').width+fs*1.1;x.fillStyle='rgba(60,20,70,.88)';x.beginPath();x.roundRect(ex-w/2,ey-fs*.75,w,fs*1.5,fs*.75);x.fill();x.lineWidth=Math.max(2,T*.05);x.strokeStyle='#ffd8f4';x.stroke();x.fillStyle='#fff';x.fillText('입구',ex,ey+1);x.restore()}}else{if(!D.gc)buildGround();x.imageSmoothingEnabled=false;{const sw=Math.min(VW*32,D.W*32-cx*T),sh=Math.min(VH*32,D.H*32-cy*T);x.drawImage(D.gc,cx*T*2,cy*T*2,sw*2,sh*2,cx*T,cy*T,sw,sh)}}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
  const x0=Math.max(0,Math.floor(cx)-1),x1=Math.min(D.W,Math.ceil(cx)+VW+1),y0=Math.max(0,Math.floor(cy)-1),y1=Math.min(D.H,Math.ceil(cy)+VH+3);
  const sn=(X,y)=>D.seen.has(X+','+y),img=(n,cxp,by,w)=>{const im=FIMG(n);if(!im.complete||!im.naturalWidth)return;const h=w*im.naturalHeight/im.naturalWidth;x.drawImage(im,cxp-w/2,by-h,w,h)};
  for(let y=y0;y<y1;y++)for(let X=x0;X<x1;X++){if(!sn(X,y))continue;const d=D.deco[X+','+y],v=D.g[y][X];
