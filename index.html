@@ -2877,9 +2877,12 @@ function pAct(fn){
  if(D)traitHint();
  turnEnd();
 }
+/* 모서리 미끄러짐: 막힌 방향이면 1~2칸 옆이 뚫린 쪽으로 비켜 지나감 */
+function slideDir(L,dx,dy){const ok=(x,y)=>{const o=occAt(x,y);return dWalk(x,y)&&!(o&&o.side==='e')};const P=dx?[[0,1],[0,-1]]:[[1,0],[-1,0]];
+ for(const r of [1,2])for(const [px,py] of P){let fine=true;for(let i=1;i<=r;i++)if(!ok(L.x+px*i,L.y+py*i)){fine=false;break}if(fine&&ok(L.x+px*r+dx,L.y+py*r+dy))return[px,py]}return null}
 function move(dx,dy){
  if(!D||!D.lead||D.busy||D.dlgLock||$('#dlg'))return;const L=D.lead,f=D4.findIndex(o=>o[0]===dx&&o[1]===dy);L.face=f;
- const nx=L.x+dx,ny=L.y+dy;if(!dWalk(nx,ny)){D.bump={x:nx,y:ny,at:performance.now()};lunge(L,f<0?L.face:f);SFX.play('miss');for(const k in HELD)delete HELD[k];draw();return}
+ const nx=L.x+dx,ny=L.y+dy;if(!dWalk(nx,ny)){const sl=slideDir(L,dx,dy);if(sl)return move(sl[0],sl[1]);D.bump={x:nx,y:ny,at:performance.now()};lunge(L,f<0?L.face:f);SFX.play('miss');for(const k in HELD)delete HELD[k];draw();return}
  const o=occAt(nx,ny);if(o&&o.side==='e')return pAct(()=>{basicHit(L,o)}); // 적에게 부딪히면 공격
  pAct(()=>{
   const ox=L.x,oy=L.y;
