@@ -3997,7 +3997,7 @@ const BGM=(()=>{let cur=null,step=0,nextT=0,timer=0,bus=null;
  function hat(ac,t,v){const n=Math.floor(ac.sampleRate*.04),b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='highpass';f.frequency.value=6000;g.gain.value=v;s.connect(f);f.connect(g);g.connect(bus);s.start(t)}
  function kick(ac,t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.2)}
  function tick(){const C=SFX.audio();if(!C)return;const ac=C.ac;if(!bus){bus=ac.createGain();bus.connect(C.master)}bus.gain.value=.9*(S&&S.opt&&S.opt.bgmv!=null?S.opt.bgmv:1);
-  if(!on()){cur=null;return}const sc_=scene();if(sc_!==cur){cur=sc_;step=0;nextT=ac.currentTime+.1}
+  if(!on()){cur=null;return}const sc_=window.__bgmForce!==undefined?window.__bgmForce:scene();if(!sc_||!SONG[sc_]){cur=null;return}if(sc_!==cur){cur=sc_;step=0;nextT=ac.currentTime+.1}
   const s=SONG[cur],dt=60/s.bpm/2;
   while(nextT<ac.currentTime+.25){const bar=Math.floor(step/8)%s.prog.length,i=step%8,deg=s.prog[bar],chord=[0,2,4].map(k=>s.sc[(deg+k)%7]+12*Math.floor((deg+k)/7));
    const deg2=s.arp[i],n=s.root+s.sc[(deg+deg2)%7]+12*Math.floor((deg+deg2)/7)+12;
