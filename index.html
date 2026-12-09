@@ -490,7 +490,36 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .u2pad .pz::after{display:none}.u2pad .pz img{width:70%;height:70%}
 .dgn .tacb{z-index:3}
 .dgn .tsum{left:50%!important;transform:translateX(-50%);bottom:calc(var(--u)*14)!important;top:auto!important}
-</style><style>.townw .hudv,.townw .gearb,.townw .t2nm,.townw .vpad,.townw .ghint{zoom:var(--tz,1)}.townw .vpad button{background:url(assets/ui2/slot.png) 0 0/100% 100%;color:#f3d3ff;text-shadow:0 2px 0 #6a3a88;border:0}.townw .vpad button[data-act=vz]{background-image:url(assets/ui2/slot_sel.png);background-size:116% 116%;background-position:50%}</style><script>(function(){const f=()=>document.documentElement.style.setProperty('--tz',Math.max(.75,Math.min(1.8,innerHeight/720)).toFixed(3));f();addEventListener('resize',f)})()</script></head><body>
+</style><style>.townw .hudv,.townw .gearb,.townw .t2nm,.townw .vpad,.townw .ghint{zoom:var(--tz,1)}.townw .vpad button{background:url(assets/ui2/slot.png) 0 0/100% 100%;color:#f3d3ff;text-shadow:0 2px 0 #6a3a88;border:0}.townw .vpad button[data-act=vz]{background-image:url(assets/ui2/slot_sel.png);background-size:116% 116%;background-position:50%}
+.dgn .u2pad{display:none!important}
+.dlead{left:50%!important;transform:translateX(-50%)!important;width:calc(var(--u)*40)!important;height:calc(var(--u)*11.4)!important;grid-template-columns:calc(var(--u)*5.6) 1fr!important}
+.dlead .lrow{gap:calc(var(--u)*.5)!important}.dlead .u2slot{width:calc(var(--u)*4)!important;height:calc(var(--u)*4)!important}.dlead{height:calc(var(--u)*12.2)!important;gap:calc(var(--u)*.3) calc(var(--u)*1)!important}.dlead .lf{width:calc(var(--u)*5)!important;height:calc(var(--u)*5)!important}.dlead .li .u2bar{height:calc(var(--u)*1.35)!important}.dlead .lrow .u2btn{height:calc(var(--u)*2.6)!important;width:calc(var(--u)*8)!important}.dlead .lrow .u2btn{margin-left:auto}
+.dlogw{left:50%!important;transform:translateX(-50%);top:calc(var(--u)*.9)!important;bottom:auto!important;width:calc(var(--u)*34)!important;height:calc(var(--u)*7.4)!important;opacity:.92;padding-top:calc(var(--u)*.7)!important}
+.dlogw .u2h{display:none}
+.dlogw .dlog{font-size:calc(var(--u)*.85)!important}
+.u2act{right:0;bottom:0;width:calc(var(--u)*30);height:calc(var(--u)*22);pointer-events:none}
+.u2act>*{pointer-events:auto;position:absolute!important}
+.u2act .abig{right:calc(var(--u)*2.6);bottom:calc(var(--u)*2.4);width:calc(var(--u)*11);height:calc(var(--u)*11.9);background:url(assets/ui2/b_atk.png) 0 0/100% 100%}
+.u2act .abig:active{background-image:url(assets/ui2/b_atk_on.png)}
+.u2act .asm{width:calc(var(--u)*5.2);height:calc(var(--u)*5.7);background:0 0/100% 100%}
+.u2act .aw{right:calc(var(--u)*24.5);bottom:calc(var(--u)*2.2);background-image:url(assets/ui2/b_wait.png)}.u2act .aw:active{background-image:url(assets/ui2/b_wait_on.png)}
+.u2act .as{right:calc(var(--u)*24.5);bottom:calc(var(--u)*8.6);background-image:url(assets/ui2/b_swap.png)}.u2act .as:active{background-image:url(assets/ui2/b_swap_on.png)}
+.u2act .u2slot{width:calc(var(--u)*5.6)!important;height:calc(var(--u)*5.6)!important;border-radius:50%}
+.u2act .u2slot:nth-of-type(1){right:calc(var(--u)*14.6);bottom:calc(var(--u)*2.6)}
+.u2act .u2slot:nth-of-type(2){right:calc(var(--u)*13.6);bottom:calc(var(--u)*9.4)}
+.u2act .u2slot:nth-of-type(3){right:calc(var(--u)*9.2);bottom:calc(var(--u)*14.6)}
+.u2act .u2slot:nth-of-type(4){right:calc(var(--u)*2.6);bottom:calc(var(--u)*15.6)}
+/* 조이스틱 */
+#joy{position:fixed;left:calc(var(--u)*2.2);bottom:calc(var(--u)*2.2);width:calc(var(--u)*15);height:calc(var(--u)*15);z-index:40;touch-action:none;display:none;background:url(assets/ui2/js_base.png) 0 0/100% 100%;opacity:.92}
+#joy.on{background-image:url(assets/ui2/js_base_on.png);background-size:104% 108%;background-position:50% 50%;opacity:1}
+#joy i{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;background:url(assets/ui2/js_knob.png) 0 0/100% 100%;pointer-events:none;transition:transform .08s}
+#joy.on i{background-image:url(assets/ui2/js_knob_on.png);transition:none}
+body.joyv #joy{display:block}
+body.joyv .townw .vpad{display:none!important}
+#joyt{position:fixed;right:calc(var(--u)*3);bottom:calc(var(--u)*3);width:calc(var(--u)*7.5);height:calc(var(--u)*8.2);z-index:40;display:none;background:url(assets/ui2/b_talk.png) 0 0/100% 100%;border:0;padding:0;min-height:0}
+#joyt:active{background-image:url(assets/ui2/b_talk_on.png)}
+body.joyt #joyt{display:block}
+</style><script>(function(){const f=()=>document.documentElement.style.setProperty('--tz',Math.max(.75,Math.min(1.8,innerHeight/720)).toFixed(3));f();addEventListener('resize',f)})()</script></head><body>
 <header id="top"></header><main id="main"></main><div id="battle" hidden></div><div id="modal" hidden></div><div id="toast"></div>
 <script>
 {
@@ -1839,7 +1868,7 @@ function rTown2(){t2Preload();if(S.pickHero)setTimeout(heroPick,50);const [VW,VH
  cv.addEventListener('mousemove',e=>{const [,,o]=hit(e);cv.style.cursor=o?'pointer':'default';cv.title=o?o.n:''});
  cancelAnimationFrame(TA);T2.lastT=performance.now();const loop=t=>{if(SCREEN!=='village'||!$('#town2'))return;TA=requestAnimationFrame(loop);t2Tick(t);t2Draw(t)};TA=requestAnimationFrame(loop)}
 function t2Tick(t){const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
- let ax=(TKEY.r?1:0)-(TKEY.l?1:0),ay=(TKEY.d?1:0)-(TKEY.u?1:0);
+ let ax=(TKEY.r?1:0)-(TKEY.l?1:0),ay=(TKEY.d?1:0)-(TKEY.u?1:0);if(JOY.on&&Math.hypot(JOY.x,JOY.y)>.2){ax=JOY.x;ay=JOY.y}
  if(ax||ay)T2.goal=null;else if(T2.goal){const dx=T2.goal.x-T2.x,dy=T2.goal.y-T2.y,d=Math.hypot(dx*1.33,dy);if(d<.012){const o=T2.goal.o;T2.goal=null;if(o)t2Open(o)}else{ax=dx*1.33/d;ay=dy/d}}
  T2.mv=!!(ax||ay);if(!T2.mv)return;const l=Math.hypot(ax,ay)||1,sp=.22*dt*(T2P[T2.pan].cs?T2P[T2.pan].cs/.1:1),dx_=ax/l*sp/1.33,dy_=ay/l*sp,P0=T2P[T2.pan];if(P0.mask){if(t2Walk(P0,T2.x+dx_,T2.y+dy_)){T2.x+=dx_;T2.y+=dy_}else if(dx_&&t2Walk(P0,T2.x+dx_,T2.y))T2.x+=dx_;else if(dy_&&t2Walk(P0,T2.x,T2.y+dy_))T2.y+=dy_;else if(T2.goal)T2.goal=null}else{T2.x+=dx_;T2.y+=dy_}
  if(Math.abs(ax)>Math.abs(ay))T2.face=ax>0?1:3;else T2.face=ay>0?2:0;
@@ -2464,7 +2493,7 @@ function DSC(){if(D&&D.mart)return martPx()/32;return Math.min(6,Math.max(2.5,Ma
 function dView(){if(D&&D.mart){const dpr=window.devicePixelRatio||1,P=martPx();VW=Math.ceil(innerWidth*dpr/P)+1;VH=Math.ceil(innerHeight*dpr/P)+1;return}const ar=innerWidth/Math.max(300,innerHeight);VH=15;VW=Math.max(13,Math.min(D?D.W:40,Math.round(15*ar)))}
 function rDungeon(){dLoop();
  if(!$('#map')){dView();$('#main').innerHTML=`<section class="gin dgn"><canvas id="map" width="${Math.round(VW*32*DSC())}" height="${Math.round(VH*32*DSC())}" ${D&&D.mart?`style="width:${VW*32*DSC()/(window.devicePixelRatio||1)}px;height:${VH*32*DSC()/(window.devicePixelRatio||1)}px;max-width:none;object-fit:none;flex:none"`:''} role="img" aria-label="던전 지도"></canvas><div id="hud" class="dhud"></div>
- <div class="vpad dpad"><span></span><button data-act="mv" data-v="u" aria-label="위">▲</button><span></span><button data-act="mv" data-v="l" aria-label="왼쪽">◀</button><button data-act="dat" aria-label="공격">Z</button><button data-act="mv" data-v="r" aria-label="오른쪽">▶</button><span></span><button data-act="mv" data-v="d" aria-label="아래">▼</button><span></span></div><div class="u2 u2pad"><span></span><button class="pu" data-act="mv" data-v="u" aria-label="위"></button><span></span><button class="pl" data-act="mv" data-v="l" aria-label="왼쪽"></button><button class="pz" data-act="dat" aria-label="공격"><img src="assets/ui2/ic_atk.png" alt=""></button><button class="pr" data-act="mv" data-v="r" aria-label="오른쪽"></button><span></span><button class="pd" data-act="mv" data-v="d" aria-label="아래"></button><span></span></div></section>`}
+ <div class="vpad dpad"><span></span><button data-act="mv" data-v="u" aria-label="위">▲</button><span></span><button data-act="mv" data-v="l" aria-label="왼쪽">◀</button><button data-act="dat" aria-label="공격">Z</button><button data-act="mv" data-v="r" aria-label="오른쪽">▶</button><span></span><button data-act="mv" data-v="d" aria-label="아래">▼</button><span></span></div><div class="u2 u2pad" hidden><span></span><button class="pu" data-act="mv" data-v="u" aria-label="위"></button><span></span><button class="pl" data-act="mv" data-v="l" aria-label="왼쪽"></button><button class="pz" data-act="dat" aria-label="공격"><img src="assets/ui2/ic_atk.png" alt=""></button><button class="pr" data-act="mv" data-v="r" aria-label="오른쪽"></button><span></span><button class="pd" data-act="mv" data-v="d" aria-label="아래"></button><span></span></div></section>`}
  draw();hud();
 }
 function u2face(m){const u=m&&m.uq&&UNIQ[m.uq];return u&&u.face?{u:u.face,c:''}:{u:mercSpr(m).url,c:'spr'}}
@@ -2480,7 +2509,8 @@ function hud(){
    return`<button data-act="ult" data-v="${u.id}" class="u2slot ultb ${full?(pe?'na':'rdy'):''}" style="--g:${gg}%" title="${esc(u.name)}의 궁극기 · ${esc(SK[k].n)}: ${esc(SK[k].d)} · Lv.${sl}${full?(pe?' — 지금은 쓸 수 없어요: '+esc(pe):' — 준비 완료!'):` — 게이지 ${gg}%`}">${full?'':'<span class="ring"></span>'}${II('sk_'+k,'sk')}${u===L?'':`<span class="sf" style="background-image:url('${ff.u}')"></span>`}${full?'':`<span class="pct">${gg}%</span>`}<span class="no">${i+1}</span></button>`}).join('');
   const foods=`<button class="u2slot food" data-act="eat" data-v="p" ${S.food.p?'':'disabled'} title="감자 · 파티 HP 20% 회복">${II('potato')}<span class="cnt">×${S.food.p}</span></button><button class="u2slot food" data-act="eat" data-v="s" ${S.food.s?'':'disabled'} title="고구마 · 파티 HP 35% 회복">${II('sweet')}<span class="cnt">×${S.food.s}</span></button>${Object.keys(POT).filter(k=>S.pots[k]>0).slice(0,2).map(k=>`<button class="u2slot food" data-act="dpot" data-v="${k}" title="${POT[k].n} · ${POT[k].d}">${II('p_'+k)}<span class="cnt">×${S.pots[k]}</span></button>`).join('')}`;
   lead=`<div class="u2 dlead u2fr gem"><div class="lf ${f.c}" style="background-image:url('${f.u}')"></div><div class="li"><div class="ln">${esc(L.name)}<small>Lv.${L.m.lv}</small></div><div class="lj">${uq?esc(uq.title):jb?esc(jb.n):''}</div>${u2bar(L.hp,L.maxhp,'',`${Math.max(0,Math.ceil(L.hp))} / ${L.maxhp}`)}${u2bar(g,100,'ult',`궁극기 ${g}%`)}</div>
-  <div class="lrow">${slots}<span class="u2sep"></span>${foods}</div><div class="u2btns"><button class="u2btn" data-act="dwait" title="Space"><img src="assets/ui2/ic_wait.png" alt="">${aRng(L)>1?'공격·대기':'대기'}</button><button class="u2btn" data-act="dtab" title="Tab"><img src="assets/ui2/ic_swap.png" alt="">교체</button><button class="u2btn pk ${D.px===D.stx&&D.py===D.sty?'on':''}" data-act="ret" title="시작 지점의 푸른 포탈 위에서만"><img src="assets/ui2/ic_portal.png" alt="">귀환</button></div></div>`}
+  <div class="lrow">${foods}<button class="u2btn pk ${D.px===D.stx&&D.py===D.sty?'on':''}" data-act="ret" title="시작 지점의 푸른 포탈 위에서만"><img src="assets/ui2/ic_portal.png" alt="">귀환</button></div></div>
+  <div class="u2 u2act"><button class="abig" data-act="dat" title="공격 (Z)" aria-label="공격"></button>${slots}<button class="asm aw" data-act="dwait" title="${aRng(L)>1?'공격·대기':'대기'} (Space)" aria-label="대기"></button><button class="asm as" data-act="dtab" title="교체 (Tab)" aria-label="교체"></button></div>`}
  const runInfo=[`골드 ${D.runGold}`,`광석 ${D.runOre}`,`열쇠 ${S.keys||0}`,loot?`부산물 ${loot}`:'',D.runHerbs&&(D.runHerbs.r+D.runHerbs.b+D.runHerbs.g)?`약초 ${D.runHerbs.r+D.runHerbs.b+D.runHerbs.g}`:''].filter(Boolean).join(' · ');
  h.innerHTML=`${tacNow()&&L?`<div class="tacb">⚔ 전술 — <b>${esc(L.name)}</b> 차례${D.tq&&D.tq.length?` · 다음: ${D.tq.filter(u=>u.on&&u.hp>0).map(u=>esc(u.name)).join(', ')}`:' · 이 행동 뒤 적 차례'}</div>`:''}
  <div class="u2 pcards">${pm.map(card).join('')}</div>
@@ -3134,6 +3164,19 @@ function drawBfx(x,T){if(!D||!D.bfx2||!D.bfx2.length)return;const now=performanc
   {const k=f.h,m=BFXM[k],im=BFXI(k);if(m&&im.complete&&im.naturalWidth&&hd<380&&t>=(f.sl?60:0)){const [W,H,n]=m,fi=Math.min(n-1,Math.floor(hd/(380/n))),w=T*(e.cr?2.9:2.3),h=w*H/W;x.globalAlpha=hd>300?1-(hd-300)/80:1;x.drawImage(im,fi*W,0,W,H,e.x-w/2,e.y-h*.62,w,h)}}
   if(e.cr&&f.c){const m=BFXM[f.c],im=BFXI(f.c);if(m&&im.complete&&im.naturalWidth&&t<560){const [W,H,n]=m,fi=Math.min(n-1,Math.floor(t/70)),w=T*3.2,h=w*H/W;x.globalAlpha=1;x.drawImage(im,fi*W,0,W,H,e.x-w/2,e.y-h/2,w,h)}}
   x.restore()}}
+
+/* ===== 가상 조이스틱 (왼쪽 아래) ===== */
+const JOY={x:0,y:0,on:false};
+(function(){const j=document.createElement('div');j.id='joy';j.innerHTML='<i></i>';const t=document.createElement('button');t.id='joyt';t.dataset.act='vz';t.setAttribute('aria-label','말 걸기 · 입장');
+ addEventListener('DOMContentLoaded',()=>{document.body.append(j,t)});if(document.body)document.body.append(j,t);
+ let pid=null;const knob=()=>j.firstChild;
+ const upd=e=>{const r=j.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width*.36;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}knob().style.transform=`translate(${dx}px,${dy}px)`;JOY.x=dx/R;JOY.y=dy/R;
+  const dead=.3,m=Math.hypot(JOY.x,JOY.y);['u','d','l','r'].forEach(k=>delete HELD[k]);if(m>dead&&SCREEN==='dungeon'){const k=Math.abs(JOY.x)>Math.abs(JOY.y)?(JOY.x>0?'r':'l'):(JOY.y>0?'d':'u');HELD[k]=1;if(LASTDIR!==k){LASTDIR=k;if(!pMoving()&&!B&&$('#modal').hidden)move(...DIRS[k])}}};
+ j.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;j.setPointerCapture(pid);JOY.on=true;j.classList.add('on');upd(e)});
+ j.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e)});
+ const end=e=>{if(e.pointerId!==pid)return;pid=null;JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform='';['u','d','l','r'].forEach(k=>delete HELD[k])};
+ j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
+ setInterval(()=>{const vis=(SCREEN==='dungeon'||SCREEN==='village')&&$('#modal').hidden&&!$('#acq')&&!$('#dlg')&&!$('.uiov')&&!(typeof B!=='undefined'&&B);document.body.classList.toggle('joyv',vis);document.body.classList.toggle('joyt',vis&&SCREEN==='village');if(!vis&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform=''}},150)})();
 
 /* ---------- 입력 ---------- */
 const ACT={
