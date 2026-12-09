@@ -490,7 +490,7 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .u2pad .pz::after{display:none}.u2pad .pz img{width:70%;height:70%}
 .dgn .tacb{z-index:3}
 .dgn .tsum{left:50%!important;transform:translateX(-50%);bottom:calc(var(--u)*14)!important;top:auto!important}
-</style></head><body>
+</style><style>.townw .hudv,.townw .gearb,.townw .t2nm,.townw .vpad,.townw .ghint{zoom:var(--tz,1)}.townw .vpad button{background:url(assets/ui2/slot.png) 0 0/100% 100%;color:#f3d3ff;text-shadow:0 2px 0 #6a3a88;border:0}.townw .vpad button[data-act=vz]{background-image:url(assets/ui2/slot_sel.png);background-size:116% 116%;background-position:50%}</style><script>(function(){const f=()=>document.documentElement.style.setProperty('--tz',Math.max(.75,Math.min(1.8,innerHeight/720)).toFixed(3));f();addEventListener('resize',f)})()</script></head><body>
 <header id="top"></header><main id="main"></main><div id="battle" hidden></div><div id="modal" hidden></div><div id="toast"></div>
 <script>
 {
@@ -1255,7 +1255,7 @@ const T2P={
   {id:'alchemy',n:'마법·잡화점 · 물약',r:[.09,.24,.25,.40],door:[.17,.42]},{id:'passage',n:'비밀통로',r:[.14,.48,.36,.74],door:[.25,.76]},
   {id:'guild',n:'모험가 길드',r:[.62,.05,.87,.32],door:[.78,.34]},{id:'clinic',n:'편의점 24 · 치료',r:[.55,.55,.72,.70],door:[.63,.72]},{id:'kitchen',n:'푸드트럭 · 요리',r:[.70,.60,.83,.75],door:[.76,.77]}]}};
 const T2EX={u:[.5,.06],d:[.5,.95],l:[.04,.52],r:[.96,.52]};
-function t2Rect(){const cv=$('#town2');if(!cv)return null;const Pp=T2P[T2.pan]||{},IW=Pp.iw||1448,IH=Pp.ih||1086,W=cv.width,H=cv.height,s=Math.min(W/IW,H/IH),w=IW*s,h=IH*s;return{ox:(W-w)/2,oy:(H-h)/2,w,h}}
+function t2Rect(){const cv=$('#town2');if(!cv)return null;const Pp=T2P[T2.pan]||{},IW=Pp.iw||1448,IH=Pp.ih||1086,W=cv.width,H=cv.height,s=Math.max(W/IW,H/IH),w=IW*s,h=IH*s,cl=(v,lo)=>Math.max(lo,Math.min(0,v));const tx=T2.x==null?.5:T2.x,ty=T2.y==null?.5:T2.y;return{ox:cl(W/2-tx*w,W-w),oy:cl(H/2-ty*h,H-h),w,h}}
 function t2Near(){const P=T2P[T2.pan];let best=null,bd=.075;for(const o of t2H(P)){const d=Math.hypot((o.door[0]-T2.x)*1.33,o.door[1]-T2.y);if(d<bd){bd=d;best=o}}return best}
 function t2Open(o){if(!o)return;SFX.play('door');if(t2Inner(o))return;if(o.id==='ranch')return toast('동물들이 반갑게 울어요. 사육장 안은 곧 열려요!');if(o.id==='clinic'&&/편의점/.test(o.n))return openCvs();if(o.id==='secret')return toast('셔터가 굳게 잠겨 있어요… 언젠가 열릴지도?');if(o.id==='passage')return S.ckpt>=16||(S.best||0)>=15?ACT.raid():toast('어두운 통로 안쪽에서 찬 바람이 불어요. 지하 15층에 도달하면 열려요');openPlace(o.id)}
 function t2ExPts(P){const o=[];for(const d of Object.keys(P.ex||{})){const a=P.exAt&&P.exAt[d],e=a||T2EX[d],ix={u:[0,.06],d:[0,-.06],l:[.045,0],r:[-.045,0]}[d];o.push({d,x:e[0]+ix[0],y:e[1]+ix[1],n:T2P[P.ex[d]].n})}return o}
@@ -2447,7 +2447,7 @@ const ease=t=>t<0?0:t>1?1:t;
 function vpos(o){const t=ease((performance.now()-(o.at||0))/STEP);return o.ax==null?[o.x,o.y]:[o.ax+(o.x-o.ax)*t,o.ay+(o.y-o.ay)*t]}
 function ppos(){return vpos({x:D.px,y:D.py,ax:D.pax,ay:D.pay,at:D.pat})}
 const pMoving=()=>D&&performance.now()-(D.pat||0)<STEP;
-const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();return[Math.max(0,Math.min(D.W-VW,vx-10)),Math.max(0,Math.min(D.H-VH,vy-7))]};
+const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1+(D.mart?4:0),.42)]};
 function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||!D)return;DRAF=requestAnimationFrame(f);
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
  draw()};DRAF=requestAnimationFrame(f)}
@@ -2456,7 +2456,7 @@ function startDungeon(f){
  if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:f,runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast(`지하 ${f}층에 들어섰어요`);setTimeout(()=>tut('gauge'),600);
 }
-function martPx(){const dpr=window.devicePixelRatio||1;return 48*Math.max(1,Math.round(dpr))}
+function martPx(){const dpr=window.devicePixelRatio||1;return Math.max(32,Math.round(innerHeight*dpr/13.5))}
 function DSC(){if(D&&D.mart)return martPx()/32;return Math.min(6,Math.max(2.5,Math.ceil(innerWidth*(window.devicePixelRatio||1)/(VW*32)*2)/2))}
 function dView(){if(D&&D.mart){const dpr=window.devicePixelRatio||1,P=martPx();VW=Math.ceil(innerWidth*dpr/P)+1;VH=Math.ceil(innerHeight*dpr/P)+1;return}const ar=innerWidth/Math.max(300,innerHeight);VH=15;VW=Math.max(13,Math.min(D?D.W:40,Math.round(15*ar)))}
 function rDungeon(){dLoop();
