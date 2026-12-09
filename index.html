@@ -2657,7 +2657,7 @@ const STN={cheer:'응원',defending:'방어',thorns:'반사',shield:'보호막',
 function later(f,ms){const tk=B&&B.tok;setTimeout(()=>{if(B&&B.tok===tk&&!B.res)f()},SET.fast?ms*.4:ms)}
 function log(t){B.log.unshift(t);B.log.length=Math.min(B.log.length,6)}
 function fx(u,t,c){B.fx.push([u.id,t,c])}
-const DOYA_PW=2.6; // 도야: 길드마스터의 화력 (모든 피해 배율)
+const DOYA_PW=1.85; // 도야: 길드마스터의 화력 (모든 피해 배율)
 function hit(u,t,m,o={}){
  if(!t||t.hp<=0)return 0;
  let a=u.atk*(u.st.atkUp?1.3:1)*(u.st.rage?2-u.hp/u.maxhp:1)*(u.m&&hasQ(u.m,'coward')&&u.hp/u.maxhp<=.3?.7:1),d=o.pierce?0:t.def*(t.st.armBreak?.5:1);
