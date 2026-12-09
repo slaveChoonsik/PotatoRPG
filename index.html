@@ -216,7 +216,7 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .cvv{display:flex;align-items:center;justify-content:flex-end;color:#5a2a5a;font-weight:800;font-size:clamp(8px,1.15cqw,16px)}
 .cvnm{color:#5a2a5a;font-weight:900;font-size:clamp(9px,1.3cqw,19px);display:flex;align-items:center}
 .cvd{color:#5a3060;font-size:clamp(8px,1.02cqw,15px);line-height:1.35;display:flex;align-items:center;padding:0 2%}
-.cvn{display:flex;align-items:center;justify-content:center;color:#5a2a5a;font-weight:900;font-size:clamp(9px,1.4cqw,20px);background:#fbe8f6}
+.cvn{display:flex;align-items:center;justify-content:center;color:#fff4e6;font-weight:900;font-size:clamp(9px,1.4cqw,20px);text-shadow:0 2px 0 #4a2050}
 .cvb,.cvbuy{background:transparent;border:0;border-radius:14px;cursor:pointer}.cvb:active,.cvbuy:active{transform:scale(.96)}.cvbuy:hover{background:rgba(255,255,255,.1)}.cvbuy.off{filter:grayscale(.7);opacity:.6;background:rgba(40,20,40,.35)}
 .cvtot{display:flex;align-items:center;justify-content:center;color:#fff4e6;font-weight:900;font-size:clamp(9px,1.35cqw,19px);text-shadow:0 2px 0 #4a2050}
 .cvheal{border:2px solid #ffe08a;border-radius:18px;background:linear-gradient(#b060c0,#7a3090);color:#fff4e6;font-weight:900;font-size:clamp(10px,1.5cqw,22px);cursor:pointer}
@@ -1354,7 +1354,8 @@ const T2P={
   {id:'guild',n:'모험가 길드',r:[.62,.05,.87,.32],door:[.78,.34]},{id:'clinic',n:'편의점 24 · 치료',r:[.55,.55,.72,.70],door:[.63,.72]},{id:'kitchen',n:'푸드트럭 · 요리',r:[.70,.60,.83,.75],door:[.76,.77]}]}};
 const T2EX={u:[.5,.06],d:[.5,.95],l:[.04,.52],r:[.96,.52]};
 function t2Rect(){const cv=$('#town2');if(!cv)return null;const Pp=T2P[T2.pan]||{},IW=Pp.iw||1448,IH=Pp.ih||1086,W=cv.width,H=cv.height,s=Math.max(W/IW,H/IH),w=IW*s,h=IH*s,cl=(v,lo)=>Math.max(lo,Math.min(0,v));const tx=T2.x==null?.5:T2.x,ty=T2.y==null?.5:T2.y;return{ox:cl(W/2-tx*w,W-w),oy:cl(H/2-ty*h,H-h),w,h}}
-function t2Near(){const P=T2P[T2.pan];let best=null,bd=.075;for(const o of t2H(P)){const d=Math.hypot((o.door[0]-T2.x)*1.33,o.door[1]-T2.y);if(d<bd){bd=d;best=o}}return best}
+function t2DoorOff(P,o){if(!P.mask)return 0;P._do=P._do||{};const k=o.id+o.door.join();if(P._do[k]!=null)return P._do[k];if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length;let m=9;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(M[y][x]==='1'){const d=Math.hypot(((x+.5)/W-o.door[0])*1.33,(y+.5)/H-o.door[1]);if(d<m)m=d}return P._do[k]=Math.max(0,m-.02)}
+function t2Near(){const P=T2P[T2.pan];let best=null,bd=.075;for(const o of t2H(P)){const d=Math.hypot((o.door[0]-T2.x)*1.33,o.door[1]-T2.y)-t2DoorOff(P,o);if(d<bd){bd=d;best=o}}return best}
 function t2Open(o){if(!o)return;try{SFX.play('door')}catch(e){}if(o.id==='gtrans')return openTrans();if(t2Inner(o))return;if(o.id==='ranch')return toast('동물들이 반갑게 울어요. 사육장 안은 곧 열려요!');if(o.id==='clinic'&&/편의점/.test(o.n))return openCvs();if(o.id==='secret')return toast('셔터가 굳게 잠겨 있어요… 언젠가 열릴지도?');if(o.id==='passage')return S.ckpt>=16||(S.best||0)>=15?ACT.raid():toast('어두운 통로 안쪽에서 찬 바람이 불어요. 지하 15층에 도달하면 열려요');openPlace(o.id)}
 function t2ExPts(P){const o=[];for(const d of Object.keys(P.ex||{})){const a=P.exAt&&P.exAt[d],e=a||T2EX[d],ix={u:[0,.06],d:[0,-.06],l:[.045,0],r:[-.045,0]}[d];o.push({d,x:e[0]+ix[0],y:e[1]+ix[1],n:T2P[P.ex[d]].n})}return o}
 function t2DrawEx(x,r,t,P){for(const q of t2ExPts(P)){let px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;const S0=r.h*.034,ang={u:-Math.PI/2,d:Math.PI/2,l:Math.PI,r:0}[q.d],near=Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13;
@@ -1613,7 +1614,7 @@ const CVS=[{id:'ramen',n:'불닭 컵라면',cat:'food',t:'heal',pot:'heal',q:1,g
  {id:'cola',n:'콜라',cat:'drink',t:'heal',pot:'heal',q:1,g:20,gr:'일반',d:'시원한 탄산! 회복 물약 1개로 보관돼요.'}];
 const CV={cat:'food',tab:'all',sel:0,n:1};
 function cvsList(){return CVS.filter(o=>(CV.cat==='all'||o.cat===CV.cat)&&(CV.tab==='all'||o.t===CV.tab))}
-function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
+function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
  let h=`<button class="cvb" style="${X(1535,108,88,82)}" data-cv="close" aria-label="닫기"></button><div class="cvgold" style="${X(1310,142,150,44)}">${numF(S.gold)}</div>`;
  [['food',332],['drink',430],['snack',522],['etc',614],['etc2',706]].forEach(([k,y])=>h+=`<button class="cvcat ${CV.cat===k?'on':''}" style="${X(384,y-42,148,84)}" data-cv="cat" data-v="${k}"></button>`);
  [['all',559,679],['heal',683,798],['buff',806,921],['sp',929,1045]].forEach(([k,a,b])=>h+=`<button class="cvtab ${CV.tab===k?'on':''}" style="${X(a,250,b-a,42)}" data-cv="tab" data-v="${k}"></button>`);
@@ -1938,7 +1939,7 @@ function rTown2(){t2Preload();if(S.pickHero)setTimeout(heroPick,50);const [VW,VH
 function t2Tick(t){const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
  let ax=(TKEY.r?1:0)-(TKEY.l?1:0),ay=(TKEY.d?1:0)-(TKEY.u?1:0);if(JOY.on&&Math.hypot(JOY.x,JOY.y)>.2){ax=JOY.x;ay=JOY.y}
  if(ax||ay)T2.goal=null;else if(T2.goal){const dx=T2.goal.x-T2.x,dy=T2.goal.y-T2.y,d=Math.hypot(dx*1.33,dy);if(d<.012){const o=T2.goal.o;T2.goal=null;if(o)t2Open(o)}else{ax=dx*1.33/d;ay=dy/d}}
- T2.mv=!!(ax||ay);if(!T2.mv)return;const l=Math.hypot(ax,ay)||1,sp=.22*dt*(T2P[T2.pan].cs?T2P[T2.pan].cs/.1:1),dx_=ax/l*sp/1.33,dy_=ay/l*sp,P0=T2P[T2.pan];if(P0.mask){if(t2Walk(P0,T2.x+dx_,T2.y+dy_)){T2.x+=dx_;T2.y+=dy_}else if(dx_&&t2Walk(P0,T2.x+dx_,T2.y))T2.x+=dx_;else if(dy_&&t2Walk(P0,T2.x,T2.y+dy_))T2.y+=dy_;else if(T2.goal)T2.goal=null}else{T2.x+=dx_;T2.y+=dy_}
+ T2.mv=!!(ax||ay);if(!T2.mv)return;const l=Math.hypot(ax,ay)||1,sp=.22*dt*(T2P[T2.pan].cs?T2P[T2.pan].cs/.1:1),dx_=ax/l*sp/1.33,dy_=ay/l*sp,P0=T2P[T2.pan];if(P0.mask){if(t2Walk(P0,T2.x+dx_,T2.y+dy_)){T2.x+=dx_;T2.y+=dy_}else if(dx_&&t2Walk(P0,T2.x+dx_,T2.y))T2.x+=dx_;else if(dy_&&t2Walk(P0,T2.x,T2.y+dy_))T2.y+=dy_;else{let ok=0;for(const an of [.5,-.5,.9,-.9,1.25,-1.25]){const c=Math.cos(an),sn=Math.sin(an),ax2=(ax*c-ay*sn)/l,ay2=(ax*sn+ay*c)/l,ddx=ax2*sp/1.33*.8,ddy=ay2*sp*.8;if(t2Walk(P0,T2.x+ddx,T2.y+ddy)&&t2Walk(P0,T2.x+ddx*3,T2.y+ddy*3)){T2.x+=ddx;T2.y+=ddy;ok=1;break}}if(!ok&&T2.goal)T2.goal=null}}else{T2.x+=dx_;T2.y+=dy_}
  if(Math.abs(ax)>Math.abs(ay))T2.face=ax>0?1:3;else T2.face=ay>0?2:0;
  const P=T2P[T2.pan];
  if(P.exAt&&P.exAt.u){const q=P.exAt.u;if(P.ex.u&&T2.y<q[1]&&Math.abs(T2.x-q[0])<.05)return t2Go('u')}else if(T2.y<.065&&P.ex.u&&Math.abs(T2.x-.5)<.12)return t2Go('u');if(T2.y>.955&&P.ex.d&&Math.abs(T2.x-.5)<.12)return t2Go('d');
