@@ -3855,7 +3855,32 @@ const SFX=(()=>{let ac=null,master=null,last={};
   close:()=>{tone(880,.06,'triangle',.05);tone(587,.08,'triangle',.05,1,.04)},
   fanfare:()=>{[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72]].forEach(([f,d])=>{tone(f,.3,'square',.06,1,d);tone(f/2,.3,'triangle',.05,1,d)});[1047,1319,1568,2093].forEach(f=>tone(f,1.2,'triangle',.05,1,.84));noise(1,.04,6000,.84)},
   stairs:()=>{[784,659,523,392].forEach((f,i)=>tone(f,.12,'triangle',.1,1,i*.06))}};
- return{audio(){const a=ctx();return a?{ac:a,master}:null},play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;try{P[k]()}catch(e){}},unlock(){ctx()}}})();
+
+ const N=(m)=>440*Math.pow(2,(m-69)/12);
+ const EL={
+  fire:(a,b,c)=>{for(let t=a;t<c;t+=.11)noise(.09,.07+.08*(t-a)/(c-a+.01),400,t,2600);tone(70,c-a,'sawtooth',.06,.7,a);noise(.7,.4,50,c,1100);tone(60,.6,'sine',.32,.4,c);noise(.4,.12,2000,c+.05,7000)},
+  ice:(a,b,c)=>{for(let t=a,i=0;t<c;t+=.09,i++)tone(1800+((i*373)%900),.18,'triangle',.05,1.01,t);tone(2600,.5,'sine',.04,.98,a);noise(.25,.25,3500,c);[2093,2637,3136,3520].forEach((f,i)=>tone(f,.4,'triangle',.06,.97,c+i*.03));tone(90,.3,'sine',.2,.5,c)},
+  water:(a,b,c)=>{noise(c-a+.2,.14,250,a,1300);for(let t=a;t<c;t+=.13)tone(300+Math.random()*400,.12,'sine',.05,2.2,t);noise(.6,.3,400,c,3500);tone(120,.4,'sine',.22,.5,c)},
+  wind:(a,b,c)=>{for(let t=a;t<c;t+=.24)noise(.3,.12,1600,t,5000);tone(400,c-a,'sine',.03,2,a);noise(.45,.3,1200,c,6000);tone(220,.3,'triangle',.08,2.5,c)},
+  holy:(a,b,c)=>{b.forEach((m,i)=>{tone(N(m),c-a+.3,'sine',.05,1,a+i*.06);tone(N(m)*1.004,c-a+.3,'triangle',.025,1,a+i*.06)});[0,.08,.16].forEach(d=>tone(N(b[b.length-1]+12),.6,'sine',.05,1,c+d));noise(.6,.08,5000,c,12000);tone(110,.5,'sine',.2,.6,c)},
+  dark:(a,b,c)=>{tone(55,c-a+.2,'sawtooth',.08,.9,a);tone(56.5,c-a+.2,'sawtooth',.06,.9,a);tone(900,c-a,'sine',.03,.25,a);noise(.6,.38,40,c,700);tone(48,.7,'sine',.35,.5,c);tone(N(b[0]),.5,'square',.05,.5,c)},
+  gun:(a,b,c)=>{const n=7;for(let i=0;i<n;i++){const t=a+(c-a)*i/n;noise(.05,.22,1800,t,9000);tone(220,.07,'square',.08,.4,t)}noise(.35,.35,500,c,5000);tone(80,.35,'sine',.28,.4,c)},
+  slash:(a,b,c)=>{for(let t=a;t<c;t+=.18){noise(.1,.2,3000,t);tone(1400,.06,'sawtooth',.03,.4,t)}noise(.12,.3,2500,c);tone(1250,.35,'square',.05,.98,c);tone(1870,.3,'triangle',.05,.99,c+.01);tone(100,.25,'sine',.25,.5,c)},
+  earth:(a,b,c)=>{for(let t=a;t<c;t+=.28){tone(60,.2,'sine',.25,.6,t);noise(.15,.15,80,t,600)}noise(.8,.45,40,c,800);tone(45,.8,'sine',.4,.5,c);noise(.4,.15,1500,c+.1,4000)},
+  heal:(a,b,c)=>{b.concat(b.map(m=>m+12)).forEach((m,i)=>tone(N(m),.5,'sine',.06,1,a+i*Math.min(.12,(c-a)/8)));[0,.05,.1].forEach((d,i)=>tone(N(b[i%b.length]+12),1,'triangle',.045,1,c+d));noise(.5,.05,6000,c,14000)},
+  music:(a,b,c)=>{const ph=[0,2,4,7,4,7,9,12];ph.forEach((d,i)=>{const t=a+i*(c-a)/ph.length;tone(N(b[0]+d),.22,'square',.04,1,t);tone(N(b[0]+d-12),.22,'triangle',.05,1,t)});b.forEach(m=>{tone(N(m+12),.9,'triangle',.05,1,c);tone(N(m),.9,'sine',.05,1,c)})},
+  cheer:(a,b,c)=>{for(let t=a;t<c;t+=.2){noise(.04,.25,1200,t,6000);noise(.04,.2,1200,t+.08,6000)}tone(1800,.25,'sine',.06,1.3,a+.1);[[0,0],[4,.1],[7,.2],[12,.3]].forEach(([d,t])=>{tone(N(b[0]+d),.3,'square',.05,1,c+t);tone(N(b[0]+d-12),.3,'triangle',.05,1,c+t)});noise(.8,.05,5000,c+.3,12000)},
+  sleep:(a,b,c)=>{for(let t=a,i=0;t<c+.8;t+=.7,i++){noise(.45,.1,60,t,380);tone(i%2?140:110,.45,'sine',.06,.8,t)}[880,784,659].forEach((f,i)=>tone(f,.5,'sine',.04,.92,a+.15+i*.35));tone(520,.15,'sine',.05,1.6,c+.5)},
+  petal:(a,b,c)=>{noise(c-a+.3,.06,1800,a,7000);for(let t=a,i=0;t<c;t+=.15,i++)tone(N(b[i%b.length]+12),.35,'sine',.035,1,t);b.forEach((m,i)=>tone(N(m+12),.8,'triangle',.05,1,c+i*.05));noise(.4,.1,3000,c,9000)},
+  star:(a,b,c)=>{for(let t=a,i=0;t<c;t+=.08,i++)tone(N(b[i%b.length]+24),.15,'triangle',.035,1,t);tone(2400,.6,'sine',.05,.3,c-.5);noise(.5,.28,700,c,8000);[0,4,7,12].forEach((d,i)=>tone(N(b[0]+d+12),.7,'square',.03,1,c+i*.04));tone(90,.35,'sine',.25,.5,c)},
+  shield:(a,b,c)=>{tone(90,c-a+.2,'sine',.12,1,a);tone(200,c-a,'triangle',.05,3,a);tone(N(b[0]),.9,'sine',.18,.98,c);tone(N(b[0]+7),.9,'sine',.1,.98,c+.02);noise(.3,.12,2500,c,8000);noise(.5,.15,60,c,600)}
+ };
+ const UT={song:['music',[67,71,74,79]],firestorm:['fire',[57,60,64]],vow:['holy',[60,64,67,72]],pompom:['cheer',[72,76,79]],ishtar:['star',[64,68,71]],samdo:['dark',[45,48,52]],hwaryeon:['fire',[62,65,69]],kafheal:['heal',[67,71,74]],icefort:['ice',[71,74,78]],broadside:['gun',[50]],holyguard:['holy',[62,66,69,74]],leafrain:['wind',[67,71,74]],whirlpool:['water',[60,63,67]],encorest:['music',[72,76,79]],lotusfan:['petal',[69,72,76]],dragonfist:['fire',[50,53,57]],tideguard:['water',[57,60,64]],rinacut:['slash',[69]],heartshot:['gun',[64]],gentleward:['shield',[55,59,62]],bearward:['shield',[52,55,59]],specialcheer:['cheer',[74,78,81]],lazynap:['sleep',[60]],lazywake:['heal',[64,67,71,76]],shadowfinale:['dark',[46,49,53]],rainbowcanvas:['star',[67,71,74]],summerwave:['water',[62,66,69]],fandance:['petal',[67,70,74]],foxwind:['wind',[62,65,69]],sakurablessing:['petal',[72,76,79]],lilyoath:['holy',[67,71,74,79]],foxfan:['fire',[66,69,73]],rapidshot:['gun',[72]],shadowmark:['dark',[52,55,58]],angelbless:['holy',[72,76,79,84]],spadeace:['dark',[57,60,64]],goldmelody:['music',[67,71,74]],doccure:['heal',[60,64,67]],kailcut:['slash',[64]],raindrops:['water',[72,76,79]],pollyheal:['heal',[65,69,72]],rosebloom:['petal',[64,67,71]],groundpound:['earth',[45]]};
+ function ult(k){if(!on())return;const T=UT[k];if(!T)return;const a=ctx();if(!a)return;const F=(typeof UFX!=='undefined'&&UFX[k])||{},b=T[1],t0=(typeof UCUT!=='undefined'?UCUT:760)/1000,ti=Math.max(t0+.5,(F.d0||1600)/1000);
+  // cut-in sting: whoosh + rising arpeggio in the hero's key
+  noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
+  try{EL[T[0]](t0,b,ti)}catch(e){}}
+ return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;try{P[k]()}catch(e){}},unlock(){ctx()}}})();
 document.addEventListener('pointerdown',()=>SFX.unlock(),{once:true});
 document.addEventListener('keydown',()=>SFX.unlock(),{once:true});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))SFX.play('ui')},true);
@@ -4481,7 +4506,8 @@ const UFX={pompom:{n:'응원 솜 대방출',who:'cutie',ally:1,dur:UCUT+2300,d0:
  rosebarr:{n:'가시 장미 난타',who:'bride',dur:UCUT+2300,d0:UCUT+250,dt:110,col:'#7aff7a',c2:'#ffffff'},
  vow:{n:'성역의 맹세',who:'noel',nocut:1,dur:2700,d0:900,dt:40,col:'#8aa8ff',c2:'#dce6ff'},
  kafheal:{n:'새벽꽃 성역',who:'kafne',dur:UCUT+2200,d0:UCUT+620,dt:50,col:'#9ae8c8',c2:'#ffffff'}};
-function ufxStart(k,u,t,ex){if(!D)return;{document.body.classList.add('ufxon');clearTimeout(window.__ufxT);const F_=UFX[k];window.__ufxT=setTimeout(()=>document.body.classList.remove('ufxon'),(F_?F_.dur:3000)+200)}let rs=7;const rnd=()=>(rs=(rs*9301+49297)%233280)/233280;
+['song','firestorm'].forEach(k=>{const o=SK[k];if(o&&o.f&&!o.__snd){const f0=o.f;o.f=(...z)=>{if(D)try{SFX.ult(k)}catch(e){}return f0(...z)};o.__snd=1}});
+function ufxStart(k,u,t,ex){if(!D)return;try{SFX.ult(k)}catch(e){}{document.body.classList.add('ufxon');clearTimeout(window.__ufxT);const F_=UFX[k];window.__ufxT=setTimeout(()=>document.body.classList.remove('ufxon'),(F_?F_.dur:3000)+200)}let rs=7;const rnd=()=>(rs=(rs*9301+49297)%233280)/233280;
  D.ufx={k,at:performance.now(),uid:u.id,ux:u.x,uy:u.y,tx:t?t.x:u.x,ty:t?t.y:u.y,n:0,rnd,allies:onMap('a').filter(a=>a.hp>0&&cheb(a,u)<=6).map(a=>[a.x,a.y]),
   P:Array.from({length:60},()=>({a:rnd(),b:rnd(),c:rnd(),d:rnd()}))};if(ex)Object.assign(D.ufx,ex);document.body.classList.add('ulting')}
 function uImg(x,k,cx,by,w,a,o={}){const im=o.full?GIMG('assets/u/'+k+'_full.png'+(FV[k]||'')):UFXI(k);if(!im.complete||!im.naturalWidth||a<=0)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=Math.max(0,Math.min(1,a));x.imageSmoothingEnabled=true;if(o.add)x.globalCompositeOperation='lighter';x.translate(cx,by-h*(o.ay??1)+h*(o.ay??1));if(o.rot)x.rotate(o.rot);if(o.flip)x.scale(-1,1);x.drawImage(im,-w/2,-h*(o.ay??1),w,h);x.restore()}
