@@ -418,18 +418,18 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
 .u2fr{border-style:solid;border-width:calc(var(--u)*1.3);border-image:url(assets/ui2/fr.png) 62 fill/calc(var(--u)*1.6) stretch;box-sizing:border-box}
 .u2fr.gem::before{content:'';position:absolute;left:50%;top:calc(var(--u)*-2.1);width:calc(var(--u)*3);height:calc(var(--u)*1.8);transform:translateX(-50%);background:url(assets/ui2/gem_t.png) center/contain no-repeat}
-.u2bar{position:relative;height:calc(var(--u)*1.35);border-style:solid;border-width:calc(var(--u)*.28) calc(var(--u)*.5);border-image:url(assets/ui2/barf1.png) 18 26 fill/calc(var(--u)*.45) calc(var(--u)*.7) stretch;box-sizing:border-box}
-.u2bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:calc(var(--u)*.6);background:url(assets/ui2/bar_hp.png) 0 0/100% 100%;transition:width .25s}
-.u2bar.ult>i{background-image:url(assets/ui2/bar_ult.png)}
+.u2bar{position:relative;height:calc(var(--u)*1.35);background:url(assets/ui2/barf1.png) 0 0/100% 100%;box-sizing:border-box;overflow:hidden;border-radius:calc(var(--u)*.7)}
+.u2bar>i{position:absolute;left:1.6%;top:13%;bottom:13%;border-radius:999px;background:url(assets/ui2/bar_hp2.png) 0 0/100% 100%;transition:right .25s}
+.u2bar.ult>i{background-image:url(assets/ui2/bar_ult2.png)}
 .u2bar>b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*.85);font-weight:800;letter-spacing:-.02em;line-height:1;text-shadow:0 0 .2em #3a0f3a,0 .1em 0 #3a0f3a}
 /* 파티 카드 */
 .pcards{left:calc(var(--u)*.9);top:calc(var(--u)*.9);display:grid;gap:calc(var(--u)*.45);pointer-events:none}
-.pcard{width:calc(var(--u)*17.5);height:calc(var(--u)*6.1);display:grid;grid-template-columns:calc(var(--u)*4.6) 1fr;gap:0 calc(var(--u)*.7);align-items:center;position:relative;padding:0}
-.pcard .pf{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);border-radius:calc(var(--u)*.7);background:#3a2448 center/cover no-repeat;box-shadow:0 0 0 calc(var(--u)*.18) #e9b866,0 0 0 calc(var(--u)*.34) #6a3a78;image-rendering:auto}
+.pcard{width:calc(var(--u)*21);height:calc(var(--u)*7.6);display:grid;grid-template-columns:calc(var(--u)*5) 1fr;gap:0 calc(var(--u)*.8);align-items:center;position:relative;padding:0;border-width:calc(var(--u)*1.15)}
+.pcard .pf{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:calc(var(--u)*.7);background:#3a2448 center/cover no-repeat;box-shadow:0 0 0 calc(var(--u)*.18) #e9b866,0 0 0 calc(var(--u)*.34) #6a3a78;image-rendering:auto}
 .pcard .pf.spr{background-size:140%;background-position:50% 18%;image-rendering:pixelated}
-.pcard .pn{display:flex;align-items:baseline;gap:calc(var(--u)*.5);font-size:calc(var(--u)*1.05);font-weight:800;white-space:nowrap;overflow:hidden}
+.pcard .pn{display:flex;align-items:baseline;gap:calc(var(--u)*.5);font-size:calc(var(--u)*1.2);line-height:1.15;font-weight:800;white-space:nowrap;overflow:hidden}
 .pcard .pn small{font-size:calc(var(--u)*.8);color:#f3d9ff;font-weight:700}
-.pcard .pr{display:grid;gap:calc(var(--u)*.25);min-width:0}
+.pcard .pr{display:grid;gap:calc(var(--u)*.3);min-width:0;padding-right:calc(var(--u)*.4)}
 .pcard .star{position:absolute;right:calc(var(--u)*-.2);top:calc(var(--u)*-.3);width:calc(var(--u)*1.4);height:calc(var(--u)*1.4);color:#ffe08a;font-size:calc(var(--u)*1.3);line-height:1;filter:drop-shadow(0 0 .2em #ffd86a)}
 .pcard.dead{filter:grayscale(.85) brightness(.7)}
 .pcard .dst2{position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*-.1);display:flex;gap:1px}.pcard .dst2 .ii{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1)}
@@ -2440,7 +2440,7 @@ function rDungeon(){dLoop();
 }
 function u2face(m){const u=m&&m.uq&&UNIQ[m.uq];return u&&u.face?{u:u.face,c:''}:{u:mercSpr(m).url,c:'spr'}}
 function u2logIc(l){const t=l.t||'';const k=/회복|HP를/.test(t)?'heal':/방어막|보호막|막아/.test(t)?'barrier':/골드|보물|획득|얻었/.test(t)||l.c==='gold'?'gold':/피해|처치|공격|쓰러/.test(t)||l.c==='red'?'atk':/궁극기|각성/.test(t)?'ult':l.c==='bad'?'alert':'def';return`<img src="assets/ui2/ic_${k}.png" alt="">`}
-function u2bar(v,m,cls,txt){return`<div class="u2bar ${cls||''}"><i style="width:${Math.max(0,Math.min(100,v/m*100))}%"></i><b>${txt}</b></div>`}
+function u2bar(v,m,cls,txt){const p=Math.max(0,Math.min(1,m?v/m:0));return`<div class="u2bar ${cls||''}"><i style="right:calc(1.6% + 96.8% * ${(1-p).toFixed(4)});${p<=0?'display:none':''}"></i><b>${txt}</b></div>`}
 function hud(){
  const h=$('#hud');if(!h||!D)return;const L=D.lead,pm=(D.party||[]).filter(u=>S.roster.includes(u.m)),loot=Object.values(D.runMats).reduce((a,b)=>a+b,0);
  const tn=DT()?`${DT().n}`:D.mart?'마트':D.novice?'견습 숲길':D.raid?'심연의 왕좌':'지하 던전',tf=DT()?`${D.floor} / ${DT().F}층`:D.mart?`${D.floor} / 3층`:D.novice?`${D.floor} / 3층`:D.raid?(D.rleft!=null?`남은 ${Math.max(0,D.rleft)}턴`:'레이드'):`${D.floor}층`;
