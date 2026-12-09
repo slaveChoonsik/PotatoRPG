@@ -504,11 +504,13 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 .u2act .asm{width:calc(var(--u)*5.2);height:calc(var(--u)*5.7);background:0 0/100% 100%}
 .u2act .aw{right:calc(var(--u)*24.5);bottom:calc(var(--u)*2.2);background-image:url(assets/ui2/b_wait.png)}.u2act .aw:active{background-image:url(assets/ui2/b_wait_on.png)}
 .u2act .as{right:calc(var(--u)*24.5);bottom:calc(var(--u)*8.6);background-image:url(assets/ui2/b_swap.png)}.u2act .as:active{background-image:url(assets/ui2/b_swap_on.png)}
-.u2act .u2slot{width:calc(var(--u)*5.8)!important;height:calc(var(--u)*5.8)!important;border-radius:50%;background:radial-gradient(circle at 50% 35%,#8a4aa8,#4a2260 70%)!important;box-shadow:0 0 0 calc(var(--u)*.28) #e9b866,0 0 0 calc(var(--u)*.45) #6a3a20,0 calc(var(--u)*.3) calc(var(--u)*.6) #0008;filter:none}
-.u2act .u2slot .ii.sk{width:80%!important;height:80%!important;clip-path:circle(46% at 50% 50%);image-rendering:auto}
-.u2act .u2slot.rdy{box-shadow:0 0 0 calc(var(--u)*.28) #ffe08a,0 0 0 calc(var(--u)*.45) #6a3a20,0 0 calc(var(--u)*1.4) #ff8ad0}
-.u2act .u2slot .ring{inset:4%}
-.u2act .u2slot .no{bottom:calc(var(--u)*-.9)}
+.u2act .u2slot{width:calc(var(--u)*5.8)!important;height:calc(var(--u)*5.8)!important;border-radius:50%;background:conic-gradient(#ffd86a 0 var(--g),#3a2448 var(--g) 100%)!important;box-shadow:0 0 0 calc(var(--u)*.18) #6a3a20,0 calc(var(--u)*.3) calc(var(--u)*.6) #0008;filter:none;animation:none}
+.u2act .u2slot::before{content:'';position:absolute;inset:9%;border-radius:50%;background:#2a1436;box-shadow:inset 0 0 0 calc(var(--u)*.12) #6a3a20}
+.u2act .u2slot .ii.sk{position:relative;width:82%!important;height:82%!important;clip-path:circle(42% at 50% 50%);transform:scale(1.22);image-rendering:auto}
+.u2act .u2slot.rdy{background:#ffd86a!important;box-shadow:0 0 0 calc(var(--u)*.18) #6a3a20,0 0 calc(var(--u)*1.6) #ff8ad0,0 0 calc(var(--u)*.6) #ffe08a;animation:u2glow 1.1s ease-in-out infinite}
+.u2act .u2slot.na{background:#ffd86a!important}.u2act .u2slot.na .ii.sk{filter:saturate(.35) brightness(.8)}
+.u2act .u2slot .ring,.u2act .u2slot .pct{display:none}
+.u2act .u2slot .sf{z-index:2}.u2act .u2slot .no{bottom:calc(var(--u)*-.9);z-index:2}
 .u2act .u2slot:nth-of-type(1){right:calc(var(--u)*14.6);bottom:calc(var(--u)*2.6)}
 .u2act .u2slot:nth-of-type(2){right:calc(var(--u)*13.6);bottom:calc(var(--u)*9.4)}
 .u2act .u2slot:nth-of-type(3){right:calc(var(--u)*9.2);bottom:calc(var(--u)*14.6)}
