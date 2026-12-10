@@ -484,6 +484,22 @@ body.tut-joy #joy{filter:drop-shadow(0 0 12px #ffd86a) drop-shadow(0 0 6px #ffd8
 body.cutmode #dlg:not(.kw){width:min(92vw,660px)}
 .fgslot.empty{background:none!important;box-shadow:none!important}
 .fgslot:not(.empty){clip-path:polygon(9% 0,91% 0,100% 8%,100% 92%,91% 100%,9% 100%,0 92%,0 8%);box-shadow:none!important;transform:scale(.88)}
+.mstab,.mscell,.mspm,.msbuy,.msx{position:absolute;background:none;border:0;padding:0;cursor:pointer}
+.mstab.on{box-shadow:0 0 0 .25cqw #ffd8f4,0 0 1.2cqw #ff8ad8;border-radius:1cqw .8cqw 0 0}
+.mscell{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:1cqw}
+.mscell img{width:62%;image-rendering:pixelated;filter:drop-shadow(0 .2cqw .3cqw #0008)}
+.mscell small{font-size:1.05cqw;font-weight:900;color:#ffe9a8;text-shadow:0 .1cqw .2cqw #000}
+.mscell.on{box-shadow:0 0 0 .3cqw #fff2a8,0 0 1.5cqw #ffd84a}
+.mscell:hover{filter:brightness(1.15)}
+.mstl{position:absolute;display:flex;align-items:center;justify-content:center;gap:4.2cqw;font-size:2.2cqw;font-weight:900;color:#fff4e6;text-shadow:0 .2cqw 0 #4a1a4a,0 0 1cqw #c060ff;letter-spacing:.15em}
+.msic{position:absolute;display:flex;align-items:center;justify-content:center}.msic img{width:72%;image-rendering:pixelated}
+.msnm{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff4e6;font-weight:900;font-size:1.5cqw}
+.msds{position:absolute;color:#5a2a5a;font-size:1.2cqw;line-height:1.45;font-weight:700;display:flex;flex-direction:column;justify-content:space-between;padding:.4cqw .8cqw}.msds small{font-size:1cqw;color:#8a5a8a}
+.msq{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.8cqw}
+.msp{position:absolute;display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;color:#ffe9a8;font-weight:900;font-size:1.8cqw}.msp.no{color:#ff9a9a}
+.msbuy{color:#fff!important;font-weight:900!important;font-size:2.1cqw!important;text-shadow:0 .2cqw 0 #6a1a6a;letter-spacing:.08em}.msbuy:disabled{opacity:.55;cursor:default;font-size:1.6cqw}
+.mspm:hover,.msbuy:not(:disabled):hover,.msx:hover{filter:brightness(1.2)}
+.msemp{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;color:#ffe9f8;font-weight:700;font-size:1.3cqw;background:#2a0a2acc;border-radius:1cqw}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -1499,6 +1515,8 @@ function t2Inner(o){
  if(o.id==='cook')return openCook(),true;
  if(o.id==='party')return openParty(),true;
  {const GF={gup2:['ghq2',.79,.30],gelev:['ghq3',.91,.31],gdown1:['ghq1',.79,.33],gup3:['ghq3',.91,.31],gdown2:['ghq2',.79,.29],gelev1:['ghq1',.91,.32]};if(GF[o.id]){const [pn,x,y]=GF[o.id];T2.pan=pn;T2.x=x;T2.y=y;T2.face=2;T2.goal=null;rTown2();return true}}
+ if(o.id==='mclerk'){dlgShow([{n:'마법상인',f:'assets/ui/mshop_face.png?v=1',t:pick(['어서 오게. 별빛이 자네를 이곳으로 이끌었군.','물약이 필요한가? 내 물건은 효과 하나는 확실하다네.','흠… 약초 냄새가 나는군. 좋은 모험가의 냄새야.'])}]).then(()=>openMShop());return true}
+ if(o.id==='mbrew')return P.alchemy(),true;
  if(o.id==='gcheck')return P.ginfo(),true;
  if(o.id==='gmaster'){if(doyaOut())return P.guild(),true;dlgShow([{n:'도야',f:'assets/g/doya_face.png?v=3',t:pick(['왔군. 길드마스터실까지 올라온 걸 보니 용건이 있는 모양이다.','…세금 얘기라면 서두르도록. 나는 바쁘다.','길드의 명예는 너희 손에 달려 있다. 잊지 말도록.'])}]).then(()=>P.guild());return true}
  if(o.id==='grecep')return P.guild(),true;
@@ -5397,15 +5415,15 @@ async function ep0s07(){epSave('07');epClear();cutStart();window.__bgmForce='ep0
  window.__bgmForce=null;await cutFade(1,1600);epClear();return ep0s08()}
 async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=null;const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;
  const cap=cutOv('cutcap');cap.textContent='다음 날 · 오전 5시 50분';await wait(400);for(let i=0;i<4;i++){try{SFX.play('ep0tick')}catch(e){}await wait(800)}cap.remove();
- await cutGo('camp',.66,.64,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;window.__bgmForce='ep0calm';
+ await cutGo('camp',.745,.745,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;window.__bgmForce='ep0calm';
  await epSay(IN('결국 한숨도 못 잤다.'),IN('어제 일어난 일들이 도무지 현실 같지가 않다.'),IN('…지금이라도 집에 갈까.'));
  window.__bgmForce=null;for(let i=0;i<3;i++){try{SFX.play('ep0alarm')}catch(e){}cutShake(300);await wait(380)}
  await epSay(WA('님앙!! 일어나셈!!'),WA('6시까지 출근임!!'),WA('10분 남음. 빨리 준비 ㄱㄱ'),ME('……6시?'));
- cutShake(200);try{SFX.play('pop')}catch(e){}await cutCGHide(400);
+ cutShake(200);try{SFX.play('pop')}catch(e){}await cutCGHide(400);EP0.dlgTop=1;
  await epSay(IN('잠깐만. 근로계약서에 출근 시간이 적혀 있었나?'));try{SFX.play('ep0buzz')}catch(e){}
  await epSay(WA('님앙 오늘도 화이팅임!!'),WA('지각하면 안댐 ㅎㅎ'));cutEmo('me','sigh',1600);await wait(900);await epSay(ME('미치겠네.'));
- window.__bgmForce='village';return ep0s08b()}
-async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.66,.64,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
+ EP0.dlgTop=0;window.__bgmForce='village';return ep0s08b()}
+async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.745,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
  await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza');return ep0s09()}
 async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__bgmForce='village';if(T2.pan!=='plaza'||Math.abs(T2.x-.76)>.08)await cutGo('plaza',.76,.45,2);T2.y=Math.max(T2.y,.45);cutFace('me',2);await wait(400);
  cutAct('doc','doc',.08,.54,'run');await cutCam((.08+T2.x)/2,.5,700);
@@ -5507,6 +5525,47 @@ async function ep0Resume(){if(EP0.run||!S.ep0||S.ep0.done)return;EP0.run=1;epHoo
  if(st==='12'||st==='13'){epClear();cutStart();await cutGo('ghq1',.5,.69,0);cutAct('suit','suit',.5,.60,'idle');cutAct('doc','doc',.55,.66,'idle')}
  await F()}catch(e){console.error('EP0',e);cutEnd()}finally{EP0.run=0}}
 ACT.ep0w=()=>{const o=S.ep0&&S.ep0.obj;epW(o?'지금 할일: '+o:'지금은 따로 할일 없음 ㅎㅎ',o?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')};
+
+/* ===== 마법·잡화점 (마법상인) ===== */
+T2P.mshop={n:'마법·잡화점',iw:1672,ih:941,cs:.11,mask:'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000011100000000000000000000000000000000001100000000000000000000000000000|000000000000000001111000001111100000000000000000000000000000000001111100000000000000000000000000|000000000000000000111100011111100000000000000000000000000000000001111110001011111110011000000000|000000000000000000011111111111100000000000000000000000000000000001111111111100000000111100000000|000000010000000000001111111111110000000000000000000000000000000001111111111111111110001100000000|000000011111110000011111111111110000000000000000000000000000000011111111111111111100000110000000|000000011111110000011111111111111100000000000000000000000000011111111111111111111100000110000000|000000011111111100111111111111111111111111111100001111111111111101111111111111111000000010000000|000000011111111111111111111110000111111111111111111111111111110000011111111111100000000010000000|000000011111111111111111111000000011111111111111111111111111100000011111111111100000000000000000|000000111111111111111111110000000000001111111111111111111110000000001111111111100000000000000000|000000011000000001111111100000000000000011111111111111111100000000000011111111100011100000000000|000000011000000000111111100000000000000011111011111111111000000000000001111111110111000000000000|000000011000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000011000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111011111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111110000000000000011111111111111111000000000000001111111110000000000000000|000000000000000000111111111000000000000111111111111111111100000000000011111111110000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111111100000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111100000000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111000000000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111000000000000000000000|000000000000000000011111111111111111100111111111111111111110111111111111111000000111000000000000|000100001000000111111111111111111111100111111111111111111100011111111111111000001111111111111000|000111111111000000011111111111111000000011111111111111111100010111111111111000001111111111100000|000000001110000000000111111110000000000011111111111111111100000000110000000000000000000000000000|000000000000000000000000000000000000000011111111111111111000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111100000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111100000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111100000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',ex:{},out:{pan:'west',x:.17,y:.44},exit:[.5,.955,.07],clamp:(x,y)=>[Math.max(.02,Math.min(.98,x)),Math.max(.25,Math.min(.985,y))],
+ h:[{id:'mclerk',n:'마법상인 · 물건 사기',r:[.33,.12,.68,.42],door:[.5,.47]},{id:'mbrew',n:'가마솥 · 물약 제조',r:[.76,.10,.93,.33],door:[.82,.37]}]};
+T2IN.alchemy=Object.assign(T2IN.alchemy||{},{west:'mshop'});
+const MSI=[
+ {t:0,k:'pot:heal',n:'회복 물약',ic:'p_heal',g:60,d:'가장 다친 동료 1명의 체력 50% 회복'},
+ {t:0,k:'pot:rage',n:'투지의 영약',ic:'p_rage',g:120,d:'파티 전원 3턴 동안 공격력 30% 증가'},
+ {t:0,k:'pot:revive',n:'소생의 물약',ic:'p_revive',g:240,d:'던전에서 쓰러진 동료 1명을 체력 50%로 일으킴'},
+ {t:2,k:'res:dust',n:'마법 가루',ic:'dust',g:50,d:'반짝이는 마력의 가루. 연금술사의 집 업그레이드 재료'},
+ {t:2,k:'res:dried',n:'건조 약초',ic:'dried',g:35,d:'잘 말린 약초. 정화제·강화 물약 재료'},
+ {t:3,k:'herb:r',n:'붉은 약초',ic:'h_r',g:15,d:'물약의 기본 재료. 회복 물약에 들어가요'},
+ {t:3,k:'herb:b',n:'푸른 약초',ic:'h_b',g:25,d:'투지의 영약 · 단련의 비약 재료'},
+ {t:3,k:'herb:g',n:'황금 약초',ic:'h_g',g:60,d:'귀한 약초. 소생의 물약 · 단련의 비약 재료'}];
+const MS={tab:0,sel:0,qty:1,pg:0};
+const msHave=o=>{const [a,b]=o.k.split(':');return a==='pot'?((S.pots||{})[b]||0):a==='herb'?(S.herbs[b]||0):((S.res||{})[b]||0)};
+const msList=()=>MSI.filter(o=>o.t===MS.tab);
+function openMShop(){const W=1672,H=941,st=uiOv('msov','assets/ui/mshop.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=msList();if(MS.sel>=L.length)MS.sel=0;
+ let h=`<button class="msx" style="${X(1560,20,90,90)}" data-ms="close" aria-label="닫기"></button><div class="mstl" style="${X(560,92,540,56)}"><span>마법</span><span>상점</span></div>`;
+ const TX=[[480,610],[620,742],[752,875],[887,1008],[1018,1140]],TN=['물약','책','결정','새싹','선물'];
+ TX.forEach(([a,b],i)=>h+=`<button class="mstab ${MS.tab===i?'on':''}" style="${X(a,205,b-a,75)}" data-ms="tab" data-v="${i}" title="${TN[i]}" aria-label="${TN[i]}"></button>`);
+ const CX=[497,626,752,879,1006],CY=[316,447,578,710];
+ for(let j=0;j<20;j++){const o=L[MS.pg*20+j];if(!o)continue;h+=`<button class="mscell ${j===MS.sel?'on':''}" style="${X(CX[j%5],CY[Math.floor(j/5)],112,110)}" data-ms="s" data-v="${j}"><img src="assets/i/${o.ic}.png" alt=""><small>${numF(o.g)}G</small></button>`}
+ if(!L.length)h+=`<div class="msemp" style="${X(500,500,620,70)}">마법상인: "이 칸은 아직 물건이 안 들어왔다네. 조만간 채워 두지."</div>`;
+ const o=L[MS.sel];
+ if(o){const tot=o.g*MS.qty,ok=S.gold>=tot;
+  h+=`<div class="msic" style="${X(1212,244,118,118)}"><img src="assets/i/${o.ic}.png" alt=""></div><div class="msnm" style="${X(1368,258,220,42)}">${esc(o.n)}</div>
+  <div class="msds" style="${X(1212,400,378,124)}">${esc(o.d)}<small>보유 ${numF(msHave(o))}개 · 내 골드 ${numF(S.gold)}G</small></div>
+  <button class="mspm" style="${X(1232,588,58,56)}" data-ms="q-" aria-label="수량 줄이기"></button><div class="msq" style="${X(1300,590,200,50)}">${MS.qty}</div><button class="mspm" style="${X(1510,588,58,56)}" data-ms="q+" aria-label="수량 늘리기"></button>
+  <div class="msp ${ok?'':'no'}" style="${X(1300,668,270,52)}">${numF(tot)} G</div>
+  <button class="msbuy" style="${X(1240,770,320,72)}" data-ms="buy" ${ok?'':'disabled'}>${ok?'구매하기':'골드가 부족해요'}</button>`}
+ st.innerHTML=h;
+ st.onclick=e=>{const t=e.target.closest('[data-ms]');if(!t)return;const a=t.dataset.ms,v=+t.dataset.v;try{SFX.play('ui')}catch(_){}
+  if(a==='close')return $('#msov').remove();
+  if(a==='tab'){MS.tab=v;MS.sel=0;MS.qty=1;MS.pg=0}
+  if(a==='s'){MS.sel=v;MS.qty=1}
+  const o=msList()[MS.sel];
+  if(a==='q-')MS.qty=Math.max(1,MS.qty-(e.shiftKey?10:1));
+  if(a==='q+'&&o)MS.qty=Math.min(99,MS.qty+(e.shiftKey?10:1));
+  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('coin')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
+  openMShop()}}
 
 /* 길드 2층 회의실 안쪽 바닥 열기 (테이블 제외) */
 (()=>{const P=T2P.ghq2;if(!P||!P.mask)return;const M=P.mask.split('|'),H=M.length,W=M[0].length;for(let y=0;y<H;y++){const r=M[y].split(''),fy=(y+.5)/H;for(let x=0;x<W;x++){const fx=(x+.5)/W;const room=fx>.605&&fx<.905&&fy>.575&&fy<.715,table=fx>.69&&fx<.88&&fy>.605&&fy<.67,door=fx>.565&&fx<.62&&fy>.655&&fy<.715;if((room&&!table)||door)r[x]='1'}M[y]=r.join('')}P.mask=M.join('|');P._m=null})();
