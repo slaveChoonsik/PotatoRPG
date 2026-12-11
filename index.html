@@ -463,7 +463,9 @@ body.cutmode::before,body.cutmode::after{height:6.5vh}
 #cutdoc .cf{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:66%;background:rgba(255,250,238,.94);border:.2cqw solid #b8905a;border-radius:1cqw;padding:1.2cqw 2cqw;display:grid;gap:.9cqw;color:#3a2414;font-size:1.45cqw;box-shadow:0 .4cqw 1.5cqw #0008}
 #cutdoc .chk{display:flex;align-items:center;gap:.8cqw;cursor:pointer;font-weight:700}#cutdoc .chk input{width:1.8cqw;height:1.8cqw}
 #cutdoc .sg{display:flex;align-items:center;gap:1.2cqw}#cutdoc .sg span{font-weight:800;white-space:nowrap}
-#cutdoc .sgb{flex:1;min-height:3.4cqw;border-bottom:.2cqw solid #3a2414;font-family:"Nanum Pen Script","Nanum Brush Script",cursive;font-size:3cqw;color:#1a1a5a;position:relative;padding-left:1cqw;line-height:3.4cqw}
+#cutdoc .sgb{flex:1;min-height:3.4cqw;border-bottom:.2cqw solid #3a2414;font-family:"Nanum Pen Script","Nanum Gothic",sans-serif;font-size:3.8cqw;letter-spacing:.05em;color:#1a1a5a;position:relative;padding-left:1cqw;line-height:3.4cqw}
+#cutdoc .sgb input{width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:0;line-height:3.4cqw}#cutdoc .sgb input::placeholder{color:#8a7a9a88;font-size:2.2cqw}
+#cutdoc .ctm{font-size:1.15cqw;color:#7a5a3a;margin-top:-.4cqw;text-align:center}#cutdoc .ctm.bad{color:#c0283a;font-weight:800}
 #cutdoc .sgb.stamp::after{content:'印';position:absolute;right:1cqw;top:50%;transform:translateY(-50%) rotate(-12deg);width:3.4cqw;height:3.4cqw;border:.3cqw solid #c8202a;border-radius:50%;color:#c8202a;font-size:1.8cqw;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:serif;animation:stampIn .25s both}
 @keyframes stampIn{from{transform:translateY(-50%) rotate(-12deg) scale(2);opacity:0}}
 #cutdoc button{font-size:1.4cqw;padding:.6cqw 1.6cqw;border-radius:99px;border:.15cqw solid #8a5a2a;background:#f8e0b0;color:#3a2414;font-weight:900;cursor:pointer}
@@ -627,7 +629,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 .gearb.gimg{background:none!important;padding:0!important;border:0}
 .gearb.gimg img{width:46px;height:46px;display:block;filter:drop-shadow(0 2px 3px #0008)}
 .gearb.gimg:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
 .u2fr{border-style:solid;border-width:calc(var(--u)*1.3);border-image:url(assets/ui2/fr.png) 62 fill/calc(var(--u)*1.6) stretch;box-sizing:border-box}
@@ -5429,7 +5431,7 @@ const EMA={ex:3,exq:2,sweat:3,gloom:3,dizzy:3};
 const EPN={suit:'정장대머리',doc:'의사맨',w:'춘식이워치'};
 const SF=i=>'assets/ep0/suit_f'+i+'.png?v=1',DOCF='assets/u/doctor_face.png?v=1';
 const epMe=()=>S.roster.find(z=>z.id===S.party[0])||S.roster[0];
-const epMeN=()=>{const m=epMe();return m?m.name:'나'};
+const epMeN=()=>{if(S.nick)return S.nick;const m=epMe();return m?m.name:'나'};
 const epMeF=()=>{const m=epMe();return m&&m.uq?`assets/u/${m.uq}_face.png${FV[m.uq]||''}`:''};
 const ME=t=>({n:epMeN(),f:epMeF(),t});
 const IN=t=>({n:epMeN(),f:epMeF(),t,k:'in'});
@@ -5453,11 +5455,14 @@ function cutPath(P,x0,y0,x1,y1){if(!P||!P.mask)return[[x1,y1]];if(!P._m)P._m=P.m
  const out=[];let cur=[x0,y0],i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!los(cur,pts[j]))j--;out.push(pts[j]);cur=pts[j];i=j+1}return out}
 
 /* ---------- 배우(정장대머리·의사맨) ---------- */
-function cutAct(id,k,x,y,anim='idle',o={}){CUT.acts[id]=Object.assign({id,k,x,y,anim,t0:performance.now(),flip:0,pan:T2.pan,ms:anim==='run'?85:140,vis:1},o);return CUT.acts[id]}
+/* 정장대머리도 플레이어처럼 못 가는 곳(벽·분수·가구)에 서거나 지나가지 않게: 가장 가까운 걸을 수 있는 곳으로 붙여요 */
+const WALKERS={suit:1};
+function cutSnap(P,x,y){if(!P||!P.mask||t2Walk(P,x,y))return[x,y];for(let r=.004;r<.25;r+=.004)for(let k=0;k<32;k++){const a=k/32*Math.PI*2,nx=x+Math.cos(a)*r/1.33,ny=y+Math.sin(a)*r;if(t2Walk(P,nx,ny))return[nx,ny]}return[x,y]}
+function cutAct(id,k,x,y,anim='idle',o={}){if(WALKERS[k]&&!o.free)[x,y]=cutSnap(T2P[T2.pan],x,y);CUT.acts[id]=Object.assign({id,k,x,y,anim,t0:performance.now(),flip:0,pan:T2.pan,ms:anim==='run'?85:140,vis:1},o);return CUT.acts[id]}
 function cutAnim(id,anim,o={}){const a=CUT.acts[id];if(!a)return;a.anim=anim;a.t0=performance.now();a.once=!!o.once;a.ms=o.ms||(anim==='run'?85:anim==='fw'||anim==='bw'?110:140);if(o.flip!=null)a.flip=o.flip;a.hold=o.hold;return new Promise(r=>{if(!o.once)return r();const n=EPA[a.k].F[anim].length;setTimeout(r,n*a.ms/(EP0.sp||1))})}
 function cutDirAnim(a,dx,dy){const E=EPA[a.k];if(a.k==='doc'){a.anim='run';a.ms=80;if(Math.abs(dx)>.0001)a.flip=E.runR?(dx<0?1:0):(dx>0?1:0);return}
  if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.ms=90;a.flip=E.runR?(dx<0?1:0):(dx>0?1:0)}else{a.anim=dy>0?'fw':'bw';a.ms=110;a.flip=0}}
-function cutWalk(who,x,y,o={}){return new Promise(res=>{const P=T2P[T2.pan],a=who==='me'?null:CUT.acts[who],x0=a?a.x:T2.x,y0=a?a.y:T2.y;const path=o.direct?[[x,y]]:cutPath(P,x0,y0,x,y);CUT.mv=CUT.mv.filter(m=>m.who!==who);CUT.mv.push({who,path,spd:(o.spd||.2),res,end:o.end,face:o.face})})}
+function cutWalk(who,x,y,o={}){return new Promise(res=>{const P=T2P[T2.pan],a=who==='me'?null:CUT.acts[who],x0=a?a.x:T2.x,y0=a?a.y:T2.y;if(a&&WALKERS[a.k]&&!o.direct)[x,y]=cutSnap(P,x,y);const path=o.direct?[[x,y]]:cutPath(P,x0,y0,x,y);CUT.mv=CUT.mv.filter(m=>m.who!==who);CUT.mv.push({who,path,spd:(o.spd||.2),res,end:o.end,face:o.face})})}
 function cutFace(who,f){if(who==='me'){T2.face=f;return}const a=CUT.acts[who];if(!a)return;const E=EPA[a.k];if(a.k==='suit'){a.anim=f===0?'back':f===2?'idle':'stand';a.flip=f===3?1:0}else{a.flip=f===1?1:0}}
 function cutEmo(who,n,ms=1400){CUT.emo.push({who,n,t0:performance.now(),ms});const n0=n;n=n.replace('e:','');try{SFX.play(n0==='e:shine'?'buff':n0==='e:heart'?'heal':n0==='e:gloom'?'ep0sigh':n0==='e:angry'?'hurt':n==='q'||n==='qy'?'pop':n==='sweat'?'nd':n==='sigh'?'ep0sigh':'event')}catch(e){}}
 function cutTick(t){const dt=Math.min(50,t-(CUT.lastT||t))/1000*(EP0.sp||1);CUT.lastT=t;let meMv=0;
@@ -5511,13 +5516,31 @@ function cutBanner(sub,done,num='0'){return new Promise(res=>{const d=cutOv('cut
  const close=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},700)};
  if(done){setTimeout(close,3600/(EP0.sp||1));return}
  const b=d.querySelector('.bstart');let ok=false;const go=()=>{if(ok)return;ok=true;try{SFX.play('ui')}catch(e){}b.classList.add('pressed');setTimeout(close,250)};b.onclick=go;const kd=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.removeEventListener('keydown',kd);go()}};document.addEventListener('keydown',kd);if(window.EP0AUTO)setTimeout(go,1600)})}
-function cutContract(){return new Promise(res=>{try{SFX.play('open')}catch(e){}const d=cutOv('cutdoc');const nm=epMeN();
- d.innerHTML=`<div class="cd"><img src="assets/ep0/cg_contract.jpg?v=1" alt="근로계약서"><div class="cf"><label class="chk"><input type="checkbox" id="ctok"> 위 근로 조건을 모두 확인했으며 이에 동의합니다.</label><div class="sg"><span>근로자 서명</span><div class="sgb" id="ctsig"></div><button id="ctsign" disabled>서명하기</button></div><button id="ctgo" class="go" disabled>계약서 제출</button></div></div>`;
- const ok=d.querySelector('#ctok'),sb=d.querySelector('#ctsign'),go=d.querySelector('#ctgo'),sig=d.querySelector('#ctsig');
- ok.onchange=()=>{sb.disabled=!ok.checked;try{SFX.play('ui')}catch(e){}};
- sb.onclick=()=>{sb.disabled=true;ok.disabled=true;let i=0;const iv=setInterval(()=>{i++;sig.textContent=nm.slice(0,i);try{SFX.play('step')}catch(e){}if(i>=nm.length){clearInterval(iv);setTimeout(()=>{sig.classList.add('stamp');try{SFX.play('brk')}catch(e){}go.disabled=false;if(window.EP0AUTO)setTimeout(()=>go.click(),500)},300)}},160)};
+/* 근로계약서: 서명 칸에 닉네임을 직접 입력 (친구·길드 기능에서 쓰는 고유 닉네임 · 서버에서 중복 확인) */
+const NICKRE=/^[가-힣A-Za-z0-9]{2,12}$/;
+function nickErr(v){if(!v)return'닉네임을 입력해 주세요.';if(/[ㄱ-ㅎㅏ-ㅣ]/.test(v))return'완성된 글자로 입력해 주세요.';if(v.length<2||v.length>12)return'닉네임은 2~12자로 정해 주세요.';if(!NICKRE.test(v))return'한글·영문·숫자만 쓸 수 있어요. (띄어쓰기·기호 불가)';return''}
+async function nickClaim(v){ // 서버에 등록. 로그인 기능이 꺼져 있거나 SQL(003) 설치 전이면 이 기기에만 저장
+ const A=window.ACCT;if(!A||!A.sb||!A.user)return{ok:true,local:true};
+ try{const {data,error}=await A.sb.rpc('set_nickname',{p_nick:v});
+  if(error){if(/set_nickname|PGRST202|schema cache|does not exist/i.test((error.code||'')+' '+(error.message||'')))return{ok:true,local:true};return{ok:false,msg:A.korErr(error)}}
+  if(data&&data.ok){A.profile=Object.assign(A.profile||{},{nickname:v});return{ok:true}}
+  return{ok:false,msg:data&&data.reason==='taken'?'이미 다른 플레이어가 쓰고 있는 닉네임이에요.':data&&data.reason==='bad'?'쓸 수 없는 닉네임이에요.':'닉네임을 등록하지 못했어요.'}}
+ catch(e){return{ok:false,msg:'서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.'}}}
+function nickApply(v){S.nick=v;save()}
+function cutContract(){return new Promise(res=>{try{SFX.play('open')}catch(e){}const d=cutOv('cutdoc');
+ const pf=window.ACCT&&ACCT.profile,pre=S.nick||(pf&&pf.nickname&&pf.nickname!=='모험가'?pf.nickname:'');
+ d.innerHTML=`<div class="cd"><img src="assets/ep0/cg_contract.jpg?v=1" alt="근로계약서"><div class="cf"><label class="chk"><input type="checkbox" id="ctok"> 위 근로 조건을 모두 확인했으며 이에 동의합니다.</label><div class="sg"><span>근로자 서명</span><div class="sgb" id="ctsig"><input id="ctnick" maxlength="12" autocomplete="off" spellcheck="false" placeholder="닉네임 입력 (2~12자)" value="${esc(pre)}"></div><button id="ctsign" disabled>서명하기</button></div><small class="ctm" id="ctmsg">이 이름이 게임 속 내 이름이자 친구·길드에서 보이는 닉네임이 돼요.</small><button id="ctgo" class="go" disabled>계약서 제출</button></div></div>`;
+ const ok=d.querySelector('#ctok'),sb=d.querySelector('#ctsign'),go=d.querySelector('#ctgo'),sig=d.querySelector('#ctsig'),inp=d.querySelector('#ctnick'),mg=d.querySelector('#ctmsg');
+ const tip=(t,bad)=>{mg.textContent=t;mg.classList.toggle('bad',!!bad)};
+ const upd=()=>{const v=inp.value.trim(),e=nickErr(v);sb.disabled=!ok.checked||!!e||sig.classList.contains('stamp');if(v&&e)tip(e,1);else tip(ok.checked?'서명하기를 누르면 닉네임이 확정돼요.':'먼저 위 근로 조건에 동의해 주세요.')};
+ ok.onchange=()=>{try{SFX.play('ui')}catch(e){}upd();if(ok.checked)setTimeout(()=>inp.focus(),50)};
+ inp.oninput=upd;inp.onkeydown=e=>{if(e.key==='Enter'&&!sb.disabled){e.preventDefault();sb.click()}e.stopPropagation()};inp.onkeyup=e=>e.stopPropagation();
+ sb.onclick=async()=>{const v=inp.value.trim(),e=nickErr(v);if(e)return tip(e,1);sb.disabled=true;inp.disabled=true;ok.disabled=true;tip('닉네임 확인 중…');
+  const r=await nickClaim(v);if(!r.ok){tip(r.msg,1);inp.disabled=false;ok.disabled=false;upd();inp.focus();inp.select();return}
+  nickApply(v);inp.remove();let i=0;const iv=setInterval(()=>{i++;sig.textContent=v.slice(0,i);try{SFX.play('step')}catch(e){}if(i>=v.length){clearInterval(iv);setTimeout(()=>{sig.classList.add('stamp');try{SFX.play('brk')}catch(e){}tip(`「${v}」 님, 계약이 체결됐어요!`);go.disabled=false;if(window.EP0AUTO)setTimeout(()=>go.click(),500)},300)}},140)};
  go.onclick=()=>{try{SFX.play('chest')}catch(e){}d.classList.add('out');setTimeout(()=>{d.remove();res()},500)};
- if(window.EP0AUTO){setTimeout(()=>{ok.checked=true;ok.onchange()},700);setTimeout(()=>sb.click(),1200)}})}
+ upd();
+ if(window.EP0AUTO){setTimeout(()=>{ok.checked=true;ok.onchange();if(!inp.value)inp.value='테스터'+Math.floor(Math.random()*900+100);upd()},700);setTimeout(()=>sb.click(),1200)}})}
 function cutWatchGet(){return new Promise(async res=>{try{SFX.play('drop5');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}await cutCG('assets/ep0/cg_watch.jpg?v=1',{cls:'gold',html:'<div class="rays"></div><div class="glint"></div>',ms:500});await cutSys('「춘식이워치」를 획득했습니다!','assets/ep0/watch_face.png?v=1');await cutCGHide(500);res()})}
 
 /* ---------- 마을 장면 전환 ---------- */
