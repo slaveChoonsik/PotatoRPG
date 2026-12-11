@@ -5827,7 +5827,7 @@ async function ep1s08(){ep1Save('08');
 
 async function ep1s09(){ep1Save('09');ep1Obj(null);epClear();cutStart();window.__bgmForce='village';
  if(T2.pan!=='plaza'||Math.hypot((T2.x-.29)*1.33,T2.y-.45)>.1)await cutGo('plaza',.29,.45,2);T2.y=Math.max(T2.y,.45);cutFace('me',2);await wait(400);
- await epSay(IN('심부름 한 번에 5만 골드라니.'),IN('생각보다 괜찮은 직장일지도?'));
+ await epSay(IN('심부름 한 번에 500골드라니.'),IN('생각보다 괜찮은 직장일지도?'));
  cutAct('doc','doc',.86,.62,'idle',{flip:0});await cutCam(.6,.52,900);cutEmo('doc','e:ex',1300);try{SFX.play('shout')}catch(e){}await wait(700);
  const pr=cutWalk('doc',T2.x+.05,T2.y+.03,{spd:.42});await cutCamBack(700);await pr;CUT.acts.doc.flip=0;cutFace('me',1);
  await epSay(DO('님앙!! 어디감?'),ME('마스터님 심부름으로 광진마트에 가려고요.'),DO('모임!! 같이 가셈!!'),DO('우리 동료잖슴!'));
