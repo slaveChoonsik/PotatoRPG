@@ -5549,7 +5549,7 @@ function cutContract(){return new Promise(res=>{try{SFX.play('open')}catch(e){}c
  go.onclick=()=>{try{SFX.play('chest')}catch(e){}d.classList.add('out');setTimeout(()=>{d.remove();res()},500)};
  upd();
  if(window.EP0AUTO){setTimeout(()=>{ok.checked=true;ok.onchange();if(!inp.value)inp.value='테스터'+Math.floor(Math.random()*900+100);upd()},700);setTimeout(()=>sb.click(),1200)}})}
-function cutWatchGet(){return new Promise(async res=>{try{SFX.play('drop5');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}await cutCG('assets/ep0/cg_watch.jpg?v=1',{cls:'gold',html:'<div class="rays"></div><div class="glint"></div>',ms:500});await cutSys('「춘식이워치」를 획득했습니다!','assets/ep0/watch_face.png?v=1');await cutCGHide(500);res()})}
+function cutWatchGet(){return new Promise(async res=>{try{SFX.play('drop5');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}await cutCG('assets/ep0/cg_watch.jpg?v=1',{cls:'gold',html:'<div class="rays"></div><div class="glint"></div>',ms:500});await cutSys('「춘식이워치」를 획득했습니다!','assets/ep0/watch_face.png?v=2');await cutCGHide(500);res()})}
 
 /* ---------- 마을 장면 전환 ---------- */
 async function cutGo(pan,x,y,face=2){T2.pan=pan;T2.x=x;T2.y=y;T2.face=face;T2.goal=null;T2.camX=T2.camY=null;CUT.trail=[];for(const k in TKEY)delete TKEY[k];if(SCREEN!=='village'){SCREEN='village'}render();await wait(60)}
@@ -5659,7 +5659,7 @@ function epWaitFor(fn,iv=250){return new Promise(res=>{const w=setInterval(()=>{
 function epObj(t,arrows){S.ep0=S.ep0||{};S.ep0.obj=t||null;CUT.arrow=arrows||null;S.ep0.arw=arrows||null;epHudUpd()}
 const epCur=()=>S.ep0&&!S.ep0.done?S.ep0:S.ep1&&!S.ep1.done?S.ep1:null;
 const epObjT=()=>{const E=epCur();return E&&E.obj||(typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':'')};
-function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=1" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
+function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=2" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
 function epHudUpd(){const b=$('.ep0w .ep0o'),o=epObjT();if(b){b.hidden=!o;b.textContent=o;b.parentNode.classList.toggle('due',typeof mtaxDue==='function'&&mtaxDue())}else if(SCREEN==='village'&&$('#town2')&&S.ep0&&(S.ep0.watch||S.ep0.done)){const sec=$('.townw');if(sec&&!$('.ep0w'))sec.insertAdjacentHTML('beforeend',epHud())}}
 async function epW(...t){try{SFX.play('ep0buzz')}catch(e){}const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map(WA))}
 function epHook(){if(EP0.hooked)return;EP0.hooked=1;
@@ -5785,9 +5785,9 @@ function epGoldFx(amt,from){try{SFX.play('gold')}catch(e){}epGoldShow(3200,amt,f
 function epFlash(ms=900){const d=cutOv('cutflash');d.style.transition='none';d.style.opacity=0;void d.offsetWidth;d.style.transition=`opacity ${180/(EP0.sp||1)}ms`;d.style.opacity=1;return wait(220).then(()=>{setTimeout(()=>{d.style.transition=`opacity ${ms/(EP0.sp||1)}ms`;d.style.opacity=0;setTimeout(()=>d.remove(),ms+100)},120)})}
 function epWatchFx(mode){/* 화면 오른쪽 위에 떠 있는 춘식이워치: shake(공포) · off(화면 끔) · null(제거) */
  if(!mode){const d=$('#cutwatch');if(d){d.classList.add('out');setTimeout(()=>d.remove(),400)}return}
- const d=cutOv('cutwatch',mode+(EP0.dlgTop?' lo':''));d.innerHTML=`<img src="assets/ep0/watch_face.png?v=1" alt="">${mode==='shake'?'<i>덜덜</i>':'<i class="o">…</i>'}`;if(mode==='shake'){try{SFX.play('ep0buzz')}catch(e){}}}
+ const d=cutOv('cutwatch',mode+(EP0.dlgTop?' lo':''));d.innerHTML=`<img src="assets/ep0/watch_face.png?v=2" alt="">${mode==='shake'?'<i>덜덜</i>':'<i class="o">…</i>'}`;if(mode==='shake'){try{SFX.play('ep0buzz')}catch(e){}}}
 function epNotice(){return new Promise(res=>{try{SFX.play('ep0buzz');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
- d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=1" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
+ d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=2" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1400)},600)})}
 function epUnlock(name,sub){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
  d.innerHTML=`<div class="ul"><div class="rays"></div><span class="k">신규 기능 해금</span><img src="assets/emo/shine.png?v=1" alt=""><b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
