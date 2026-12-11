@@ -129,7 +129,7 @@ function showLogin(note,ok){
   setTimeout(()=>{const f=$q('#acEmail');if(f)f.focus()},50);
   if(note)msg(note,ok);
   const remSet=()=>{try{localStorage.setItem(REM,$q('#acRem').checked?'1':'0')}catch(e){}};
-  $q('#acToSignup').onclick=showSignup; $q('#acToFind').onclick=showFind; $q('#acGoogle').onclick=()=>{remSet();google()};
+  $q('#acToSignup').onclick=showSignup; $q('#acToFind').onclick=showFind; if($q('#acGoogle'))$q('#acGoogle').onclick=()=>{remSet();google()};
   $q('#acForm').onsubmit=async e=>{e.preventDefault();const email=$q('#acEmail').value.trim(),pw=$q('#acPw').value;
     if(!email||!pw)return msg('이메일과 비밀번호를 입력해 주세요.');
     remSet();busy(1);msg('로그인 중…',1);
