@@ -5591,7 +5591,7 @@ async function ep0s07(){epSave('07');epClear();cutStart();window.__bgmForce='ep0
  await cutAnim('suit','take',{once:1,ms:300});await wait(300);await epSay(SU('춘식이워치임!!',3));
  await cutWatchGet();S.ep0.watch=1;epSave('07');
  await epSay(ME('이거… 족쇄 아닌가요?'),SU('워치임!',0),ME('아니, 아무리 봐도….'),SU('최신형임!',3));
- await cutWalk('suit',.5,.545,{spd:.18,end:'idle'});await cutAnim('suit','puton',{once:1,ms:300});try{SFX.play('brk');setTimeout(()=>SFX.play('shield'),120)}catch(e){}cutShake(260);await wait(500);
+ await cutWalk('suit',.5,.545,{spd:.18,end:'idle'});{const n=((EPA.suit&&EPA.suit.F.puton)||[0]).length*300/(EP0.sp||1);setTimeout(()=>{try{SFX.play('clack')}catch(e){}},Math.max(0,n-500))}await cutAnim('suit','puton',{once:1,ms:300});cutShake(260);await wait(500);
  await epSay(IN('왜 잠기는 소리가 나지?'));try{SFX.play('ep0buzz')}catch(e){}await wait(300);
  await epSay(WA('님앙!! 신규 사용자 등록 완료임!!'),WA('(주) 모험가길드 입사 ㅊㅋㅊㅋ'),WA('앞으로 잘 부탁함!!'));cutEmo('me','sigh',1600);await wait(900);await epSay(IN('…나 취업한 거 맞지?'));
  window.__bgmForce=null;await cutFade(1,1600);epClear();return ep0s08()}
@@ -5765,7 +5765,8 @@ const docM=()=>S.roster.find(z=>z.uq==='doctor');
 function ep1Save(st){S.ep1=S.ep1||{};if(st)S.ep1.st=st;save()}
 /* 골드 획득 사운드(띠링) */
 const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.7*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-{const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();return _p(k)}}
+const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.9*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+{const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();return _p(k)}}
 
 /* ---------- 연출 도구 ---------- */
 function epGoldShow(ms,amt,from){const sp=$('.hudv span[title="골드"]'),r=sp?sp.getBoundingClientRect():{left:150,top:10,width:80,height:30};let d=$('#gfx');if(d)d.remove();d=document.createElement('div');d.id='gfx';d.innerHTML=`${ic('coin','골드')}<b>${from!=null?from:S.gold}</b>${amt?`<i class="gplus">+${amt.toLocaleString()}</i>`:''}`;
