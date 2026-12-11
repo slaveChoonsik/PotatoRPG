@@ -613,6 +613,20 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #cutban .bstart:hover{filter:brightness(1.2)}
 #cutban .bstart.pressed{transform:scale(.94);filter:brightness(1.3)}
 @keyframes bfloat{50%{transform:translateY(-6px) scale(1.03)}}
+
+.hudv.hudn{display:flex;align-items:center;gap:0;flex-wrap:nowrap;max-width:none;top:6px;left:6px}
+.hudn .hcap{height:50px;width:auto;flex:none;position:relative;z-index:2;filter:drop-shadow(0 2px 2px #0006)}
+.hudn .hcap.l{margin-right:-22px}.hudn .hcap.r{margin-left:-22px}
+.hudn .hbar{display:flex;align-items:center;gap:14px;height:34px;padding:0 26px;background:url(assets/ui2/top/bar.png?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px #0006)}
+.hudv.hudn span{background:none;border:0;border-radius:0;padding:0;gap:4px;position:relative}
+.hudv.hudn span+span::before{content:'';position:absolute;left:-8px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#e8b860;box-shadow:0 0 3px #ffd88a}
+.hudn .hi,.hudn .ic{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 1px #0008)}
+.hudv.hudn b{font-size:14px;color:#fff3d8;text-shadow:0 1px 0 #2a0a30,0 0 4px #00000080;font-weight:800}
+.hudn .lv{font-style:normal;font-weight:900;font-size:11px;color:#ffd88a;text-shadow:0 1px 0 #2a0a30}
+.hudn .phs,.hudn .ttl{color:#f0d8f0;font-size:11px}
+.gearb.gimg{background:none!important;padding:0!important;border:0}
+.gearb.gimg img{width:46px;height:46px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.gearb.gimg:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -1513,7 +1527,7 @@ function facStatus(id){
   alchemy:`약초 ${(S.herbs.r||0)+(S.herbs.b||0)+(S.herbs.g||0)}개 · 물약 ${(S.pots.heal||0)+(S.pots.rage||0)+(S.pots.revive||0)}병`,
   cave:`최고 도달 지하 ${S.best}층`}[id];
 }
-function hudHtml(){return`<div class="hudv"><span title="${S.day}일차 ${PHN[S.phase]}">${ic(isDusk()?'sunset':'sun',PHN[S.phase])}<b>${S.day}</b><small class="phs">${PHN[S.phase]}</small></span><span title="길드 레벨 · 명성${S.title?' · 대표 칭호 '+S.title:''}">Lv<b>${S.guild.lv}</b>${S.title?`<small class="ttl">「${esc(S.title)}」</small>`:''}</span><span title="골드">${ic('coin','골드')}<b>${S.gold}</b></span><span title="감자">${ic('potato','감자')}<b>${S.food.p}</b></span><span title="고구마">${ic('sweet','고구마')}<b>${S.food.s}</b></span><span title="광석">${ic('ore','광석')}<b>${S.ore}</b></span><span title="수호자의 증표">${ic('mark','증표')}<b>${S.marks}</b></span><span title="몽">${ic('spirit','몽')}<b>${S.mongs||0}</b></span></div>`}
+function hudHtml(){const T='assets/ui2/top/',I=(n,a)=>`<img class="hi" src="${T}${n}.png?v=1" alt="${a}">`,night=S.phase==='evening'||S.phase==='night';return`<div class="hudv hudn"><img class="hcap l" src="${T}capl.png?v=1" alt=""><div class="hbar"><span title="${S.day}일차 ${PHN[S.phase]}">${I(night?'moon':'sun',PHN[S.phase])}<b>${S.day}</b><small class="phs">${PHN[S.phase]}</small></span><span title="길드 레벨 · 명성${S.title?' · 대표 칭호 '+S.title:''}"><i class="lv">Lv</i><b>${S.guild.lv}</b>${S.title?`<small class="ttl">「${esc(S.title)}」</small>`:''}</span><span title="골드">${I('coin','골드')}<b>${S.gold}</b></span><span title="감자">${I('potato','감자')}<b>${S.food.p}</b></span><span title="고구마">${I('sweet','고구마')}<b>${S.food.s}</b></span><span title="광석">${I('ore','광석')}<b>${S.ore}</b></span><span title="수호자의 증표">${I('crystal','증표')}<b>${S.marks}</b></span><span title="메타몽">${ic('spirit','메타몽')}<b>${S.mongs||0}</b></span></div><img class="hcap r" src="${T}capr.png?v=1" alt=""></div>`}
 
 const GSTAR={C:1,N:2,R:3,E:4,L:5};
 const ACQIMG={allr:1,teddy:1,pack:1,crus:1,sprout:1,moon:1,cheer:1,lazy:1,agent:1,shushu:1,beach:1,dancer:1,spear:1,miko:1,knight3:1,gumiho:1,doctor:1,butler:1,bear:1,fairy:1,assn:1,bluff:1,seokju:1,angel:1,doya:1,jeogyeok:1,ber:1,kafne:1,mudi:1,tissue:1,noel:1,gungsung:1,chunsik:1,kokyo:1,nerio:1,rina:1,kail:1,cutie:1,pirate:1,chunsam:1,chunbae:1,minsik:1,banjjak:1,grok:1,rose:1,polly:1,bitdol:1,doyun:1,yong:1};
@@ -2140,7 +2154,7 @@ let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];const U=[...['plaza
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb" data-act="record" title="저장 · 설정" aria-label="저장 · 설정">${ic('gear')}</button><button class="gearb petb" data-act="pets" title="펫" aria-label="펫">🐾</button>${epHud()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button><button class="gearb petb" data-act="pets" title="펫" aria-label="펫">🐾</button>${epHud()}</section></div>`;
  const cv=$('#town2');
  const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(P).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])]};
  cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
@@ -2194,7 +2208,7 @@ function rVillage(){
  const tip=PH_TIP[S.phase];
  const [VW,VH]=sizeTown();buildTown();
  const lab=b=>{const B2=BLD.find(x=>x.id===b.id);let p;if(b.id==='cave')p=iso(4.6,4.6,62);else if(b.id==='farm')p=iso(21,21,26);else p=iso(B2.x+B2.w/2,B2.y+B2.d/2,B2.H+B2.rh+6);return`<button class="tl" data-act="place" data-v="${b.id}" aria-label="${b.n}" title="${b.n}${B2&&B2.lv?' Lv.'+B2.lv:''}" style="left:${p[0]/TW*100}%;top:${p[1]/TH*100}%">${ic(b.id)}${B2&&B2.lv>1?`<i class="tlv">${B2.lv}</i>`:''}</button>`};
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb" data-act="record" title="저장 · 설정" aria-label="저장 · 설정">${ic('gear')}</button></section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button></section></div>`;
  const cv=$('#town');
  cv.addEventListener('mousemove',e=>{const id=townHit(e);if(id!==HOV)setHov(id);const tt=$('#ttip'),n=hovName(id);tt.hidden=!n;if(n){const r=cv.getBoundingClientRect();tt.textContent=n;tt.style.left=(e.clientX-r.left+14)+'px';tt.style.top=(e.clientY-r.top+10)+'px'}});
  cv.addEventListener('mouseleave',()=>{setHov(null);$('#ttip').hidden=true});
