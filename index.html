@@ -1669,7 +1669,7 @@ Object.assign(T2P,{
   {id:'sleep',n:'벽난로 라운지 · 하루 마치기',r:[.42,.13,.58,.40],door:[.50,.43]}]}});
 /* ===== 오픈월드 마을: 바깥 5칸(광장·북·남·동·서)을 한 장(world.jpg)으로 이어 붙여요 =====
    좌표·건물·NPC 데이터는 칸별 그대로 쓰고, 칸 경계를 넘으면 자연스럽게 옆 칸 좌표로 바뀌어요. 단위: 칸 한 장의 너비/높이 */
-const OW={img:'assets/town/world.jpg?v=2',x0:-.461,x1:1.472,y0:-.652,y1:1.40,
+const OW={on:false/* 오픈월드 끔: 원래대로 칸별 마을 (켜려면 true) */,img:'assets/town/world.jpg?v=2',x0:-.461,x1:1.472,y0:-.652,y1:1.40,
  pans:{plaza:{ox:0,oy:0},north:{ox:0,oy:-.63},west:{ox:-.461,oy:-.022},east:{ox:.472,oy:-.022},south:{ox:0,oy:.40}}};
 function owOwner(wx,wy){if(wx>=0&&wx<1&&wy>=0&&wy<1)return'plaza';if(wx>=0&&wx<1&&wy<0&&wy>=-.63)return'north';if(wx>=0&&wx<1&&wy>=1&&wy<1.40)return'south';
  if(wx<0&&wx>=-.461&&wy>=-.022&&wy<.978)return'west';if(wx>=1&&wx<1.472&&wy>=-.022&&wy<.978)return'east';return null}
@@ -1677,10 +1677,10 @@ function owOwner(wx,wy){if(wx>=0&&wx<1&&wy>=0&&wy<1)return'plaza';if(wx>=0&&wx<1
 function owSwitch(){const o=OW.pans[T2.pan];if(!o)return;const wx=T2.x+o.ox,wy=T2.y+o.oy,k=owOwner(wx,wy);if(!k||k===T2.pan)return;const Q=OW.pans[k];
  T2.pan=k;T2.x=wx-Q.ox;T2.y=wy-Q.oy;if(T2.goal){T2.goal.x+=o.ox-Q.ox;T2.goal.y+=o.oy-Q.oy}const n=$('.t2nm');if(n)n.textContent=T2P[k].n;try{epHudUpd()}catch(e){}}
 function owIn(pan,x,y){const o=OW.pans[pan];return !o||owOwner(x+o.ox,y+o.oy)===pan}
-for(const k in OW.pans){T2P[k]._ow=k;T2P[k]._ex0=T2P[k].ex;T2P[k].ex={}}
+if(!OW.on)OW.pans={};for(const k in OW.pans){T2P[k]._ow=k;T2P[k]._ex0=T2P[k].ex;T2P[k].ex={}}
 /* 이음새 길 넓히기: 서쪽 칸 오른쪽 길(가는 한 줄)과 광장 왼쪽 길이 겹치게 */
 function owOpen(P,x0,x1,y0,y1){const M=P.mask.split('|'),H=M.length,W=M[0].length;for(let gy=Math.floor(y0*H);gy<Math.ceil(y1*H);gy++){const r=M[gy].split('');for(let gx=Math.floor(x0*W);gx<Math.ceil(x1*W);gx++)r[gx]='1';M[gy]=r.join('')}P.mask=M.join('|');P._m=null;P._main=null}
-owOpen(T2P.west,.40,.47,.50,.53);owOpen(T2P.plaza,0,.05,.486,.583);
+if(OW.on){owOpen(T2P.west,.40,.47,.50,.53);owOpen(T2P.plaza,0,.05,.486,.583)}
 const CAMPSP=(()=>{const xs=[.085,.184,.266,.363],o=[];for(const y of [.313,.441,.253,.381])for(const x of xs)o.push([x,y]);return o})();
 const T2IN={guild:{plaza:'ghq1',north:'ghq1',west:'ghq1'},forge:{west:'smithy'},shop:{west:'wshop'},farm:{south:'pfarm'},kitchen:{east:'rest'},passage:{west:'lab'},tavern:{plaza:'camp',north:'camp',east:'camp'}};
 function t2Enter(pan){const P=T2P[pan];T2.ret={pan:T2.pan,x:T2.x,y:T2.y};T2.pan=pan;T2.x=P.exit[0];T2.y=P.exit[1]-.04;T2.face=0;T2.goal=null;TKEY.u=TKEY.d=TKEY.l=TKEY.r=0;rTown2()}
@@ -2204,7 +2204,7 @@ function openSmelt(){const mx=smeltMax(),opt=[1,5,10].filter(n=>n<=mx);
 queueMicrotask(()=>{ACT.smelt=v=>{const n=Math.min(+v,smeltMax());if(n<=0)return;S.res.stone-=n*SMELT.stone;S.res.wood-=n*SMELT.wood;S.ore=(S.ore||0)+n;save();render();try{SFX.play('coin')}catch(e){}openSmelt();toast(`🔥 철괴 ${n}개를 제련했어요!`)}});
 window.__ev=src=>eval(src);
 function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
-let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=[...['plaza','north','south','east','west','rest','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v=3'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt.jpg?v=2','assets/forge/oreing.png?v=1','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=3','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=4','assets/mine/ore.png?v=1'];
+let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=[...['plaza','north','south','east','west','rest','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v=3'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt.jpg?v=2','assets/forge/oreing.png?v=1','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=3','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=4','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
@@ -5505,7 +5505,7 @@ function cutPath(P,x0,y0,x1,y1){if(!P||!P.mask)return[[x1,y1]];if(!P._m)P._m=P.m
 
 /* ---------- 배우(정장대머리·의사맨) ---------- */
 /* 정장대머리도 플레이어처럼 못 가는 곳(벽·분수·가구)에 서거나 지나가지 않게: 가장 가까운 걸을 수 있는 곳으로 붙여요 */
-const WALKERS={suit:1};
+const WALKERS={suit:1,doc:1};
 /* 걸을 수 있는 칸을 덩어리로 나눠 가장 큰 덩어리(맵의 본 바닥)를 기억 — 작은 고립 칸에 끼지 않게 */
 function t2Main(P){if(P._main)return P._main;if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length,lab=new Int32Array(W*H).fill(-1);let best=-1,bestN=0,id=0;
  for(let i=0;i<W*H;i++){if(lab[i]>=0||M[(i/W)|0][i%W]!=='1')continue;const q=[i];lab[i]=id;for(let h=0;h<q.length;h++){const c=q[h],cx=c%W,cy=(c/W)|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+a,ny=cy+b;if(nx<0||ny<0||nx>=W||ny>=H)continue;const k=ny*W+nx;if(lab[k]>=0||M[ny][nx]!=='1')continue;lab[k]=id;q.push(k)}}if(q.length>bestN){bestN=q.length;best=id}id++}
@@ -5780,12 +5780,12 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const st=()=>S.ep0.
   await epWaitFor(()=>EP0.ev['o:forge']||T2.pan==='smithy');await wait(900);
   await epW('여기가 대장간임!!','던전에서 캔 광석 가져오면 장비 만들어줌!','장비 강화도 여기서 함! 쎄지려면 자주 오셈 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(9)}
- if(st()<=9){epObj('서울 감자농장에서 감자 캐기 (하루 1번!)',{plaza:[.5,.97],west:[.45,.52],smithy:[.5,.92],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]});
+ if(st()<=9){epObj('서울 감자농장에서 감자 캐기 (하루 1번!)',{plaza:[.5,.97],west:[.93,.5],smithy:[.5,.92],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]});
   await epW('님앙!! 제일 중요한거 알려줌!!','남쪽 「서울 감자농장」 가서 감자 캐셈!','감자는 하루에 딱 1번만 캘 수 있음!!');
   await epWaitFor(()=>!!$('#fmov'));await wait(600);
   await epW('씨감자 심고 물이랑 비료 주면 자람!','다 자란거 누르면 뽑을 수 있음 ㅎㅎ','감자는 밥, 요리, 회복, 납품, 연금 소환까지 다 씀!!','매일 꼭 캐셈!! 안 캐면 손해임!!');
   await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(10)}
- if(st()<=10){const d0=S.day;epObj('수용소 「벽난로 라운지」에서 하루 마치기',{plaza:[.76,.40],camp:[.5,.43],south:[.5,.03],pfarm:[.5,.92],west:[.47,.52],ghq1:[.5,.95]});
+ if(st()<=10){const d0=S.day;epObj('수용소 「벽난로 라운지」에서 하루 마치기',{plaza:[.76,.40],camp:[.5,.43],south:[.5,.03],pfarm:[.5,.92],west:[.93,.5],ghq1:[.5,.95]});
   await epW('오늘 일 끝!! 수고하셈 ㅎㅎ','하루 끝내려면 수용소 「벽난로 라운지」 가서 「하루 마치기」 누르면 됨!','자고 나면 다음 날 아침임! 감자도 다시 캘 수 있음!');
   await epWaitFor(()=>S.day>d0&&SCREEN==='village'&&!modalOpen());await wait(800);step(11)}
  if(st()<=11){await wait(400);return ep0End()}}
@@ -5919,7 +5919,7 @@ async function ep1s02(){epClear();cutStart();if(T2.pan!=='camp')await cutGo('cam
 async function ep1s03(){GIMG('assets/emo/magic.png?v=1');ep1Save('03');ep1Obj(null);epClear();cutStart();for(const k in TKEY)delete TKEY[k];T2.goal=null;window.__bgmForce=null;
  CUT.fx=[{k:'magic',x:T2.x,y:T2.y,t0:performance.now()}];try{SFX.play('genesis')}catch(e){}cutShake(300);await wait(1300);
  try{SFX.play('portal')}catch(e){}await epFlash(900);
- S.ep1.tele=1;CUT.fx=[];await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36;ep1Save('04');
+ if(!S.ep1.pre&&T2.pan!=='ghq3')S.ep1.pre={pan:T2.pan,x:T2.x,y:T2.y,face:T2.face};S.ep1.tele=1;CUT.fx=[];await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36;ep1Save('04');
  window.__bgmForce='ep0silly';await wait(700);
  cutFace('me',3);cutEmo('me','e:q',900);await wait(500);cutFace('me',1);cutEmo('me','e:q',900);await wait(500);cutFace('me',0);
  await epSay(ME('……어?'));cutEmo('me','e:q',1100);
@@ -5982,13 +5982,16 @@ async function ep1s08(){ep1Save('08');
  await epW('님앙!! 첫 정규 임무 생김!!','광진마트 ㄱㄱ');
  await epQuestCard();
  if(S.ep1.mc0==null)S.ep1.mc0=S.martClear||0;
- cutEnd();window.__bgmForce=undefined;ep1Save('08b');ep1Obj('길드 건물 밖으로 나가기',EP1ARW.out)}
+ /* 호출 전에 있던 자리로 그대로 돌려보내요 (길드마스터실에 붙잡아 두지 않음) */
+ const pre=S.ep1.pre;if(pre&&T2P[pre.pan]&&pre.pan!=='ghq3'){CUT.fx=[{k:'magic',x:T2.x,y:T2.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}await wait(700);await epFlash(700);CUT.fx=[];await cutGo(pre.pan,pre.x,pre.y,pre.face??2);await wait(300)}
+ S.ep1.pre=null;cutEnd();window.__bgmForce=undefined;ep1Save('08b');
+ if(['ghq1','ghq2','ghq3'].includes(T2.pan))ep1Obj('길드 건물 밖으로 나가기',EP1ARW.out);else ep1Obj('마을로 나가기',{camp:[.5,.88],rest:[.5,.92],lab:[.5,.9],smithy:[.5,.92],wshop:[.5,.92],pfarm:[.5,.92],mine:[.53,.9]})}
 
 async function ep1s09(){ep1Save('09');ep1Obj(null);epClear();cutStart();window.__bgmForce='village';
- if(T2.pan!=='plaza'||Math.hypot((T2.x-.29)*1.33,T2.y-.45)>.1)await cutGo('plaza',.29,.45,2);T2.y=Math.max(T2.y,.45);cutFace('me',2);await wait(400);
+ cutFace('me',2);await wait(400);
  await epSay(IN('심부름 한 번에 500골드라니.'),IN('생각보다 괜찮은 직장일지도?'));
- cutAct('doc','doc',.86,.62,'idle',{flip:0});await cutCam(.6,.52,900);cutEmo('doc','e:ex',1300);try{SFX.play('shout')}catch(e){}await wait(700);
- const pr=cutWalk('doc',T2.x+.05,T2.y+.03,{spd:.42});await cutCamBack(700);await pr;CUT.acts.doc.flip=0;cutFace('me',1);
+ {const sg=T2.x<.6?1:-1,q=cutSnap(T2P[T2.pan],T2.x+sg*.3,T2.y+.04);cutAct('doc','doc',q[0],q[1],'idle',{flip:sg>0?0:1});await cutCam((T2.x+q[0])/2,T2.y,900);cutEmo('doc','e:ex',1300);try{SFX.play('shout')}catch(e){}await wait(700);
+ const pr=cutWalk('doc',T2.x+sg*.05,T2.y+.03,{spd:.42});await cutCamBack(700);await pr;CUT.acts.doc.flip=sg>0?0:1;cutFace('me',sg>0?1:3)}
  await epSay(DO('님앙!! 어디감?'),ME('마스터님 심부름으로 광진마트에 가려고요.'),DO('모임!! 같이 가셈!!'),DO('우리 동료잖슴!'));
  ep1Party();try{SFX.play('buff');setTimeout(()=>SFX.play('fanfare'),150)}catch(e){}
  await cutSys('의사맨이 파티에 합류했습니다!',DOCF);
@@ -6071,7 +6074,7 @@ function ep1Poll(){try{if(typeof S==='undefined'||!S||!S.ep0||!S.ep0.done||EP1.b
  const st=E.st,vil=SCREEN==='village'&&!modalOpen();
  if(EP1SC[st]&&st!=='13'&&st!=='15'){if(vil||st==='01')ep1Run(EP1SC[st]);return}
  if(st==='02'){if(!E.obj&&vil)ep1Obj('모험가길드로 출근하기',EP1ARW.guild);return}
- if(st==='08b'){if(vil&&['plaza','north','west'].includes(T2.pan))ep1Run(ep1s09);else if(vil&&!E.obj)ep1Obj('길드 건물 밖으로 나가기',EP1ARW.out);return}
+ if(st==='08b'){if(vil&&['plaza','north','west','south','east'].includes(T2.pan))ep1Run(ep1s09);else if(vil&&!E.obj)ep1Obj('길드 건물 밖으로 나가기',EP1ARW.out);return}
  if(st==='11'||st==='12'){
   if(SCREEN==='dungeon'&&D&&D.mart&&!D.th&&!E.mintro){ep1Run(ep1Mart);return}
   if((S.martClear||0)>(E.mc0||0)&&vil){ep1Run(ep1s13);return}
