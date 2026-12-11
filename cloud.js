@@ -58,8 +58,7 @@ function startGame(){ACCT.hideUI();G.render();status('ok','☁ 클라우드 연�
 
 /* ---------- 선택 화면 (계정 UI 재사용) ---------- */
 function choose(title,note,a,b){return new Promise(res=>{
-  const d=document.getElementById('acct')||(ACCT.loading(),document.getElementById('acct'));d.hidden=false;
-  d.innerHTML=`<div class="ab"><h1>용병 길드 RPG</h1><p class="sub">${title}</p><p class="note">${note}</p><div class="cmp"><button id="chA"><b>${a.t}</b>${a.d||''}</button><button id="chB"><b>${b.t}</b>${b.d||''}</button></div></div>`;
+  const d=ACCT.view(`<p class="sub">${title}</p><p class="note">${note}</p><div class="cmp"><button id="chA"><b>${a.t}</b>${a.d||''}</button><button id="chB"><b>${b.t}</b>${b.d||''}</button></div>`);
   d.querySelector('#chA').onclick=()=>res('a');d.querySelector('#chB').onclick=()=>res('b');
 })}
 
@@ -117,18 +116,23 @@ let hooked=false;
 function hook(){if(hooked)return;hooked=true;
   // 저장 · 설정 창에 계정 정보
   try{const P=G.P,ACT=G.ACT;const _rec=P.record;P.record=function(){_rec.apply(this,arguments);const m=document.querySelector('#modal .modal');if(!m||m.querySelector('.acbox'))return;const pf=ACCT.profile||{},i=C.info();
-    const box=document.createElement('div');box.className='mc acbox';box.innerHTML=`<b>계정</b><small>${ACCT.user?ACCT.user.email:''} · 닉네임 ${pf.nickname||''} · 플레이어 ID ${pf.player_code||''}</small><small>클라우드 저장: ${i.dirty?'올릴 변경 있음':'최신'}${i.at?' · 마지막 저장 '+when(i.at):''} · 저장 번호 ${i.rev}</small><div class="row"><button data-act="acctSync">지금 클라우드에 저장</button><button data-act="acctLogout">로그아웃</button></div>`;
+    const box=document.createElement('div');box.className='mc acbox';box.innerHTML=`<b>계정</b><small>${ACCT.user?ACCT.user.email:''} · 닉네임 ${pf.nickname||''} · 플레이어 ID ${pf.player_code||''}</small><small>로그인 방식: ${C.provTxt()}</small><small>클라우드 저장: ${i.dirty?'올릴 변경 있음':'최신'}${i.at?' · 마지막 저장 '+when(i.at):''} · 저장 번호 ${i.rev}</small><div class="row"><button data-act="acctSync">지금 클라우드에 저장</button>${C.canLinkG()?'<button data-act="acctLinkG">Google 연결</button>':''}<button data-act="acctLogout">로그아웃</button></div>`;
     const h=m.querySelector('.mhead');h?h.after(box):m.prepend(box)};
   ACT.acctSync=()=>{meta.dirty=true;C.flush().then(()=>{G.toast(meta.dirty?'클라우드 저장에 실패했어요. 잠시 후 다시 시도해요':'클라우드에 저장했어요');P.record()})};
-  ACT.acctLogout=()=>ACCT.logout()}catch(e){console.warn(e)}
+  ACT.acctLogout=()=>ACCT.logout();
+  ACT.acctLinkG=()=>ACCT.linkGoogle()}catch(e){console.warn(e)}
   G.hookSave(dirty);
   setInterval(()=>{if(meta.dirty)push()},60000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(meta.dirty)C.flush()}else checkRemote()});
   addEventListener('pagehide',()=>{if(!meta.dirty||!uid)return;try{
-    stamp();const tok=JSON.parse(localStorage.getItem('guild-rpg-auth')||'{}').access_token,body=JSON.stringify({p_data:G.S,p_base_rev:meta.rev||0,p_device:dev()});
+    stamp();const tok=ACCT.token(),body=JSON.stringify({p_data:G.S,p_base_rev:meta.rev||0,p_device:dev()});
     if(tok&&body.length<60000)fetch(SUPA.url+'/rest/v1/rpc/save_game',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SUPA.key,Authorization:'Bearer '+tok},body})}catch(e){}});
 }
 C.beforeLogout=async()=>{if(meta.dirty){await C.flush();if(meta.dirty)throw new Error('unsaved')}};
 C.clearLocal=()=>{if(!uid)return;for(const k of [G.KEY,G.KEY+'_bak',metaKey()])localStorage.removeItem(k)};
+/* 연결된 로그인 방식 (서버 link_status 결과) */
+C.provTxt=()=>{const L=ACCT.links;if(!L||!L.identities)return '이메일';const nm={email:'이메일',google:'Google'};
+  return L.identities.map(x=>(nm[x.provider]||x.provider)+(x.provider!=='email'&&x.email&&ACCT.user&&x.email!==ACCT.user.email?' ('+x.email+')':'')+(x.approved?'':' · 승인 필요')).join(' · ')};
+C.canLinkG=()=>{const L=ACCT.links;return !!(L&&!L.session_oauth&&(L.identities||[]).some(x=>x.provider==='email')&&!(L.identities||[]).some(x=>x.provider==='google'&&x.approved))};
 C.info=()=>({rev:meta.rev,dirty:meta.dirty,at:meta.at,st:C.st,lastOk:C.lastOk});
 })();
