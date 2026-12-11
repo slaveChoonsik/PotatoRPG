@@ -785,7 +785,9 @@ body.joyt #joyt{display:block}
 #trfx .tap{position:absolute;bottom:2vh;font-size:1.8vh;color:#fff8}
 .trc .trok{color:#ffe08a}
 .ts{font-style:normal;margin:0 .05em}.ts.em{color:#ffffff30;text-shadow:0 0 .2em #ffffff40}.ts.sv{color:#e8eef8;text-shadow:0 0 .3em #c8d8ff,0 0 .1em #fff}.ts.gd{color:#ffd86a;text-shadow:0 0 .35em #ffb040,0 0 .1em #fff}
-</style><script>(function(){const f=()=>document.documentElement.style.setProperty('--tz',Math.max(.75,Math.min(1.8,innerHeight/720)).toFixed(3));f();addEventListener('resize',f)})()</script></head><body>
+</style><script>(function(){const f=()=>document.documentElement.style.setProperty('--tz',Math.max(.75,Math.min(1.8,innerHeight/720)).toFixed(3));f();addEventListener('resize',f)})()</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+</head><body>
 <header id="top"></header><main id="main"></main><div id="battle" hidden></div><div id="modal" hidden></div><div id="toast"></div>
 <script>
 {
@@ -1133,7 +1135,7 @@ function group0(f){
 }
 
 /* ---------- 상태 / 저장 ---------- */
-const KEY='guild-rpg-v1',NAMES=['레온','미라','카엘','세라','브람','이안','루나','테오','리아','하겐','엘라','로웬','시안','네라','오린','페이','가론','유나','다엘','실비'];
+let KEY='guild-rpg-v1';const NAMES=['레온','미라','카엘','세라','브람','이안','루나','테오','리아','하겐','엘라','로웬','시안','네라','오린','페이','가론','유나','다엘','실비'];
 let S,D=null,B=null,F=null,SCREEN='village';const SET={auto:false,fast:false};
 function mk(base,lv){
  const used=new Set(S.roster.map(r=>r.name).concat(S.tavern?S.tavern.map(r=>r.name):[]).concat(S.scout?[S.scout.name]:[]));
@@ -6043,8 +6045,12 @@ async function mtaxTutorial(){openTax({tut:1});const ov=$('#taxov');if(!ov)retur
  hl(494,790,436,124);await epW('납부일 되면 이 버튼 누르면 됨!','지금은 아직 아님 ㅎㅎ 나중에 길드 3층 마스터님한테 말걸어도 열림!');
  EP0.dlgSide=0;ov.remove()}
 
-load();render();
+/* 계정·클라우드 저장(auth.js·cloud.js)이 쓰는 연결 통로 — 게임 코드는 블록 안에 있어서 밖에서 직접 못 봐요 */
+window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
+window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
 window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,EVT,SK};
 window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advReq,canAdv,advOpts,mk:(b,l)=>mk(b,l),facCost,canCost,facMax,guildNeed,capOf,canWear,itemById,ownerOf,mkey,matLv,MAT,storeCap,MEAL,mealOk,POT,canPay,QOf,CHAIN,clinicCost,taxOf,SCOUT,dWalk:(x,y)=>dWalk(x,y),occAt:(x,y)=>occAt(x,y),onMap:s=>onMap(s),skLv,spLeft,skillsOf,stats,condOf,canSortie,GLV,BDEF,rcLock,craftCost,itPrice,get BM(){return BM},bmBar,canPlace,shopStock,CROP,HERB};
 }
-</script></body></html>
+</script>
+<script src="auth.js?v=1"></script>
+<script src="cloud.js?v=1"></script></body></html>
