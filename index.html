@@ -5418,7 +5418,10 @@ document.addEventListener('keydown',e=>{
 let RZ=0;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if(SCREEN==='village'&&!B)rVillage();if(SCREEN==='guild')rGuild();if(SCREEN==='room')rRoom();if(SCREEN==='dungeon'&&D){$('#main').innerHTML='';rDungeon()}},200)});
 const SUBOUT=[.72,.905,2]; // 던전 귀환 시 지하철 바로 앞
 function subwayFx(){const d=cutOv('cutsub');d.innerHTML='<img src="assets/ep0/cg_subway.jpg?v=1" alt=""><b>2호선 · 던전 방면</b>';try{SFX.play('portal');SFX.play('ep0train')}catch(e){}setTimeout(()=>d.classList.add('out'),1500);setTimeout(()=>d.remove(),2300)}
-function render(){const _ps=render._ps;render._ps=SCREEN;if(_ps==='village'&&SCREEN==='dungeon')setTimeout(subwayFx,0);if(_ps==='dungeon'&&SCREEN==='village'&&typeof T2!=='undefined'){T2.pan='plaza';T2.x=SUBOUT[0];T2.y=SUBOUT[1];T2.face=SUBOUT[2];T2.goal=null;T2.camX=null;T2.camY=null}$('#main').classList.toggle('full',SCREEN==='village'||SCREEN==='guild'||SCREEN==='room'||SCREEN==='dungeon');rTop();if(SCREEN==='village')rVillage();else if(SCREEN==='farm')rFarm();else if(SCREEN==='dungeon')rDungeon();else if(SCREEN==='guild')rGuild();else if(SCREEN==='room')rRoom()}
+function render(){const _ps=render._ps;render._ps=SCREEN;if(_ps==='village'&&SCREEN==='dungeon')setTimeout(subwayFx,0);if(_ps==='village'&&SCREEN==='dungeon'&&typeof T2!=='undefined')render._from={pan:T2.pan,x:T2.x,y:T2.y,face:T2.face};
+ if(_ps==='dungeon'&&SCREEN==='village'&&typeof T2!=='undefined'){const f=render._from;render._from=null;/* 들어간 곳으로 돌아와요 (지하철로 간 던전만 지하철 앞) */
+  if(f&&f.pan&&f.pan!=='plaza'&&f.pan!=='mine'&&T2P[f.pan]){T2.pan=f.pan;T2.x=f.x;T2.y=f.y;T2.face=f.face}else{T2.pan='plaza';T2.x=SUBOUT[0];T2.y=SUBOUT[1];T2.face=SUBOUT[2]}T2.goal=null;T2.camX=null;T2.camY=null}
+ if(SCREEN==='village'&&typeof T2!=='undefined'&&T2P[T2.pan]&&T2P[T2.pan].mask&&!t2Walk(T2P[T2.pan],T2.x,T2.y)){const q=cutSnap(T2P[T2.pan],T2.x,T2.y);T2.x=q[0];T2.y=q[1]}/* 못 가는 칸에 서 있으면(갇힘) 가까운 바닥으로 */$('#main').classList.toggle('full',SCREEN==='village'||SCREEN==='guild'||SCREEN==='room'||SCREEN==='dungeon');rTop();if(SCREEN==='village')rVillage();else if(SCREEN==='farm')rFarm();else if(SCREEN==='dungeon')rDungeon();else if(SCREEN==='guild')rGuild();else if(SCREEN==='room')rRoom()}
 /* ===================== EP.0 — 신입사원 교육 (튜토리얼 에피소드) ===================== */
 const EPA={
  suit:{im:'assets/ep0/suit.png?v=1',cw:200,ch:200,ref:170,foot:8,runR:0,
@@ -5597,7 +5600,7 @@ async function ep0s07(){epSave('07');epClear();cutStart();window.__bgmForce='ep0
  window.__bgmForce=null;await cutFade(1,1600);epClear();return ep0s08()}
 async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=null;const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;
  const cap=cutOv('cutcap');cap.textContent='다음 날 · 오전 5시 50분';await wait(400);for(let i=0;i<4;i++){try{SFX.play('ep0tick')}catch(e){}await wait(800)}cap.remove();
- await cutGo('camp',.745,.745,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;window.__bgmForce='ep0calm';
+ await cutGo('camp',.745,.775,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;window.__bgmForce='ep0calm';
  await epSay(IN('결국 한숨도 못 잤다.'),IN('어제 일어난 일들이 도무지 현실 같지가 않다.'),IN('…지금이라도 집에 갈까.'));
  window.__bgmForce=null;for(let i=0;i<3;i++){try{SFX.play('ep0alarm')}catch(e){}cutShake(300);await wait(380)}
  await epSay(WA('님앙!! 일어나셈!!'),WA('6시까지 출근임!!'),WA('10분 남음. 빨리 준비 ㄱㄱ'),ME('……6시?'));
@@ -5605,7 +5608,7 @@ async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=
  await epSay(IN('잠깐만. 근로계약서에 출근 시간이 적혀 있었나?'));try{SFX.play('ep0buzz')}catch(e){}
  await epSay(WA('님앙 오늘도 화이팅임!!'),WA('지각하면 안댐 ㅎㅎ'));cutEmo('me','sigh',1600);await wait(900);await epSay(ME('미치겠네.'));
  EP0.dlgTop=0;window.__bgmForce='village';return ep0s08b()}
-async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.745,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
+async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.775,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
  await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza');return ep0s09()}
 async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__bgmForce='village';if(T2.pan!=='plaza'||Math.abs(T2.x-.76)>.08)await cutGo('plaza',.76,.45,2);T2.y=Math.max(T2.y,.45);cutFace('me',2);await wait(400);
  cutAct('doc','doc',.08,.54,'run');await cutCam((.08+T2.x)/2,.5,700);
@@ -5805,7 +5808,7 @@ async function ep1s01(){ep1Save('01');epClear();cutStart();window.__bgmForce=nul
  if(!S.ep1.ban){S.ep1.ban=1;await wait(400);await cutBanner('500골드짜리 심부름',0,'1')}
  const cap=cutOv('cutcap');cap.textContent='오전 5시 50분';await wait(500);
  for(let i=0;i<3;i++){try{SFX.play('ep0alarm')}catch(e){}await wait(420)}cap.remove();
- await cutGo('camp',.745,.745,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;
+ await cutGo('camp',.745,.775,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;
  await epSay(WA('님앙!! 기상하셈!!',6),WA('5시 50분임!!',3));
  window.__bgmForce='ep0calm';await epSay(IN('…또 아침이네.'));
  await cutCGHide(500);EP0.dlgTop=1;cutEmo('me','e:ex',1200);await wait(500);
@@ -5819,7 +5822,7 @@ async function ep1s01(){ep1Save('01');epClear();cutStart();window.__bgmForce=nul
  epWatchFx('shake');await wait(1400);
  await epSay(IN('…제안이 아닌 것 같은데.'));
  epWatchFx(null);EP0.dlgTop=0;ep1Save('02');return ep1s02()}
-async function ep1s02(){epClear();cutStart();if(T2.pan!=='camp')await cutGo('camp',.745,.745,2);window.__bgmForce='ep0calm';EP0.dlgTop=1;
+async function ep1s02(){epClear();cutStart();if(T2.pan!=='camp')await cutGo('camp',.745,.775,2);window.__bgmForce='ep0calm';EP0.dlgTop=1;
  cutEmo('me','sigh',1600);await wait(900);
  await epSay(IN('기계가 겁에 질려서 떠는 건 처음 보네.'),IN('…일단 출근이나 하자.'));EP0.dlgTop=0;
  cutEnd();window.__bgmForce=undefined;ep1Save('02');ep1Obj('모험가길드로 출근하기',EP1ARW.guild)}
