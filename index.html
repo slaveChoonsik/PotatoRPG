@@ -900,18 +900,7 @@ function bat24(){if(IMG.bt24)return IMG.bt24;const tri=(x,y,a,b,c)=>{const s=(p,
   if(y<7&&(Math.abs(x-9.5)<1.2||Math.abs(x-14.5)<1.2)&&y>4)return'c';
   if(tri(x,y,[9,9],[1,6],[4,16])||tri(x,y,[9,9],[4,16],[9,14])||tri(x,y,[15,9],[23,6],[20,16])||tri(x,y,[15,9],[20,16],[15,14]))return(Math.abs(x-12)>7&&y>9)?'C':'w';return 0});
  return IMG.bt24=rast('bt24',g,{o:'#140c18',c:'#6a4a7a',C:'#4a3058',w:'#8a62a0',e:'#ff4a4a'})}
-function mong24(){if(IMG.mg24)return IMG.mg24;// 몽: 머리에 보라 수정이 박힌 물방울 모양 하늘색 젤리 (오리지널)
- const g=blob24('mg',(x,y)=>{
-  if(y>1&&y<7.5){const w=(y-1)*.55;if(Math.abs(x-12)<w&&y<5.8)return Math.abs(x-12)<w*.4?'K':'k';}   // 머리 위 수정
-  const top=y<12?((x-12)**2/(14+(y-5)*6)+(y-7.5)**2/30):0;                       // 위가 뾰족한 물방울 몸
-  const r=(x-12)**2/90+(y-15)**2/49;if(!(r<=1&&(y>=12||top<=1.05)))return 0;if(y>22)return 0;
-  if((x-8.5)**2+(y-10.5)**2<3.2)return'l';                                       // 하이라이트
-  for(const [bx,by,br] of [[16.5,18.5,1.3],[7,19,.9],[14,20.5,.7]])if((x-bx)**2+(y-by)**2<br*br)return'b'; // 몸속 기포
-  for(const ex of [8.5,15.5]){const dx=x-ex,dy=y-14;if(dx*dx/2.4+dy*dy/6<1)return(dx<0&&dy<-.6)?'w':(dy>1.3?'E':'e')} // 큰 눈
-  if(y>17.2&&y<18.4&&Math.abs(x-12)<1.6&&!(Math.abs(x-12)<.5&&y<17.8))return'm';   // ω 입
-  if(y>16.4&&y<17.8&&(Math.abs(x-5.8)<1.3||Math.abs(x-18.2)<1.3))return'p';
-  if(y>20.6)return'C';if(r>.62&&(x>13||y>18))return'C';return'c'});
- return IMG.mg24=rast('mg24',g,{o:'#1e3a6a',c:'#9cc8f4',C:'#6a9ad8',l:'#eef7ff',b:'#d4ebff',w:'#ffffff',e:'#16243e',E:'#3a5a9a',m:'#2a3a6a',p:'#ffa8c8',k:'#b48ae6',K:'#f0e2ff'})}
+function mong24(){if(IMG.mg24)return IMG.mg24;const im=new Image();im.src='assets/i/metamong.png?v=1';return IMG.mg24={im,url:'assets/i/metamong.png?v=1'}} // 몽 → 메타몽 그림
 const ENB={goblin:['rog',false],skel:['war',false],orc:['war',false],dmage:['mag',true],boss:['war',false]};
 
 /* ---------- 클래스 / 전직 ---------- */
@@ -5376,8 +5365,9 @@ document.addEventListener('keydown',e=>{
  if(SCREEN==='village'&&$('#modal').hidden&&!B&&!CUT.on&&!e.target.matches('input,select,textarea')){if(k){e.preventDefault();TKEY[k]=1;TP.path=[];tKeyStep()}else if(!e.repeat&&(e.key==='z'||e.key==='Z'||e.key===' '||e.key==='Enter')&&!e.target.matches('button')){e.preventDefault();tTalk()}}
 });
 let RZ=0;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if(SCREEN==='village'&&!B)rVillage();if(SCREEN==='guild')rGuild();if(SCREEN==='room')rRoom();if(SCREEN==='dungeon'&&D){$('#main').innerHTML='';rDungeon()}},200)});
+const SUBOUT=[.72,.905,2]; // 던전 귀환 시 지하철 바로 앞
 function subwayFx(){const d=cutOv('cutsub');d.innerHTML='<img src="assets/ep0/cg_subway.jpg?v=1" alt=""><b>2호선 · 던전 방면</b>';try{SFX.play('portal');SFX.play('ep0train')}catch(e){}setTimeout(()=>d.classList.add('out'),1500);setTimeout(()=>d.remove(),2300)}
-function render(){const _ps=render._ps;render._ps=SCREEN;if(_ps==='village'&&SCREEN==='dungeon')setTimeout(subwayFx,0);$('#main').classList.toggle('full',SCREEN==='village'||SCREEN==='guild'||SCREEN==='room'||SCREEN==='dungeon');rTop();if(SCREEN==='village')rVillage();else if(SCREEN==='farm')rFarm();else if(SCREEN==='dungeon')rDungeon();else if(SCREEN==='guild')rGuild();else if(SCREEN==='room')rRoom()}
+function render(){const _ps=render._ps;render._ps=SCREEN;if(_ps==='village'&&SCREEN==='dungeon')setTimeout(subwayFx,0);if(_ps==='dungeon'&&SCREEN==='village'&&typeof T2!=='undefined'){T2.pan='plaza';T2.x=SUBOUT[0];T2.y=SUBOUT[1];T2.face=SUBOUT[2];T2.goal=null;T2.camX=null;T2.camY=null}$('#main').classList.toggle('full',SCREEN==='village'||SCREEN==='guild'||SCREEN==='room'||SCREEN==='dungeon');rTop();if(SCREEN==='village')rVillage();else if(SCREEN==='farm')rFarm();else if(SCREEN==='dungeon')rDungeon();else if(SCREEN==='guild')rGuild();else if(SCREEN==='room')rRoom()}
 /* ===================== EP.0 — 신입사원 교육 (튜토리얼 에피소드) ===================== */
 const EPA={
  suit:{im:'assets/ep0/suit.png?v=1',cw:200,ch:200,ref:170,foot:8,runR:0,
@@ -5859,18 +5849,19 @@ async function ep1Mart(){/* 광진마트 첫 입장 (던전 화면) */S.ep1.mint
  ep1Obj('광진마트 클리어하기 (3층 「문어」)',null)}
 
 async function ep1s13(){ep1Save('13');ep1Obj(null);epClear();cutStart();window.__bgmForce=null;EP0.dlgTop=1;
- await cutGo('plaza',.70,.83,0);cutAct('doc','doc',.645,.84,'idle',{flip:1});const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(150);cutFade(0,800);await wait(600);
+ await cutGo('plaza',SUBOUT[0],SUBOUT[1],2);cutAct('doc','doc',SUBOUT[0]-.06,SUBOUT[1]+.005,'idle',{flip:1});const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(150);cutFade(0,800);await wait(600);
  cutEmo('me','sigh',1600);await wait(1000);cutEmo('me','e:ex',1300);try{SFX.play('event')}catch(e){}await wait(600);
  await epSay(ME('초코크림찹쌀떡은 구경도 못 했는데.. 망했다.. '),IN('500골드까지 받았는데 빈손으로 돌아가면 어떻게 되는 거지?'));
  cutEmo('me','e:gloom',2200);await wait(1500);
  await cutWalk('doc',T2.x-.035,T2.y+.01,{spd:.1,end:'idle'});CUT.acts.doc.flip=1;await wait(400);
  window.__bgmForce='ep0calm';
+ await cutCG('assets/ep1/cg_doc_mochi.jpg?v=1',{cls:'love',ms:900});cutLove(1);
  await epSay(DO('님앙 제가 챙겨놨음. 우리 동료임.'));
- cutFace('me',3);cutEmo('me','e:ex',1200);await wait(800);
+ cutFace('me',3);cutEmo('me','e:ex',1200);await wait(600);
  if(!S.ep1.mochiGot){S.ep1.mochiGot=1;S.ep1.mochi=1;save()}
  try{SFX.play('drop5');setTimeout(()=>SFX.play('chest'),250)}catch(e){}
  await cutSys('「초코크림찹쌀떡」을 획득했습니다!','assets/ep1/mochi.png?v=1');
- cutLove(1);await epSay(ME('…당신 정말 좋은 사람이었군요.'),IN('앞으로는 대머리라고 무시하지 말아야겠다.'));
+ await epSay(ME('…당신 정말 좋은 사람이었군요.'),IN('앞으로는 대머리라고 무시하지 말아야겠다.'));await cutCGHide(600);
  cutEmo('doc','e:heart',1600);await wait(1200);cutLove(0);
  await epW('님앙!! 초코크림찹쌀떡 확보함!!','마스터님한테 갖다드리셈!!','길드 복귀 ㄱㄱ');
  EP0.dlgTop=0;cutEnd();window.__bgmForce=undefined;ep1Save('14');ep1Obj('길드 3층 마스터실 · 도야에게 찹쌀떡 전달하기',EP1ARW.master)}
