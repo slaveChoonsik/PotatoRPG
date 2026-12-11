@@ -133,6 +133,6 @@ C.clearLocal=()=>{if(!uid)return;for(const k of [G.KEY,G.KEY+'_bak',metaKey()])l
 /* 연결된 로그인 방식 (서버 link_status 결과) */
 C.provTxt=()=>{const L=ACCT.links;if(!L||!L.identities)return '이메일';const nm={email:'이메일',google:'Google'};
   return L.identities.map(x=>(nm[x.provider]||x.provider)+(x.provider!=='email'&&x.email&&ACCT.user&&x.email!==ACCT.user.email?' ('+x.email+')':'')+(x.approved?'':' · 승인 필요')).join(' · ')};
-C.canLinkG=()=>{const L=ACCT.links;return !!(L&&!L.session_oauth&&(L.identities||[]).some(x=>x.provider==='email')&&!(L.identities||[]).some(x=>x.provider==='google'&&x.approved))};
+C.canLinkG=()=>{const L=ACCT.links;return !!(window.SUPA&&SUPA.google!==false&&L&&!L.session_oauth&&(L.identities||[]).some(x=>x.provider==='email')&&!(L.identities||[]).some(x=>x.provider==='google'&&x.approved))};
 C.info=()=>({rev:meta.rev,dirty:meta.dirty,at:meta.at,st:C.st,lastOk:C.lastOk});
 })();

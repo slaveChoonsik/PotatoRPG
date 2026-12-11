@@ -53,7 +53,7 @@ const CSS = `
 #acct .lt .msg{margin:0;min-height:0;font-size:1.02cqw;line-height:1.35;color:#c0284a;font-weight:700;white-space:pre-line}
 #acct .lt .msg.ok{color:#2f7a4a}
 #acct .lt .msg:not(:empty)+h1{display:none}
-#acct .fi{background:transparent;border:0;outline:0;color:#fff1dc;font:700 1.45cqw/1 inherit;padding:0 .6cqw;font-family:inherit}
+#acct .fi{background:transparent;border:0;outline:0;color:#fff1dc;font-weight:700;font-size:1.45cqw;line-height:1;padding:0 .6cqw;font-family:inherit}
 #acct .fi::placeholder{color:#d8b8dccc;font-weight:400}
 #acct .fi:focus{background:#ffffff10;border-radius:1cqw;box-shadow:0 0 0 .15cqw #ffd86a88}
 #acct .rem{left:53.947%;top:58.342%;width:14.653%;height:4.463%;display:flex;align-items:center;cursor:pointer;user-select:none}
@@ -61,14 +61,14 @@ const CSS = `
 #acct .rem i{width:15.10%;height:86%;display:flex;align-items:center;justify-content:center;font:900 1.6cqw/1 Arial,sans-serif;color:#7a2a9a;font-style:normal}
 #acct .rem input:not(:checked)+i{color:transparent}
 #acct .rem span{position:absolute;left:22.04%;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:1.15cqw;font-weight:800;color:#fff}
-#acct .lk2{left:76.435%;top:58.661%;width:9.988%;height:3.826%;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;font:800 1.08cqw/1 inherit;color:#6a2a86;cursor:pointer;font-family:inherit;border-radius:2cqw}
+#acct .lk2{left:76.435%;top:58.661%;width:9.988%;height:3.826%;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.08cqw;line-height:1;color:#6a2a86;cursor:pointer;font-family:inherit;border-radius:2cqw}
 #acct .lk2:hover,#acct .lbtn:hover{background:#ffffff26}
-#acct .lbtn{left:58.911%;top:68.225%;width:22.727%;height:7.864%;border:0;background:transparent;border-radius:4cqw;color:#fff;font:900 2.3cqw/1 inherit;letter-spacing:.3em;text-indent:.3em;text-shadow:0 .2cqw 0 #6a1a7a,0 0 1cqw #ff9af0aa;cursor:pointer;font-family:inherit}
+#acct .lbtn{left:58.911%;top:68.225%;width:22.727%;height:7.864%;border:0;background:transparent;border-radius:4cqw;color:#fff;font-weight:900;font-size:2.3cqw;line-height:1;letter-spacing:.3em;text-indent:.3em;text-shadow:0 .2cqw 0 #6a1a7a,0 0 1cqw #ff9af0aa;cursor:pointer;font-family:inherit}
 #acct .lbtn:disabled,#acct .lsoc button:disabled{filter:grayscale(.6);cursor:wait}
 #acct .xtra{left:54.127%;top:62.912%;width:32.297%;height:4.251%;display:flex;align-items:center;justify-content:center}
 #acct .xtra .btn.sec{margin:0;width:auto;padding:.4cqw 1.4cqw;font-size:1cqw}
 #acct .lsoc{left:53.828%;top:88.842%;width:32.895%;height:6.589%;display:flex;gap:2%}
-#acct .lsoc button{flex:1;border-radius:2cqw;font:800 1.25cqw/1 inherit;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.6cqw;box-shadow:0 .3cqw 1cqw #0008}
+#acct .lsoc button{flex:1;white-space:nowrap;border-radius:2cqw;font-weight:800;font-size:1.25cqw;line-height:1;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.6cqw;box-shadow:0 .3cqw 1cqw #0008}
 #acct .lsoc .gbtn{background:#fff;color:#1f1f1f;border:.15cqw solid #dadce0}
 #acct .lsoc .gbtn .g{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#f1f3f4;color:#555;font:900 1.15cqw/1.9cqw Arial,sans-serif;text-align:center}
 #acct .lsoc .sbtn{background:linear-gradient(180deg,#7a3aa0,#4a1a6a);color:#ffe6a0;border:.15cqw solid #e8b44c}
@@ -125,6 +125,7 @@ function showLogin(note,ok){
   <button class="lbtn btn" type="submit">로그인</button></form>
   <div class="xtra" id="acExtra"></div>
   <div class="lsoc"><button class="gbtn" type="button" id="acGoogle"><span class="g">G</span>Google로 계속하기</button><button class="sbtn" type="button" id="acToSignup">회원가입</button></div></div>`;
+  if(window.SUPA&&SUPA.google===false){const g=$q('#acGoogle');if(g)g.remove()}
   setTimeout(()=>{const f=$q('#acEmail');if(f)f.focus()},50);
   if(note)msg(note,ok);
   const remSet=()=>{try{localStorage.setItem(REM,$q('#acRem').checked?'1':'0')}catch(e){}};
@@ -160,6 +161,7 @@ function showSignup(){
   <button class="btn" type="submit">가입하기</button></form><div class="or">또는</div><button class="gbtn" type="button" id="acGoogle"><span class="g">G</span>Google로 계속하기</button>
   <div class="links"><a id="acToLogin">이미 계정이 있어요</a></div><div class="msg"></div><div id="acExtra"></div>`);
   $q('#acToLogin').onclick=()=>showLogin(); $q('#acGoogle').onclick=google;
+  if(window.SUPA&&SUPA.google===false){const g=$q('#acGoogle'),o=$q('#acct .pn .or');if(g)g.remove();if(o)o.remove()}
   $q('#acForm').onsubmit=async e=>{e.preventDefault();
     const nick=$q('#acNick').value.trim(),email=$q('#acEmail').value.trim(),pw=$q('#acPw').value,pw2=$q('#acPw2').value;
     if(nick.length<2)return msg('닉네임은 2자 이상으로 해 주세요.');
