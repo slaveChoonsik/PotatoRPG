@@ -5857,7 +5857,8 @@ function ep1Save(st){S.ep1=S.ep1||{};if(st)S.ep1.st=st;save()}
 /* 골드 획득 사운드(띠링) */
 const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.7*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.9*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-{const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();return _p(k)}}
+const BUZZA={a:null,t:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.t<250)return;this.t=n;try{if(!this.a)this.a=new Audio('assets/sfx/watch_buzz.mp3?v=1');const a=this.a;a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+{const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();if(k==='ep0buzz')return BUZZA.play();return _p(k)}}
 
 /* ---------- 연출 도구 ---------- */
 function epGoldShow(ms,amt,from){const sp=$('.hudv span[title="골드"]'),r=sp?sp.getBoundingClientRect():{left:150,top:10,width:80,height:30};let d=$('#gfx');if(d)d.remove();d=document.createElement('div');d.id='gfx';d.innerHTML=`${ic('coin','골드')}<b>${from!=null?from:S.gold}</b>${amt?`<i class="gplus">+${amt.toLocaleString()}</i>`:''}`;
