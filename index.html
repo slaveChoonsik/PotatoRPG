@@ -5850,7 +5850,7 @@ async function ep1s10(){ep1Save('10');
 
 async function ep1Mart(){/* 광진마트 첫 입장 (던전 화면) */S.ep1.mintro=1;ep1Save('12');const W=D;if(!W)return;W.busy=true;W.dlgLock=true;await wait(2600);if(D!==W)return;
  window.__bgmForce=null;await wait(1300);
- await epSay(ME('그럼 그렇지, 왜 5만골드나 주나 했다'));
+ await epSay(ME('그럼 그렇지, 왜 500골드나 주나 했다'));
  try{SFX.play('ep0sigh')}catch(e){}await wait(600);
  await epSay(Object.assign(DO('님앙 저 힐밖에못함 님이 지켜주셔야함..'),{emo:'sweat'}),ME('…그걸 이제 말해요?'),IN('심부름에 목숨까지 걸어야 할 줄은 몰랐는데.'));
  await epW('님앙!! 광진마트 도착함!!','초코크림찹쌀떡 찾아오셈!!','마스터님 기다리심 ㅎㅎ');
@@ -5861,7 +5861,7 @@ async function ep1Mart(){/* 광진마트 첫 입장 (던전 화면) */S.ep1.mint
 async function ep1s13(){ep1Save('13');ep1Obj(null);epClear();cutStart();window.__bgmForce=null;EP0.dlgTop=1;
  await cutGo('plaza',.70,.83,0);cutAct('doc','doc',.645,.84,'idle',{flip:1});const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(150);cutFade(0,800);await wait(600);
  cutEmo('me','sigh',1600);await wait(1000);cutEmo('me','e:ex',1300);try{SFX.play('event')}catch(e){}await wait(600);
- await epSay(ME('초코크림찹쌀떡은 구경도 못 했는데.. 망했다.. '),IN('5만 골드까지 받았는데 빈손으로 돌아가면 어떻게 되는 거지?'));
+ await epSay(ME('초코크림찹쌀떡은 구경도 못 했는데.. 망했다.. '),IN('500골드까지 받았는데 빈손으로 돌아가면 어떻게 되는 거지?'));
  cutEmo('me','e:gloom',2200);await wait(1500);
  await cutWalk('doc',T2.x-.035,T2.y+.01,{spd:.1,end:'idle'});CUT.acts.doc.flip=1;await wait(400);
  window.__bgmForce='ep0calm';
