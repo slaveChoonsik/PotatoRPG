@@ -47,8 +47,12 @@ const CSS = `
 #acct[hidden]{display:none!important}
 #acct::before{content:'';position:absolute;inset:-30px;background:url(assets/ui/login_s.webp) center/cover;filter:blur(14px) brightness(.55)}
 #acct .stg{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;background:url(assets/ui/login.webp) center/100% 100% no-repeat;container-type:inline-size;box-shadow:0 0 60px #000a}
-#acct .stg>*,#acct .stg>form>*{position:absolute;box-sizing:border-box}
+#acct .stg>*,#acct .stg>form>*{position:absolute;box-sizing:border-box;min-height:0;min-width:0;margin:0;padding:0}
+#acct .stg>form>.fi{padding:0 .6cqw}
+@media (orientation:portrait){#acct .stg{width:220vw;transform:translateX(-45.3vw);flex:none}#acct .logo{left:55%;top:-30%;width:34%;height:auto}}
 #acct .lt{left:53.230%;top:31.031%;width:34.091%;height:4.888%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#acct .logo{left:1.675%;top:1.913%;width:38.278%;height:32.837%;pointer-events:none;filter:drop-shadow(0 .4cqw .8cqw #0007);animation:lgbob 3.2s ease-in-out infinite}
+@keyframes lgbob{50%{transform:translateY(-.5cqw)}}
 #acct .lt h1{margin:0;font-size:2.1cqw;letter-spacing:.06em;color:#6a2a86;text-shadow:0 .12cqw 0 #fff6}
 #acct .lt .msg{margin:0;min-height:0;font-size:1.02cqw;line-height:1.35;color:#c0284a;font-weight:700;white-space:pre-line}
 #acct .lt .msg.ok{color:#2f7a4a}
@@ -105,7 +109,7 @@ function ensureUI(){
   }
   d.hidden=false;return d;
 }
-function view(html){ const d=ensureUI(); d.innerHTML=`<div class="stg"><div class="pn"><h1>용병 길드 RPG</h1>${html}</div></div>`; const f=d.querySelector('input');if(f)setTimeout(()=>f.focus(),50); return d; }
+function view(html){ const d=ensureUI(); d.innerHTML=`<div class="stg"><img class="logo" src="assets/ui/logo.webp?v=1" alt="춘식 RPG"><div class="pn">${html}</div></div>`; const f=d.querySelector('input');if(f)setTimeout(()=>f.focus(),50); return d; }
 function msg(t,ok){ const m=$q('#acct .msg'); if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok)} }
 function busy(on){ document.querySelectorAll('#acct .btn,#acct .gbtn,#acct .sbtn').forEach(b=>b.disabled=!!on); }
 A.view=view;
@@ -116,8 +120,8 @@ A.fatal=(t,retry)=>{view(`<p class="sub">${esc(t)}</p><button class="btn" id="ac
 const REM='guild-rpg-remember';   // 자동 로그인(체크 해제 시 이 탭을 닫으면 로그아웃)
 function showLogin(note,ok){
   const d=ensureUI();
-  d.innerHTML=`<div class="stg"><form id="acForm" autocomplete="on" style="display:contents">
-  <div class="lt"><p class="msg"></p><h1>용병 길드 RPG</h1></div>
+  d.innerHTML=`<div class="stg"><img class="logo" src="assets/ui/logo.webp?v=1" alt="춘식 RPG"><form id="acForm" autocomplete="on" style="display:contents">
+  <div class="lt"><p class="msg"></p></div>
   <input id="acEmail" class="fi" style="${POS(1000,347,428,62)}" type="email" autocomplete="email" placeholder="이메일" aria-label="이메일" required>
   <input id="acPw" class="fi" style="${POS(1000,449,428,62)}" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required>
   <label class="rem"><input type="checkbox" id="acRem"${localStorage.getItem(REM)==='0'?'':' checked'}><i>✓</i><span>자동 로그인</span></label>
