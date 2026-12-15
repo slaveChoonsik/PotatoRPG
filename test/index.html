@@ -330,7 +330,7 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 #rwov .rwok:hover{filter:brightness(1.15)}
 #ep3let{position:fixed;inset:0;z-index:9250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0a0410dd;opacity:0;transition:opacity .35s}#ep3let.on{opacity:1}#ep3let .lt{position:relative;width:min(96vw,150vh);aspect-ratio:1670/942;container-type:inline-size}#ep3let .lt img{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;box-shadow:0 10px 40px #000a}
 #ep3let .tx{position:absolute;left:11.5%;top:28%;width:58%;height:62%;color:#3a2412;font-family:'Nanum Myeongjo','Batang',serif;font-size:1.55cqw;line-height:1.45}#ep3let .tx p{margin:0 0 .5em}#ep3let .to{font-weight:900}#ep3let .bx{margin:.3em 0 .6em;padding:.4em .8em;border:1px solid #c9a24a88;border-radius:6px;background:#fff8}#ep3let .r{color:#a3001e;font-weight:900}#ep3let .sg{text-align:right;margin-top:.8em!important}#ep3let button{padding:8px 34px;border-radius:99px;border:2px solid #e9b866;background:linear-gradient(#b0283c,#6a0e1c);color:#fff;font-weight:900;cursor:pointer}
-#wmenu{position:fixed;inset:0;z-index:9100}#wmenu .wm{position:absolute;left:10px;top:150px;width:200px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#fff4fb,#f0d4ec);border:3px solid #d8a14a;box-shadow:0 6px 24px #0007;display:flex;flex-direction:column;gap:6px}
+#wmenu{position:fixed;inset:0;z-index:9100}#wmenu .wm{position:absolute;left:10px;top:178px;width:200px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#fff4fb,#f0d4ec);border:3px solid #d8a14a;box-shadow:0 6px 24px #0007;display:flex;flex-direction:column;gap:6px}
 #wmenu .t{text-align:center;color:#6a2a86;font-size:15px}#wmenu button{position:relative;padding:9px 12px;border-radius:12px;border:2px solid #c890b8;background:#fff;color:#4a2458;font-weight:900;font-size:15px;text-align:left;cursor:pointer}#wmenu button:hover{background:#ffeefa}
 #wmenu button i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;background:#e8102a;color:#fff;border-radius:99px;padding:1px 7px}#wmenu button.due{border-color:#e8102a}#wmenu .x{text-align:center;background:#f3e3ef}
 .tuthl{position:relative;z-index:2;animation:tuthl 1s ease-in-out infinite!important;outline:3px solid #ffe04a!important;outline-offset:2px}
@@ -571,7 +571,7 @@ body.cutmode::before,body.cutmode::after{height:6.5vh}
 @keyframes wbuzz{0%,100%{margin-left:0}15%{margin-left:-5px}30%{margin-left:5px}45%{margin-left:-4px}60%{margin-left:4px}75%{margin-left:-2px}}
 #dlg.kin .dt{color:#5a4a9a;font-style:italic}#dlg.kin .dn small{font-size:.72em;opacity:.85;margin-left:.2em}#dlg.kin .df img{filter:saturate(.75) brightness(.97)}
 .ep0w{position:absolute;left:10px;top:88px;z-index:60;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer}
-.ep0w img{width:58px;height:auto;filter:drop-shadow(0 2px 4px #0008)}
+.ep0w img{width:76px;height:auto;filter:drop-shadow(0 2px 4px #0008)}
 .ep0w .ep0o{background:rgba(255,248,236,.95);border:2px solid #d8a040;border-radius:12px;padding:6px 12px;color:#5a2a5a;font-weight:800;font-size:13px;max-width:240px;text-align:left;box-shadow:0 2px 8px #0006;animation:acqPop .3s both}
 .ep0w.buzz{animation:wbuzz .45s}
 body.tut-joy #joy{filter:drop-shadow(0 0 12px #ffd86a) drop-shadow(0 0 6px #ffd86a);animation:acqBounce 1s infinite}
@@ -6440,9 +6440,9 @@ queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.')
  ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();if(v)toast(`${PETS[v]}와(과) 함께 다녀요!`);ACT.pets()}});
 /* 춘식이워치 메뉴 */
 function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';const E=epCur(),o=E&&E.obj;
- d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="todo">📋 지금 할 일</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
+ d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="todo">📋 지금 할 일</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
  d.onclick=e=>{const b=e.target.closest('[data-w]');if(!b){if(e.target===d)d.remove();return}const w=b.dataset.w;d.remove();try{SFX.play('ui')}catch(_){}
-  if(w==='todo'){const ob=epObjT();epW(ob?'지금 할일: '+ob:'지금은 따로 할일 없음 ㅎㅎ',ob?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')}else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
+  if(w==='todo'){const ob=epObjT();epW(ob?'지금 할일: '+ob:'지금은 따로 할일 없음 ㅎㅎ',ob?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')}else if(w==='bag')openBag();else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
  document.body.appendChild(d)}
 queueMicrotask(()=>{const _w=ACT.ep0w;ACT.ep0w=()=>{if(S.ep0&&!S.ep0.done)return _w();if(CUT.on)return;wmenuOpen()}});
 /* 마스터실에서 도야에게 말 걸기 */
