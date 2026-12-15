@@ -4184,6 +4184,7 @@ const SFX=(()=>{let ac=null,master=null,last={};
  function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
  function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
  const P={
+  ep0ping:()=>{tone(1320,.07,'sine',.08,1,0);tone(1760,.1,'sine',.07,1,.09)},
   ep0buzz:()=>{tone(95,.1,'sawtooth',.09,1,0);tone(95,.1,'sawtooth',.09,1,.14);tone(1320,.07,'sine',.09,1,.3);tone(1760,.09,'sine',.08,1,.38)},
   ep0sigh:()=>{noise(.9,.08,300,0,1400);tone(330,.7,'sine',.03,.7,0)},
   ep0train:()=>{noise(1.2,.12,80,0,900);[0,.25,.5,.75].forEach(d=>tone(70,.12,'square',.06,1,d));tone(880,.5,'sine',.05,1,.1);tone(698,.6,'sine',.05,1,.45)},
@@ -5725,7 +5726,7 @@ async function ep0s07(){epSave('07');epClear();cutStart();window.__bgmForce='ep0
  await cutWatchGet();S.ep0.watch=1;epSave('07');
  await epSay(ME('이거… 족쇄 아닌가요?'),SU('워치임!',0),ME('아니, 아무리 봐도….'),SU('최신형임!',3));
  await cutWalk('suit',.5,.545,{spd:.18,end:'idle'});{const n=((EPA.suit&&EPA.suit.F.puton)||[0]).length*300/(EP0.sp||1);setTimeout(()=>{try{SFX.play('clack')}catch(e){}},Math.max(0,n-500))}await cutAnim('suit','puton',{once:1,ms:300});cutShake(260);await wait(500);
- await epSay(IN('왜 잠기는 소리가 나지?'));try{SFX.play('ep0buzz')}catch(e){}await wait(300);
+ await epSay(IN('왜 잠기는 소리가 나지?'));try{SFX.play('ep0ping')}catch(e){}await wait(300);
  await epSay(WA('님앙!! 신규 사용자 등록 완료임!!'),WA('(주) 모험가길드 입사 ㅊㅋㅊㅋ'),WA('앞으로 잘 부탁함!!'));cutEmo('me','sigh',1600);await wait(900);await epSay(IN('…나 취업한 거 맞지?'));
  window.__bgmForce=null;await cutFade(1,1600);epClear();return ep0s08()}
 async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=null;const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;
@@ -5735,7 +5736,7 @@ async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=
  window.__bgmForce=null;for(let i=0;i<3;i++){try{SFX.play('ep0alarm')}catch(e){}cutShake(300);await wait(380)}
  await epSay(WA('님앙!! 일어나셈!!'),WA('6시까지 출근임!!'),WA('10분 남음. 빨리 준비 ㄱㄱ'),ME('……6시?'));
  cutShake(200);try{SFX.play('pop')}catch(e){}await cutCGHide(400);EP0.dlgTop=1;
- await epSay(IN('잠깐만. 근로계약서에 출근 시간이 적혀 있었나?'));try{SFX.play('ep0buzz')}catch(e){}
+ await epSay(IN('잠깐만. 근로계약서에 출근 시간이 적혀 있었나?'));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙 오늘도 화이팅임!!'),WA('지각하면 안댐 ㅎㅎ'));cutEmo('me','sigh',1600);await wait(900);await epSay(ME('미치겠네.'));
  EP0.dlgTop=0;window.__bgmForce='village';return ep0s08b()}
 async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.775,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
@@ -5750,7 +5751,7 @@ async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__b
  await cutAnim('doc','up',{once:1,ms:150});cutAct('doc','doc',CUT.acts.doc.x,CUT.acts.doc.y,'hold',{flip:1});await wait(300);
  await epSay(DO('식빵 물고 부딪혀서 인연임. 우리 동료임.'),ME('네?'));
  await cutWalk('doc',T2.x-.035,T2.y+.03,{spd:.12,end:'idle'});CUT.acts.doc.flip=1;
- await epSay(IN('뭐지. 나 동의한 적 없는데.'));try{SFX.play('ep0buzz')}catch(e){}
+ await epSay(IN('뭐지. 나 동의한 적 없는데.'));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙 동료 생김!! 축하함!!'),WA('이제 출근 ㄱㄱ'));return ep0s10()}
 async function ep0s10(){epSave('10');if(!CUT.acts.doc){epClear();cutStart();await cutGo('plaza',.76,.46,3);cutAct('doc','doc',.72,.49,'idle',{flip:1})}
  CUT.trail=[[CUT.acts.doc.x,CUT.acts.doc.y],[T2.x,T2.y]];CUT.follow={who:'doc',gap:.06};
@@ -5770,11 +5771,11 @@ async function ep0s12(){epSave('12');S.ep0=S.ep0||{};
  if(m){showAcquire(m);await epWaitFor(()=>!$('#acq'))}
  d.style.opacity=0;await wait(600);window.__bgmForce='ep0silly';
  if(!CUT.acts.suit){epClear();cutStart();await cutGo('ghq1',.5,.69,0);cutAct('suit','suit',.5,.60,'idle');cutAct('doc','doc',.55,.66,'idle')}
- cutEmo('me','sigh',1600);await wait(900);await epSay(IN('…이렇게 동료가 생긴다고?'));try{SFX.play('ep0buzz')}catch(e){}
+ cutEmo('me','sigh',1600);await wait(900);await epSay(IN('…이렇게 동료가 생긴다고?'));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙 첫 동료 획득함!!'),WA('ㅊㅋㅊㅋ'));cutAnim('suit','nod',{once:1,ms:260});await wait(500);
  await epSay(SU('아 동료임? ㅇㅋㅇㅋ',2));return ep0s13()}
 async function ep0s13(){epSave('13');if(!CUT.acts.suit){epClear();cutStart();await cutGo('ghq1',.5,.69,0);cutAct('suit','suit',.5,.60,'idle');cutAct('doc','doc',.55,.66,'idle')}
- await epSay(SU('암튼 오늘은 ot임!',3),SU('기본적인건 춘식이워치가 알려줄거임!',4),SU('님앙 잘 따라하셈!',3));try{SFX.play('ep0buzz')}catch(e){}
+ await epSay(SU('암튼 오늘은 ot임!',3),SU('기본적인건 춘식이워치가 알려줄거임!',4),SU('님앙 잘 따라하셈!',3));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙!! 신입사원 교육 시작함!!'),WA('시키는대로 하면 됨! 어렵지 않음 ㅎㅎ'));
  await cutWalk('suit',.5,.34,{spd:.2,end:'idle'});CUT.acts.doc&&cutWalk('doc',.44,.72,{spd:.15,end:'idle'});
  cutEnd();epClear();window.__bgmForce=undefined;S.ep0.tut=S.ep0.tut||1;epSave('T');return ep0Tut()}
@@ -5786,7 +5787,7 @@ const epCur=()=>S.ep0&&!S.ep0.done?S.ep0:S.ep1&&!S.ep1.done?S.ep1:null;
 const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;{const M=(S.ep3&&!S.ep3.done&&S.ep3.obj)||(S.ep2&&!S.ep2.done&&S.ep2.obj);if(M)return M}const Q=sqActObj();if(Q)return '[서브] '+Q.obj;return typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':''};
 function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=2" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
 function epHudUpd(){const b=$('.ep0w .ep0o'),o=epObjT();if(b){b.hidden=!o;b.textContent=o;b.parentNode.classList.toggle('due',typeof mtaxDue==='function'&&mtaxDue())}else if(SCREEN==='village'&&$('#town2')&&S.ep0&&(S.ep0.watch||S.ep0.done)){const sec=$('.townw');if(sec&&!$('.ep0w'))sec.insertAdjacentHTML('beforeend',epHud())}}
-async function epW(...t){try{SFX.play('ep0buzz')}catch(e){}const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map(WA))}
+async function epW(...t){try{if(!document.querySelector('#cutwatch.shake'))SFX.play('ep0ping')}catch(e){}const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map(WA))}
 function epHook(){if(EP0.hooked)return;EP0.hooked=1;
  for(const k of ['quests','roster','mdet','bag','ginfo','eq']){if(typeof P[k]==='function'){const f=P[k];P[k]=(...a)=>{EP0.ev['p:'+k]=1;return f(...a)}}}
  {const f=openParty;openParty=(...a)=>{EP0.ev.party=1;return f(...a)}}
@@ -5935,7 +5936,7 @@ function epFlash(ms=900){const d=cutOv('cutflash');d.style.transition='none';d.s
 function epWatchFx(mode){/* 화면 오른쪽 위에 떠 있는 춘식이워치: shake(공포) · off(화면 끔) · null(제거) */
  if(!mode){const d=$('#cutwatch');if(d){d.classList.add('out');setTimeout(()=>d.remove(),400)}return}
  const d=cutOv('cutwatch',mode+(EP0.dlgTop?' lo':''));d.innerHTML=`<img src="assets/ep0/watch_face.png?v=2" alt="">${mode==='shake'?'<i>덜덜</i>':'<i class="o">…</i>'}`;if(mode==='shake'){try{SFX.play('ep0buzz')}catch(e){}}}
-function epNotice(){return new Promise(res=>{try{SFX.play('ep0buzz');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
+function epNotice(){return new Promise(res=>{try{SFX.play('ep0ping');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
  d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=2" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1400)},600)})}
 function epUnlock(name,sub){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
@@ -6016,7 +6017,7 @@ async function ep1s05(){window.__bgmForce='ep0silly';
  await epSay(DY('여기서는 내가 국가야.'),ME('……'+'.'));
  cutEmo('me','e:sweat',1600);await wait(700);window.__bgmForce='ep0silly';
  await epSay(DY('뭐, 당장은 한 푼도 안 들고 있으니 조금 봐줄게.'),IN('내가 직접 일해서 번 돈을 월급이라고 부르고, 사장한테 세금까지 내야 한다고?'),IN('이 회사는 대체 근로기준법이 어떻게 되는 거지?'));
- try{SFX.play('ep0buzz')}catch(e){}
+ try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙 세금은 성실하게 납부하셈..',5),WA('부탁임..',8),IN('…넌 대체 무슨 일을 겪은 거냐.'));
  ep1Save('06');return ep1s06()}
 async function ep1s06(){
@@ -6306,7 +6307,7 @@ async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,nul
  cutEmo('mongc','e:heart',1800);try{SFX.play('mong')}catch(e){}await epSay(MGS('몽~!'));await wait(500);await epSay(ME('…….'));
  cutEmo('doc','e:shine',1500);await epSay(DO('좋은 주인 만나서 다행임.'),IN('유기하는 거잖아….'));
  /* SCENE 06 : 지급 → 저장 → 획득 화면 */
- epWatchFx('buzz');try{SFX.play('ep0buzz');SFX.play('event')}catch(e){}await wait(500);
+ epWatchFx('buzz');try{SFX.play('ep0ping');SFX.play('event')}catch(e){}await wait(500);
  const ok=await sqGrantMong();if(!ok){await epW('님아 저장이 안 됐음…','잠깐 있다 다시 마스터님한테 말 거셈.');sqSet('SQ_001',{st:'VISIT_MASTER'});cutCamBack(400);cutEnd();sqCompOn();return}
  delete CUT.acts.mongc;await cutFade(.85,500);await sqPetAcq();await cutFade(0,400);try{toast('자동 저장 완료 ✔')}catch(e){}
  await sq1After()}
@@ -6638,7 +6639,7 @@ async function sq2Ride(){cutStart();sqfOff();await cutCG('assets/ep0/cg_subway.j
  const P=T2P.mine;const q=cutSnap(P,T2.x+.05,T2.y);cutAct('doc','doc',q[0],q[1],'idle',{flip:0});cutFace('me',1);await cutFade(0,500);
  sqSet('SQ_002',{st:'MINING',mined:0});
  await epSay(DO('여기서 완드 만들 재료 캐면 됨.'),ME('네. 캐세요.'),DO('나 힐러임.'),ME('그게 무슨 상관인데요?'),DO('님이 캐면 내가 응원해 드림.'),ME('…….'));cutAnim('doc','up',{once:true});for(let i=0;i<4;i++){try{SFX.play(i%2?'pop':'hit')}catch(e){}await wait(200)}await epSay(DO('파이팅임.'));await epSay(IN('…….'));
- epWatchFx('shake');try{SFX.play('ep0buzz')}catch(e){}await epW('님아 근처에 캘 수 있는 광석 있음.','광석 가까이 가서 상호작용하면 재료 획득 가능함.','완드 제작에 필요한 재료 확인하고 캐면 됨.','열심히 캐셈.','노동의 기쁨을 느껴보셈.');epWatchFx(null);await epSay(ME('…….'));
+ epWatchFx('shake');await epW('님아 근처에 캘 수 있는 광석 있음.','광석 가까이 가서 상호작용하면 재료 획득 가능함.','완드 제작에 필요한 재료 확인하고 캐면 됨.','열심히 캐셈.','노동의 기쁨을 느껴보셈.');epWatchFx(null);await epSay(ME('…….'));
  delete CUT.acts.doc;cutEnd();sqfOn([['docF','doc']]);sq2Obj()}
 /* 채광 집계 (퀘스트 중 직접 캔 광석) */
 {const _e=mqEnd;mqEnd=(c,b)=>{const ok=MQ&&!c;_e(c,b);try{const Q=sq2();if(ok&&Q&&Q.st==='MINING'){Q.mined=(Q.mined||0)+1;save();sq2Obj();const a=CUT.acts.docF;if(a){cutAnim('docF','up',{once:true});cutEmo('docF','e:heart',1000)}}}catch(e){}}}
@@ -6646,7 +6647,7 @@ let SQ2CHEER=0;
 async function sq2Mined(){cutStart();const a=CUT.acts.docF;sqfOff();const q=cutSnap(T2P.mine,T2.x+.05,T2.y);cutAct('doc','doc',a?a.x:q[0],a?a.y:q[1],'idle');await cutWalk('doc',q[0],q[1],{spd:.15});cutFace('me',1);
  await epSay(DO('오 다 모았음?'),ME('네. 다 캤어요.'),DO('수고했음.'),ME('이제 직접 만드실 거죠?'),DO('나 대장장이 아님.'),ME('저도 아닌데요.'),DO('님은 배울 수 있음.'),ME('…….'),DO('사람은 평생 배워야 하는 거임.'),IN('진짜 대단한 인간이다.'));
  sqSet('SQ_002',{st:'RETURN_TOWN'});delete CUT.acts.doc;cutEnd();sqfOn([['docF','doc']]);await sqCard('퀘스트 갱신','마을로 돌아가 대장간에서 완드 제작하기','✔ 완드 제작에 필요한 재료 수집하기');sq2Obj()}
-async function sq2Smithy(){const Q=sq2();Q.forgeTut=1;save();epWatchFx('shake');try{SFX.play('ep0buzz')}catch(e){}
+async function sq2Smithy(){const Q=sq2();Q.forgeTut=1;save();epWatchFx('shake');
  await epW('님아 직접 모은 재료로 장비 제작 가능함.','대장간 제작 메뉴 여셈.');epWatchFx(null);sq2Obj()}
 async function sq2ForgeTalk(){await epW('제작 메뉴에서 만들고 싶은 무기 선택하면 됨.','이번에는 완드 만들어야 함.','재료 충분한지 확인하셈.','준비됐으면 제작 ㄱㄱ.')}
 /* 대장간: 퀘스트 완드 제작 (직접 캐 온 재료로 · 결과는 완드로 확정) */
@@ -6684,7 +6685,7 @@ function cafeLocked(){const Q=S.sq&&S.sq.SQ_003;return !S.cafeLegacy&&!(Q&&Q.st=
 queueMicrotask(()=>{ACT.cafelock=()=>toast('🔒 디저트카페는 아직 입장 허가가 없어요');const _c=ACT.cafe;ACT.cafe=()=>{if(cafeLocked())return ACT.cafelock();return _c()}});
 function sq3Msg(){return new Promise(res=>{try{SFX.play('event')}catch(e){}const d=cutOv('sqmsg');d.innerHTML=`<div class="m"><small>📩 신규 메시지</small><p class="fr">발신자: 길드 마스터 도야</p><p class="tx">“급한 일이 생겼어. 지금 바로 마스터실로 와 줘.”</p><button>확인</button></div>`;d.querySelector('button').onclick=()=>{try{SFX.play('ui')}catch(e){}d.remove();res()};if(window.EP0AUTO)setTimeout(()=>{if(d.isConnected){d.remove();res()}},900)})}
 async function sq3Start(){const Q=sq3();epClear();cutStart();if(T2.pan!=='camp')await cutGo('camp',.745,.775,2);
- sqSet('SQ_003',{st:'MESSAGE_RECEIVED'});epWatchFx('shake');try{SFX.play('ep0buzz')}catch(e){}await epW('님아 마스터한테 메시지 왔음.');epWatchFx(null);
+ sqSet('SQ_003',{st:'MESSAGE_RECEIVED'});epWatchFx('shake');await epW('님아 마스터한테 메시지 왔음.');epWatchFx(null);
  await sq3Msg();sqSet('SQ_003',{st:'MASTER_SUMMON'});
  CUT.fx=[{x:T2.x,y:T2.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}await epSay(ME('…어?'));await epW('긴급 호출임. 이동함.');await epSay(ME('잠깐만, 저 아직 준비도….'));
  try{SFX.play('genesis')}catch(e){}sqFlash(700,'#fff3c0');await cutFade(1,500);CUT.fx=[];await cutGo('ghq3',.5,.46,0);await wait(300);await cutFade(0,600);
@@ -6886,7 +6887,7 @@ async function ep2Start(){S.ep2={st:'01',d0:S.day};save();epClear();cutStart();s
  await cutCG('assets/u/doctor_full.png?v=2',{cls:'fb pet'});await wait(1200);await cutCGHide(400);
  await cutCG('assets/ep1/cg_doc_mochi.jpg?v=1',{cls:'fb'});await epSay({n:'의사맨 (회상)',f:DOCF,t:'우리 동료임.'});await cutCGHide(500);
  await epSay(IN('…의사맨도 머리카락이 있으면 좋아하려나?'),IN('아니, 그렇다고 이런 수상한 곳에 데려갈 수는 없지.'),IN('일단 내가 먼저 가서 확인해 볼까.'));
- epWatchFx('shake');try{SFX.play('ep0buzz')}catch(e){}await epW('님앙!! 어디 가려고 함?');epWatchFx(null);
+ epWatchFx('shake');await epW('님앙!! 어디 가려고 함?');epWatchFx(null);
  await epSay(ME('잠깐 확인해 보고 싶은 곳이 있어서.'),IN('별일 없으면 그때 의사맨한테 알려줘야겠다.'));
  /* SCENE 03 */
  S.ep2.st='03';S.ep2.temp=1;save();
@@ -6967,7 +6968,7 @@ async function ep3Start(){S.ep3={st:'01',d0:S.day};save();epClear();cutStart();
  await epSay(ME('…….'),IN('이 동네 사람들은 왜 하나같이 할 말만 하고 사라지는 거야?'));
  /* SCENE 02 */
  sqBgm('cave');await sqDark(1,900);await ep3Letter();S.ep3.read=1;save();await sqDark(0,500);
- await epSay(ME('……유죄?'),ME('뭐야. 우리 회사 불법이야?'),IN('신에게 버림받은 종족?'),IN('정상화는 또 무슨 소리고…….'));epWatchFx('shake');try{SFX.play('ep0buzz')}catch(e){}await epW('님앙.. 이거 뭔가 심상치않음..');epWatchFx(null);
+ await epSay(ME('……유죄?'),ME('뭐야. 우리 회사 불법이야?'),IN('신에게 버림받은 종족?'),IN('정상화는 또 무슨 소리고…….'));epWatchFx('shake');await epW('님앙.. 이거 뭔가 심상치않음..');epWatchFx(null);
  /* SCENE 03 */
  await epSay(IN('길드 전체에 유죄를 선고한다고?'),IN('이건 아무래도 마스터님한테 보고해야겠다.'));await epW('님앙!! 마스터님한테 보고하러 가셈!!','이건 저도 뭔지 모르겠음..');
  sqBgm(undefined);cutEnd();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master)}
