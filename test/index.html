@@ -321,6 +321,8 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 #rwov .rwl{font-size:1.15cqw;font-weight:900;color:#ffe9a8;text-shadow:0 .12cqw 0 #5a1a5a}
 #rwov .rws{flex-direction:column;gap:.2cqw}
 #rwov .rws .ii,#rwov .rws img{width:3.6cqw;height:3.6cqw}
+#rwov .rws.eq{box-shadow:inset 0 0 0 .2cqw var(--gc);border-radius:1.2cqw}
+#rwov .rws i.wic{display:block;width:4.4cqw!important;height:4.4cqw!important;font-size:0}
 #rwov .rws i{font-style:normal;font-size:3cqw;line-height:1}
 #rwov .rws b{font-size:1.25cqw;color:#fff;font-weight:900;text-shadow:0 .1cqw 0 #000}
 #rwov .rwn{font-size:.95cqw;color:#7a3a60;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2099,7 +2101,7 @@ function clearRw(title,flavor,lines){closeModal();const R=window.LASTRUN||{},it=
  if(R.gold)it.push({ic:rwIc('골드'),n:'골드',v:'+'+numF(R.gold)});
  for(const l of lines){const t=strip(l);if(/골드 \+/.test(t))continue;let m;
   if((m=t.match(/^회복약 (\d+)개/)))it.push({ic:rwIc(t),n:'회복약',v:'×'+m[1]});
-  else if((m=t.match(/전리품: (.*)/)))it.push({ic:rwIc('전리품'),n:m[1],v:'장비'});
+  else if((m=t.match(/전리품: (.*)/))){const nm=m[1].trim(),eq=S.items.slice().reverse().find(x=>strip(x.name)===nm||strip(itName(x))===nm);let ic=rwIc('전리품'),v='장비';if(eq){try{ic=eq.wt!=null?wIcon(eq):ASL[eq.slot]!=null?aIcon(eq):II(eq.rc)}catch(e){}v='★'+(eq.wt!=null?(eq.wst||1):Math.min(5,(eq.rar||0)+1))}it.push({ic,n:nm,v,c:eq?RAR[eq.rar].c:null})}
   else if((m=t.match(/칭호 「([^」]*)」/))){it.push({ic:rwIc('칭호'),n:'「'+m[1]+'」',v:'칭호'});const f=t.match(/명성 \+(\d+)/);if(f)it.push({ic:'<i>⭐</i>',n:'명성',v:'+'+f[1]})}
   else txt.push(t)}
  if(R.ore)it.push({ic:rwIc('광석'),n:'광석',v:'+'+R.ore});if(R.mark)it.push({ic:rwIc('증표'),n:'증표',v:'+'+R.mark});
@@ -2109,7 +2111,7 @@ function clearRw(title,flavor,lines){closeModal();const R=window.LASTRUN||{},it=
  st.innerHTML=`<div class="rwt" style="${X(545,282,580,66)}">${esc(title)}</div>
  <div class="rwf" style="${X(380,380,910,98)}">${esc(flavor)}${txt.length?`<small>${txt.map(esc).join(' · ')}</small>`:''}${R.qd?`<small>${esc(R.qd.trim())}</small>`:''}</div>
  <div class="rwl" style="${X(640,512,150,36)}">획득 보상</div><div class="rwl" style="${X(880,512,150,36)}">${R.floor?`지하 ${R.floor}층`:''}</div>
- ${it.slice(0,6).map((o,i)=>`<div class="rws" style="${X(SX[i],592,121,116)}">${o.ic}<b>${esc(o.v)}</b></div><div class="rwn" style="${X(SX[i]-10,712,141,30)}">${esc(o.n)}</div>`).join('')}
+ ${it.slice(0,6).map((o,i)=>`<div class="rws ${o.c?'eq':''}" style="${X(SX[i],592,121,116)}${o.c?';--gc:'+o.c:''}">${o.ic}<b>${esc(o.v)}</b></div><div class="rwn" style="${X(SX[i]-10,712,141,30)}">${esc(o.n)}</div>`).join('')}
  <button class="rwok" style="${X(660,800,350,72)}" data-rw="ok">확인</button>`;
  st.onclick=e=>{if(e.target.closest('[data-rw]'))$('#rwov').remove()}}
 /* ===== 의뢰 게시판 UI (assets/ui/qboard.jpg 1448x1086) ===== */
