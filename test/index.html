@@ -260,20 +260,37 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 #sqzoom img{position:absolute;left:50%;top:50%;width:min(56vh,60vw);height:min(56vh,60vw);transform:translate(-50%,-50%) scale(.6);image-rendering:pixelated;transition:transform .7s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 8px 20px #0007)}#sqzoom.on img{transform:translate(-50%,-50%) scale(1)}
 #sqzoom .ln{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff3 0 2deg,transparent 2deg 9deg);mix-blend-mode:screen}
 #petacq,#sqdone{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:#0a0414cc;animation:sqFade .3s}@keyframes sqFade{from{opacity:0}}#petacq.out,#sqdone.out{opacity:0;transition:.4s}
-#petacq .pa,#sqdone .c{position:relative;width:min(86vw,420px);padding:22px 22px 18px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(180deg,#5a2a7a,#2a1040);border:3px solid #e9b866;box-shadow:0 0 40px #b070ff88;overflow:hidden}
-#petacq h2,#sqdone h2{margin:0;font-size:clamp(22px,4vw,30px);color:#ffe08a;text-shadow:0 2px 0 #6a2a00}
+#sqdone .c{position:relative;width:min(92vw,560px,calc(84vh*1.139));aspect-ratio:1172/1029;container-type:inline-size;animation:sqPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes sqPop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+#sqdone .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 6px 24px #b070ff88)}
+#sqdone .c>div,#sqdone .c>button{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center}
+#sqdone .rib{font-weight:900;font-size:4.6cqw;color:#fff5c8;letter-spacing:.06em;text-shadow:0 .3cqw 0 #8a1a4a,0 0 1.2cqw #ff9ad0}
+#sqdone .np{flex-direction:column;line-height:1.1}
+#sqdone .np small{font-size:2.1cqw;color:#e8c8ff;letter-spacing:.25em;font-weight:900}
+#sqdone .np b{font-size:4.4cqw;color:#fff;font-weight:900;text-shadow:0 .2cqw 0 #2a0a3a;white-space:nowrap}
+#sqdone .sc{font-size:2.6cqw;color:#5a3020;font-weight:800;font-style:italic;padding:0 6cqw;line-height:1.45;word-break:keep-all}
+#sqdone .lb{font-size:2.2cqw;color:#ffe08a;font-weight:900}
+#sqdone .sl{flex-direction:column;gap:.4cqw;padding:.8cqw}
+#sqdone .sl img{width:6.4cqw;height:6.4cqw;object-fit:contain}
+#sqdone .sl i{font-style:normal;font-size:5.4cqw;line-height:1}
+#sqdone .sl em{font-style:normal;font-size:1.65cqw;color:#fff;font-weight:800;line-height:1.2;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#sqdone .sl.neg em{color:#ff9a9a}
+#sqdone .c>button{border:0;background:transparent;color:#fff;font-weight:900;font-size:4cqw;cursor:pointer;text-shadow:0 .25cqw 0 #8a1a4a}
+#sqdone .c>button:hover{filter:brightness(1.15)}
+#petacq .pa,
+#petacq h2,
 #petacq .pic{width:56%;margin:12px auto 6px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6 0,#c890ff55 55%,transparent 70%);animation:petPop .7s cubic-bezier(.3,1.6,.5,1) both}#petacq .pic img{width:100%;height:100%;animation:petBob 1.6s ease-in-out infinite}
 #petacq .nm{font-size:22px}#petacq .nm small{font-size:14px;color:#e8d0ff}#petacq .st{color:#ffd84a;font-size:22px;letter-spacing:4px;text-shadow:0 0 8px #ffb000}#petacq .sv{margin:6px 0 10px;color:#9ef0b0;font-size:13px;font-weight:800}
-#petacq button,#sqdone button{padding:9px 34px;border-radius:99px;border:2px solid #e9b866;background:linear-gradient(#d070e8,#8a2aa8);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+#petacq button,
 #petacq .sp span{position:absolute;color:#ffd6f6;font-size:18px;animation:twk 2s ease-in-out infinite;pointer-events:none}
 @keyframes petPop{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes petBob{50%{transform:translateY(-6%)}}@keyframes twk{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
-#sqdone small{display:block;color:#e8c8ff;letter-spacing:.2em;font-weight:900;margin-top:8px}#sqdone b{display:block;font-size:26px;margin:2px 0 12px}
-#sqdone .rw{background:#0004;border-radius:12px;padding:10px;margin-bottom:14px;text-align:left}#sqdone .rw span{font-size:12px;color:#ffd98a;font-weight:900}#sqdone .rw p{margin:6px 0 0;display:flex;align-items:center;gap:8px;font-weight:800}#sqdone .rw img{width:28px;height:28px}
+
+
 #sqpop{position:fixed;left:50%;top:38%;z-index:9250;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1);text-align:center;pointer-events:none}#sqpop.in{opacity:1;transform:translate(-50%,-50%) scale(1)}#sqpop.out{opacity:0;transform:translate(-50%,-80%)}
 #sqpop b{display:block;font-size:clamp(40px,8vw,72px);font-weight:900;-webkit-text-stroke:2px #2a0010;text-shadow:0 4px 0 #2a0010,0 0 24px #000a}#sqpop small{display:block;margin-top:4px;padding:6px 16px;border-radius:99px;background:#1a0820dd;color:#fff;font-weight:800;font-size:14px}
 #sqbig{position:fixed;left:50%;top:34%;z-index:9250;transform:translate(-50%,-50%) scale(2.2) rotate(-4deg);opacity:0;transition:.28s cubic-bezier(.2,1.4,.4,1);pointer-events:none;font-size:clamp(34px,7vw,64px);font-weight:900;color:#fff6c0;-webkit-text-stroke:2px #5a2400;text-shadow:0 4px 0 #5a2400,0 0 30px #ffd84a;white-space:nowrap}#sqbig.in{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}#sqbig.out{opacity:0;transform:translate(-50%,-50%) scale(1.3) rotate(-4deg)}
 #petacq.item .pa{background:linear-gradient(180deg,#6a4a10,#2a1606);border-color:#ffd84a;box-shadow:0 0 50px #ffcc4499}#petacq .top{display:block;letter-spacing:.25em;font-size:12px;color:#ffe9a8;font-weight:900;margin-bottom:2px}#petacq.item .pic{background:radial-gradient(circle,#fff8 0,#ffd84a66 50%,transparent 70%)}#petacq.item .pic img{object-fit:contain}#petacq .ds{margin:6px 0 4px;color:#ffeccc;font-size:14px}#petacq.item .sp span{color:#ffe680}
-#sqdone .qt{margin:-4px 0 14px;color:#e8d0ff;font-style:italic}#sqdone .rw .neg{color:#ff8a8a}
+
 #sqzoom.dmage .bg{background:radial-gradient(circle,#c080ff 0,#4a1878 45%,#0a0214 100%)}#sqzoom.potato .bg,#sqzoom.polish .bg{background:radial-gradient(circle,#fff6c8 0,#e0a840 45%,#3a1a04 100%)}#sqzoom.potato img,#sqzoom.polish img{image-rendering:auto}
 #sqmsg{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:#0a041499;animation:sqFade .3s}#sqmsg .m{width:min(86vw,400px);padding:18px 20px;border-radius:20px;background:linear-gradient(180deg,#fff6fb,#f0d6ec);border:3px solid #d8a14a;box-shadow:0 8px 30px #0008;color:#4a2a52;text-align:center}#sqmsg small{display:inline-block;padding:3px 12px;border-radius:99px;background:#ff5a8a;color:#fff;font-weight:900;font-size:13px}#sqmsg .fr{margin:10px 0 4px;font-weight:800;font-size:14px;color:#8a5a9a}#sqmsg .tx{margin:6px 0 14px;font-size:17px;font-weight:800;line-height:1.5}#sqmsg button{padding:8px 34px;border-radius:99px;border:2px solid #e9b866;background:linear-gradient(#d070e8,#8a2aa8);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
 #sq3bg{position:fixed;inset:0;z-index:8660;background:#000;overflow:hidden}#sq3bg .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}#sq3bg .rk{position:absolute;left:50%;top:44%;height:38vh;transform:translate(-50%,-50%) scale(.9);image-rendering:pixelated;filter:drop-shadow(0 8px 16px #000a);transition:transform .6s,filter .6s;animation:rkShiver .18s infinite}#sq3bg.cl .rk{transform:translate(-50%,-50%) scale(1.05)}#sq3bg.gloom .rk{filter:drop-shadow(0 8px 16px #000a) brightness(.55) saturate(.5);animation:none}@keyframes rkShiver{50%{margin-left:2px}}
@@ -287,6 +304,15 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 #sqleg[data-s="2"] .sil b{filter:brightness(0) blur(2px) drop-shadow(0 0 12px #b050ff)}#sqleg .cu{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#9a40ff55,transparent 60%);opacity:0;transition:opacity 1s}#sqleg[data-s="2"] .cu{opacity:1;animation:legCu 1.2s ease-in-out infinite}@keyframes legCu{50%{opacity:.4}}
 #cutcg.crumple img{transition:transform .7s,filter .7s;transform:scale(.35) rotate(-18deg) skew(8deg,4deg);filter:brightness(.8) contrast(1.2)}#modal .sprow{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}#modal .sprow span{display:flex;align-items:center;gap:6px;background:#2a1a24;border:1px solid #7a4a5a;border-radius:8px;padding:4px 10px 4px 4px}#modal .sprow img{width:40px;height:auto}#modal .sprow b{color:#ffd86a}
 #dlg .dt .ds{display:inline-block;max-width:100%}
+#slpov .slop{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35cqw;border:0;background:transparent;color:#fff;cursor:pointer;border-radius:2.4cqw;padding:1cqw 2cqw;text-align:center;transition:transform .15s,filter .15s}
+#slpov .slop:hover{transform:scale(1.03);filter:brightness(1.12);background:rgba(255,220,255,.08)}
+#slpov .slop.off{filter:grayscale(.7) brightness(.75);cursor:not-allowed}
+#slpov .slop span{font-size:3.6cqw;line-height:1}
+#slpov .slop b{font-size:2.5cqw;font-weight:900;color:#fff5d0;text-shadow:0 .2cqw 0 #3a0a4a}
+#slpov .slop em{font-style:normal;font-size:1.5cqw;font-weight:900;color:#ffd86a}
+#slpov .slop em i{font-style:normal;color:#e8d0ff;font-weight:700}
+#slpov .slop small{font-size:1.25cqw;line-height:1.5;color:#f3e0ff;font-weight:700;word-break:keep-all}
+#slpov .slrb{position:absolute;display:flex;align-items:center;justify-content:center;font-size:1.7cqw;font-weight:900;color:#fff;text-shadow:0 .2cqw 0 #6a1a5a}
 #ep3let{position:fixed;inset:0;z-index:9250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0a0410dd;opacity:0;transition:opacity .35s}#ep3let.on{opacity:1}#ep3let .lt{position:relative;width:min(96vw,150vh);aspect-ratio:1670/942;container-type:inline-size}#ep3let .lt img{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;box-shadow:0 10px 40px #000a}
 #ep3let .tx{position:absolute;left:11.5%;top:28%;width:58%;height:62%;color:#3a2412;font-family:'Nanum Myeongjo','Batang',serif;font-size:1.55cqw;line-height:1.45}#ep3let .tx p{margin:0 0 .5em}#ep3let .to{font-weight:900}#ep3let .bx{margin:.3em 0 .6em;padding:.4em .8em;border:1px solid #c9a24a88;border-radius:6px;background:#fff8}#ep3let .r{color:#a3001e;font-weight:900}#ep3let .sg{text-align:right;margin-top:.8em!important}#ep3let button{padding:8px 34px;border-radius:99px;border:2px solid #e9b866;background:linear-gradient(#b0283c,#6a0e1c);color:#fff;font-weight:900;cursor:pointer}
 #wmenu{position:fixed;inset:0;z-index:9100}#wmenu .wm{position:absolute;left:10px;top:150px;width:200px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#fff4fb,#f0d4ec);border:3px solid #d8a14a;box-shadow:0 6px 24px #0007;display:flex;flex-direction:column;gap:6px}
@@ -600,6 +626,8 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #cutunl .ul .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#ffe8a055 0 10deg,transparent 10deg 20deg);animation:spin 8s linear infinite;z-index:-1;border-radius:50%}
 #cutunl .k{display:inline-block;padding:4px 16px;border-radius:99px;background:#7a3a8a;color:#ffe8a0;font-weight:900;font-size:14px;letter-spacing:.1em}
 #cutunl img{display:block;width:90px;margin:10px auto 4px}
+#cutunl img.pix{width:112px;image-rendering:pixelated;filter:drop-shadow(0 4px 6px rgba(120,60,140,.35));animation:unlHop 1.1s ease-in-out infinite}
+@keyframes unlHop{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-6px) scale(.96,1.04)}60%{transform:translateY(0) scale(1.06,.94)}}
 #cutunl b{display:block;font-size:clamp(24px,4.4vw,34px);color:#5a1a5a;font-weight:900}
 #cutunl small{display:block;margin-top:6px;color:#6a3a5a;font-size:14px;font-weight:700}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1879,6 +1907,9 @@ const AL={g:0,p:0};
 const alS=()=>{S.alc=S.alc||{sl:[null,null]};return S.alc};
 const alDur=(g,p)=>Math.round(30+g*.3+p*6)*1000;
 function alOdds(g,p){const v=g+p*20;return{L:Math.min(.04,v/60000),E:Math.min(.3,v/8000),R:Math.min(.6,v/3000)}}
+/* 연성 시간: 용병마다 고유한 시간 (등급 범위 안에서 이름으로 정해진 랜덤) — ★3 1~20분 · ★4 21~40분 · ★5 41~60분 */
+const UQT={seokju:58};
+function uqTime(m){const k=m&&m.uq,gr=(m&&m.gr)||'R';if(k&&UQT[k])return UQT[k]*60000;const [lo,hi]=gr==='L'?[41,60]:gr==='E'?[21,40]:[1,20];let h=2166136261;for(const c of (k||m.name||'x'))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const sec=lo*60+h%((hi-lo)*60+1);return sec*1000}
 function alRoll(g,p){const o=alOdds(g,p),r=Math.random(),gr=r<o.L?'L':r<o.L+o.E?'E':r<o.L+o.E+o.R?'R':(Math.random()<.3?'C':'N');
  const top=Math.max(1,...S.roster.map(m=>m.lv)),busy=(alS().sl||[]).filter(Boolean).map(x=>x.m&&x.m.uq);
  const free=gg=>Object.keys(UNIQ).filter(k=>!UNIQ[k].starter&&!UNIQ[k].drop&&(UNIQ[k].gr||'L')===gg&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&!busy.includes(k)&&!(S.uqDead||[]).includes(k));
@@ -1901,7 +1932,7 @@ function alR(){const W=1670,H=941,st=uiOv('alc','assets/alc/base.jpg?v=1',W,H),X
  <button class="alpm" style="${X(343,712,58,58)}" data-al="g-"></button><button class="alpm" style="${X(572,712,58,58)}" data-al="g+"></button>
  <button class="alpm" style="${X(343,787,58,58)}" data-al="p-"></button><button class="alpm" style="${X(572,787,58,58)}" data-al="p+"></button>
  <div class="alv" style="${X(410,716,155,50)}">${numF(AL.g)}</div><div class="alv" style="${X(410,790,155,50)}">${AL.p}</div>
- <div class="alv big" style="${X(865,746,262,54)}">${gOk&&AL.p>=5?fmtT(alDur(AL.g,AL.p)):'--:--:--'}</div>
+ <div class="alv big" style="${X(865,746,262,54)}">${gOk&&AL.p>=5?(o.L>0?'1~60분':o.E>0?'1~40분':'1~20분'):'--:--:--'}</div>
  <div class="alodd" style="${X(770,806,400,26)}">${gOk&&AL.p>=5?`★3 ${pc(o.R)} · ★4 ${pc(o.E)} · ★5 ${pc(o.L)}`:'골드 100 · 감자 5 이상 넣어야 해요'}</div>
  <button class="algo2 ${ok?'':'off'}" style="${X(1232,680,332,155)}" data-al="start"></button>`;
  st.onclick=e=>{const t=e.target.closest('[data-al]');if(!t)return;const k=t.dataset.al,v=t.dataset.v,mul=e.shiftKey?10:1;
@@ -1909,7 +1940,7 @@ function alR(){const W=1670,H=941,st=uiOv('alc','assets/alc/base.jpg?v=1',W,H),X
   if(k==='g+'){AL.g=Math.min(S.gold,3000,AL.g+(AL.g<100?100:50)*mul);return alR()}if(k==='g-'){AL.g=Math.max(0,AL.g-50*mul);if(AL.g<100)AL.g=0;return alR()}
   if(k==='p+'){AL.p=Math.min(S.food.p,100,AL.p+5*mul);return alR()}if(k==='p-'){AL.p=Math.max(0,AL.p-5*mul);return alR()}
   if(k==='focus')return toast('아래에서 골드와 감자를 정하고 소환 시작을 눌러요');
-  if(k==='start'){if(!ok)return toast(!a.sl.includes(null)?'솥이 모두 사용 중이에요':S.gold<AL.g||S.food.p<AL.p?'재화가 부족해요':'골드 100 · 감자 5 이상 넣어야 해요');const i=a.sl.indexOf(null);S.gold-=AL.g;S.food.p-=AL.p;a.sl[i]={t0:Date.now(),dur:alDur(AL.g,AL.p),g:AL.g,p:AL.p,m:alRoll(AL.g,AL.p)};if(qm)sq5Started(a.sl[i]);AL.g=Math.min(AL.g,S.gold);AL.p=Math.min(AL.p,S.food.p);save();render();alR();return toast('솥이 보글보글 끓기 시작했어요!')}
+  if(k==='start'){if(!ok)return toast(!a.sl.includes(null)?'솥이 모두 사용 중이에요':S.gold<AL.g||S.food.p<AL.p?'재화가 부족해요':'골드 100 · 감자 5 이상 넣어야 해요');const i=a.sl.indexOf(null);S.gold-=AL.g;S.food.p-=AL.p;a.sl[i]=(()=>{const m=alRoll(AL.g,AL.p);return{t0:Date.now(),dur:uqTime(m),g:AL.g,p:AL.p,m}})();if(qm)sq5Started(a.sl[i]);AL.g=Math.min(AL.g,S.gold);AL.p=Math.min(AL.p,S.food.p);save();render();alR();return toast('솥이 보글보글 끓기 시작했어요!')}
   if(k==='claim'){const x=a.sl[+v];if(!x||Date.now()<x.t0+x.dur)return;if(S.roster.length>=capOf())return toast('길드 정원이 가득 찼어요. 용병을 내보낸 뒤 수령하세요');const m=x.m;a.sl[+v]=null;m.id=++S.uid;delete m.ok;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();alR();setTimeout(()=>toast('💾 소환 결과를 자동 저장했어요'),400);
    if(m.uq)showAcquire(m);else toast(`${GRADE[m.gr||'N'].n} ${JOBS[m.job].n} ${m.name}이(가) 솥에서 나왔어요!`);if(x.sq===5){const al=$('#alc');if(al)al.remove();sq5Claimed(m)}}}}
 
@@ -2038,6 +2069,15 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
   if(a==='close')return $('#dsov').remove();
   if(a==='pg'){if(t.classList.contains('off'))return;DS.pg+=+t.dataset.v;return openDsel()}
   if(a==='go'){const k=t.dataset.a;$('#dsov').remove();if(k==='cave')return caveModalOld();ACT[k]&&ACT[k]()}}}
+/* ===== 하루 마치기 UI (assets/ui/sleep.jpg 1670x941) ===== */
+function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=20,down=S.roster.filter(m=>m.hp<=0).length;
+ st.innerHTML=`<button class="uix slx" style="${X(1536,40,74,70)}" data-sl="close">✕</button>
+ <div class="slrb" style="${X(555,822,215,50)}">하루 마치기</div><div class="slrb" style="${X(900,822,215,50)}">${S.day}일차 ${PHN[S.phase]||''}</div>
+ <button class="slop a ${ok?'':'off'}" style="${X(272,532,526,236)}" data-sl="rest"><span>🍜</span><b>야식 먹고 자기</b><em>💰 20골드 <i>(보유 ${numF(S.gold)})</i></em><small>따끈한 감자 야식을 먹고 푹 자요.<br>모두 완전 회복 · 피로·부상 회복${down?`<br>쓰러진 용병 ${down}명도 30%로 깨어나요`:''}</small></button>
+ <button class="slop b" style="${X(872,532,526,236)}" data-sl="sleep2"><span>💤</span><b>그냥 잠들기</b><em>무료</em><small>쓰러지지 않은 용병만 체력 25% 회복.<br>출전하지 않은 용병은 피로가 풀려요.</small></button>`;
+ st.onclick=e=>{const t=e.target.closest('[data-sl]');if(!t)return;const a=t.dataset.sl;if(a==='close')return $('#slpov').remove();
+  if(a==='rest'){if(!ok)return toast('야식값 20골드가 부족해요');try{SFX.play('eat')}catch(e){}return ACT.rest()}
+  if(a==='sleep2'){try{SFX.play('ui')}catch(e){}return ACT.sleep2()}}}
 /* ===== 의뢰 게시판 UI (assets/ui/qboard.jpg 1448x1086) ===== */
 function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.qb.list.length<5){const n=genQuests().list.filter(q=>!S.qb.list.some(o=>o.t===q.t));while(S.qb.list.length<5&&n.length)S.qb.list.push(n.shift());save()}const W=1448,H=1086,st=uiOv('qbov','assets/ui/qboard.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=S.qb.list,c=S.chain||0;
  let h=`<button class="uix qbx" style="${X(1360,30,64,60)}" data-qb="close">✕</button><div class="qbtt" style="${X(520,52,410,62)}">의뢰 게시판 · ${S.day}일차</div>`;
@@ -2938,7 +2978,7 @@ function hud(){
  <div class="u2 pcards">${pm.map(card).join('')}</div>
  <div class="u2 dfl"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b>${tf}</b></div>
  <div class="u2 dmmw u2fr gem"><canvas id="mini" width="${D.W*8}" height="${D.H*8}" aria-label="미니맵"></canvas></div>
- <div class="u2 drun">${runInfo}<br>${dmodHtml()}</div>
+ 
  ${(D.tsum||[]).length?`<div class="tsum"><b>이번 턴</b> ${D.tsum.join('')}</div>`:''}
  <div class="u2 dlogw u2fr"><div class="u2h">전투 로그</div><div class="dlog">${(D.log||[]).slice(-5).map((l,i,arr)=>`<div class="${l.c||''} ${(D.log.length-arr.length+i)>=(D.newFrom||0)?'nw':'od'}">${u2logIc(l)}<span>${esc(l.t)}</span></div>`).join('')}</div></div>
  ${lead}`;mini();dleadPos();h.style.setProperty('--dskh','8px');h.style.setProperty('--dlogh','0px')
@@ -3068,7 +3108,7 @@ function retreat(){
  if(D&&D.raid){if(D.px!==D.stx||D.py!==D.sty)return toast('시작 지점의 푸른 포탈 위에서만 포기할 수 있어요');return raidEnd(false)}
  if(D.px!==D.stx||D.py!==D.sty)return toast('시작 지점의 푸른 포탈 위에서만 귀환할 수 있어요');
  const r=D;S.gold+=r.runGold;S.res.iore=(S.res.iore||0)+r.runOre;S.marks+=r.runMark;for(const k in r.runMats)S.mats[k]=(S.mats[k]||0)+r.runMats[k];const nh=r.runHerbs?r.runHerbs.r+r.runHerbs.b+r.runHerbs.g:0;if(r.runHerbs)for(const k in r.runHerbs)S.herbs[k]=(S.herbs[k]||0)+r.runHerbs[k];const nm=Object.values(r.runMats).reduce((a,b)=>a+b,0);let qd='';const rr=r.runRes||{};for(const k in rr)S.res[k]=(S.res[k]||0)+rr[k];const rrt=Object.entries(rr).filter(([k,v])=>v).map(([k,v])=>`${RES[k]} ${v}`).join(', ');if(S.qb&&S.qb.day===S.day)for(const q of S.qb.list)if(q.t==='floor'&&q.acc&&r.floor>=q.n)q.got=true;if(S.quest&&S.quest.day===S.day&&!S.quest.done&&r.floor>=S.quest.floor){S.quest.done=true;S.gold+=S.quest.reward;addFame(10);qd=` 의뢰 완료 보상으로 ${S.quest.reward}골드와 명성 10을 받았어요!`}D=null;afterRun(true);S.phase='evening';save();SCREEN='village';render();
- modal(`<div class="mhead"><h2>무사히 귀환</h2><button data-act="close">닫기</button></div><p>지하 ${r.floor}층에서 돌아왔어요. 골드 ${r.runGold}, 광석 ${r.runOre}${r.runMark?`, 수호자의 증표 ${r.runMark}`:''}${nm?`, 부산물 ${nm}개`:''}${nh?`, 약초 ${nh}개`:''}${rrt?`, ${rrt}`:''}을(를) 챙겼어요. 어느새 저녁이에요. 여관에서 쉬거나 '하루 마치기'로 다음 날로 넘어가세요.${qd}</p>${partyM().some(m=>condOf(m)!=='ok')?`<p class="dim">${partyM().map(m=>esc(m.name)+' '+condHtml(m)).join(' ')}</p>`:''}`);
+ modal(`<div class="mhead"><h2>무사히 귀환</h2><button data-act="close">닫기</button></div><p>지하 ${r.floor}층에서 돌아왔어요. 골드 ${r.runGold}, 광석 ${r.runOre}${r.runMark?`, 수호자의 증표 ${r.runMark}`:''}${nm?`, 부산물 ${nm}개`:''}${nh?`, 약초 ${nh}개`:''}${rrt?`, ${rrt}`:''}을(를) 챙겼어요. 어느새 저녁이에요. '하루 마치기'에서 야식을 먹고 자거나 그냥 잠들어 다음 날로 넘어가세요.${qd}</p>${partyM().some(m=>condOf(m)!=='ok')?`<p class="dim">${partyM().map(m=>esc(m.name)+' '+condHtml(m)).join(' ')}</p>`:''}`);
 }
 
 /* ---------- 전투 ---------- */
@@ -3683,7 +3723,7 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  tp:v=>{const id=+v,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length>=4)return toast('출전은 최대 4명이에요');else S.party.push(id);save();P.inn();render()},
  adv:v=>advModal(byId(+v)),
  doadv:v=>{const [id,j]=v.split('|'),m=byId(+id);if(!m||!canAdv(m)||JOBS[j].from!==m.job)return;const r=advReq(m);S.gold-=r.gold;S.marks-=r.mark;m.job=j;m.hp=stats(m).hp;save();render();P.mdet(m.id);if(JOBS[j].aw)awakenModal(m,j);else toast(`${m.name}이(가) ${JOBS[j].n}(으)로 전직했어요!`)},
- rest:()=>{if(S.gold<20)return;S.gold-=20;S.roster.forEach(m=>{m.fat=0;m.inj=0;m.rest=0;const mx=stats(m).hp;m.hp=m.hp<=0?Math.round(mx*.3):mx});endDay('rest');render();nightModal('rest',0)},
+ rest:()=>{if(S.gold<20)return toast('야식값 20골드가 부족해요');const sl=$('#slpov');if(sl)sl.remove();S.gold-=20;S.roster.forEach(m=>{m.fat=0;m.inj=0;m.rest=0;const mx=stats(m).hp;m.hp=m.hp<=0?Math.round(mx*.3):mx});endDay('rest');render();nightModal('rest',0)},
  dpot:v=>pPot(v),
  brew:v=>{const o=POT[v];if(!o||!canPay(o))return;pay(o);S.pots[v]=(S.pots[v]||0)+1;save();render();P.alchemy();toast(`${o.n}을(를) 만들었어요!`)},
  elix:v=>{const m=byId(+v);if(!m||!canPay(ELIX)||(m.elix||0)>=5)return;pay(ELIX);const old=stats(m).hp;m.elix=(m.elix||0)+1;m.hp=Math.min(stats(m).hp,m.hp+(stats(m).hp-old));save();render();P.alchemy();toast(`${m.name}이(가) 단련의 비약을 마셨어요! (${m.elix}/5)`)},
@@ -3732,7 +3772,7 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
 const PHN={morning:'아침',forenoon:'오전',afternoon:'오후',evening:'저녁',night:'밤'};
 const isDusk=()=>['afternoon','evening','night'].includes(S.phase);
 const PH_TIP={morning:'아침이에요. 농장에서 작물을 거두세요. 바로 던전으로 가도 돼요.',forenoon:'오전이에요. 용병단을 편성하고 장비를 챙긴 뒤 던전으로 떠나세요.',
- afternoon:'오후예요. 던전에서 골드와 경험치를 모으세요.',evening:'저녁이에요. 시설을 둘러보고 여관에서 쉬거나 하루를 마치세요.',night:'밤이에요.'};
+ afternoon:'오후예요. 던전에서 골드와 경험치를 모으세요.',evening:'저녁이에요. 시설을 둘러보고 야식을 먹거나 하루를 마치세요.',night:'밤이에요.'};
 const GLV=[0,40,120,280,520,900,1400,2100,3000];
 const capOf=()=>6+2*Math.max(1,fl('inn'));
 function addFame(n){if(!S.guild||!n)return;S.guild.fame+=n;let up=false;while(S.guild.lv<GLV.length&&S.guild.fame>=GLV[S.guild.lv]){S.guild.lv++;up=true}if(up)setTimeout(()=>toast(`길드 레벨 ${S.guild.lv}! 길드 본부를 더 높이 올릴 수 있어요`),300)}
@@ -3782,7 +3822,7 @@ function endDay(mode){
  S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.evt=rollEvent();S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
 function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
- <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'여관에서 푹 쉬어 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
+ <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
  <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 정원 ${S.roster.length}/${capOf()}</small><small>${S.mtax&&S.mtax.on?`메타몽값 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
@@ -3832,10 +3872,7 @@ Object.assign(P,{
   modal(`<div class="mhead"><h2>가방 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><div class="row">${T.map(([k,n])=>`<button data-act="bagt" data-v="${k}" ${BAGT===k?'class="pri"':''}>${n}</button>`).join('')}</div><div class="cards">${body||'<p class="dim">비어 있어요.</p>'}</div>`,'wide')}
 });
 Object.assign(ACT,{
- sleep:()=>modal(`<div class="mhead"><h2>하루 마치기</h2><button data-act="close">닫기</button></div><p>오늘(${S.day}일차 ${PHN[S.phase]})을 마치고 다음 날 아침으로 넘어가요.</p>
-  <div class="cards"><div class="mc"><b>여관에서 쉬기 · 20골드</b><small>모두 완전히 회복하고 피로·부상이 사라져요. 쓰러진 용병도 30%로 깨어나요.</small><button class="pri" data-act="rest" ${S.gold<20?'disabled':''}>쉬기</button></div>
-  <div class="mc"><b>그냥 잠들기 · 무료</b><small>쓰러지지 않은 용병만 체력 25% 회복. 출전하지 않은 용병은 피로가 풀려요.</small><button data-act="sleep2">잠들기</button></div></div>`),
- sleep2:()=>{const r=endDay();render();nightModal('free',r)},
+ sleep:()=>openSleep(),  sleep2:()=>{const sl=$('#slpov');if(sl)sl.remove();const r=endDay();render();nightModal('free',r)},
  morning:()=>{closeModal();showEvent()},
  mdet:v=>P.mdet(+v),
  tp2:v=>{const id=+v,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length>=4)return toast('출전은 최대 4명이에요');else S.party.push(id);save();render();P.mdet(id)},
@@ -5953,8 +5990,8 @@ function epWatchFx(mode){/* 화면 오른쪽 위에 떠 있는 춘식이워치: 
 function epNotice(){return new Promise(res=>{try{SFX.play('ep0ping');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
  d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=2" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1400)},600)})}
-function epUnlock(name,sub){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
- d.innerHTML=`<div class="ul"><div class="rays"></div><span class="k">신규 기능 해금</span><img src="assets/emo/shine.png?v=1" alt=""><b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
+function epUnlock(name,sub,img){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
+ d.innerHTML=`<div class="ul"><div class="rays"></div><span class="k">신규 기능 해금</span><img src="${img||'assets/emo/shine.png?v=1'}" alt="" ${img?'class="pix"':''}><b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1200)},900)})}
 function epQuestCard(){return new Promise(res=>{try{SFX.play('open')}catch(e){}const d=cutOv('cutqst');
  d.innerHTML=`<div class="qc"><span class="k">신규 메인 퀘스트</span><h3>마스터의 초코크림찹쌀떡</h3><dl><dt>의뢰인</dt><dd>길드마스터 도야</dd><dt>목적지</dt><dd>광진마트</dd><dt>임무 목표</dt><dd>광진마트에 방문하여 초코크림찹쌀떡을 구해 오기</dd><dt>선지급 심부름값</dt><dd>${EP1G.adv.toLocaleString()}골드</dd></dl><p>마스터님이 광진마트에서만 파는 초코크림찹쌀떡 먹고 싶어하심! 빨리 다녀오셈!</p><img src="assets/ep1/mochi.png?v=1" alt=""><small>화면을 누르면 계속</small></div>`;
@@ -6038,7 +6075,7 @@ async function ep1s06(){
  await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('메타몽값.'),ME('…네?'),DY('메타몽 사야 된다고.'));
  window.__bgmForce=null;await wait(1300);window.__bgmForce='ep0silly';
  await epSay(IN('내가 지금 메타몽을 사주려고 취업한 건가?'),DY('나머지 설명은 춘식이워치한테 들어.'));
- mtaxUnlock();await epUnlock('메타몽값 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요');
+ mtaxUnlock();await epUnlock('메타몽값 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
  await epW('님앙!! 새로운 기능 생김!!','메타몽값 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
  await epSay(IN('좋은 건 사장님뿐인 것 같은데.'));
  if(!S.ep1.ttut){await mtaxTutorial();S.ep1.ttut=1}
@@ -6419,7 +6456,20 @@ function sqItemAcq(o){return new Promise(res=>{try{SFX.play('genesis');setTimeou
  let sp='';for(let i=0;i<22;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'★'}</span>`;
  d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><small class="top">${esc(o.top||'ITEM ACQUIRED')}</small><h2>${esc(o.title)}</h2><div class="pic">${o.html||`<img src="${o.img}" alt="">`}</div><b class="nm">${esc(o.name)}</b>${o.desc?`<p class="ds">${esc(o.desc)}</p>`:''}${o.saved?'<p class="sv">✔ 자동 저장 완료</p>':''}<button>확인</button></div>`;
  const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1400)})}
-function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fanfare')}catch(e){}const d=cutOv('sqdone');d.innerHTML=`<div class="c"><h2>QUEST COMPLETE</h2><small>SUB QUEST #${num}</small><b>${esc(title)}</b>${rows?`<div class="rw">${rows}</div>`:''}${quote?`<p class="qt">“${esc(quote)}”</p>`:''}<button>확인</button></div>`;const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1200)})}
+function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fanfare')}catch(e){}const d=cutOv('sqdone');
+ const tmp=document.createElement('div');tmp.innerHTML=rows||'';const lab=(tmp.querySelector('span')||{}).textContent||'완료 보상';
+ const its=[...tmp.querySelectorAll('p')].slice(0,4).map(p=>{const im=p.querySelector('img');let ic,tx=p.textContent.trim();
+  if(im)ic=`<img src="${im.getAttribute('src')}" alt="">`;else{const m=tx.match(/^(\p{Extended_Pictographic}️?|✔)\s*/u);ic=m?`<i>${m[1]}</i>`:p.classList.contains('neg')?'<i>💸</i>':'<i>🎁</i>';if(m)tx=tx.slice(m[0].length)}
+  return{ic,tx,neg:p.classList.contains('neg')}});
+ const SL=['left:20.14%','left:35.92%','left:51.71%','left:67.49%'];
+ d.innerHTML=`<div class="c"><img class="fr" src="assets/ui/sqdone.webp?v=1" alt="">
+  <div class="rib" style="left:23.21%;top:19.6%;width:53.58%;height:7.77%">QUEST COMPLETE</div>
+  <div class="np" style="left:22.35%;top:34.21%;width:55.89%;height:7.77%"><small>SUB QUEST #${num}</small><b>${esc(title)}</b></div>
+  <div class="sc" style="left:21%;top:46.45%;width:58%;height:13.02%">${quote?`“${esc(quote)}”`:'서브퀘스트를 완료했어요!'}</div>
+  <div class="lb" style="left:39.42%;top:63.27%;width:21.33%;height:3.79%">${esc(lab)}</div>
+  ${its.map((o,k)=>`<div class="sl ${o.neg?'neg':''}" style="${SL[k]};top:69.19%;width:12.4%;height:13.02%">${o.ic}<em>${esc(o.tx)}</em></div>`).join('')}
+  <button style="left:29.18%;top:87.95%;width:41.81%;height:9.72%">확인</button></div>`;
+ const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1200)})}
 /* 저장 확인(로컬 + 클라우드) */
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
 const sqBgm=v=>{window.__bgmForce=v};
