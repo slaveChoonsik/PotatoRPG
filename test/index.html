@@ -2087,7 +2087,7 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
 /* ===== 하루 마치기 UI (assets/ui/sleep.jpg 1670x941) ===== */
 function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=20,down=S.roster.filter(m=>m.hp<=0).length;
  st.innerHTML=`<button class="uix slx" style="${X(1536,40,74,70)}" data-sl="close">✕</button>
- <div class="slrb" style="${X(555,822,215,50)}">하루 마치기</div><div class="slrb" style="${X(900,822,215,50)}">${S.day}일차 ${PHN[S.phase]||''}</div>
+ 
  <button class="slop a ${ok?'':'off'}" style="${X(272,532,526,236)}" data-sl="rest"><span>🍜</span><b>야식 먹고 자기</b><em>💰 20골드 <i>(보유 ${numF(S.gold)})</i></em><small>따끈한 감자 야식을 먹고 푹 자요.<br>모두 완전 회복 · 피로·부상 회복${down?`<br>쓰러진 용병 ${down}명도 30%로 깨어나요`:''}</small></button>
  <button class="slop b" style="${X(872,532,526,236)}" data-sl="sleep2"><span>💤</span><b>그냥 잠들기</b><em>무료</em><small>쓰러지지 않은 용병만 체력 25% 회복.<br>출전하지 않은 용병은 피로가 풀려요.</small></button>`;
  st.onclick=e=>{const t=e.target.closest('[data-sl]');if(!t)return;const a=t.dataset.sl;if(a==='close')return $('#slpov').remove();
