@@ -1,0 +1,40 @@
+"""index.html → test/index.html (테스트 서버용 사본)
+- 저장 키를 분리(guild-rpg-test)해서 본 서버 세이브와 섞이지 않음
+- 클라우드 로그인/저장 끔(본 서버 계정 데이터 보호)
+- 화면 왼쪽 아래에 TEST 표시
+사용: python3 tools/mktest.py [원본 index.html 경로]"""
+import sys,os,re
+root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src=sys.argv[1] if len(sys.argv)>1 else os.path.join(root,'index.html')
+s=open(src,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a
+    s=s.replace(a,b)
+rep('<head>','<head>\n<base href="../">')
+rep("let KEY='guild-rpg-v1';","let KEY='guild-rpg-test';")
+m=re.search(r'<script src="config\.js[^"]*"></script>',s);assert m
+s=s[:m.end()]+'\n<script>window.SUPA&&(window.SUPA.enabled=false);window.__TEST=1</script>'+s[m.end():]
+TOOLS=r"""<div id="testbadge" style="position:fixed;left:6px;bottom:6px;z-index:99999;font:bold 12px sans-serif">
+<button id="tbB" style="background:#d0302a;color:#fff;border:0;border-radius:6px;padding:4px 9px;font:inherit;cursor:pointer;opacity:.9">TEST 서버 ▾</button>
+<div id="tbM" hidden style="margin-bottom:4px;background:#1c1418;border:1px solid #d0302a;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:210px;position:absolute;bottom:28px;left:0;color:#fff">
+<small style="color:#f0b0a0;font-weight:normal">세이브는 본 서버와 분리돼 있고 클라우드 저장은 꺼져 있어요.</small>
+<button data-t="copy">본 서버 세이브 복사해 오기</button>
+<button data-t="gold">골드 +10,000</button>
+<button data-t="day">다음 날로 넘기기</button>
+<button data-t="reset">테스트 세이브 초기화</button>
+</div></div>
+<script>(function(){const B=document.getElementById('tbB'),M=document.getElementById('tbM');M.querySelectorAll('button').forEach(b=>b.style.cssText='background:#3a2a30;color:#fff;border:1px solid #6a4a50;border-radius:5px;padding:5px;cursor:pointer;font:inherit');
+B.onclick=()=>{M.hidden=!M.hidden};
+M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=window.GAME;
+ if(t==='copy'){const c=Object.keys(localStorage).filter(k=>/^guild-rpg-v1(:[^_]*)?$/.test(k)&&!k.endsWith(':meta')&&!k.endsWith(':claimed'));let best=null,bd=-1;for(const k of c){try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.day!=null&&(v.day>bd)){best=v;bd=v.day}}catch(e){}}
+  if(!best)return alert('이 브라우저에 본 서버 세이브가 없어요. 본 서버에서 한 번 플레이(로그인)한 뒤 다시 눌러 주세요.');
+  if(!confirm(bd+'일차 세이브를 테스트 서버로 복사할까요? (본 서버 세이브는 그대로예요)'))return;localStorage.setItem('guild-rpg-test',JSON.stringify(best));localStorage.removeItem('guild-rpg-test_bak');location.reload()}
+ else if(t==='gold'){if(G&&G.S){G.S.gold+=10000;try{__ev('save();render()')}catch(e){}}}
+ else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
+ else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>"""
+rep('</body>',TOOLS+'\n</body>')
+rep('<title>','<title>[TEST] ')
+os.makedirs(os.path.join(root,'test'),exist_ok=True)
+open(os.path.join(root,'test','index.html'),'w',encoding='utf-8').write(s)
+print('test/index.html 생성')
