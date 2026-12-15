@@ -267,6 +267,12 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 @keyframes petPop{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes petBob{50%{transform:translateY(-6%)}}@keyframes twk{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
 #sqdone small{display:block;color:#e8c8ff;letter-spacing:.2em;font-weight:900;margin-top:8px}#sqdone b{display:block;font-size:26px;margin:2px 0 12px}
 #sqdone .rw{background:#0004;border-radius:12px;padding:10px;margin-bottom:14px;text-align:left}#sqdone .rw span{font-size:12px;color:#ffd98a;font-weight:900}#sqdone .rw p{margin:6px 0 0;display:flex;align-items:center;gap:8px;font-weight:800}#sqdone .rw img{width:28px;height:28px}
+#sqpop{position:fixed;left:50%;top:38%;z-index:9250;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1);text-align:center;pointer-events:none}#sqpop.in{opacity:1;transform:translate(-50%,-50%) scale(1)}#sqpop.out{opacity:0;transform:translate(-50%,-80%)}
+#sqpop b{display:block;font-size:clamp(40px,8vw,72px);font-weight:900;-webkit-text-stroke:2px #2a0010;text-shadow:0 4px 0 #2a0010,0 0 24px #000a}#sqpop small{display:block;margin-top:4px;padding:6px 16px;border-radius:99px;background:#1a0820dd;color:#fff;font-weight:800;font-size:14px}
+#sqbig{position:fixed;left:50%;top:34%;z-index:9250;transform:translate(-50%,-50%) scale(2.2) rotate(-4deg);opacity:0;transition:.28s cubic-bezier(.2,1.4,.4,1);pointer-events:none;font-size:clamp(34px,7vw,64px);font-weight:900;color:#fff6c0;-webkit-text-stroke:2px #5a2400;text-shadow:0 4px 0 #5a2400,0 0 30px #ffd84a;white-space:nowrap}#sqbig.in{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}#sqbig.out{opacity:0;transform:translate(-50%,-50%) scale(1.3) rotate(-4deg)}
+#petacq.item .pa{background:linear-gradient(180deg,#6a4a10,#2a1606);border-color:#ffd84a;box-shadow:0 0 50px #ffcc4499}#petacq .top{display:block;letter-spacing:.25em;font-size:12px;color:#ffe9a8;font-weight:900;margin-bottom:2px}#petacq.item .pic{background:radial-gradient(circle,#fff8 0,#ffd84a66 50%,transparent 70%)}#petacq.item .pic img{object-fit:contain}#petacq .ds{margin:6px 0 4px;color:#ffeccc;font-size:14px}#petacq.item .sp span{color:#ffe680}
+#sqdone .qt{margin:-4px 0 14px;color:#e8d0ff;font-style:italic}#sqdone .rw .neg{color:#ff8a8a}
+#sqzoom.dmage .bg{background:radial-gradient(circle,#c080ff 0,#4a1878 45%,#0a0214 100%)}#sqzoom.potato .bg,#sqzoom.polish .bg{background:radial-gradient(circle,#fff6c8 0,#e0a840 45%,#3a1a04 100%)}#sqzoom.potato img,#sqzoom.polish img{image-rendering:auto}
 #wmenu{position:fixed;inset:0;z-index:9100}#wmenu .wm{position:absolute;left:10px;top:150px;width:200px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#fff4fb,#f0d4ec);border:3px solid #d8a14a;box-shadow:0 6px 24px #0007;display:flex;flex-direction:column;gap:6px}
 #wmenu .t{text-align:center;color:#6a2a86;font-size:15px}#wmenu button{position:relative;padding:9px 12px;border-radius:12px;border:2px solid #c890b8;background:#fff;color:#4a2458;font-weight:900;font-size:15px;text-align:left;cursor:pointer}#wmenu button:hover{background:#ffeefa}
 #wmenu button i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;background:#e8102a;color:#fff;border-radius:99px;padding:1px 7px}#wmenu button.due{border-color:#e8102a}#wmenu .x{text-align:center;background:#f3e3ef}
@@ -1857,24 +1863,24 @@ function alUpd(){const a=alS();let re=false;a.sl.forEach((x,i)=>{if(!x)return;co
 function alR(){const W=1670,H=941,st=uiOv('alc','assets/alc/base.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),a=alS();
  const slot=(x,i)=>{const x0=[330,1015][i],sd='LR'[i];const done=x&&Date.now()>=x.t0+x.dur,stt=!x?'emp':done?'done':'run';
   return`<div class="alslot" id="alslot${i}" data-st="${stt}" style="${X(x0,140,330,385)};background-image:url(assets/alc/${stt}${sd}.png?v=1)">${stt==='run'?`<div class="altm" id="altm${i}">${fmtT(x.t0+x.dur-Date.now())}</div><div class="albw"><i id="albar${i}" style="width:${Math.min(100,(Date.now()-x.t0)/x.dur*100)}%"></i></div>`:''}${stt==='done'?`<button class="algo" data-al="claim" data-v="${i}"></button>`:''}${stt==='emp'?`<button class="alemp" data-al="focus"></button>`:''}</div>`};
- const ok=AL.g>=100&&AL.p>=5&&a.sl.includes(null)&&S.gold>=AL.g&&S.food.p>=AL.p,o=alOdds(AL.g,AL.p),pc=v=>(v*100).toFixed(v<.01?1:0)+'%';
+ const qm=sq5Free(),gOk=AL.g>=100||qm,ok=gOk&&AL.p>=5&&a.sl.includes(null)&&S.gold>=AL.g&&S.food.p>=AL.p,o=alOdds(AL.g,AL.p),pc=v=>(v*100).toFixed(v<.01?1:0)+'%';
  st.innerHTML=`<button class="uix" style="${X(1606,78,52,52)}" data-al="close">✕</button>
  <div class="uival" style="${X(1168,20,135,40)}">${numF(S.gold)}</div><div class="uival" style="${X(1458,20,135,40)}">${numF(S.food.p)}</div>
  ${a.sl.map(slot).join('')}
  <button class="alpm" style="${X(343,712,58,58)}" data-al="g-"></button><button class="alpm" style="${X(572,712,58,58)}" data-al="g+"></button>
  <button class="alpm" style="${X(343,787,58,58)}" data-al="p-"></button><button class="alpm" style="${X(572,787,58,58)}" data-al="p+"></button>
  <div class="alv" style="${X(410,716,155,50)}">${numF(AL.g)}</div><div class="alv" style="${X(410,790,155,50)}">${AL.p}</div>
- <div class="alv big" style="${X(865,746,262,54)}">${AL.g>=100&&AL.p>=5?fmtT(alDur(AL.g,AL.p)):'--:--:--'}</div>
- <div class="alodd" style="${X(770,806,400,26)}">${AL.g>=100&&AL.p>=5?`★3 ${pc(o.R)} · ★4 ${pc(o.E)} · ★5 ${pc(o.L)}`:'골드 100 · 감자 5 이상 넣어야 해요'}</div>
+ <div class="alv big" style="${X(865,746,262,54)}">${gOk&&AL.p>=5?fmtT(alDur(AL.g,AL.p)):'--:--:--'}</div>
+ <div class="alodd" style="${X(770,806,400,26)}">${gOk&&AL.p>=5?`★3 ${pc(o.R)} · ★4 ${pc(o.E)} · ★5 ${pc(o.L)}`:'골드 100 · 감자 5 이상 넣어야 해요'}</div>
  <button class="algo2 ${ok?'':'off'}" style="${X(1232,680,332,155)}" data-al="start"></button>`;
  st.onclick=e=>{const t=e.target.closest('[data-al]');if(!t)return;const k=t.dataset.al,v=t.dataset.v,mul=e.shiftKey?10:1;
   if(k==='close')return $('#alc').remove();
   if(k==='g+'){AL.g=Math.min(S.gold,3000,AL.g+(AL.g<100?100:50)*mul);return alR()}if(k==='g-'){AL.g=Math.max(0,AL.g-50*mul);if(AL.g<100)AL.g=0;return alR()}
   if(k==='p+'){AL.p=Math.min(S.food.p,100,AL.p+5*mul);return alR()}if(k==='p-'){AL.p=Math.max(0,AL.p-5*mul);return alR()}
   if(k==='focus')return toast('아래에서 골드와 감자를 정하고 소환 시작을 눌러요');
-  if(k==='start'){if(!ok)return toast(!a.sl.includes(null)?'솥이 모두 사용 중이에요':S.gold<AL.g||S.food.p<AL.p?'재화가 부족해요':'골드 100 · 감자 5 이상 넣어야 해요');const i=a.sl.indexOf(null);S.gold-=AL.g;S.food.p-=AL.p;a.sl[i]={t0:Date.now(),dur:alDur(AL.g,AL.p),g:AL.g,p:AL.p,m:alRoll(AL.g,AL.p)};AL.g=Math.min(AL.g,S.gold);AL.p=Math.min(AL.p,S.food.p);save();render();alR();return toast('솥이 보글보글 끓기 시작했어요!')}
+  if(k==='start'){if(!ok)return toast(!a.sl.includes(null)?'솥이 모두 사용 중이에요':S.gold<AL.g||S.food.p<AL.p?'재화가 부족해요':'골드 100 · 감자 5 이상 넣어야 해요');const i=a.sl.indexOf(null);S.gold-=AL.g;S.food.p-=AL.p;a.sl[i]={t0:Date.now(),dur:alDur(AL.g,AL.p),g:AL.g,p:AL.p,m:alRoll(AL.g,AL.p)};if(qm)sq5Started(a.sl[i]);AL.g=Math.min(AL.g,S.gold);AL.p=Math.min(AL.p,S.food.p);save();render();alR();return toast('솥이 보글보글 끓기 시작했어요!')}
   if(k==='claim'){const x=a.sl[+v];if(!x||Date.now()<x.t0+x.dur)return;if(S.roster.length>=capOf())return toast('길드 정원이 가득 찼어요. 용병을 내보낸 뒤 수령하세요');const m=x.m;a.sl[+v]=null;m.id=++S.uid;delete m.ok;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();alR();setTimeout(()=>toast('💾 소환 결과를 자동 저장했어요'),400);
-   if(m.uq)showAcquire(m);else toast(`${GRADE[m.gr||'N'].n} ${JOBS[m.job].n} ${m.name}이(가) 솥에서 나왔어요!`)}}}
+   if(m.uq)showAcquire(m);else toast(`${GRADE[m.gr||'N'].n} ${JOBS[m.job].n} ${m.name}이(가) 솥에서 나왔어요!`);if(x.sq===5){const al=$('#alc');if(al)al.remove();sq5Claimed(m)}}}}
 
 /* ===== 파티 편성 (춘식이 수용소) ===== */
 const PT={tab:'all',asc:false,off:0,sel:null};
@@ -5588,7 +5594,7 @@ function cutDraw(x,r,t,layer){const P=T2P[T2.pan],sz=r.h*(P.cs||.07),w=sz*1.6,ch
  for(const a of Object.values(CUT.acts).sort((p,q)=>p.y-q.y)){if(!a.vis||a.pan!==T2.pan)continue;const front=a.y>T2.y&&!CUT.hideMe;if((layer===1)!==front)continue;
   const E=EPA[a.k],im=GIMG(E.im);if(!im.complete||!im.naturalWidth)continue;const fr=a.seq||E.F[a.anim]||E.F.idle;let i=Math.floor((now-a.t0)*(EP0.sp||1)/a.ms);i=a.hold!=null?a.hold:(a.once?Math.min(i,fr.length-1):i%fr.length);const fi=fr[i],k=chH/E.ref,px=r.ox+a.x*r.w,py=r.oy+a.y*r.h;
   x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(px,py,sz*.3,sz*.09,0,0,7);x.fill();
-  x.save();x.imageSmoothingEnabled=true;x.translate(px,py);if(a.flip)x.scale(-1,1);x.drawImage(im,fi*E.cw,0,E.cw,E.ch,-E.cw*k/2,-(E.ch-E.foot)*k,E.cw*k,E.ch*k);x.restore()}
+  cutDrawX(x,a,E,im,fi,k,px,py,sz,chH,now)}
  if(layer!==1)return;
  {const A_=CUT.ptr&&CUT.ptr[T2.pan]?CUT.ptr:(CUT.arrow&&!CUT.on?CUT.arrow:null);if(A_&&A_[T2.pan]){const [ax,ay]=A_[T2.pan],im=GIMG('assets/ep0/mpoint.png?v=1');if(im.complete&&im.naturalWidth){const px=r.ox+ax*r.w,py=r.oy+ay*r.h,s=chH*.85,hh=s*im.naturalHeight/im.naturalWidth,b=Math.abs(Math.sin(now/280))*chH*.16;x.save();const g=x.createRadialGradient(px,py,0,px,py,s*.7);g.addColorStop(0,`rgba(255,230,120,${.3+.15*Math.sin(now/200)})`);g.addColorStop(1,'rgba(255,230,120,0)');x.fillStyle=g;x.beginPath();x.ellipse(px,py,s*.7,s*.25,0,0,7);x.fill();x.drawImage(im,px-s/2,py-hh*.92-b,s,hh);x.restore()}}}
  for(const e of CUT.emo.slice()){const age=(now-e.t0)*(EP0.sp||1);if(age>e.ms){CUT.emo.splice(CUT.emo.indexOf(e),1);continue}const p=pos(e.who);if(!p)continue;const ema=EMA[e.n],im=GIMG(e.n.startsWith('e:')?'assets/emo/'+e.n.slice(2)+'.png?v=1':'assets/ep0/'+(ema?'ema_':'em_')+e.n+'.png?v=1');if(!im.complete||!im.naturalWidth)continue;const nf=e.n==='sigh'?8:ema||1;
@@ -5751,7 +5757,7 @@ async function ep0s13(){epSave('13');if(!CUT.acts.suit){epClear();cutStart();awa
 function epWaitFor(fn,iv=250){return new Promise(res=>{const w=setInterval(()=>{let ok=false;try{ok=fn()}catch(e){}if(ok){clearInterval(w);res()}},iv)})}
 function epObj(t,arrows){S.ep0=S.ep0||{};S.ep0.obj=t||null;CUT.arrow=arrows||null;S.ep0.arw=arrows||null;epHudUpd()}
 const epCur=()=>S.ep0&&!S.ep0.done?S.ep0:S.ep1&&!S.ep1.done?S.ep1:null;
-const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;const Q=S.sq&&S.sq.SQ_001;if(Q&&Q.obj&&Q.st!=='COMPLETED')return '[서브] '+Q.obj;return typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':''};
+const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;const Q=sqActObj();if(Q)return '[서브] '+Q.obj;return typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':''};
 function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=2" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
 function epHudUpd(){const b=$('.ep0w .ep0o'),o=epObjT();if(b){b.hidden=!o;b.textContent=o;b.parentNode.classList.toggle('due',typeof mtaxDue==='function'&&mtaxDue())}else if(SCREEN==='village'&&$('#town2')&&S.ep0&&(S.ep0.watch||S.ep0.done)){const sec=$('.townw');if(sec&&!$('.ep0w'))sec.insertAdjacentHTML('beforeend',epHud())}}
 async function epW(...t){try{SFX.play('ep0buzz')}catch(e){}const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map(WA))}
@@ -6328,6 +6334,233 @@ function sqPoll(){try{if(typeof S==='undefined'||!S||SQ.busy||CUT.on||EP0.run||(
  if((Q.st==='MASTER_DIALOGUE'||Q.st==='PET_ACQUIRED')&&Q.granted){if(vil){SQC.on=0;delete CUT.acts.mongc;sqRun(async()=>{sqSet('SQ_001',{st:'PET_ACQUIRED'});epClear();await sq1After()})}return}
  if(Q.st==='PET_TUTORIAL'){if(vil){SQC.on=0;epClear();sqRun(sq1Tut)}return}}catch(e){console.error('sqPoll',e)}}
 setInterval(sqPoll,600);
+
+/* ===================== 서브퀘스트 공통 확장 (#05 감자인간 · #06 의사면허가 가지고싶어요. · #07 너임마번쩍) ===================== */
+/* 대머리 계열 도트: 정장대머리 시트를 색만 바꿔 써요 (흑마법사 = 검보라 로브 톤) */
+for(const k of ['dmage','baldB','baldC','baldD'])EPA[k]=Object.assign({},EPA.suit,{im:'assets/sq/'+k+'.png?v=1'});
+EPA.polish={im:'assets/sq/polish.png?v=1',cw:256,ch:256,ref:700,foot:24,F:{idle:[0]}};
+Object.assign(WALKERS,{dmage:1,baldB:1,baldC:1,baldD:1});
+const BALDK={suit:1,dmage:1,baldB:1,baldC:1,baldD:1};
+{const _f=cutFace;cutFace=(who,f)=>{const a=who!=='me'&&CUT.acts[who];if(a&&BALDK[a.k]&&a.k!=='suit'){a.anim=f===0?'back':f===2?'idle':'stand';a.flip=f===3?1:0;return}return _f(who,f)}}
+{const _d=cutDirAnim;cutDirAnim=(a,dx,dy)=>{if(BALDK[a.k]&&a.k!=='suit'){const k0=a.k;a.k='suit';_d(a,dx,dy);a.k=k0;return}if(a.k==='polish')return;return _d(a,dx,dy)}}
+/* 인물 그리기 확장: 오라(흑마법사) · 떨림 · 통통 뛰기 · 붉어짐 · 정수리 반짝임 */
+function cutDrawX(x,a,E,im,fi,k,px,py,sz,chH,now){
+ if(a.aura){x.save();x.globalCompositeOperation='lighter';const R_=chH*(.9+.08*Math.sin(now/300));const g=x.createRadialGradient(px,py-chH*.5,0,px,py-chH*.5,R_);g.addColorStop(0,'rgba(140,60,220,.42)');g.addColorStop(1,'rgba(60,10,120,0)');x.fillStyle=g;x.beginPath();x.ellipse(px,py-chH*.5,R_*.8,R_,0,0,7);x.fill();
+  for(let j=0;j<9;j++){const ph=((now/1300)+j/9)%1,ax=px+Math.sin(j*2.1+now/700)*sz*.32,ay=py-ph*chH*1.3;x.fillStyle=`rgba(${j%2?190:120},${j%2?120:60},255,${(1-ph)*.85})`;x.beginPath();x.arc(ax,ay,chH*.03*(1-ph)+1,0,7);x.fill()}
+  const g2=x.createRadialGradient(px,py,0,px,py,sz*.55);g2.addColorStop(0,'rgba(90,20,150,.55)');g2.addColorStop(1,'rgba(40,0,80,0)');x.fillStyle=g2;x.beginPath();x.ellipse(px,py,sz*.55,sz*.16,0,0,7);x.fill();x.restore()}
+ let qx=px,qy=py;if(a.shake)qx+=(Math.random()-.5)*sz*.07*a.shake;if(a.hop)qy-=Math.abs(Math.sin(now/165+(a.ph||0)))*chH*.16;
+ x.save();x.imageSmoothingEnabled=true;if(a.filter)x.filter=a.filter;if(a.alpha!=null)x.globalAlpha=a.alpha;x.translate(qx,qy);if(a.flip)x.scale(-1,1);x.drawImage(im,fi*E.cw,0,E.cw,E.ch,-E.cw*k/2,-(E.ch-E.foot)*k,E.cw*k,E.ch*k);x.restore();
+ if(a.red){x.save();x.globalCompositeOperation='lighter';const hy=qy-chH*.72,g=x.createRadialGradient(qx,hy,0,qx,hy,chH*.32);g.addColorStop(0,`rgba(255,40,40,${.35*a.red})`);g.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(qx,hy,chH*.32,0,7);x.fill();x.restore()}
+ if(a.shine||a.k==='polish'){const per=a.k==='polish'?900:1500+(a.ph||0)*300,ph=((now+(a.ph||0)*977)%per)/per,al=Math.max(0,Math.sin(ph*Math.PI*2));if(al>.05){const hx=qx+(a.k==='polish'?chH*.12:chH*.08),hy=qy-(a.k==='polish'?chH*.33:chH*.98),s=chH*(a.k==='polish'?.13:.11)*(.6+al*.6)*(a.shine||1);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=al;x.fillStyle='#fff8c8';x.shadowColor='#ffe680';x.shadowBlur=s*1.4;x.beginPath();x.moveTo(hx,hy-s);x.lineTo(hx+s*.22,hy-s*.22);x.lineTo(hx+s,hy);x.lineTo(hx+s*.22,hy+s*.22);x.lineTo(hx,hy+s);x.lineTo(hx-s*.22,hy+s*.22);x.lineTo(hx-s,hy);x.lineTo(hx-s*.22,hy-s*.22);x.closePath();x.fill();x.restore()}}}
+/* 서브퀘스트 목표: 활성 퀘스트 아무거나 */
+const SQIDS=['SQ_001','SQ_005','SQ_006','SQ_007'];
+function sqActObj(){if(!S||!S.sq)return null;for(const id of SQIDS){const Q=S.sq[id];if(Q&&Q.obj&&Q.st!=='COMPLETED')return Q}return null}
+function sqObjOf(id,t,arw){const Q=sqQ(id);if(!Q)return;Q.obj=t||null;Q.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
+/* 공통 연출 */
+function sqFlash(ms=500,col='#fff'){const d=cutOv('sqflash');d.style.cssText=`position:fixed;inset:0;z-index:9200;pointer-events:none;background:${col};opacity:1;transition:opacity ${ms}ms`;void d.offsetWidth;d.style.opacity=0;setTimeout(()=>d.remove(),ms+50)}
+function sqDark(o,ms=1200){const d=cutOv('sqdark');d.style.cssText=`position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(30,0,50,.25),rgba(8,0,20,.82));transition:opacity ${ms}ms;opacity:${d.style.opacity||0}`;void d.offsetWidth;d.style.opacity=o;if(!o)setTimeout(()=>{if(d.style.opacity==='0')d.remove()},ms+50);return wait(ms)}
+function sqPop(txt,sub,col='#ff5a5a'){return new Promise(res=>{const d=cutOv('sqpop');d.innerHTML=`<b style="color:${col}">${esc(txt)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;d.classList.add('in');setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)},window.EP0AUTO?900:2000)})}
+function sqBig(txt){return new Promise(res=>{const d=cutOv('sqbig');d.textContent=txt;d.classList.add('in');setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},350)},window.EP0AUTO?700:1500)})}
+function sqItemAcq(o){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}const d=cutOv('petacq','item');
+ let sp='';for(let i=0;i<22;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'★'}</span>`;
+ d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><small class="top">${esc(o.top||'ITEM ACQUIRED')}</small><h2>${esc(o.title)}</h2><div class="pic"><img src="${o.img}" alt=""></div><b class="nm">${esc(o.name)}</b>${o.desc?`<p class="ds">${esc(o.desc)}</p>`:''}${o.saved?'<p class="sv">✔ 자동 저장 완료</p>':''}<button>확인</button></div>`;
+ const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1400)})}
+function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fanfare')}catch(e){}const d=cutOv('sqdone');d.innerHTML=`<div class="c"><h2>QUEST COMPLETE</h2><small>SUB QUEST #${num}</small><b>${esc(title)}</b>${rows?`<div class="rw">${rows}</div>`:''}${quote?`<p class="qt">“${esc(quote)}”</p>`:''}<button>확인</button></div>`;const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1200)})}
+/* 저장 확인(로컬 + 클라우드) */
+async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
+const sqBgm=v=>{window.__bgmForce=v};
+const sqVil=()=>SCREEN==='village'&&!modalOpen()&&!$('#wmenu')&&!$('#petacq')&&!$('#sqdone');
+const sqFree=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy;
+/* 퀘스트 아이템 (가방 · 퀘스트 탭에 표시, 판매·분해·사용 불가) */
+const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=1'}};
+queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;const q=S.qitems||{},ks=Object.keys(q).filter(k=>q[k]>0&&QITEM[k]);if(!ks.length)return;const c=$('#modal .cards');if(!c)return;const p=c.querySelector('p.dim');if(p&&/받은 의뢰가 없어요/.test(p.textContent))p.remove();c.insertAdjacentHTML('afterbegin',ks.map(k=>`<div class="mc"><img src="${QITEM[k].img}" alt="" style="width:48px;height:48px;object-fit:contain"><b>${QITEM[k].n}</b> <span class="tag">×${q[k]}</span><small>${QITEM[k].d}</small><small class="dim">퀘스트 아이템 · 거래 불가</small></div>`).join(''))}});
+
+/* =============== SUB QUEST #05 「감자인간」 (수상한 비밀창고 = 지하 연구실) =============== */
+/* 동쪽 창고 거리의 「수상한 비밀창고」 셔터도 같은 연구실로 이어져요 */
+T2IN.secret={east:'lab'};
+const DMG=t=>({n:'흑마법사 대머리',f:'assets/sq/dmage_f.png?v=1',t});
+const sq5=()=>sqQ('SQ_005');
+function sq5Free(){const Q=sq5();return !!(Q&&Q.st==='MATERIAL_RECEIVED'&&!(alS().sl||[]).some(x=>x&&x.sq===5))}
+async function sq5Start(){sqSet('SQ_005',{st:'STARTED',seen:1});epClear();cutStart();sqBgm('book');
+ if(T2.pan!=='lab')await cutGo('lab',.5,.86,0);await wait(400);
+ await epSay(ME('…여기는 대체 뭐 하는 곳이지?'),IN('이름부터 수상한 비밀창고라니. 수상하다는 걸 숨길 생각도 없는 건가.'));
+ sqSet('SQ_005',{st:'INVESTIGATING'});
+ await cutWalk('me',.24,.30,{spd:.24});cutFace('me',0);await wait(500);await epSay(ME('색깔이 하나같이 먹으면 안 될 것 같은데….'));
+ await cutWalk('me',.36,.58,{spd:.24});cutFace('me',0);await wait(500);await epSay(ME('누가 여기서 실험이라도 하는 건가?'));
+ await cutWalk('me',.44,.45,{spd:.24});cutFace('me',0);try{SFX.play('poison')}catch(e){}await wait(700);
+ await epSay(ME('…이건 또 뭐야.'));await epW('님아 함부로 만지지 마셈.');await epSay(ME('왜?'));await epW('나도 뭔지 모름.');await epSay(ME('…….'));
+ /* SCENE 02 : 어두워지고 흑마법사 등장 */
+ sqSet('SQ_005',{st:'DARK_MAGE_APPEAR'});sqBgm('');await sqDark(1,1600);
+ for(let i=0;i<4;i++){try{SFX.play('step')}catch(e){}await wait(520)}await epSay(ME('…?'));
+ cutAct('dm','dmage',.5,.9,'bw',{aura:1});cutCam(.47,.66,1400);sqBgm('cave');await cutWalk('dm',.47,.62,{spd:.07});cutFace('dm',2);
+ await sqZoom('assets/sq/dmage_f.png?v=1','dmage');await sqZoomHide();
+ await epSay(DMG('님아.'),ME('…….'),DMG('여기서 뭐 함?'),IN('등장 연출은 최종 보스인데 말투는 역시 대머리다.'));cutFace('me',2);await cutCamBack(600);
+ await sqCard('SUB QUEST #05','감자인간','서브퀘스트 발생!');
+ /* SCENE 03 */
+ sqSet('SQ_005',{st:'ALCHEMY_DIALOGUE'});await cutWalk('dm',.56,.47,{spd:.12});cutFace('dm',3);cutFace('me',1);
+ await epSay(DMG('님아 여기가 뭐 하는 곳인지 앎?'),ME('…모르겠는데요.'),DMG('어둠의 마법으로 인체를 연성하는 곳임.'),ME('…네?'));try{SFX.play('poison')}catch(e){}cutEmo('dm','e:magic',1400);
+ await epSay(DMG('생명이 없는 물질에 생명을 불어넣는 거임.'),DMG('금기를 넘어선 위대한 마법임.'),IN('이거 경찰에 신고해야 하는 거 아닌가.'));cutAnim('dm','take',{once:true});
+ await epSay(DMG('백문이 불여일견임.'),DMG('님도 한번 해보셈.'));
+ await sqZoom('assets/i/potato.png?v=1','potato');await sqBig('✦ 감자 ✦');await sqZoomHide();
+ await epSay(ME('…감자잖아요.'),DMG('ㅇㅇ.'),ME('이걸로 사람을 만든다고요?'),DMG('ㅇㅇ 가능함.'));await wait(900);
+ epWatchFx('shake');await epW('님앙 이런 건 처음 봄!');epWatchFx(null);await epSay(ME('너도 모르는 거야?'));await epW('ㅇㅇ 개신기함.');await epSay(IN('도움이 되는 사람이 단 한 명도 없다.'));
+ /* 체험용 감자 지급 (최초 1회) */
+ {const Q=sq5();if(!Q.potGiven){S.food.p=(S.food.p||0)+5;Q.potGiven=1;Q.potAt=Date.now()}Q.st='MATERIAL_RECEIVED';await sqCommit()}
+ await sqItemAcq({top:'ITEM ACQUIRED',title:'감자를 받았다!',img:'assets/i/potato.png?v=1',name:'감자 × 5',desc:'캐릭터 연성 1회분'});
+ /* SCENE 04 */
+ cutAnim('dm','point',{once:true});await epSay(DMG('여기에 감자 넣고 마력을 주입하면 됨.'),ME('그게 끝이에요?'),DMG('나머지는 어둠의 힘이 알아서 해줌.'),ME('…….'),DMG('재료는 내가 줬으니까 한번 만들어보셈.'));
+ await epW('님아 일단 해보셈. 나도 궁금함.');await epSay(ME('실패하면 어떻게 되는데요?'),DMG('그건 해봐야 앎.'),IN('이딴 식으로 생명을 만들어도 되는 건가.'));
+ await sqDark(0,900);cutEnd();sqBgm(undefined);
+ await sqCard('퀘스트 갱신','연금술을 통해 캐릭터 1명 연성하기','✔ 비밀창고 조사 · ✔ 흑마법사와 대화 · ✔ 감자 받기');sq5Obj()}
+function sq5Obj(){const Q=sq5();if(!Q)return;const run=(alS().sl||[]).find(x=>x&&x.sq===5);sqObjOf('SQ_005',run?(Date.now()>=run.t0+run.dur?'가마솥에서 연성 결과 수령하기':'연성 완료 기다리기 (가마솥)'):'가마솥에 감자 넣고 연성 시작하기',{lab:[.5,.53],west:[.25,.76],east:[.70,.29]})}
+/* 흑마법사·체험 중엔 연금술사 대사 없이 바로 가마솥 UI. 체험 감자가 모자라면 5개까지 채워 둬요(진행 불가 방지) */
+{const _i=t2Inner;t2Inner=o=>{const Q=S.sq&&S.sq.SQ_005;
+ if(o&&o.id==='alc'&&Q&&['MATERIAL_RECEIVED','ALCHEMY_STARTED','ALCHEMY_WAITING'].includes(Q.st)){if(sq5Free()){if((S.food.p||0)<5){S.food.p=5;save()}AL.g=0;AL.p=5}openAlc();return true}
+ if(o&&o.id==='dmage'){dlgShow([DMG(pick(['님아.','어둠의 힘은 오늘도 성실하게 일하는 중임.','감자 남으면 솥에 넣으셈. 사람 됨.','체험은 끝났음. 이제 님도 흑마법사임 ㅇㅇ']))]);return true}
+ return _i(o)}}
+function sq5Started(slot){const Q=sq5();if(!Q)return;slot.sq=5;Q.st='ALCHEMY_STARTED';Q.startAt=Date.now();save();setTimeout(()=>{if(sq5()&&sq5().st==='ALCHEMY_STARTED'){sq5().st='ALCHEMY_WAITING';save();sq5Obj()}},300)}
+async function sq5Claimed(m){const Q=sq5();if(!Q||Q.acq)return;Q.acq=1;Q.st='PAYMENT_PENDING';Q.mName=m.name;Q.mGr=m.gr||'N';Q.mUq=m.uq||null;Q.mJob=m.job;Q.mId=m.id;sqObjOf('SQ_005',null,null);await sqCommit(sv=>sv.sq&&sv.sq.SQ_005&&sv.sq.SQ_005.acq);
+ if(!m.uq)await sqItemAcq({top:'NEW MERCENARY',title:'연성 성공!',img:mercSpr(m).url,name:`${(GRADE[m.gr||'N']||{}).n||''} ${(JOBS[m.job]||{}).n||''} ${m.name}`,desc:'가마솥에서 새로운 동료가 태어났어요!',saved:1})}
+/* SCENE 05~06 : 감탄 → 「유료임.」 → 체험비 강제 차감 */
+async function sq5Pay(){const Q=sq5();if(!Q||Q.payDone)return;epClear();cutStart();sqBgm('cave');
+ if(T2.pan!=='lab'||Math.hypot(T2.x-.44,T2.y-.47)>.12)await cutGo('lab',.44,.47,1);else cutFace('me',1);
+ cutAct('dm','dmage',.56,.47,'idle',{aura:1,flip:1});CUT.fx=[{x:.5,y:.4,t0:performance.now()}];try{SFX.play('genesis')}catch(e){}cutShake(500);await wait(1400);CUT.fx=[];
+ await epSay(ME('와… 사람이다….'),ME('진짜 감자로 사람을 만들었어요….'));await epW('님아 감자가 사람이 됐음!');await epSay(ME('이게 진짜 되는구나….'),DMG('ㅇㅇ 잘 만들었음.'),ME('정말 대단하시네요.'));
+ await wait(1100);cutAnim('dm','take',{once:true});await epSay(DMG('유료임.'),ME('…?'));
+ /* 실제 차감 → 기록 → 저장 → 표시 */
+ const gold=Math.max(0,S.gold|0),amt=Math.min(gold,1000);if(!Q.payDone){S.gold=gold-amt;Q.paid=amt;Q.payDone=1;Q.st='COMPLETED';Q.done=1;Q.doneDay=S.day;Q.obj=null;Q.arw=null}
+ await sqCommit(sv=>sv.sq&&sv.sq.SQ_005&&sv.sq.SQ_005.payDone);try{render()}catch(e){}
+ if(amt>=1000){try{SFX.play('coin')}catch(e){}await sqPop('-1,000 G','연금술 체험 비용이 차감되었습니다.');
+  await epSay(ME('아니 잠깐만요.'),DMG('체험비임.'),ME('무료 체험 아니었어요?'),DMG('무료라고 한 적 없음.'),ME('…….'));await epW('님아 또 삥 뜯겼음.');await epSay(IN('이 동네는 사기꾼밖에 없는 건가.'))}
+ else if(amt>0){await epSay(DMG('님아 돈이 부족함.'),ME('그럼 나중에 드릴게요.'),DMG('ㄱㅊ 있는 만큼만 받겠음.'));try{SFX.play('coin')}catch(e){}await sqPop(`-${numF(amt)} G`,'연금술 체험 비용이 차감되었습니다.');
+  await epW('님아 전 재산 털렸음.');await epSay(ME('…….'),DMG('특별히 할인해 드렸음.'),IN('그걸 할인이라고 부르는구나.'))}
+ else{await epSay(DMG('님아 거지임?'),ME('…….'),DMG('이번만 봐드림.'));await epW('님아 무일푼이라 삥도 못 뜯김.');await epSay(ME('…….'))}
+ await cutFade(1,600);
+ const gn=(GRADE[Q.mGr]||{}).n||'';
+ await sqDone('05','감자인간',`<span>체험 결과</span><p>🧪 연성된 캐릭터 · ${esc(gn)} ${esc(Q.mName||'')}</p><p>✔ 연금술 체험 1회 완료</p><span>지출 내역</span><p class="neg">연금술 체험 비용 -${numF(Q.paid||0)} G</p>`);
+ delete CUT.acts.dm;sqDark(0,10);cutEnd();sqBgm(undefined);await cutFade(0,600)}
+
+/* =============== SUB QUEST #06 「의사면허가 가지고싶어요.」 =============== */
+const sq6=()=>sqQ('SQ_006');
+/* 의사맨이 전투 파티에 있는 채로 던전을 클리어하면 1회 (같은 출정은 한 번만) */
+{const _b=bossWin;bossWin=u=>{try{if(D&&S.ep1&&S.ep1.done){const fin=DT()?D.floor>=DT().F:true;if(fin&&partyM().some(m=>m.uq==='doctor')){S.sq=S.sq||{};const Q=S.sq.SQ_006||(S.sq.SQ_006={st:'COUNTING',n:0});const rid=S.rec.runs;if(Q.st==='COUNTING'&&Q.lastRun!==rid){Q.lastRun=rid;Q.n=(Q.n||0)+1;if(Q.n>=3){Q.st='WAITING';Q.d3=S.day}save()}}}}catch(e){console.error(e)}return _b(u)}}
+async function sq6Run(){const Q=sq6();sqSet('SQ_006',{st:'STARTED'});epClear();cutStart();sqBgm('village');
+ const P=T2P[T2.pan],q0=cutSnap(P,T2.x+.12,T2.y+.03);cutAct('doc','doc',q0[0],q0[1],'idle',{flip:0});await wait(450);
+ cutEmo('doc','ex',1500);try{SFX.play('event')}catch(e){}await wait(700);cutAnim('doc','up',{once:true});await wait(600);
+ const q1=cutSnap(P,T2.x+.055,T2.y+.005);await cutWalk('doc',q1[0],q1[1],{spd:.16});cutFace('doc',0);cutFace('me',T2.x<q1[0]?1:3);
+ await epSay(DO('님아!'),ME('…안녕하세요?'),DO('좋은 아침임!'),ME('아침부터 여기서 뭐 하세요?'),DO('님 기다리고 있었음.'),ME('저를요?'),DO('ㅇㅇ.'),IN('아침부터 나를 기다리는 대머리라니. 불길하다.'));
+ await sqCard('SUB QUEST #06','의사면허가 가지고싶어요.','서브퀘스트 발생!');
+ sqSet('SQ_006',{st:'LAW_DIALOGUE'});
+ await epSay(DO('님 혹시 법 좀 알고 있음?'),ME('…법이요?'),DO('ㅇㅇ 물어볼 게 있음.'),ME('전문적으로 아는 건 아닌데요. 왜요?'),DO('요즘 좀 고민되는 일이 있음.'),ME('무슨 일인데요?'));
+ for(let i=0;i<3;i++){const a=CUT.acts.doc;if(a)a.flip=i%2?0:1;await wait(380)}const a0=CUT.acts.doc;if(a0)a0.flip=T2.x<a0.x?0:1;
+ const q2=cutSnap(P,T2.x+.04,T2.y+.004);await cutWalk('doc',q2[0],q2[1],{spd:.08});sqBgm('ep0calm');
+ await epSay(DO('무면허 의료행위를 하면… 어떻게 됨?'));sqBgm('');await wait(1300);
+ await epSay(ME('범죄죠. 처벌받을 수도 있고요.'),DO('…….'),ME('왜요?'));cutEmo('doc','sweat',1800);await epSay(DO('음….'),ME('잠깐만요.'));await wait(600);await epSay(ME('설마 의사 면허 없으세요?'));
+ {const a=CUT.acts.doc;if(a)a.flip=a.flip?0:1}cutEmo('doc','sweat',2000);sqBgm('cave');await epSay(IN('아니겠지. 이름부터 의사맨인데.'));
+ /* SCENE 03 : 도주 */
+ sqSet('SQ_006',{st:'TELEPORT_ESCAPE'});const a=CUT.acts.doc;CUT.fx=[{x:a.x,y:a.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}await epSay(ME('…어?'));
+ await wait(500);try{SFX.play('genesis')}catch(e){}sqFlash(600);delete CUT.acts.doc;CUT.fx=[];sqBgm('');await wait(700);
+ cutFace('me',2);await epSay(ME('…….'));await wait(3000);
+ const Q2=sq6();Q2.st='COMPLETED';Q2.done=1;Q2.doneDay=S.day;await sqCommit();
+ await sqDone('06','의사면허가 가지고싶어요.','');cutEnd();sqBgm(undefined)}
+
+/* =============== SUB QUEST #07 「너임마번쩍」 (춘식이 식당) =============== */
+const SLB=t=>({n:'왼쪽 대머리',f:SF(0),t}),SRB=t=>({n:'오른쪽 대머리',f:'assets/sq/baldB_f2.png?v=1',t}),SCB=t=>({n:'관중 대머리들',f:SF(3),t}),SAB=t=>({n:'모든 대머리들',f:SF(1),t});
+const sq7=()=>sqQ('SQ_007');
+const SQ7RING=[['c1','baldC',.40,.60],['c2','suit',.50,.585],['c3','baldD',.60,.60],['c4','baldD',.385,.685],['c5','baldC',.615,.685],['c6','suit',.42,.76],['c7','baldB',.50,.775],['c8','suit',.58,.76]];
+async function sq7Start(){sqSet('SQ_007',{st:'STARTED',seen:1});epClear();cutStart();
+ if(T2.pan!=='rest')await cutGo('rest',.5,.89,0);else{T2.x=.5;T2.y=.89;T2.face=0}
+ cutAct('L','suit',.455,.665,'stand',{shine:1,ph:.1});cutAct('R','baldB',.545,.665,'stand',{shine:1,ph:.6,flip:1});
+ SQ7RING.forEach(([id,k,x,y],i)=>{cutAct(id,k,x,y,y<.665?'back':'idle',{shine:1,ph:i*.37})});
+ sqBgm('boss');await wait(700);
+ await epSay(ME('……?'));
+ sqSet('SQ_007',{st:'BALD_STANDOFF'});
+ await cutCam(.5,.62,900);await wait(300);await cutCam(.47,.62,600);await wait(500);await cutCam(.53,.62,600);await wait(500);
+ for(let i=0;i<3;i++){try{SFX.play('harp')}catch(e){}await wait(380)}
+ await epSay(IN('뭔 상황인지는 모르겠는데….'));await wait(900);await epSay(IN('눈부시다.'));cutEmo('me','sweat',1400);
+ await sqCard('SUB QUEST #07','너임마번쩍','서브퀘스트 발생!');
+ /* SCENE 02 */
+ sqSet('SQ_007',{st:'POLISH_ARGUMENT'});cutAnim('L','point',{once:true});cutEmo('L','e:angry',1500);cutShake(260);
+ await epSay(SLB('님아!!! 연봉 30만골드 이하는 광택제 금지 모름??'));for(const [id] of SQ7RING)cutEmo(id,'ex',900);try{SFX.play('shout')}catch(e){}await wait(700);
+ await epSay(IN('뭐지.'),IN('생각보다 훨씬 더 모르는 얘기다.'));
+ cutAnim('R','nod',{once:true});CUT.acts.R.shine=2.2;try{SFX.play('buff')}catch(e){}cutEmo('R','e:shine',1400);await wait(1100);CUT.acts.R.shine=1;
+ sqSet('SQ_007',{st:'CHEERING'});
+ const cheer=on=>{SQ7RING.forEach(([id],i)=>{const a=CUT.acts[id];if(!a)return;a.hop=on?1:0;a.ph=i*.8;a.shine=on?1.6:1;if(on)cutAnim(id,i%2?'nod':'point');else cutAnim(id,a.y<.665?'back':'idle')})};
+ const clap=async n=>{for(let i=0;i<n;i++){try{SFX.play(i%2?'pop':'hit')}catch(e){}await wait(240)}};
+ cheer(1);clap(6);await epSay(SCB('파이팅파이팅 반짝반짝!'));clap(6);await epSay(SCB('반짝? 번쩍!!!'));clap(8);await epSay(SCB('이기는 대머리 우리팀!!!'));
+ await epSay(IN('왜 다들 이렇게 진심인 거지.'),IN('그리고 왜 응원 구호까지 있는 건데.'));
+ /* SCENE 03 */
+ await epSay(SRB('울아빠 광택제 사업함.'));cheer(0);sqBgm('');await wait(1500);
+ const L=CUT.acts.L;L.shake=1;L.red=.5;try{SFX.play('heavy')}catch(e){}cutEmo('L','e:angry',2200);
+ await epSay(IN('광택제 수저도 있구나….'));L.red=1;L.shake=2;cutCam(L.x,L.y-.04,700);await wait(900);
+ sqSet('SQ_007',{st:'FLASH_SHOUT'});
+ cutShake(900);try{SFX.play('roar')}catch(e){}sqFlash(380,'#fff6c8');await sqBig('너임마번쩍!!!!!');await epSay(SLB('너임마번쩍!!!!!'));L.shake=0;L.red=0;
+ await cutCamBack(300);
+ for(const id of ['L','R',...SQ7RING.map(r=>r[0])])cutEmo(id,'ex',1600);try{SFX.play('event')}catch(e){}await wait(1500);
+ sqSet('SQ_007',{st:'MASS_ESCAPE'});cutShake(400);
+ await epSay(SAB('대끼야아악!!!!'));
+ try{SFX.play('brk')}catch(e){}const ex=T2P.rest.exit;const runs=[];
+ const ids=['L','R',...SQ7RING.map(r=>r[0])];ids.forEach((id,i)=>{const a=CUT.acts[id];a.hop=0;runs.push((async()=>{await wait(i*90);await cutWalk(id,ex[0]+(Math.random()-.5)*.05,ex[1]+.02,{spd:.55});delete CUT.acts[id]})())});
+ (async()=>{for(let i=0;i<10;i++){try{SFX.play('step')}catch(e){}await wait(150)}try{SFX.play('brk')}catch(e){}})();
+ /* 오른쪽 대머리가 도망가다 광택제를 떨어뜨려요 */
+ (async()=>{await wait(650);const a=CUT.acts.R;const px=a?a.x:.52,py=a?a.y:.74;cutAct('pol','polish',px,py,'idle',{free:1});try{SFX.play('drop')}catch(e){}sqSet('SQ_007',{st:'POLISH_DROPPED',dropX:px,dropY:py})})();
+ await Promise.all(runs);await wait(400);
+ if(!CUT.acts.pol){cutAct('pol','polish',.52,.74,'idle',{free:1});sqSet('SQ_007',{st:'POLISH_DROPPED',dropX:.52,dropY:.74})}
+ await wait(1600);
+ /* SCENE 04 */
+ cutFace('me',2);await epSay(IN('…….'),IN('처음부터 끝까지 단 하나도 이해하지 못했다.'));await wait(900);
+ const pl=CUT.acts.pol;cutEmo('pol','e:shine',1200);await wait(500);await cutWalk('me',pl.x,pl.y+.025,{spd:.2});cutFace('me',0);await wait(400);
+ delete CUT.acts.pol;try{SFX.play('open')}catch(e){}
+ {const Q=sq7();if(!Q.polGot){S.qitems=S.qitems||{};S.qitems.polish=(S.qitems.polish||0)+1;Q.polGot=1;Q.polAt=Date.now()}Q.st='POLISH_ACQUIRED';const ok=await sqCommit(sv=>sv.sq&&sv.sq.SQ_007&&sv.sq.SQ_007.polGot);
+  await cutFade(.6,300);await sqItemAcq({title:'광택제를 주웠다!',img:'assets/sq/polish.png?v=1',name:'대머리 전용 광택제 × 1',desc:'“대머리의 광택을 한층 더 빛나게 해주는 물건.”',saved:ok});await cutFade(0,300)}
+ await epSay(ME('…이걸 어디다 쓰지?'));
+ await sq7Doctor()}
+async function sq7Doctor(){const Q=sq7();if(!Q||Q.rewarded&&Q.st==='COMPLETED')return;if(!CUT.on){epClear();cutStart()}sqBgm('');
+ if(T2.pan!=='rest'){await cutGo('rest',.52,.72,2)}
+ sqSet('SQ_007',{st:'DOCTOR_ARRIVAL'});const ex=T2P.rest.exit;try{SFX.play('door')}catch(e){}await wait(500);
+ cutAct('doc','doc',ex[0],ex[1]+.01,'idle');await cutWalk('doc',T2.x+.03,Math.min(.86,T2.y+.07),{spd:.13});cutFace('me',2);
+ await epSay(DO('님아 여기서 뭐 함?'),ME('…저도 잘 모르겠어요.'));
+ for(let i=0;i<3;i++){const a=CUT.acts.doc;if(a)a.flip=i%2?0:1;await wait(420)}
+ await epSay(DO('오늘따라 사람 없네.'),ME('…….'));
+ sqSet('SQ_007',{st:'GIVE_POLISH'});await epSay(ME('혹시 이거 필요하세요?'));
+ await sqZoom('assets/sq/polish.png?v=1','polish');cutAnim('doc','hold');await sqZoomHide();
+ await epSay(DO('음….'),DO('유행 지난 색이지만 받아주겠음….'));await wait(1000);await epSay(IN('광택제에도 유행하는 색이 있구나….'));
+ /* 광택제 회수 + 500골드 + 기록 → 한 번에 저장 */
+ {const Q2=sq7();if(!Q2.rewarded){S.qitems=S.qitems||{};if(Q2.polGot&&S.qitems.polish>0)S.qitems.polish--;Q2.polGiven=1;S.gold=(S.gold||0)+500;Q2.rewarded=1;Q2.rewardAt=Date.now();Q2.st='COMPLETED';Q2.done=1;Q2.doneDay=S.day}
+  await sqCommit(sv=>sv.sq&&sv.sq.SQ_007&&sv.sq.SQ_007.rewarded);try{render()}catch(e){}}
+ await epSay(DO('여기 500골드임.'));try{SFX.play('coin')}catch(e){}await sqPop('+500 G','골드를 받았습니다 · 자동 저장 완료','#ffd84a');
+ await epSay(ME('…감사합니다?'),IN('연봉 30만골드, 광택제, 너임마번쩍….'),IN('처음부터 끝까지 아무것도 이해하지 못했다.'));
+ await cutFade(1,700);
+ await sqDone('07','너임마번쩍','<span>획득 보상</span><p>💰 500 GOLD</p>','대머리들의 세계는 생각보다 복잡하다.');
+ delete CUT.acts.doc;cutEnd();sqBgm(undefined);await cutFade(0,600)}
+
+/* =============== 발동 · 이어하기 =============== */
+let SQ_PAN=null,SQ6X=0;
+function sqPoll2(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const pan=SCREEN==='village'?T2.pan:null,prev=SQ_PAN;if(pan)SQ_PAN=pan;if(prev==='camp'&&pan&&pan!=='camp')SQ6X=1;if(pan==='camp')SQ6X=0;
+ if(!sqFree())return;S.sq=S.sq||{};
+ /* 목표 화살표 복구 */
+ {const A=sqActObj();if(A&&A.arw&&!epCur()&&!CUT.arrow)CUT.arrow=A.arw}
+ /* #05 */
+ {const Q=S.sq.SQ_005;
+  if(Q&&Q.st!=='COMPLETED'){
+   if(['CHARACTER_ACQUIRED','PAYMENT_PENDING','PAYMENT_PROCESSED'].includes(Q.st)||Q.acq){if(sqVil()&&!$('#acq')&&!$('#alc'))sqRun(sq5Pay);return}
+   if(['MATERIAL_RECEIVED','ALCHEMY_STARTED','ALCHEMY_WAITING'].includes(Q.st)){const has=(alS().sl||[]).some(x=>x&&x.sq===5);if(Q.st!=='MATERIAL_RECEIVED'&&!has){Q.st='MATERIAL_RECEIVED';save()}if(!$('#alc'))sq5Obj()}
+   else if(pan==='lab'&&sqVil())return sqRun(sq5Start)}
+  else if(!Q&&pan==='lab'&&sqVil())return sqRun(sq5Start);
+  /* 완료 후: 흑마법사 대머리는 비밀창고에 남아 있어요 */
+  if(Q&&Q.st==='COMPLETED'&&pan==='lab'){const h=T2P.lab.h;if(!h.some(o=>o.id==='dmage'))h.push({id:'dmage',n:'흑마법사 대머리',r:[.55,.36,.62,.47],door:[.585,.50]});if(!CUT.acts.dmN)cutAct('dmN','dmage',.585,.47,'idle',{aura:1,flip:1})}}
+ /* #06 */
+ {const Q=S.sq.SQ_006;
+  if(!Q&&S.ep1&&S.ep1.done){S.sq.SQ_006={st:'COUNTING',n:0};save()}
+  if(Q&&Q.st==='WAITING'&&S.day>Q.d3){Q.st='AVAILABLE';save()}
+  if(Q&&Q.st==='AVAILABLE'&&SQ6X&&pan&&pan!=='camp'&&sqVil()){SQ6X=0;return sqRun(sq6Run)}
+  if(Q&&['STARTED','LAW_DIALOGUE','TELEPORT_ESCAPE'].includes(Q.st)&&sqVil()&&pan&&pan!=='camp'){Q.st='AVAILABLE';return sqRun(sq6Run)}}
+ /* #07 */
+ {const Q=S.sq.SQ_007;
+  if(Q&&Q.st!=='COMPLETED'&&(Q.polGot||['POLISH_ACQUIRED','DOCTOR_ARRIVAL','GIVE_POLISH','REWARD'].includes(Q.st))){if(sqVil())sqRun(sq7Doctor);return}
+  if((!Q||Q.st!=='COMPLETED')&&pan==='rest'&&sqVil())return sqRun(sq7Start)}
+ }catch(e){console.error('sqPoll2',e)}}
+setInterval(sqPoll2,600);
 
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
