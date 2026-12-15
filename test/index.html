@@ -2113,7 +2113,7 @@ function clearRw(title,flavor,lines){closeModal();const R=window.LASTRUN||{},it=
  <div class="rwl" style="${X(640,512,150,36)}">획득 보상</div><div class="rwl" style="${X(880,512,150,36)}">${R.floor?`지하 ${R.floor}층`:''}</div>
  ${it.slice(0,6).map((o,i)=>`<div class="rws ${o.c?'eq':''}" style="${X(SX[i],592,121,116)}${o.c?';--gc:'+o.c:''}">${o.ic}<b>${esc(o.v)}</b></div><div class="rwn" style="${X(SX[i]-10,712,141,30)}">${esc(o.n)}</div>`).join('')}
  <button class="rwok" style="${X(660,800,350,72)}" data-rw="ok">확인</button>`;
- st.onclick=e=>{if(e.target.closest('[data-rw]'))$('#rwov').remove()}}
+ const t0=Date.now();st.parentElement.onclick=()=>{if(Date.now()-t0>500){const o=$('#rwov');if(o)o.remove()}};st.onclick=null}
 /* ===== 의뢰 게시판 UI (assets/ui/qboard.jpg 1448x1086) ===== */
 function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.qb.list.length<5){const n=genQuests().list.filter(q=>!S.qb.list.some(o=>o.t===q.t));while(S.qb.list.length<5&&n.length)S.qb.list.push(n.shift());save()}const W=1448,H=1086,st=uiOv('qbov','assets/ui/qboard.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=S.qb.list,c=S.chain||0;
  let h=`<button class="uix qbx" style="${X(1360,30,64,60)}" data-qb="close">✕</button><div class="qbtt" style="${X(520,52,410,62)}">의뢰 게시판 · ${S.day}일차</div>`;
@@ -6371,7 +6371,7 @@ async function sqGrantMong(){const Q=sqQ('SQ_001');if(Q&&Q.granted)return true;S
 function sqPetAcq(){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}const d=cutOv('petacq');
  let sp='';for(let i=0;i<18;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'♥'}</span>`;
  d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><h2>신규 펫 획득!</h2><div class="pic"><img src="assets/pet/mong_ic.png?v=2" alt="메타몽"></div><b class="nm">메타몽 <small>× 1마리</small></b><div class="st">${'★'.repeat(PETG.mong||1)}</div><p class="sv">✔ 자동 저장 완료</p><button>확인</button></div>`;
- const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1400)})}
+ let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;setTimeout(()=>{d.onclick=go},500);if(window.EP0AUTO)setTimeout(go,1400)})}
 function sqDoneCard(){return sqDone('01','유기몽','<span>획득 보상</span><p><img src="assets/pet/mong_ic.png?v=2" alt="">펫 메타몽 × 1</p><p>🐾 펫 시스템 영구 해금</p>','사기꾼 메타몽이 새 가족이 되었다.')}
 function sqRun(fn){if(SQ.busy)return;SQ.busy=1;(async()=>{try{await fn()}catch(e){console.error('SQ',e);try{cutEnd()}catch(_){}}finally{SQ.busy=0}})()}
 /* SCENE 01~02 : 주인공 숙소 */
@@ -6491,7 +6491,7 @@ function sqBig(txt){return new Promise(res=>{const d=cutOv('sqbig');d.textConten
 function sqItemAcq(o){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}const d=cutOv('petacq','item');
  let sp='';for(let i=0;i<22;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'★'}</span>`;
  d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><small class="top">${esc(o.top||'ITEM ACQUIRED')}</small><h2>${esc(o.title)}</h2><div class="pic">${o.html||`<img src="${o.img}" alt="">`}</div><b class="nm">${esc(o.name)}</b>${o.desc?`<p class="ds">${esc(o.desc)}</p>`:''}${o.saved?'<p class="sv">✔ 자동 저장 완료</p>':''}<button>확인</button></div>`;
- const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1400)})}
+ let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;setTimeout(()=>{d.onclick=go},500);if(window.EP0AUTO)setTimeout(go,1400)})}
 function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fanfare')}catch(e){}const d=cutOv('sqdone');
  const tmp=document.createElement('div');tmp.innerHTML=rows||'';const lab=(tmp.querySelector('span')||{}).textContent||'완료 보상';
  const its=[...tmp.querySelectorAll('p')].slice(0,4).map(p=>{const im=p.querySelector('img');let ic,tx=p.textContent.trim();
@@ -6505,7 +6505,7 @@ function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fan
   <div class="lb" style="left:39.42%;top:63.27%;width:21.33%;height:3.79%">${esc(lab)}</div>
   ${its.map((o,k)=>`<div class="sl ${o.neg?'neg':''}" style="${SL[k]};top:69.19%;width:12.4%;height:13.02%">${o.ic}<em>${esc(o.tx)}</em></div>`).join('')}
   <button style="left:29.18%;top:87.95%;width:41.81%;height:9.72%">확인</button></div>`;
- const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1200)})}
+ let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;setTimeout(()=>{d.onclick=go},500);if(window.EP0AUTO)setTimeout(go,1200)})}
 /* 저장 확인(로컬 + 클라우드) */
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
 const sqBgm=v=>{window.__bgmForce=v};
