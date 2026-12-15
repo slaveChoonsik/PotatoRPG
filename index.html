@@ -6581,10 +6581,10 @@ function sqPoll2(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
 setInterval(sqPoll2,600);
 
 /* ===================== SUB QUEST #02 「새 완드가 가지고싶어요.」 · #03 「어디가는대머리」 · #04 「종족의 비밀」 ===================== */
-EPA.rookie=Object.assign({},EPA.suit,{im:'assets/sq/rookie.png?v=1'});EPA.rookieC=Object.assign({},EPA.suit,{im:'assets/sq/rookie_c.png?v=1'});
+EPA.rookie=Object.assign({},EPA.suit,{im:'assets/sq/rookie.png?v=2'});EPA.rookieC=Object.assign({},EPA.suit,{im:'assets/sq/rookie_c.png?v=2'});
 Object.assign(WALKERS,{rookie:1,rookieC:1});Object.assign(BALDK,{rookie:1,rookieC:1});
 SQIDS.splice(1,0,'SQ_002','SQ_003','SQ_004');
-const SRK=(t,i=0)=>({n:'신입사원 대머리',f:['assets/sq/rookie_fc.png?v=1','assets/sq/rookie_f0.png?v=1','assets/sq/rookie_f1.png?v=1'][i],t}),SCLK=t=>({n:'편의점 직원',f:'assets/sq/clerk_f.png?v=1',t});
+const SRK=(t,i=0)=>({n:'신입사원 대머리',f:['assets/sq/rookie_fc.png?v=2','assets/sq/rookie_f0.png?v=2','assets/sq/rookie_f1.png?v=2','assets/sq/rookie_f3.png?v=2','assets/sq/rookie_f4.png?v=2'][i],t}),SCLK=t=>({n:'편의점 직원',f:'assets/sq/clerk_f.png?v=1',t});
 /* 머리 위 「!」 표시 (퀘스트 시작 가능) */
 {const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{_x(x,a,E,im,fi,k,px,py,sz,chH,now);if(!a.mark)return;const b=Math.abs(Math.sin(now/300))*chH*.08,cx=px,cy=py-chH*1.3-b,r=chH*.17;x.save();x.fillStyle='#ffd84a';x.strokeStyle='#6a3a00';x.lineWidth=Math.max(2,chH*.03);x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.stroke();x.fillStyle='#6a3a00';x.font=`900 ${Math.round(r*1.5)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('!',cx,cy+r*.05);x.restore()}}
 /* ---- 임시 동행 (여러 명 · 맵 전환에도 유지) ---- */
@@ -6704,14 +6704,14 @@ async function sq3Teleport(first){const P=T2P.ghq3;if(!CUT.on)cutStart();
 {const _c=cafeClear;cafeClear=u=>{try{const Q=sq3();if(Q&&Q.st==='SEARCHING'&&D&&D.cafe){Q.st='BOSS_CLEARED';Q.bossAt=Date.now();D._sq3hold=1;save()}}catch(e){}return _c(u)}}
 {const _r=retreat;retreat=function(){if(D&&D._sq3hold&&!D._sq3go){D._sq3pend=1;return}return _r.apply(this,arguments)}}
 async function sq3Rescue(){const Q=sq3();cutStart();sqBgm('');
- const d=cutOv('sq3bg');d.innerHTML=`<img class="bg" src="assets/cafe/f6.png?v=1" alt=""><img class="rk" src="assets/sq/rookie_big.png?v=1" alt="">`;await wait(900);
+ const d=cutOv('sq3bg');d.innerHTML=`<img class="bg" src="assets/cafe/f6.png?v=1" alt=""><img class="rk" src="assets/sq/rookie_big.png?v=2" alt="">`;await wait(900);
  sqSet('SQ_003',{st:'RESCUED'});
- await sqItemAcq({top:'???',title:'신입사원 대머리를 주웠다!',img:'assets/sq/rookie_big.png?v=1',name:'신입사원 대머리',desc:'생크림과 과자 부스러기 범벅'});
+ await sqItemAcq({top:'???',title:'신입사원 대머리를 주웠다!',img:'assets/sq/rookie_big.png?v=2',name:'신입사원 대머리',desc:'생크림과 과자 부스러기 범벅'});
  epWatchFx('shake');await epW('님아 신입사원 대머리 주웠음.');epWatchFx(null);await epSay(ME('사람한테 줍는다는 표현을 써도 되는 거예요?'));await epW('이미 주웠음.');await epSay(ME('…….'));
  d.classList.add('cl');await wait(500);
- await epSay(SRK('님아….'),ME('…….'),SRK('저 무서웠음….'),SRK('지하철 반대로 타서 여기까지 와버림….'));await wait(1100);await epSay(IN('그게 왜 던전 5층까지 이어지는데.'));
+ await epSay(SRK('님아….'),ME('…….'),SRK('저 무서웠음….',4),SRK('지하철 반대로 타서 여기까지 와버림….'));await wait(1100);await epSay(IN('그게 왜 던전 5층까지 이어지는데.'));
  await epSay(SRK('처음엔 그냥 낯선 역이었음….'),SRK('근데 문 열리고 내렸더니 케이크랑 몬스터가 있었음….'),SRK('무서워서 앞으로 갔는데 계단이 또 있었음….'),IN('보통 그쯤 되면 돌아가야 하는 거 아닌가.'),SRK('올라가다 보니까 더 깊이 들어왔음….'),SRK('중간에 마카롱한테 맞기도 했음….'),ME('…….'),SRK('그래도 살려고 열심히 도망쳤음.'),IN('대체 뭘 어떻게 해야 반대 방향 지하철이 디저트가게 던전 5층으로 이어지는 거지.'));
- await epSay(SRK('님아… 저 이제 집 가도 됨?'),ME('출근부터 하셔야죠.'),SRK('아.'));d.classList.add('gloom');await wait(1500);
+ await epSay(SRK('님아… 저 이제 집 가도 됨?'),ME('출근부터 하셔야죠.'),SRK('아.',3));d.classList.add('gloom');await wait(1500);
  await sqCard('퀘스트 갱신','신입사원 대머리를 길드로 데려가기','✔ 디저트가게 최종 보스 처치 · ✔ 실종된 신입사원 찾기');
  epWatchFx('shake');await epW('님아 대머리 수거 완료했음.');epWatchFx(null);await epSay(ME('구조라고 해주세요.'));await epW('이제 길드로 배송하면 됨.');
  await epSay(ME('…….'),SRK('님아 근데 돌아갈 때도 지하철 타야 됨?',2),ME('네.'),SRK('나 지하철 무서움….'),ME('제가 같이 타잖아요.'),SRK('님만 믿겠음.',2),IN('어쩌다가 성인 남성의 보호자가 된 거지.'));
@@ -6723,8 +6723,8 @@ async function sq3Subway(){const Q=sq3();cutStart();await cutCG('assets/ep0/cg_s
  sqSet('SQ_003',{st:'REPORT_MASTER',ride:1});cutEnd();sqfOn([['rkF','rookie']]);await sqCard('퀘스트 갱신','신입사원 대머리를 데리고 길드 마스터에게 보고하기','목적지: 모험가 길드 3층 마스터실');sqObjOf('SQ_003','신입사원과 함께 길드 3층 마스터실에서 도야에게 보고하기',SQARW.master)}
 async function sq3Report(){const Q=sq3();epClear();cutStart();const a=CUT.acts.rkF;sqfOff();const q=cutSnap(T2P.ghq3,T2.x+.05,T2.y+.01);cutAct('rk','rookie',a?a.x:q[0],a?a.y:q[1],'back');await cutWalk('rk',q[0],q[1],{spd:.15,face:0});cutFace('me',0);
  await epSay(DY('찾아왔구나. 수고했어.'),SRK('마스터님 죄송함….'),DY('다친 데는 없어?'),SRK('ㅇㅇ 괜찮음.',1),DY('다행이네.'));cutEmo('rk','sigh',1400);await wait(900);
- await epSay(DY('그럼 이제 출근하면 되겠다.'),SRK('…지금부터임?'),DY('응.'),SRK('님아 저 어제부터 한숨도 못 잤음….'),DY('그럼 오늘은 일찍 퇴근해.'),SRK('감사함….',2),DY('한 10분 정도 일찍 가도 돼.'));
- await wait(1300);cutEmo('rk','gloom',2000);await epSay(SRK('…….'),IN('그냥 던전에 있는 게 나았을지도 모르겠다.'));
+ await epSay(DY('그럼 이제 출근하면 되겠다.'),SRK('…지금부터임?',3),DY('응.'),SRK('님아 저 어제부터 한숨도 못 잤음….'),DY('그럼 오늘은 일찍 퇴근해.'),SRK('감사함….',2),DY('한 10분 정도 일찍 가도 돼.'));
+ await wait(1300);cutEmo('rk','gloom',2000);await epSay(SRK('…….',3),IN('그냥 던전에 있는 게 나았을지도 모르겠다.'));
  await cutWalk('rk',.91,.33,{spd:.07});delete CUT.acts.rk;
  /* SCENE 09 */
  await epSay(DY('참, 이번에 다녀온 디저트가게 말인데.'),ME('네?'),DY('앞으로 자유롭게 탐험할 수 있도록 허가해 줄게.'),DY('마법 재료나 장비를 구하는 데 도움이 될 거야.'),ME('거기를 또 가라고요?'),DY('응. 디저트도 많고 좋잖아.'),IN('먹을 수 있는 디저트가 아니잖아….'));
@@ -6791,7 +6791,7 @@ function sqPoll3(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(!sqFree())return;const vil=sqVil();
  /* NPC 배치 */
  {const Q2=S.sq.SQ_002,docHere=Q2&&(Q2.st==='AVAILABLE'||Q2.st==='COMPLETED')&&!SQC.on;if(pan==='camp'&&docHere){if(!CUT.acts.docN){const q=cutSnap(T2P.camp,.66,.45);cutAct('docN','doc',q[0],q[1],'idle')}CUT.acts.docN.mark=Q2.st==='AVAILABLE'?1:0}else if(CUT.acts.docN&&(!docHere||pan!=='camp'))delete CUT.acts.docN;
-  if(pan==='ghq2'&&S.rookieNPC){if(!CUT.acts.rookN){const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rookN','rookie',q[0],q[1],'idle')}}else if(CUT.acts.rookN&&pan!=='ghq2')delete CUT.acts.rookN}
+  if(pan==='ghq2'&&S.rookieNPC){if(!CUT.acts.rookN){const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rookN','rookie',q[0],q[1],'doc',{ms:420})}}else if(CUT.acts.rookN&&pan!=='ghq2')delete CUT.acts.rookN}
  /* #02 */
  {let Q=S.sq.SQ_002;
   if(!Q&&S.ep1&&S.ep1.done&&S.ep1.endDay!=null){Q=S.sq.SQ_002={st:'WAITING',d0:S.ep1.endDay};save()}
