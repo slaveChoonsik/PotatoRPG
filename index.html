@@ -249,6 +249,31 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 #dlg .dn{position:absolute;left:31%;top:13.2%;width:21%;height:13%;display:flex;align-items:center;color:#fff;font-weight:800;font-size:clamp(12px,2.2vw,20px)}
 #dlg .dt{position:absolute;left:27%;top:33%;right:7%;bottom:24%;color:#3a2440;font-size:clamp(13px,2.4vw,21px);line-height:1.5;font-weight:600;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word}
 #dlg .dt .ghost{opacity:0}
+/* 서브퀘스트 UI */
+#sqcard{position:fixed;left:50%;top:9vh;z-index:9200;transform:translate(-50%,-30px);opacity:0;transition:.4s;pointer-events:none}#sqcard.in{transform:translate(-50%,0);opacity:1}#sqcard.out{opacity:0;transform:translate(-50%,-20px)}
+#sqcard .c{min-width:min(78vw,420px);padding:12px 26px;border-radius:16px;background:linear-gradient(180deg,#4a2468ee,#2a1040ee);border:2px solid #e9b866;box-shadow:0 6px 24px #0008;text-align:center;color:#fff}
+#sqcard small{display:block;font-size:12px;letter-spacing:.2em;color:#ffd98a;font-weight:900}#sqcard b{display:block;font-size:clamp(18px,3vw,26px);margin:2px 0}#sqcard i{display:block;font-style:normal;font-size:13px;color:#e8d0ff}
+#sqzoom{position:fixed;inset:0;z-index:8640;pointer-events:none;opacity:0;transition:opacity .35s}#sqzoom.on{opacity:1}
+#sqzoom .bg{position:absolute;inset:0;background:radial-gradient(circle,#ffd6f6 0,#b070d8 45%,#3a1458 100%)}#sqzoom.doc .bg{background:radial-gradient(circle,#fff 0,#9ab0d8 45%,#1a2448 100%)}
+#sqzoom img{position:absolute;left:50%;top:50%;width:min(56vh,60vw);height:min(56vh,60vw);transform:translate(-50%,-50%) scale(.6);image-rendering:pixelated;transition:transform .7s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 8px 20px #0007)}#sqzoom.on img{transform:translate(-50%,-50%) scale(1)}
+#sqzoom .ln{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff3 0 2deg,transparent 2deg 9deg);mix-blend-mode:screen}
+#petacq,#sqdone{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:#0a0414cc;animation:sqFade .3s}@keyframes sqFade{from{opacity:0}}#petacq.out,#sqdone.out{opacity:0;transition:.4s}
+#petacq .pa,#sqdone .c{position:relative;width:min(86vw,420px);padding:22px 22px 18px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(180deg,#5a2a7a,#2a1040);border:3px solid #e9b866;box-shadow:0 0 40px #b070ff88;overflow:hidden}
+#petacq h2,#sqdone h2{margin:0;font-size:clamp(22px,4vw,30px);color:#ffe08a;text-shadow:0 2px 0 #6a2a00}
+#petacq .pic{width:56%;margin:12px auto 6px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6 0,#c890ff55 55%,transparent 70%);animation:petPop .7s cubic-bezier(.3,1.6,.5,1) both}#petacq .pic img{width:100%;height:100%;animation:petBob 1.6s ease-in-out infinite}
+#petacq .nm{font-size:22px}#petacq .nm small{font-size:14px;color:#e8d0ff}#petacq .st{color:#ffd84a;font-size:22px;letter-spacing:4px;text-shadow:0 0 8px #ffb000}#petacq .sv{margin:6px 0 10px;color:#9ef0b0;font-size:13px;font-weight:800}
+#petacq button,#sqdone button{padding:9px 34px;border-radius:99px;border:2px solid #e9b866;background:linear-gradient(#d070e8,#8a2aa8);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+#petacq .sp span{position:absolute;color:#ffd6f6;font-size:18px;animation:twk 2s ease-in-out infinite;pointer-events:none}
+@keyframes petPop{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes petBob{50%{transform:translateY(-6%)}}@keyframes twk{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+#sqdone small{display:block;color:#e8c8ff;letter-spacing:.2em;font-weight:900;margin-top:8px}#sqdone b{display:block;font-size:26px;margin:2px 0 12px}
+#sqdone .rw{background:#0004;border-radius:12px;padding:10px;margin-bottom:14px;text-align:left}#sqdone .rw span{font-size:12px;color:#ffd98a;font-weight:900}#sqdone .rw p{margin:6px 0 0;display:flex;align-items:center;gap:8px;font-weight:800}#sqdone .rw img{width:28px;height:28px}
+#wmenu{position:fixed;inset:0;z-index:9100}#wmenu .wm{position:absolute;left:10px;top:150px;width:200px;padding:10px;border-radius:16px;background:linear-gradient(180deg,#fff4fb,#f0d4ec);border:3px solid #d8a14a;box-shadow:0 6px 24px #0007;display:flex;flex-direction:column;gap:6px}
+#wmenu .t{text-align:center;color:#6a2a86;font-size:15px}#wmenu button{position:relative;padding:9px 12px;border-radius:12px;border:2px solid #c890b8;background:#fff;color:#4a2458;font-weight:900;font-size:15px;text-align:left;cursor:pointer}#wmenu button:hover{background:#ffeefa}
+#wmenu button i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;background:#e8102a;color:#fff;border-radius:99px;padding:1px 7px}#wmenu button.due{border-color:#e8102a}#wmenu .x{text-align:center;background:#f3e3ef}
+.tuthl{position:relative;z-index:2;animation:tuthl 1s ease-in-out infinite!important;outline:3px solid #ffe04a!important;outline-offset:2px}
+@keyframes tuthl{0%,100%{box-shadow:0 0 0 0 #ffe04aaa,0 0 14px #ffe04a}50%{box-shadow:0 0 0 8px #ffe04a00,0 0 26px #ffe04a}}
+.petd{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:6px 0 10px;border-radius:14px;background:#fff6fb;border:2px solid #e0b0d0}.petd img{width:64px;height:64px}.petd div{flex:1}.petd b{display:block;font-size:18px;color:#4a2a52}.petd small{color:#c08a00;font-weight:800}
+.petc.sel{outline:3px solid #b060d0;outline-offset:1px}
 body,#cutmono p,#cutsys .cs b,.tutor,.ep0w .ep0o{word-break:keep-all;overflow-wrap:break-word}
 #dlg .dk{position:absolute;right:8%;bottom:20%;color:#7a5a8a;font-size:12px;animation:acqBounce 1s infinite}
 .uiov{position:fixed;inset:0;z-index:60;background:rgba(12,6,18,.88);display:flex;align-items:center;justify-content:center}
@@ -2212,13 +2237,13 @@ let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(O
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button><button class="gearb petb" data-act="pets" title="펫" aria-label="펫">🐾</button>${epHud()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${petOk()?'<button class="gearb petb" data-act="pets" title="펫" aria-label="펫">🐾</button>':''}${epHud()}</section></div>`;
  const cv=$('#town2');
  const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])]};
  cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
  cv.addEventListener('mousemove',e=>{const [,,o]=hit(e);cv.style.cursor=o?'pointer':'default';cv.title=o?o.n:''});
  cancelAnimationFrame(TA);T2.lastT=performance.now();const loop=t=>{if(SCREEN!=='village'||!$('#town2'))return;TA=requestAnimationFrame(loop);t2Tick(t);t2Draw(t)};TA=requestAnimationFrame(loop)}
-function t2Tick(t){if(CUT.on){T2.lastT=t;cutTick(t);return}const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;t2Unstick();if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
+function t2Tick(t){if(CUT.on){T2.lastT=t;cutTick(t);return}const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;t2Unstick();try{sqTick(dt)}catch(e){}if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
  let ax=(TKEY.r?1:0)-(TKEY.l?1:0),ay=(TKEY.d?1:0)-(TKEY.u?1:0);if(JOY.on&&Math.hypot(JOY.x,JOY.y)>.2){ax=JOY.x;ay=JOY.y}
  if(ax||ay)T2.goal=null;else if(T2.goal){const dx=T2.goal.x-T2.x,dy=T2.goal.y-T2.y,d=Math.hypot(dx*1.33,dy);if(d<.012){const o=T2.goal.o;T2.goal=null;if(o)t2Open(o)}else{ax=dx*1.33/d;ay=dy/d}}
  T2.mv=!!(ax||ay);if(!T2.mv)return;const l=Math.hypot(ax,ay)||1,sp=.22*dt*(T2P[T2.pan].cs?T2P[T2.pan].cs/.1:1),dx_=ax/l*sp/1.33,dy_=ay/l*sp,P0=T2P[T2.pan];if(P0.mask){if(t2Walk(P0,T2.x+dx_,T2.y+dy_)){T2.x+=dx_;T2.y+=dy_}else if(dx_&&t2Walk(P0,T2.x+dx_,T2.y))T2.x+=dx_;else if(dy_&&t2Walk(P0,T2.x,T2.y+dy_))T2.y+=dy_;else{let ok=0;for(const an of [.5,-.5,.9,-.9,1.25,-1.25]){const c=Math.cos(an),sn=Math.sin(an),ax2=(ax*c-ay*sn)/l,ay2=(ax*sn+ay*c)/l,ddx=ax2*sp/1.33*.8,ddy=ay2*sp*.8;if(t2Walk(P0,T2.x+ddx,T2.y+ddy)&&t2Walk(P0,T2.x+ddx*3,T2.y+ddy*3)){T2.x+=ddx;T2.y+=ddy;ok=1;break}}if(!ok){/* 좁은 길·이음새 도우미: 막히면 옆으로 조금 비켜서 뚫린 곳을 찾아 미끄러져 들어가요 */const hz=Math.abs(dx_*1.33)>=Math.abs(dy_);for(let k=1;k<=24&&!ok;k++)for(const sg of [1,-1]){const off=sg*k*.004,ox_=hz?0:off/1.33,oy_=hz?off:0;if(t2Walk(P0,T2.x+ox_,T2.y+oy_)&&t2Walk(P0,T2.x+ox_+dx_,T2.y+oy_+dy_)){const st=Math.min(Math.abs(off),sp)*sg;if(hz)T2.y+=st;else T2.x+=st/1.33;ok=1;break}}}if(!ok&&T2.goal)T2.goal=null}}else{T2.x+=dx_;T2.y+=dy_}
@@ -5528,7 +5553,7 @@ function cutSnapOld(P,x,y){if(!P||!P.mask||t2Walk(P,x,y))return[x,y];for(let r=.
 async function cutWalkVia(who,pts,x,y,o={}){for(const q of pts){await cutWalk(who,q[0],q[1],{spd:o.spd,direct:true})}return cutWalk(who,x,y,o)}
 function cutAct(id,k,x,y,anim='idle',o={}){if(WALKERS[k]&&!o.free)[x,y]=cutSnap(T2P[T2.pan],x,y);CUT.acts[id]=Object.assign({id,k,x,y,anim,t0:performance.now(),flip:0,pan:T2.pan,ms:anim==='run'?85:140,vis:1},o);return CUT.acts[id]}
 function cutAnim(id,anim,o={}){const a=CUT.acts[id];if(!a)return;a.anim=anim;a.t0=performance.now();a.once=!!o.once;a.ms=o.ms||(anim==='run'?85:anim==='fw'||anim==='bw'?110:140);if(o.flip!=null)a.flip=o.flip;a.hold=o.hold;return new Promise(r=>{if(!o.once)return r();const n=EPA[a.k].F[anim].length;setTimeout(r,n*a.ms/(EP0.sp||1))})}
-function cutDirAnim(a,dx,dy){const E=EPA[a.k];if(a.k==='doc'){a.anim='run';a.ms=80;if(Math.abs(dx)>.0001)a.flip=E.runR?(dx<0?1:0):(dx>0?1:0);return}
+function cutDirAnim(a,dx,dy){const E=EPA[a.k];if(a.k==='mongp'){a.anim='run';a.ms=90;if(Math.abs(dx)>.0001)a.flip=dx<0?1:0;return}if(a.k==='doc'){a.anim='run';a.ms=80;if(Math.abs(dx)>.0001)a.flip=E.runR?(dx<0?1:0):(dx>0?1:0);return}
  if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.ms=90;a.flip=E.runR?(dx<0?1:0):(dx>0?1:0)}else{a.anim=dy>0?'fw':'bw';a.ms=110;a.flip=0}}
 function cutWalk(who,x,y,o={}){return new Promise(res=>{const P=T2P[T2.pan],a=who==='me'?null:CUT.acts[who],x0=a?a.x:T2.x,y0=a?a.y:T2.y;if(a&&WALKERS[a.k]&&!o.direct)[x,y]=cutSnap(P,x,y);const path=o.direct?[[x,y]]:cutPath(P,x0,y0,x,y);CUT.mv=CUT.mv.filter(m=>m.who!==who);CUT.mv.push({who,path,spd:(o.spd||.2),res,end:o.end,face:o.face})})}
 function cutFace(who,f){if(who==='me'){T2.face=f;return}const a=CUT.acts[who];if(!a)return;const E=EPA[a.k];if(a.k==='suit'){a.anim=f===0?'back':f===2?'idle':'stand';a.flip=f===3?1:0}else{a.flip=f===1?1:0}}
@@ -5726,7 +5751,7 @@ async function ep0s13(){epSave('13');if(!CUT.acts.suit){epClear();cutStart();awa
 function epWaitFor(fn,iv=250){return new Promise(res=>{const w=setInterval(()=>{let ok=false;try{ok=fn()}catch(e){}if(ok){clearInterval(w);res()}},iv)})}
 function epObj(t,arrows){S.ep0=S.ep0||{};S.ep0.obj=t||null;CUT.arrow=arrows||null;S.ep0.arw=arrows||null;epHudUpd()}
 const epCur=()=>S.ep0&&!S.ep0.done?S.ep0:S.ep1&&!S.ep1.done?S.ep1:null;
-const epObjT=()=>{const E=epCur();return E&&E.obj||(typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':'')};
+const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;const Q=S.sq&&S.sq.SQ_001;if(Q&&Q.obj&&Q.st!=='COMPLETED')return '[서브] '+Q.obj;return typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':''};
 function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=2" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
 function epHudUpd(){const b=$('.ep0w .ep0o'),o=epObjT();if(b){b.hidden=!o;b.textContent=o;b.parentNode.classList.toggle('due',typeof mtaxDue==='function'&&mtaxDue())}else if(SCREEN==='village'&&$('#town2')&&S.ep0&&(S.ep0.watch||S.ep0.done)){const sec=$('.townw');if(sec&&!$('.ep0w'))sec.insertAdjacentHTML('beforeend',epHud())}}
 async function epW(...t){try{SFX.play('ep0buzz')}catch(e){}const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map(WA))}
@@ -5866,7 +5891,7 @@ function ep1Save(st){S.ep1=S.ep1||{};if(st)S.ep1.st=st;save()}
 const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.7*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.9*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const BUZZA={a:null,t:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.t<250)return;this.t=n;try{if(!this.a)this.a=new Audio('assets/sfx/watch_buzz.mp3?v=1');const a=this.a;a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-{const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();if(k==='ep0buzz')return BUZZA.play();return _p(k)}}
+{const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();if(k==='ep0buzz')return BUZZA.play();if(k==='mong'){_p('pop');return setTimeout(()=>_p('pop'),120)}return _p(k)}}
 
 /* ---------- 연출 도구 ---------- */
 function epGoldShow(ms,amt,from){const sp=$('.hudv span[title="골드"]'),r=sp?sp.getBoundingClientRect():{left:150,top:10,width:80,height:30};let d=$('#gfx');if(d)d.remove();d=document.createElement('div');d.id='gfx';d.innerHTML=`${ic('coin','골드')}<b>${from!=null?from:S.gold}</b>${amt?`<i class="gplus">+${amt.toLocaleString()}</i>`:''}`;
@@ -6068,7 +6093,7 @@ async function ep1s16(){if(!CUT.on){epClear();cutStart();if(T2.pan!=='ghq3')awai
  await epSay(IN('…그래도 돈은 잘 주네.'));
  await epW('님앙!! 첫 정규 임무 완료함!!','마스터님 만족도 높음!!','님 잘했음!!','다음 일정 생길 때까지 자유시간임 ㅎㅎ');
  await cutFade(1,1400);await cutBanner('500골드짜리 심부름',1,'1');
- S.ep1.done=1;S.ep1.st='END';S.ep1.obj=null;S.ep1.arw=null;CUT.arrow=null;save();
+ S.ep1.done=1;S.ep1.endDay=S.day;S.ep1.st='END';S.ep1.obj=null;S.ep1.arw=null;CUT.arrow=null;save();
  await cutFade(0,900);cutEnd();epClear();window.__bgmForce=undefined;render()}
 
 /* ---------- 진행 감시 (상태 머신) ---------- */
@@ -6173,6 +6198,137 @@ async function mtaxTutorial(){openTax({tut:1});const ov=$('#taxov');if(!ov)retur
  EP0.dlgSide=0;ov.remove()}
 
 /* 계정·클라우드 저장(auth.js·cloud.js)이 쓰는 연결 통로 — 게임 코드는 블록 안에 있어서 밖에서 직접 못 봐요 */
+/* ===================== 서브퀘스트 (SQ) 공통 + SUB QUEST #01 「유기몽」 =====================
+   - 서브퀘스트는 번호와 관계없이 각자 발동조건을 가지며, S.sq[ID]에 따로 저장돼요.
+   - 상태: LOCKED → AVAILABLE → STARTED → VISIT_MASTER → MASTER_DIALOGUE → PET_ACQUIRED → PET_TUTORIAL → COMPLETED */
+const SQ={busy:0};
+const sqQ=id=>{S.sq=S.sq||{};return S.sq[id]};
+const sqSet=(id,o)=>{S.sq=S.sq||{};S.sq[id]=Object.assign(S.sq[id]||{},o);save()};
+const MGS=t=>({n:'메타몽',f:'assets/pet/mong_ic.png?v=1',t});
+EPA.mongp={im:'assets/pet/mong.png?v=1',cw:64,ch:64,ref:118,foot:3,runR:0,F:{idle:[0,1,2,3],run:[4,5,6,7,8,9],happy:[0,1,2,3]}};
+/* 펫 시스템 해금 여부 (이미 펫을 가진 기존 세이브는 해금 상태로 유지) */
+function petOk(){if(S.petUnlock)return true;if(S.pets&&S.pets.length&&!(S.sq&&S.sq.SQ_001)){S.petUnlock=1;return true}return false}
+{const _d=petDrop;petDrop=boss=>{if(!petOk())return;return _d(boss)}}
+/* 서브퀘스트 목표(워치·화살표) — 메인 에피소드 목표가 없을 때만 */
+const SQARW={master:{camp:[.5,.88],plaza:[.29,.42],north:[.17,.95],west:[.78,.34],east:[.04,.5],south:[.5,.03],ghq1:[.91,.32],ghq2:[.79,.31],ghq3:[.5,.46]}};
+function sqObj(t,arw){const Q=sqQ('SQ_001');if(!Q)return;Q.obj=t||null;Q.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
+/* 서브퀘스트 알림 카드 */
+function sqCard(top,title,sub){return new Promise(res=>{try{SFX.play('event')}catch(e){}const d=cutOv('sqcard');d.innerHTML=`<div class="c"><small>${esc(top)}</small><b>${esc(title)}</b>${sub?`<i>${esc(sub)}</i>`:''}</div>`;d.classList.add('in');setTimeout(()=>{d.classList.remove('in');d.classList.add('out');setTimeout(()=>{d.remove();res()},450)},window.EP0AUTO?900:2300)})}
+/* 얼굴 확대 컷 (메타몽 / 의사맨) */
+function sqZoom(src,cls=''){return new Promise(res=>{const d=cutOv('sqzoom',cls);d.innerHTML=`<div class="bg"></div><img src="${src}" alt=""><i class="ln"></i>`;void d.offsetWidth;d.classList.add('on');setTimeout(res,700)})}
+function sqZoomHide(){const d=$('#sqzoom');if(!d)return wait(1);d.classList.remove('on');return wait(400).then(()=>d.remove())}
+/* ---- 임시 동행(의사맨·메타몽): 퀘스트 중 자유 이동에서도 뒤따라와요. 맵을 바꾸면 주인공 곁에 다시 나타나요 ---- */
+const SQC={on:0,trail:[]};
+function sqCompOn(){SQC.on=1;SQC.trail=[];for(const [id,k,gx] of [['doc','doc',-.05],['mongc','mongp',-.09]]){const q=cutSnap(T2P[T2.pan],T2.x+gx,T2.y+.01);if(!CUT.acts[id]||CUT.acts[id].pan!==T2.pan)cutAct(id,k,q[0],q[1],'idle');CUT.acts[id].pan=T2.pan}}
+function sqCompOff(){SQC.on=0;delete CUT.acts.doc;delete CUT.acts.mongc}
+function sqTick(dt){if(!SQC.on||CUT.on)return;const L=SQC.trail,l=L[L.length-1];if(!l||l[2]!==T2.pan||Math.hypot((l[0]-T2.x)*1.33,l[1]-T2.y)>.004)L.push([T2.x,T2.y,T2.pan]);if(L.length>300)L.shift();
+ const now=performance.now();let gap=.06;for(const id of ['doc','mongc']){const a=CUT.acts[id];if(!a){sqCompOn();return}
+  if(a.pan!==T2.pan){const q=cutSnap(T2P[T2.pan],T2.x-.04,T2.y+.01);a.x=q[0];a.y=q[1];a.pan=T2.pan;SQC.trail=[[T2.x,T2.y,T2.pan]];continue}
+  let acc=0,tgt=null,prev=[T2.x,T2.y];for(let i=L.length-1;i>=0;i--){if(L[i][2]!==T2.pan)break;const sd=Math.hypot((L[i][0]-prev[0])*1.33,L[i][1]-prev[1]);if(acc+sd>=gap){const k=sd?(gap-acc)/sd:0;tgt=[prev[0]+(L[i][0]-prev[0])*k,prev[1]+(L[i][1]-prev[1])*k];break}acc+=sd;prev=L[i]}
+  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>.0015){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(Math.abs(dx)>.01)a.flip=a.k==='doc'?(dx>0?1:0):(dx<0?1:0)}}
+  if(mv||T2.mv){a._still=0;if(a.anim!=='run'){a.anim='run';a.t0=now}a.ms=a.k==='doc'?95:90}else{a._still=a._still||now;if(a.anim==='run'&&now-a._still>220){a.anim='idle';a.t0=now;a.ms=a.k==='doc'?260:200}}
+  gap+=.05}}
+/* 진짜 펫 메타몽과 임시 동행 메타몽이 같이 나오지 않게 */
+{const _p=petDraw;petDraw=(x,r,t,P)=>{if(SQC.on&&S.petOn==='mong')return;return _p(x,r,t,P)}}
+/* ---- 메타몽 지급 + 펫 시스템 해금 + 퀘스트 상태 + 지급 기록을 한 번에 저장 (최초 1회) ---- */
+async function sqGrantMong(){const Q=sqQ('SQ_001');if(Q&&Q.granted)return true;S.pets=S.pets||[];const had=S.pets.includes('mong');if(!had)S.pets.push('mong');S.petUnlock=1;S.petNew=1;
+ S.sq.SQ_001=Object.assign(Q||{},{st:'PET_ACQUIRED',granted:1,grantAt:Date.now(),dupe:had?1:0});
+ try{save()}catch(e){}let ok=false;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!!(sv.sq&&sv.sq.SQ_001&&sv.sq.SQ_001.granted&&sv.pets&&sv.pets.includes('mong'))}catch(e){}
+ if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}
+ return ok}
+function sqPetAcq(){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}const d=cutOv('petacq');
+ let sp='';for(let i=0;i<18;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'♥'}</span>`;
+ d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><h2>신규 펫 획득!</h2><div class="pic"><img src="assets/pet/mong_ic.png?v=1" alt="메타몽"></div><b class="nm">메타몽 <small>× 1마리</small></b><div class="st">${'★'.repeat(PETG.mong||1)}</div><p class="sv">✔ 자동 저장 완료</p><button>확인</button></div>`;
+ const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1400)})}
+function sqDoneCard(){return new Promise(res=>{try{SFX.play('fanfare')}catch(e){}const d=cutOv('sqdone');d.innerHTML=`<div class="c"><h2>QUEST COMPLETE</h2><small>SUB QUEST #01</small><b>유기몽</b><div class="rw"><span>획득 보상</span><p><img src="assets/pet/mong_ic.png?v=1" alt="">펫 메타몽 × 1</p><p>🐾 펫 시스템 영구 해금</p></div><button>확인</button></div>`;const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1200)})}
+function sqRun(fn){if(SQ.busy)return;SQ.busy=1;(async()=>{try{await fn()}catch(e){console.error('SQ',e);try{cutEnd()}catch(_){}}finally{SQ.busy=0}})()}
+/* SCENE 01~02 : 주인공 숙소 */
+async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();window.__bgmForce='ep0calm';
+ await cutGo('camp',.745,.775,2);await cutFade(0,500);await sqCard('SUB QUEST #01','유기몽','서브퀘스트 발생!');
+ for(let i=0;i<3;i++){try{SFX.play('door')}catch(e){}await wait(330)}await epSay(IN('…누구지? 아침부터.'));
+ cutAct('doc','doc',.66,.80,'idle',{flip:1});cutAct('mongc','mongp',.62,.81,'idle',{flip:0});cutFace('me',3);await wait(300);cutEmo('doc','e:angry',1600);
+ await epSay(DO('님아 일어났음?'),ME('…아침부터 무슨 일이세요?'));try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:heart',1200);await epSay(MGS('몽.'),ME('이건 뭐예요?'),DO('님아 나 어제 사기당했음.'),ME('무슨 사기요?'),DO('어제 퇴근하는데 개예쁜 여자 한 명이 있었음.'),DO('근데 나한테 먼저 다가오는 거임.'),DO('솔직히 좀 당황했음. 아무리 내가 잘생겼어도 이 정도일 줄은 몰랐음.'));
+ await wait(700);await epSay(ME('…….'));await epSay(DO('아무튼 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 갑자기 이렇게 변하는 거임.'));
+ await sqZoom('assets/pet/mong_ic.png?v=1','mong');await epSay(MGS('몽!'),DO('이 새끼였음.'));await sqZoomHide();
+ await wait(600);await epSay(ME('…….'));await epSay(DO('밥값도 내가 냈음.'),DO('심지어 곱빼기 처먹었음.'));cutEmo('mongc','e:shine',1400);await wait(500);await epSay(DO('진짜 악질임.'));
+ /* SCENE 02 */
+ await epSay(IN('서대문구는 대머리가 메타몽에게 삥 뜯기는 동네구나….'));await wait(800);
+ try{SFX.play('mong')}catch(e){}await epSay(MGS('몽!'),DO('근데 이 녀석을 어쩌면 좋을지 모르겠음.'),DO('마스터님한테 물어보러 가셈.'),ME('…제가요?'),DO('ㄴㄴ 같이 가는 거임.'),ME('나는 왜?'));
+ await sqZoom(DOCF,'doc');await epSay(DO('동료임.'));await sqZoomHide();await wait(500);await epSay(ME('…….'));
+ await cutFade(1,500);await wait(250);await cutFade(0,500);
+ sqSet('SQ_001',{st:'VISIT_MASTER',heard:1});cutEnd();window.__bgmForce=undefined;sqCompOn();
+ await sqCard('퀘스트 갱신','의사맨과 함께 길드 마스터 찾아가기','✔ 의사맨의 이야기 듣기');sqObj('의사맨과 함께 길드 3층 마스터실 가기',SQARW.master)}
+/* SCENE 04~06 : 마스터실 */
+async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,null);SQC.on=0;cutStart();window.__bgmForce='ep0calm';
+ await cutWalk('me',.5,.48,{spd:.15});cutFace('me',0);for(const [id,x,y] of [['doc',.42,.5],['mongc',.45,.54]]){const a=CUT.acts[id];if(a){a.pan='ghq3';await cutWalk(id,x,y,{spd:.25})}else cutAct(id,id==='doc'?'doc':'mongp',x,y,'idle')}
+ CUT.acts.doc.flip=1;await cutCam(.48,.42,600);
+ await epSay(DY('무슨 일이야?'),DO('마스터님. 저 어제 사기당했음.'),DY('사기?'),DO('어제 퇴근하다가 개예쁜 여자를 만났음. 먼저 다가오길래 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 메타몽으로 변했음.'));
+ {const m=CUT.acts.mongc;await cutWalk('mongc',.47,.45,{spd:.3});m.anim='happy'}try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:shine',1400);await epSay(MGS('몽!'));
+ await wait(1100);cutEmo('doya','e:q',1600);await wait(500);await epSay(DY('…? 그래서?'));
+ cutEmo('doc','e:angry',2200);try{SFX.play('shout')}catch(e){}await epSay(Object.assign(DO('아니!! 이 자식한테 삥 뜯겼다고요!!'),{shk:1}),Object.assign(DO('밥값도 내가 냈음!! 곱빼기까지 처먹었음!!'),{shk:1}));
+ cutEmo('mongc','e:heart',1500);await epSay(MGS('몽~♪'));await wait(500);await epSay(ME('…….'));await wait(400);
+ /* SCENE 05 */
+ await epSay(DY('키우면 되잖아.'));await wait(700);await epSay(DO('…….'),DO('나에게 사기 친 놈과 함께할 수 없음….'));
+ cutFace('doc',1);CUT.acts.doc.flip=1;await wait(500);cutEmo('me','e:q',1300);await epSay(ME('…왜요?'));
+ await cutWalk('mongc',.5,.52,{spd:.3});cutFace('me',2);await epSay(DO('님이 키우셈.'),ME('?'),DO('잘 부탁함.'),ME('아니, 잠깐만요.'));
+ cutEmo('mongc','e:heart',1800);try{SFX.play('mong')}catch(e){}await epSay(MGS('몽~!'));await wait(500);await epSay(ME('…….'));
+ cutEmo('doc','e:shine',1500);await epSay(DO('좋은 주인 만나서 다행임.'),IN('유기하는 거잖아….'));
+ /* SCENE 06 : 지급 → 저장 → 획득 화면 */
+ epWatchFx('buzz');try{SFX.play('ep0buzz');SFX.play('event')}catch(e){}await wait(500);
+ const ok=await sqGrantMong();if(!ok){await epW('님아 저장이 안 됐음…','잠깐 있다 다시 마스터님한테 말 거셈.');sqSet('SQ_001',{st:'VISIT_MASTER'});cutCamBack(400);cutEnd();sqCompOn();return}
+ delete CUT.acts.mongc;await cutFade(.85,500);await sqPetAcq();await cutFade(0,400);try{toast('자동 저장 완료 ✔')}catch(e){}
+ await sq1After()}
+async function sq1After(){if(!CUT.on)cutStart();if(T2.pan==='ghq3'&&!CUT.acts.doc)cutAct('doc','doc',.42,.5,'idle',{flip:1});
+ await epSay(ME('…어?'));await epW('님아 축하함. 펫 생겼음.');await epSay(ME('아니, 저 키운다고 한 적 없는데요.'));await epW('이미 등록 완료됐음.');await epSay(ME('제 말 듣고 있어요?'));
+ await epW('참고로 세이브도 했음.');await wait(500);await epSay(ME('…….'));
+ await epW('이제부터 펫 기능 이용 가능함.','펫은 님이랑 같이 모험하는 소중한 동료임.','춘식이워치에 펫 메뉴 생겼으니까 확인하셈.','거기서 보유한 펫 확인하고 같이 다닐 펫 고르면 됨.','펫마다 능력도 다름. 잘 활용하셈.');
+ await epSay(ME('…….'));await epW('그리고 한번 가족이 됐으면 끝까지 책임지셈.');
+ if(CUT.acts.doc)cutFace('me',3);await wait(500);await epSay(DO('왜 나 봄?'),DY('좋겠다. 메타몽도 생기고.'),MGS('몽~♡'),IN('이 동네는 대체 뭘까….'));
+ await epUnlock('펫 시스템 해금!','이제 펫과 함께 모험할 수 있습니다!');
+ sqSet('SQ_001',{st:'PET_TUTORIAL',tut:1});cutCamBack(400);cutEnd();window.__bgmForce=undefined;await sq1Tut()}
+/* SCENE 07 : 펫 튜토리얼 (중간에 꺼도 그 단계부터) */
+const SQHL={sel:null};setInterval(()=>{document.querySelectorAll('.tuthl').forEach(e=>{if(!SQHL.sel||!e.matches(SQHL.sel))e.classList.remove('tuthl')});if(SQHL.sel)document.querySelectorAll(SQHL.sel).forEach(e=>e.classList.add('tuthl'))},250);
+async function sq1Tut(){const Q=()=>sqQ('SQ_001'),st=n=>{Q().tut=n;save()};const until=f=>epWaitFor(f);
+ if(Q().tut<=1){SQHL.sel='.ep0w';EP0.ev={};await epW('님아 일단 춘식이워치 여셈.');sqObj('춘식이워치 열기',null);await until(()=>EP0.ev['w:menu']||$('#wmenu'));st(2)}
+ if(Q().tut<=2){if(!$('#wmenu'))wmenuOpen();SQHL.sel='#wmenu [data-w="pets"]';await epW('펫 메뉴 새로 생겼음. 눌러보셈.');sqObj('펫 메뉴 열기',null);await until(()=>$('.petg'));st(3)}
+ if(Q().tut<=3){if(!$('.petg'))ACT.pets();SQHL.sel='.petc[data-v="mong"]';await epW('여기 님이 키우는 펫들 나오는 거임.','지금은 메타몽 한 마리 있음. 눌러보셈.');sqObj('메타몽 눌러보기',null);await until(()=>PETSEL.k==='mong'&&$('.petd'));st(4)}
+ if(Q().tut<=4){if(!$('.petg'))ACT.pets();PETSEL.k='mong';if($('.petg'))ACT.pets();SQHL.sel='.petd [data-act="petset"][data-v="mong"]';await epW('같이 데리고 다닐 펫은 동행 설정하면 됨.','메타몽 데리고 다니셈.');sqObj('메타몽 동행 설정하기',null);await until(()=>S.petOn==='mong');Q().petSet=1;st(5)}
+ if(Q().tut<=5){SQHL.sel='#modal .mhead [data-act="close"]';await epW('설정했으면 메뉴 닫으셈.');sqObj('펫 메뉴 닫기',null);await until(()=>!modalOpen());SQHL.sel=null;await wait(500);
+  epClear();cutStart();if(T2.pan==='ghq3')cutAct('doc','doc',.42,.5,'idle',{flip:1});T2.pet=null;await wait(700);
+  await epW('ㅇㅇ 설정 끝났음.','이제 어디 가든 님 따라다님.','좋은 주인 되셈. 유기하면 안 됨.');
+  if(CUT.acts.doc)await epSay(DO('님아 축하함.'),ME('…진짜 양심 없으시네요.'),DO('동료끼리 그러는 거 아님.'));await epSay(MGS('몽~!'));
+  st(6);await sqDoneCard();sqSet('SQ_001',{st:'COMPLETED',done:1,doneDay:S.day});sqObj(null,null);sqCompOff();cutEnd();render()}}
+/* 펫 메뉴: 카드를 누르면 선택 → 「동행 설정」 버튼으로 데려가기 */
+const PETSEL={k:null};
+queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.');return}S.pets=S.pets||[];if(S.petNew){S.petNew=0;save()}const k=PETSEL.k&&S.pets.includes(PETSEL.k)?PETSEL.k:null;
+ modal(`<div class="mhead"><h2>🐾 펫 (${S.pets.length}/${Object.keys(PETS).length})</h2><button data-act="close">닫기</button></div><p class="dim">펫을 눌러 정보를 보고 「동행 설정」으로 데리고 다녀요. 펫은 보스를 쓰러뜨리면 가끔 떨어뜨려요.</p>
+ ${k?`<div class="petd"><img src="assets/pet/${k}_ic.png?v=1" alt=""><div><b>${k==='mong'?'메타몽':PETS[k]}</b><small>${'★'.repeat(PETG[k]||1)}${S.petOn===k?' · 동행 중':''}</small></div>${S.petOn===k?'<button data-act="petset" data-v="">쉬게 하기</button>':`<button class="pri" data-act="petset" data-v="${k}">동행 설정</button>`}</div>`:''}
+ <div class="petg">${Object.entries(PETS).map(([p,n])=>{const has=S.pets.includes(p);return `<button class="petc ${S.petOn===p?'on':''} ${k===p?'sel':''} ${has?'':'lock'}" data-v="${p}" ${has?`data-act="petsel"`:'disabled'}><img src="assets/pet/${p}_ic.png?v=1" alt=""><b>${has?n:'???'}</b><small>${has?(S.petOn===p?'동행 중':'★'+(PETG[p]||1)):'미획득'}</small></button>`}).join('')}</div>`)};
+ ACT.petsel=v=>{PETSEL.k=v;try{SFX.play('ui')}catch(e){}ACT.pets()};
+ ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();if(v)toast(`${PETS[v]}와(과) 함께 다녀요!`);ACT.pets()}});
+/* 춘식이워치 메뉴 */
+function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';const E=epCur(),o=E&&E.obj;
+ d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="todo">📋 지금 할 일</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
+ d.onclick=e=>{const b=e.target.closest('[data-w]');if(!b){if(e.target===d)d.remove();return}const w=b.dataset.w;d.remove();try{SFX.play('ui')}catch(_){}
+  if(w==='todo'){const ob=epObjT();epW(ob?'지금 할일: '+ob:'지금은 따로 할일 없음 ㅎㅎ',ob?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')}else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
+ document.body.appendChild(d)}
+queueMicrotask(()=>{const _w=ACT.ep0w;ACT.ep0w=()=>{if(S.ep0&&!S.ep0.done)return _w();if(CUT.on)return;wmenuOpen()}});
+/* 마스터실에서 도야에게 말 걸기 */
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){const Q=S.sq&&S.sq.SQ_001;if(Q&&(Q.st==='VISIT_MASTER'||Q.st==='MASTER_DIALOGUE')&&!Q.granted){sqRun(sq1Master);return true}}return _i(o)}}
+/* 발동·이어하기 */
+function sqPoll(){try{if(typeof S==='undefined'||!S||SQ.busy||CUT.on||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
+ if(!(S.ep1&&S.ep1.done))return;if(S.ep1.endDay==null){S.ep1.endDay=S.day;save()}
+ S.sq=S.sq||{};let Q=S.sq.SQ_001;const vil=SCREEN==='village'&&!modalOpen()&&!$('#wmenu');
+ if(!Q){S.sq.SQ_001={st:'AVAILABLE',d0:S.ep1.endDay};save();return}
+ if(Q.st==='COMPLETED')return;
+ if(Q.arw&&!epCur()&&!CUT.arrow)CUT.arrow=Q.arw;
+ if(Q.st==='AVAILABLE'){if(vil&&S.day>Q.d0&&!epCur())sqRun(sq1Start);return}
+ if(Q.st==='STARTED'){if(vil)sqRun(sq1Start);return}
+ if(Q.st==='VISIT_MASTER'||Q.st==='MASTER_DIALOGUE'&&!Q.granted){if(Q.st!=='VISIT_MASTER')sqSet('SQ_001',{st:'VISIT_MASTER'});if(SCREEN==='village'&&!SQC.on)sqCompOn();if(!Q.obj)sqObj('의사맨과 함께 길드 3층 마스터실 가기',SQARW.master);return}
+ if((Q.st==='MASTER_DIALOGUE'||Q.st==='PET_ACQUIRED')&&Q.granted){if(vil){SQC.on=0;delete CUT.acts.mongc;sqRun(async()=>{sqSet('SQ_001',{st:'PET_ACQUIRED'});epClear();await sq1After()})}return}
+ if(Q.st==='PET_TUTORIAL'){if(vil){SQC.on=0;epClear();sqRun(sq1Tut)}return}}catch(e){console.error('sqPoll',e)}}
+setInterval(sqPoll,600);
+
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
 window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,EVT,SK};
