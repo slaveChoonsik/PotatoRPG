@@ -5820,7 +5820,7 @@ async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=
  await epSay(IN('결국 한숨도 못 잤다.'),IN('어제 일어난 일들이 도무지 현실 같지가 않다.'),IN('…지금이라도 집에 갈까.'));
  window.__bgmForce=null;for(let i=0;i<3;i++){try{SFX.play('ep0alarm')}catch(e){}cutShake(300);await wait(380)}
  await epSay(WA('님앙!! 일어나셈!!'),WA('6시까지 출근임!!'),WA('10분 남음. 빨리 준비 ㄱㄱ'),ME('……6시?'));
- cutShake(200);try{SFX.play('pop')}catch(e){}await cutCGHide(400);EP0.dlgTop=1;
+ cutShake(200);try{SFX.play('pop')}catch(e){}await cutCGHide(400);
  await epSay(IN('잠깐만. 근로계약서에 출근 시간이 적혀 있었나?'));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙 오늘도 화이팅임!!'),WA('지각하면 안댐 ㅎㅎ'));cutEmo('me','sigh',1600);await wait(900);await epSay(ME('미치겠네.'));
  EP0.dlgTop=0;window.__bgmForce='village';return ep0s08b()}
@@ -6053,7 +6053,7 @@ async function ep1s01(){ep1Save('01');epClear();cutStart();window.__bgmForce=nul
  await cutGo('camp',.745,.775,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;
  await epSay(WA('님앙!! 기상하셈!!',6),WA('5시 50분임!!',3));
  window.__bgmForce='ep0calm';await epSay(IN('…또 아침이네.'));
- await cutCGHide(500);EP0.dlgTop=1;cutEmo('me','e:ex',1200);await wait(500);
+ await cutCGHide(500);cutEmo('me','e:ex',1200);await wait(500);
  await epNotice();
  cutEmo('me','e:q',1500);
  await epSay(ME('…제안?'),ME('제안이면 거절해도 되는 거 아니야?'),ME('거절하면 어떻게 되는데?'));
@@ -6064,7 +6064,7 @@ async function ep1s01(){ep1Save('01');epClear();cutStart();window.__bgmForce=nul
  epWatchFx('shake');await wait(1400);
  await epSay(IN('…제안이 아닌 것 같은데.'));
  epWatchFx(null);EP0.dlgTop=0;ep1Save('02');return ep1s02()}
-async function ep1s02(){epClear();cutStart();if(T2.pan!=='camp')await cutGo('camp',.745,.775,2);window.__bgmForce='ep0calm';EP0.dlgTop=1;
+async function ep1s02(){epClear();cutStart();if(T2.pan!=='camp')await cutGo('camp',.745,.775,2);window.__bgmForce='ep0calm';
  cutEmo('me','sigh',1600);await wait(900);
  await epSay(IN('기계가 겁에 질려서 떠는 건 처음 보네.'),IN('…일단 출근이나 하자.'));EP0.dlgTop=0;
  cutEnd();window.__bgmForce=undefined;ep1Save('02');ep1Obj('모험가길드로 출근하기',EP1ARW.guild)}
@@ -6173,7 +6173,7 @@ async function ep1Mart(){/* 광진마트 첫 입장 (던전 화면) */S.ep1.mint
  if(D===W){W.busy=false;W.dlgLock=false;try{hud()}catch(e){}}
  ep1Obj('광진마트 클리어하기 (3층 「문어」)',null)}
 
-async function ep1s13(){ep1Save('13');ep1Obj(null);epClear();cutStart();window.__bgmForce=null;EP0.dlgTop=1;
+async function ep1s13(){ep1Save('13');ep1Obj(null);epClear();cutStart();window.__bgmForce=null;
  await cutGo('plaza',SUBOUT[0],SUBOUT[1],2);cutAct('doc','doc',SUBOUT[0]-.06,SUBOUT[1]+.005,'idle',{flip:1});const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(150);cutFade(0,800);await wait(600);
  cutEmo('me','sigh',1600);await wait(1000);cutEmo('me','e:ex',1300);try{SFX.play('event')}catch(e){}await wait(600);
  await epSay(ME('초코크림찹쌀떡은 구경도 못 했는데.. 망했다.. '),IN('500골드까지 받았는데 빈손으로 돌아가면 어떻게 되는 거지?'));
