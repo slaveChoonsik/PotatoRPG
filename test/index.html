@@ -6372,7 +6372,7 @@ function sqPetAcq(){return new Promise(res=>{try{SFX.play('genesis');setTimeout(
  let sp='';for(let i=0;i<18;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'♥'}</span>`;
  d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><h2>신규 펫 획득!</h2><div class="pic"><img src="assets/pet/mong_ic.png?v=2" alt="메타몽"></div><b class="nm">메타몽 <small>× 1마리</small></b><div class="st">${'★'.repeat(PETG.mong||1)}</div><p class="sv">✔ 자동 저장 완료</p><button>확인</button></div>`;
  const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1400)})}
-function sqDoneCard(){return new Promise(res=>{try{SFX.play('fanfare')}catch(e){}const d=cutOv('sqdone');d.innerHTML=`<div class="c"><h2>QUEST COMPLETE</h2><small>SUB QUEST #01</small><b>유기몽</b><div class="rw"><span>획득 보상</span><p><img src="assets/pet/mong_ic.png?v=2" alt="">펫 메타몽 × 1</p><p>🐾 펫 시스템 영구 해금</p></div><button>확인</button></div>`;const go=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;if(window.EP0AUTO)setTimeout(go,1200)})}
+function sqDoneCard(){return sqDone('01','유기몽','<span>획득 보상</span><p><img src="assets/pet/mong_ic.png?v=2" alt="">펫 메타몽 × 1</p><p>🐾 펫 시스템 영구 해금</p>','사기꾼 메타몽이 새 가족이 되었다.')}
 function sqRun(fn){if(SQ.busy)return;SQ.busy=1;(async()=>{try{await fn()}catch(e){console.error('SQ',e);try{cutEnd()}catch(_){}}finally{SQ.busy=0}})()}
 /* SCENE 01~02 : 주인공 숙소 */
 async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();window.__bgmForce='ep0calm';
