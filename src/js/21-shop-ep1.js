@@ -332,12 +332,27 @@ function mmDraw(x,r,t){if(!S.mtax||!S.mtax.mons||!S.mtax.mons.length)return;cons
   if(now>s.until){const r_=Math.random();s.t0=now;if(r_<.45){const a=Math.random()*6.28,d=.02+Math.random()*.035,tx=m.x+Math.cos(a)*d/1.33,ty=m.y+Math.sin(a)*d;if(t2Walk(P,tx,ty)){s.tx=tx;s.ty=ty;s.a='walk'}s.until=now+4000}else{s.a=r_<.62?'sleep':r_<.78?'happy':r_<.88?'stretch':'idle';s.until=now+2500+Math.random()*4000}}
   let an=s.a;if(s.a==='walk'){const dx=(s.tx-s.x)*1.33,dy=s.ty-s.y,d=Math.hypot(dx,dy),st=.035*Math.min(50,t-(s.lt||t))/1000;if(d<.003){s.a='idle';s.until=now+1500+Math.random()*3000;an='idle'}else{s.x+=dx/d*Math.min(st,d)/1.33;s.y+=dy/d*Math.min(st,d);an=Math.abs(dx)>Math.abs(dy)?(dx>0?'wr':'wl'):(dy>0?'wd':'wu')}}
   s.lt=t;const A=MMA[an]||MMA.idle;let row=A.r,fi=Math.floor((now-s.t0)/A.ms)%A.n;if(m.v&&(an==='idle'||an==='sleep'||an==='happy'||an==='stretch')){row=9;fi=m.v-1}
-  const px=r.ox+s.x*r.w,py=r.oy+s.y*r.h,w=sz*1.2,h=w*100/120;
+  const tk=s.tk&&now-s.tk<MMT?now-s.tk:-1;if(tk>=0){row=MMA.happy.r;fi=Math.floor(tk/110)%MMA.happy.n;an='happy'}
+  const px=r.ox+s.x*r.w,py=r.oy+s.y*r.h,w=sz*1.2,h=w*100/120,jp=tk>=0&&tk<MMG+520?Math.abs(Math.sin((tk%MMG)/MMG*Math.PI))*h*.22*(tk>MMG+MMG?0:1):0;
   if(s.fx&&now-s.fx<1800){const k=(now-s.fx)/1800;x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(px,py-h*.3,0,px,py-h*.3,w*(.4+k));g.addColorStop(0,`rgba(255,230,160,${.7*(1-k)})`);g.addColorStop(1,'rgba(200,150,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py-h*.3,w*(.4+k),0,7);x.fill();
    x.fillStyle=`rgba(255,240,180,${1-k})`;for(let j=0;j<8;j++){const a=j/8*6.28+k*2,rr=w*(.3+k*.7);x.beginPath();x.arc(px+Math.cos(a)*rr,py-h*.35+Math.sin(a)*rr*.6,w*.04*(1-k)+1,0,7);x.fill()}x.restore();if(k<.35)return}
   x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(px,py,w*.3,w*.08,0,0,7);x.fill();
-  x.save();x.imageSmoothingEnabled=true;x.drawImage(im,fi*120,row*100,120,100,px-w/2,py-h+w*.03,w,h);
+  x.save();x.imageSmoothingEnabled=true;x.drawImage(im,fi*120,row*100,120,100,px-w/2,py-h+w*.03-jp,w,h);
   if(an==='sleep'&&!m.v){const zz=GIMG('assets/emo/zzz.png?v=1');if(zz.complete){const b=Math.sin(now/500)*w*.04;x.globalAlpha=.85;x.drawImage(zz,px+w*.18,py-h-w*.12+b,w*.32,w*.32)}}x.restore()})}
+/* 마을 메타몽에게 말 걸기: 근처에서 Z(말풍선 버튼) 또는 직접 누르기 → 폴짝폴짝 「몽 !!!! 몽 !!!!」 + 목소리 */
+const MONGA={pool:[],i:0,play(rate=1){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/mong.mp3?v=1');a.preload='auto';this.pool.push(a)}const a=this.pool[this.i++%4];a.volume=Math.max(0,Math.min(1,.42*(typeof sfxV==='function'?sfxV():1)));a.preservesPitch=a.webkitPreservesPitch=false;a.playbackRate=rate;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const mmList=()=>S&&S.mtax&&S.mtax.mons||[],MMT=1900,MMG=640; // 말하는 시간 · 두 번째 「몽」까지 간격(ms)
+const mmBusy=()=>CUT.on||SQ.busy||EP0.run&&!(S.ep0&&S.ep0.tut)||EP1.busy;
+const mmObj=i=>{const s=MMS[i];return{id:'mmong',i,n:'메타몽 · 말 걸기',r:[s.x-.02,s.y-.05,s.x+.02,s.y+.01],door:[s.x,s.y]}};
+/* 화면에서 메타몽을 눌렀는지 */
+function mmHit(x,y){if(mmBusy())return;const P=T2P[T2.pan],h=(P.cs||.07)*1.1,w=h/1.33*.62;let b=null,bd=9;mmList().forEach((m,i)=>{const s=MMS[i];if(m.p!==T2.pan||!s||s.p!==m.p)return;if(Math.abs(x-s.x)<w&&y<s.y+h*.15&&y>s.y-h*.85){const d=Math.hypot(x-s.x,y-s.y);if(d<bd){bd=d;b=i}}});return b==null?undefined:mmObj(b)}
+/* 건물·NPC가 가까이 없을 때만 메타몽이 말 걸기 대상이 됨 */
+{const _n=t2Near;t2Near=()=>{const o=_n();if(o||mmBusy())return o;let b=null,bd=(T2P[T2.pan].cs||.07)*.75;mmList().forEach((m,i)=>{const s=MMS[i];if(m.p!==T2.pan||!s||s.p!==m.p)return;const d=Math.hypot((s.x-T2.x)*1.33,s.y-T2.y);if(d<bd){bd=d;b=i}});return b==null?null:mmObj(b)}}
+function mmTalk(i){const s=MMS[i],now=performance.now();if(!s||s.tk&&now-s.tk<MMT-250)return;s.tk=now;s.a='idle';s.t0=now;s.tx=null;s.until=now+MMT+900;const v=.94+((i*7)%9)*.02;MONGA.play(v);setTimeout(()=>MONGA.play(v*1.06),MMG)}
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='mmong'){mmTalk(o.i);return true}return _i(o)}}
+/* 말풍선 (캐릭터보다 위에) */
+function mmBubble(x,r){const now=performance.now(),P=T2P[T2.pan],sz=r.h*(P.cs||.07)*1.6*.62,h=sz;mmList().forEach((m,i)=>{const s=MMS[i];if(m.p!==T2.pan||!s||!s.tk)return;const e=now-s.tk;if(e>MMT)return;const two=e>=MMG,q=two?e-MMG:e,pop=q<140?.7+.45*q/140:q<230?1.15-.15*(q-140)/90:1,al=Math.min(1,(MMT-e)/250),t=two?'몽 !!!! 몽 !!!!':'몽 !!!!',fs=Math.max(12,sz*.3)*pop,px=r.ox+s.x*r.w+(q<320?Math.sin(q/22)*sz*.02:0),py=r.oy+s.y*r.h-h*1.18-fs;
+ x.save();x.globalAlpha=al;x.font=`900 ${fs}px GameKR,"Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+fs*1.1,hh=fs*1.75;x.fillStyle='#fffafd';x.strokeStyle='#8a4ab0';x.lineWidth=Math.max(2,fs*.12);x.beginPath();x.roundRect(px-w/2,py-hh/2,w,hh,hh*.45);x.fill();x.stroke();x.beginPath();x.moveTo(px-fs*.32,py+hh/2-x.lineWidth*.4);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2-x.lineWidth*.4);x.fill();x.beginPath();x.moveTo(px-fs*.32,py+hh/2);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2);x.stroke();x.fillStyle='#7a2a9a';x.fillText(t,px,py+fs*.05);x.restore()})}
 /* 납부 알림 */
 function mtaxPoll(){const M=S.mtax;if(!M||!M.on||!mtaxDue()||M.ntf===M.next)return;if(SCREEN!=='village'||CUT.on||EP1.busy||modalOpen())return;M.ntf=M.next;save();epHudUpd();
  EP1.busy=1;epW('님앙!! 메타몽값 낼 시간임!!','마스터님이 세금 요청함!','얼마 낼지 정하셈!').then(()=>{EP1.busy=0;openTax()})}

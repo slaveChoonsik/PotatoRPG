@@ -47,13 +47,13 @@ async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();wi
  await cutGo('camp',.745,.775,2);await cutFade(0,500);await sqCard('SUB QUEST #01','유기몽','서브퀘스트 발생!');
  for(let i=0;i<3;i++){try{SFX.play('door')}catch(e){}await wait(330)}await epSay(IN('…누구지? 아침부터.'));
  cutAct('doc','doc',.66,.80,'idle',{flip:1});cutAct('mongc','mongp',.62,.81,'idle',{flip:0});cutFace('me',3);await wait(300);cutEmo('doc','e:angry',1600);
- await epSay(DO('님아 일어났음?'),ME('…아침부터 무슨 일이세요?'));try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:heart',1200);await epSay(MGS('몽.'),ME('이건 뭐예요?'),DO('님아 나 어제 사기당했음.'),ME('무슨 사기요?'),DO('어제 퇴근하는데 개예쁜 여자 한 명이 있었음.'),DO('근데 나한테 먼저 다가오는 거임.'),DO('솔직히 좀 당황했음. 아무리 내가 잘생겼어도 이 정도일 줄은 몰랐음.'));
+ await epSay(DO('님아 일어났음?'),ME('…아침부터 무슨 일이세요?'));try{MONGA.play()}catch(e){}cutEmo('mongc','e:heart',1200);await epSay(MGS('몽.'),ME('이건 뭐예요?'),DO('님아 나 어제 사기당했음.'),ME('무슨 사기요?'),DO('어제 퇴근하는데 개예쁜 여자 한 명이 있었음.'),DO('근데 나한테 먼저 다가오는 거임.'),DO('솔직히 좀 당황했음. 아무리 내가 잘생겼어도 이 정도일 줄은 몰랐음.'));
  await wait(700);await epSay(ME('…….'));await epSay(DO('아무튼 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 갑자기 이렇게 변하는 거임.'));
  await sqZoom('assets/pet/mong1_ic.png?v=1','mong');await epSay(MGS('몽!'),DO('이 새끼였음.'));await sqZoomHide();
  await wait(600);await epSay(ME('…….'));await epSay(DO('밥값도 내가 냈음.'),DO('심지어 곱빼기 처먹었음.'));cutEmo('mongc','e:shine',1400);await wait(500);await epSay(DO('진짜 악질임.'));
  /* SCENE 02 */
  await epSay(IN('서대문구는 대머리가 메타몽에게 삥 뜯기는 동네구나….'));await wait(800);
- try{SFX.play('mong')}catch(e){}await epSay(MGS('몽!'),DO('근데 이 녀석을 어쩌면 좋을지 모르겠음.'),DO('마스터님한테 물어보러 가셈.'),ME('…제가요?'),DO('ㄴㄴ 같이 가는 거임.'),ME('나는 왜?'));
+ try{MONGA.play()}catch(e){}await epSay(MGS('몽!'),DO('근데 이 녀석을 어쩌면 좋을지 모르겠음.'),DO('마스터님한테 물어보러 가셈.'),ME('…제가요?'),DO('ㄴㄴ 같이 가는 거임.'),ME('나는 왜?'));
  await sqZoom('assets/u/doctor_full.png?v=1','doc docfull');await epSay(DO('동료임.'));await sqZoomHide();await wait(500);await epSay(ME('…….'));
  await cutFade(1,500);await wait(250);await cutFade(0,500);
  sqSet('SQ_001',{st:'VISIT_MASTER',heard:1});cutEnd();window.__bgmForce=undefined;sqCompOn();
@@ -63,7 +63,7 @@ async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,nul
  await cutWalk('me',.5,.46,{spd:.15});cutFace('me',0);for(const [id,x,y] of [['doc',.42,.5],['mongc',.45,.54]]){const a=CUT.acts[id];if(a){a.pan='ghq3';await cutWalk(id,x,y,{spd:.25})}else cutAct(id,id==='doc'?'doc':'mongp',x,y,'idle')}
  CUT.acts.doc.flip=1;await cutCam(.48,.42,600);
  await epSay(DY('무슨 일이야?'),DO('마스터님. 저 어제 사기당했음.'),DY('사기?'),DO('어제 퇴근하다가 개예쁜 여자를 만났음. 먼저 다가오길래 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 메타몽으로 변했음.'));
- {const m=CUT.acts.mongc;await cutWalk('mongc',.47,.45,{spd:.3});m.anim='happy'}try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:shine',1400);await epSay(MGS('몽!'));
+ {const m=CUT.acts.mongc;await cutWalk('mongc',.47,.45,{spd:.3});m.anim='happy'}try{MONGA.play()}catch(e){}cutEmo('mongc','e:shine',1400);await epSay(MGS('몽!'));
  await wait(1100);cutEmo('doya','e:q',1600);await wait(500);await epSay(DY('…? 그래서?'));
  cutEmo('doc','e:angry',2200);try{SFX.play('shout')}catch(e){}await epSay(Object.assign(DO('아니!! 이 자식한테 삥 뜯겼다고요!!'),{shk:1}),Object.assign(DO('밥값도 내가 냈음!! 곱빼기까지 처먹었음!!'),{shk:1}));
  cutEmo('mongc','e:heart',1500);await epSay(MGS('몽~♪'));await wait(500);await epSay(ME('…….'));await wait(400);
@@ -71,7 +71,7 @@ async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,nul
  await epSay(DY('키우면 되잖아.'));await wait(700);await epSay(DO('…….'),DO('나에게 사기 친 놈과 함께할 수 없음….'));
  cutFace('doc',1);CUT.acts.doc.flip=1;await wait(500);cutEmo('me','e:q',1300);await epSay(ME('…왜요?'));
  await cutWalk('mongc',.5,.52,{spd:.3});cutFace('me',2);await epSay(DO('님이 키우셈.'),ME('?'),DO('잘 부탁함.'),ME('아니, 잠깐만요.'));
- cutEmo('mongc','e:heart',1800);try{SFX.play('mong')}catch(e){}await epSay(MGS('몽~!'));await wait(500);await epSay(ME('…….'));
+ cutEmo('mongc','e:heart',1800);try{MONGA.play()}catch(e){}await epSay(MGS('몽~!'));await wait(500);await epSay(ME('…….'));
  cutEmo('doc','e:shine',1500);await epSay(DO('좋은 주인 만나서 다행임.'),IN('유기하는 거잖아….'));
  /* SCENE 06 : 지급 → 저장 → 획득 화면 */
  epWatchFx('buzz');try{SFX.play('ep0ping');SFX.play('event')}catch(e){}await wait(500);

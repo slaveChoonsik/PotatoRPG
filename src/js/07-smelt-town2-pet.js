@@ -16,8 +16,8 @@ function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTi
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
  $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${epHud()}</section></div>`;
  const cv=$('#town2');
- const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])]};
- cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
+ const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])||mmHit(x,y)]};
+ cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;if(o.id==='mmong')return void mmTalk(o.i);T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
  cv.addEventListener('mousemove',e=>{const [,,o]=hit(e);cv.style.cursor=o?'pointer':'default';cv.title=o?o.n:''});
  cancelAnimationFrame(TA);T2.lastT=performance.now();const loop=t=>{if(SCREEN!=='village'||!$('#town2'))return;TA=requestAnimationFrame(loop);t2Tick(t);t2Draw(t)};TA=requestAnimationFrame(loop)}
 function t2Tick(t){if(CUT.on){T2.lastT=t;cutTick(t);return}const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;t2Unstick();try{sqTick(dt)}catch(e){}if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
@@ -63,7 +63,8 @@ function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'
  x.drawImage(sh,f0*S0,0,S0,S0*(K+.04),-w/2,y0-bob,w,w*(K+.04))}else{if(flip)x.scale(-1,1);x.drawImage(sh,fr*S0,0,S0,S0,-w/2,-w*.97,w,w)}x.restore();drawn=true}}
   if(!drawn){const sp=mercSpr(m).im;if(sp.complete){const b=T2.mv?Math.abs(Math.sin(t/90))*sz*.06:0;x.imageSmoothingEnabled=false;x.save();x.translate(px,py-b);if(T2.face===3)x.scale(-1,1);x.drawImage(sp,-sz/2,-sz,sz,sz);x.restore()}}}
  cutDraw(x,r,t,1);
- const tp=$('#tprompt');if(tp){if(nr&&!CUT.on){tp.hidden=false;tp.textContent='Z · '+nr.n;const dp=cv.width/cv.getBoundingClientRect().width;tp.style.left=(r.ox+T2.x*r.w)/dp+'px';tp.style.top=(r.oy+T2.y*r.h-r.h*.1)/dp+'px'}else tp.hidden=true}}
+ try{mmBubble(x,r)}catch(e){}
+ const tp=$('#tprompt');if(tp){if(nr&&!CUT.on&&!(typeof mmList==='function'&&mmList().some((m,i)=>m.p===T2.pan&&MMS[i]&&MMS[i].tk&&performance.now()-MMS[i].tk<MMT))){tp.hidden=false;tp.textContent='Z · '+nr.n;const dp=cv.width/cv.getBoundingClientRect().width;tp.style.left=(r.ox+T2.x*r.w)/dp+'px';tp.style.top=(r.oy+T2.y*r.h-r.h*.1)/dp+'px'}else tp.hidden=true}}
 function rVillage(){
  if(!S.oldTown)return rTown2();
  const ck=[1];for(let f=6;f<=S.ckpt;f+=5)ck.push(f);

@@ -1745,7 +1745,7 @@ function t2Rect(){const cv=$('#town2');if(!cv)return null;const Pp=T2P[T2.pan]||
  return{ox:cl(W/2-tx*w,W-w),oy:cl(H/2-ty*h,H-h),w,h}}
 function t2DoorOff(P,o){if(!P.mask)return 0;P._do=P._do||{};const k=o.id+o.door.join();if(P._do[k]!=null)return P._do[k];if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length;let m=9;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(M[y][x]==='1'){const d=Math.hypot(((x+.5)/W-o.door[0])*1.33,(y+.5)/H-o.door[1]);if(d<m)m=d}return P._do[k]=Math.max(0,m-.02)}
 function t2Near(){const P=T2P[T2.pan];let best=null,bd=.075;for(const o of t2H(P)){const d=Math.hypot((o.door[0]-T2.x)*1.33,o.door[1]-T2.y)-t2DoorOff(P,o);if(d<bd){bd=d;best=o}}return best}
-function t2Open(o){if(!o||CUT.on)return;try{SFX.play('door')}catch(e){}if(o.id==='gtrans')return openTrans();if(t2Inner(o))return;if(o.id==='ranch')return toast('동물들이 반갑게 울어요. 사육장 안은 곧 열려요!');if(o.id==='clinic'&&/편의점/.test(o.n))return openCvs();if(o.id==='secret')return toast('셔터가 굳게 잠겨 있어요… 언젠가 열릴지도?');if(o.id==='passage')return S.ckpt>=16||(S.best||0)>=15?ACT.raid():toast('어두운 통로 안쪽에서 찬 바람이 불어요. 지하 15층에 도달하면 열려요');openPlace(o.id)}
+function t2Open(o){if(!o||CUT.on)return;if(o.id==='mmong')return void t2Inner(o);try{SFX.play('door')}catch(e){}if(o.id==='gtrans')return openTrans();if(t2Inner(o))return;if(o.id==='ranch')return toast('동물들이 반갑게 울어요. 사육장 안은 곧 열려요!');if(o.id==='clinic'&&/편의점/.test(o.n))return openCvs();if(o.id==='secret')return toast('셔터가 굳게 잠겨 있어요… 언젠가 열릴지도?');if(o.id==='passage')return S.ckpt>=16||(S.best||0)>=15?ACT.raid():toast('어두운 통로 안쪽에서 찬 바람이 불어요. 지하 15층에 도달하면 열려요');openPlace(o.id)}
 function t2ExPts(P){const o=[];for(const d of Object.keys(P.ex||{})){const a=P.exAt&&P.exAt[d],e=a||T2EX[d],ix={u:[0,.06],d:[0,-.06],l:[.045,0],r:[-.045,0]}[d];o.push({d,x:e[0]+ix[0],y:e[1]+ix[1],n:T2P[P.ex[d]].n})}return o}
 function t2DrawEx(x,r,t,P){for(const q of t2ExPts(P)){let px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;const S0=r.h*.034,ang={u:-Math.PI/2,d:Math.PI/2,l:Math.PI,r:0}[q.d],near=Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13;
  x.save();x.translate(px,py);x.scale(1,.62);x.rotate(ang);x.globalCompositeOperation='lighter';
@@ -2413,8 +2413,8 @@ function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTi
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
  $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${epHud()}</section></div>`;
  const cv=$('#town2');
- const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])]};
- cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
+ const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])||mmHit(x,y)]};
+ cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;if(o.id==='mmong')return void mmTalk(o.i);T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
  cv.addEventListener('mousemove',e=>{const [,,o]=hit(e);cv.style.cursor=o?'pointer':'default';cv.title=o?o.n:''});
  cancelAnimationFrame(TA);T2.lastT=performance.now();const loop=t=>{if(SCREEN!=='village'||!$('#town2'))return;TA=requestAnimationFrame(loop);t2Tick(t);t2Draw(t)};TA=requestAnimationFrame(loop)}
 function t2Tick(t){if(CUT.on){T2.lastT=t;cutTick(t);return}const dt=Math.min(50,t-T2.lastT)/1000;T2.lastT=t;t2Unstick();try{sqTick(dt)}catch(e){}if(!$('#modal').hidden||$('#dlg')||$('#acq')||$('.uiov')){T2.mv=0;return}
@@ -2460,7 +2460,8 @@ function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'
  x.drawImage(sh,f0*S0,0,S0,S0*(K+.04),-w/2,y0-bob,w,w*(K+.04))}else{if(flip)x.scale(-1,1);x.drawImage(sh,fr*S0,0,S0,S0,-w/2,-w*.97,w,w)}x.restore();drawn=true}}
   if(!drawn){const sp=mercSpr(m).im;if(sp.complete){const b=T2.mv?Math.abs(Math.sin(t/90))*sz*.06:0;x.imageSmoothingEnabled=false;x.save();x.translate(px,py-b);if(T2.face===3)x.scale(-1,1);x.drawImage(sp,-sz/2,-sz,sz,sz);x.restore()}}}
  cutDraw(x,r,t,1);
- const tp=$('#tprompt');if(tp){if(nr&&!CUT.on){tp.hidden=false;tp.textContent='Z · '+nr.n;const dp=cv.width/cv.getBoundingClientRect().width;tp.style.left=(r.ox+T2.x*r.w)/dp+'px';tp.style.top=(r.oy+T2.y*r.h-r.h*.1)/dp+'px'}else tp.hidden=true}}
+ try{mmBubble(x,r)}catch(e){}
+ const tp=$('#tprompt');if(tp){if(nr&&!CUT.on&&!(typeof mmList==='function'&&mmList().some((m,i)=>m.p===T2.pan&&MMS[i]&&MMS[i].tk&&performance.now()-MMS[i].tk<MMT))){tp.hidden=false;tp.textContent='Z · '+nr.n;const dp=cv.width/cv.getBoundingClientRect().width;tp.style.left=(r.ox+T2.x*r.w)/dp+'px';tp.style.top=(r.oy+T2.y*r.h-r.h*.1)/dp+'px'}else tp.hidden=true}}
 function rVillage(){
  if(!S.oldTown)return rTown2();
  const ck=[1];for(let f=6;f<=S.ckpt;f+=5)ck.push(f);
@@ -6381,12 +6382,27 @@ function mmDraw(x,r,t){if(!S.mtax||!S.mtax.mons||!S.mtax.mons.length)return;cons
   if(now>s.until){const r_=Math.random();s.t0=now;if(r_<.45){const a=Math.random()*6.28,d=.02+Math.random()*.035,tx=m.x+Math.cos(a)*d/1.33,ty=m.y+Math.sin(a)*d;if(t2Walk(P,tx,ty)){s.tx=tx;s.ty=ty;s.a='walk'}s.until=now+4000}else{s.a=r_<.62?'sleep':r_<.78?'happy':r_<.88?'stretch':'idle';s.until=now+2500+Math.random()*4000}}
   let an=s.a;if(s.a==='walk'){const dx=(s.tx-s.x)*1.33,dy=s.ty-s.y,d=Math.hypot(dx,dy),st=.035*Math.min(50,t-(s.lt||t))/1000;if(d<.003){s.a='idle';s.until=now+1500+Math.random()*3000;an='idle'}else{s.x+=dx/d*Math.min(st,d)/1.33;s.y+=dy/d*Math.min(st,d);an=Math.abs(dx)>Math.abs(dy)?(dx>0?'wr':'wl'):(dy>0?'wd':'wu')}}
   s.lt=t;const A=MMA[an]||MMA.idle;let row=A.r,fi=Math.floor((now-s.t0)/A.ms)%A.n;if(m.v&&(an==='idle'||an==='sleep'||an==='happy'||an==='stretch')){row=9;fi=m.v-1}
-  const px=r.ox+s.x*r.w,py=r.oy+s.y*r.h,w=sz*1.2,h=w*100/120;
+  const tk=s.tk&&now-s.tk<MMT?now-s.tk:-1;if(tk>=0){row=MMA.happy.r;fi=Math.floor(tk/110)%MMA.happy.n;an='happy'}
+  const px=r.ox+s.x*r.w,py=r.oy+s.y*r.h,w=sz*1.2,h=w*100/120,jp=tk>=0&&tk<MMG+520?Math.abs(Math.sin((tk%MMG)/MMG*Math.PI))*h*.22*(tk>MMG+MMG?0:1):0;
   if(s.fx&&now-s.fx<1800){const k=(now-s.fx)/1800;x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(px,py-h*.3,0,px,py-h*.3,w*(.4+k));g.addColorStop(0,`rgba(255,230,160,${.7*(1-k)})`);g.addColorStop(1,'rgba(200,150,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py-h*.3,w*(.4+k),0,7);x.fill();
    x.fillStyle=`rgba(255,240,180,${1-k})`;for(let j=0;j<8;j++){const a=j/8*6.28+k*2,rr=w*(.3+k*.7);x.beginPath();x.arc(px+Math.cos(a)*rr,py-h*.35+Math.sin(a)*rr*.6,w*.04*(1-k)+1,0,7);x.fill()}x.restore();if(k<.35)return}
   x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(px,py,w*.3,w*.08,0,0,7);x.fill();
-  x.save();x.imageSmoothingEnabled=true;x.drawImage(im,fi*120,row*100,120,100,px-w/2,py-h+w*.03,w,h);
+  x.save();x.imageSmoothingEnabled=true;x.drawImage(im,fi*120,row*100,120,100,px-w/2,py-h+w*.03-jp,w,h);
   if(an==='sleep'&&!m.v){const zz=GIMG('assets/emo/zzz.png?v=1');if(zz.complete){const b=Math.sin(now/500)*w*.04;x.globalAlpha=.85;x.drawImage(zz,px+w*.18,py-h-w*.12+b,w*.32,w*.32)}}x.restore()})}
+/* 마을 메타몽에게 말 걸기: 근처에서 Z(말풍선 버튼) 또는 직접 누르기 → 폴짝폴짝 「몽 !!!! 몽 !!!!」 + 목소리 */
+const MONGA={pool:[],i:0,play(rate=1){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/mong.mp3?v=1');a.preload='auto';this.pool.push(a)}const a=this.pool[this.i++%4];a.volume=Math.max(0,Math.min(1,.42*(typeof sfxV==='function'?sfxV():1)));a.preservesPitch=a.webkitPreservesPitch=false;a.playbackRate=rate;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const mmList=()=>S&&S.mtax&&S.mtax.mons||[],MMT=1900,MMG=640; // 말하는 시간 · 두 번째 「몽」까지 간격(ms)
+const mmBusy=()=>CUT.on||SQ.busy||EP0.run&&!(S.ep0&&S.ep0.tut)||EP1.busy;
+const mmObj=i=>{const s=MMS[i];return{id:'mmong',i,n:'메타몽 · 말 걸기',r:[s.x-.02,s.y-.05,s.x+.02,s.y+.01],door:[s.x,s.y]}};
+/* 화면에서 메타몽을 눌렀는지 */
+function mmHit(x,y){if(mmBusy())return;const P=T2P[T2.pan],h=(P.cs||.07)*1.1,w=h/1.33*.62;let b=null,bd=9;mmList().forEach((m,i)=>{const s=MMS[i];if(m.p!==T2.pan||!s||s.p!==m.p)return;if(Math.abs(x-s.x)<w&&y<s.y+h*.15&&y>s.y-h*.85){const d=Math.hypot(x-s.x,y-s.y);if(d<bd){bd=d;b=i}}});return b==null?undefined:mmObj(b)}
+/* 건물·NPC가 가까이 없을 때만 메타몽이 말 걸기 대상이 됨 */
+{const _n=t2Near;t2Near=()=>{const o=_n();if(o||mmBusy())return o;let b=null,bd=(T2P[T2.pan].cs||.07)*.75;mmList().forEach((m,i)=>{const s=MMS[i];if(m.p!==T2.pan||!s||s.p!==m.p)return;const d=Math.hypot((s.x-T2.x)*1.33,s.y-T2.y);if(d<bd){bd=d;b=i}});return b==null?null:mmObj(b)}}
+function mmTalk(i){const s=MMS[i],now=performance.now();if(!s||s.tk&&now-s.tk<MMT-250)return;s.tk=now;s.a='idle';s.t0=now;s.tx=null;s.until=now+MMT+900;const v=.94+((i*7)%9)*.02;MONGA.play(v);setTimeout(()=>MONGA.play(v*1.06),MMG)}
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='mmong'){mmTalk(o.i);return true}return _i(o)}}
+/* 말풍선 (캐릭터보다 위에) */
+function mmBubble(x,r){const now=performance.now(),P=T2P[T2.pan],sz=r.h*(P.cs||.07)*1.6*.62,h=sz;mmList().forEach((m,i)=>{const s=MMS[i];if(m.p!==T2.pan||!s||!s.tk)return;const e=now-s.tk;if(e>MMT)return;const two=e>=MMG,q=two?e-MMG:e,pop=q<140?.7+.45*q/140:q<230?1.15-.15*(q-140)/90:1,al=Math.min(1,(MMT-e)/250),t=two?'몽 !!!! 몽 !!!!':'몽 !!!!',fs=Math.max(12,sz*.3)*pop,px=r.ox+s.x*r.w+(q<320?Math.sin(q/22)*sz*.02:0),py=r.oy+s.y*r.h-h*1.18-fs;
+ x.save();x.globalAlpha=al;x.font=`900 ${fs}px GameKR,"Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+fs*1.1,hh=fs*1.75;x.fillStyle='#fffafd';x.strokeStyle='#8a4ab0';x.lineWidth=Math.max(2,fs*.12);x.beginPath();x.roundRect(px-w/2,py-hh/2,w,hh,hh*.45);x.fill();x.stroke();x.beginPath();x.moveTo(px-fs*.32,py+hh/2-x.lineWidth*.4);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2-x.lineWidth*.4);x.fill();x.beginPath();x.moveTo(px-fs*.32,py+hh/2);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2);x.stroke();x.fillStyle='#7a2a9a';x.fillText(t,px,py+fs*.05);x.restore()})}
 /* 납부 알림 */
 function mtaxPoll(){const M=S.mtax;if(!M||!M.on||!mtaxDue()||M.ntf===M.next)return;if(SCREEN!=='village'||CUT.on||EP1.busy||modalOpen())return;M.ntf=M.next;save();epHudUpd();
  EP1.busy=1;epW('님앙!! 메타몽값 낼 시간임!!','마스터님이 세금 요청함!','얼마 낼지 정하셈!').then(()=>{EP1.busy=0;openTax()})}
@@ -6472,13 +6488,13 @@ async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();wi
  await cutGo('camp',.745,.775,2);await cutFade(0,500);await sqCard('SUB QUEST #01','유기몽','서브퀘스트 발생!');
  for(let i=0;i<3;i++){try{SFX.play('door')}catch(e){}await wait(330)}await epSay(IN('…누구지? 아침부터.'));
  cutAct('doc','doc',.66,.80,'idle',{flip:1});cutAct('mongc','mongp',.62,.81,'idle',{flip:0});cutFace('me',3);await wait(300);cutEmo('doc','e:angry',1600);
- await epSay(DO('님아 일어났음?'),ME('…아침부터 무슨 일이세요?'));try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:heart',1200);await epSay(MGS('몽.'),ME('이건 뭐예요?'),DO('님아 나 어제 사기당했음.'),ME('무슨 사기요?'),DO('어제 퇴근하는데 개예쁜 여자 한 명이 있었음.'),DO('근데 나한테 먼저 다가오는 거임.'),DO('솔직히 좀 당황했음. 아무리 내가 잘생겼어도 이 정도일 줄은 몰랐음.'));
+ await epSay(DO('님아 일어났음?'),ME('…아침부터 무슨 일이세요?'));try{MONGA.play()}catch(e){}cutEmo('mongc','e:heart',1200);await epSay(MGS('몽.'),ME('이건 뭐예요?'),DO('님아 나 어제 사기당했음.'),ME('무슨 사기요?'),DO('어제 퇴근하는데 개예쁜 여자 한 명이 있었음.'),DO('근데 나한테 먼저 다가오는 거임.'),DO('솔직히 좀 당황했음. 아무리 내가 잘생겼어도 이 정도일 줄은 몰랐음.'));
  await wait(700);await epSay(ME('…….'));await epSay(DO('아무튼 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 갑자기 이렇게 변하는 거임.'));
  await sqZoom('assets/pet/mong1_ic.png?v=1','mong');await epSay(MGS('몽!'),DO('이 새끼였음.'));await sqZoomHide();
  await wait(600);await epSay(ME('…….'));await epSay(DO('밥값도 내가 냈음.'),DO('심지어 곱빼기 처먹었음.'));cutEmo('mongc','e:shine',1400);await wait(500);await epSay(DO('진짜 악질임.'));
  /* SCENE 02 */
  await epSay(IN('서대문구는 대머리가 메타몽에게 삥 뜯기는 동네구나….'));await wait(800);
- try{SFX.play('mong')}catch(e){}await epSay(MGS('몽!'),DO('근데 이 녀석을 어쩌면 좋을지 모르겠음.'),DO('마스터님한테 물어보러 가셈.'),ME('…제가요?'),DO('ㄴㄴ 같이 가는 거임.'),ME('나는 왜?'));
+ try{MONGA.play()}catch(e){}await epSay(MGS('몽!'),DO('근데 이 녀석을 어쩌면 좋을지 모르겠음.'),DO('마스터님한테 물어보러 가셈.'),ME('…제가요?'),DO('ㄴㄴ 같이 가는 거임.'),ME('나는 왜?'));
  await sqZoom('assets/u/doctor_full.png?v=1','doc docfull');await epSay(DO('동료임.'));await sqZoomHide();await wait(500);await epSay(ME('…….'));
  await cutFade(1,500);await wait(250);await cutFade(0,500);
  sqSet('SQ_001',{st:'VISIT_MASTER',heard:1});cutEnd();window.__bgmForce=undefined;sqCompOn();
@@ -6488,7 +6504,7 @@ async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,nul
  await cutWalk('me',.5,.46,{spd:.15});cutFace('me',0);for(const [id,x,y] of [['doc',.42,.5],['mongc',.45,.54]]){const a=CUT.acts[id];if(a){a.pan='ghq3';await cutWalk(id,x,y,{spd:.25})}else cutAct(id,id==='doc'?'doc':'mongp',x,y,'idle')}
  CUT.acts.doc.flip=1;await cutCam(.48,.42,600);
  await epSay(DY('무슨 일이야?'),DO('마스터님. 저 어제 사기당했음.'),DY('사기?'),DO('어제 퇴근하다가 개예쁜 여자를 만났음. 먼저 다가오길래 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 메타몽으로 변했음.'));
- {const m=CUT.acts.mongc;await cutWalk('mongc',.47,.45,{spd:.3});m.anim='happy'}try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:shine',1400);await epSay(MGS('몽!'));
+ {const m=CUT.acts.mongc;await cutWalk('mongc',.47,.45,{spd:.3});m.anim='happy'}try{MONGA.play()}catch(e){}cutEmo('mongc','e:shine',1400);await epSay(MGS('몽!'));
  await wait(1100);cutEmo('doya','e:q',1600);await wait(500);await epSay(DY('…? 그래서?'));
  cutEmo('doc','e:angry',2200);try{SFX.play('shout')}catch(e){}await epSay(Object.assign(DO('아니!! 이 자식한테 삥 뜯겼다고요!!'),{shk:1}),Object.assign(DO('밥값도 내가 냈음!! 곱빼기까지 처먹었음!!'),{shk:1}));
  cutEmo('mongc','e:heart',1500);await epSay(MGS('몽~♪'));await wait(500);await epSay(ME('…….'));await wait(400);
@@ -6496,7 +6512,7 @@ async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,nul
  await epSay(DY('키우면 되잖아.'));await wait(700);await epSay(DO('…….'),DO('나에게 사기 친 놈과 함께할 수 없음….'));
  cutFace('doc',1);CUT.acts.doc.flip=1;await wait(500);cutEmo('me','e:q',1300);await epSay(ME('…왜요?'));
  await cutWalk('mongc',.5,.52,{spd:.3});cutFace('me',2);await epSay(DO('님이 키우셈.'),ME('?'),DO('잘 부탁함.'),ME('아니, 잠깐만요.'));
- cutEmo('mongc','e:heart',1800);try{SFX.play('mong')}catch(e){}await epSay(MGS('몽~!'));await wait(500);await epSay(ME('…….'));
+ cutEmo('mongc','e:heart',1800);try{MONGA.play()}catch(e){}await epSay(MGS('몽~!'));await wait(500);await epSay(ME('…….'));
  cutEmo('doc','e:shine',1500);await epSay(DO('좋은 주인 만나서 다행임.'),IN('유기하는 거잖아….'));
  /* SCENE 06 : 지급 → 저장 → 획득 화면 */
  epWatchFx('buzz');try{SFX.play('ep0ping');SFX.play('event')}catch(e){}await wait(500);
