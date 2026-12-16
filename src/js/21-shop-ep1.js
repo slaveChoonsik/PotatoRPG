@@ -359,7 +359,7 @@ function mtaxPoll(){const M=S.mtax;if(!M||!M.on||!mtaxDue()||M.ntf===M.next)retu
 /* 납부 UI (assets/ui/tax.webp 1536x1024) */
 const TXS={sel:2};
 const TXROW=[298,371,443,517,593,670],TXRH=[62,62,64,68,64,75];
-function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 않았어요');mmSync();closeModal();const W=1536,H=1024,st=uiOv('taxov','assets/ui/tax.webp?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),M=S.mtax,due=mtaxDue(),T=MTAX_T[TXS.sel];
+function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 않았어요');mmSync();closeModal();const W=1536,H=1024,st=uiOv('taxov','assets/ui/tax.webp?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),M=S.mtax,due=mtaxDue(),T=MTAX_T[TXS.sel];
  const ms=MTAX_MS(M.ms),prevMs=M.ms?MTAX_MS(M.ms-1):0,pr=Math.max(0,Math.min(1,(M.total-prevMs)/(ms-prevMs))),left=Math.max(0,M.next-S.day);
  let h=`<button class="txx" style="${X(1398,88,92,92)}" data-tx="close" aria-label="닫기"></button>`;
  h+=`<div class="txgold" style="${X(500,749,420,28)}">보유 골드 <b>${S.gold.toLocaleString()}</b></div>`;
@@ -367,7 +367,7 @@ function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 
  h+=`<div class="txv" style="${X(1275,304,160,48)}">${M.cnt}회<small>누적 ${M.total.toLocaleString()}G</small></div><div class="txv" style="${X(1275,376,160,48)}">${S.mongs||0}마리</div>`;
  h+=`<div class="txms" style="${X(1052,562,250,50)}">${Math.max(0,ms-M.total).toLocaleString()} 골드 더<small>누적 ${ms.toLocaleString()}G 달성 시 보상 상자</small></div>`;
  h+=`<div class="txbar" style="${X(1004,622,428,30)}"><i style="width:${pr*100}%"></i></div>`;
- h+=`<div class="txnd" style="${X(1128,768,190,60)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차${M.last?` · 지난 납부 ${M.last}일차`:''}</small></div>`;
+ h+=`<div class="txnd" style="${X(1138,768,180,60)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차${M.last?` · 지난 납부 ${M.last}일차`:''}</small></div>`;
  const can=due&&S.gold>=T.g&&!o.tut;
  h+=`<button class="txpay ${can?'':'off'}" style="${X(500,800,425,104)}" data-tx="pay">${o.tut?'':`<small>${due?(S.gold<T.g?'골드가 부족해요':`${T.g.toLocaleString()}골드 납부`):`다음 납부일 ${M.next}일차 (D-${left})`}</small>`}</button>`;
   st.innerHTML=h;st.parentNode.classList.toggle('tut',!!o.tut);

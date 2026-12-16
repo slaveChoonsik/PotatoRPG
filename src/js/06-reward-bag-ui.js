@@ -56,7 +56,7 @@ function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
 function openParty2(){ptDragInit();if(!byId(PT.sel))PT.sel=S.party[0]||null;ptR()}
 /* 칸보다 긴 글자는 칸에 맞게 글자 크기를 줄여요 (잘림·줄바꿈 방지) */
 function fitTx(root,sel){const go=()=>root.querySelectorAll(sel).forEach(e=>{e.style.fontSize='';const W=e.clientWidth;if(!W||e.scrollWidth<=W)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>W&&f>6){f-=.5;e.style.setProperty('font-size',f+'px','important')}});go();try{document.fonts.ready.then(go)}catch(e){}}
-function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=ptList();
+function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=ptList();
  const rows=Math.max(1,Math.ceil(L.length/5));PT.off=Math.max(0,Math.min(PT.off,rows-3));
  const xs=[154,300,445,591,737],ys=[297,433,570];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
   cells+=`<button class="cscell ptc ${PT.sel===m.id?'sel':''} ${pi>=0?'inp':''} ${bad?'bad':''}" style="${X(xs[k%5],ys[Math.floor(k/5)],118,109)}" data-pt="pick" data-v="${m.id}" title="${esc(m.name)} Lv.${m.lv}${pi>=0?' · 파티 '+(pi+1)+'번':''}${bad?' · 부상이 심해 출전 불가':''}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><i class="ptheart ${m.fav?'on':''}" data-pt="fav" data-v="${m.id}" title="즐겨찾기 (공용 숙소 침대에 누워 있어요)">${m.fav?'♥':'♡'}</i><span>${esc(m.name)}</span></button>`}
@@ -125,7 +125,7 @@ function enOdds(it,I,eu){const en=it.en||0,need=(1+en)*(400+it.lv*80),v=(I.g/nee
 function openForge(){FG.tab=FG.tab||'craft';fgR();clearInterval(openForge.iv);openForge.iv=setInterval(()=>{if(!$('#fgov'))return clearInterval(openForge.iv);fgUpd()},500)}
 function fgUpd(){fgS().forEach((x,i)=>{const t=$('#fgt'+i);if(!x||!t)return;const done=Date.now()>=x.t0+x.dur;if(done&&!t.dataset.d)return fgR();if(!done)t.textContent=fmtT(x.t0+x.dur-Date.now())})}
 const fgIcon=it=>it?(it.sq2?'<img class="fgi" src="assets/sq/newwand.png?v=2" alt="" style="width:100%;height:100%;object-fit:contain">':wIcon(it,'fgi')):'';
-function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'assets/forge/craft.jpg?v=3':'assets/forge/enh.jpg?v=4',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H);
+function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'assets/forge/craft.jpg?v=4':'assets/forge/enh.jpg?v=5',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H);
  const res=[[800,118],[1060,90],[1290,98],[1520,80]].map(([x,w],i)=>`<div class="uival fgv" style="${X(x+(isC?0:6),26,w,32)}">${numF(fgHave('gwie'[i]))}</div>`).join('');
  let h=`<button class="uix" style="${X(1600,80,56,56)}" data-fg="close">✕</button>${res}<button class="fgtab ${isC?'on':''}" style="${X(20,205,245,80)}" data-fg="tab" data-v="craft"></button><button class="fgtab ${isC?'':'on'}" style="${X(20,305,245,78)}" data-fg="tab" data-v="enh"></button>`;
  const inRow=(I,key,eu,ys,xm,xv,xp,w)=>['g','w','i','e'].map((k,i)=>{const y=ys[i];return`<button class="alpm" style="${X(xm,y-25,52,50)}" data-fg="${key}-" data-v="${k}"></button><div class="alv fgin ${k==='e'&&!eu?'off':''}" style="${X(xv,y-20,w,40)}">${numF(I[k])}</div><button class="alpm" style="${X(xp,y-25,52,50)}" data-fg="${key}+" data-v="${k}"></button>`}).join('');
@@ -163,7 +163,7 @@ const FM={tool:'seed'};
 function fmNew(){const l=Math.max(1,fl('farm')||1);return{day:S.day,on:0,g:Array(49).fill(0),seed:12+l*3,water:18+l*2,fert:2+l,turn:30+l*3,goal:8+l*2,got:0,sw:0,tick:0}}
 function fmS(){if(!S.fm||S.fm.day!==S.day)S.fm=fmNew();return S.fm}
 function openFarm(){fmS();FM.tool='seed';fmR()}
-function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),f=fmS(),done=f.on===2;
+function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),f=fmS(),done=f.on===2;
  const cnt={pl:f.g.filter(v=>v>0).length,gr:f.g.filter(v=>v>=1&&v<=3).length,rd:f.g.filter(v=>v===4).length};
  const T=(x,y,w,h,t,c='')=>`<div class="fmt ${c}" style="${X(x,y,w,h)}">${String(t).split('<br>').map(z=>`<span>${z}</span>`).join('')}</div>`;
  let h=`<button class="uix" style="${X(1585,150,52,52)}" data-fm="close">✕</button>`;
@@ -236,7 +236,7 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 const SM={n:0},SM_T=15000;
 const smS=()=>{S.smelt=S.smelt||{job:null};return S.smelt};
 function openSmelt2(){SM.n=Math.min(SM.n,S.res.iore||0);smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0)return smR();t.textContent=fmtT(l)}},250)}
-function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
+function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
  const ic=(k,n,x,y)=>`<div class="smslot" style="${X(x,y,108,100)}"><i class="smi" style="background-position:${k*100}% 0"></i>${n!=null?`<b>${numF(n)}</b>`:''}</div>`;
  let h=`<button class="uix csx" style="${X(1405,132,58,54)}" data-sm="close"></button>`;
  h+=`<div class="uival smv" style="${X(1170,18,120,34)}">${numF(S.gold)}</div><div class="smlab" style="${X(1418,18,100,34)}">철괴</div><div class="uival smv" style="${X(1530,18,92,34)}">${numF(S.ore||0)}</div>`;

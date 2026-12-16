@@ -122,7 +122,7 @@ function csList(){const c=ckS();let L=S.roster.slice();const jb=m=>JOBS[m.job]||
  const f={all:()=>1,sw:m=>(bs(m)==='war'||bs(m)==='rog')&&!sh(m),sh,wd:m=>bs(m)==='mag',hl:m=>bs(m)==='hea',bw:m=>bs(m)==='arc',hat:()=>1}[CS.tab];L=L.filter(f);
  const k=CS.tab==='hat'?m=>chefSt(m).pw:m=>(GST[m.gr||'N']||2)*1000+chefSt(m).pw;L.sort((a,b)=>CS.asc?k(a)-k(b):k(b)-k(a));return L}
 function chefSel(slot){CS.slot=slot;CS.off=0;const c=ckS();CS.sel=c.ch[slot]||null;csR()}
-function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),c=ckS(),L=csList();
+function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),c=ckS(),L=csList();
  const rows=Math.max(1,Math.ceil(L.length/5));CS.off=Math.max(0,Math.min(CS.off,rows-3));
  const xs=[133,290,446,601,757],ys=[303,451,599];let cells='';for(let k=0;k<15;k++){const m=L[CS.off*5+k];if(!m)continue;const at=c.ch.indexOf(m.id);
   cells+=`<button class="cscell ${CS.sel===m.id?'sel':''}" style="${X(xs[k%5]+4,ys[Math.floor(k/5)]+4,132,122)};--gc:${GRADE[m.gr||'N'].c}" data-cs="pick" data-v="${m.id}" title="${esc(m.name)}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><em>Lv.${m.lv}</em>${at>=0?`<b class="csat">${at+1}번</b>`:''}<span>${esc(m.name)}</span></button>`}
@@ -232,7 +232,7 @@ const CVS=[{id:'ramen',n:'불닭 컵라면',cat:'food',t:'heal',pot:'heal',q:1,g
  {id:'cola',n:'콜라',cat:'drink',t:'heal',pot:'heal',q:1,g:20,gr:'일반',d:'시원한 탄산! 회복 물약 1개로 보관돼요.'}];
 const CV={cat:'food',tab:'all',sel:0,n:1};
 function cvsList(){return CVS.filter(o=>(CV.cat==='all'||o.cat===CV.cat)&&(CV.tab==='all'||o.t===CV.tab))}
-function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
+function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
  let h=`<button class="cvb" style="${X(1535,108,88,82)}" data-cv="close" aria-label="닫기"></button><div class="cvgold" style="${X(1310,142,150,44)}">${numF(S.gold)}</div>`;
  [['food',332],['drink',430],['snack',522],['etc',614],['etc2',706]].forEach(([k,y])=>h+=`<button class="cvcat ${CV.cat===k?'on':''}" style="${X(384,y-42,148,84)}" data-cv="cat" data-v="${k}"></button>`);
  [['all',559,679],['heal',683,798],['buff',806,921],['sp',929,1045]].forEach(([k,a,b])=>h+=`<button class="cvtab ${CV.tab===k?'on':''}" style="${X(a,250,b-a,42)}" data-cv="tab" data-v="${k}"></button>`);

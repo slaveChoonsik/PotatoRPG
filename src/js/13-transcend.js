@@ -11,8 +11,8 @@ function trList(){return S.roster.filter(trOK).sort((a,b)=>{const ga=((S.trs||{}
 function trUI(id){const L=trList();document.getElementById('trui')?.remove();if(!L.length){toast('초월할 수 있는 3~5성 영웅이 없어요');return}
  let i=L.findIndex(m=>m.id===+id);if(i<0)i=0;const m=L[i];TRSEL=m.id;const t=m.tr||0,mx=trMax(m),hv=(S.trs||{})[m.uq]||0,q=UNIQ[m.uq]||{};
  const P=TRP.map(([x,y])=>[x,y*9/16]);let ln='';for(let k=0;k<5;k++){const a=P[k],b=P[(k+1)%5];const on=k+1<t||(k===4&&t>=5);if(on)ln+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffd86a" stroke-width=".45" stroke-linecap="round" filter="url(#trg)"/>`}
- let st='';TRP.forEach(([x,y],k)=>{const cls=k<t?(k<2?'st1':'st2'):'st0',c=k>=mx?'x':k>=t?'e':'';st+=`<img class="a st ${c} ${TRNEW&&k===t-1?'new':''}" src="assets/tr/${cls}.png?v=1" style="left:${x}%;top:${y}%" alt="">`+(k>=mx?`<i class="a lk" style="left:${x}%;top:${y}%">🔒</i>`:'')});
- let rw='';for(let k=1;k<=5;k++){const y=23.3+(k-1)*7.95,ok=k<=t,cap=k>mx;rw+=`<img class="a rw" src="assets/tr/${ok?'rowU':'rowL'}.png?v=1" style="top:${y}%;${cap?'opacity:.45;filter:grayscale(.8)':''}" alt=""><div class="a rt ${ok?'':cap?'cap':'dim'}" style="top:${y}%"><b>${TRU[k].n}${cap?' · 태생 한계':''}</b>${TRS[k]}</div>`}
+ let st='';TRP.forEach(([x,y],k)=>{const cls=k<t?(k<2?'st1':'st2'):'st0',c=k>=mx?'x':k>=t?'e':'';st+=`<img class="a st ${c} ${TRNEW&&k===t-1?'new':''}" src="assets/tr/${cls}.png?v=2" style="left:${x}%;top:${y}%" alt="">`+(k>=mx?`<img class="a lk" src="assets/tr/lock.png?v=1" style="left:${x}%;top:${y}%" alt="">`:'')});
+ let rw='';for(let k=1;k<=5;k++){const y=23.86+(k-1)*7.86,ok=k<=t,cap=k>mx;rw+=`${ok?'':`<i class="a rd" style="top:${y}%"></i><img class="a rk" src="assets/tr/lock.png?v=1" style="top:${y}%${cap?';opacity:.45':''}" alt="">`}<div class="a rt ${ok?'':cap?'cap':'dim'}" style="top:${y}%"><b>${TRU[k].n}${cap?' · 태생 한계':''}</b>${TRS[k]}</div>`}
  const can=t<mx&&hv>0,lab=t>=mx?'초월 완료':hv<1?'초월석이 부족해요':'초월하기 · 초월석 1';
  const d=document.createElement('div');d.id='trui';d.innerHTML=`<div class="tb">
  <div class="a ttl">✦ 별 의 초 월 ✦</div>
@@ -23,8 +23,8 @@ function trUI(id){const L=trList();document.getElementById('trui')?.remove();if(
  <svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><defs><filter id="trg"><feGaussianBlur stdDeviation=".35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${ln}</svg>
  ${st}<div class="a mid"><b>${t} / ${mx}</b><small>${t>=mx?'모든 별이 빛나요!':'별을 밝혀 힘을 깨워요'}</small></div>
  ${rw}<div class="a sn">초월석<b>${hv}</b>개</div>
- <button class="a bt" data-act="trans" data-v="${m.id}" ${can?'':'disabled'}><img src="assets/tr/${can?'btn':'btnoff'}.png?v=1" alt=""><span>${lab}</span></button>
- <button class="a cx" data-act="truix" aria-label="닫기"><img src="assets/tr/x.png?v=1" alt=""></button>
+ <button class="a bt" data-act="trans" data-v="${m.id}" ${can?'':'disabled'}><span>${lab}</span></button>
+ <button class="a cx" data-act="truix" aria-label="닫기"><img src="assets/tr/x.png?v=2" alt=""></button>
  <div class="a tip">냐옹~ 같은 영웅을 또 만나면 「초월석」이 돼. 태생 ★만큼 별을 밝힐 수 있어!</div></div>`;document.body.append(d);TRNEW=0}
 function openTrans(){trUI(TRSEL)}
 function openTransOld(){const L=S.roster.filter(trOK).sort((a,b)=>((S.trs||{})[b.uq]||0)-((S.trs||{})[a.uq]||0));
