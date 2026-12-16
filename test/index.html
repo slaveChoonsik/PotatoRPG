@@ -3648,7 +3648,7 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  // 착지 충격파
  if(e>=380&&e<1100){const k=(e-380)/720;x.save();x.globalAlpha=1-k;x.strokeStyle='#a8ff7a';x.lineWidth=5*(1-k)+1;x.beginPath();x.ellipse(cx,by-4,T*(1+k*3),T*(.35+k*1),0,0,7);x.stroke();x.restore()}
  // 오라
- const rage=u.phase>=3;x.save();x.globalCompositeOperation='lighter';const gr=x.createRadialGradient(cx,by-T*.9,T*.2,cx,by-T*.9,T*1.9);gr.addColorStop(0,rage?'rgba(255,80,40,.30)':'rgba(140,255,90,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,by-T*.9,T*1.9,0,7);x.fill();x.restore();
+ const rage=u.phase>=3&&q.rage!=null;x.save();x.globalCompositeOperation='lighter';const gr=x.createRadialGradient(cx,by-T*.9,T*.2,cx,by-T*.9,T*1.9);gr.addColorStop(0,rage?'rgba(255,80,40,.30)':'rgba(140,255,90,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,by-T*.9,T*1.9,0,7);x.fill();x.restore();
  // 그로기 · 방어 표시용 기본 처리
  const land=e>=380&&e<760?(e-380)/380:1,squash=land<1?1+.28*Math.sin(land*Math.PI)*(1-land):1+.04*Math.sin(now/260);let sx=squash,sy=2-squash;
  let fr=0;const L=(rage?{d:[q.rage]}:q.wf).d;const mv=u.ax!=null&&(now-(u.at||0))/STEP<1;fr=L[Math.floor(now/(mv?140:420))%L.length];
@@ -7019,7 +7019,7 @@ function clinicClear(u){const first=!S.clinClear;S.clinClear=(S.clinClear||0)+1;
  if(S.ep2&&S.ep2.temp&&!S.ep2.open){S.ep2.cleared=1;S.ep2.st='08'}
  save();const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([HB('대머리인거 들킨거 비밀로 해주셈…',3)]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('연세탈모의원 완주!','원장은 가발을 주워 들고 수술실 안쪽으로 도망쳤어요.',lines)})},1300)}
 /* 원장 2페이즈: 체력이 0이 되면 가발이 벗겨지며 다시 일어나요 (1페이즈는 처치로 치지 않아요) */
-{const _r=reap;reap=function(){try{if(D&&D.units)for(const u of D.units){if(u.on&&u.hp<=0&&u.type==='hboss'&&!u.ph2){u.ph2=1;u.type='hboss2';u.name=EN.hboss2.n;u.maxhp=Math.round(u.maxhp*.8);u.hp=u.maxhp;u.atk=Math.round((u.atk||0)*1.15);D.dlgLock=true;setTimeout(()=>ep2Phase(),200)}}}catch(e){console.error(e)}return _r.apply(this,arguments)}}
+{const _r=reap;reap=function(){try{if(D&&D.units)for(const u of D.units){if(u.on&&u.hp<=0&&u.type==='hboss'&&!u.ph2){u.ph2=1;u.type='hboss2';u.phase=1;u.st={};u.name=EN.hboss2.n;u.maxhp=Math.round(u.maxhp*.8);u.hp=u.maxhp;u.atk=Math.round((u.atk||0)*1.15);D.dlgLock=true;setTimeout(()=>ep2Phase(),200)}}}catch(e){console.error(e)}return _r.apply(this,arguments)}}
 async function ep2Phase(){const story=S.ep2&&S.ep2.temp&&!S.ep2.open;sqBgm('');try{SFX.play('drop')}catch(e){}
  await cutCG('assets/clinic/cg_wigoff.jpg?v=1',{ms:500});cutShake(400);await wait(2000);
  await cutCG('assets/clinic/cg_head.jpg?v=1',{ms:300});await epSay(HB('대머리인거 들킴 뭐임!!!!!',3));
