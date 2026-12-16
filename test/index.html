@@ -6105,8 +6105,8 @@ async function ep1s02(){epClear();cutStart();if(T2.pan!=='camp')await cutGo('cam
 async function ep1s03(){GIMG('assets/emo/magic.png?v=1');ep1Save('03');ep1Obj(null);epClear();cutStart();for(const k in TKEY)delete TKEY[k];T2.goal=null;window.__bgmForce=null;
  CUT.fx=[{k:'magic',x:T2.x,y:T2.y,t0:performance.now()}];try{SFX.play('genesis')}catch(e){}cutShake(300);await wait(1300);
  try{SFX.play('portal')}catch(e){}await epFlash(900);
- if(!S.ep1.pre&&T2.pan!=='ghq3')S.ep1.pre={pan:T2.pan,x:T2.x,y:T2.y,face:T2.face};S.ep1.tele=1;CUT.fx=[];await cutGo('ghq3',.5,.505,0);T2.x=.5;T2.y=.505;T2.goal=null;T2.camX=.5;T2.camY=.36;ep1Save('04');
- window.__bgmForce='ep0silly';await wait(700);T2.x=.5;T2.y=.505;
+ if(!S.ep1.pre&&T2.pan!=='ghq3')S.ep1.pre={pan:T2.pan,x:T2.x,y:T2.y,face:T2.face};S.ep1.tele=1;CUT.fx=[];await cutGo('ghq3',.5,.46,0);T2.x=.5;T2.y=.46;T2.goal=null;T2.camX=.5;T2.camY=.36;ep1Save('04');
+ window.__bgmForce='ep0silly';await wait(700);T2.x=.5;T2.y=.46;
  cutFace('me',3);cutEmo('me','e:q',900);await wait(500);cutFace('me',1);cutEmo('me','e:q',900);await wait(500);cutFace('me',0);
  await epSay(ME('……어?'));cutEmo('me','e:q',1100);
  await epSay(ME('여긴 어디야?'));cutFace('me',3);cutEmo('me','e:q',1100);
@@ -6225,7 +6225,7 @@ async function ep1s13(){ep1Save('13');ep1Obj(null);epClear();cutStart();window._
  EP0.dlgTop=0;cutEnd();delete CUT.acts.doc;sqfOn([['docF','doc']]);window.__bgmForce=undefined;ep1Save('14');ep1Obj('길드 3층 마스터실 · 도야에게 찹쌀떡 전달하기',EP1ARW.master)}
 
 async function ep1s15(){if(SQF.ids.includes('docF'))sqfOff();ep1Save('15');ep1Obj(null);epClear();cutStart();window.__bgmForce='ep0calm';
- if(T2.pan!=='ghq3')await cutGo('ghq3',.5,.52,0);await cutCam(.5,.36,600);await cutWalk('me',.5,.48,{spd:.15});cutFace('me',0);
+ if(T2.pan!=='ghq3')await cutGo('ghq3',.5,.46,0);await cutCam(.5,.36,600);await cutWalk('me',.5,.46,{spd:.15});cutFace('me',0);
  if(!S.ep1.gave){
   await epSay(ME('마스터님, 심부름 다녀왔습니다.'),ME('여기 말씀하신 초코크림찹쌀떡이요.'));
   S.ep1.mochi=0;S.ep1.gave=1;save();try{SFX.play('ui')}catch(e){}
@@ -6240,7 +6240,7 @@ async function ep1s15(){if(SQF.ids.includes('docF'))sqfOff();ep1Save('15');ep1Ob
  await epW('님앙!! 500골드 입금됨!!');
  await epSay(ME('…이건 또 뭔가요?'),DY('성공보수.'),ME('아……'),IN('목숨 걸고 다녀온 보람은 있네.'));
  ep1Save('16');return ep1s16()}
-async function ep1s16(){if(!CUT.on){epClear();cutStart();if(T2.pan!=='ghq3')await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36}window.__bgmForce='ep0calm';
+async function ep1s16(){if(!CUT.on){epClear();cutStart();if(T2.pan!=='ghq3')await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36}window.__bgmForce='ep0calm';
  await epSay(DY('이번에는 믿을 수 있는 신입이 들어온 것 같네.'),DY('앞으로도 잘 부탁해.'),DY('다음 일정이 있을 때까지는 쉬고 있어.'),ME('네. 감사합니다.'),IN('던전까지 돌면서 찹쌀떡을 구해 오는 게 정규 업무라니.'),IN('앞으로는 또 무슨 일을 시키려는 걸까.'));
  cutEmo('me','e:q',1400);await wait(700);epGoldShow(2600);await wait(1400);
  await epSay(IN('…그래도 돈은 잘 주네.'));
@@ -6250,9 +6250,9 @@ async function ep1s16(){if(!CUT.on){epClear();cutStart();if(T2.pan!=='ghq3')awai
  await cutFade(0,900);cutEnd();epClear();window.__bgmForce=undefined;render()}
 
 /* ---------- 진행 감시 (상태 머신) ---------- */
-const EP1SC={'01':ep1s01,'03':ep1s03,'04':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.505,0);T2.camX=.5;T2.camY=.36;window.__bgmForce='ep0silly';return ep1s04()},
- '05':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36;return ep1s05()},'06':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36;return ep1s06()},
- '07':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36;return ep1s07()},'08':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.48,0);T2.camX=.5;T2.camY=.36;return ep1s08()},
+const EP1SC={'01':ep1s01,'03':ep1s03,'04':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;window.__bgmForce='ep0silly';return ep1s04()},
+ '05':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;return ep1s05()},'06':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;return ep1s06()},
+ '07':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;return ep1s07()},'08':async()=>{epClear();cutStart();await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;return ep1s08()},
  '09':ep1s09,'10':ep1s10,'13':ep1s13,'15':ep1s15,'16':ep1s16};
 /* ===== EP.0 → EP.1 사이 하루: 감자농장 → 서브퀘스트(연금술) → 하루 마치기 유도 ===== */
 const G0ARW={farm:{plaza:[.5,.97],west:[.93,.5],east:[.03,.5],smithy:[.5,.92],wshop:[.5,.92],lab:[.5,.9],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]},
@@ -6425,7 +6425,7 @@ async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();wi
  await sqCard('퀘스트 갱신','의사맨과 함께 길드 마스터 찾아가기','✔ 의사맨의 이야기 듣기');sqObj('의사맨과 함께 길드 3층 마스터실 가기',SQARW.master)}
 /* SCENE 04~06 : 마스터실 */
 async function sq1Master(){sqSet('SQ_001',{st:'MASTER_DIALOGUE'});sqObj(null,null);SQC.on=0;cutStart();window.__bgmForce='ep0calm';
- await cutWalk('me',.5,.48,{spd:.15});cutFace('me',0);for(const [id,x,y] of [['doc',.42,.5],['mongc',.45,.54]]){const a=CUT.acts[id];if(a){a.pan='ghq3';await cutWalk(id,x,y,{spd:.25})}else cutAct(id,id==='doc'?'doc':'mongp',x,y,'idle')}
+ await cutWalk('me',.5,.46,{spd:.15});cutFace('me',0);for(const [id,x,y] of [['doc',.42,.5],['mongc',.45,.54]]){const a=CUT.acts[id];if(a){a.pan='ghq3';await cutWalk(id,x,y,{spd:.25})}else cutAct(id,id==='doc'?'doc':'mongp',x,y,'idle')}
  CUT.acts.doc.flip=1;await cutCam(.48,.42,600);
  await epSay(DY('무슨 일이야?'),DO('마스터님. 저 어제 사기당했음.'),DY('사기?'),DO('어제 퇴근하다가 개예쁜 여자를 만났음. 먼저 다가오길래 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 메타몽으로 변했음.'));
  {const m=CUT.acts.mongc;await cutWalk('mongc',.47,.45,{spd:.3});m.anim='happy'}try{SFX.play('mong')}catch(e){}cutEmo('mongc','e:shine',1400);await epSay(MGS('몽!'));
@@ -6844,7 +6844,7 @@ async function sq3Start(){const Q=sq3();epClear();cutStart();if(T2.pan!=='camp')
  sqSet('SQ_003',{st:'MESSAGE_RECEIVED'});epWatchFx('shake');await epW('님아 마스터한테 메시지 왔음.');epWatchFx(null);
  await sq3Msg();sqSet('SQ_003',{st:'MASTER_SUMMON'});
  CUT.fx=[{x:T2.x,y:T2.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}await epSay(ME('…어?'));await epW('긴급 호출임. 이동함.');await epSay(ME('잠깐만, 저 아직 준비도….'));
- try{SFX.play('genesis')}catch(e){}sqFlash(700,'#fff3c0');await cutFade(1,500);CUT.fx=[];await cutGo('ghq3',.5,.505,0);await wait(300);await cutFade(0,600);
+ try{SFX.play('genesis')}catch(e){}sqFlash(700,'#fff3c0');await cutFade(1,500);CUT.fx=[];await cutGo('ghq3',.5,.46,0);await wait(300);await cutFade(0,600);
  await epSay(IN('이럴 거면 메시지는 왜 보낸 거지….'));await sqCard('SUB QUEST #03','어디가는대머리','신규 목표: 길드 마스터의 긴급 호출 확인하기');
  sqSet('SQ_003',{st:'MASTER_DIALOGUE'});
  await epSay(DY('왔구나.'),ME('…무슨 일이세요?'),DY('어제 입사하기로 한 대머리가 실종됐어.'),ME('실종이요?'),DY('어제부터 출근하기로 했는데 아직도 안 왔어.'),ME('연락은 해보셨어요?'),DY('응. 지하철을 탔다고 연락이 온 게 마지막이야.'),ME('…….'),DY('아무래도 지하철을 반대로 탄 것 같아.'));
@@ -6884,7 +6884,7 @@ async function sq3Rescue(){const Q=sq3();cutStart();sqBgm('');
  if(D&&D._sq3pend){D._sq3go=1;D._sq3pend=0;retreat()}}
 async function sq3Subway(){const Q=sq3();cutStart();await cutCG('assets/ep0/cg_subway.jpg?v=1');try{SFX.play('ep0train')}catch(e){}
  await epSay(SRK('님아 이거 방향 맞음?',1),ME('네.'),SRK('확실함?',1),ME('네.'),SRK('나 또 케이크한테 맞기 싫음.'),IN('평생 디저트는 못 먹겠네.'));
- try{SFX.play('ep0tick');SFX.play('event')}catch(e){}await wait(600);await cutFade(1,500);await cutCGHide(10);await cutGo('ghq3',.5,.52,0);T2.camX=.5;T2.camY=.36;await cutFade(0,500);
+ try{SFX.play('ep0tick');SFX.play('event')}catch(e){}await wait(600);await cutFade(1,500);await cutCGHide(10);await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;await cutFade(0,500);
  sqSet('SQ_003',{st:'REPORT_MASTER',ride:1});cutEnd();sqfOn([['rkF','rookie']]);await wait(500);await sq3Report()}
 async function sq3Report(){const Q=sq3();epClear();cutStart();T2.camX=.5;T2.camY=.36;const a=CUT.acts.rkF;sqfOff();const q=cutSnap(T2P.ghq3,T2.x+.05,T2.y+.01);cutAct('rk','rookie',a?a.x:q[0],a?a.y:q[1],'back');await cutWalk('rk',q[0],q[1],{spd:.15,face:0});cutFace('me',0);
  await epSay(DY('찾아왔구나. 수고했어.'),SRK('마스터님 죄송함….'),DY('다친 데는 없어?'),SRK('ㅇㅇ 괜찮음.',1),DY('다행이네.'));cutEmo('rk','sigh',1400);await wait(900);
@@ -7130,7 +7130,8 @@ async function ep3Start(){S.ep3={st:'01',d0:S.day};save();epClear();cutStart();
  await epSay(IN('길드 전체에 유죄를 선고한다고?'),IN('이건 아무래도 마스터님한테 보고해야겠다.'));await epW('님앙!! 마스터님한테 보고하러 가셈!!','이건 저도 뭔지 모르겠음..');
  sqBgm(undefined);cutEnd();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master)}
 /* SCENE 04~05 */
-async function ep3Doya(){const E=S.ep3;epClear();cutStart();cutFace('me',0);
+async function dyMeet(){if(T2.pan==='ghq3'){if(Math.hypot(T2.x-.5,T2.y-.46)>.01)await cutWalk('me',.5,.46,{spd:.2})}else await cutGo('ghq3',.5,.46,0);T2.camX=.5;T2.camY=.36;cutFace('me',0)}
+async function ep3Doya(){const E=S.ep3;epClear();cutStart();await dyMeet();
  await epSay(ME('마스터님, 아까 마을에 처음 보는 사람이 찾아왔는데요.'),ME('길드에 전달하라면서 이런 걸 주고 갔습니다.'));
  if(!E.given){S.qitems=S.qitems||{};if(S.qitems.warn>0)S.qitems.warn--;E.given=1;E.st='04';save()}
  sqBgm('cave');await cutCG('assets/ep3/cg_doya_read.jpg?v=1');await wait(1600);try{SFX.play('brk')}catch(e){}await cutCG('assets/ep3/cg_trash.jpg?v=1',{ms:400});sqBgm('');await wait(700);
