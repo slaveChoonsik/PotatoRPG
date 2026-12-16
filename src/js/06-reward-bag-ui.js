@@ -39,11 +39,7 @@ function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.
   ACT[a]&&ACT[a](t.dataset.v);closeModal();if($('#qbov'))openQb()}}
 queueMicrotask(()=>{P.quests=()=>openQb();P.ptback=()=>{closeModal();ptR()}});
 /* 던전 아래 용병 정보창: 끌어서 옮기기(위치 저장) · 접기 */
-function dleadPos(){const el=document.querySelector('.dlead');const o=S.opt&&S.opt.dl;if(!el||!o)return;el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.style.bottom='auto';el.style.transform='none'}
-{let drag=null;addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.dgrip');if(!g)return;const el=g.closest('.dlead'),pr=el.offsetParent||document.body,r=el.getBoundingClientRect(),pb=pr.getBoundingClientRect();drag={el,dx:e.clientX-r.left,dy:e.clientY-r.top,pb};e.preventDefault()},true);
- addEventListener('pointermove',e=>{if(!drag)return;const {el,dx,dy,pb}=drag,w=el.offsetWidth,h=el.offsetHeight;const x=Math.max(0,Math.min(pb.width-w,e.clientX-pb.left-dx)),y=Math.max(0,Math.min(pb.height-h,e.clientY-pb.top-dy));el.style.left=x+'px';el.style.top=y+'px';el.style.bottom='auto';el.style.transform='none';drag.fx=x/pb.width;drag.fy=y/pb.height},true);
- addEventListener('pointerup',()=>{if(!drag)return;if(drag.fx!=null){S.opt=S.opt||{};S.opt.dl={x:drag.fx,y:drag.fy};save()}drag=null},true);
- addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.dgrip')){S.opt=S.opt||{};delete S.opt.dl;save();render()}},true)}
+/* 리더 창은 상단 고정 (옮기기 기능 없음) */
 function openParty(){PT.off=0;PT.sel=S.party[0]||null;ptR()}
 function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#ptov .ptslot,#ptov .ptc');if(!b||e.target.closest('.ptheart'))return;e.preventDefault();D0={i:b.dataset.slot!=null?+b.dataset.slot:-1,id:b.dataset.v,x:e.clientX,y:e.clientY,b,mv:false,gh:null}},true);
