@@ -22,15 +22,15 @@ function ep3Mark(id,pan,x,y,on){if(on&&T2.pan===pan){if(!CUT.acts[id])cutAct(id,
 async function ep3Start(){S.ep3={st:'01',d0:S.day};save();epClear();cutStart();
  const P=T2P.plaza,q=cutSnap(P,.52,.67);cutAct('mush','mush',q[0],q[1],'back');const me=cutSnap(P,q[0],q[1]+.08);if(Math.hypot((T2.x-me[0])*1.33,T2.y-me[1])>.05)await cutWalk('me',me[0],me[1],{spd:.2});cutFace('me',0);
  await cutBanner('신에게 버림받은 자들',false,'03');
- await wait(400);cutAnim('mush','stand');await wait(500);cutAnim('mush','bow',{once:true,ms:300});await wait(700);
+ await wait(400);cutAnim('mush','stand');await wait(500);await cutAnim('mush','bow',{once:true,ms:230});await wait(250);
  await epSay(MU('안녕하세요. 모험가길드의 일원이시군요.'),ME('네, 그런데… 누구세요?'),MU('머쉬라고 합니다.'),MU('오늘은 전해 드릴 것이 있어 찾아왔습니다.',1));
- cutAnim('mush','give',{once:true,ms:320});await cutCG('assets/ep3/cg_letter.jpg?v=1');await epSay(MU('귀하의 길드에 전달하는 공식 경고장입니다.'),ME('경고장이요?'),MU('길드마스터께서도 반드시 확인하시도록 부탁드리겠습니다.'));await cutCGHide(400);
+ await cutAnim('mush','give',{once:true,ms:280});await wait(450);await cutCG('assets/ep3/cg_letter.jpg?v=1');await epSay(MU('귀하의 길드에 전달하는 공식 경고장입니다.'),ME('경고장이요?'),MU('길드마스터께서도 반드시 확인하시도록 부탁드리겠습니다.'));cutAnim('mush','idle',{ms:220});await cutCGHide(400);
  {const E=S.ep3;if(!E.got){S.qitems=S.qitems||{};S.qitems.warn=(S.qitems.warn||0)+1;E.got=1}E.st='02';await sqCommit()}
  await sqItemAcq({title:'「정상화 경고장」을 획득했습니다!',img:'assets/ep3/cg_letter.jpg?v=1',name:'정상화 경고장 × 1',desc:'스토리 전용 퀘스트 아이템',saved:1});
  await epSay(ME('잠깐만요. 정상화가 무슨…….'),MU('그럼, 다음에 뵙겠습니다.',3));
  /* 마법 소멸 */
- const a=CUT.acts.mush;CUT.fx=[{x:a.x,y:a.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}cutAnim('mush','cast',{once:true,ms:260});await wait(1100);
- a.aura=1;cutAnim('mush','vanish',{once:true,ms:300});try{SFX.play('genesis')}catch(e){}await wait(900);sqFlash(600,'#e8c8ff');a.alpha=.35;await wait(400);delete CUT.acts.mush;CUT.fx=[];
+ const a=CUT.acts.mush;CUT.fx=[{x:a.x,y:a.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}await cutAnim('mush','cast',{once:true,ms:200});await wait(150);
+ a.aura=1;cutAnim('mush','vanish',{once:true,ms:190});try{SFX.play('genesis')}catch(e){}await wait(760);sqFlash(600,'#e8c8ff');await wait(570);a.alpha=.5;await wait(250);delete CUT.acts.mush;CUT.fx=[];
  S.ep3.mushGone=1;S.ep3.st='03';await sqCommit();
  await epSay(ME('…….'),IN('이 동네 사람들은 왜 하나같이 할 말만 하고 사라지는 거야?'));
  /* SCENE 02 */

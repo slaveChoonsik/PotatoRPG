@@ -134,7 +134,7 @@ setInterval(sqPoll,600);
 /* 대머리 계열 도트: 정장대머리 시트를 색만 바꿔 써요 (흑마법사 = 검보라 로브 톤) */
 for(const k of ['baldB','baldC','baldD'])EPA[k]=Object.assign({},EPA.suit,{im:'assets/sq/'+k+'.png?v=1'});
 EPA.dmage={im:'assets/sq/dmage2.png?v=1',cw:200,ch:200,ref:170,foot:8,runR:0,F:{idle:[0,0,1,0,0,4],stand:[0],back:[5],fw:[13,14,15,16,17,18],bw:[19,20,21,22,23,24],run:[25,26,27,28,29],sit:[0],doc:[30,31,32,33],point:[34,35,36],take:[30,31,32],puton:[34,35,36,37],nod:[1,2],cast:[34,35,36,37],read:[38,39]}};
-EPA.polish={im:'assets/sq/polish.png?v=1',cw:256,ch:256,ref:700,foot:24,F:{idle:[0]}};
+EPA.polish={im:'assets/sq/polish.png?v=2',cw:256,ch:256,ref:700,foot:16,F:{idle:[0]}};
 Object.assign(WALKERS,{dmage:1,baldB:1,baldC:1,baldD:1});
 const BALDK={suit:1,dmage:1,baldB:1,baldC:1,baldD:1};
 {const _f=cutFace;cutFace=(who,f)=>{const a=who!=='me'&&CUT.acts[who];if(a&&BALDK[a.k]&&a.k!=='suit'){a.anim=f===0?'back':f===2?'idle':'stand';a.flip=f===3?1:0;return}return _f(who,f)}}
@@ -147,7 +147,7 @@ function cutDrawX(x,a,E,im,fi,k,px,py,sz,chH,now){
  let qx=px,qy=py;if(a.shake)qx+=(Math.random()-.5)*sz*.07*a.shake;if(a.hop)qy-=Math.abs(Math.sin(now/165+(a.ph||0)))*chH*.16;
  x.save();x.imageSmoothingEnabled=true;if(a.filter)x.filter=a.filter;if(a.alpha!=null)x.globalAlpha=a.alpha;x.translate(qx,qy);if(a.flip)x.scale(-1,1);x.drawImage(im,fi*E.cw,0,E.cw,E.ch,-E.cw*k/2,-(E.ch-E.foot)*k,E.cw*k,E.ch*k);x.restore();
  if(a.red){x.save();x.globalCompositeOperation='lighter';const hy=qy-chH*.72,g=x.createRadialGradient(qx,hy,0,qx,hy,chH*.32);g.addColorStop(0,`rgba(255,40,40,${.35*a.red})`);g.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(qx,hy,chH*.32,0,7);x.fill();x.restore()}
- if(a.shine||a.k==='polish'){const per=a.k==='polish'?900:1500+(a.ph||0)*300,ph=((now+(a.ph||0)*977)%per)/per,al=Math.max(0,Math.sin(ph*Math.PI*2));if(al>.05){const hx=qx+(a.k==='polish'?chH*.12:chH*.08),hy=qy-(a.k==='polish'?chH*.33:chH*.98),s=chH*(a.k==='polish'?.13:.11)*(.6+al*.6)*(a.shine||1);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=al;x.fillStyle='#fff8c8';x.shadowColor='#ffe680';x.shadowBlur=s*1.4;x.beginPath();x.moveTo(hx,hy-s);x.lineTo(hx+s*.22,hy-s*.22);x.lineTo(hx+s,hy);x.lineTo(hx+s*.22,hy+s*.22);x.lineTo(hx,hy+s);x.lineTo(hx-s*.22,hy+s*.22);x.lineTo(hx-s,hy);x.lineTo(hx-s*.22,hy-s*.22);x.closePath();x.fill();x.restore()}}}
+ if(a.shine||a.k==='polish'){const per=a.k==='polish'?900:1500+(a.ph||0)*300,ph=((now+(a.ph||0)*977)%per)/per,al=Math.max(0,Math.sin(ph*Math.PI*2));if(al>.05){const hx=qx+(a.k==='polish'?chH*.06:chH*.08),hy=qy-(a.k==='polish'?chH*.21:chH*.98),s=chH*(a.k==='polish'?.13:.11)*(.6+al*.6)*(a.shine||1);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=al;x.fillStyle='#fff8c8';x.shadowColor='#ffe680';x.shadowBlur=s*1.4;x.beginPath();x.moveTo(hx,hy-s);x.lineTo(hx+s*.22,hy-s*.22);x.lineTo(hx+s,hy);x.lineTo(hx+s*.22,hy+s*.22);x.lineTo(hx,hy+s);x.lineTo(hx-s*.22,hy+s*.22);x.lineTo(hx-s,hy);x.lineTo(hx-s*.22,hy-s*.22);x.closePath();x.fill();x.restore()}}}
 /* 서브퀘스트 목표: 활성 퀘스트 아무거나 */
 const SQIDS=['SQ_001','SQ_005','SQ_006','SQ_007'];
 function sqActObj(){if(!S||!S.sq)return null;for(const id of SQIDS){const Q=S.sq[id];if(Q&&Q.obj&&Q.st!=='COMPLETED')return Q}return null}
@@ -187,7 +187,7 @@ const MAINEPS=['ep1','ep2','ep3'];
 const mainOn=()=>MAINEPS.some(k=>S[k]&&!S[k].done);
 const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!mainOn();
 /* 퀘스트 아이템 (가방 · 퀘스트 탭에 표시, 판매·분해·사용 불가) */
-const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=1'}};
+const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=2'}};
 queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;const q=S.qitems||{},ks=Object.keys(q).filter(k=>q[k]>0&&QITEM[k]);if(!ks.length)return;const c=$('#modal .cards');if(!c)return;const p=c.querySelector('p.dim');if(p&&/받은 의뢰가 없어요/.test(p.textContent))p.remove();c.insertAdjacentHTML('afterbegin',ks.map(k=>`<div class="mc"><img src="${QITEM[k].img}" alt="" style="width:48px;height:48px;object-fit:contain"><b>${QITEM[k].n}</b> <span class="tag">×${q[k]}</span><small>${QITEM[k].d}</small><small class="dim">퀘스트 아이템 · 거래 불가</small></div>`).join(''))}});
 
 /* =============== SUB QUEST #05 「감자인간」 (수상한 비밀창고 = 지하 연구실) =============== */
@@ -337,7 +337,7 @@ async function sq7Start(){sqSet('SQ_007',{st:'STARTED',seen:1});epClear();cutSta
  const pl=CUT.acts.pol;cutEmo('pol','e:shine',1200);await wait(500);await cutWalk('me',pl.x,pl.y+.025,{spd:.2});cutFace('me',0);await wait(400);
  delete CUT.acts.pol;try{SFX.play('open')}catch(e){}
  {const Q=sq7();if(!Q.polGot){S.qitems=S.qitems||{};S.qitems.polish=(S.qitems.polish||0)+1;Q.polGot=1;Q.polAt=Date.now()}Q.st='POLISH_ACQUIRED';const ok=await sqCommit(sv=>sv.sq&&sv.sq.SQ_007&&sv.sq.SQ_007.polGot);
-  await cutFade(.6,300);await sqItemAcq({title:'광택제를 주웠다!',img:'assets/sq/polish.png?v=1',name:'대머리 전용 광택제 × 1',desc:'“대머리의 광택을 한층 더 빛나게 해주는 물건.”',saved:ok});await cutFade(0,300)}
+  await cutFade(.6,300);await sqItemAcq({title:'광택제를 주웠다!',img:'assets/sq/polish.png?v=2',name:'대머리 전용 광택제 × 1',desc:'“대머리의 광택을 한층 더 빛나게 해주는 물건.”',saved:ok});await cutFade(0,300)}
  await epSay(ME('…이걸 어디다 쓰지?'));
  await sq7Doctor()}
 async function sq7Doctor(){const Q=sq7();if(!Q||Q.rewarded&&Q.st==='COMPLETED')return;if(!CUT.on){epClear();cutStart()}sqBgm('');
@@ -348,7 +348,7 @@ async function sq7Doctor(){const Q=sq7();if(!Q||Q.rewarded&&Q.st==='COMPLETED')r
  for(let i=0;i<3;i++){const a=CUT.acts.doc;if(a)a.flip=i%2?0:1;await wait(420)}
  await epSay(DO('오늘따라 사람 없네.'),ME('…….'));
  sqSet('SQ_007',{st:'GIVE_POLISH'});await epSay(ME('혹시 이거 필요하세요?'));
- await sqZoom('assets/sq/polish.png?v=1','polish');cutAnim('doc','hold');await sqZoomHide();
+ await sqZoom('assets/sq/polish.png?v=2','polish');cutAnim('doc','hold');await sqZoomHide();
  await epSay(DO('음….'),DO('유행 지난 색이지만 받아주겠음….'));await wait(1000);await epSay(IN('광택제에도 유행하는 색이 있구나….'));
  /* 광택제 회수 + 500골드 + 기록 → 한 번에 저장 */
  {const Q2=sq7();if(!Q2.rewarded){S.qitems=S.qitems||{};if(Q2.polGot&&S.qitems.polish>0)S.qitems.polish--;Q2.polGiven=1;S.gold=(S.gold||0)+500;Q2.rewarded=1;Q2.rewardAt=Date.now();Q2.st='COMPLETED';Q2.done=1;Q2.doneDay=S.day}
