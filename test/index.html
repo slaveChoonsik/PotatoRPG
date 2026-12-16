@@ -6540,7 +6540,7 @@ function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fan
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
 const sqBgm=v=>{window.__bgmForce=v};
 const sqVil=()=>SCREEN==='village'&&!modalOpen()&&!$('#wmenu')&&!$('#petacq')&&!$('#sqdone');
-const sqFree=()=>!epCur()&&!(S.ep2&&S.ep2.obj&&!S.ep2.done)&&!(S.ep3&&S.ep3.obj&&!S.ep3.done)&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy;
+const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!(S.ep2&&S.ep2.obj&&!S.ep2.done)&&!(S.ep3&&S.ep3.obj&&!S.ep3.done);
 /* 퀘스트 아이템 (가방 · 퀘스트 탭에 표시, 판매·분해·사용 불가) */
 const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=1'}};
 queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;const q=S.qitems||{},ks=Object.keys(q).filter(k=>q[k]>0&&QITEM[k]);if(!ks.length)return;const c=$('#modal .cards');if(!c)return;const p=c.querySelector('p.dim');if(p&&/받은 의뢰가 없어요/.test(p.textContent))p.remove();c.insertAdjacentHTML('afterbegin',ks.map(k=>`<div class="mc"><img src="${QITEM[k].img}" alt="" style="width:48px;height:48px;object-fit:contain"><b>${QITEM[k].n}</b> <span class="tag">×${q[k]}</span><small>${QITEM[k].d}</small><small class="dim">퀘스트 아이템 · 거래 불가</small></div>`).join(''))}});
@@ -7074,7 +7074,7 @@ function ep2Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  /* 머쉬: EP.02 마지막 장면 이후 분수대 앞에 계속 서 있어요 (EP.03에서 사라지기 전까지) */
  const E=S.ep2;const mushHere=E&&E.mush&&!(S.ep3&&S.ep3.mushGone);
  if(pan==='plaza'&&mushHere&&!CUT.on){if(!CUT.acts.mush){const q=cutSnap(T2P.plaza,.52,.67);cutAct('mush','mush',q[0],q[1],'idle',{ms:220})}CUT.acts.mush.mark=typeof ep3Ready==='function'&&ep3Ready()?1:0}else if(CUT.acts.mush&&!CUT.on&&(pan!=='plaza'||!mushHere))delete CUT.acts.mush;
- if(!sqFree())return;const vil=sqVil();
+ if(!sqFreeB())return;const vil=sqVil();
  if(E&&E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(!E){if(S.ep1&&S.ep1.done&&S.ep1.endDay!=null&&S.day>=S.ep1.endDay+5&&pan==='plaza'&&vil)return sqRun(ep2Start);return}
  if(E.done)return;
@@ -7207,7 +7207,7 @@ function ep3Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(S.bookLegacy==null){S.bookLegacy=(S.bookClear>0)?1:0;save()}if(S.castleLegacy==null){S.castleLegacy=(S.castleClear>0)?1:0;save()}
  const E=S.ep3;if(!E||E.done){for(const k of ['m3doya','m3rook','m3shop'])if(CUT.acts[k])delete CUT.acts[k];return}
  if(!CUT.on&&pan){ep3Mark('m3doya','ghq3',.5,.345,E.st==='03');ep3Mark('m3shop','mshop',.5,.40,E.st==='12');if(E.st==='06'&&CUT.acts.rookN)CUT.acts.rookN.mark=1;else if(CUT.acts.rookN)CUT.acts.rookN.mark=0}
- if(!sqFree())return;const vil=sqVil();if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
+ if(!sqFreeB())return;const vil=sqVil();if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(['01','02'].includes(E.st)&&pan==='plaza'&&vil){const g=E.got;delete S.ep3;if(g){S.ep3={st:'03',got:1,mushGone:1,d0:S.day};save();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);return}return}
  if(E.st==='03'&&!E.obj&&pan)ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);
  if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',{ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.30,.70]})}
