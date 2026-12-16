@@ -6479,13 +6479,14 @@ function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();retur
  document.body.appendChild(d)}
 queueMicrotask(()=>{const _w=ACT.ep0w;ACT.ep0w=()=>{if(S.ep0&&!S.ep0.done)return _w();if(CUT.on)return;wmenuOpen()}});
 /* 마스터실에서 도야에게 말 걸기 */
-{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){const Q=S.sq&&S.sq.SQ_001;if(Q&&(Q.st==='VISIT_MASTER'||Q.st==='MASTER_DIALOGUE')&&!Q.granted){sqRun(sq1Master);return true}}return _i(o)}}
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){const Q=!mainOn()&&S.sq&&S.sq.SQ_001;if(Q&&(Q.st==='VISIT_MASTER'||Q.st==='MASTER_DIALOGUE')&&!Q.granted){sqRun(sq1Master);return true}}return _i(o)}}
 /* 발동·이어하기 */
 function sqPoll(){try{if(typeof S==='undefined'||!S||SQ.busy||CUT.on||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
  if(!(S.ep1&&S.ep1.done))return;if(S.ep1.endDay==null){S.ep1.endDay=S.day;save()}
  S.sq=S.sq||{};let Q=S.sq.SQ_001;if(Q&&Q.granted&&Q.st!=='COMPLETED'&&S.pets&&S.pets.includes('mong')&&!S.pets.includes('mong1')){S.pets.push('mong1');if(S.petOn==='mong')S.petOn='mong1';save()}const vil=SCREEN==='village'&&!modalOpen()&&!$('#wmenu');
  if(!Q){S.sq.SQ_001={st:'AVAILABLE',d0:S.ep1.endDay};save();return}
  if(Q.st==='COMPLETED')return;
+ if(mainOn()){if(SQC.on)sqCompOff();return} // 메인 EP 중엔 서브퀘 #01 대기 (끝나면 이어짐)
  if(Q.arw&&!epCur()&&!CUT.arrow)CUT.arrow=Q.arw;
  if(Q.st==='AVAILABLE'){if(vil&&S.day>Q.d0&&!epCur())sqRun(sq1Start);return}
  if(Q.st==='STARTED'){if(vil)sqRun(sq1Start);return}
@@ -6543,7 +6544,13 @@ function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fan
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
 const sqBgm=v=>{window.__bgmForce=v};
 const sqVil=()=>SCREEN==='village'&&!modalOpen()&&!$('#wmenu')&&!$('#petacq')&&!$('#sqdone');
-const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!(S.ep2&&S.ep2.obj&&!S.ep2.done)&&!(S.ep3&&S.ep3.obj&&!S.ep3.done);
+/* 진행 조건 (역할을 섞지 말 것)
+   sqFreeB() : 컷신·대화가 안 돌고 있음. 메인 EP.02~ 진행 확인과 마을 NPC 배치는 이것만 본다
+   mainOn()  : 메인 EP가 진행 중. 새 메인 에피소드를 만들면 MAINEPS에 이름만 추가
+   sqFree()  : 서브퀘스트를 시작·진행해도 됨. 서브퀘 코드에서만 쓴다 (메인 EP·NPC 배치에는 쓰지 말 것) */
+const MAINEPS=['ep1','ep2','ep3'];
+const mainOn=()=>MAINEPS.some(k=>S[k]&&!S[k].done);
+const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!mainOn();
 /* 퀘스트 아이템 (가방 · 퀘스트 탭에 표시, 판매·분해·사용 불가) */
 const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=1'}};
 queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;const q=S.qitems||{},ks=Object.keys(q).filter(k=>q[k]>0&&QITEM[k]);if(!ks.length)return;const c=$('#modal .cards');if(!c)return;const p=c.querySelector('p.dim');if(p&&/받은 의뢰가 없어요/.test(p.textContent))p.remove();c.insertAdjacentHTML('afterbegin',ks.map(k=>`<div class="mc"><img src="${QITEM[k].img}" alt="" style="width:48px;height:48px;object-fit:contain"><b>${QITEM[k].n}</b> <span class="tag">×${q[k]}</span><small>${QITEM[k].d}</small><small class="dim">퀘스트 아이템 · 거래 불가</small></div>`).join(''))}});
@@ -6788,7 +6795,7 @@ async function sq2Start(){const Q=sq2();if(!Q||Q.st!=='AVAILABLE')return;epClear
  sqSet('SQ_002',{st:'TRAVEL_MINE'});delete CUT.acts.doc;cutEnd();sqfOn([['docF','doc']]);
  await sqCard('SUB QUEST #02','새 완드가 가지고싶어요.','신규 목표: 의사맨과 함께 광산으로 이동하기');sq2Obj()}
 /* 지하철 타고 광산으로 */
-queueMicrotask(()=>{const _m=ACT.tomine;ACT.tomine=()=>{const Q=sq2();if(Q&&Q.st==='TRAVEL_MINE'){closeModal();return sqRun(sq2Ride)}return _m()}});
+queueMicrotask(()=>{const _m=ACT.tomine;ACT.tomine=()=>{const Q=sq2();if(Q&&Q.st==='TRAVEL_MINE'&&!mainOn()){closeModal();return sqRun(sq2Ride)}return _m()}});
 async function sq2Ride(){cutStart();sqfOff();await cutCG('assets/ep0/cg_subway.jpg?v=1');try{SFX.play('ep0train')}catch(e){}
  await epSay(ME('근데 광산까지 지하철이 다녀요?'),DO('ㅇㅇ 수도권임.'),ME('광산이요?'),DO('서울 살면서 그런 것도 모름?'),ME('…….'),IN('내가 알던 서울은 이런 곳이 아니었는데….'));
  try{SFX.play('ep0tick');SFX.play('event')}catch(e){}await wait(700);await cutFade(1,500);await cutCGHide(10);t2Enter('mine');await wait(200);
@@ -6939,9 +6946,9 @@ async function sq4Start(){const Q=sq4();epClear();cutStart();if(T2.pan!=='cvs')a
 
 /* =============== NPC 대화 =============== */
 {const _i=t2Inner;t2Inner=o=>{
- if(o&&o.id==='sqdoc'){const Q=sq2();if(Q&&Q.st==='AVAILABLE'){sqRun(sq2Start);return true}if(Q&&Q.st==='GIVE_WAND'){sqRun(sq2Give);return true}if(Q&&Q.st==='COMPLETED'&&Math.random()<.6){dlgShow([DO(pick(SQ2AFTER))]);return true}dlgShow([DO(pick(['님아 뭐 함?','오늘도 치료 열심히 할 거임.','님아 다치면 말하셈. 의사임.']))]);return true}
+ if(o&&o.id==='sqdoc'){const Q=sq2(),ok=!mainOn();if(ok&&Q&&Q.st==='AVAILABLE'){sqRun(sq2Start);return true}if(ok&&Q&&Q.st==='GIVE_WAND'){sqRun(sq2Give);return true}if(Q&&Q.st==='COMPLETED'&&Math.random()<.6){dlgShow([DO(pick(SQ2AFTER))]);return true}dlgShow([DO(pick(['님아 뭐 함?','오늘도 치료 열심히 할 거임.','님아 다치면 말하셈. 의사임.']))]);return true}
  if(o&&o.id==='sqrook'){dlgShow([SRK(pick(['님아 그때 구해줘서 고마웠음.','요즘 지하철 탈 때 방향 세 번 확인함.','나 이제 케이크 안 먹음.','마카롱만 보면 심장이 빨리 뜀.','님아 출근보다 던전이 나은 것 같음.','퇴사하고 싶음. 입사 2일 차임.']),2)]);return true}
- if(o&&o.id==='gmaster'&&!doyaOut()){const Q=sq3();if(Q&&(Q.st==='REPORT_MASTER'||Q.st==='ESCORT'&&Q.ride)){sqRun(sq3Report);return true}if(Q&&['DUNGEON_TELEPORT','SEARCHING'].includes(Q.st)){sqRun(async()=>{epClear();cutStart();await sq3Teleport(false)});return true}}
+ if(o&&o.id==='gmaster'&&!doyaOut()&&!mainOn()){const Q=sq3();if(Q&&(Q.st==='REPORT_MASTER'||Q.st==='ESCORT'&&Q.ride)){sqRun(sq3Report);return true}if(Q&&['DUNGEON_TELEPORT','SEARCHING'].includes(Q.st)){sqRun(async()=>{epClear();cutStart();await sq3Teleport(false)});return true}}
  if(o&&o.id==='cvcounter'){const Q=sq4();if(Q&&Q.st==='COMPLETED'&&Math.random()<.35){dlgShow([SCLK(pick(SQ4AFTER))]).then(()=>openCvs());return true}}
  return _i(o)}}
 
@@ -6953,9 +6960,8 @@ function sqPoll3(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(S.cafeLegacy==null){S.cafeLegacy=(S.cafeClear>0&&!S.sq.SQ_003)?1:0;save()}
  /* 던전 안: 구조 이벤트 대기 */
  if(SCREEN==='dungeon'&&D&&D._sq3pend&&!modalOpen()&&!SQ.busy&&!CUT.on)return sqRun(sq3Rescue);
- /* NPC 배치 — 메인 에피소드 진행 중에도 서 있어야 해요 (EP.03에서 신입을 찾아가야 함). 새 서브퀘를 주는 의사맨만 메인 중엔 숨김 */
- if(sqFreeB()){const Q2=S.sq.SQ_002,docHere=Q2&&(Q2.st==='AVAILABLE'&&sqFree()||Q2.st==='COMPLETED')&&!SQC.on;if(pan==='camp'&&docHere){if(!CUT.acts.docN){const q=cutSnap(T2P.camp,.66,.45);cutAct('docN','doc',q[0],q[1],'idle')}CUT.acts.docN.mark=Q2.st==='AVAILABLE'?1:0}else if(CUT.acts.docN&&(!docHere||pan!=='camp'))delete CUT.acts.docN;
-  if(pan==='ghq2'&&S.rookieNPC){if(!CUT.acts.rookN){const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rookN','rookie',q[0],q[1],'doc',{ms:420})}}else if(CUT.acts.rookN&&pan!=='ghq2')delete CUT.acts.rookN}
+ /* 메인 EP 중엔 서브퀘 전체 대기: 동행도 잠시 빠졌다가 메인이 끝나면 다시 붙어요 */
+ if(mainOn()){if(sqFreeB()&&SQF.ids.length)sqfOff();return}
  if(!sqFree())return;const vil=sqVil();
  /* #02 */
  {let Q=S.sq.SQ_002;
@@ -6984,6 +6990,14 @@ function sqPoll3(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  {const Q=S.sq.SQ_004;if(Q&&['AVAILABLE','STARTED','STRANGE_TOWN','LEGEND_DIALOGUE','FLASHBACK','MONOLOGUE'].includes(Q.st)&&pan==='cvs'&&vil)return sqRun(sq4Start)}
  }catch(e){console.error('sqPoll3',e)}}
 setInterval(sqPoll3,600);
+/* 마을 NPC 배치 — 서브퀘 진행과 분리: 메인 EP 중에도 항상 서 있어요. 메인 중엔 의사맨의 새 서브퀘 「!」만 숨김 */
+function sqNpcs(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'||!sqFreeB())return;const pan=SCREEN==='village'?T2.pan:null,Q2=S.sq&&S.sq.SQ_002;
+ const put=(id,k,on,x,y,anim,o)=>{if(!on){delete CUT.acts[id];return}if(!CUT.acts[id]||CUT.acts[id].pan!==pan){const q=cutSnap(T2P[pan],x,y);cutAct(id,k,q[0],q[1],anim,o)}};
+ const doc=pan==='camp'&&Q2&&['AVAILABLE','COMPLETED'].includes(Q2.st)&&!SQC.on;
+ put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=Q2.st==='AVAILABLE'&&!mainOn()?1:0;
+ put('rookN','rookie',pan==='ghq2'&&S.rookieNPC,.30,.64,'doc',{ms:420});
+ }catch(e){console.error('sqNpcs',e)}}
+setInterval(sqNpcs,600);
 
 /* ===================== 메인 EP.02 「동료임.」 + 연세탈모의원 던전 ===================== */
 const CLING={"1":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000001100000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000111111000000000000000000000","000000000000000000001111111100000000000000000000","000000000000000000001111111100000000000000000000","000001000000000111011111111110110001000100000000","000111100000001111111111111111110111111111111100","001111111111111110100000000001011111111111111100","000000000111111110000000000000011111111000000000","000000000011110000000000000000011011110000000000","000000000011100000000000000000010001110000000000","000000000011110000000000000000000001110000000000","000000000111110000000000000000000011111000000000","000000000111111100000000000000000011111000000000","000000011111111110000000000000001011111110000000","000000111111111110000000000000111111111110000000","001111001000000111111101101111111000000100111100","000000001000001111111111111111111100000100000000","000000001100000111111101111111111000001100000000","000000001000000111111111111111111000000100000000","000000001000011111111111111111111110001100000000","000000001000000111111111111111111000000100000000","000000011000000110111111111110011000000110000000","001011111111111100011111111110011111111111110100","001111001111111100001111111100001111111100111100","000000001111111000001111111100000111111100000000","000000000000000000001111111100000000000000000000","000000000000000000001111111100000000000000000000","000000000000000000000011110000000000000000000000"],"st":[24,29],"ex":[24,3]},"2":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000111111000000000000000000000","000000000000000000001111111100000000000000000000","000111111111111111111111111111111111111111111000","000111111111111111111111111111111111111111111000","000111111111111111111111111111111111111111111000","000000000000111101100000000001101111000000000000","000000000000011100000000000000001110000000000000","000000000000111100000000000000001111000000000000","000000000000111100000000000000001111000000000000","000000000001111110000000000000011111100000000000","000000000001111100000000000000001111100000000000","000000000000111100000000000000001111000000000000","000000000000111100000001100000001111000000000000","000000000000011100000011110000001110000000000000","000000000000111111111111111111111111000000000000","000000000001111111111111111111111111100000000000","000000000001111111101000000101111111100000000000","000000000000111100000000000000001111000000000000","000000000000111100000000000000001111000000000000","000000000000111100000111111000001111000000000000","000000000000111100000111111000001111000000000000","000000000000111111011111111110111111000000000000","000000000001111111111111111111111111100000000000","000000000001111111111111111111111111100000000000","000000000000011100001111111100001110000000000000","000000000000000000001111111100000000000000000000","000000000000000000000011110000000000000000000000"],"st":[24,29],"ex":[24,3]},"3":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000001100000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000111111000000000000000000000","000000000000000000001111111100000000000000000000","000000000000000000001111111100000000000000000000","000001000000000111011111111110110001000100000000","000111100000001111111111111111110111111111111100","001111111111111110100000000001011111111111111100","000000000111111110000000000000011111111000000000","000000000011110000000000000000011011110000000000","000000000011100000000000000000010001110000000000","000000000011110000000000000000000001110000000000","000000000111110000000000000000000011111000000000","000000000111111100000000000000000011111000000000","000000011111111110000000000000001011111110000000","000000111111111110000000000000111111111110000000","001111001000000111111101101111111000000100111100","000000001000001111111111111111111100000100000000","000000001100000111111101111111111000001100000000","000000001000000111111111111111111000000100000000","000000001000011111111111111111111110001100000000","000000001000000111111111111111111000000100000000","000000011000000110111111111110011000000110000000","001011111111111100011111111110011111111111110100","001111001111111100001111111100001111111100111100","000000001111111000001111111100000111111100000000","000000000000000000001111111100000000000000000000","000000000000000000001111111100000000000000000000","000000000000000000000011110000000000000000000000"],"st":[24,29],"ex":[24,3]},"4":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000111111000000000000000000000","000000000000000000001111111100000000000000000000","000111111111111111111111111111111111111111111000","000111111111111111111111111111111111111111111000","000111111111111111111111111111111111111111111000","000000000000111101100000000001101111000000000000","000000000000011100000000000000001110000000000000","000000000000111100000000000000001111000000000000","000000000000111100000000000000001111000000000000","000000000001111110000000000000011111100000000000","000000000001111100000000000000001111100000000000","000000000000111100000000000000001111000000000000","000000000000111100000001100000001111000000000000","000000000000011100000011110000001110000000000000","000000000000111111111111111111111111000000000000","000000000001111111111111111111111111100000000000","000000000001111111101000000101111111100000000000","000000000000111100000000000000001111000000000000","000000000000111100000000000000001111000000000000","000000000000111100000111111000001111000000000000","000000000000111100000111111000001111000000000000","000000000000111111011111111110111111000000000000","000000000001111111111111111111111111100000000000","000000000001111111111111111111111111100000000000","000000000000011100001111111100001110000000000000","000000000000000000001111111100000000000000000000","000000000000000000000011110000000000000000000000"],"st":[24,29],"ex":[24,3]},"5":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000001100000000000000000000000","000000000000000000000001100000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","011111101111111111110011110011111111111110001110","000000000000000000010011110010000000000110000000","000000000110001110010111111010011110111010000000","000000000101000110011111111110001000001010000000","011111110001000000011111111110000000001000000000","000000000001111000111111111111100111101011110000","000000000000001000111111111111100100000011110000","000000000000000000111111111111100000000011000110","010000011100100000111111111111000000000110000110","000000001101100011111111111111110010101110000000","000000001100001111111111111111111110000110000000","000000001100000111111111111111111000000110000000","010000011100000111111111111111111000000110000000","011111111100000111111111111111111000001111111100","001110000000100111111111111111111000111010000000","001000000000111111111111111111111111110000000000","001000000000111111111111111111111111100000000000","001000000000111000011111110110001111100000000000","001000000000110000000011110000000011100110000000","000011111111111000000011110010000011111111110000","000011110000000000010011110010000000000011110000","000011100000000000000011110000000000000001110000","000011100000000000000011110000000000000000110000","000000000000000000000011110000000000000000000000","000000000000000000001111111100000000000000000000"],"st":[24,29],"ex":[24,8]}};
@@ -7094,6 +7108,7 @@ const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3P
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};
 function ep3Ready(){return !!(S.ep2&&S.ep2.done&&S.sq&&S.sq.SQ_003&&S.sq.SQ_003.st==='COMPLETED'&&!S.ep3)}
 const ep3=()=>S.ep3;
+const EP3ROOK={ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.35,.715]}; // 2층 화살표는 신입 바로 오른쪽 (신입을 가리지 않게)
 function ep3Obj(t,arw){const E=S.ep3;if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 /* 던전 잠금: 동화 속 세계(책속세계) · 트럼프카드 궁전(궁성마녀의 성) — 예전에 완주한 세이브는 그대로 열려 있어요 */
 function bookLocked(){return !S.bookLegacy&&!(S.ep3&&S.ep3.bookOpen)}
@@ -7139,10 +7154,10 @@ async function ep3Doya(){const E=S.ep3;epClear();cutStart();await dyMeet();
  await epW('님앙.. 일단 보고는 완료함..');await epSay(IN('이렇게 끝내도 되는 거 맞아?'));await cutCGHide(400);
  E.st='05';E.reported=1;save();sqBgm(undefined);
  await epSay(IN('아무리 생각해도 그냥 넘어갈 일은 아닌 것 같은데.'),IN('길드 전체가 유죄라잖아.'),IN('마스터님은 세금 말고는 관심도 없어 보이고…….'));cutEmo('me','sigh',1400);await epSay(IN('누구하고 좀 의논해 봐야겠다.'));
- E.st='06';cutEnd();ep3Obj('길드 2층 신입사원 대머리와 대화하기',{ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.30,.70]})}
+ E.st='06';cutEnd();ep3Obj('길드 2층 신입사원 대머리와 대화하기',EP3ROOK)}
 /* SCENE 06~08 */
 async function ep3Rookie(){const E=S.ep3;epClear();cutStart();sqBgm('ep0calm');
- const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rk','rookie',q[0],q[1],'idle');cutFace('me',3);
+ const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rk','rookie',q[0],q[1],'idle');await cutWalk('me',q[0]+.065,q[1],{spd:.2});cutFace('me',3);
  await epSay(SRK('님앙!! 안녕하심!!',2),SRK('무슨일임?',1),ME('혹시 정상화라는 말 들어본 적 있어요?'),ME('아까 처음 보는 사람이 찾아와서는 우리 길드가 신에게 버림받은 종족을 보호하고 있어서 유죄라고 하던데요.'),ME('마스터님한테 보고했더니 그냥 버리시더라고요.'),ME('대체 무슨 이야기인지 아는 거 있어요?'));
  sqBgm('');cutEmo('rk','ex',900);await wait(900);cutEmo('rk','sweat',1600);const a=CUT.acts.rk;for(let i=0;i<4;i++){a.flip=i%2;cutFace('rk',i%2?1:3);await wait(330)}cutFace('rk',2);
  await epSay(SRK('님앙.. 그 얘기 어디서 들음?',3),ME('아까 말씀드린 경고장에 그렇게 적혀 있었어요.'),ME('혹시 신에게 버림받은 종족이 뭔지 알아요?'));await wait(1100);
@@ -7214,8 +7229,9 @@ function ep3Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(!CUT.on&&pan){ep3Mark('m3doya','ghq3',.5,.345,E.st==='03');ep3Mark('m3shop','mshop',.5,.40,E.st==='12');if(E.st==='06'&&CUT.acts.rookN)CUT.acts.rookN.mark=1;else if(CUT.acts.rookN)CUT.acts.rookN.mark=0}
  if(!sqFreeB())return;const vil=sqVil();if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(['01','02'].includes(E.st)&&pan==='plaza'&&vil){const g=E.got;delete S.ep3;if(g){S.ep3={st:'03',got:1,mushGone:1,d0:S.day};save();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);return}return}
+ if(E.st==='06'&&E.obj&&(!E.arw||!E.arw.ghq2||E.arw.ghq2[0]!==EP3ROOK.ghq2[0]))ep3Obj(E.obj,EP3ROOK); // 예전 세이브의 화살표 위치 갱신
  if(E.st==='03'&&!E.obj&&pan)ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);
- if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',{ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.30,.70]})}
+ if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',EP3ROOK)}
  if(['07','08'].includes(E.st)&&pan){E.st='09';E.bookOpen=1;ep3Obj('동화 속 세계 방문 및 클리어 (지하철 → 던전 선택)',EP2ARW)}
  if(E.st==='10'&&pan&&vil){if(!E.bookDone){E.st='09';E.prince=0;save();return}return sqRun(ep3Town)}
  if(E.st==='11'&&pan&&vil)return sqRun(ep3Town);

@@ -3,6 +3,7 @@ const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3P
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};
 function ep3Ready(){return !!(S.ep2&&S.ep2.done&&S.sq&&S.sq.SQ_003&&S.sq.SQ_003.st==='COMPLETED'&&!S.ep3)}
 const ep3=()=>S.ep3;
+const EP3ROOK={ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.35,.715]}; // 2층 화살표는 신입 바로 오른쪽 (신입을 가리지 않게)
 function ep3Obj(t,arw){const E=S.ep3;if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 /* 던전 잠금: 동화 속 세계(책속세계) · 트럼프카드 궁전(궁성마녀의 성) — 예전에 완주한 세이브는 그대로 열려 있어요 */
 function bookLocked(){return !S.bookLegacy&&!(S.ep3&&S.ep3.bookOpen)}
@@ -48,10 +49,10 @@ async function ep3Doya(){const E=S.ep3;epClear();cutStart();await dyMeet();
  await epW('님앙.. 일단 보고는 완료함..');await epSay(IN('이렇게 끝내도 되는 거 맞아?'));await cutCGHide(400);
  E.st='05';E.reported=1;save();sqBgm(undefined);
  await epSay(IN('아무리 생각해도 그냥 넘어갈 일은 아닌 것 같은데.'),IN('길드 전체가 유죄라잖아.'),IN('마스터님은 세금 말고는 관심도 없어 보이고…….'));cutEmo('me','sigh',1400);await epSay(IN('누구하고 좀 의논해 봐야겠다.'));
- E.st='06';cutEnd();ep3Obj('길드 2층 신입사원 대머리와 대화하기',{ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.30,.70]})}
+ E.st='06';cutEnd();ep3Obj('길드 2층 신입사원 대머리와 대화하기',EP3ROOK)}
 /* SCENE 06~08 */
 async function ep3Rookie(){const E=S.ep3;epClear();cutStart();sqBgm('ep0calm');
- const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rk','rookie',q[0],q[1],'idle');cutFace('me',3);
+ const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rk','rookie',q[0],q[1],'idle');await cutWalk('me',q[0]+.065,q[1],{spd:.2});cutFace('me',3);
  await epSay(SRK('님앙!! 안녕하심!!',2),SRK('무슨일임?',1),ME('혹시 정상화라는 말 들어본 적 있어요?'),ME('아까 처음 보는 사람이 찾아와서는 우리 길드가 신에게 버림받은 종족을 보호하고 있어서 유죄라고 하던데요.'),ME('마스터님한테 보고했더니 그냥 버리시더라고요.'),ME('대체 무슨 이야기인지 아는 거 있어요?'));
  sqBgm('');cutEmo('rk','ex',900);await wait(900);cutEmo('rk','sweat',1600);const a=CUT.acts.rk;for(let i=0;i<4;i++){a.flip=i%2;cutFace('rk',i%2?1:3);await wait(330)}cutFace('rk',2);
  await epSay(SRK('님앙.. 그 얘기 어디서 들음?',3),ME('아까 말씀드린 경고장에 그렇게 적혀 있었어요.'),ME('혹시 신에게 버림받은 종족이 뭔지 알아요?'));await wait(1100);
@@ -123,8 +124,9 @@ function ep3Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(!CUT.on&&pan){ep3Mark('m3doya','ghq3',.5,.345,E.st==='03');ep3Mark('m3shop','mshop',.5,.40,E.st==='12');if(E.st==='06'&&CUT.acts.rookN)CUT.acts.rookN.mark=1;else if(CUT.acts.rookN)CUT.acts.rookN.mark=0}
  if(!sqFreeB())return;const vil=sqVil();if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(['01','02'].includes(E.st)&&pan==='plaza'&&vil){const g=E.got;delete S.ep3;if(g){S.ep3={st:'03',got:1,mushGone:1,d0:S.day};save();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);return}return}
+ if(E.st==='06'&&E.obj&&(!E.arw||!E.arw.ghq2||E.arw.ghq2[0]!==EP3ROOK.ghq2[0]))ep3Obj(E.obj,EP3ROOK); // 예전 세이브의 화살표 위치 갱신
  if(E.st==='03'&&!E.obj&&pan)ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);
- if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',{ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.30,.70]})}
+ if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',EP3ROOK)}
  if(['07','08'].includes(E.st)&&pan){E.st='09';E.bookOpen=1;ep3Obj('동화 속 세계 방문 및 클리어 (지하철 → 던전 선택)',EP2ARW)}
  if(E.st==='10'&&pan&&vil){if(!E.bookDone){E.st='09';E.prince=0;save();return}return sqRun(ep3Town)}
  if(E.st==='11'&&pan&&vil)return sqRun(ep3Town);

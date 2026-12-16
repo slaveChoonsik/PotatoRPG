@@ -114,13 +114,14 @@ function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();retur
  document.body.appendChild(d)}
 queueMicrotask(()=>{const _w=ACT.ep0w;ACT.ep0w=()=>{if(S.ep0&&!S.ep0.done)return _w();if(CUT.on)return;wmenuOpen()}});
 /* 마스터실에서 도야에게 말 걸기 */
-{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){const Q=S.sq&&S.sq.SQ_001;if(Q&&(Q.st==='VISIT_MASTER'||Q.st==='MASTER_DIALOGUE')&&!Q.granted){sqRun(sq1Master);return true}}return _i(o)}}
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){const Q=!mainOn()&&S.sq&&S.sq.SQ_001;if(Q&&(Q.st==='VISIT_MASTER'||Q.st==='MASTER_DIALOGUE')&&!Q.granted){sqRun(sq1Master);return true}}return _i(o)}}
 /* 발동·이어하기 */
 function sqPoll(){try{if(typeof S==='undefined'||!S||SQ.busy||CUT.on||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
  if(!(S.ep1&&S.ep1.done))return;if(S.ep1.endDay==null){S.ep1.endDay=S.day;save()}
  S.sq=S.sq||{};let Q=S.sq.SQ_001;if(Q&&Q.granted&&Q.st!=='COMPLETED'&&S.pets&&S.pets.includes('mong')&&!S.pets.includes('mong1')){S.pets.push('mong1');if(S.petOn==='mong')S.petOn='mong1';save()}const vil=SCREEN==='village'&&!modalOpen()&&!$('#wmenu');
  if(!Q){S.sq.SQ_001={st:'AVAILABLE',d0:S.ep1.endDay};save();return}
  if(Q.st==='COMPLETED')return;
+ if(mainOn()){if(SQC.on)sqCompOff();return} // 메인 EP 중엔 서브퀘 #01 대기 (끝나면 이어짐)
  if(Q.arw&&!epCur()&&!CUT.arrow)CUT.arrow=Q.arw;
  if(Q.st==='AVAILABLE'){if(vil&&S.day>Q.d0&&!epCur())sqRun(sq1Start);return}
  if(Q.st==='STARTED'){if(vil)sqRun(sq1Start);return}
@@ -178,7 +179,13 @@ function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fan
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
 const sqBgm=v=>{window.__bgmForce=v};
 const sqVil=()=>SCREEN==='village'&&!modalOpen()&&!$('#wmenu')&&!$('#petacq')&&!$('#sqdone');
-const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!(S.ep2&&S.ep2.obj&&!S.ep2.done)&&!(S.ep3&&S.ep3.obj&&!S.ep3.done);
+/* 진행 조건 (역할을 섞지 말 것)
+   sqFreeB() : 컷신·대화가 안 돌고 있음. 메인 EP.02~ 진행 확인과 마을 NPC 배치는 이것만 본다
+   mainOn()  : 메인 EP가 진행 중. 새 메인 에피소드를 만들면 MAINEPS에 이름만 추가
+   sqFree()  : 서브퀘스트를 시작·진행해도 됨. 서브퀘 코드에서만 쓴다 (메인 EP·NPC 배치에는 쓰지 말 것) */
+const MAINEPS=['ep1','ep2','ep3'];
+const mainOn=()=>MAINEPS.some(k=>S[k]&&!S[k].done);
+const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!mainOn();
 /* 퀘스트 아이템 (가방 · 퀘스트 탭에 표시, 판매·분해·사용 불가) */
 const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=1'}};
 queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;const q=S.qitems||{},ks=Object.keys(q).filter(k=>q[k]>0&&QITEM[k]);if(!ks.length)return;const c=$('#modal .cards');if(!c)return;const p=c.querySelector('p.dim');if(p&&/받은 의뢰가 없어요/.test(p.textContent))p.remove();c.insertAdjacentHTML('afterbegin',ks.map(k=>`<div class="mc"><img src="${QITEM[k].img}" alt="" style="width:48px;height:48px;object-fit:contain"><b>${QITEM[k].n}</b> <span class="tag">×${q[k]}</span><small>${QITEM[k].d}</small><small class="dim">퀘스트 아이템 · 거래 불가</small></div>`).join(''))}});
