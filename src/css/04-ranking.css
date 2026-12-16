@@ -1,0 +1,23 @@
+/* 전투력 랭킹 */
+.rankb{position:absolute;right:64px;top:10px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:2.5px solid #e0b060;background:radial-gradient(circle at 50% 35%,#7a3a94,#3a1650 75%);box-shadow:inset 0 0 0 2px #2a0f3c,0 2px 4px #0008;display:grid;place-items:center;line-height:0;zoom:var(--tz,1);cursor:pointer}
+.rankb svg{width:28px;height:28px;display:block}.rankb:hover{filter:brightness(1.15)}
+@media(max-aspect-ratio:5/4){.rankb{right:10px;top:calc(96px/var(--tz,1))}}
+/* 좁은 화면에서 춘식이워치가 랭킹 창을 가리지 않게 */
+body:has(.rkmod) .ep0w{visibility:hidden}
+body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
+.modal.rkmod{width:min(680px,100%)}
+.rkmod .rknote{margin:0;font-size:13px;line-height:1.5}
+.rkme{display:flex;align-items:center;gap:12px;background:#4a2560;border:1px solid #e0b060;border-radius:12px;padding:10px 14px}
+.rkw{display:grid;gap:1px;min-width:0}.rkw small{font-size:12px;opacity:.8}.rkw b{overflow-wrap:anywhere;line-height:1.3}.rkw i{font-style:normal;font-size:11px;background:#ffd77a;color:#3a1650;border-radius:99px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.rkw.r{margin-left:auto;text-align:right}
+.rkme .rkw b{font-size:20px;color:#ffe3a0;white-space:nowrap}
+.rkf{display:flex;gap:4px;flex:none}.rkm{width:36px;height:36px;border:2px solid #888;border-radius:8px;overflow:hidden;background:#1c1418;display:block}.rkm img{width:100%;height:100%;object-fit:contain;display:block}
+.rkl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rkr{display:grid;grid-template-columns:38px minmax(0,1fr) auto 74px;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 8px}
+.rkn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums;font-size:15px}
+.t1 .rkn{background:#f0c04a;color:#3a2400}.t2 .rkn{background:#cfd6e0;color:#262c36}.t3 .rkn{background:#cf8f5a;color:#311a08}
+.rkp{font-variant-numeric:tabular-nums;text-align:right;color:#ffe3a0;white-space:nowrap}
+.rkr.me{border-color:#e0b060;background:#4a2560}
+.rkmsg{text-align:center;padding:28px 12px;display:grid;gap:12px;justify-items:center}.rkmsg p{margin:0}
+.rknick{background:var(--p2);border:1px solid #e0b060;border-radius:10px;padding:12px;display:grid;gap:8px;margin-bottom:10px;font-size:14px}.rknick input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#1c1418;color:#fff}.rknick small:empty{display:none}.rknick small{color:#ffb0a0}
+@media(max-width:520px){.rkr{grid-template-columns:34px minmax(0,1fr) auto;row-gap:5px}.rkr .rkf{grid-column:2/4;grid-row:2}.rkr .rkn{grid-row:1/3}.rkme{flex-wrap:wrap;gap:8px 12px}.rkme .rkf{order:3;flex-basis:100%}}
