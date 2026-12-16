@@ -736,7 +736,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 .gearb.gimg{background:none!important;padding:0!important;border:0}
 .gearb.gimg img{width:46px;height:46px;display:block;filter:drop-shadow(0 2px 3px #0008)}
 .gearb.gimg:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
-#ptov .ptslot{touch-action:none}#ptov .ptslot img{-webkit-user-drag:none;user-select:none}#ptov .ptno{position:absolute;left:4px;top:2px;font:900 14px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;z-index:3}#ptov .ptover{outline:3px solid #ffd76a;outline-offset:-3px}
+#ptov .ptslot,#ptov .ptc{touch-action:none}#ptov .ptc img{-webkit-user-drag:none}#ptov .ptdrop{position:absolute;pointer-events:none}#ptov .ptslot img{-webkit-user-drag:none;user-select:none}#ptov .ptno{position:absolute;left:4px;top:2px;font:900 14px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;z-index:3}#ptov .ptover{outline:3px solid #ffd76a;outline-offset:-3px}
 #rwtip{position:fixed;z-index:99990;max-width:280px;background:#2a1d14f2;border:2px solid #d9b26a;border-radius:10px;padding:8px 12px;color:#fff3dc;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 6px 16px #0008}#rwtip b{display:block;color:#ffd77a;margin-bottom:2px}
 .petc .petbf{display:block;font-style:normal;font-size:11px;color:#ffd77a;font-weight:700}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
@@ -2146,14 +2146,15 @@ function dleadPos(){const el=document.querySelector('.dlead');const o=S.opt&&S.o
  addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.dgrip')){S.opt=S.opt||{};delete S.opt.dl;save();render()}},true)}
 function openParty(){PT.off=0;PT.sel=S.party[0]||null;ptR()}
 function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
- document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#ptov .ptslot');if(!b)return;e.preventDefault();D0={i:+b.dataset.slot,x:e.clientX,y:e.clientY,b,mv:false,gh:null}},true);
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#ptov .ptslot,#ptov .ptc');if(!b||e.target.closest('.ptheart'))return;e.preventDefault();D0={i:b.dataset.slot!=null?+b.dataset.slot:-1,id:b.dataset.v,x:e.clientX,y:e.clientY,b,mv:false,gh:null}},true);
  document.addEventListener('pointermove',e=>{if(!D0)return;const dx=e.clientX-D0.x,dy=e.clientY-D0.y;if(!D0.mv&&Math.hypot(dx,dy)<8)return;
   if(!D0.mv){D0.mv=true;const r=D0.b.getBoundingClientRect();D0.gh=D0.b.cloneNode(true);Object.assign(D0.gh.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',zIndex:99999,pointerEvents:'none',opacity:.85,transform:'scale(1.08)'});document.body.appendChild(D0.gh);D0.b.style.opacity=.3;D0.r=r}
   D0.gh.style.left=(D0.r.left+dx)+'px';D0.gh.style.top=(D0.r.top+dy)+'px';
   document.querySelectorAll('#ptov .ptslot,#ptov .ptdrop').forEach(z=>z.classList.toggle('ptover',(()=>{const q=z.getBoundingClientRect();return e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom})()))},true);
  document.addEventListener('pointerup',e=>{if(!D0)return;const d=D0;D0=null;if(!d.mv)return;e.preventDefault();e.stopPropagation();d.gh.remove();d.b.style.opacity='';
   let to=-1;document.querySelectorAll('#ptov [data-slot]').forEach(z=>{const q=z.getBoundingClientRect();if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)to=+z.dataset.slot});
-  if(to>=0&&to!==d.i){const P=S.party.slice();while(P.length<4)P.push(null);const t=P[to];P[to]=P[d.i];P[d.i]=t;S.party=P.filter(Boolean);save&&save();try{SFX.play('click')}catch(_){}}
+  if(to>=0&&d.i<0){const m=byId(d.id);if(m&&canSortie(m)){const P=S.party.slice();while(P.length<4)P.push(null);const old=P.indexOf(m.id);if(old>=0){P[old]=P[to];P[to]=m.id}else P[to]=m.id;S.party=P.filter(Boolean);save();try{SFX.play('click')}catch(_){}}else toast('부상이 심해 출전할 수 없어요')}
+  else if(to>=0&&to!==d.i){const P=S.party.slice();while(P.length<4)P.push(null);const t=P[to];P[to]=P[d.i];P[d.i]=t;S.party=P.filter(Boolean);save&&save();try{SFX.play('click')}catch(_){}}
   window.__ptSup=performance.now();ptR()},true);
  document.addEventListener('click',e=>{if(window.__ptSup&&performance.now()-window.__ptSup<300&&e.target.closest&&e.target.closest('#ptov')){e.stopPropagation();e.preventDefault()}},true)}
 function openParty2(){ptDragInit();if(!byId(PT.sel))PT.sel=S.party[0]||null;ptR()}
@@ -2161,7 +2162,7 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),
  const rows=Math.max(1,Math.ceil(L.length/5));PT.off=Math.max(0,Math.min(PT.off,rows-3));
  const xs=[154,300,445,591,737],ys=[297,433,570];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
   cells+=`<button class="cscell ptc ${PT.sel===m.id?'sel':''} ${pi>=0?'inp':''} ${bad?'bad':''}" style="${X(xs[k%5],ys[Math.floor(k/5)],118,109)}" data-pt="pick" data-v="${m.id}" title="${esc(m.name)} Lv.${m.lv}${pi>=0?' · 파티 '+(pi+1)+'번':''}${bad?' · 부상이 심해 출전 불가':''}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><i class="ptheart ${m.fav?'on':''}" data-pt="fav" data-v="${m.id}" title="즐겨찾기 (공용 숙소 침대에 누워 있어요)">${m.fav?'♥':'♡'}</i><span>${esc(m.name)}</span></button>`}
- const sl=[970,1115,1258,1402].map((x,i)=>{const m=S.roster.find(z=>z.id===S.party[i]);return m?`<button class="ptslot" style="${X(x+10,318,106,104)}" data-pt="out" data-v="${i}" data-slot="${i}" title="${esc(m.name)} — 끌어서 순서 바꾸기 / 누르면 빼기"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><span>${esc(m.name)}</span></button>`:''}).join('');
+ const sl=[970,1115,1258,1402].map((x,i)=>{const m=S.roster.find(z=>z.id===S.party[i]);if(!m)return `<div class="ptdrop" data-slot="${i}" style="${X(x+10,318,106,104)}"></div>`;return m?`<button class="ptslot" style="${X(x+10,318,106,104)}" data-pt="out" data-v="${i}" data-slot="${i}" title="${esc(m.name)} — 끌어서 순서 바꾸기 / 누르면 빼기"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><span>${esc(m.name)}</span></button>`:''}).join('');
  const tr=[[157,196,113,56],[281,196,72,56],[361,196,72,56],[442,196,74,56],[522,196,76,56],[603,196,76,56],[684,196,82,56]],TB=['all','sw','sh','rg','hl','bw','mg'];
  const tabs=TB.map((t,i)=>`<button class="cstab ${PT.tab===t?'on':''}" style="${X(...tr[i])}" data-pt="tab" data-v="${t}" title="${['전체','전사','방어(기사·탱커)','도적','사제·음유시인','궁수','마법사'][i]}"></button>`).join('');
  const m=S.roster.find(z=>z.id===PT.sel),g=m?(GST[m.gr||'N']||2):0,j=m&&JOBS[m.job];
