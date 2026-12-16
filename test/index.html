@@ -385,8 +385,8 @@ body,#cutmono p,#cutsys .cs b,.tutor,.ep0w .ep0o{word-break:keep-all;overflow-wr
 .cscell span{position:absolute;bottom:3%;left:0;right:0;font-size:.95cqw;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden}
 .cscell em{bottom:auto;top:4%}.csat{position:absolute;right:5%;top:4%;font-size:.95cqw;background:#c07a30;border-radius:.4cqw;padding:0 .3cqw}
 .cscell.sel{box-shadow:inset 0 0 0 .2cqw var(--gc),0 0 0 .3cqw #ffd060,0 0 1.2cqw #ffd060!important}
-.csport{display:flex;align-items:center;justify-content:center}.csport img{width:86%;height:86%;object-fit:contain}
-.csstar{background:rgb(250,222,198);display:flex;align-items:center;font-size:2.4cqw;letter-spacing:.1cqw}.csstar .off{color:#d8c0b0}
+.csport{display:flex;align-items:center;justify-content:center}.csport img{width:100%;height:100%;object-fit:cover;clip-path:polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)}
+.csstar{display:flex;align-items:center;font-size:1.95cqw;letter-spacing:0;white-space:nowrap}.csstar .off{color:#d8c0b0}
 .csnm{display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:800;color:#4a2a24;gap:.5cqw}.csnm small{font-size:1cqw;color:#8a6050}
 .csv{display:flex;align-items:center;justify-content:center;font-size:1.6cqw;font-weight:800;color:#4a2420}
 .csgo:disabled{filter:grayscale(1);opacity:.6;background:#0003!important}.csgo:not(:disabled):hover{box-shadow:0 0 1.2cqw #ffd06088!important}
@@ -408,7 +408,7 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .ptslot{border-radius:12%;overflow:hidden;background:#3a1a34!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ptslot img{width:82%;height:70%;object-fit:contain}.ptslot span{font-size:.95cqw;font-weight:800;color:#ffe8f8;white-space:nowrap}
 .ptslot:hover{box-shadow:0 0 0 .25cqw #ff8aa8!important}
-.csstar.pts{background:rgb(253,208,227);flex-direction:column;align-items:flex-start;justify-content:center;gap:.15cqw;font-size:1.6cqw;line-height:1.15}.csstar.pts b{display:block;width:100%;font-size:1.35cqw;color:#5a2a44;margin:0;white-space:nowrap;letter-spacing:0;text-align:left}.csstar.pts b i{font-style:normal}.csstar.pts small{font-size:.75em;color:#9a6a80}.csstar.pts .ystar{white-space:nowrap}
+.csstar.pts{flex-direction:column;align-items:flex-start;justify-content:center;gap:.15cqw;font-size:1.6cqw;line-height:1.15}.csstar.pts b{display:block;width:100%;font-size:1.35cqw;color:#5a2a44;margin:0;white-space:nowrap;letter-spacing:0;text-align:left}.csstar.pts b i{font-style:normal}.csstar.pts small{font-size:.75em;color:#9a6a80}.csstar.pts .ystar{white-space:nowrap}
 .ptv{font-size:1.25cqw;color:#fff;text-shadow:0 1px 2px #3a1030,0 0 4px #3a103088;white-space:nowrap;overflow:hidden;background:#6a3268;border-radius:.6cqw}
 .ptrole{font-size:1.45cqw!important;font-weight:900;white-space:nowrap;justify-content:safe center}
 .pteq{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:.25cqw;padding:.3cqw;box-sizing:border-box;background:rgba(90,42,88,.18);border:.12cqw solid #d8a8c8;border-radius:.7cqw}
@@ -423,7 +423,7 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .hpc img{height:min(52vh,520px);max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #0004)}
 .hpi{display:flex;flex-direction:column;gap:3px;margin-top:6px}.hpi small{color:#9a6a50;font-weight:700}.hpi b{font-size:clamp(20px,2.4vw,28px)}.hpi b i{color:#ffb020;font-style:normal;font-size:.8em}
 .hpi span{font-weight:700;color:#7a4a38}.hpi em{font-style:normal;font-size:13px;color:#6a4a40;line-height:1.4}.ii2 .ii{width:20px;height:20px;vertical-align:middle;margin-right:4px}
-.ptfav{border-radius:30%;font-size:2.2cqw!important;color:#e0508a!important;background:rgb(253,208,227)!important;line-height:1}.ptfav:hover{transform:scale(1.1)}.ptfav.on{text-shadow:0 0 1cqw #ff80b0}
+.ptfav{border-radius:30%;font-size:2.2cqw!important;color:#e0508a!important;background:none!important;line-height:1}.ptfav:hover{transform:scale(1.1)}.ptfav.on{text-shadow:0 0 1cqw #ff80b0}
 .ptheart{position:absolute;right:4%;bottom:20%;font-style:normal;color:#fff;font-size:1.05cqw;line-height:1;padding:.1cqw .22cqw;border-radius:.5cqw;background:#0006;cursor:pointer;z-index:2}.ptheart.on{color:#ff5a9a;background:#fff8}.ptheart:hover{transform:scale(1.2)}
 #ptov .cscell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
 #ptov .cscell img.pxi{object-fit:contain;transform:scale(1.25);transform-origin:50% 40%}
@@ -912,24 +912,24 @@ body.joyt #joyt{display:block}
 #trui .cir img{position:absolute;left:50%;top:4%;height:150%;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(0 0 .6cqw #e0b0ff)}
 #trui .hn{left:15.4%;top:76.5%;text-align:center;white-space:nowrap;text-shadow:0 .15cqw .4cqw #000,0 0 .8cqw #6a2aa0}
 #trui .hn b{display:block;font-size:1.9cqw}#trui .hn small{font-size:1.05cqw;color:#e6d4ff}
-#trui .ar{top:76.5%;width:3.4cqw;height:3.4cqw;border-radius:50%;border:.2cqw solid #e9b866;background:radial-gradient(#6a3a9a,#2a1040);color:#ffe7a8;font-size:1.5cqw;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#trui .ar{top:76.5%;min-width:0;min-height:0;width:3.4cqw;height:3.4cqw;border-radius:50%;border:.2cqw solid #e9b866;background:radial-gradient(#6a3a9a,#2a1040);color:#ffe7a8;font-size:1.5cqw;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #trui .ar:disabled{opacity:.25}
 #trui svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#trui .st{width:7.4%;filter:drop-shadow(0 0 .5cqw #ffd86a88)}#trui .st.e{filter:none}#trui .st.x{opacity:.8;filter:grayscale(1) brightness(.45)}#trui .lk{font-size:1.6cqw!important}
+#trui .st{width:7.4%;filter:drop-shadow(0 0 .5cqw #ffd86a88)}#trui .st.e{filter:none}#trui .st.x{opacity:.8;filter:grayscale(1) brightness(.45)}
 #trui .st.new{animation:trpop .9s ease-out}
 @keyframes trpop{0%{transform:translate(-50%,-50%) scale(2.2);opacity:0}60%{transform:translate(-50%,-50%) scale(.9);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
-#trui .lk{width:1.6cqw;height:1.6cqw;font-size:1.1cqw;text-align:center;line-height:1.6cqw;transform:translate(-50%,40%)}
+#trui .lk{width:3cqw}
 #trui .mid{left:50.2%;top:43.5%;text-align:center;text-shadow:0 0 1cqw #000,0 0 .5cqw #8a4ad0}
 #trui .mid b{display:block;font-size:3.2cqw;color:#ffe7a8;letter-spacing:.05em}#trui .mid small{font-size:1.05cqw;color:#e6d4ff}
-#trui .rw{left:85.6%;width:24.8%;height:auto}
-#trui .rt{left:88.2%;width:17.4%;font-size:.82cqw;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .1cqw .25cqw #000}
+#trui .rd{left:75.36%;width:5.4%;aspect-ratio:1.15;background:radial-gradient(closest-side,#24154eee 55%,#24154e00)}#trui .rk{left:94.6%;width:2.5%;height:auto}
+#trui .rt{left:85.9%;width:14.6%;font-size:.8cqw;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .1cqw .25cqw #000}
 #trui .rt b{display:block;font-size:1cqw;color:#ffe7a8}#trui .rt.dim{color:#a99ac0}#trui .rt.dim b{color:#c8b8e0}#trui .rt.cap{color:#8a7aa0}
 #trui .sn{left:89.6%;top:71.4%;font-size:1.25cqw;white-space:nowrap;text-shadow:0 .1cqw .3cqw #000}#trui .sn b{font-size:1.7cqw;color:#ffe7a8;margin:0 .2cqw}
-#trui .bt{left:50.2%;top:84.6%;width:33%;background:none;border:0;padding:0;cursor:pointer}
-#trui .bt img{width:100%;display:block}#trui .bt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.75cqw;font-weight:900;color:#fff;text-shadow:0 0 .6cqw #a040ff,0 .15cqw .3cqw #000;letter-spacing:.06em}
-#trui .bt:disabled{cursor:default}#trui .bt:disabled span{color:#d0c8dc;text-shadow:0 .1cqw .3cqw #000}
+#trui .bt{min-height:0;left:50.1%;top:86.2%;width:27.2%;height:9.6%;border-radius:99cqw;background:none;border:0;padding:0;cursor:pointer}
+#trui .bt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.75cqw;font-weight:900;color:#fff;text-shadow:0 0 .6cqw #a040ff,0 .15cqw .3cqw #000;letter-spacing:.06em}
+#trui .bt:disabled{cursor:default;opacity:1;filter:none;background:#241148b8}#trui .bt:disabled span{color:#d0c8dc;text-shadow:0 .1cqw .3cqw #000}
 #trui .bt:not(:disabled):hover{filter:brightness(1.15)}
-#trui .cx{left:96.4%;top:6.6%;width:5.6%;background:none;border:0;padding:0;cursor:pointer}#trui .cx img{width:100%;display:block}
+#trui .cx{min-width:0;min-height:0;left:96.4%;top:6.6%;width:5.6%;background:none;border:0;padding:0;cursor:pointer}#trui .cx img{width:100%;display:block}
 #trui .tip{left:50.2%;top:95.5%;font-size:.95cqw;color:#e6d4ff;white-space:nowrap;text-shadow:0 .1cqw .3cqw #000}
 #trfx{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 55%,#5a2a7a 0,#14081e 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:trin .5s ease-out}
 @keyframes trin{from{opacity:0}}
@@ -1955,7 +1955,7 @@ function csList(){const c=ckS();let L=S.roster.slice();const jb=m=>JOBS[m.job]||
  const f={all:()=>1,sw:m=>(bs(m)==='war'||bs(m)==='rog')&&!sh(m),sh,wd:m=>bs(m)==='mag',hl:m=>bs(m)==='hea',bw:m=>bs(m)==='arc',hat:()=>1}[CS.tab];L=L.filter(f);
  const k=CS.tab==='hat'?m=>chefSt(m).pw:m=>(GST[m.gr||'N']||2)*1000+chefSt(m).pw;L.sort((a,b)=>CS.asc?k(a)-k(b):k(b)-k(a));return L}
 function chefSel(slot){CS.slot=slot;CS.off=0;const c=ckS();CS.sel=c.ch[slot]||null;csR()}
-function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),c=ckS(),L=csList();
+function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),c=ckS(),L=csList();
  const rows=Math.max(1,Math.ceil(L.length/5));CS.off=Math.max(0,Math.min(CS.off,rows-3));
  const xs=[133,290,446,601,757],ys=[303,451,599];let cells='';for(let k=0;k<15;k++){const m=L[CS.off*5+k];if(!m)continue;const at=c.ch.indexOf(m.id);
   cells+=`<button class="cscell ${CS.sel===m.id?'sel':''}" style="${X(xs[k%5]+4,ys[Math.floor(k/5)]+4,132,122)};--gc:${GRADE[m.gr||'N'].c}" data-cs="pick" data-v="${m.id}" title="${esc(m.name)}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><em>Lv.${m.lv}</em>${at>=0?`<b class="csat">${at+1}번</b>`:''}<span>${esc(m.name)}</span></button>`}
@@ -2065,7 +2065,7 @@ const CVS=[{id:'ramen',n:'불닭 컵라면',cat:'food',t:'heal',pot:'heal',q:1,g
  {id:'cola',n:'콜라',cat:'drink',t:'heal',pot:'heal',q:1,g:20,gr:'일반',d:'시원한 탄산! 회복 물약 1개로 보관돼요.'}];
 const CV={cat:'food',tab:'all',sel:0,n:1};
 function cvsList(){return CVS.filter(o=>(CV.cat==='all'||o.cat===CV.cat)&&(CV.tab==='all'||o.t===CV.tab))}
-function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
+function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
  let h=`<button class="cvb" style="${X(1535,108,88,82)}" data-cv="close" aria-label="닫기"></button><div class="cvgold" style="${X(1310,142,150,44)}">${numF(S.gold)}</div>`;
  [['food',332],['drink',430],['snack',522],['etc',614],['etc2',706]].forEach(([k,y])=>h+=`<button class="cvcat ${CV.cat===k?'on':''}" style="${X(384,y-42,148,84)}" data-cv="cat" data-v="${k}"></button>`);
  [['all',559,679],['heal',683,798],['buff',806,921],['sp',929,1045]].forEach(([k,a,b])=>h+=`<button class="cvtab ${CV.tab===k?'on':''}" style="${X(a,250,b-a,42)}" data-cv="tab" data-v="${k}"></button>`);
@@ -2221,7 +2221,7 @@ function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
 function openParty2(){ptDragInit();if(!byId(PT.sel))PT.sel=S.party[0]||null;ptR()}
 /* 칸보다 긴 글자는 칸에 맞게 글자 크기를 줄여요 (잘림·줄바꿈 방지) */
 function fitTx(root,sel){const go=()=>root.querySelectorAll(sel).forEach(e=>{e.style.fontSize='';const W=e.clientWidth;if(!W||e.scrollWidth<=W)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>W&&f>6){f-=.5;e.style.setProperty('font-size',f+'px','important')}});go();try{document.fonts.ready.then(go)}catch(e){}}
-function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=ptList();
+function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=ptList();
  const rows=Math.max(1,Math.ceil(L.length/5));PT.off=Math.max(0,Math.min(PT.off,rows-3));
  const xs=[154,300,445,591,737],ys=[297,433,570];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
   cells+=`<button class="cscell ptc ${PT.sel===m.id?'sel':''} ${pi>=0?'inp':''} ${bad?'bad':''}" style="${X(xs[k%5],ys[Math.floor(k/5)],118,109)}" data-pt="pick" data-v="${m.id}" title="${esc(m.name)} Lv.${m.lv}${pi>=0?' · 파티 '+(pi+1)+'번':''}${bad?' · 부상이 심해 출전 불가':''}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><i class="ptheart ${m.fav?'on':''}" data-pt="fav" data-v="${m.id}" title="즐겨찾기 (공용 숙소 침대에 누워 있어요)">${m.fav?'♥':'♡'}</i><span>${esc(m.name)}</span></button>`}
@@ -2290,7 +2290,7 @@ function enOdds(it,I,eu){const en=it.en||0,need=(1+en)*(400+it.lv*80),v=(I.g/nee
 function openForge(){FG.tab=FG.tab||'craft';fgR();clearInterval(openForge.iv);openForge.iv=setInterval(()=>{if(!$('#fgov'))return clearInterval(openForge.iv);fgUpd()},500)}
 function fgUpd(){fgS().forEach((x,i)=>{const t=$('#fgt'+i);if(!x||!t)return;const done=Date.now()>=x.t0+x.dur;if(done&&!t.dataset.d)return fgR();if(!done)t.textContent=fmtT(x.t0+x.dur-Date.now())})}
 const fgIcon=it=>it?(it.sq2?'<img class="fgi" src="assets/sq/newwand.png?v=2" alt="" style="width:100%;height:100%;object-fit:contain">':wIcon(it,'fgi')):'';
-function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'assets/forge/craft.jpg?v=3':'assets/forge/enh.jpg?v=4',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H);
+function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'assets/forge/craft.jpg?v=4':'assets/forge/enh.jpg?v=5',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H);
  const res=[[800,118],[1060,90],[1290,98],[1520,80]].map(([x,w],i)=>`<div class="uival fgv" style="${X(x+(isC?0:6),26,w,32)}">${numF(fgHave('gwie'[i]))}</div>`).join('');
  let h=`<button class="uix" style="${X(1600,80,56,56)}" data-fg="close">✕</button>${res}<button class="fgtab ${isC?'on':''}" style="${X(20,205,245,80)}" data-fg="tab" data-v="craft"></button><button class="fgtab ${isC?'':'on'}" style="${X(20,305,245,78)}" data-fg="tab" data-v="enh"></button>`;
  const inRow=(I,key,eu,ys,xm,xv,xp,w)=>['g','w','i','e'].map((k,i)=>{const y=ys[i];return`<button class="alpm" style="${X(xm,y-25,52,50)}" data-fg="${key}-" data-v="${k}"></button><div class="alv fgin ${k==='e'&&!eu?'off':''}" style="${X(xv,y-20,w,40)}">${numF(I[k])}</div><button class="alpm" style="${X(xp,y-25,52,50)}" data-fg="${key}+" data-v="${k}"></button>`}).join('');
@@ -2328,7 +2328,7 @@ const FM={tool:'seed'};
 function fmNew(){const l=Math.max(1,fl('farm')||1);return{day:S.day,on:0,g:Array(49).fill(0),seed:12+l*3,water:18+l*2,fert:2+l,turn:30+l*3,goal:8+l*2,got:0,sw:0,tick:0}}
 function fmS(){if(!S.fm||S.fm.day!==S.day)S.fm=fmNew();return S.fm}
 function openFarm(){fmS();FM.tool='seed';fmR()}
-function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),f=fmS(),done=f.on===2;
+function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),f=fmS(),done=f.on===2;
  const cnt={pl:f.g.filter(v=>v>0).length,gr:f.g.filter(v=>v>=1&&v<=3).length,rd:f.g.filter(v=>v===4).length};
  const T=(x,y,w,h,t,c='')=>`<div class="fmt ${c}" style="${X(x,y,w,h)}">${String(t).split('<br>').map(z=>`<span>${z}</span>`).join('')}</div>`;
  let h=`<button class="uix" style="${X(1585,150,52,52)}" data-fm="close">✕</button>`;
@@ -2401,7 +2401,7 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 const SM={n:0},SM_T=15000;
 const smS=()=>{S.smelt=S.smelt||{job:null};return S.smelt};
 function openSmelt2(){SM.n=Math.min(SM.n,S.res.iore||0);smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0)return smR();t.textContent=fmtT(l)}},250)}
-function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
+function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
  const ic=(k,n,x,y)=>`<div class="smslot" style="${X(x,y,108,100)}"><i class="smi" style="background-position:${k*100}% 0"></i>${n!=null?`<b>${numF(n)}</b>`:''}</div>`;
  let h=`<button class="uix csx" style="${X(1405,132,58,54)}" data-sm="close"></button>`;
  h+=`<div class="uival smv" style="${X(1170,18,120,34)}">${numF(S.gold)}</div><div class="smlab" style="${X(1418,18,100,34)}">철괴</div><div class="uival smv" style="${X(1530,18,92,34)}">${numF(S.ore||0)}</div>`;
@@ -2430,7 +2430,7 @@ function openSmelt(){const mx=smeltMax(),opt=[1,5,10].filter(n=>n<=mx);
 queueMicrotask(()=>{ACT.smelt=v=>{const n=Math.min(+v,smeltMax());if(n<=0)return;S.res.stone-=n*SMELT.stone;S.res.wood-=n*SMELT.wood;S.ore=(S.ore||0)+n;save();render();try{SFX.play('coin')}catch(e){}openSmelt();toast(`🔥 철괴 ${n}개를 제련했어요!`)}});
 window.__ev=src=>eval(src);
 function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
-let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=[...['plaza','north','south','east','west','rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v=6'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=1','assets/ui/party.jpg?v=1','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt.jpg?v=2','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=3','assets/farm/ui.jpg?v=2','assets/forge/enh.jpg?v=4','assets/mine/ore.png?v=1'];
+let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=[...['plaza','north','south','east','west','rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v=6'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=2','assets/ui/party.jpg?v=2','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt.jpg?v=3','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=4','assets/farm/ui.jpg?v=3','assets/forge/enh.jpg?v=5','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
@@ -3846,8 +3846,8 @@ function trList(){return S.roster.filter(trOK).sort((a,b)=>{const ga=((S.trs||{}
 function trUI(id){const L=trList();document.getElementById('trui')?.remove();if(!L.length){toast('초월할 수 있는 3~5성 영웅이 없어요');return}
  let i=L.findIndex(m=>m.id===+id);if(i<0)i=0;const m=L[i];TRSEL=m.id;const t=m.tr||0,mx=trMax(m),hv=(S.trs||{})[m.uq]||0,q=UNIQ[m.uq]||{};
  const P=TRP.map(([x,y])=>[x,y*9/16]);let ln='';for(let k=0;k<5;k++){const a=P[k],b=P[(k+1)%5];const on=k+1<t||(k===4&&t>=5);if(on)ln+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffd86a" stroke-width=".45" stroke-linecap="round" filter="url(#trg)"/>`}
- let st='';TRP.forEach(([x,y],k)=>{const cls=k<t?(k<2?'st1':'st2'):'st0',c=k>=mx?'x':k>=t?'e':'';st+=`<img class="a st ${c} ${TRNEW&&k===t-1?'new':''}" src="assets/tr/${cls}.png?v=1" style="left:${x}%;top:${y}%" alt="">`+(k>=mx?`<i class="a lk" style="left:${x}%;top:${y}%">🔒</i>`:'')});
- let rw='';for(let k=1;k<=5;k++){const y=23.3+(k-1)*7.95,ok=k<=t,cap=k>mx;rw+=`<img class="a rw" src="assets/tr/${ok?'rowU':'rowL'}.png?v=1" style="top:${y}%;${cap?'opacity:.45;filter:grayscale(.8)':''}" alt=""><div class="a rt ${ok?'':cap?'cap':'dim'}" style="top:${y}%"><b>${TRU[k].n}${cap?' · 태생 한계':''}</b>${TRS[k]}</div>`}
+ let st='';TRP.forEach(([x,y],k)=>{const cls=k<t?(k<2?'st1':'st2'):'st0',c=k>=mx?'x':k>=t?'e':'';st+=`<img class="a st ${c} ${TRNEW&&k===t-1?'new':''}" src="assets/tr/${cls}.png?v=2" style="left:${x}%;top:${y}%" alt="">`+(k>=mx?`<img class="a lk" src="assets/tr/lock.png?v=1" style="left:${x}%;top:${y}%" alt="">`:'')});
+ let rw='';for(let k=1;k<=5;k++){const y=23.86+(k-1)*7.86,ok=k<=t,cap=k>mx;rw+=`${ok?'':`<i class="a rd" style="top:${y}%"></i><img class="a rk" src="assets/tr/lock.png?v=1" style="top:${y}%${cap?';opacity:.45':''}" alt="">`}<div class="a rt ${ok?'':cap?'cap':'dim'}" style="top:${y}%"><b>${TRU[k].n}${cap?' · 태생 한계':''}</b>${TRS[k]}</div>`}
  const can=t<mx&&hv>0,lab=t>=mx?'초월 완료':hv<1?'초월석이 부족해요':'초월하기 · 초월석 1';
  const d=document.createElement('div');d.id='trui';d.innerHTML=`<div class="tb">
  <div class="a ttl">✦ 별 의 초 월 ✦</div>
@@ -3858,8 +3858,8 @@ function trUI(id){const L=trList();document.getElementById('trui')?.remove();if(
  <svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><defs><filter id="trg"><feGaussianBlur stdDeviation=".35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${ln}</svg>
  ${st}<div class="a mid"><b>${t} / ${mx}</b><small>${t>=mx?'모든 별이 빛나요!':'별을 밝혀 힘을 깨워요'}</small></div>
  ${rw}<div class="a sn">초월석<b>${hv}</b>개</div>
- <button class="a bt" data-act="trans" data-v="${m.id}" ${can?'':'disabled'}><img src="assets/tr/${can?'btn':'btnoff'}.png?v=1" alt=""><span>${lab}</span></button>
- <button class="a cx" data-act="truix" aria-label="닫기"><img src="assets/tr/x.png?v=1" alt=""></button>
+ <button class="a bt" data-act="trans" data-v="${m.id}" ${can?'':'disabled'}><span>${lab}</span></button>
+ <button class="a cx" data-act="truix" aria-label="닫기"><img src="assets/tr/x.png?v=2" alt=""></button>
  <div class="a tip">냐옹~ 같은 영웅을 또 만나면 「초월석」이 돼. 태생 ★만큼 별을 밝힐 수 있어!</div></div>`;document.body.append(d);TRNEW=0}
 function openTrans(){trUI(TRSEL)}
 function openTransOld(){const L=S.roster.filter(trOK).sort((a,b)=>((S.trs||{})[b.uq]||0)-((S.trs||{})[a.uq]||0));
@@ -6432,7 +6432,7 @@ function mtaxPoll(){const M=S.mtax;if(!M||!M.on||!mtaxDue()||M.ntf===M.next)retu
 /* 납부 UI (assets/ui/tax.webp 1536x1024) */
 const TXS={sel:2};
 const TXROW=[298,371,443,517,593,670],TXRH=[62,62,64,68,64,75];
-function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 않았어요');mmSync();closeModal();const W=1536,H=1024,st=uiOv('taxov','assets/ui/tax.webp?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),M=S.mtax,due=mtaxDue(),T=MTAX_T[TXS.sel];
+function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 않았어요');mmSync();closeModal();const W=1536,H=1024,st=uiOv('taxov','assets/ui/tax.webp?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),M=S.mtax,due=mtaxDue(),T=MTAX_T[TXS.sel];
  const ms=MTAX_MS(M.ms),prevMs=M.ms?MTAX_MS(M.ms-1):0,pr=Math.max(0,Math.min(1,(M.total-prevMs)/(ms-prevMs))),left=Math.max(0,M.next-S.day);
  let h=`<button class="txx" style="${X(1398,88,92,92)}" data-tx="close" aria-label="닫기"></button>`;
  h+=`<div class="txgold" style="${X(500,749,420,28)}">보유 골드 <b>${S.gold.toLocaleString()}</b></div>`;
@@ -6440,7 +6440,7 @@ function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 
  h+=`<div class="txv" style="${X(1275,304,160,48)}">${M.cnt}회<small>누적 ${M.total.toLocaleString()}G</small></div><div class="txv" style="${X(1275,376,160,48)}">${S.mongs||0}마리</div>`;
  h+=`<div class="txms" style="${X(1052,562,250,50)}">${Math.max(0,ms-M.total).toLocaleString()} 골드 더<small>누적 ${ms.toLocaleString()}G 달성 시 보상 상자</small></div>`;
  h+=`<div class="txbar" style="${X(1004,622,428,30)}"><i style="width:${pr*100}%"></i></div>`;
- h+=`<div class="txnd" style="${X(1128,768,190,60)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차${M.last?` · 지난 납부 ${M.last}일차`:''}</small></div>`;
+ h+=`<div class="txnd" style="${X(1138,768,180,60)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차${M.last?` · 지난 납부 ${M.last}일차`:''}</small></div>`;
  const can=due&&S.gold>=T.g&&!o.tut;
  h+=`<button class="txpay ${can?'':'off'}" style="${X(500,800,425,104)}" data-tx="pay">${o.tut?'':`<small>${due?(S.gold<T.g?'골드가 부족해요':`${T.g.toLocaleString()}골드 납부`):`다음 납부일 ${M.next}일차 (D-${left})`}</small>`}</button>`;
   st.innerHTML=h;st.parentNode.classList.toggle('tut',!!o.tut);
