@@ -15,13 +15,14 @@ rep('<head>','<head>\n<base href="../">')
 rep("let KEY='guild-rpg-v1';","let KEY='guild-rpg-test';")
 m=re.search(r'<script src="config\.js[^"]*"></script>',s);assert m
 s=s[:m.end()]+'\n<script>window.SUPA&&(window.SUPA.enabled=false);window.__TEST=1</script>'+s[m.end():]
-TOOLS=r"""<div id="testbadge" style="position:fixed;left:6px;bottom:6px;z-index:99999;font:bold 12px sans-serif">
+TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge" style="position:fixed;left:6px;bottom:6px;z-index:99999;font:bold 12px sans-serif">
 <button id="tbB" style="background:#d0302a;color:#fff;border:0;border-radius:6px;padding:4px 9px;font:inherit;cursor:pointer;opacity:.9">TEST 서버 ▾</button>
 <div id="tbM" hidden style="margin-bottom:4px;background:#1c1418;border:1px solid #d0302a;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:210px;position:absolute;bottom:28px;left:0;color:#fff">
 <small style="color:#f0b0a0;font-weight:normal">세이브는 본 서버와 분리돼 있고 클라우드 저장은 꺼져 있어요.</small>
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="gold">골드 +10,000</button>
 <button data-t="day">다음 날로 넘기기</button>
+<button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
 <button data-t="reset">테스트 세이브 초기화</button>
 </div></div>
 <script>(function(){const B=document.getElementById('tbB'),M=document.getElementById('tbM');M.querySelectorAll('button').forEach(b=>b.style.cssText='background:#3a2a30;color:#fff;border:1px solid #6a4a50;border-radius:5px;padding:5px;cursor:pointer;font:inherit');
@@ -32,6 +33,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
   if(!confirm(bd+'일차 세이브를 테스트 서버로 복사할까요? (본 서버 세이브는 그대로예요)'))return;localStorage.setItem('guild-rpg-test',JSON.stringify(best));localStorage.removeItem('guild-rpg-test_bak');location.reload()}
  else if(t==='gold'){if(G&&G.S){G.S.gold+=10000;try{__ev('save();render()')}catch(e){}}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
+ else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>"""
 rep('</body>',TOOLS+'\n</body>')
 rep('<title>','<title>[TEST] ')

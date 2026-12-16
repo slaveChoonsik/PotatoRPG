@@ -60,7 +60,7 @@ const EN={
  skel:{n:'해골 병사',hp:70,atk:13,def:6,spd:8,xp:13,gd:[6,10],ov:['sword'],pal:{s:'#e8e4d8',h:'#e8e4d8',c:'#c8c4b8',d:'#98948a',e:'#111',w:'#8a7a5a',g:'#5a4a3a'}},
  orc:{n:'오크 전사',hp:115,atk:16,def:8,spd:7,xp:18,gd:[8,14],ov:['great'],pal:{s:'#5a7a3a',h:'#222',c:'#5a3a2a',d:'#3a2418',w:'#bbb',g:'#6a4a2a',e:'#e33'}},
  dmage:{n:'어둠 술사',hp:60,atk:17,def:3,spd:11,xp:16,gd:[8,12],aoe:.4,ov:['hat','staff'],pal:{s:'#c8b8d8',h:'#2a1838',c:'#3a1f4a',d:'#24122e',w:'#6a4a2a',g:'#c060ff',e:'#f4f'}},
- doya:{n:'도야',src:'assets/g/doya_full.png?v=3'},
+ doya:{n:'도야',src:'assets/g/doya_full.png?v=503'},
  bun:{n:'숲토끼',hp:38,atk:8,def:2,spd:12,xp:8,gd:[3,6],img:'r1'},
  bunA:{n:'성난 토끼',hp:50,atk:11,def:3,spd:11,xp:10,gd:[4,7],img:'r3'},
  bunC:{n:'당근 토끼',hp:62,atk:9,def:5,spd:9,xp:11,gd:[4,8],img:'r4'},

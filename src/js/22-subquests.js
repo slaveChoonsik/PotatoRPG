@@ -283,10 +283,20 @@ async function sq6Run(){const Q=sq6();sqSet('SQ_006',{st:'STARTED'});epClear();c
 const SLB=t=>({n:'왼쪽 대머리',f:SF(0),t}),SRB=t=>({n:'오른쪽 대머리',f:'assets/sq/baldB_f2.png?v=1',t}),SCB=t=>({n:'관중 대머리들',f:SF(3),t}),SAB=t=>({n:'모든 대머리들',f:SF(1),t});
 const sq7=()=>sqQ('SQ_007');
 const SQ7RING=[['c1','baldC',.40,.60],['c2','suit',.50,.585],['c3','baldD',.60,.60],['c4','baldD',.385,.685],['c5','baldC',.615,.685],['c6','suit',.42,.76],['c7','baldB',.50,.775],['c8','suit',.58,.76]];
+/* 추가한 대머리 용병도 전부 참석 (의사맨은 장면 뒤에 따로 등장하므로 제외). 새 대머리를 만들면 여기에 이름만 추가 */
+const SQ7UQ=['dancer','moon','angel','pirate','chunsam','chunbae','minsik','banjjak','doyun','yong','nerio','polly','rose','grok','bitdol','cutie','butler','bear','allr','teddy','pack','crus','sprout','crim','labd','aqua','cheer','lazy','agent','beach','spear','miko','knight3','fairy','assn'];
+/* 용병 걷기 시트(120칸)를 컷신 배우로 쓰기 */
+function uqActor(k){const u=UNIQ[k],w=u&&u.wf;if(!w||!u.ws)return null;const id='uq_'+k;if(!EPA[id]){const S0=u.S||120,r=w.l||w.d,at=w.a||w.d;EPA[id]={im:u.ws,cw:S0,ch:S0,ref:S0*.85,foot:S0*.035,runR:1,F:{idle:w.i||[w.d[0]],stand:w.i||[w.d[0]],back:[(w.u||w.d)[0]],fw:w.d,bw:w.u||w.d,run:r,point:at.slice(0,4),nod:w.i||[w.d[0]]}};WALKERS[id]=1}return id}
+/* 빈 바닥을 가운데에서 가까운 순으로 골라 빙 둘러 세우기 (주인공 앞·출구 길은 비움) */
+function sq7Spots(n,used){const P=T2P.rest,m=t2Main(P),c=[];for(let y=0;y<m.H;y++)for(let x=0;x<m.W;x++)if(m.lab[y*m.W+x]===m.best){const X=(x+.5)/m.W,Y=(y+.5)/m.H;if(Y<.42||Y>.93||Math.abs(X-.5)<.075&&Y>.79)continue;c.push([X,Y,Math.hypot((X-.5)*1.1,(Y-.68)*1.25)])}
+ c.sort((a,b)=>a[2]-b[2]);let best=[];for(const gap of [.085,.075,.066,.058,.05]){const out=[];for(const [X,Y] of c){if(out.length>=n)break;if([...used,...out].every(([a,b])=>Math.hypot((X-a)*1.33,(Y-b)*.95)>=gap))out.push([X,Y])}best=out;if(out.length>=n)break}return best}
+let SQ7ALL=SQ7RING.slice();
 async function sq7Start(){sqSet('SQ_007',{st:'STARTED',seen:1});epClear();cutStart();
+ const U=SQ7UQ.map(k=>[k,uqActor(k)]).filter(x=>x[1]);await Promise.race([Promise.all(U.map(([k])=>{const im=GIMG(UNIQ[k].ws);return im.complete?0:new Promise(r=>{im.addEventListener('load',r,{once:1});im.addEventListener('error',r,{once:1})})})),wait(3500)]);
  if(T2.pan!=='rest')await cutGo('rest',.5,.89,0);else{T2.x=.5;T2.y=.89;T2.face=0}
  cutAct('L','suit',.455,.665,'stand',{shine:1,ph:.1});cutAct('R','baldB',.545,.665,'stand',{shine:1,ph:.6,flip:1});
- SQ7RING.forEach(([id,k,x,y],i)=>{cutAct(id,k,x,y,y<.665?'back':'idle',{shine:1,ph:i*.37})});
+ {const sp=sq7Spots(U.length,[[.455,.665],[.545,.665],...SQ7RING.map(r=>[r[2],r[3]])]);SQ7ALL=SQ7RING.concat(sp.map(([x,y],i)=>['u'+i,U[i][1],x,y]))}
+ SQ7ALL.forEach(([id,k,x,y],i)=>{const a=cutAct(id,k,x,y,y<.665&&!k.startsWith('uq_')?'back':'idle',{shine:1,ph:i*.37});if(k.startsWith('uq_'))a.flip=x>.5?1:0});
  sqBgm('boss');await wait(700);
  await epSay(ME('……?'));
  sqSet('SQ_007',{st:'BALD_STANDOFF'});
@@ -296,11 +306,11 @@ async function sq7Start(){sqSet('SQ_007',{st:'STARTED',seen:1});epClear();cutSta
  await sqCard('SUB QUEST #07','너임마번쩍','서브퀘스트 발생!');
  /* SCENE 02 */
  sqSet('SQ_007',{st:'POLISH_ARGUMENT'});cutAnim('L','point',{once:true});cutEmo('L','e:angry',1500);cutShake(260);
- await epSay(SLB('님아!!! 연봉 30만골드 이하는 광택제 금지 모름??'));for(const [id] of SQ7RING)cutEmo(id,'ex',900);try{SFX.play('shout')}catch(e){}await wait(700);
+ await epSay(SLB('님아!!! 연봉 30만골드 이하는 광택제 금지 모름??'));for(const [id] of SQ7ALL)cutEmo(id,'ex',900);try{SFX.play('shout')}catch(e){}await wait(700);
  await epSay(IN('뭐지.'),IN('생각보다 훨씬 더 모르는 얘기다.'));
  cutAnim('R','nod',{once:true});CUT.acts.R.shine=2.2;try{SFX.play('buff')}catch(e){}cutEmo('R','e:shine',1400);await wait(1100);CUT.acts.R.shine=1;
  sqSet('SQ_007',{st:'CHEERING'});
- const cheer=on=>{SQ7RING.forEach(([id],i)=>{const a=CUT.acts[id];if(!a)return;a.hop=on?1:0;a.ph=i*.8;a.shine=on?1.6:1;if(on)cutAnim(id,i%2?'nod':'point');else cutAnim(id,a.y<.665?'back':'idle')})};
+ const cheer=on=>{SQ7ALL.forEach(([id,k],i)=>{const a=CUT.acts[id];if(!a)return;const u=k.startsWith('uq_');a.hop=on?1:0;a.ph=i*.8;a.shine=on?1.6:1;if(on)cutAnim(id,i%2?'nod':'point');else cutAnim(id,a.y<.665&&!u?'back':'idle')})};
  const clap=async n=>{for(let i=0;i<n;i++){try{SFX.play(i%2?'pop':'hit')}catch(e){}await wait(240)}};
  cheer(1);clap(6);await epSay(SCB('파이팅파이팅 반짝반짝!'));clap(6);await epSay(SCB('반짝? 번쩍!!!'));clap(8);await epSay(SCB('이기는 대머리 우리팀!!!'));
  await epSay(IN('왜 다들 이렇게 진심인 거지.'),IN('그리고 왜 응원 구호까지 있는 건데.'));
@@ -311,11 +321,11 @@ async function sq7Start(){sqSet('SQ_007',{st:'STARTED',seen:1});epClear();cutSta
  sqSet('SQ_007',{st:'FLASH_SHOUT'});
  cutShake(900);try{SFX.play('roar')}catch(e){}sqFlash(380,'#fff6c8');await sqBig('너임마번쩍!!!!!');await epSay(SLB('너임마번쩍!!!!!'));L.shake=0;L.red=0;
  await cutCamBack(300);
- for(const id of ['L','R',...SQ7RING.map(r=>r[0])])cutEmo(id,'ex',1600);try{SFX.play('event')}catch(e){}await wait(1500);
+ for(const id of ['L','R',...SQ7ALL.map(r=>r[0])])cutEmo(id,'ex',1600);try{SFX.play('event')}catch(e){}await wait(1500);
  sqSet('SQ_007',{st:'MASS_ESCAPE'});cutShake(400);
  await epSay(SAB('대끼야아악!!!!'));
  try{SFX.play('brk')}catch(e){}const ex=T2P.rest.exit;const runs=[];
- const ids=['L','R',...SQ7RING.map(r=>r[0])];ids.forEach((id,i)=>{const a=CUT.acts[id];a.hop=0;runs.push((async()=>{await wait(i*90);await cutWalk(id,ex[0]+(Math.random()-.5)*.05,ex[1]+.02,{spd:.55});delete CUT.acts[id]})())});
+ const ids=['L','R',...SQ7ALL.map(r=>r[0])];ids.forEach((id,i)=>{const a=CUT.acts[id];a.hop=0;runs.push((async()=>{await wait(i<10?i*90:900+(i-10)*45);await cutWalk(id,ex[0]+(Math.random()-.5)*.05,ex[1]+.02,{spd:.55});delete CUT.acts[id]})())});
  (async()=>{for(let i=0;i<10;i++){try{SFX.play('step')}catch(e){}await wait(150)}try{SFX.play('brk')}catch(e){}})();
  /* 오른쪽 대머리가 도망가다 광택제를 떨어뜨려요 */
  (async()=>{await wait(650);const a=CUT.acts.R;const px=a?a.x:.52,py=a?a.y:.74;cutAct('pol','polish',px,py,'idle',{free:1});try{SFX.play('drop')}catch(e){}sqSet('SQ_007',{st:'POLISH_DROPPED',dropX:px,dropY:py})})();

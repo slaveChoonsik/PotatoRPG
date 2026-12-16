@@ -90,7 +90,7 @@ function pyreTurn(){if(!D)return;if(D.pyre&&D.pyre.t>0){D.pyre.t--;if(D.pyre.t<=
 function enHop(u,now){const e=u.ax!=null?(now-(u.at||0))/STEP:2;if(e>=0&&e<1){const s=Math.sin(e*Math.PI);return{y:s*5,sx:1-s*.06+(e>.85?.08:0),sy:1+s*.08-(e>.85?.1:0)}}const b=Math.sin(now/420+(u.id||0));return{y:0,sx:1+b*.015,sy:1-b*.02}}
 /* ===== 몬스터 걷기 시트 ===== */
 for(const [t,f] of [['orc','orc'],['dmage','dmage'],['boss','boss']])Object.assign(EN[t],{ws:'assets/m/'+f+'_w.png',wf:t==='boss'?{d:[0],u:[0],l:[0]}:{d:[0,1],u:[0,1],l:[0,1]},src:'assets/m/'+(t==='orc'?'orc0':t==='dmage'?'dm0':'gd0')+'.png'});
-EN.abyss={...EN.boss,n:'심연의 수호자',ws:'assets/m/abyss_w.png',wf:{d:[0,1],u:[0,1],l:[0,1]},src:'assets/m/ab0.png',hp:470,atk:23};
+EN.abyss={...EN.boss,n:'심연의 수호자',ws:'assets/m/abyss_w.png?v=500',wf:{d:[0,1],u:[0,1],l:[0,1]},src:'assets/m/ab0.png',hp:470,atk:23};
 const ENWS={"slime":{"d":[0,1,2,3,4,5,6],"u":[1,2,3,4,5,6],"l":[1,2,3,4,5,6]},"goblin":{"d":[0,1],"u":[3,4],"l":[2,0]},"skel":{"d":[0,1],"u":[4,5],"l":[2,3,4,5]},"bat":{"d":[0,1],"u":[2,3],"l":[4,5,6,5]}};
 for(const [t,wf] of Object.entries(ENWS))if(EN[t])Object.assign(EN[t],{ws:'assets/m/'+t+'_w.png',wf,src:'assets/m/'+t+'_face.png'});
 /* ===== 세계수 (드루이드 궁극기) ===== */
@@ -233,7 +233,7 @@ ACT.tst=v=>{
 ACT.tstgo=v=>{const [k,f]=v.split('|');window.TESTGOD=true;S.phase='morning';closeModal();({cafe:startCafe,book:startBook,castle:startCastle,fox:startFox,ice:startIce}[k]||startMart)();if(D&&+f>1){D.floor=+f;genFloor();hud();draw()}toast(`테스트: ${({cafe:'디저트카페',book:'책속세계',castle:'궁성마녀의 성'})[k]||'마트'} ${f}층 · 무적 켜짐`)};
 ACT.tstpan=v=>{closeModal();if(SCREEN==='dungeon'){D=null}SCREEN='village';const P=T2P[v];T2.pan=v;const e=P.exit||[.5,.9];T2.x=e[0];T2.y=e[1]-.04;T2.goal=null;render()};
 if(TESTMODE)setInterval(()=>{if(!document.getElementById('tstbtn')){const b=document.createElement('button');b.id='tstbtn';b.textContent='🧪 테스트';b.dataset.act='tstp';b.style.cssText='position:fixed;left:10px;bottom:120px;z-index:9000;padding:8px 12px;border-radius:12px;background:#5a2a7a;color:#fff;border:2px solid #d8a8ff;font-weight:bold;cursor:pointer';document.body.appendChild(b)}},1000);ACT.t2go=v=>t2Go(v);window.__t2={T2,T2P,rTown2,t2Rect,t2Draw,stop:()=>cancelAnimationFrame(TA)};ACT.oldtown=()=>{S.oldTown=!S.oldTown;save();closeModal();render()};
-const MSH=(k,n)=>({ws:'assets/mart/'+k+'.png?v=1',S:120,wf:{d:Array.from({length:Math.min(4,n)},(_,i)=>i),u:Array.from({length:Math.min(4,n)},(_,i)=>i),l:Array.from({length:Math.min(4,n)},(_,i)=>i)},src:'assets/mart/'+k+'_full.png?v=1'});
+const MSH=(k,n)=>({ws:'assets/mart/'+k+'.png?v=1',S:120,wf:{d:Array.from({length:Math.min(4,n)},(_,i)=>i),u:Array.from({length:Math.min(4,n)},(_,i)=>i),l:Array.from({length:Math.min(4,n)},(_,i)=>i)},src:'assets/mart/'+k+'_full.png?v=2'});
 EN.mcart={...EN.slime,n:'폭주 카트',hp:Math.round(EN.slime.hp*1.0*1.15),atk:Math.round(EN.slime.atk*1.0*1.1),xp:Math.round(EN.slime.xp*1.3),gd:[4,8],grid:null,...MSH('mcart',9)};
 EN.mbox={...EN.slime,n:'택배 상자',hp:Math.round(EN.slime.hp*1.2*1.15),atk:Math.round(EN.slime.atk*0.9*1.1),xp:Math.round(EN.slime.xp*1.3),gd:[4,8],grid:null,...MSH('mbox',9)};
 EN.mtp={...EN.slime,n:'휴지 왕자',hp:Math.round(EN.slime.hp*2.2*1.15),atk:Math.round(EN.slime.atk*1.3*1.1),xp:Math.round(EN.slime.xp*1.3),gd:[4,8],grid:null,...MSH('mtp',3)};
@@ -248,8 +248,8 @@ EN.mice={...EN.slime,n:'아이스크림 망령',hp:Math.round(EN.slime.hp*1.0*1.
 EN.mrec={...EN.slime,n:'영수증 두루마리',hp:Math.round(EN.slime.hp*0.9*1.15),atk:Math.round(EN.slime.atk*1.15*1.1),xp:Math.round(EN.slime.xp*1.3),gd:[4,8],grid:null,...MSH('mrec',9)};
 EN.octo={...EN.slime,n:'문어',big:2,hp:EN.slime.hp*10,atk:Math.round(EN.slime.atk*2),def:EN.slime.def*3,xp:EN.slime.xp*9,gd:[70,100],boss:1,grid:null,ws:'assets/mart/octo_bw.png?v=1',S:120,wf:{d:[0,1,2,3],u:[4,5,6,7],l:[4,5,6,7]},rage:11,full:'assets/mart/octo_full.png?v=1',src:'assets/mart/octo_full.png?v=1'};
 
-const FV={allr:'?v=1',labd:'?v=1',teddy:'?v=1',pack:'?v=1',crus:'?v=1',sprout:'?v=1',moon:'?v=1',crim:'?v=1',aqua:'?v=1',cheer:'?v=1',lazy:'?v=1',agent:'?v=1',shushu:'?v=1',beach:'?v=1',dancer:'?v=1',spear:'?v=1',miko:'?v=1',knight3:'?v=1',gumiho:'?v=1',butler:'?v=1',bear:'?v=1',fairy:'?v=1',assn:'?v=1',bluff:'?v=1',seokju:'?v=1',angel:'?v=2',jeogyeok:'?v=2',doctor:'?v=2',nerio:'?v=1',rina:'?v=3',kail:'?v=2',doyun:'?v=1',yong:'?v=2',bitdol:'?v=2',polly:'?v=1',rose:'?v=1',grok:'?v=1',gungsung:'?v=6',chunsik:'?v=2',pirate:'?v=2',chunsam:'?v=1',chunbae:'?v=1',minsik:'?v=1',banjjak:'?v=1',doya:'?v=4',noel:'?v=3',kafne:'?v=3',tissue:'?v=3',ber:'?v=2',kokyo:'?v=2',cutie:'?v=2'};
-const BSHEET=n=>({ws:'assets/m/'+n+'_bw.png',S:120,wf:{d:[1,2],u:[3],l:[0]},full:'assets/m/'+n+'_full.png'});
+const FV={allr:'?v=9',labd:'?v=9',teddy:'?v=9',pack:'?v=9',crus:'?v=9',sprout:'?v=9',moon:'?v=9',crim:'?v=9',aqua:'?v=9',cheer:'?v=9',lazy:'?v=9',agent:'?v=9',shushu:'?v=9',beach:'?v=9',dancer:'?v=9',spear:'?v=9',miko:'?v=9',knight3:'?v=9',gumiho:'?v=9',butler:'?v=9',bear:'?v=9',fairy:'?v=9',assn:'?v=9',bluff:'?v=9',seokju:'?v=9',angel:'?v=9',jeogyeok:'?v=9',doctor:'?v=9',nerio:'?v=9',rina:'?v=9',kail:'?v=9',doyun:'?v=9',yong:'?v=9',bitdol:'?v=9',polly:'?v=9',rose:'?v=9',grok:'?v=9',gungsung:'?v=9',chunsik:'?v=9',pirate:'?v=9',chunsam:'?v=9',chunbae:'?v=9',minsik:'?v=9',banjjak:'?v=9',doya:'?v=9',noel:'?v=9',kafne:'?v=9',tissue:'?v=9',ber:'?v=9',kokyo:'?v=9',cutie:'?v=9'};
+const BSHEET=n=>({ws:'assets/m/'+n+'_bw.png?v=2',S:120,wf:{d:[1,2],u:[3],l:[0]},full:'assets/m/'+n+'_full.png?v=2'});
 EN.treant={...EN.bunK,n:'고목 정령',hp:Math.round(EN.bunK.hp*.85),atk:Math.round(EN.bunK.atk*.85),...BSHEET('treant')};
 Object.assign(EN.boss,{n:'수정 골렘'},BSHEET('golem'));
 EN.sknight={...EN.abyss,n:'그림자 기사',...BSHEET('sknight')};

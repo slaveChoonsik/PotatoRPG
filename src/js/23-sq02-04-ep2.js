@@ -249,7 +249,7 @@ const CLINP={1:['hbaby','hpump','hwigm'],2:['hbaby','hpump','hmon','hwigm'],3:['
 DTH.clinic={n:'연세탈모의원',ic:'💈',F:5,G:()=>CLING,img:f=>'assets/clinic/f'+f+'.jpg?v=1',P:()=>CLINP,CH:{},boss:'hboss',bz:'clinic',clear:u=>clinicClear(u),n0:f=>f===5?2:4+f};
 BINFO.clinic={t:'탈모 전문 병원 원장',c:'#c890ff',min:['hbaby','hbaby'],pats:['slam','charge','rock','slam']};
 const HB=(t,i=0)=>({n:'병원 원장',f:['assets/clinic/hboss_face.png?v=1','assets/clinic/hboss_face2.png?v=1','assets/clinic/hboss2_face.png?v=1','assets/clinic/hboss2_face2.png?v=1'][i],t});
-const MU=(t,i=0)=>({n:'머쉬',f:'assets/mush/face'+i+'.png?v=1',t});
+const MU=(t,i=0)=>({n:'머쉬',f:'assets/mush/face'+i+'.png?v=9',t});
 EPA.mush={im:'assets/mush/mush.png?v=1',cw:200,ch:200,ref:170,foot:8,runR:0,F:{idle:[4,5,6,7,8],stand:[0],back:[1],sideL:[2],sideR:[3],fw:[4,5,6,7,8],bw:[15,16,17,18,19,20],run:[9,10,11,12,13,14],bow:[21,22],give:[22,23],cast:[24,25,26],vanish:[27,28,29,30]}};
 WALKERS.mush=1;
 /* 연세탈모의원: 잠금 → 스토리용 임시 해금(의사맨 동행 불가) → 정식 해금 */
