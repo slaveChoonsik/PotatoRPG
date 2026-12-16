@@ -240,7 +240,11 @@ function iceClear(u){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const 
 /* 여우 신사 전용 영웅: 몬스터 처치 시 확률 드랍 (일반 1.2% · 중간보스 15% · 수호자 35%) */
 function foxUqDrop(u){const fin=u.boss&&D.floor>=DT().F,pool=Object.keys(UNIQ).filter(k=>UNIQ[k].drop===D.th&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&(UNIQ[k].gr!=='L'||fin));if(!pool.length||S.roster.length>=capOf())return;
  const ch=u.boss?(fin?.35:.15):.012;if(Math.random()>=ch)return;const L5=pool.filter(k=>UNIQ[k].gr==='L'),k=fin&&L5.length&&Math.random()<.4?pick(L5):pick(pool.filter(k=>UNIQ[k].gr!=='L').length?pool.filter(k=>UNIQ[k].gr!=='L'):pool),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
- try{const [bx,by]=C32(u);dropFx(bx,by+14,GSTAR[q.gr]||3)}catch(e){}dlog(`✦ ${q.name}이(가) ${DT().n}의 인연으로 합류했어요!`,'gold');save();setTimeout(()=>showAcquire(m),1400)}
+ try{const [bx,by]=C32(u);dropFx(bx,by+14,GSTAR[q.gr]||3,1)}catch(e){}dlog(`✦ ★${GSTAR[q.gr]||3} 영웅의 기운이 바닥에 피어올랐어요! 던전이 끝나면 만날 수 있어요`,'gold');(S.acqQ=S.acqQ||[]).push({id:m.id,uq:k});save()}
+/* 던전에서 얻은 영웅: 마을로 돌아와 보상창까지 닫은 뒤 한 명씩 획득 연출 (도중에 새로고침해도 이어짐) */
+function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D||SCREEN!=='village'||modalOpen()||document.querySelector('#cutsub,#petacq,#sqdone,#heropick,#wmenu')||CUT.on||SQ.busy||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
+ const q=S.acqQ.shift(),m=S.roster.find(x=>x.id===q.id)||S.roster.find(x=>x.uq===q.uq);save();if(!m)return;if(m.id!==q.id){SFX.play('drop4');toast(`${UNIQ[q.uq].name} 중복 획득! 초월석 +1 (용병 상세에서 초월할 수 있어요)`);return}showAcquire(m)}catch(e){console.error('acqPoll',e)}}
+setInterval(acqPoll,350);
 function startFox(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'fox',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('등나무 꽃잎이 흩날리는 여우 신사에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function foxClear(u){const first=!S.foxClear;S.foxClear=(S.foxClear||0)+1;const lines=[];

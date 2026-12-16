@@ -271,10 +271,14 @@ function drawUnit(x,u,T){
 
 /* ===== 드랍 빛기둥 (3성 파랑 · 4성 보라 · 5성 금색 + 맵 밝아짐) ===== */
 const DROPC={3:['#7ec8ff','#e4f4ff'],4:['#c890ff','#f2e4ff'],5:['#ffc850','#fff6d8']};
-function dropFx(x,y,g){if(!D||g<3)return;SFX.play('drop'+Math.min(5,g));g=Math.min(5,g);(D.drops=D.drops||[]).push({x,y,g,at:performance.now()});try{SFX.play(g>=5?'lvup':'coin')}catch(_){}if(g>=5){D.bright=performance.now();D.shake={at:performance.now(),amp:3}}}
+/* keep: 영웅 드랍 — 처음 솟는 연출 뒤에도 그 층을 떠날 때까지 바닥에 오라가 남아요 */
+function dropFx(x,y,g,keep){if(!D||g<3)return;SFX.play('drop'+Math.min(5,g));g=Math.min(5,g);(D.drops=D.drops||[]).push({x,y,g,at:performance.now(),keep:keep?1:0});try{SFX.play(g>=5?'lvup':'coin')}catch(_){}if(g>=5){D.bright=performance.now();D.shake={at:performance.now(),amp:3}}}
 const DROPI={};[3,4,5].forEach(g=>{const i=new Image();i.src='assets/fx/drop'+g+'.png';DROPI[g]=i});
-function drawDrops(x,T){if(!D||!D.drops||!D.drops.length)return;const now=performance.now();D.drops=D.drops.filter(d=>now-d.at<(d.g>=5?3200:2400));
- for(const d of D.drops){const e=now-d.at,DUR=d.g>=5?3200:2400,im=DROPI[d.g],a=Math.min(1,e/120)*Math.min(1,(DUR-e)/500)*(d.g>=5?1:.5);if(!im||!im.complete||!im.naturalWidth)continue;
+/* 바닥에 남는 영웅 오라: 솟아오른 뒤(0.9초)부터는 캐릭터 뒤(바닥)에 그려 캐릭터를 가리지 않음 */
+function dropKeep(x,d,T,now){const im=DROPI[d.g];if(!im||!im.complete||!im.naturalWidth)return;const e=now-d.at,fi=e<440?Math.floor(e/110):[3,2,3,3][Math.floor(e/190)%4],a=Math.min(1,e/120)*(.88+.12*Math.sin(e/260)),sc=T*(d.g>=5?2.9:d.g>=4?2.4:2.1)/130,w=190*sc,h=280*sc,X=d.x-95*sc,Y=d.y-218*sc;
+ x.save();x.globalAlpha=a;x.drawImage(im,fi*190,0,190,280,X,Y,w,h);x.globalCompositeOperation='lighter';x.globalAlpha=a*(.3+.15*Math.sin(e/330));x.drawImage(im,3*190,0,190,280,X,Y,w,h);x.restore()}
+function drawDrops(x,T){if(!D||!D.drops||!D.drops.length)return;const now=performance.now();D.drops=D.drops.filter(d=>d.keep||now-d.at<(d.g>=5?3200:2400));
+ for(const d of D.drops){const e=now-d.at;if(d.keep){if(e<900)dropKeep(x,d,T,now);continue}const DUR=d.g>=5?3200:2400,im=DROPI[d.g],a=Math.min(1,e/120)*Math.min(1,(DUR-e)/500)*(d.g>=5?1:.5);if(!im||!im.complete||!im.naturalWidth)continue;
   const fi=Math.min(3,Math.floor(e/110)),pul=fi<3?1:.92+.08*Math.sin(e/140),sc=T*(d.g>=5?2.9:d.g>=4?1.25:1.1)/130,w=190*sc,h=280*sc;
   x.save();x.globalAlpha=a*pul;x.drawImage(im,fi*190,0,190,280,d.x-95*sc,d.y-218*sc,w,h);x.globalCompositeOperation='lighter';x.globalAlpha=a*pul*.45;x.drawImage(im,fi*190,0,190,280,d.x-95*sc,d.y-218*sc,w,h);
   if(fi>=3){x.globalAlpha=a*.35*(.5+.5*Math.sin(e/200));x.drawImage(im,3*190,0,190,280,d.x-95*sc,d.y-218*sc,w,h)}
