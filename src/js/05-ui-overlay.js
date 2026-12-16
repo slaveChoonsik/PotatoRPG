@@ -145,7 +145,8 @@ function csR(){const W=1536,H=1024,st=uiOv('chefsel','assets/ui/chef.jpg?v=1',W,
  st.onwheel=e=>{CS.off+=e.deltaY>0?1:-1;csR()}}
 
 /* ===== 연금 소환 ===== */
-const AL={g:0,p:0};
+const AL={g:0,p:0},ALMAX={g:3000,p:100};
+const alCap=k=>Math.max(0,Math.min(k==='g'?S.gold:S.food.p,ALMAX[k])); // 넣을 수 있는 최대치 (보유량과 1회 한도 중 작은 쪽)
 const alS=()=>{S.alc=S.alc||{sl:[null,null]};return S.alc};
 const alDur=(g,p)=>Math.round(30+g*.3+p*6)*1000;
 function alOdds(g,p){const v=g+p*20;return{L:Math.min(.04,v/60000),E:Math.min(.3,v/8000),R:Math.min(.6,v/3000)}}
@@ -163,26 +164,34 @@ function alRoll(g,p){const o=alOdds(g,p),r=Math.random(),gr=r<o.L?'L':r<o.L+o.E?
  m.hp=stats(m).hp;return m}
 function alTick(){const a=S.alc;if(!a||!a.sl)return;let ch=false;a.sl.forEach(x=>{if(x&&!x.ok&&Date.now()>=x.t0+x.dur){x.ok=1;ch=true}});if(ch){save();toast('🔮 연금 소환이 끝났어요! 비밀통로에서 수령하세요 · 자동 저장됨')}}
 function openAlc(){AL.g=Math.min(S.gold,AL.g||0);AL.p=Math.min(S.food.p,AL.p||0);alR();clearInterval(openAlc.iv);openAlc.iv=setInterval(()=>{if(!$('#alc'))return clearInterval(openAlc.iv);alUpd()},250)}
-function alUpd(){const a=alS();let re=false;a.sl.forEach((x,i)=>{if(!x)return;const el=$('#alslot'+i);if(!el)return;const done=Date.now()>=x.t0+x.dur;if(done!==(el.dataset.st==='done')){re=true;return}if(!done){$('#altm'+i).textContent=fmtT(x.t0+x.dur-Date.now());$('#albar'+i).style.width=Math.min(100,(Date.now()-x.t0)/x.dur*100)+'%'}});if(re)alR()}
+function alUpd(){const a=alS();let re=false;a.sl.forEach((x,i)=>{if(!x)return;const el=$('#alslot'+i);if(!el)return;const done=Date.now()>=x.t0+x.dur;if(done!==(el.dataset.st==='done')){re=true;return}if(!done){$('#altm'+i).textContent=fmtT(x.t0+x.dur-Date.now());$('#albar'+i).style.width=Math.min(100,(Date.now()-x.t0)/x.dur*100)+'%'}});if(re&&!document.activeElement?.matches?.('.alin'))alR()}
 function alR(){const W=1670,H=941,st=uiOv('alc','assets/alc/base.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),a=alS();
  const slot=(x,i)=>{const x0=[330,1015][i],sd='LR'[i];const done=x&&Date.now()>=x.t0+x.dur,stt=!x?'emp':done?'done':'run';
   return`<div class="alslot" id="alslot${i}" data-st="${stt}" style="${X(x0,140,330,385)};background-image:url(assets/alc/${stt}${sd}.png?v=1)">${stt==='run'?`<div class="altm" id="altm${i}">${fmtT(x.t0+x.dur-Date.now())}</div><div class="albw"><i id="albar${i}" style="width:${Math.min(100,(Date.now()-x.t0)/x.dur*100)}%"></i></div>`:''}${stt==='done'?`<button class="algo" data-al="claim" data-v="${i}"></button>`:''}${stt==='emp'?`<button class="alemp" data-al="focus"></button>`:''}</div>`};
- const qm=sq5Free(),gOk=AL.g>=100||qm,ok=gOk&&AL.p>=5&&a.sl.includes(null)&&S.gold>=AL.g&&S.food.p>=AL.p,o=alOdds(AL.g,AL.p),pc=v=>(v*100).toFixed(v<.01?1:0)+'%';
+ const qm=sq5Free(),pc=v=>(v*100).toFixed(v<.01?1:0)+'%';
+ const calc=()=>{const gOk=AL.g>=100||qm,fill=gOk&&AL.p>=5,o=alOdds(AL.g,AL.p);return{ok:fill&&a.sl.includes(null)&&S.gold>=AL.g&&S.food.p>=AL.p,tm:fill?(o.L>0?'1~60분':o.E>0?'1~40분':'1~20분'):'--:--:--',od:fill?`★3 ${pc(o.R)} · ★4 ${pc(o.E)} · ★5 ${pc(o.L)}`:'골드 100 · 감자 5 이상 넣어야 해요'}},C=calc();
  st.innerHTML=`<button class="uix" style="${X(1606,78,52,52)}" data-al="close">✕</button>
  <div class="uival" style="${X(1168,20,135,40)}">${numF(S.gold)}</div><div class="uival" style="${X(1458,20,135,40)}">${numF(S.food.p)}</div>
  ${a.sl.map(slot).join('')}
  <button class="alpm" style="${X(343,712,58,58)}" data-al="g-"></button><button class="alpm" style="${X(572,712,58,58)}" data-al="g+"></button>
  <button class="alpm" style="${X(343,787,58,58)}" data-al="p-"></button><button class="alpm" style="${X(572,787,58,58)}" data-al="p+"></button>
- <div class="alv" style="${X(410,716,155,50)}">${numF(AL.g)}</div><div class="alv" style="${X(410,790,155,50)}">${AL.p}</div>
- <div class="alv big" style="${X(865,746,262,54)}">${gOk&&AL.p>=5?(o.L>0?'1~60분':o.E>0?'1~40분':'1~20분'):'--:--:--'}</div>
- <div class="alodd" style="${X(770,806,400,26)}">${gOk&&AL.p>=5?`★3 ${pc(o.R)} · ★4 ${pc(o.E)} · ★5 ${pc(o.L)}`:'골드 100 · 감자 5 이상 넣어야 해요'}</div>
- <button class="algo2 ${ok?'':'off'}" style="${X(1232,680,332,155)}" data-al="start"></button>`;
+ <input class="alv alin" data-in="g" aria-label="골드 직접 입력" title="눌러서 직접 입력" type="text" inputmode="numeric" autocomplete="off" style="${X(410,716,155,50)}" value="${numF(AL.g)}"><input class="alv alin" data-in="p" aria-label="감자 직접 입력" title="눌러서 직접 입력" type="text" inputmode="numeric" autocomplete="off" style="${X(410,790,155,50)}" value="${numF(AL.p)}">
+ <div class="alv big" style="${X(865,746,262,54)}">${C.tm}</div>
+ <div class="alodd" style="${X(770,806,400,26)}">${C.od}</div>
+ <button class="algo2 ${C.ok?'':'off'}" style="${X(1232,680,332,155)}" data-al="start"></button>`;
+ /* 숫자 칸을 눌러 직접 입력: 숫자만 받고, 넣을 수 있는 최대치를 넘으면 바로 최대치로 고쳐요 (입력 중엔 화면을 다시 그리지 않음) */
+ const sync=()=>{const c=calc();st.querySelector('.alv.big').textContent=c.tm;st.querySelector('.alodd').textContent=c.od;st.querySelector('.algo2').classList.toggle('off',!c.ok)};
+ st.querySelectorAll('.alin').forEach(el=>{const k=el.dataset.in;
+  el.onfocus=()=>{el.value=AL[k]||'';el.select()};
+  el.oninput=()=>{const t=el.value.replace(/[^0-9]/g,''),n=Math.min(alCap(k),+t||0);AL[k]=n;const v=t===''?'':String(n);if(el.value!==v)el.value=v;sync()};
+  el.onblur=()=>{el.value=numF(AL[k]);sync()};
+  el.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'||e.key==='Escape')el.blur()};el.onkeyup=e=>e.stopPropagation()});
  st.onclick=e=>{const t=e.target.closest('[data-al]');if(!t)return;const k=t.dataset.al,v=t.dataset.v,mul=e.shiftKey?10:1;
   if(k==='close')return $('#alc').remove();
-  if(k==='g+'){AL.g=Math.min(S.gold,3000,AL.g+(AL.g<100?100:50)*mul);return alR()}if(k==='g-'){AL.g=Math.max(0,AL.g-50*mul);if(AL.g<100)AL.g=0;return alR()}
-  if(k==='p+'){AL.p=Math.min(S.food.p,100,AL.p+5*mul);return alR()}if(k==='p-'){AL.p=Math.max(0,AL.p-5*mul);return alR()}
+  if(k==='g+'){AL.g=Math.min(alCap('g'),AL.g+(AL.g<100?100:50)*mul);return alR()}if(k==='g-'){AL.g=Math.max(0,AL.g-50*mul);if(AL.g<100)AL.g=0;return alR()}
+  if(k==='p+'){AL.p=Math.min(alCap('p'),AL.p+5*mul);return alR()}if(k==='p-'){AL.p=Math.max(0,AL.p-5*mul);return alR()}
   if(k==='focus')return toast('아래에서 골드와 감자를 정하고 소환 시작을 눌러요');
-  if(k==='start'){if(!ok)return toast(!a.sl.includes(null)?'솥이 모두 사용 중이에요':S.gold<AL.g||S.food.p<AL.p?'재화가 부족해요':'골드 100 · 감자 5 이상 넣어야 해요');const i=a.sl.indexOf(null);S.gold-=AL.g;S.food.p-=AL.p;a.sl[i]=(()=>{const m=alRoll(AL.g,AL.p);return{t0:Date.now(),dur:uqTime(m),g:AL.g,p:AL.p,m}})();if(qm)sq5Started(a.sl[i]);AL.g=Math.min(AL.g,S.gold);AL.p=Math.min(AL.p,S.food.p);save();render();alR();return toast('솥이 보글보글 끓기 시작했어요!')}
+  if(k==='start'){if(!calc().ok)return toast(!a.sl.includes(null)?'솥이 모두 사용 중이에요':S.gold<AL.g||S.food.p<AL.p?'재화가 부족해요':'골드 100 · 감자 5 이상 넣어야 해요');const i=a.sl.indexOf(null);S.gold-=AL.g;S.food.p-=AL.p;a.sl[i]=(()=>{const m=alRoll(AL.g,AL.p);return{t0:Date.now(),dur:uqTime(m),g:AL.g,p:AL.p,m}})();if(qm)sq5Started(a.sl[i]);AL.g=Math.min(AL.g,S.gold);AL.p=Math.min(AL.p,S.food.p);save();render();alR();return toast('솥이 보글보글 끓기 시작했어요!')}
   if(k==='claim'){const x=a.sl[+v];if(!x||Date.now()<x.t0+x.dur)return;if(S.roster.length>=capOf())return toast('길드 정원이 가득 찼어요. 용병을 내보낸 뒤 수령하세요');const m=x.m;a.sl[+v]=null;m.id=++S.uid;delete m.ok;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();alR();setTimeout(()=>toast('💾 소환 결과를 자동 저장했어요'),400);
    if(m.uq)showAcquire(m);else toast(`${GRADE[m.gr||'N'].n} ${JOBS[m.job].n} ${m.name}이(가) 솥에서 나왔어요!`);if(x.sq===5){const al=$('#alc');if(al)al.remove();sq5Claimed(m)}}}}
 

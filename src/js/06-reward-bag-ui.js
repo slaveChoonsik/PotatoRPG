@@ -5,6 +5,7 @@ const RWD={"골드": "길드 금고에 들어가는 돈. 상점·제작·고용�
 function clearRw(title,flavor,lines){closeModal();const R=window.LASTRUN||{},it=[],txt=[];
  const strip=t=>String(t).replace(/<[^>]*>/g,'');
  if(R.gold)it.push({ic:rwIc('골드'),n:'골드',v:'+'+numF(R.gold)});
+ for(const k of R.pets||[])it.push({ic:`<img class="rwpet" src="assets/pet/${k}_ic.png?v=2" alt="">`,n:PETS[k],v:'★'+(PETG[k]||1)+' 펫',c:'#ff9ad0',d:'새 펫을 얻었어요! '+petBTxt(k)+' — 춘식이워치의 펫 메뉴에서 동행을 설정해요.'});
  for(const l of lines){const t=strip(l);if(/골드 \+/.test(t))continue;let m;
   if((m=t.match(/^회복약 (\d+)개/)))it.push({ic:rwIc(t),n:'회복약',v:'×'+m[1]});
   else if((m=t.match(/전리품: (.*)/))){const nm=m[1].trim(),eq=S.items.slice().reverse().find(x=>strip(x.name)===nm||strip(itName(x))===nm);let ic=rwIc('전리품'),v='장비';if(eq){try{ic=eq.wt!=null?wIcon(eq):ASL[eq.slot]!=null?aIcon(eq):II(eq.rc)}catch(e){}v='★'+(eq.wt!=null?(eq.wst||1):Math.min(5,(eq.rar||0)+1))}it.push({ic,n:nm,v,c:eq?RAR[eq.rar].c:null,d:eq?(()=>{try{return strip(itName(eq))+' · '+v+(eq.atk?' · 공격 +'+eq.atk:'')+(eq.def?' · 방어 +'+eq.def:'')+(eq.hp?' · HP +'+eq.hp:'')+' — 가방(장비)에 들어갔어요.'}catch(e){return '획득한 장비. 가방에서 확인해요.'}})():'획득한 장비. 가방에서 확인해요.'})}
@@ -12,6 +13,7 @@ function clearRw(title,flavor,lines){closeModal();const R=window.LASTRUN||{},it=
   else txt.push(t)}
  if(R.ore)it.push({ic:rwIc('광석'),n:'광석',v:'+'+R.ore});if(R.mark)it.push({ic:rwIc('증표'),n:'증표',v:'+'+R.mark});
  if(R.nm)it.push({ic:rwIc('부산물'),n:'부산물',v:'+'+R.nm});if(R.nh)it.push({ic:rwIc('약초'),n:'약초',v:'+'+R.nh});
+ if(it.length>6)txt.push('그 외 '+it.slice(6).map(o=>o.n+' '+o.v).join(', ')); // 보상 칸은 6개
  const W=1670,H=941,st=uiOv('rwov','assets/ui/reward.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),SX=[402,553,704,855,1006,1158];
  try{SFX.play('fanfare')}catch(e){}
  st.innerHTML=`<div class="rwt" style="${X(545,282,580,66)}">${esc(title)}</div>
