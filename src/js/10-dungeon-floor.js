@@ -9,13 +9,14 @@ function genFloor(){if(D&&D.floor>1)SFX.play('portal');if(D){D.hz=[];D.curse=nul
  let dist=bfs(g,stx,sty);
  g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&dist[y][x]<0)g[y][x]=1}));
  let far=[stx,sty],fd=0;g.forEach((r,y)=>r.forEach((v,x)=>{if(dist[y][x]>fd&&(x>W*.6||y>H*.6)){fd=dist[y][x];far=[x,y]}}));
- if(MGD)far=MGD.ex;else for(let y=far[1]-1;y<=far[1]+1;y++)for(let x=far[0]-1;x<=far[0]+1;x++)if(g[y]&&g[y][x]===1&&x>1&&y>1&&x<W-2&&y<H-2)g[y][x]=0;
+ D.pz=MGD?portalOf(g,[stx,sty],MGD.ex):null;D.pzHold=0;
+ if(MGD)far=D.pz?D.pz.c:MGD.ex;else for(let y=far[1]-1;y<=far[1]+1;y++)for(let x=far[0]-1;x<=far[0]+1;x++)if(g[y]&&g[y][x]===1&&x>1&&y>1&&x<W-2&&y<H-2)g[y][x]=0;
  if(D.novice&&D.floor===3){const ax=Math.max(11,Math.min(W-12,far[0])),ay=Math.max(8,Math.min(H-9,far[1]));far=[ax,ay];for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const r=((x-ax)/9.5)**2+((y-ay)/6.5)**2;if(r<=1)g[y][x]=0;else if(r<=1.25&&g[y][x]===2)g[y][x]=0}const [bx,by]=[ax,ay];let cx=stx,cy=sty;while(cx!==bx||cy!==by){if(cx!==bx)cx+=Math.sign(bx-cx);else cy+=Math.sign(by-cy);for(const [a,b] of [[0,0],[1,0],[0,1]])if(g[cy+b]&&cx+a<W-2&&cy+b<H-2)g[cy+b][cx+a]=0}}
  dist=bfs(g,stx,sty);
  const path=new Set();{let c=far;while(c){path.add(c[0]+','+c[1]);const d=dist[c[1]][c[0]];if(d<=0)break;c=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[c[0]+a,c[1]+b]).find(([x,y])=>dist[y]&&dist[y][x]===d-1)}}
  for(const k of [...path]){const [x,y]=k.split(',').map(Number);if(Math.random()<.5)for(const [a,b] of [[1,0],[0,1]])if(g[y+b]&&g[y+b][x+a]===0)path.add((x+a)+','+(y+b))}
  Object.assign(D,{pax:null,pay:null,pat:0,busy:0,gc:null,g,W,H,px:stx,py:sty,stx,sty,sx:far[0],sy:far[1],path,seen:new Set(),bossFloor:DT()?(D.floor===DT().F||D.floor===DT().mid):(D.novice||D.mart)?D.floor===3:D.floor%5===0,bossDead:false,en:[],ch:[]});
- const free=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&dist[y][x]>7&&!(x===far[0]&&y===far[1]))free.push([x,y])}));shuffle(free);
+ const free=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&dist[y][x]>7&&!(x===far[0]&&y===far[1])&&!(D.pz&&D.pz.s.has(x+','+y)))free.push([x,y])}));shuffle(free);
  const n=DT()?DT().n0(D.floor):D.mart?(D.floor===3?2:3+D.floor):D.novice?Math.min(7,3+Math.ceil(D.floor/3)):D.floor<=5?(D.floor%5===0?2:3):Math.min(7,3+Math.ceil(D.floor/3));
  for(let i=0;i<n&&free.length;i++){const [x,y]=free.pop();D.en.push({x,y,types:group(D.floor)})}
  if(D.bossFloor)D.en.push({x:far[0],y:far[1],types:DT()?(D.floor===DT().mid?[DT().midBoss]:[DT().boss,...(DT().duo||[])]):D.mart?['octo']:D.novice?['kslime','slime']:isForest(D.floor)?['treant','bunA']:D.floor>=20?['dmage','priest','dmage']:D.floor>=15?['skel','sknight','dmage']:D.floor>=10?['skel','boss','dmage']:['skel','boss'],boss:true,still:true});
@@ -71,7 +72,7 @@ function hud(){
  const runInfo=[`골드 ${D.runGold}`,`광석 ${D.runOre}`,`열쇠 ${S.keys||0}`,loot?`부산물 ${loot}`:'',D.runHerbs&&(D.runHerbs.r+D.runHerbs.b+D.runHerbs.g)?`약초 ${D.runHerbs.r+D.runHerbs.b+D.runHerbs.g}`:''].filter(Boolean).join(' · ');
  h.innerHTML=`${tacNow()&&L?`<div class="tacb">⚔ 전술 — <b>${esc(L.name)}</b> 차례${D.tq&&D.tq.length?` · 다음: ${D.tq.filter(u=>u.on&&u.hp>0).map(u=>esc(u.name)).join(', ')}`:' · 이 행동 뒤 적 차례'}</div>`:''}
  <div class="u2 pcards">${pm.map(card).join('')}</div>
- <div class="u2 dfl"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b>${tf}</b></div>
+ <div class="u2 dfl ${tn.length>6?'long':''}"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b>${tf}</b></div>
  <div class="u2 dmmw u2fr gem"><canvas id="mini" width="${D.W*8}" height="${D.H*8}" aria-label="미니맵"></canvas></div>
  
  ${(D.tsum||[]).length?`<div class="tsum"><b>이번 턴</b> ${D.tsum.join('')}</div>`:''}
@@ -175,7 +176,7 @@ function drawForest(x,T,cx,cy,bob){
  x.fillStyle='rgba(90,160,232,.85)';x.beginPath();x.ellipse(D.stx*T+16,D.sty*T+20,12,7,0,0,7);x.fill();x.fillStyle='#d8f0ff';x.beginPath();x.ellipse(D.stx*T+16,D.sty*T+20,6,3,0,0,7);x.fill();
  const L=[];
  for(let y=y0;y<y1;y++)for(let X=x0;X<x1;X++)if(!D.mart&&D.g[y][X]===1&&sn(X,y)){const s=D.deco[X+','+y].s,w={pine_s:30,bush1:34,bush5:34,bushtall:42,bush2:44,pine:40}[s]||44;L.push([y,()=>{const [pvx,pvy]=ppos(),near_=y>pvy&&y<=pvy+2&&Math.abs(X-pvx)<1.5;if(near_)x.globalAlpha=.5;img(s,X*T+16,y*T+T+4,w);x.globalAlpha=1}])}
- if((!D.bossFloor||D.bossDead)&&sn(D.sx,D.sy))L.push([D.sy-.1,()=>{if(D.mart){const a=.5+.3*Math.sin(performance.now()/300);x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,200,120,${a})`;x.beginPath();x.ellipse(D.sx*T+16,D.sy*T+22,14,7,0,0,7);x.fill();x.restore();x.fillStyle='#fff';x.font='bold 11px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';x.fillText('▲ '+(D.floor+1)+'층',D.sx*T+16,D.sy*T+4)}else img('arch',D.sx*T+16,D.sy*T+T,36)}]);
+ if((!D.bossFloor||D.bossDead)&&sn(D.sx,D.sy))L.push([D.sy-.1,()=>{if(D.mart){const a=.5+.3*Math.sin(performance.now()/300);x.save();x.globalCompositeOperation='lighter';const pz=D.pz?D.pz.z:[D.sx+.5,D.sy+.7,.45,.22],zx=pz[0]*T,zy=pz[1]*T,g_=x.createRadialGradient(0,0,0,0,0,1);x.save();x.translate(zx,zy);x.scale(pz[2]*T,pz[3]*T);g_.addColorStop(0,`rgba(255,240,190,${a*.28})`);g_.addColorStop(.75,`rgba(255,220,150,${a*.2})`);g_.addColorStop(1,'rgba(255,210,140,0)');x.fillStyle=g_;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();x.restore();x.fillStyle='#fff';x.font='bold 11px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';x.lineWidth=3;x.lineJoin='round';x.strokeStyle='rgba(20,10,40,.85)';x.strokeText('▲ '+(D.floor+1)+'층',zx,zy+pz[3]*T+9);x.fillText('▲ '+(D.floor+1)+'층',zx,zy+pz[3]*T+9)}else img('arch',D.sx*T+16,D.sy*T+T,36)}]);
  for(const c of D.ch)if(sn(c.x,c.y))L.push([c.y,()=>chestDraw(x,c,T)]);
  if(D.pyre)L.push([-.5,()=>pyreDraw(x,T)]);if(D.phx)L.push([9998,()=>pyreTop(x,T)]);
  for(const z of (D.trees||[]))if(sn(z.x,z.y))L.push([z.y-.05,()=>treeDraw(x,z,T)]);

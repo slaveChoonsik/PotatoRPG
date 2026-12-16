@@ -772,6 +772,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 .pcard .dst2{right:calc(var(--u)*1)}.pcard .dst2 .ii{width:calc(var(--u)*.85);height:calc(var(--u)*.85)}
 /* 층 표시 + 미니맵 */
 .dfl{right:calc(var(--u)*.9);top:calc(var(--u)*.9);width:calc(var(--u)*16.5);height:calc(var(--u)*3.4);background:url(assets/ui2/pill.png) 0 0/100% 100%;display:flex;align-items:center;gap:calc(var(--u)*.6);padding:0 calc(var(--u)*2.6) 0 calc(var(--u)*3.4);box-sizing:border-box;font-size:calc(var(--u)*1.15);font-weight:800;white-space:nowrap;pointer-events:none}
+.dfl.long,.dfl.long b{font-size:calc(var(--u)*.88)!important}.dfl.long{padding:0 calc(var(--u)*2.2) 0 calc(var(--u)*2.6);gap:calc(var(--u)*.3)}
 .dfl b{margin-left:auto;font-size:calc(var(--u)*1.15);color:#fff}
 .dfl .bossb{color:#ff9aa8;font-size:calc(var(--u)*.85)}
 .dmmw{right:calc(var(--u)*1.2);top:calc(var(--u)*5);width:calc(var(--u)*16);height:calc(var(--u)*11);padding:0}
@@ -2879,6 +2880,19 @@ function bfs(g,sx,sy){const d=g.map(r=>r.map(()=>-1)),q=[[sx,sy]];d[sy][sx]=0;
 const MARTG={"1":{"W":34,"H":19,"g":["0000000000000000000000000000000000","0000000000000000000000000000000000","0000000000000000000000000000000000","0000000000000000000000000000000110","0011111101010010000010011111111110","0000000000010011111110011010000010","0000000001010101010101010110000000","0000000001010101010101010111111100","0011111101010101010101010101010100","0100000001010101010101110101010100","0100000001010001000100101101010100","0100000001010001000100100101010100","0111111111011111111111111111111100","0100000001110110010110000100000000","0100000111111100111000100001110000","0001111111111100111001111111111000","0000000000000000111000000000000000","0000000000000001111100000000000000","0000000000000001111100000000000000"],"st":[17,18],"ex":[32,3]},"2":{"W":34,"H":19,"g":["0000000000000000000000000000000000","0000000000000000000000000000000000","0000000000000000000000000000000000","0000000000000000010000000000001000","0000000001111111111111111110011000","0001111101010101010100110111111100","0010101101010101010100100100101100","0011111101010101010100100100101100","0011000111111111111111111100111000","0000000001110101000101010000000000","0000000001110101000101010111111100","0000001001111111100011111101000100","0000001000110110000010011001000100","0011111111100011000110001111111110","0001100001110111111101111001111000","0000100001110111111101101000001000","0000001111001100110000001100000000","0000000100000000000000000000000000","0000000000000000000000000000000000"],"st":[17,3],"ex":[30,3]},"3":{"W":34,"H":19,"g":["0000000000000000000000000000000000","0000000000000000000000000000000000","0000000000000000000000000000000000","0000000000000000000000000000000000","0000011111111100000001111001110100","0011111111101100000001001001111100","0010100000101001111001111111110110","0010001111101101111001110010010010","0011000101000111111111001111110010","0001110111111011111110111000000010","0000010000100001000100001000000010","0011110000101111111111111001000110","0010000000110010010010011011110111","0000000011100111111111000000110010","0000000110000001111100000000011000","0000000100000000111000000000000000","0000000000000000111000000000000000","0000000000000000000000000000000000","0000000000000000000000000000000000"],"st":[17,14],"ex":[17,7]}};
 const DT=()=>D&&D.th&&DTH[D.th];
 const MG=()=>(DT()?DT().G():MARTG)[D.floor],MFLR=()=>DT()?DT().img(D.floor):'assets/mart/f'+D.floor+'.png?v=5',MLF=()=>DT()?DT().F:3;
+/* 위층 포탈 범위: 그림 속 마법진(계단)의 [중심x, 중심y, 가로 반지름, 세로 반지름] — 단위는 맵 칸. 그림을 바꾸면 여기도 맞출 것 */
+const PZONE={mart:{1:[32.35,3.7,1.2,1.2],2:[30.15,3.7,1.3,1.2]},
+ castle:{1:[24.5,7.4,2.6,1.4],2:[42.26,9.56,2.1,1.35],3:[24.06,14.47,1.7,1.3],4:[42.35,6.18,2,1.35],5:[42.35,6.18,2,1.35]},
+ cafe:{1:[29.5,7.8,1.1,1.4]},
+ ice:{1:[6.41,7.2,2.06,1.4],2:[42.59,6.56,1.9,1.35],3:[5.74,6.41,1.8,1.3],4:[42.3,6.4,1.8,1.3],5:[4.65,7.03,1.55,1.2]},
+ fox:{1:[23.97,6.41,2,1.35],2:[5.7,6.38,1.8,1.25],3:[43.24,5.56,1.65,1.15],4:[6.74,4.65,1.65,1.15],6:[43.53,4.53,1.5,1.1],7:[7,5.41,1.6,1.2],8:[7.97,5.24,1.3,1]},
+ book:{1:[24,14.9,3,2.6],2:[44.18,5.15,2,1.4],3:[5,27.56,2,1.45],4:[43.5,27.35,2.35,1.65],5:[20,20.35,2.05,1.5]},
+ clinic:{1:[24,3.88,2.2,1.6],2:[24,3.88,2.2,1.6],3:[24,3.88,2.2,1.6],4:[24,3.88,2.2,1.6]}};
+/* 포탈 칸 계산: 마법진 안에 들어오는 칸 중 걸어갈 수 있는 곳 전부. 그림에 마법진이 없는 층은 표시 주변 3×3칸 */
+function portalOf(g,st,ex){const th=(D.th&&DTH[D.th])?D.th:'mart',F=MLF();if(D.floor>=F)return null;const q=(PZONE[th]||{})[D.floor],z=q?[q[0]+3,q[1]+3,q[2],q[3]]:[ex[0]+.5,ex[1]+.5,1.5,1.5];
+ const d=bfs(g,st[0],st[1]),t=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&d[y][x]>=0&&((x+.5-z[0])/(z[2]+.15))**2+((y+.5-z[1])/(z[3]+.15))**2<=1)t.push([x,y])}));if(!t.length)return null;
+ t.sort((a,b)=>Math.hypot(a[0]+.5-z[0],a[1]+.5-z[1])-Math.hypot(b[0]+.5-z[0],b[1]+.5-z[1]));return{z,c:t[0],s:new Set(t.map(p=>p.join(',')))}}
+const onPortal=(x,y)=>D.pz?D.pz.s.has(x+','+y):x===D.sx&&y===D.sy;
 function martGrid(){const m=MG(),W=m.W+6,H=m.H+6,g=[];for(let y=0;y<H;y++){const r=[];for(let x=0;x<W;x++){const v=m.g[y-3]&&m.g[y-3][x-3];r.push(v==='1'?0:1)}g.push(r)}return{g,st:[m.st[0]+3,m.st[1]+3],ex:[m.ex[0]+3,m.ex[1]+3]}}
 function martGround(){const m=MG(),cv=document.createElement('canvas');cv.width=D.W*64;cv.height=D.H*64;const c=cv.getContext('2d');c.fillStyle='#120a18';c.fillRect(0,0,cv.width,cv.height);const im=GIMG(MFLR());const go=()=>{c.imageSmoothingEnabled=false;c.drawImage(im,3*64,3*64,m.W*64,m.H*64);if(D.floor===1&&!DT()){const ex=(3+17.5)*64,ey=(3+17.2)*64;c.font='bold 44px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';c.textAlign='center';c.textBaseline='middle';const w=c.measureText('입구').width+44;c.fillStyle='rgba(60,20,70,.85)';c.beginPath();c.roundRect(ex-w/2,ey-30,w,60,30);c.fill();c.lineWidth=4;c.strokeStyle='#ffd8f4';c.stroke();c.fillStyle='#fff';c.fillText('입구',ex,ey+2)}};if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',()=>{go();if(SCREEN==='dungeon')draw()});D.gc=cv}
 function startMart(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
@@ -3011,13 +3025,14 @@ function genFloor(){if(D&&D.floor>1)SFX.play('portal');if(D){D.hz=[];D.curse=nul
  let dist=bfs(g,stx,sty);
  g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&dist[y][x]<0)g[y][x]=1}));
  let far=[stx,sty],fd=0;g.forEach((r,y)=>r.forEach((v,x)=>{if(dist[y][x]>fd&&(x>W*.6||y>H*.6)){fd=dist[y][x];far=[x,y]}}));
- if(MGD)far=MGD.ex;else for(let y=far[1]-1;y<=far[1]+1;y++)for(let x=far[0]-1;x<=far[0]+1;x++)if(g[y]&&g[y][x]===1&&x>1&&y>1&&x<W-2&&y<H-2)g[y][x]=0;
+ D.pz=MGD?portalOf(g,[stx,sty],MGD.ex):null;D.pzHold=0;
+ if(MGD)far=D.pz?D.pz.c:MGD.ex;else for(let y=far[1]-1;y<=far[1]+1;y++)for(let x=far[0]-1;x<=far[0]+1;x++)if(g[y]&&g[y][x]===1&&x>1&&y>1&&x<W-2&&y<H-2)g[y][x]=0;
  if(D.novice&&D.floor===3){const ax=Math.max(11,Math.min(W-12,far[0])),ay=Math.max(8,Math.min(H-9,far[1]));far=[ax,ay];for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const r=((x-ax)/9.5)**2+((y-ay)/6.5)**2;if(r<=1)g[y][x]=0;else if(r<=1.25&&g[y][x]===2)g[y][x]=0}const [bx,by]=[ax,ay];let cx=stx,cy=sty;while(cx!==bx||cy!==by){if(cx!==bx)cx+=Math.sign(bx-cx);else cy+=Math.sign(by-cy);for(const [a,b] of [[0,0],[1,0],[0,1]])if(g[cy+b]&&cx+a<W-2&&cy+b<H-2)g[cy+b][cx+a]=0}}
  dist=bfs(g,stx,sty);
  const path=new Set();{let c=far;while(c){path.add(c[0]+','+c[1]);const d=dist[c[1]][c[0]];if(d<=0)break;c=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[c[0]+a,c[1]+b]).find(([x,y])=>dist[y]&&dist[y][x]===d-1)}}
  for(const k of [...path]){const [x,y]=k.split(',').map(Number);if(Math.random()<.5)for(const [a,b] of [[1,0],[0,1]])if(g[y+b]&&g[y+b][x+a]===0)path.add((x+a)+','+(y+b))}
  Object.assign(D,{pax:null,pay:null,pat:0,busy:0,gc:null,g,W,H,px:stx,py:sty,stx,sty,sx:far[0],sy:far[1],path,seen:new Set(),bossFloor:DT()?(D.floor===DT().F||D.floor===DT().mid):(D.novice||D.mart)?D.floor===3:D.floor%5===0,bossDead:false,en:[],ch:[]});
- const free=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&dist[y][x]>7&&!(x===far[0]&&y===far[1]))free.push([x,y])}));shuffle(free);
+ const free=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&dist[y][x]>7&&!(x===far[0]&&y===far[1])&&!(D.pz&&D.pz.s.has(x+','+y)))free.push([x,y])}));shuffle(free);
  const n=DT()?DT().n0(D.floor):D.mart?(D.floor===3?2:3+D.floor):D.novice?Math.min(7,3+Math.ceil(D.floor/3)):D.floor<=5?(D.floor%5===0?2:3):Math.min(7,3+Math.ceil(D.floor/3));
  for(let i=0;i<n&&free.length;i++){const [x,y]=free.pop();D.en.push({x,y,types:group(D.floor)})}
  if(D.bossFloor)D.en.push({x:far[0],y:far[1],types:DT()?(D.floor===DT().mid?[DT().midBoss]:[DT().boss,...(DT().duo||[])]):D.mart?['octo']:D.novice?['kslime','slime']:isForest(D.floor)?['treant','bunA']:D.floor>=20?['dmage','priest','dmage']:D.floor>=15?['skel','sknight','dmage']:D.floor>=10?['skel','boss','dmage']:['skel','boss'],boss:true,still:true});
@@ -3073,7 +3088,7 @@ function hud(){
  const runInfo=[`골드 ${D.runGold}`,`광석 ${D.runOre}`,`열쇠 ${S.keys||0}`,loot?`부산물 ${loot}`:'',D.runHerbs&&(D.runHerbs.r+D.runHerbs.b+D.runHerbs.g)?`약초 ${D.runHerbs.r+D.runHerbs.b+D.runHerbs.g}`:''].filter(Boolean).join(' · ');
  h.innerHTML=`${tacNow()&&L?`<div class="tacb">⚔ 전술 — <b>${esc(L.name)}</b> 차례${D.tq&&D.tq.length?` · 다음: ${D.tq.filter(u=>u.on&&u.hp>0).map(u=>esc(u.name)).join(', ')}`:' · 이 행동 뒤 적 차례'}</div>`:''}
  <div class="u2 pcards">${pm.map(card).join('')}</div>
- <div class="u2 dfl"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b>${tf}</b></div>
+ <div class="u2 dfl ${tn.length>6?'long':''}"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b>${tf}</b></div>
  <div class="u2 dmmw u2fr gem"><canvas id="mini" width="${D.W*8}" height="${D.H*8}" aria-label="미니맵"></canvas></div>
  
  ${(D.tsum||[]).length?`<div class="tsum"><b>이번 턴</b> ${D.tsum.join('')}</div>`:''}
@@ -3177,7 +3192,7 @@ function drawForest(x,T,cx,cy,bob){
  x.fillStyle='rgba(90,160,232,.85)';x.beginPath();x.ellipse(D.stx*T+16,D.sty*T+20,12,7,0,0,7);x.fill();x.fillStyle='#d8f0ff';x.beginPath();x.ellipse(D.stx*T+16,D.sty*T+20,6,3,0,0,7);x.fill();
  const L=[];
  for(let y=y0;y<y1;y++)for(let X=x0;X<x1;X++)if(!D.mart&&D.g[y][X]===1&&sn(X,y)){const s=D.deco[X+','+y].s,w={pine_s:30,bush1:34,bush5:34,bushtall:42,bush2:44,pine:40}[s]||44;L.push([y,()=>{const [pvx,pvy]=ppos(),near_=y>pvy&&y<=pvy+2&&Math.abs(X-pvx)<1.5;if(near_)x.globalAlpha=.5;img(s,X*T+16,y*T+T+4,w);x.globalAlpha=1}])}
- if((!D.bossFloor||D.bossDead)&&sn(D.sx,D.sy))L.push([D.sy-.1,()=>{if(D.mart){const a=.5+.3*Math.sin(performance.now()/300);x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,200,120,${a})`;x.beginPath();x.ellipse(D.sx*T+16,D.sy*T+22,14,7,0,0,7);x.fill();x.restore();x.fillStyle='#fff';x.font='bold 11px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';x.fillText('▲ '+(D.floor+1)+'층',D.sx*T+16,D.sy*T+4)}else img('arch',D.sx*T+16,D.sy*T+T,36)}]);
+ if((!D.bossFloor||D.bossDead)&&sn(D.sx,D.sy))L.push([D.sy-.1,()=>{if(D.mart){const a=.5+.3*Math.sin(performance.now()/300);x.save();x.globalCompositeOperation='lighter';const pz=D.pz?D.pz.z:[D.sx+.5,D.sy+.7,.45,.22],zx=pz[0]*T,zy=pz[1]*T,g_=x.createRadialGradient(0,0,0,0,0,1);x.save();x.translate(zx,zy);x.scale(pz[2]*T,pz[3]*T);g_.addColorStop(0,`rgba(255,240,190,${a*.28})`);g_.addColorStop(.75,`rgba(255,220,150,${a*.2})`);g_.addColorStop(1,'rgba(255,210,140,0)');x.fillStyle=g_;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();x.restore();x.fillStyle='#fff';x.font='bold 11px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';x.lineWidth=3;x.lineJoin='round';x.strokeStyle='rgba(20,10,40,.85)';x.strokeText('▲ '+(D.floor+1)+'층',zx,zy+pz[3]*T+9);x.fillText('▲ '+(D.floor+1)+'층',zx,zy+pz[3]*T+9)}else img('arch',D.sx*T+16,D.sy*T+T,36)}]);
  for(const c of D.ch)if(sn(c.x,c.y))L.push([c.y,()=>chestDraw(x,c,T)]);
  if(D.pyre)L.push([-.5,()=>pyreDraw(x,T)]);if(D.phx)L.push([9998,()=>pyreTop(x,T)]);
  for(const z of (D.trees||[]))if(sn(z.x,z.y))L.push([z.y-.05,()=>treeDraw(x,z,T)]);
@@ -3662,8 +3677,9 @@ function move(dx,dy){
   if(!tacNow())chainFollow(ox,oy,o&&o.side==='a'?o:null);
   if(D.ch.some(c=>c.x===nx&&c.y===ny&&!c.open))setTimeout(()=>chestAt(nx,ny),180);
   if((D.ev||[]).some(e=>e.x===nx&&e.y===ny))setTimeout(()=>dEventAt(nx,ny),180);
-  if(nx===D.sx&&ny===D.sy){if(D.bossFloor&&!D.bossDead){dlog('수호자가 아직 버티고 있어요!','bad');return}
-   setTimeout(pathChoice,160);return false}
+  /* 포탈: 마법진 아무 곳이나 밟으면 바로 다음 층으로 이동 (수호자가 살아 있으면 안내는 한 번만) */
+  if(!onPortal(nx,ny))D.pzHold=0;else if(!D.pzHold||nx===D.sx&&ny===D.sy){if(D.bossFloor&&!D.bossDead){if(D.pzHold!==2)dlog('수호자가 아직 버티고 있어요!','bad');D.pzHold=2;return}
+   D.pzHold=1;setTimeout(pathChoice,160);return false}else if(D.pzHold===2&&D.bossDead){D.pzHold=1;setTimeout(pathChoice,160);return false}
  });
 }
 function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D.lead,D.lead.face);dlog('앞에 적이 없어요 (턴 소비 없음)','bad');hud();draw();return}pAct(()=>basicHit(D.lead,t))}
