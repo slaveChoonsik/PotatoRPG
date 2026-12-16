@@ -6953,10 +6953,10 @@ function sqPoll3(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(S.cafeLegacy==null){S.cafeLegacy=(S.cafeClear>0&&!S.sq.SQ_003)?1:0;save()}
  /* 던전 안: 구조 이벤트 대기 */
  if(SCREEN==='dungeon'&&D&&D._sq3pend&&!modalOpen()&&!SQ.busy&&!CUT.on)return sqRun(sq3Rescue);
- if(!sqFree())return;const vil=sqVil();
- /* NPC 배치 */
- {const Q2=S.sq.SQ_002,docHere=Q2&&(Q2.st==='AVAILABLE'||Q2.st==='COMPLETED')&&!SQC.on;if(pan==='camp'&&docHere){if(!CUT.acts.docN){const q=cutSnap(T2P.camp,.66,.45);cutAct('docN','doc',q[0],q[1],'idle')}CUT.acts.docN.mark=Q2.st==='AVAILABLE'?1:0}else if(CUT.acts.docN&&(!docHere||pan!=='camp'))delete CUT.acts.docN;
+ /* NPC 배치 — 메인 에피소드 진행 중에도 서 있어야 해요 (EP.03에서 신입을 찾아가야 함). 새 서브퀘를 주는 의사맨만 메인 중엔 숨김 */
+ if(sqFreeB()){const Q2=S.sq.SQ_002,docHere=Q2&&(Q2.st==='AVAILABLE'&&sqFree()||Q2.st==='COMPLETED')&&!SQC.on;if(pan==='camp'&&docHere){if(!CUT.acts.docN){const q=cutSnap(T2P.camp,.66,.45);cutAct('docN','doc',q[0],q[1],'idle')}CUT.acts.docN.mark=Q2.st==='AVAILABLE'?1:0}else if(CUT.acts.docN&&(!docHere||pan!=='camp'))delete CUT.acts.docN;
   if(pan==='ghq2'&&S.rookieNPC){if(!CUT.acts.rookN){const q=cutSnap(T2P.ghq2,.30,.64);cutAct('rookN','rookie',q[0],q[1],'doc',{ms:420})}}else if(CUT.acts.rookN&&pan!=='ghq2')delete CUT.acts.rookN}
+ if(!sqFree())return;const vil=sqVil();
  /* #02 */
  {let Q=S.sq.SQ_002;
   if(!Q&&S.ep1&&S.ep1.done&&S.ep1.endDay!=null){Q=S.sq.SQ_002={st:'WAITING',d0:S.ep1.endDay};save()}
