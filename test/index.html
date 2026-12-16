@@ -2508,7 +2508,7 @@ const P={
   const tier=(k,o)=>{const ok=!full&&!c&&p>=o.pot&&S.gold>=o.gold;return`<div class="mc"><b>${o.n}</b><small>감자 ${o.pot}개 + ${o.gold}골드 · ${o.d}</small>
    ${k==='elite'?`<div class="row">${Object.keys(CL).map(b=>`<button class="pri" data-act="scout" data-v="elite:${b}" ${ok?'':'disabled'}>${CL[b].n}</button>`).join('')}</div>`:`<button class="pri" data-act="scout" data-v="basic" ${ok?'':'disabled'}>스카우트하기</button>`}</div>`};
   modal(`<div class="mhead"><h2>주점 · 스카우트</h2><button data-act="close">닫기</button></div>
-  <p class="dim">감자와 골드를 내면 주점 주인 브루노가 용병을 수소문해 데려와요. 길드 정원 ${S.roster.length}/${capOf()} · 가진 감자 ${p}개 · 골드 ${S.gold}</p>
+  <p class="dim">감자와 골드를 내면 주점 주인 브루노가 용병을 수소문해 데려와요. 길드 용병 ${S.roster.length}명 (정원 무제한) · 가진 감자 ${p}개 · 골드 ${S.gold}</p>
   ${c?`<h2>찾아온 용병</h2><div class="cards">${mercCard(c,`${c.uq?`<div class="uq"><img src="${UNIQ[c.uq].face}" alt=""><div><b>${GRADE[c.gr].n} 용병 · ${UNIQ[c.uq].title}</b><small>“${UNIQ[c.uq].line}”</small></div></div>`:''}<div class="row"><button class="pri" data-act="sign" ${full?'disabled':''}>계약하기</button><button data-act="dismiss">돌려보내기</button>${fl('tavern')>=3&&S.lastScout?`<button data-act="rescout" title="주점 Lv.3 · 감자 없이 반값으로 다른 후보를 찾아요">다시 찾기 · ${Math.round(SCOUT[S.lastScout.split(':')[0]].gold/2)}골드</button>`:''}</div>`)}</div><p class="dim">계약하거나 돌려보내야 다음 스카우트를 할 수 있어요.</p>`:''}
   ${full?'<p style="color:#ff9a8a">길드 정원이 가득 찼어요. 용병을 내보내야 스카우트할 수 있어요.</p>':''}
   <div class="cards">${tier('basic',SCOUT.basic)}${tier('elite',SCOUT.elite)}</div>
@@ -3891,7 +3891,7 @@ const isDusk=()=>['afternoon','evening','night'].includes(S.phase);
 const PH_TIP={morning:'아침이에요. 농장에서 작물을 거두세요. 바로 던전으로 가도 돼요.',forenoon:'오전이에요. 용병단을 편성하고 장비를 챙긴 뒤 던전으로 떠나세요.',
  afternoon:'오후예요. 던전에서 골드와 경험치를 모으세요.',evening:'저녁이에요. 시설을 둘러보고 야식을 먹거나 하루를 마치세요.',night:'밤이에요.'};
 const GLV=[0,40,120,280,520,900,1400,2100,3000];
-const capOf=()=>6+2*Math.max(1,fl('inn'));
+const capOf=()=>Infinity; // 길드 정원 무제한
 function addFame(n){if(!S.guild||!n)return;S.guild.fame+=n;let up=false;while(S.guild.lv<GLV.length&&S.guild.fame>=GLV[S.guild.lv]){S.guild.lv++;up=true}if(up)setTimeout(()=>toast(`길드 레벨 ${S.guild.lv}! 길드 본부를 더 높이 올릴 수 있어요`),300)}
 const ZONES=[{id:'forest',n:'초록 숲 미궁',a:1,b:5},{id:'cave',n:'이끼 동굴',a:6,b:10},{id:'deep',n:'심연 동굴',a:11,b:999}];
 const zoneOf=f=>ZONES.find(z=>f>=z.a&&f<=z.b);
@@ -3941,7 +3941,7 @@ function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
  <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
- <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 정원 ${S.roster.length}/${capOf()}</small><small>${S.mtax&&S.mtax.on?`메타몽값 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
+ <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`메타몽값 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
 function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="roster">용병단</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
@@ -3953,7 +3953,7 @@ Object.assign(P,{
   const row=m=>{const j=JOBS[m.job],idx=S.party.indexOf(m.id),ok=canSortie(m);return`<div class="rr ${idx>=0?'on':''}" data-act="mdet" data-v="${m.id}" role="button" tabindex="0">
    <img class="px" src="${mercSpr(m).url}" alt=""><span class="nm"><b>${esc(m.name)}</b><small>${j.n}${j.tier?' '+j.tier+'차':''} · Lv.${m.lv}</small></span>${grHtml(m)}${condHtml(m)}
    <small class="${ok?'':'bad'}">${idx>=0?`출전 ${idx+1}번`:ok?'출정 가능':'출정 불가'}</small></div>`};
-  modal(`<div class="mhead"><h2>용병단 <small class="dim">${S.roster.length}/${capOf()}명 · 출전 ${S.party.length}/4</small></h2><button data-act="close">닫기</button></div>
+  modal(`<div class="mhead"><h2>용병단 <small class="dim">${S.roster.length}명 · 출전 ${S.party.length}/4</small></h2><button data-act="close">닫기</button></div>
   <p class="dim">용병을 누르면 능력치·특성·스킬·장비를 볼 수 있어요. 출전 순서 1번이 앞장서요.</p><div class="rlist">${S.roster.map(row).join('')}</div>`,'wide')},
  mdet(id){const m=byId(id);if(!m)return P.roster();EQBACK='mdet:'+id;const idx=S.party.indexOf(m.id),G=GTYPE[m.gt||'bal'],Ps=PERS[m.ps];
   const eqs=SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`<div class="eqr"><b>${SLOTN[sl]}</b> ${it?`${itName(it)}<small>${itStat(it)}</small>`:'<small class="dim">비어 있음</small>'}</div>`}).join('');
@@ -4020,7 +4020,7 @@ const BDEF={
  kitchen:{n:'식당',id:'kitchen',x:22,y:9,w:3,d:3,H:16,rh:10,wall:'#e8d8b0',wallD:'#bfae86',roof:'#c0603a',roofD:'#8a3e22',mat:'frame',chim:1,need:2},
  store:{n:'창고',id:'store',x:12,y:22,w:3,d:3,H:14,rh:9,wall:'#8a6a4a',wallD:'#64482e',roof:'#5a6a3a',roofD:'#3e4a26',mat:'wood',need:4}};
 const FAC={
- inn:{d:'용병 정원 · 밤 회복 · 농장 수확 시간 단축',eff:l=>`정원 ${6+2*l}명 · 밤 회복 +${(l-1)*5}% · 수확 시간 -${(l-1)*6}%`},
+ inn:{d:'밤 회복 · 농장 수확 시간 단축',eff:l=>`밤 회복 +${(l-1)*5}% · 수확 시간 -${(l-1)*6}%`},
  tavern:{d:'용병 스카우트',eff:l=>`희귀 확률 +${(l-1)*4}% · 영웅 확률 +${(l-1)*2}% · 스카우트 레벨 +${l-1}${l>=3?' · 후보 다시 찾기':''}`},
  forge:{d:'장비 제작',eff:l=>`제작 부위 ${[0,3,5,7,7,7][l]}종${l>=2?' · 상위 등급 확률 +'+(l-1)+'%':''}${l>=4?' · 전설 등급 제작 가능':''}`},
  clinic:{d:'부상 치료',eff:l=>`치료비 -${(l-1)*10}%${l>=3?' · 치료하면 피로도 해소':''}${l>=5?' · 회복 중 패널티 없음':''}`},

@@ -111,7 +111,7 @@ const P={
   const tier=(k,o)=>{const ok=!full&&!c&&p>=o.pot&&S.gold>=o.gold;return`<div class="mc"><b>${o.n}</b><small>감자 ${o.pot}개 + ${o.gold}골드 · ${o.d}</small>
    ${k==='elite'?`<div class="row">${Object.keys(CL).map(b=>`<button class="pri" data-act="scout" data-v="elite:${b}" ${ok?'':'disabled'}>${CL[b].n}</button>`).join('')}</div>`:`<button class="pri" data-act="scout" data-v="basic" ${ok?'':'disabled'}>스카우트하기</button>`}</div>`};
   modal(`<div class="mhead"><h2>주점 · 스카우트</h2><button data-act="close">닫기</button></div>
-  <p class="dim">감자와 골드를 내면 주점 주인 브루노가 용병을 수소문해 데려와요. 길드 정원 ${S.roster.length}/${capOf()} · 가진 감자 ${p}개 · 골드 ${S.gold}</p>
+  <p class="dim">감자와 골드를 내면 주점 주인 브루노가 용병을 수소문해 데려와요. 길드 용병 ${S.roster.length}명 (정원 무제한) · 가진 감자 ${p}개 · 골드 ${S.gold}</p>
   ${c?`<h2>찾아온 용병</h2><div class="cards">${mercCard(c,`${c.uq?`<div class="uq"><img src="${UNIQ[c.uq].face}" alt=""><div><b>${GRADE[c.gr].n} 용병 · ${UNIQ[c.uq].title}</b><small>“${UNIQ[c.uq].line}”</small></div></div>`:''}<div class="row"><button class="pri" data-act="sign" ${full?'disabled':''}>계약하기</button><button data-act="dismiss">돌려보내기</button>${fl('tavern')>=3&&S.lastScout?`<button data-act="rescout" title="주점 Lv.3 · 감자 없이 반값으로 다른 후보를 찾아요">다시 찾기 · ${Math.round(SCOUT[S.lastScout.split(':')[0]].gold/2)}골드</button>`:''}</div>`)}</div><p class="dim">계약하거나 돌려보내야 다음 스카우트를 할 수 있어요.</p>`:''}
   ${full?'<p style="color:#ff9a8a">길드 정원이 가득 찼어요. 용병을 내보내야 스카우트할 수 있어요.</p>':''}
   <div class="cards">${tier('basic',SCOUT.basic)}${tier('elite',SCOUT.elite)}</div>

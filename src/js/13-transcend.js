@@ -89,7 +89,7 @@ const isDusk=()=>['afternoon','evening','night'].includes(S.phase);
 const PH_TIP={morning:'아침이에요. 농장에서 작물을 거두세요. 바로 던전으로 가도 돼요.',forenoon:'오전이에요. 용병단을 편성하고 장비를 챙긴 뒤 던전으로 떠나세요.',
  afternoon:'오후예요. 던전에서 골드와 경험치를 모으세요.',evening:'저녁이에요. 시설을 둘러보고 야식을 먹거나 하루를 마치세요.',night:'밤이에요.'};
 const GLV=[0,40,120,280,520,900,1400,2100,3000];
-const capOf=()=>6+2*Math.max(1,fl('inn'));
+const capOf=()=>Infinity; // 길드 정원 무제한
 function addFame(n){if(!S.guild||!n)return;S.guild.fame+=n;let up=false;while(S.guild.lv<GLV.length&&S.guild.fame>=GLV[S.guild.lv]){S.guild.lv++;up=true}if(up)setTimeout(()=>toast(`길드 레벨 ${S.guild.lv}! 길드 본부를 더 높이 올릴 수 있어요`),300)}
 const ZONES=[{id:'forest',n:'초록 숲 미궁',a:1,b:5},{id:'cave',n:'이끼 동굴',a:6,b:10},{id:'deep',n:'심연 동굴',a:11,b:999}];
 const zoneOf=f=>ZONES.find(z=>f>=z.a&&f<=z.b);
@@ -139,7 +139,7 @@ function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
  <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
- <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 정원 ${S.roster.length}/${capOf()}</small><small>${S.mtax&&S.mtax.on?`메타몽값 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
+ <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`메타몽값 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
 function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="roster">용병단</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
@@ -151,7 +151,7 @@ Object.assign(P,{
   const row=m=>{const j=JOBS[m.job],idx=S.party.indexOf(m.id),ok=canSortie(m);return`<div class="rr ${idx>=0?'on':''}" data-act="mdet" data-v="${m.id}" role="button" tabindex="0">
    <img class="px" src="${mercSpr(m).url}" alt=""><span class="nm"><b>${esc(m.name)}</b><small>${j.n}${j.tier?' '+j.tier+'차':''} · Lv.${m.lv}</small></span>${grHtml(m)}${condHtml(m)}
    <small class="${ok?'':'bad'}">${idx>=0?`출전 ${idx+1}번`:ok?'출정 가능':'출정 불가'}</small></div>`};
-  modal(`<div class="mhead"><h2>용병단 <small class="dim">${S.roster.length}/${capOf()}명 · 출전 ${S.party.length}/4</small></h2><button data-act="close">닫기</button></div>
+  modal(`<div class="mhead"><h2>용병단 <small class="dim">${S.roster.length}명 · 출전 ${S.party.length}/4</small></h2><button data-act="close">닫기</button></div>
   <p class="dim">용병을 누르면 능력치·특성·스킬·장비를 볼 수 있어요. 출전 순서 1번이 앞장서요.</p><div class="rlist">${S.roster.map(row).join('')}</div>`,'wide')},
  mdet(id){const m=byId(id);if(!m)return P.roster();EQBACK='mdet:'+id;const idx=S.party.indexOf(m.id),G=GTYPE[m.gt||'bal'],Ps=PERS[m.ps];
   const eqs=SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`<div class="eqr"><b>${SLOTN[sl]}</b> ${it?`${itName(it)}<small>${itStat(it)}</small>`:'<small class="dim">비어 있음</small>'}</div>`}).join('');
