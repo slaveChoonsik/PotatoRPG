@@ -54,6 +54,8 @@ function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
   window.__ptSup=performance.now();ptR()},true);
  document.addEventListener('click',e=>{if(window.__ptSup&&performance.now()-window.__ptSup<300&&e.target.closest&&e.target.closest('#ptov')){e.stopPropagation();e.preventDefault()}},true)}
 function openParty2(){ptDragInit();if(!byId(PT.sel))PT.sel=S.party[0]||null;ptR()}
+/* 칸보다 긴 글자는 칸에 맞게 글자 크기를 줄여요 (잘림·줄바꿈 방지) */
+function fitTx(root,sel){const go=()=>root.querySelectorAll(sel).forEach(e=>{e.style.fontSize='';const W=e.clientWidth;if(!W||e.scrollWidth<=W)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>W&&f>6){f-=.5;e.style.setProperty('font-size',f+'px','important')}});go();try{document.fonts.ready.then(go)}catch(e){}}
 function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=ptList();
  const rows=Math.max(1,Math.ceil(L.length/5));PT.off=Math.max(0,Math.min(PT.off,rows-3));
  const xs=[154,300,445,591,737],ys=[297,433,570];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
@@ -66,12 +68,12 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=1',W,H),
  <button class="cssort" style="${X(806,198,124,52)}" data-pt="sort" title="정렬 방향 바꾸기">${PT.asc?'<i>▲</i>':''}</button>${cells}
  <button class="ckar" style="${X(885,286,38,46)}" data-pt="up"></button><button class="ckar" style="${X(885,658,38,46)}" data-pt="dn"></button>${sl}
  <div class="csport" style="${X(980,508,150,155)}">${m?`<img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt="">`:''}</div>
- <div class="csstar pts" style="${X(1158,500,290,44)}">${m?`<span class="ystar">${'★'.repeat(g)}</span><b>${esc(m.name)} <small>Lv.${m.lv}</small></b>`:'<b class="dim">용병을 골라요</b>'}</div>
+ <div class="csstar pts" style="${X(1158,484,290,62)}">${m?`<b class="fit1"><i>${esc(m.name)}</i> <small>Lv.${m.lv}</small></b><span class="ystar">${'★'.repeat(g)}</span>`:'<b class="dim">용병을 골라요</b>'}</div>
  ${(()=>{const t1=m?((j&&j.role)||'-'):'-';return`<div class="csv ptv ptrole" style="${X(1376,566,150,46)}">${esc(t1)}</div>`})()}
  ${m?`<div class="pteq" style="${X(1282,746,268,86)}">${SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`<button class="pteqs ${it?'on':''}" style="--gc:${it?RAR[it.rar].c:'transparent'}" data-pt="eq" title="${SLOTN[sl]}${it?' · '+esc(itName(it).replace(/<[^>]*>/g,'')):' · 비어 있음'} — 눌러서 장비 바꾸기">${it?(it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc)):`<small>${SLOTN[sl].slice(0,2)}</small>`}</button>`}).join('')}</div>`:''}<div class="csv ptv" style="${X(1380,633,142,36)}">${m?numF(mPow(m)):'-'}</div>
  ${m?`<button class="ptfav ${m.fav?'on':''}" style="${X(1452,486,82,66)}" data-pt="fav" title="즐겨찾기 — 춘식이 수용소 공용 숙소에 서 있어요">${m.fav?'♥':'♡'}</button>`:''}
  <button class="ptbtn" style="${X(414,747,368,80)}" data-pt="auto"></button><button class="ptbtn" style="${X(830,744,424,86)}" data-pt="done"></button>
-`;
+`;fitTx(st,'.fit1,.ptrole');
  st.onclick=e=>{const t=e.target.closest('[data-pt]');if(!t)return;const a=t.dataset.pt,v=t.dataset.v;
   if(a==='close'||a==='done'){$('#ptov').remove();save();render();if(a==='done')toast(`파티 편성 완료 · ${S.party.length}명`);return}
   if(a==='eq'){const id=PT.sel;if(!byId(id))return;$('#ptov').remove();save();window.__mdPT=1;try{EP0.ev['p:eq']=1}catch(e){}return openMdet(id)}
@@ -117,7 +119,7 @@ function fgOdds(I,eu){const v=I.g/1000+I.w/20+I.i/10,e=eu?I.e:0;const p4=Math.mi
 const fgDur=(I,eu)=>Math.round(120+I.g/50+I.w*2+I.i*4+(eu?I.e*15:0))*1000;
 function fgRoll(I,eu){const o=fgOdds(I,eu),r=Math.random(),st=r<o.p4?4:r<o.p4+o.p3?3:2;const top=Math.max(1,...S.roster.map(m=>m.lv)),lv=Math.max(1,Math.min(10,Math.ceil(top/4)+(Math.random()<.25?1:0)));
  const rc=pick(RECIPE.filter(r=>r.wt!=null)),it=rollItem(rc,lv);const ri=st===2?0:st===3?1:2+(Math.random()<.25?1:0);const m0=RAR[it.rar].m,m1=RAR[ri].m;for(const k of ['atk','def','hp','spd'])if(it[k])it[k]=Math.round(it[k]/m0*m1);if(it.crit)it.crit=+(it.crit/m0*m1).toFixed(3);it.rar=ri;
- it.wst=st;it.wset=st===4?pick(['lily','rose','wing']):null;it.name=`${st===2?'나무':st===3?'덩굴':{lily:'백합의',rose:'장미의',wing:'날개의'}[it.wset]} ${rc.n}`;it.opt=[];const ks=Object.keys(OPT);for(let i=0;i<[0,1,2][st-2];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(lv)])}return it}
+ it.wst=st;it.wset=st===4?pick(['lily','rose','wing']):null;it.name=`${st===2?'나무':st===3?'덩굴':{lily:'백합의',rose:'장미의',wing:'날개의'}[it.wset]} ${rc.n}`;it.opt=[];const ks=Object.keys(OPT);for(let i=0;i<[0,1,2][st-2];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(lv)])}return wpnFix(it)}
 const EN_MAX=10,ENB2=[.9,.85,.8,.7,.6,.5,.42,.35,.28,.2];
 function enOdds(it,I,eu){const en=it.en||0,need=(1+en)*(400+it.lv*80),v=(I.g/need)*.5+I.w/(20+en*10)*.25+I.i/(10+en*5)*.25;let s=Math.min(.98,ENB2[en]*Math.min(1.25,.55+v*.45));const d=en<3?0:Math.max(0,(en-2)*.025-(eu?I.e*.01:0));return{s,d,f:Math.max(0,1-s-d)}}
 function openForge(){FG.tab=FG.tab||'craft';fgR();clearInterval(openForge.iv);openForge.iv=setInterval(()=>{if(!$('#fgov'))return clearInterval(openForge.iv);fgUpd()},500)}
@@ -148,7 +150,7 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
   if(a==='start'){const I=FG.in,sl=fgS(),i=sl.indexOf(null);if(i<0)return toast('제작대가 모두 사용 중이에요');if(sq2Free()){if((S.res.iore||0)<SQ2NEED)return toast(`철광석 ${SQ2NEED}개가 필요해요 (보유 ${S.res.iore||0}) · 광산에서 캐 오세요`);S.res.iore-=SQ2NEED;const slot={t0:Date.now(),dur:30000,it:sq2Wand(),sq:2};sl[i]=slot;save();render();fgR();try{SFX.play('heavy')}catch(e){}sq2Obj();sqRun(()=>sq2Flash(slot,i));return}for(const k of ['g','w','i'])if(I[k]<FGR[k][1])return toast(`최소 투입량을 채워 주세요 · 골드 500 · 나무 10 · 철괴 5 이상`);{const NM={g:'골드',w:'나무',i:'철괴',e:'정수'},lack=['g','w','i',FG.eu?'e':null].filter(k=>k&&fgHave(k)<I[k]);if(lack.length)return toast(`재료가 부족해요 · ${lack.map(k=>`${NM[k]} ${numF(I[k]-fgHave(k))} 부족`).join(' · ')}`)}if(S.items.length>=storeCap())return toast('장비 보관함이 가득 찼어요');
    for(const k of ['g','w','i'])fgTake(k,I[k]);if(FG.eu)fgTake('e',I.e);sl[i]={t0:Date.now(),dur:fgDur(I,FG.eu),it:fgRoll(I,FG.eu)};save();render();fgR();return toast('🔨 제작을 시작했어요!')}
   if(a==='claim'){const sl=fgS(),x=sl[+v];if(!x||Date.now()<x.t0+x.dur)return;if(S.items.length>=storeCap())return toast('장비 보관함이 가득 찼어요');const it=x.it;it.id=++S.uid;S.items.push(it);sl[+v]=null;if(x.sq===2)sq2Crafted(it);save();render();fgR();
-   const strip=t=>String(t).replace(/<[^>]*>/g,'');return sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:it.sq2?'<img src="assets/sq/newwand.png?v=2" alt="">':`<div style="width:62%;aspect-ratio:1;margin:auto">${wIcon(it,'fgi big')}</div>`,name:strip(itName(it)),desc:`${SLOTN[it.slot]} · 장비 Lv${it.lv} · 착용 Lv.${it.req} 이상 · ${strip(itStat(it))}`}).then(()=>{if(x.sq===2){const o=$('#fgov');if(o)o.remove();SQ.busy=0;sqRun(sq2Give)}})}
+   const strip=t=>String(t).replace(/<[^>]*>/g,'');return sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:it.sq2?'<img src="assets/sq/newwand.png?v=2" alt="">':`<div style="width:62%;aspect-ratio:1;margin:auto">${wIcon(it,'fgi big')}</div>`,name:strip(itName(it)),desc:`${SLOTN[it.slot]} · 장비 Lv${it.lv}${reqTx(it)} · ${strip(itStat(it))}`}).then(()=>{if(x.sq===2){const o=$('#fgov');if(o)o.remove();SQ.busy=0;sqRun(sq2Give)}})}
   if(a==='pick'){FG.list=!FG.list;return fgR()}if(a==='sel'){FG.sel=+v;FG.list=false;return fgR()}
   if(a==='enh'){const it=itemById(FG.sel),I=FG.ein;if(!it||(it.en||0)>=EN_MAX)return;for(const k of ['g','w','i',FG.eeu?'e':null].filter(Boolean))if(fgHave(k)<I[k])return toast('재료가 부족해요');if(I.g<FGR.g[1])return toast('골드를 500 이상 넣어 주세요');
    const o=enOdds(it,I,FG.eeu);for(const k of ['g','w','i'])fgTake(k,I[k]);if(FG.eeu)fgTake('e',I.e);const r=Math.random();

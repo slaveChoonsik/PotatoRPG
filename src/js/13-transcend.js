@@ -59,7 +59,7 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  fsel:v=>{if(v[0]==='r')FS.r=+v.slice(1);else FS.l=+v.slice(1);P.forge()},
  craft:()=>{const rc=RECIPE[FS.r],l=FS.l,cost=craftCost(l);if(rcLock(rc)||S.items.length>=storeCap())return;if(S.gold<cost||!Object.entries(rc.need).every(([k,n])=>(S.mats[mkey(k,l)]||0)>=n))return;
   for(const [k,n] of Object.entries(rc.need))S.mats[mkey(k,l)]-=n;S.gold-=cost;const it=rollItem(rc,l);S.items.push(it);save();render();P.forge();
-  modal(`<div class="mhead"><h2>제작 완료!</h2><button data-act="open" data-v="forge">대장간으로</button></div><div class="mc">${itName(it)}<small>${SLOTN[it.slot]} · 장비 Lv${it.lv} · 착용 Lv.${it.req} 이상 · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')+' 전용'}</small><small>${itStat(it)}</small></div><p class="dim">여관이나 용병단에서 장비 버튼을 눌러 착용하세요.</p>`)},
+  modal(`<div class="mhead"><h2>제작 완료!</h2><button data-act="open" data-v="forge">대장간으로</button></div><div class="mc">${itName(it)}<small>${SLOTN[it.slot]} · 장비 Lv${it.lv}${reqTx(it)} · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')+' 전용'}</small><small>${itStat(it)}</small></div><p class="dim">여관이나 용병단에서 장비 버튼을 눌러 착용하세요.</p>`)},
  enh:v=>{const it=itemById(+v);if(!it||(it.en||0)>=5)return;const c=enCost(it);if(S.gold<c)return;S.gold-=c;if(Math.random()<EN_RATE[it.en||0]){it.en=(it.en||0)+1;toast(`강화 성공! ${it.name} +${it.en}`)}else toast('강화 실패… 골드만 사라졌어요');save();render();P.forge('bag')},
  scrap:v=>{const it=itemById(+v);if(!it||ownerOf(it)||it.lock)return;S.items=S.items.filter(i=>i!==it);const rc=RECIPE.find(r=>r.id===it.rc),k=Object.keys(rc.need)[0];S.mats[mkey(k,it.lv)]=(S.mats[mkey(k,it.lv)]||0)+1;save();P.forge('bag');toast(`분해해서 ${MAT[k]} Lv${it.lv} 1개를 얻었어요`)},
  eqm:v=>P.eq(+v),
@@ -114,7 +114,7 @@ function achCheck(){if(!S||!S.ach||!S.rec)return;for(const a of ACH)if(!S.ach.in
 /* 저장: 버전 · 마이그레이션 · 하루 단위 백업 */
 function validSave(s){return!!(s&&Array.isArray(s.roster)&&s.forge&&typeof s.day==='number')}
 function migrate(s){
- s.items=s.items||[];s.mats=s.mats||{};s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
+ s.items=s.items||[];s.items.forEach(wpnFix);s.mats=s.mats||{};s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
  s.guild=s.guild||{lv:1,fame:0};s.rec=s.rec||{runs:0,kills:0,bossKills:0,deep:s.best||0,zones:[]};s.ach=s.ach||[];
  if(!PHN[s.phase])s.phase='morning';
  const fix=m=>{m.eq=m.eq||{};if(m.base==='rog'&&!m.lpc){m.lpc=1;if(m.qk&&Math.random()<.2&&!m.qk.includes('lockpick'))m.qk.push('lockpick')}if(!m.qk)m.qk=m.uq?(UQQK[m.uq]||[]):rollQuirks();if(m.uq&&UNIQ[m.uq]){m.gr=UNIQ[m.uq].gr||'L';m.name=UNIQ[m.uq].name}if(!m.gr)m.gr='N';if(!m.ps)m.ps=rollPers();if(!m.gt)m.gt=rollGT();m.fat=m.fat||0;m.inj=m.inj||0};

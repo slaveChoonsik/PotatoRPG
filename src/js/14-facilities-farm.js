@@ -284,7 +284,7 @@ ACT.devch=v=>{const [i,j]=v.split('|').map(Number),e=D&&D.ev[i];if(!e)return clo
 /* 정예 · 황금 몬스터 · 그 밖의 층 시작 처리 */
 const NOMAPX=1;
 const MARTCH={3:[[4,5,1]]};
-function mkWpn2(){const rc=pick(RECIPE.filter(r=>r.wt!=null)),top=Math.max(1,...S.roster.map(m=>m.lv)),it=rollItem(rc,Math.max(1,Math.min(10,Math.ceil(top/4))));const m0=RAR[it.rar].m;for(const k of ['atk','def','hp','spd'])if(it[k])it[k]=Math.round(it[k]/m0);if(it.crit)it.crit=+(it.crit/m0).toFixed(3);Object.assign(it,{rar:0,wst:2,wset:null,name:'나무 '+rc.n,opt:[]});return it}
+function mkWpn2(){const rc=pick(RECIPE.filter(r=>r.wt!=null)),top=Math.max(1,...S.roster.map(m=>m.lv)),it=rollItem(rc,Math.max(1,Math.min(10,Math.ceil(top/4))));const m0=RAR[it.rar].m;for(const k of ['atk','def','hp','spd'])if(it[k])it[k]=Math.round(it[k]/m0);if(it.crit)it.crit=+(it.crit/m0).toFixed(3);Object.assign(it,{rar:0,wst:2,wset:null,name:'나무 '+rc.n,opt:[]});return wpnFix(it)}
 function dExtra(){if(D.mart)D.ch=((DT()?(DT().CH||{}):MARTCH)[D.floor]||[]).map(([x,y,gd])=>({x:x+3,y:y+3,gold:!!gd,mart:1}));D.chief=D.lead;D.tq=null;D.warn=null;
  const foes=onMap('e').filter(u=>!u.boss);if(D.floor>=3)for(const f of foes)if(Math.random()<(.08+D.floor*.005)*(DM().elite||1)){Object.assign(f,{elite:1,name:'정예 '+f.name,maxhp:Math.round(f.maxhp*1.8),hp:Math.round(f.hp*1.8),atk:Math.round(f.atk*1.3),def:Math.round(f.def*1.2)})}
  if(S.bonus&&S.bonus.day===S.day&&S.bonus.gold&&!S.bonus.used&&foes.length){const f=pick(foes);S.bonus.used=1;Object.assign(f,{golden:1,name:'황금 '+f.name.replace('정예 ',''),maxhp:Math.round(f.maxhp*1.5),hp:Math.round(f.hp*1.5)});dlog('어딘가에서 황금빛이 반짝여요…','gold')}

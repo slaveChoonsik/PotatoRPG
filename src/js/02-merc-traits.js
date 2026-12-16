@@ -111,7 +111,7 @@ function newGame(){
  S.ep0={st:'01'};
  S.tavern=genTavern();
 }
-function save(){try{S.ver=SAVE_VER;achCheck();const prev=localStorage.getItem(KEY);if(prev&&S._bd!==S.day){try{if(validSave(JSON.parse(prev)))localStorage.setItem(KEY+'_bak',prev)}catch(e){}S._bd=S.day}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{S.ver=SAVE_VER;(S.items||[]).forEach(wpnFix);achCheck();const prev=localStorage.getItem(KEY);if(prev&&S._bd!==S.day){try{if(validSave(JSON.parse(prev)))localStorage.setItem(KEY+'_bak',prev)}catch(e){}S._bd=S.day}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const UQDEL=['chain','neko','talis','bride','ember','sylvi','rafa','tete'];
 function oldWpnPurge(){const OLD=['sword','bow','dagger','staff','relic'];const gone=new Set((S.items||[]).filter(it=>OLD.includes(it.rc)).map(it=>it.id));if(!gone.size)return;S.items=S.items.filter(it=>!gone.has(it.id));(S.roster||[]).forEach(m=>{if(m.eq)for(const k of Object.keys(m.eq))if(gone.has(m.eq[k]))delete m.eq[k];m.hp=Math.min(m.hp,stats(m).hp)})}
 function starterPurge(){if(S.starterGone)return;S.starterGone=1;const OLD=['레온','미라','카엘','세라'];const gone=S.roster.filter(m=>!m.uq&&OLD.includes(m.name));if(!gone.length)return;
@@ -148,7 +148,7 @@ const RECIPE=[
  {id:'w_dagger',n:'단검',slot:'w',cls:['rog'],need:{metal:3},wt:1,am:.9},
  {id:'w_fan',n:'부채',slot:'w',cls:['rog'],need:{hide:2,ess:1},wt:5,am:.85},
  {id:'w_bow',n:'활',slot:'w',cls:['arc'],need:{metal:1,hide:2},wt:0,am:1},
- {id:'w_wand',n:'완드',slot:'w',cls:['mag'],need:{metal:1,ess:2},wt:6,am:1.1},
+ {id:'w_wand',n:'완드',slot:'w',cls:['mag','hea'],need:{metal:1,ess:2},wt:6,am:1.1},
  {id:'w_staff',n:'지팡이',slot:'w',cls:['hea'],need:{metal:1,ess:2},wt:4,am:.8},
  {id:'w_harp',n:'하프',slot:'w',cls:['hea'],need:{metal:1,hide:1,ess:1},wt:7,am:.7},
  {id:'heavy',n:'중갑',slot:'a',cls:['war'],need:{metal:3,hide:1}},
@@ -162,6 +162,11 @@ const RECIPE=[
  {id:'neck',n:'목걸이',slot:'n',cls:['war','arc','rog','mag','hea'],need:{ess:2}}];
 const SLOTN={w:'무기',h:'투구',a:'갑옷',g:'장갑',b:'신발',k:'망토',n:'목걸이',c:'반지'};
 const reqLv=lv=>(lv-1)*4+1;
+/* 무기 공격력: 별이 높으면 장비 레벨과 상관없이 항상 더 세요 (같은 종류 기준. ★2 최고 < ★3 최저, ★3 최고 < ★4 최저)
+   ★2 7~43 · ★3 46~60 · ★4 62~80(희귀) / 63~90(영웅) / 66~115(전설), 여기에 무기 종류 배율(am)을 곱함 */
+function wpnAtk(am,lv,st,rar){const b=st>=4?60+lv*(rar>=4?5.5:rar===3?3:2):st===3?45+lv*1.5:3+lv*4;return Math.round(b*am)}
+/* 이미 가진 무기에도 같은 규칙 적용 (저장할 때마다 확인) */
+function wpnFix(it){if(it&&it.slot==='w'&&it.wt!=null){const rc=RECIPE.find(r=>r.wt===it.wt);if(rc){it.atk=wpnAtk(rc.am,it.lv||1,it.wst||2,it.rar||0);it.cls=rc.cls}}return it}
 function rollItem(rc,ml){
  const r=Math.random(),lv=Math.max(1,Math.min(10,ml+(r<.15?1:r<.3?-1:0)));
  const FL=(S.fac&&S.fac.forge)||1;let q=Math.random()-.01*(FL-1),ri=0;for(let i=RAR.length-1;i>=0;i--){const cum=RAR.slice(i).reduce((a,x)=>a+x.p,0);if(q<cum){ri=i;break}}if(ri===4&&FL<4)ri=3;
@@ -182,7 +187,7 @@ function rollItem(rc,ml){
  if(ASL[rc.slot]!=null)it.aset=aSetOf(it);
  if(rc.slot==='a'&&ri>=1){it.ofi=ofiRoll(ri);it.name=OUTN[it.ofi]}
  it.opt=[];const ks=Object.keys(OPT);for(let i=0;i<[0,1,1,2,3][ri];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(lv)])}
- return it;
+ return wpnFix(it);
 }
 const itemById=id=>S.items.find(i=>i.id===id);
 const eqOf=m=>Object.values(m.eq||{}).map(itemById).filter(Boolean);
@@ -196,7 +201,8 @@ const ofiRoll=ri=>{const row=ri>=4?(Math.random()<.5?3:4):ri-1;return row*10+Mat
 const ASL={h:0,a:1,g:2,b:3,k:4},aSetOf=it=>it.aset!=null?it.aset:it.rc==='heavy'?1:it.rc==='light'?0:it.rc==='robe'?2:(it.id||0)%3;
 const aIcon=(it,c='')=>it.ofi!=null?`<i class="wic oic ${c}" style="background-position:${(it.ofi%10)/9*100}% ${Math.floor(it.ofi/10)/4*100}%"></i>`:`<i class="wic aic ${c}" style="background-position:${(aSetOf(it)*5+ASL[it.slot])/14*100}% ${Math.min(4,it.rar||0)/4*100}%"></i>`;
 const itName=it=>`${ofiOk(it)&&''}${it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc)}<b style="color:${RAR[it.rar].c}">${it.wst?`<span class="wst">${'★'.repeat(it.wst)}</span> `:`[${RAR[it.rar].n}] `}${esc(it.name)}${it.en?' +'+it.en:''}</b>`;
-const canWear=(m,it)=>!it.cls.includes(m.base)?'직업 제한':m.lv<it.req?`Lv.${it.req} 필요`:'';
+const canWear=(m,it)=>it.sq2?'선물할 물건':!it.cls.includes(m.base)?'직업 제한':it.slot!=='w'&&m.lv<it.req?`Lv.${it.req} 필요`:'';
+const reqTx=it=>it.slot==='w'?'':` · 착용 Lv.${it.req} 이상`; // 무기는 레벨 제한 없음
 function killMerc(m){if(m.uq)(S.uqDead=S.uqDead||[]).push(m.uq);S.roster=S.roster.filter(r=>r.id!==m.id);S.party=S.party.filter(x=>x!==m.id);(S.graves=S.graves||[]).push({name:m.name,job:JOBS[m.job].n,lv:m.lv,day:S.day})}
 function ensureRoster(){if(!S.roster.length){const m=mk(pick(Object.keys(CL)),1);S.roster.push(m);S.party=[m.id];return m}}
 

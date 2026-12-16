@@ -155,9 +155,9 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .ptslot{border-radius:12%;overflow:hidden;background:#3a1a34!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ptslot img{width:82%;height:70%;object-fit:contain}.ptslot span{font-size:.95cqw;font-weight:800;color:#ffe8f8;white-space:nowrap}
 .ptslot:hover{box-shadow:0 0 0 .25cqw #ff8aa8!important}
-.csstar.pts{background:rgb(253,208,227);gap:.2cqw;font-size:2.1cqw}.csstar.pts b{font-size:1.25cqw;color:#5a2a44;margin-left:.8cqw;white-space:nowrap}.csstar.pts small{font-size:.9cqw;color:#9a6a80}
+.csstar.pts{background:rgb(253,208,227);flex-direction:column;align-items:flex-start;justify-content:center;gap:.15cqw;font-size:1.6cqw;line-height:1.15}.csstar.pts b{display:block;width:100%;font-size:1.35cqw;color:#5a2a44;margin:0;white-space:nowrap;letter-spacing:0;text-align:left}.csstar.pts b i{font-style:normal}.csstar.pts small{font-size:.75em;color:#9a6a80}.csstar.pts .ystar{white-space:nowrap}
 .ptv{font-size:1.25cqw;color:#fff;text-shadow:0 1px 2px #3a1030,0 0 4px #3a103088;white-space:nowrap;overflow:hidden;background:#6a3268;border-radius:.6cqw}
-.ptrole{font-size:1.45cqw!important;font-weight:900}
+.ptrole{font-size:1.45cqw!important;font-weight:900;white-space:nowrap;justify-content:safe center}
 .pteq{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:.25cqw;padding:.3cqw;box-sizing:border-box;background:rgba(90,42,88,.18);border:.12cqw solid #d8a8c8;border-radius:.7cqw}
 #ptov .pteqs{position:relative;width:100%;height:100%;min-height:0;min-width:0;margin:0;border-radius:.45cqw;border:.12cqw solid #b880a8;background:#5a2a58;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:inset 0 0 0 .12cqw var(--gc);overflow:hidden}#ptov .pteqs img,#ptov .pteqs i,#ptov .pteqs canvas{max-width:86%;max-height:86%}#ptov .pteqs small{font-size:.8cqw;color:#e8c8e8;line-height:1}#ptov .pteqs.on{background:#3a1a40}#ptov .pteqs:hover{outline:.15cqw solid #ffd86a}
 .ptbtn{border-radius:3cqw}.ptbtn:hover{box-shadow:0 0 1.6cqw #ff9ad8aa!important}

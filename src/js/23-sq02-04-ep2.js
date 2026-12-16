@@ -61,7 +61,7 @@ async function sq2Give(){const Q=sq2();const w=S.items.find(x=>x.sq2);if(!w){Q.s
  cutAnim('doc','idle');await epSay(DO('님아 잠깐만.'),ME('네?'),DO('나도 줄 거 있음.'));
  /* 완드 회수 + 4성 한손검 지급 + 기록 → 한 번에 저장 */
  let sw=null;if(!Q.rewarded){const w2=S.items.find(x=>x.sq2);if(w2){const ow=ownerOf(w2);if(ow)for(const k of Object.keys(ow.eq))if(ow.eq[k]===w2.id)delete ow.eq[k];S.items=S.items.filter(x=>x!==w2)}Q.wandGiven=1;
-  const rc=RECIPE.find(r=>r.id==='w_gs'),top=Math.max(1,...S.roster.map(m=>m.lv));sw=rollItem(rc,Math.max(1,Math.min(10,Math.ceil(top/4))));const m0=RAR[sw.rar].m,m1=RAR[3].m;for(const k of ['atk','def','hp','spd'])if(sw[k])sw[k]=Math.round(sw[k]/m0*m1);sw.rar=3;sw.wst=4;sw.wset=sw.wset||pick(['lily','rose','wing']);sw.name={lily:'백합의',rose:'장미의',wing:'날개의'}[sw.wset]+' 한손검';sw.sqRew=2;sw.id=sw.id||++S.uid;
+  const rc=RECIPE.find(r=>r.id==='w_gs'),top=Math.max(1,...S.roster.map(m=>m.lv));sw=rollItem(rc,Math.max(1,Math.min(10,Math.ceil(top/4))));const m0=RAR[sw.rar].m,m1=RAR[3].m;for(const k of ['atk','def','hp','spd'])if(sw[k])sw[k]=Math.round(sw[k]/m0*m1);sw.rar=3;sw.wst=4;sw.wset=sw.wset||pick(['lily','rose','wing']);sw.name={lily:'백합의',rose:'장미의',wing:'날개의'}[sw.wset]+' 한손검';sw.sqRew=2;sw.id=sw.id||++S.uid;wpnFix(sw);
   S.items.push(sw);Q.swordId=sw.id;Q.rewarded=1;Q.st='COMPLETED';Q.done=1;Q.doneDay=S.day;Q.obj=null;Q.arw=null}
  else sw=S.items.find(x=>x.id===Q.swordId);
  const ok=await sqCommit(sv=>sv.sq&&sv.sq.SQ_002&&sv.sq.SQ_002.rewarded);
