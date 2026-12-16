@@ -2,7 +2,7 @@
 - 저장 키를 분리(guild-rpg-test)해서 본 서버 세이브와 섞이지 않음
 - 클라우드 로그인/저장 끔(본 서버 계정 데이터 보호)
 - 화면 왼쪽 아래에 TEST 표시
-사용: python3 tools/mktest.py [원본 index.html 경로]"""
+사용: python3 tools/build.py /tmp/game.html && python3 tools/mktest.py /tmp/game.html"""
 import sys,os,re
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src=sys.argv[1] if len(sys.argv)>1 else os.path.join(root,'index.html')
