@@ -3537,11 +3537,11 @@ function aAI(u){
  for(const k of ready){const s=SK[k];if(s.k==='heal'&&(hurtA||(k==='revive'&&revivable().length))){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}}
  if(nearE.length)for(const k of ready){const s=SK[k];if(s.k==='buff'&&!(k==='encore'&&mates3.length<2)){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}}
  /* 리더가 후퇴 중이면 싸움을 끊고 리더 쪽으로 빠진다 (적에게 붙지 않는 칸 우선) */
- if(D.retreat&&cheb(u,L)>1){u.eng=null;const adjN=(x,y)=>E.filter(e=>e.hp>0&&Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=1).length;let best=null,bs=1e9;
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=u.x+dx,y=u.y+dy;if(!dWalk(x,y)||occAt(x,y))continue;const sc=Math.max(Math.abs(L.x-x),Math.abs(L.y-y))*10+adjN(x,y)*4;if(sc<bs){bs=sc;best=[x,y]}}
+ if(D.retreat&&(cheb(u,L)>1||E.some(e=>e.hp>0&&cheb(e,u)<=1))){u.eng=null;const adjN=(x,y)=>E.filter(e=>e.hp>0&&Math.max(Math.abs(e.x-x),Math.abs(e.y-y))<=1).length;let best=null,bs=1e9;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=u.x+dx,y=u.y+dy;if(!dWalk(x,y)||occAt(x,y)||inTele(x,y))continue;const sc=Math.max(Math.abs(L.x-x),Math.abs(L.y-y))*10+adjN(x,y)*4;if(sc<bs){bs=sc;best=[x,y]}}
   const cur=Math.max(Math.abs(L.x-u.x),Math.abs(L.y-u.y))*10+adjN(u.x,u.y)*4;
   if(best&&bs<cur){stepUnit(u,...best);return}
-  const s2=stepToward(u,L.x,L.y,400,true);if(s2){stepUnit(u,...s2);return}}
+  const s2=safeStep(u,stepToward(u,L.x,L.y,400,true));if(s2){stepUnit(u,...s2);return}}
  const adj=E.filter(e=>man(u,e)===1).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
  if(adj){faceTo(u,adj);for(const k of ready.filter(k=>SK[k].k==='atk').sort((a,b)=>SK[b].cd-SK[a].cd)){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}basicHit(u,adj);return}
  {const rt=rngTarget(u);if(rt){basicHit(u,rt);return}}
@@ -3550,9 +3550,9 @@ function aAI(u){
  // 한 번 노린 적은 쓰러지거나 멀어질 때까지 계속 노린다 (왔다 갔다 방지)
  if(u.eng&&(!u.eng.on||u.eng.hp<=0||cheb(u.eng,L)>6))u.eng=null;
  if(!u.eng)u.eng=E.filter(e=>e.aware&&cheb(e,L)<=3&&cheb(u,L)<=4).sort((a,b)=>cheb(u,a)-cheb(u,b))[0]||null;
- if(u.eng){const s=stepToward(u,u.eng.x,u.eng.y,400,true);if(s){stepUnit(u,...s);return}}
+ if(u.eng&&!D.retreat){const s=safeStep(u,stepToward(u,u.eng.x,u.eng.y,400,true));if(s){stepUnit(u,...s);return}}
  const F=[L,...(D.party||[]).filter(x=>x.on&&x.hp>0&&x!==L)],i=F.indexOf(u),ahead=i>0?F[i-1]:L;
- if(cheb(u,ahead)>1){const s=stepToward(u,ahead.x,ahead.y,400,true);if(s)stepUnit(u,...s)} // 바로 옆(대각선 포함)이면 가만히 기다린다
+ if(cheb(u,ahead)>1){const s=safeStep(u,stepToward(u,ahead.x,ahead.y,400,true));if(s)stepUnit(u,...s)} // 바로 옆(대각선 포함)이면 가만히 기다린다
 }
 /** 쓰러진 유닛 정리: 적 → 보상, 아군 → 25% 확률로 영영 떠남 */
 function reap(){
@@ -3589,7 +3589,8 @@ function chainFollow(ox,oy,swapped){
  const F=(D.party||[]).filter(u=>u.on&&u.hp>0&&u!==L&&!u.st.freeze);let px=ox,py=oy;
  for(const u of F){
   if(!D.retreat&&(u.eng&&u.eng.on||onMap('e').some(e=>e.aware&&cheb(e,u)<=3)))break; // 싸우는 중인 동료부터는 각자 판단
-  if(u===swapped){px=u.x;py=u.y;continue}           // 자리를 바꾼 동료는 이미 앞사람 자리에 있다
+  if(u===swapped){px=u.x;py=u.y;continue}
+   if(inTele(px,py))break;           // 자리를 바꾼 동료는 이미 앞사람 자리에 있다
   if(Math.max(Math.abs(u.x-px),Math.abs(u.y-py))!==1||occAt(px,py))break; // 줄이 끊기면 나머지는 AI가 따라온다
   const qx=u.x,qy=u.y;stepUnit(u,px,py);D.chained.add(u);px=qx;py=qy}
 }
@@ -3615,7 +3616,7 @@ function move(dx,dy){
  const o=occAt(nx,ny);if(o&&o.side==='e')return pAct(()=>{basicHit(L,o)}); // 적에게 부딪히면 공격
  pAct(()=>{
   const ox=L.x,oy=L.y,dE=(x,y)=>{let m=99;for(const e of onMap('e'))if(e.aware&&e.hp>0)m=Math.min(m,Math.max(Math.abs(e.x-x),Math.abs(e.y-y)));return m},d0=dE(ox,oy);
-  if(d0<=5&&dE(nx,ny)>d0)D.retreat=1; // 적에게서 멀어지는 이동 = 후퇴 → 동료도 전투를 끊고 따라온다
+  if(d0<=7&&dE(nx,ny)>d0)D.retreat=1; // 적에게서 멀어지는 이동 = 후퇴 → 동료도 전투를 끊고 따라온다
   if(o&&o.side==='a'){o.ax=o.x;o.ay=o.y;o.at=performance.now();o.x=L.x;o.y=L.y;o.face=(f+2)%4} // 동료와 자리 바꾸기
   stepUnit(L,nx,ny);L.face=f;syncLead(true);SFX.play('step');
   if(!tacNow())chainFollow(ox,oy,o&&o.side==='a'?o:null);
@@ -5511,7 +5512,10 @@ function teleDraw(x,T,now){for(const u of D.units){if(!u.on||!u.tele||u.hp<=0)co
 
 // 동료는 예고 공격 칸에 서 있으면 피한다
 function inTele(x,y){return D.units.some(e=>e.on&&e.hp>0&&e.tele&&e.tele.t.some(([a,b])=>a===x&&b===y))||(D.warn&&D.warn.t.some(([a,b])=>a===x&&b===y))}
-function teleDodge(u){if(!inTele(u.x,u.y))return false;const opts=D4.map(([dx,dy])=>[u.x+dx,u.y+dy]).filter(([x,y])=>dWalk(x,y)&&!occAt(x,y)&&!inTele(x,y));if(!opts.length)return false;const L=D.lead,best=opts.sort((p,q)=>(Math.abs(p[0]-L.x)+Math.abs(p[1]-L.y))-(Math.abs(q[0]-L.x)+Math.abs(q[1]-L.y)))[0];stepUnit(u,best[0],best[1]);log&&0;return true}
+function teleDodge(u){if(!inTele(u.x,u.y))return false;const L=D.lead,seen=new Set([u.x+','+u.y]);let q=[[u.x,u.y,null]],found=null;
+ for(let d=0;d<5&&q.length&&!found;d++){const nq=[];for(const [x,y,f] of q)for(const [dx,dy] of D4){const X=x+dx,Y=y+dy,k=X+','+Y;if(seen.has(k)||!dWalk(X,Y)||occAt(X,Y))continue;seen.add(k);const first=f||[X,Y];if(!inTele(X,Y)){if(!found||Math.abs(X-L.x)+Math.abs(Y-L.y)<found.s)found={p:first,s:Math.abs(X-L.x)+Math.abs(Y-L.y)};}else nq.push([X,Y,first])}q=nq}
+ if(!found)return false;stepUnit(u,found.p[0],found.p[1]);if(Math.random()<.5)dpop(u.id,'회피!','skill');return true}
+function safeStep(u,s){if(!s||!inTele(s[0],s[1]))return s;const alt=D4.map(([dx,dy])=>[u.x+dx,u.y+dy]).filter(([x,y])=>dWalk(x,y)&&!occAt(x,y)&&!inTele(x,y));const L=D.lead;alt.sort((a,b)=>(Math.abs(a[0]-L.x)+Math.abs(a[1]-L.y))-(Math.abs(b[0]-L.x)+Math.abs(b[1]-L.y)));return alt[0]||null}
 /* ===== 층 갈림길 ===== */
 const PATHS={
  normal:{n:'평범한 길',ic:'🚪',d:'특별한 일 없이 내려가요'},
