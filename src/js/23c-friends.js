@@ -21,7 +21,7 @@ function frDemoRpc(n,a){const d=FR.demo||(FR.demo=frDemo()),c=a&&a.p_code,rm=k=>
  if(n==='get_friends')return JSON.parse(JSON.stringify(d));if(n==='friend_inbox')return d.in.length;
  if(n==='friend_remove'){rm('friends');return{ok:true}}if(n==='friend_cancel'){rm('out');return{ok:true}}
  if(n==='friend_answer'){const x=rm('in');if(x&&a.p_accept)d.friends.push(Object.assign({seen_h:0},x));return x?{ok:true}:{ok:false,reason:'gone'}}
- if(n==='borrow_merc'){const f=d.friends.find(x=>x.code===c);if(d.rent.used)return{ok:false,reason:'used'};if(!f||!f.top)return{ok:false,reason:'nomerc'};d.rent.used=true;const t=f.top[0];return{ok:true,day:'demo'+Date.now(),merc:{from:f.nick,name:UNIQ[t.uq].name,uq:t.uq,base:t.base,job:t.job,gr:t.gr,lv:t.lv,tr:1,ps:'calm',gt:'bal',items:[],forge:{w:2,a:2}}}}
+ if(n==='borrow_merc'){const f=d.friends.find(x=>x.code===c);if(d.rent.used)return{ok:false,reason:'used'};if(!f||!f.top)return{ok:false,reason:'nomerc'};d.rent.used=true;const t=f.top[0];return{ok:true,day:frDay(),merc:{from:f.nick,name:UNIQ[t.uq].name,uq:t.uq,base:t.base,job:t.job,gr:t.gr,lv:t.lv,tr:1,ps:'calm',gt:'bal',items:[],forge:{w:2,a:2}}}}
  const v=a.p_nick.trim(),eq=x=>x.nick===v;if(v===S.nick)return{ok:false,reason:'self'};if(d.friends.some(eq))return{ok:false,reason:'already'};if(d.out.some(eq))return{ok:false,reason:'sent'};
  const i=d.in.findIndex(eq);if(i>=0){d.friends.push(Object.assign({seen_h:0},d.in[i]));return{ok:true,friend:true,nick:d.in.splice(i,1)[0].nick}}
  if(nickErr(v)||v==='없는사람')return{ok:false,reason:'notfound'};d.out.unshift({nick:v,code:'PD'+String(d.out.length+1).padStart(7,'0')});return{ok:true,friend:false,nick:v}}
@@ -44,9 +44,12 @@ function frTopBar(d){const g=S.guest,nk=S.nick||(window.ACCT&&ACCT.profile&&ACCT
  if(FR.tab==='in')return`<span><b>받은 신청 ${d.in.length}건</b><small>수락하면 바로 친구가 돼요</small></span>`;
  if(FR.tab==='find')return d.me&&d.me.nick_set?`<span><small>친구에게 알려 줄 내 닉네임</small><b>${esc(nk)}</b></span>`:'<span><b>내 닉네임이 필요해요</b><small>친구도 이 이름으로 나를 찾아요</small></span>';
  if(g)return`<i class="frgf">${frFace(g)}</i><span><b>${esc(g.from)}님의 ${esc(g.name)} Lv.${g.lv}</b><small>다음 던전에 함께 가요 · 파티가 4명이면 마지막 자리는 쉬어요</small></span>`;
+ if(frLost(d))return'<span><b>오늘 빌린 용병을 아직 못 받았어요</b><small>빌렸던 친구의 「빌리기」를 다시 누르면 받을 수 있어요</small></span>';
  return d.rent&&d.rent.used?'<span><b>오늘은 이미 빌렸어요</b><small>자정(한국 시간)이 지나면 다시 빌릴 수 있어요</small></span>':'<span><b>하루 한 번, 친구의 최강 용병 빌리기</b><small>던전에 한 번 함께 가요 · 한국 시간 자정에 초기화</small></span>'}
+/* 서버에는 오늘 빌린 기록이 있는데 이 세이브는 못 받은 경우(연결 끊김 등): 빌렸던 친구에게서 다시 받을 수 있어요. 판단은 서버가 해요(again) */
+const frDay=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),frLost=d=>!!(d.rent&&d.rent.used&&!S.guest&&S.rentDay!==frDay());
 function frList(d){if(!d.friends.length)return frEmpty('아직 친구가 없어요.<br>친구의 닉네임으로 신청해 보세요.','<button class="pri" data-act="frtab" data-v="find">친구 찾기</button>');
- const can=!S.guest&&!(d.rent&&d.rent.used);
+ const can=!S.guest&&(!(d.rent&&d.rent.used)||frLost(d));
  return`<ul class="frl">${d.friends.map(r=>frCard(r,`길드 Lv.${+r.glv||1}${r.seen_h==null?'':` · ${frSeen(r.seen_h)}`}`,FR.ask===r.code?`${frBtn('frdel',r.code,'친구 끊기','frno')}${frBtn('frask','','취소')}`:`<button data-act="frborrow" data-v="${esc(r.code)}" class="pri" ${can&&frTop(r)?'':'disabled'}>빌리기</button>${frBtn('frask',r.code,'끊기')}`,S.guest&&S.guest.from===r.nick?'on':'')).join('')}</ul>`}
 function frIn(d){return d.in.length?`<ul class="frl">${d.in.map(r=>frCard(r,`길드 Lv.${+r.glv||1} · ${frPw(r)}`,frBtn('frok',r.code,'수락','pri')+frBtn('frrej',r.code,'거절'))).join('')}</ul>`:frEmpty('받은 신청이 없어요.')}
 function frFind(d){const nk=d.me&&d.me.nick_set;
@@ -97,7 +100,7 @@ function guestMake(r){
  const num=(v,lo,hi,d=lo)=>typeof v==='number'&&isFinite(v)?Math.min(hi,Math.max(lo,v)):d,int=(v,lo,hi)=>Math.round(num(v,lo,hi));
  if(!r||!rkHas(CL,r.base))return null;const uq=rkHas(UNIQ,r.uq)?r.uq:null,job=rkHas(JOBS,r.job)?r.job:r.base,txt=(v,d)=>(typeof v==='string'&&v.replace(/[^가-힣A-Za-z0-9 #·]/g,'').slice(0,12).trim())||d;
  const m={id:'guest',name:uq?UNIQ[uq].name:txt(r.name,'용병'),from:txt(r.from,'친구'),base:r.base,job,gr:rkHas(GRADE,r.gr)?r.gr:'N',lv:int(r.lv,1,MAX_LV),xp:0,hp:1,eq:{},qk:[],ps:rkHas(PERS,r.ps)?r.ps:'calm',gt:rkHas(GTYPE,r.gt)?r.gt:'bal',fat:0,inj:0,tr:int(r.tr,0,5),elix:int(r.elix,0,5)};
- if(uq)m.uq=uq;let sk=int(r.ulv,0,5);if(r.skl&&typeof r.skl==='object')for(const v of Object.values(r.skl))sk=Math.max(sk,int(v,0,5));if(sk)m.ulv=sk;
+ if(uq)m.uq=uq;if(UQ4[uq]&&m.gr==='E')m.gup='E';let sk=int(r.ulv,0,5);if(r.skl&&typeof r.skl==='object')for(const v of Object.values(r.skl))sk=Math.max(sk,int(v,0,5));if(sk)m.ulv=sk;
  if(r.tb&&typeof r.tb==='object')m.tb={hp:num(r.tb.hp,0,15),atk:num(r.tb.atk,0,15),def:num(r.tb.def,0,15)};
  const its=(Array.isArray(r.items)?r.items:[]).slice(0,8).map((it,i)=>{const o={id:'g'+i,en:int(it&&it.en,0,10),opt:(Array.isArray(it&&it.opt)?it.opt:[]).filter(x=>Array.isArray(x)&&rkHas(OPT,x[0])).slice(0,6).map(x=>[x[0],num(x[1],0,x[0]==='crit'?.5:500)])};for(const k of['atk','def','hp','spd'])o[k]=num(it&&it[k],0,3000);o.crit=num(it&&it.crit,0,.5);m.eq['s'+i]=o.id;return o});
  const K=['items','forge','petOn','buff'],sv=K.map(k=>S[k]);let st;
@@ -105,8 +108,11 @@ function guestMake(r){
  m.eq={};delete m.tb;const pw=st.hp/2+st.atk*3+st.def*2+st.spd*2;if(!(pw>0))return null;if(pw>GCAP)for(const k of['hp','atk','def','spd'])st[k]=Math.max(1,Math.round(st[k]*GCAP/pw));
  st.crit=Math.min(1,st.crit);m.gst=st;m.hp=st.hp;return m}
 /* 던전 시작: 살아 있는 파티 뒤에 합류 (최대 4명). 4명이면 마지막 자리가 쉬어요 */
-function guestJoin(L){const g=S.guest;if(!g||!g.gst||!L.length)return L;g.on=1;g.hp=g.gst.hp;g.bench=L.length>=4?L[3].id:null;
- setTimeout(()=>{if(D){toast(`${g.from}님의 ${g.name} 합류!`);if(g.bench!=null&&byId(g.bench))toast(`${byId(g.bench).name} 휴식 (파티 4명)`)}},900);return[...L.slice(0,3),g]}
+function guestJoin(L){const g=S.guest;if(!g||!g.gst||!L.length)return L;
+ if(g.uq==='doctor'&&D&&D.th==='clinic'&&clinicState()==='temp'){setTimeout(()=>{if(D)toast(`${g.name}은(는) 이번 던전에 함께 갈 수 없어 길드에서 기다려요`)},900);return L} // EP.02: 의사맨 없이 가는 이야기
+ let bi=3;if(mainOn())while(bi>1&&L[bi]&&['doctor','kail','rina'].includes(L[bi].uq))bi--; // 메인 EP 중에는 이야기에 나오는 동료를 쉬게 하지 않아요
+ g.on=1;g.hp=g.gst.hp;g.bench=L.length>=4?L[bi].id:null;
+ setTimeout(()=>{if(D){toast(`${g.from}님의 ${g.name} 합류!`);if(g.bench!=null&&byId(g.bench))toast(`${byId(g.bench).name} 휴식 (파티 4명)`)}},900);return[...(L.length>=4?L.filter((_,i)=>i!==bi).slice(0,3):L),g]}
 /* 던전 끝: 돌려보내고, 쉬었던 용병 번호를 알려 줘요 (피로가 쌓이지 않게) */
 function guestLeave(){const g=S.guest;if(!g||!g.on)return null;S.guest=null;setTimeout(()=>toast(`${g.name}, ${g.from}님에게 복귀`),1200);return g.bench==null?null:g.bench}
 ACT.frborrow=async code=>{if(FR.acting)return;if(D)return toast('던전에서는 빌릴 수 없어요');if(S.guest)return toast('이미 빌린 용병이 있어요');

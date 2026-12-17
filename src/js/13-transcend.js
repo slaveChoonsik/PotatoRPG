@@ -114,7 +114,7 @@ function achCheck(){if(!S||!S.ach||!S.rec)return;for(const a of ACH)if(!S.ach.in
 /* 저장: 버전 · 마이그레이션 · 하루 단위 백업 */
 function validSave(s){return!!(s&&Array.isArray(s.roster)&&s.forge&&typeof s.day==='number')}
 function migrate(s){
- s.items=s.items||[];s.items.forEach(wpnFix);s.mats=s.mats||{};s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
+ s.items=s.items||[];s.items.forEach(wpnFix);s.mats=s.mats||{};for(const k of Object.keys(s.mats))if(k.startsWith('undefined:')){/* 예전에 이름 없이 저장된 부산물을 세 종류로 고르게 되돌려요 */const l=k.slice(10),n=+s.mats[k]||0;delete s.mats[k];['metal','hide','ess'].forEach((t,i)=>{const c=Math.floor((n+2-i)/3);if(c>0)s.mats[t+':'+l]=(s.mats[t+':'+l]||0)+c})}s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
  s.guild=s.guild||{lv:1,fame:0};s.rec=s.rec||{runs:0,kills:0,bossKills:0,deep:s.best||0,zones:[]};s.ach=s.ach||[];
  if(!PHN[s.phase])s.phase='morning';
  const fix=m=>{m.eq=m.eq||{};if(m.base==='rog'&&!m.lpc){m.lpc=1;if(m.qk&&Math.random()<.2&&!m.qk.includes('lockpick'))m.qk.push('lockpick')}if(!m.qk)m.qk=m.uq?(UQQK[m.uq]||[]):rollQuirks();if(m.uq&&UNIQ[m.uq]){m.gr=m.gup||UNIQ[m.uq].gr||'L';m.name=UNIQ[m.uq].name}if(!m.gr)m.gr='N';if(!m.ps)m.ps=rollPers();if(!m.gt)m.gt=rollGT();m.fat=m.fat||0;m.inj=m.inj||0};
@@ -149,7 +149,7 @@ const ALLC=['war','arc','rog','mag','hea'];
 Object.assign(P,{
  roster(){EQBACK='roster';
   const row=m=>{const j=JOBS[m.job],idx=S.party.indexOf(m.id),ok=canSortie(m);return`<div class="rr ${idx>=0?'on':''}" data-act="mdet" data-v="${m.id}" role="button" tabindex="0">
-   <img class="px" src="${mercSpr(m).url}" alt=""><span class="nm"><b>${esc(m.name)}</b><small>${j.n}${j.tier?' '+j.tier+'차':''} · Lv.${m.lv}</small></span>${grHtml(m)}${condHtml(m)}
+   <img class="px" src="${mercSpr(m).url}" alt=""><span class="nm"><b>${esc(m.name)}</b><small>${j.n} · Lv.${m.lv}</small></span>${grHtml(m)}${condHtml(m)}
    <small class="${ok?'':'bad'}">${idx>=0?`출전 ${idx+1}번`:ok?'출정 가능':'출정 불가'}</small></div>`};
   modal(`<div class="mhead"><h2>용병단 <small class="dim">${S.roster.length}명 · 출전 ${S.party.length}/4</small></h2><button data-act="close">닫기</button></div>
   <p class="dim">용병을 누르면 능력치·특성·스킬·장비를 볼 수 있어요. 출전 순서 1번이 앞장서요.</p><div class="rlist">${S.roster.map(row).join('')}</div>`,'wide')},
@@ -159,7 +159,7 @@ Object.assign(P,{
   <div class="cards">${mercCard(m)}<div class="mc"><b>성격 · ${Ps?Ps.n:'-'}</b><small>${Ps?Ps.d:''}</small><b>성장 성향 · ${G.n}</b><small>${G.d} (레벨업 때 체력 ×${G.g[0]} · 공격 ×${G.g[1]} · 방어 ×${G.g[2]} · 속도 ×${G.g[3]})</small>
   <b>컨디션</b><small>${condHtml(m)} ${COND[condOf(m)].d}</small><small>피로 ${m.fat||0} · 연속 출전하면 쌓이고, 쉬는 날 풀려요</small>
   <b>성장</b><small>Lv.${m.lv} / ${MAX_LV} · 다음 레벨까지 ${xpNeed(m.lv)-m.xp} · 경험치 배율 ×${xpMul(m).toFixed(2)}</small>${advOpts(m).length?`<small>${canAdv(m)?'지금 전직할 수 있어요 (여관)':`전직 조건: Lv.${advReq(m).lv}`}</small>`:''}
-  <b>장비 7부위</b>${eqs}</div><div class="mc"><b>궁극기 · 남은 포인트 ${spLeft(m)}</b><small class="dim">던전에서 때리거나 맞으면 게이지가 차고, 100%가 되면 쓸 수 있어요. 2레벨마다 포인트 1. Lv.2·4 위력 +12%씩, Lv.3 게이지 충전 +15%, Lv.5 특수 효과.</small>${(()=>{const k=ultOf(m),l=skLv(m,k);return`<div class="eqr">${II('sk_'+k,'big')}<b>${SK[k].n} Lv.${l}</b><small>${SK[k].d}</small><small class="dim">${skInfo(m,k)}${l<5?` · Lv.5: ${skL5(k)}`:''}</small><button data-act="skup" data-v="${m.id}|${k}" ${spLeft(m)<1||l>=5?'disabled':''}>${l>=5?'최대':'강화'}</button></div>`})()}<small class="dim">전직하면 궁극기가 새 직업의 기술로 바뀌어요 (레벨은 유지).</small></div>${trCard(m)}</div>`,'wide')},
+  <b>장비 7부위</b>${eqs}</div><div class="mc"><b>궁극기 · 남은 포인트 ${spLeft(m)}</b><small class="dim">던전에서 때리거나 맞으면 게이지가 차고, 100%가 되면 쓸 수 있어요. 2레벨마다 포인트 1. Lv.2·4 위력 +12%씩, Lv.3 게이지 충전 +15%, Lv.5 특수 효과.</small>${(()=>{const k=ultOf(m),l=skLv(m,k);return`<div class="eqr">${II('sk_'+k,'big')}<b>${SK[k].n} Lv.${l}</b><small>${SK[k].d}</small><small class="dim">${skInfo(m,k)}${l<5?` · Lv.5: ${skL5(k)}`:''}</small><button data-act="skup" data-v="${m.id}|${k}" ${spLeft(m)<1||l>=5?'disabled':''}>${l>=5?'최대':'강화'}</button></div>`})()}</div>${trCard(m)}</div>`,'wide')},
  ginfo(){const g=S.guild,nx=GLV[g.lv],pv=GLV[g.lv-1]||0,R_=S.rec;
   modal(`<div class="mhead"><h2>길드 기록</h2><div class="row"><button data-act="rank">전투력 랭킹</button><button data-act="close">닫기</button></div></div>
   <div class="cards"><div class="mc"><b>길드 Lv.${g.lv} · 명성 ${g.fame}</b><div class="bar xp"><i style="width:${nx?Math.min(100,(g.fame-pv)/(nx-pv)*100):100}%"></i></div><small>${nx?`다음 레벨까지 명성 ${nx-g.fame}`:'최고 레벨'} · 길드 본부 최대 Lv.${Math.min(5,Math.floor((g.lv+1)/2))} (본부 Lv.n에는 길드 레벨 2n-1 필요)</small><small>명성은 새 던전 발견, 더 깊은 층 도달, 수호자 처치, 의뢰 완료, 업적으로 올라요.</small></div>

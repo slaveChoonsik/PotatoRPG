@@ -204,7 +204,7 @@ function ptList(){const jb=m=>JOBS[m.job]||{},bs=m=>jb(m).base||m.base,sh=m=>['k
 queueMicrotask(()=>{P.inn=()=>openParty();P.tavern=()=>toast('용병은 비밀통로의 연금술사에게서 소환할 수 있어요')});
 
 /* ===== 인벤토리 UI (assets/ui/bag.jpg 1448x1086) ===== */
-const BG={tab:'wpn',sel:0,pg:0},BGT=[['wpn','무기'],['arm','방어구'],['acc','장신구'],['use','소비'],['mat','재료'],['farm','농장'],['etc','기타']];
+const BG={tab:'wpn',sel:0},BGT=[['wpn','무기'],['arm','방어구'],['acc','장신구'],['use','소비'],['mat','재료'],['farm','농장'],['etc','기타']];
 function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sort((x,y)=>y.lv-x.lv||y.rar-x.rar).forEach(it=>{ofiOk(it);const o=ownerOf(it);L.push({ic:it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc),n:it.name,g:RAR[it.rar].n,c:RAR[it.rar].c,st:'★'+(it.wt!=null?(it.wst||1):Math.min(5,(it.rar||0)+1)),en:it.en||0,l2:`${SLOTN[it.slot]} · Lv${it.lv} · ${itStat(it)}`,d:`${o?esc(o.name)+' 착용 중':'용병 상세에서 장착할 수 있어요'}<br>착용: ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')}<br>판매가 ${itPrice(it)}골드`,lock:!!it.lock,
   b1:o?null:{t:it.lock?'잠금 해제':'잠그기',a:'lock',v:it.id},b2:o?null:{t:`판매 · ${itPrice(it)}골드`,a:'sell',v:it.id,off:it.lock}})});
  if(t==='wpn')eq(['w']);if(t==='arm')eq(['h','a','g','b','k']);if(t==='acc')eq(['n','c']);
@@ -253,18 +253,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!
  else if(a==='buy'){const o=L[CV.sel];if(!o)return;const c=o.g*CV.n;if(S.gold<c)return toast('골드가 부족해요');S.gold-=c;S.pots=S.pots||{};S.pots[o.pot]=(S.pots[o.pot]||0)+o.q*CV.n;save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! ${o.pot==='heal'?'회복 물약':'투지의 영약'} +${o.q*CV.n}`);CV.n=1;if(typeof render==='function'&&!$('#town2'))render()}
  openCvs()});
 
-function openBag(tab){if(tab&&BG.tab!==tab){BG.tab=tab;BG.sel=0;BG.pg=0}const W=1448,H=1086,st=uiOv('bgov','assets/ui/bag.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=bgItems(BG.tab),np=Math.max(1,Math.ceil(L.length/30));BG.pg=Math.min(BG.pg,np-1);if(BG.sel>=L.length)BG.sel=0;
+function openBag(tab){if(tab&&BG.tab!==tab){BG.tab=tab;BG.sel=0}const W=1448,H=1086,st=uiOv('bgov','assets/ui/bag.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=bgItems(BG.tab),BP=637.5/5,rows=Math.max(5,Math.ceil(L.length/6)),old=st.querySelector('.bggrid'),keep=old&&old.dataset.t===BG.tab?old.scrollTop:0;if(BG.sel>=L.length)BG.sel=0;
  const TX=[[127,280],[308,453],[481,622],[651,793],[821,967],[994,1137],[1166,1320]];let h=`<button class="uix bgx" style="${X(1352,140,64,60)}" data-bg="close">✕</button><div class="bggold" style="${X(70,150,300,44)}">💰 ${numF(S.gold)}</div>`;
+ if(['wpn','arm','acc'].includes(BG.tab))h+=`<div class="bggold bgcap ${S.items.length>=storeCap()?'full':''}" style="${X(1040,138,284,40)}">장비 ${S.items.length} / ${storeCap()}</div>`;
  BGT.forEach(([k,n],i)=>h+=`<button class="bgtab ${BG.tab===k?'on':''}" style="${X(TX[i][0],216,TX[i][1]-TX[i][0],74)}" data-bg="t" data-v="${k}">${n}</button>`);
- const CX=[113,247,380,513,645,777],CY=[357,485,612,740,867];
- for(let j=0;j<30;j++){const idx=BG.pg*30+j,o=L[idx];if(!o)continue;h+=`<button class="bgsl ${idx===BG.sel?'on':''}" style="${X(CX[j%6],CY[Math.floor(j/6)],122,116)};--gc:${o.c||'#f0c890'}" data-bg="s" data-v="${idx}">${o.ic}${o.q!=null&&!o.st?`<b>${numF(o.q)}</b>`:''}${o.st?`<em>${o.st}</em><b class="bgen">+${o.en}</b>`:''}${o.lock?'<u>🔒</u>':''}</button>`}
+ const CX=[0,134,267,400,532,664]; // 칸 그림은 배경에 그려져 있어서 한 줄씩 딱 맞게 멈춰요(스크롤 스냅)
+ h+=`<div class="bggrid" data-t="${BG.tab}" style="${X(113,357,786,637.5)}"><div style="height:${rows/5*100}%">`;
+ for(let idx=0;idx<L.length;idx++){const o=L[idx];h+=`<button class="bgsl ${idx===BG.sel?'on':''}" style="${PX(CX[idx%6],Math.floor(idx/6)*BP,122,116,786,rows*BP)};--gc:${o.c||'#f0c890'}" data-bg="s" data-v="${idx}">${o.ic}${o.q!=null&&!o.st?`<b>${numF(o.q)}</b>`:''}${o.st?`<em>${o.st}</em><b class="bgen">+${o.en}</b>`:''}${o.lock?'<u>🔒</u>':''}</button>`}
+ h+='</div></div>';if(rows>5)h+=`<div class="bgbar" style="${X(903,357,8,626)}"><i style="height:${5/rows*100}%"></i></div>`;
  if(!L.length)h+=`<div class="bgemp" style="${X(113,560,786,80)}">비어 있어요</div>`;
- if(np>1)h+=`<div class="bgpg" style="${X(380,1010,260,44)}"><button data-bg="pg" data-v="-1">◀</button> ${BG.pg+1} / ${np} <button data-bg="pg" data-v="1">▶</button></div>`;
  const o=L[BG.sel];if(o){h+=`<div class="bgic" style="${X(966,360,112,112)}">${o.ic}</div><div class="bgnm" style="${X(1090,360,236,112)}"><b style="color:${o.c||'#fff3e6'}">${esc(o.n)}</b>${o.g?`<small style="color:${o.c}">${o.g}${o.st?' · '+o.st+' · +'+o.en:''}</small>`:''}</div><div class="bgl2" style="${X(966,505,358,68)}">${o.l2}</div><div class="bgd" style="${X(966,600,358,165)}">${o.d}</div>`;
   for(const [k,y] of [['b1',806],['b2',898]]){const b=o[k];h+=b?`<button class="bgbtn ${b.off?'off':''}" style="${X(957,y,378,74)}" data-bg="a" data-a="${b.a}" data-v="${b.v==null?'':b.v}">${b.t}</button>`:`<div class="bgbtn off" style="${X(957,y,378,74)}"></div>`}}
  st.innerHTML=h;
+ {const g=st.querySelector('.bggrid'),b=st.querySelector('.bgbar'),th=b&&b.firstElementChild,mv=()=>{if(th)th.style.top=g.scrollTop/g.scrollHeight*100+'%'};g.scrollTop=keep;g.onscroll=mv;mv();
+  if(b)b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);const go=q=>{const r=b.getBoundingClientRect();g.scrollTop=((q.clientY-r.top)/r.height-2.5/rows)*g.scrollHeight};go(e);b.onpointermove=go;b.onpointerup=b.onpointercancel=()=>{b.onpointermove=null}}}
  st.onclick=e=>{const t=e.target.closest('[data-bg]');if(!t)return;const a=t.dataset.bg,v=t.dataset.v;
-  if(a==='close')return $('#bgov').remove();if(a==='t')return openBag(v);if(a==='s'){BG.sel=+v;return openBag()}if(a==='pg'){BG.pg=Math.max(0,Math.min(np-1,BG.pg+(+v)));BG.sel=BG.pg*30;return openBag()}
+  if(a==='close')return $('#bgov').remove();if(a==='t')return openBag(v);if(a==='s'){BG.sel=+v;return openBag()}
   if(a==='a'){if(t.classList.contains('off'))return toast(t.dataset.a==='bgeat'?'오늘은 이미 요리를 먹었어요':'잠긴 장비는 팔 수 없어요');const f=ACT[t.dataset.a];if(f)f(v);if($('#bgov'))openBag()}}}
 queueMicrotask(()=>{ACT.bgeat=id=>{const c=ckS(),o=MEAL.find(x=>x.id===id),arr=c.st[id];if(!o||!arr||!arr.length||BUFF())return;const mx=Math.max(...arr);arr.splice(arr.indexOf(mx),1);if(!arr.length)delete c.st[id];const mul=mx*(1+.1*(kitLv()-1)),bb={};for(const [k,x] of Object.entries(o.b))bb[k]=+(x*mul).toFixed(3);S.buff={day:S.day,n:o.n,d:o.d+` (×${mul.toFixed(2)})`,b:bb};save();render();try{SFX.play('heal')}catch(_){}toast(`${o.n}을(를) 먹었어요! 오늘 던전에서 ${o.d}`)};P.bag=t=>{closeModal();openBag(t&&{wpn:'wpn',arm:'arm',acc:'acc',use:'use',mat:'mat',farm:'farm',relic:'etc',quest:'etc'}[t])}});
 

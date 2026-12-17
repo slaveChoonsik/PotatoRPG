@@ -194,7 +194,7 @@ async function ep0s07(){epSave('07');epClear();cutStart();window.__bgmForce='ep0
  await epSay(IN('왜 잠기는 소리가 나지?'));try{SFX.play('ep0ping')}catch(e){}await wait(300);
  await epSay(WA('님앙!! 신규 사용자 등록 완료임!!'),WA('(주) 모험가길드 입사 ㅊㅋㅊㅋ'),WA('앞으로 잘 부탁함!!'));cutEmo('me','sigh',1600);await wait(900);await epSay(IN('…나 취업한 거 맞지?'));
  window.__bgmForce=null;await cutFade(1,1600);epClear();return ep0s08()}
-async function ep0s08(){epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=null;const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;
+async function ep0s08(){if(!S.ep0.d2){S.ep0.d2=1;S.day++;S.phase='morning'}/* 「다음 날」 장면이라 날짜도 하루 넘겨요 (이어하기 때 두 번 넘어가지 않게 d2) */epSave('08');S.ep0.watch=1;cutStart();window.__bgmForce=null;const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;
  const cap=cutOv('cutcap');cap.textContent='다음 날 · 오전 5시 50분';await wait(400);for(let i=0;i<4;i++){try{SFX.play('ep0tick')}catch(e){}await wait(800)}cap.remove();
  await cutGo('camp',.745,.775,2);await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;window.__bgmForce='ep0calm';
  await epSay(IN('결국 한숨도 못 잤다.'),IN('어제 일어난 일들이 도무지 현실 같지가 않다.'),IN('…지금이라도 집에 갈까.'));
