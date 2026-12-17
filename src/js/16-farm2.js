@@ -156,7 +156,7 @@ const ATKF=62;
 function walkDraw(x,u,q,vx,vy,T,now){if(q.rage!=null&&u.phase>=3)q={...q,wf:{d:[q.rage],u:[q.rage],l:[q.rage]}};const im=GIMG(q.ws);if(!im.complete||!im.naturalWidth)return false;
  const mv=u===D.lead?pMoving():(u.ax!=null&&(now-(u.at||0))/STEP>=0&&(now-(u.at||0))/STEP<1);
  if(mv)u.wEnd=now+120;const walking=mv||(u.wEnd&&now<u.wEnd);
- const f=u.face==null?2:u.face,dir=f===0?'u':f===2?'d':'l',fw=walking&&dir==='d'&&q.wf.i,L=fw?q.wf.i:(q.wf[dir]||q.wf.d);let flip=(f===1)!==!!(q.lf&&dir==='l');
+ const f=u.face==null?2:u.face,dir=f===0?'u':f===2?'d':'l',fw=walking&&dir==='d'&&q.wf.i&&!q.fwk,L=fw?q.wf.i:(q.wf[dir]||q.wf.d);let flip=(f===1)!==!!(q.lf&&dir==='l');
  const AF=q.wf.a,ae=AF&&u.atkAt?now-u.atkAt:-1;let fr;if(u.poseFr!=null&&u.poseAt&&now-u.poseAt<200){fr=u.poseFr;flip=false}else if(ae>=0&&ae<AF.length*ATKF){fr=AF[Math.floor(ae/ATKF)];flip=!!u.atkL}else fr=walking?L[Math.floor(now/(fw?160:L.length>=5?115:dir==='l'?110:150))%L.length]:(q.wf.i&&dir==='d'?q.wf.i[Math.floor(now/240)%q.wf.i.length]:L[0]);
  const S=q.S||72,w=(u.type==='lord'?66:u.boss?50:u.side==='e'?32:30)*(D&&D.mart?1.6:1),h=w,dx=vx*T+16-w/2,dy=vy*T+T+1-h,bob=walking&&L.length<5&&Math.floor(now/110)%2?1:0;
  x.save();x.imageSmoothingEnabled=true;if(fw&&!(ae>=0&&ae<AF.length*ATKF)){const ph=now/150,cx=dx+w/2,cy=dy+h;x.translate(cx,cy-Math.abs(Math.sin(ph))*h*.06);x.rotate(Math.sin(ph)*.07);x.translate(-cx,-cy)}if(flip){x.translate(dx+w,0);x.scale(-1,1);x.drawImage(im,fr*S,0,S,S,0,dy-bob,w,h)}else x.drawImage(im,fr*S,0,S,S,dx,dy-bob,w,h);x.restore();return true}

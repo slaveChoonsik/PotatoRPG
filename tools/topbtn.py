@@ -1,7 +1,9 @@
 # 마을 오른쪽 위 단추(랭킹·설정)를 친구 단추(assets/ui/friend/btn.png)와 같은 틀로 만든다.
 #  친구 그림만 지운 빈 틀 + 같은 색의 금색 아이콘.  새 단추는 ICON 에 함수만 추가.   python3 tools/topbtn.py
 import numpy as np,cv2,math
-K=16;SRC=cv2.imread('assets/ui/friend/btn.png',-1);H,W=SRC.shape[:2]
+K=16;CX,CY=75.4,77.8   # 테두리 원의 중심 (재서 구한 값)
+SCALE={'trophy':.93,'gear':.9}
+SRC=cv2.imread('assets/ui/friend/btn.png',-1);H,W=SRC.shape[:2]
 def blank():
     a=SRC.astype(np.float32);b,g,r=a[...,0],a[...,1],a[...,2];yy,xx=np.mgrid[:H,:W].astype(np.float32);c=(W/2,H/2-.5)
     m=np.zeros((H,W),np.uint8)                         # 사람·반짝임이 있는 자리만 (맞닿은 월계수 잎은 남김)
@@ -34,9 +36,12 @@ def gear():
         t=i*math.pi/4;u=np.array([math.cos(t),math.sin(t)]);v=np.array([-u[1],u[0]]);o=np.array(c);poly(m,[o+u*18+v*8,o+u*32.5+v*5.8,o+u*32.5-v*5.8,o+u*18-v*8])
     circ(m,*c,10.2,0);return m,[],(64.5,56.5,3.4,6.5)
 def icon(fn):
-    m,lines,(hx,hy,ha,hb)=fn();el=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*r*K)+1,)*2)
+    m,lines,(hx,hy,ha,hb)=fn();yy,xx=np.where(m>0);s=SCALE[fn.__name__]   # 크기를 맞춘 뒤 테두리 원의 중심(CX,CY)에 정확히 놓는다
+    ox,oy=(xx.min()+xx.max())/2/K,(yy.min()+yy.max())/2/K;mv=lambda x,y:((x-ox)*s+CX,(y-oy)*s+CY)
+    m=cv2.warpAffine(m,np.float32([[s,0,(CX-ox*s)*K],[0,s,(CY-oy*s)*K]]),(W*K,H*K),flags=cv2.INTER_NEAREST)
+    lines=[(mv(*p),mv(*q)) for p,q in lines];hx,hy=mv(hx,hy);ha*=s;hb*=s;el=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*r*K)+1,)*2)
     sm=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_OPEN,el(1.1)),cv2.MORPH_CLOSE,el(.6));out=cv2.dilate(sm,el(2.1))
-    y=np.linspace(0,1,H*K,dtype=np.float32)[:,None];y0=34/H;y1=103/H;t=np.clip((y-y0)/(y1-y0),0,1)
+    y=np.linspace(0,1,H*K,dtype=np.float32)[:,None];y0=(CY-32)/H;y1=(CY+32)/H;t=np.clip((y-y0)/(y1-y0),0,1)
     top=np.array((128,232,255),np.float32);bot=np.array((82,204,248),np.float32);fill=(top*(1-t)+bot*t)[:,None,:]*np.ones((1,W*K,1),np.float32)
     sh=lambda dx,dy:cv2.warpAffine(sm,np.float32([[1,0,dx*K],[0,1,dy*K]]),(W*K,H*K))
     fill[(sm>0)&(sh(-1.5,-2.2)==0)]=(62,164,232)      # 아래·오른쪽 그늘

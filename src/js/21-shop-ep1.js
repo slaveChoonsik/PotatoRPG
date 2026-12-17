@@ -49,7 +49,7 @@ const EP1G={adv:500,reward:500};  // 선지급 심부름값 · 성공보수 (기
 const EP1={busy:0};
 const DYF='assets/g/doya_face.png?v=3';
 const DY=(t,o={})=>Object.assign({n:'도야',f:DYF,t},o);
-const docM=()=>S.roster.find(z=>z.uq==='doctor');
+
 function ep1Save(st){S.ep1=S.ep1||{};if(st)S.ep1.st=st;save()}
 /* 골드 획득 사운드(띠링) */
 const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.7*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
