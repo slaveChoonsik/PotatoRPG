@@ -219,7 +219,14 @@ const CFLIP={gungsung:1};
 /* 적 피격 GIF: [프레임w,h,n,발밑y비율,폭비율] — 시전자→대상 방향(오른쪽 기준) */
 const HITFX={teddy:[261,144,6,0.95,0.9,'dash',1400,80],crus:[263,154,7,0.95,0.85,'place',1300,85],moon:[279,164,7,0.95,0.85,'place',1300,85],crim:[274,149,7,0.95,0.85,'place',1300,85],labd:[279,142,7,0.95,0.9,'place',1400,85],aqua:[384,235,7,0.95,0.9,'place',1500,85],cheer:[201,153,7,.6,.9,'place',1300,75],agent:[116,95,13,.989,.9,'fox',1300,70],shushu:[125,117,12,.983,.9,'fox',1800,70],beach:[125,90,12,.989,.9,'fox',3000,70],dancer:[208,142,8,.979,.9,'fox',1300,90],spear:[125,82,12,.939,.9,'dash',1900,60],knight3:[426,256,4,.95,.512,'fox',1300,110],gumiho:[253,161,16,.94,.704,'fox',1500,80],bluff:[290,193,16,.846,.99,'throw',420,110],doya:[181,118,16,.808,.994,'place',880,130]};
 /* 저격: 하트 화살 발사 → 대상 명중 폭발 */
-function jeoArrow(x,u,g,t,dur,e,T){if(!(u&&u.m&&u.m.uq==='jeogyeok'))return;const A=GIMG('assets/fx/circ/jeo_arrow.png?v=1'),Hm=GIMG('assets/fx/circ/jeo_hit.png?v=1');if(!A.complete||!A.naturalWidth||!Hm.complete||!Hm.naturalWidth)return;
+/* 하트 에이스 저격: 스코프로 락온한 대상에게 화살이 날아가 맞는 순간 피해 (11-combat-core heartshot → heartLock) */
+function heartLock(u,t){const atk=u.atk,u5=D.u5on||0;ufxStart('heartshot',u,t,{tgt:t.id});let done=0;
+ const go=()=>{if(done||!D)return;done=1;let tg=D.units.find(z=>z.id===t.id&&z.on&&z.hp>0);if(!tg)tg=onMap('e').filter(z=>z.hp>0&&cheb(z,u)<=12).sort((a,b)=>cheb(a,u)-cheb(b,u))[0];if(!tg||!u.on||u.hp<=0)return;
+  const a0=u.atk;u.atk=atk;D.skillHit=u.side==='a';D.u5on=u5;try{withB(u,12,0,2,()=>{hit(u,tg,3.6,{crit:.3});if(tg.hp<=0){u.gauge=Math.min(100,(u.gauge||0)+50);log('하트 에이스 저격 처치! 게이지 50% 회복')}})}finally{u.atk=a0;D.skillHit=false;D.u5on=0}
+  try{SFX.play('hit')}catch(e){}reap();hud();draw()};
+ if(D.ufx)D.ufx.hitFn=go;setTimeout(go,(window.__noCut?0:UCUT)+2300)}
+function jeoArrow(x,u,g,t,dur,e,T){if(!(u&&u.m&&u.m.uq==='jeogyeok'))return;
+ if(g.tgt&&!g.jhit){const z=D.units.find(q=>q.id===g.tgt&&q.on&&q.hp>0);if(z){g.tx=z.x;g.ty=z.y}}const A=GIMG('assets/fx/circ/jeo_arrow.png?v=1'),Hm=GIMG('assets/fx/circ/jeo_hit.png?v=1');if(!A.complete||!A.naturalWidth||!Hm.complete||!Hm.naturalWidth)return;
  const SH=1500,FL=320,dir=g.tx>=g.ux?1:-1,bx=g.ux*T+16+dir*T*.34,by=g.uy*T+30-T*.62,ex=g.tx*T+16,ey=g.ty*T+30-T*.55,ang=Math.atan2(ey-by,ex-bx),out=Math.min(1,Math.max(0,(dur-e)/400)),afw=A.naturalWidth/8,afh=A.naturalHeight,aw=T*2.4,ah=aw*afh/afw;
  // 장전: 활에 화살이 걸리고 당겨짐
  if(t>=250&&t<SH){const k=Math.min(1,(t-250)/700),pull=T*.35*uEase(k);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=out*(.35+.45*k*(.7+.3*Math.sin(t/50)));const r=T*(.3+.4*k);const gr=x.createRadialGradient(bx,by,0,bx,by,r);gr.addColorStop(0,'rgba(255,235,245,1)');gr.addColorStop(1,'rgba(255,60,120,0)');x.fillStyle=gr;x.beginPath();x.arc(bx,by,r,0,7);x.fill();x.restore();
@@ -228,7 +235,7 @@ function jeoArrow(x,u,g,t,dur,e,T){if(!(u&&u.m&&u.m.uq==='jeogyeok'))return;cons
  const q=t-SH;if(q>=0&&q<FL){const p=q/FL,pp=p*p,cx=bx+(ex-bx)*pp,cy=by+(ey-by)*pp;
   x.save();x.globalCompositeOperation='lighter';x.globalAlpha=out*.55;x.strokeStyle='#ff6a9a';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(bx,by);x.lineTo(cx,cy);x.stroke();x.globalAlpha=out;x.strokeStyle='#fff0f4';x.lineWidth=2;x.beginPath();x.moveTo(bx+(cx-bx)*.5,by+(cy-by)*.5);x.lineTo(cx,cy);x.stroke();x.restore();
   x.save();x.imageSmoothingEnabled=true;x.globalAlpha=out;x.translate(cx,cy);x.rotate(ang);x.drawImage(A,(Math.floor(q/45)%8)*afw,0,afw,afh,-aw*1.25*.955,-ah*1.25*.41,aw*1.25,ah*1.25);x.restore()}
- const hq=q-FL;if(hq>=0){if(!g.jhit){g.jhit=1;try{D.shake={at:performance.now(),amp:13}}catch(_){}}
+ const hq=q-FL;if(hq>=0){if(!g.jhit){g.jhit=1;try{D.shake={at:performance.now(),amp:13}}catch(_){}if(g.hitFn)setTimeout(g.hitFn,0)}
   const fw=Hm.naturalWidth/8,fh=Hm.naturalHeight,fi=Math.floor(hq/120);if(fi<8){const w=T*4.4,h=w*fh/fw;x.save();x.imageSmoothingEnabled=true;x.globalAlpha=out;x.drawImage(Hm,fi*fw,0,fw,fh,ex-w/2,ey-h*.52,w,h);x.globalCompositeOperation='lighter';x.globalAlpha=out*.35;x.drawImage(Hm,fi*fw,0,fw,fh,ex-w/2,ey-h*.52,w,h);x.restore()}}
  // 스코프 (닐 스나이핑 오마주)
  const M=x.getTransform(),W=x.canvas.width,H=x.canvas.height,sp=(wx,wy)=>{const p=M.transformPoint(new DOMPoint(wx,wy));return[p.x,p.y]},[ux2,uy2]=sp(g.ux*T+16,g.uy*T+14),[tx2,ty2]=sp(ex,ey);
