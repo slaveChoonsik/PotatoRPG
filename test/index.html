@@ -764,6 +764,20 @@ body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 .rkmsg{text-align:center;padding:28px 12px;display:grid;gap:12px;justify-items:center}.rkmsg p{margin:0}
 .rknick{background:var(--p2);border:1px solid #e0b060;border-radius:10px;padding:12px;display:grid;gap:8px;margin-bottom:10px;font-size:14px}.rknick input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#1c1418;color:#fff}.rknick small:empty{display:none}.rknick small{color:#ffb0a0}
 @media(max-width:520px){.rkr{grid-template-columns:34px minmax(0,1fr) auto;row-gap:5px}.rkr .rkf{grid-column:2/4;grid-row:2}.rkr .rkn{grid-row:1/3}.rkme{flex-wrap:wrap;gap:8px 12px}.rkme .rkf{order:3;flex-basis:100%}}
+/* 친구 (목록 모양은 04-ranking.css 를 함께 써요) */
+.friendb{right:118px;overflow:visible}.friendb[hidden]{display:none}
+.frbad{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e0364a;color:#fff;border:2px solid #2a0f3c;font:700 12px/16px inherit;font-size:12px;line-height:16px;font-style:normal;text-align:center;box-sizing:border-box}.frbad[hidden]{display:none}
+@media(max-aspect-ratio:5/4){.friendb{right:10px;top:calc(96px/var(--tz,1) + 54px)}}
+.frtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.frtabs button{padding:9px 4px;white-space:nowrap}.frtabs button[aria-selected=true]{background:#4a2560;border-color:#e0b060;color:#ffe3a0}.frtn{color:#ff9aa6;font-weight:700}
+.frr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px}
+.frr em{font-style:normal;color:#ffe3a0}.frr .rkw small{line-height:1.45}
+.frbt{display:flex;gap:6px;justify-content:flex-end;grid-column:-2/-1}.frbt button{white-space:nowrap;padding:7px 11px;font-size:13px}.frbt .frno{background:#8a2434;border-color:#e0707e;color:#fff}
+.frme,.frg{margin-bottom:10px}.rkme.frg{flex-wrap:nowrap}.frg .rkw b{font-size:16px;white-space:normal}.frg .rkm,.fl .rkm{width:44px;height:44px;flex:none}
+.frr.fl{grid-template-columns:44px minmax(0,1fr) auto;padding-left:10px}.frbt button:disabled{opacity:.45;cursor:default}#frbody>.rknote{margin-bottom:10px}
+.frh{margin:12px 0 6px;font-size:15px}
+.frmod.busy #frbody{opacity:.55;pointer-events:none}
+@media(max-width:620px){.frr.fl .frbt{flex-direction:column;gap:5px}.frr:not(.fl){grid-template-columns:minmax(0,1fr) auto;row-gap:7px}.frr:not(.fl) .rkf:empty{display:none}.frr:not(.fl) .rkf{grid-column:1/-1;grid-row:2}.frr:not(.fl) .frbt{grid-column:2;grid-row:1}}
+@media(max-width:350px){.frtabs button{font-size:13px;padding:9px 2px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -1254,7 +1268,7 @@ const OPT={atk:{n:'공격',v:l=>R(1,2+l)},def:{n:'방어',v:l=>R(1,1+l)},hp:{n:'
 const optTxt=([k,v])=>`${OPT[k].n} +${OPT[k].p?Math.round(v*100)+'%':v}`;
 const eqOpt=(m,k)=>eqOf(m).reduce((a,it)=>a+(it.opt||[]).filter(o=>o[0]===k).reduce((b,o)=>b+o[1],0),0);
 const xpMul=m=>1+(hasQ(m,'veteran')?.15:0)+.03*Math.max(0,fl('guild')-1)+(m.ps==='proud'?.05:0)+eqOpt(m,'xp');
-function stats(m){
+function stats(m){if(m.gst)return{...m.gst}; /* 빌린 용병: 빌린 순간의 능력치 */
  const c=CL[m.base],L=m.lv-1,GG=(GTYPE[m.gt]||GTYPE.bal).g;
  let hp=c.hp+c.g[0]*L*GG[0],atk=c.atk+c.g[1]*L*GG[1],def=c.def+c.g[2]*L*GG[2],spd=c.spd+c.g[3]*L*GG[3],crit=c.crit;
  for(const j of chain(m.job)){const b=JOBS[j].b;hp*=b.hp||1;atk*=b.atk||1;def*=b.def||1;spd*=b.spd||1;crit+=b.crit||0}
@@ -1351,6 +1365,7 @@ function load(){let got=null,src='';for(const k of [KEY,KEY+'_bak']){try{const v
  if(!got){newGame();S=migrate(S);syncBLD();save();return}S=migrate(got);if(!S.ep0)S.ep0={done:1};if(S.ep0.done&&S.ep0.endDay==null)S.ep0.endDay=S.day;uqPurge();(S.roster||[]).forEach(m=>{if(m.uq==='doya')m.gr='L'});if(S.scout&&S.scout.uq==='doya')S.scout.gr='L';syncBLD();if(src!==KEY)setTimeout(()=>toast('저장 데이터가 손상돼 백업에서 복구했어요'),600)}
 const byId=id=>S.roster.find(r=>r.id===id);
 const partyM=()=>S.party.map(byId).filter(Boolean);
+const inRun=m=>!!m&&(S.roster.includes(m)||!!m.gst); /* 던전에 함께 있는 용병(빌린 용병 포함) */
 function toast(t){const box=$('#toast');if(!box)return;const same=[...box.children].find(c=>c.dataset.t===t);if(same){same.dataset.n=(+same.dataset.n||1)+1;same.textContent=t+' ×'+same.dataset.n;clearTimeout(same._tm);same._tm=setTimeout(()=>same.remove(),2700);return}
  const d=document.createElement('div');d.dataset.t=t;d.textContent=t;box.appendChild(d);d._tm=setTimeout(()=>d.remove(),2700);while(box.children.length>3)box.firstChild.remove()}
 function modal(html,cls=''){const m=$('#modal');if(m.hidden)try{SFX.play('open')}catch(e){}m.innerHTML=`<div class="modal ${cls}" role="dialog">${html}</div>`;m.hidden=false}
@@ -2434,7 +2449,7 @@ let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(O
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${rankBtn()}${epHud()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${rankBtn()}${friendBtn()}${epHud()}</section></div>`;
  const cv=$('#town2');
  const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])||mmHit(x,y)]};
  cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;if(o.id==='mmong')return void mmTalk(o.i);T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
@@ -2491,7 +2506,7 @@ function rVillage(){
  const tip=PH_TIP[S.phase];
  const [VW,VH]=sizeTown();buildTown();
  const lab=b=>{const B2=BLD.find(x=>x.id===b.id);let p;if(b.id==='cave')p=iso(4.6,4.6,62);else if(b.id==='farm')p=iso(21,21,26);else p=iso(B2.x+B2.w/2,B2.y+B2.d/2,B2.H+B2.rh+6);return`<button class="tl" data-act="place" data-v="${b.id}" aria-label="${b.n}" title="${b.n}${B2&&B2.lv?' Lv.'+B2.lv:''}" style="left:${p[0]/TW*100}%;top:${p[1]/TH*100}%">${ic(b.id)}${B2&&B2.lv>1?`<i class="tlv">${B2.lv}</i>`:''}</button>`};
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${rankBtn()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${rankBtn()}${friendBtn()}</section></div>`;
  const cv=$('#town');
  cv.addEventListener('mousemove',e=>{const id=townHit(e);if(id!==HOV)setHov(id);const tt=$('#ttip'),n=hovName(id);tt.hidden=!n;if(n){const r=cv.getBoundingClientRect();tt.textContent=n;tt.style.left=(e.clientX-r.left+14)+'px';tt.style.top=(e.clientY-r.top+10)+'px'}});
  cv.addEventListener('mouseleave',()=>{setHov(null);$('#ttip').hidden=true});
@@ -3102,7 +3117,7 @@ function u2face(m){const u=m&&m.uq&&UNIQ[m.uq];return u&&u.face?{u:u.face,c:''}:
 function u2logIc(l){const t=l.t||'';const k=/회복|HP를/.test(t)?'heal':/방어막|보호막|막아/.test(t)?'barrier':/골드|보물|획득|얻었/.test(t)||l.c==='gold'?'gold':/피해|처치|공격|쓰러/.test(t)||l.c==='red'?'atk':/궁극기|각성/.test(t)?'ult':l.c==='bad'?'alert':'def';return`<img src="assets/ui2/ic_${k}.png" alt="">`}
 function u2bar(v,m,cls,txt){const p=Math.max(0,Math.min(1,m?v/m:0));return`<div class="u2bar ${cls||''}"><i style="right:calc(1.6% + 96.8% * ${(1-p).toFixed(4)});${p<=0?'display:none':''}"></i><b>${txt}</b></div>`}
 function hud(){
- const h=$('#hud');if(!h||!D)return;const L=D.lead,pm=(D.party||[]).filter(u=>S.roster.includes(u.m)),loot=Object.values(D.runMats).reduce((a,b)=>a+b,0);
+ const h=$('#hud');if(!h||!D)return;const L=D.lead,pm=(D.party||[]).filter(u=>inRun(u.m)),loot=Object.values(D.runMats).reduce((a,b)=>a+b,0);
  const tn=DT()?`${DT().n}`:D.mart?'마트':D.novice?'견습 숲길':D.raid?'심연의 왕좌':'지하 던전',tf=DT()?`${D.floor} / ${DT().F}층`:D.mart?`${D.floor} / 3층`:D.novice?`${D.floor} / 3층`:D.raid?(D.rleft!=null?`남은 ${Math.max(0,D.rleft)}턴`:'레이드'):`${D.floor}층`;
  const card=u=>{const f=u2face(u.m),g=Math.floor(u.gauge||0);return`<div class="pcard u2fr ${u.hp<=0?'dead':''}"><div class="pf ${f.c}" style="background-image:url('${f.u}')"></div><div class="pr"><div class="pn">${esc(u.name)}<small>Lv.${u.m.lv}</small></div>${u2bar(u.hp,u.maxhp,'',`${Math.max(0,Math.ceil(u.hp))} / ${u.maxhp}`)}${u2bar(g,100,'ult',`궁극기 ${g}%`)}</div>${u===L?'<span class="star">✦</span>':''}<span class="dst2">${Object.keys(u.st).filter(k=>STN[k]).map(k=>`<i title="${STN[k]}">${II('st_'+k,'s')}</i>`).join('')}</span></div>`};
  let lead='';
@@ -3514,15 +3529,15 @@ function mkAlly(r){const s=stats(r);return{id:'a'+r.id,side:'a',m:r,name:r.name,
 // 맵 전투에서는 파티 4명이 한 마리를 둘러싸므로 적을 더 튼튼하고 세게 (보스는 조금 덜)
 const FOE_HP=2.15,FOE_ATK=1.7,FOE_DEF=1.3,BOSS_HP=1.45,BOSS_ATK=1.3;
 function mkFoe(t,x,y,boss){return foeTrait(mkFoe0(t,x,y,boss))}
-function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length)]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),hp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
+function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length+(S.guest&&S.guest.on?1:0))]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),hp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
 function freeNear(x,y,r=3){if(dWalk(x,y)&&!occAt(x,y))return[x,y];for(let k=1;k<=r;k++)for(let a=-k;a<=k;a++)for(let b=-k;b<=k;b++){if(Math.max(Math.abs(a),Math.abs(b))!==k)continue;const X=x+a,Y=y+b;if(dWalk(X,Y)&&!occAt(X,Y)&&!(X===D.sx&&Y===D.sy))return[X,Y]}return null}
 function place(u,x,y){u.x=x;u.y=y;u.ax=null;u.on=true}
 function syncLead(anim){const L=D.lead;if(!L)return;if(anim){D.pax=L.ax;D.pay=L.ay;D.pat=L.at}else{D.pax=null;D.pat=0}D.px=L.x;D.py=L.y;reveal()}
 /** 층이 만들어질 때: 파티 배치 + 적 그룹을 개별 유닛으로 펼친다 */
 function dSetup(){
  D.uid=D.uid||0;D.turn=D.turn||0;
- if(!D.party)D.party=partyM().filter(r=>r.hp>0).map(mkAlly);
- D.units=D.party.filter(u=>u.hp>0&&S.roster.includes(u.m));D.units.forEach(u=>{u.on=false;u.st={};u.defending=false});
+ if(!D.party)D.party=guestJoin(partyM().filter(r=>r.hp>0)).map(mkAlly);
+ D.units=D.party.filter(u=>u.hp>0&&inRun(u.m));D.units.forEach(u=>{u.on=false;u.st={};u.defending=false});
  const L=D.units[0];if(!L)return;D.lead=L;place(L,D.px,D.py);let pv=L;for(const u of D.units.slice(1)){const p=D4.map(([a,b])=>[pv.x+a,pv.y+b]).find(([x,y])=>dWalk(x,y)&&!occAt(x,y)&&!(x===D.sx&&y===D.sy))||freeNear(pv.x,pv.y,2);if(p){place(u,...p);pv=u}}
  for(const e of D.en){for(const t of e.types){const p=freeNear(e.x,e.y,2);if(!p)continue;const f=mkFoe(t,...p,e.boss&&EN[t].boss);if(e.boss)f.aware=false;if(EN[t].big){f.big=EN[t].big;f.x=e.x;f.y=e.y}D.units.push(f)}}
  D.en=[];D.pops=[];D.fl=[];syncLead(false);dExtra();
@@ -3552,7 +3567,7 @@ function plan(u,k){
  if(s.tg==='s')return{er:k==='thunderfall'?4:1,ar:0};
  return{er:0,ar:3}; // a / aa / da
 }
-function revivable(){return(D.party||[]).filter(u=>!u.on&&u.hp<=0&&S.roster.includes(u.m))}
+function revivable(){return(D.party||[]).filter(u=>!u.on&&u.hp<=0&&inRun(u.m))}
 function doSkill(u,k,p){
  const s=SK[k];let t=p.t;
  if(t&&t.side!==u.side){faceTo(u,t);lunge(u,u.face)}
@@ -3648,7 +3663,7 @@ function reap(){
    txt+=dHerb(.3,u.boss)+killRes(u);if(Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 열쇠 +1'}
    if(Math.random()<.12){D.runOre++;txt+=' · 광석'}
    dlog(txt,'gold');
-   for(const a of onMap('a')){const r=a.m,b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
+   for(const a of onMap('a')){const r=a.m;if(r.gst)continue;const b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
     if(up){const s=stats(r);Object.assign(a,{maxhp:s.hp,hp:s.hp,atk:Math.round(s.atk*Math.pow(1.15,D.altar||0)),def:s.def,spd:s.spd,crit:s.crit,lv:r.lv,skills:[ultOf(r)]});dlog(`${r.name} 레벨 업! Lv.${r.lv} (체력 +${s.hp-b4.hp} · 공격 +${s.atk-b4.atk} · 방어 +${s.def-b4.def} · 속도 +${s.spd-b4.spd})`,'gold');dpop(a.id,'LEVEL UP','crit');SFX.play('lvup');{const [lx,ly]=C32(a);fxAdd({t:'pillar',x:lx,y:ly,c:'#ffe07a',dur:700});fxAdd({t:'rise',x:lx,y:ly,glyph:'✦',pal:PAL.gold,n:6,dur:900})}if(advOpts(r).length&&canAdv(r)){toast(`${r.name}이(가) ${advOpts(r).some(([,j])=>j.aw)?'각성':'전직'}할 수 있어요! (여관)`);tut(advOpts(r).some(([,j])=>j.aw)?'awaken':'adv')}}}}
   else{u.m.hp=0;if(false){dlog(`${u.name}이(가) 끝내 숨을 거뒀어요… 장비는 길드 창고로 돌아왔어요.`,'red');killMerc(u.m);toast(`${u.name}이(가) 세상을 떠났어요`)}else dlog(`${u.name}이(가) 쓰러졌어요. 마을로 옮겨져 치료가 필요해요.`,'bad');
    if(u===D.lead){const n=onMap('a')[0];if(n){D.lead=n;syncLead(false);dlog(`${n.name}이(가) 앞장서요.`)}}}}
@@ -3959,7 +3974,7 @@ function migrate(s){
  s.ver=SAVE_VER;return s}
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.trim())));
 /* 하루 진행 */
-function afterRun(alive){partyM().forEach(m=>{m.ran=1;if(!(m.ps==='cheer'&&Math.random()<.5))m.fat=(m.fat||0)+1;if(alive&&m.hp>0&&m.hp<stats(m).hp*.35)m.inj=Math.max(m.inj||0,1)})}
+function afterRun(alive){const gb=guestLeave();partyM().filter(m=>m.id!==gb).forEach(m=>{m.ran=1;if(!(m.ps==='cheer'&&Math.random()<.5))m.fat=(m.fat||0)+1;if(alive&&m.hp>0&&m.hp<stats(m).hp*.35)m.inj=Math.max(m.inj||0,1)})}
 function endDay(mode){
  const log=[];const need=Math.ceil(S.roster.length/2);let fed=false;{let a=need;const p=Math.min(S.food.p,a);S.food.p-=p;a-=p;const sw=Math.min(S.food.s,a);S.food.s-=sw;a-=sw;fed=a===0;log.push(fed?`용병단이 식량 ${need}개(감자·고구마)를 먹고 배불리 쉬었어요 (회복 +10%)`:need-a?`식량이 모자라 ${need-a}/${need}개만 먹었어요. 회복 보너스는 없지만 다른 불이익은 없어요`:`식량이 없어 저녁을 걸렀어요. 회복 보너스는 없지만 다른 불이익은 없어요 (농장에서 감자·고구마를 거두세요)`)}
  const innB=1+.05*(fl('inn')-1)+(fed?.1:0);let rec=0;
@@ -7256,11 +7271,13 @@ function rkFrame(body,note=''){const t=rkTop();
 const rkMsg=(t,btn='')=>`<div class="rkmsg"><p>${t}</p>${btn}</div>`;
 function rkFill(d){const b=$('#rkbody'),my=$('#rkmy');if(!b)return;if(my)my.textContent=d.rank?`${numF(d.rank)}위`:'-';
  const inList=(d.list||[]).some(r=>r.me);
- b.innerHTML=(d.nick_set?'':`<form class="rknick" id="rknick"><label for="rkni">랭킹에 보일 닉네임을 정해 주세요. 정하기 전에는 ‘모험가 #번호’로 보여요.</label><div class="row"><input id="rkni" maxlength="12" autocomplete="off" spellcheck="false" placeholder="닉네임 (2~12자)" value="${esc(S.nick||'')}"><button class="pri">정하기</button></div><small id="rkne" role="status"></small></form>`)
+ b.innerHTML=(d.nick_set?'':rkNickForm('랭킹에 보일 닉네임을 정해 주세요. 정하기 전에는 ‘모험가 #번호’로 보여요.'))
  +((d.list||[]).length?`<ol class="rkl">${d.list.map(rkRow).join('')}</ol>${d.total>d.list.length?`<p class="dim rknote">전체 ${numF(d.total)}명 중 ${d.list.length}위까지 보여요.${d.rank&&!inList?` 내 순위는 ${numF(d.rank)}위예요.`:''}</p>`:''}`:rkMsg('아직 랭킹에 오른 플레이어가 없어요.'));
- const f=$('#rknick');if(f){const inp=$('#rkni'),er=$('#rkne');inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
+ rkNickBind(openRank)}
+const rkNickForm=t=>`<form class="rknick" id="rknick"><label for="rkni">${t}</label><div class="row"><input id="rkni" maxlength="12" autocomplete="off" spellcheck="false" placeholder="닉네임 (2~12자)" value="${esc(S.nick||'')}"><button class="pri">정하기</button></div><small id="rkne" role="status"></small></form>`;
+function rkNickBind(done){const f=$('#rknick');if(f){const inp=$('#rkni'),er=$('#rkne');inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
   f.onsubmit=async e=>{e.preventDefault();const v=inp.value.trim(),x=nickErr(v);if(x){er.textContent=x;return}const bt=f.querySelector('button');bt.disabled=true;er.textContent='등록하는 중…';
-   const r=await nickClaim(v);if(!document.body.contains(f))return;bt.disabled=false;if(!r.ok){er.textContent=r.msg;return}if(r.local){er.textContent='닉네임 기능이 아직 준비되지 않았어요.';return}nickApply(v);toast(`닉네임을 「${v}」(으)로 정했어요`);openRank()}}}
+   const r=await nickClaim(v);if(!document.body.contains(f))return;bt.disabled=false;if(!r.ok){er.textContent=r.msg;return}if(r.local){er.textContent='닉네임 기능이 아직 준비되지 않았어요.';return}nickApply(v);toast(`닉네임을 「${v}」(으)로 정했어요`);done()}}}
 async function openRank(){const my=++PRK.seq,live=()=>my===PRK.seq&&!!$('#rkbody');
  if(window.__TEST){modal(rkFrame('',' <b>테스트서버라서 예시 순위예요.</b>'),'rkmod');return rkFill(rkDemo())}
  if(!rkOn()){modal(rkFrame(rkMsg('로그인하면 다른 플레이어의 순위를 볼 수 있어요.')),'rkmod');return}
@@ -7270,6 +7287,112 @@ async function openRank(){const my=++PRK.seq,live=()=>my===PRK.seq&&!!$('#rkbody
   if(live())rkFill(d||{list:[]})}
  catch(e){if(live())$('#rkbody').innerHTML=rkNoFn(e)?rkMsg('랭킹 서버를 준비하고 있어요. 조금만 기다려 주세요.'):rkMsg(esc(ACCT.korErr(e)),'<button data-act="rank">다시 시도</button>')}}
 ACT.rank=()=>openRank();
+
+/* ===================== 친구 =====================
+   - 서버: supabase/005_friends.sql 의 friend_request / friend_answer / friend_cancel / friend_remove / get_friends / friend_inbox / borrow_merc.
+     설치 전이면 화면에 "준비 중"만 나오고 게임은 그대로 돌아가요.
+   - 친구는 닉네임으로 찾아요(코드는 화면에 안 보이는 내부 구분값). 서버가 준 글자는 모두 esc() 로 감싸요.
+   - 테스트서버는 클라우드가 꺼져 있어 예시 친구(FR.demo)로 눌러 볼 수 있어요 (저장 안 됨). */
+const FR={tab:'list',d:null,n:0,seq:0,busy:false,off:false,demo:null,ask:''};
+const FRICO=`<svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#8a5218" stroke-width="1.2"><path d="M17 26c0-5 2.2-7.8 5.5-7.800S28 21 28 26z" fill="#e0a848"/><circle cx="22.5" cy="12.5" r="4" fill="#e0a848"/><path d="M3.5 27c0-6 3-9.2 7.5-9.200s7.5 3.2 7.5 9.200z" fill="#ffd77a"/><circle cx="11" cy="11" r="5" fill="#ffd77a"/></g></svg>`;
+const friendBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb friendb" data-act="friends" title="친구" aria-label="친구">${FRICO}<i class="frbad" ${FR.n?'':'hidden'}>${FR.n>99?'99+':FR.n}</i></button>`;
+function frBadge(n){FR.n=+n||0;const b=$('.friendb .frbad');if(b){b.hidden=!FR.n;b.textContent=FR.n>99?'99+':FR.n}const t=$('#frtin');if(t)t.textContent=FR.n?` ${FR.n}`:''}
+const FRMSG={notfound:'그런 닉네임의 플레이어가 없어요. 다시 확인해 주세요.',self:'내 닉네임이에요. 친구의 닉네임을 입력해 주세요.',nonick:'내 닉네임을 먼저 정해 주세요.',used:'오늘은 이미 빌렸어요. 자정(한국 시간)이 지나면 다시 빌릴 수 있어요.',notfriend:'친구가 아니어서 빌릴 수 없어요.',nomerc:'이 친구는 빌려줄 용병 기록이 아직 없어요.',already:'이미 친구예요.',sent:'이미 신청을 보냈어요. 답을 기다려 주세요.',
+ full:'내 친구 목록이 가득 찼어요.',full_other:'상대의 친구 목록이 가득 찼어요.',many:'보낸 신청이 너무 많아요. 보낸 신청을 취소한 뒤 다시 해 주세요.',gone:'이미 취소되었거나 사라진 신청이에요.'};
+const frMsg=r=>FRMSG[r&&r.reason]||'처리하지 못했어요. 잠시 후 다시 시도해 주세요.';
+const frSeen=h=>h==null?'':h<1?'1시간 안에 접속':h<24?`${+h}시간 전 접속`:h<24*30?`${Math.floor(h/24)}일 전 접속`:'한 달 넘게 쉬는 중';
+
+function frDemo(){ // 테스트서버용 예시
+ const K=Object.keys(UNIQ),one=(nick,code,power,glv,seen_h,i,lv)=>({nick,code,power,glv,seen_h,top:[0,1,2,3].map(j=>{const uq=K[(i*7+j*3)%K.length],u=UNIQ[uq];return{p:Math.round(power*[.32,.26,.23,.19][j]),uq,base:u.base,job:u.job,gr:u.gr||'L',lv:Math.max(1,lv-j)}})});
+ return{me:{code:'PTEST0001',nick_set:true},rent:{used:false},max:50,friends:[one('감자대장','P11111111',5230,6,0,1,18),one('새벽탐험가','P22222222',3180,4,5,2,12),one('열두글자닉네임테스트용','P33333333',1240,2,80,3,6),{nick:'쉬는친구',code:'P44444A4A',power:null,glv:1,seen_h:900,top:null}],
+  in:[one('달빛길드','P55555555',2770,3,null,4,10),one('치즈감자','P66666666',990,2,null,5,5)],out:[{nick:'분수대지기',code:'P77777777'}]}}
+function frDemoRpc(n,a){const d=FR.demo||(FR.demo=frDemo()),c=a&&a.p_code,rm=k=>{const i=d[k].findIndex(x=>x.code===c);return i<0?null:d[k].splice(i,1)[0]};
+ if(n==='get_friends')return JSON.parse(JSON.stringify(d));if(n==='friend_inbox')return d.in.length;
+ if(n==='friend_remove'){rm('friends');return{ok:true}}if(n==='friend_cancel'){rm('out');return{ok:true}}
+ if(n==='friend_answer'){const x=rm('in');if(x&&a.p_accept)d.friends.push(Object.assign({seen_h:0},x));return x?{ok:true}:{ok:false,reason:'gone'}}
+ if(n==='borrow_merc'){const f=d.friends.find(x=>x.code===c);if(d.rent.used)return{ok:false,reason:'used'};if(!f||!f.top)return{ok:false,reason:'nomerc'};d.rent.used=true;const t=f.top[0];return{ok:true,day:'demo'+Date.now(),merc:{from:f.nick,name:UNIQ[t.uq].name,uq:t.uq,base:t.base,job:t.job,gr:t.gr,lv:t.lv,tr:1,ps:'calm',gt:'bal',items:[],forge:{w:2,a:2}}}}
+ const v=a.p_nick.trim(),eq=x=>x.nick===v;if(v===S.nick)return{ok:false,reason:'self'};if(d.friends.some(eq))return{ok:false,reason:'already'};if(d.out.some(eq))return{ok:false,reason:'sent'};
+ const i=d.in.findIndex(eq);if(i>=0){d.friends.push(Object.assign({seen_h:0},d.in[i]));return{ok:true,friend:true,nick:d.in.splice(i,1)[0].nick}}
+ if(nickErr(v)||v==='없는사람')return{ok:false,reason:'notfound'};d.out.unshift({nick:v,code:'PD'+String(d.out.length+1).padStart(7,'0')});return{ok:true,friend:false,nick:v}}
+const frRpc=(n,a)=>window.__TEST?Promise.resolve(frDemoRpc(n,a)):rkRpc(n,a);
+
+async function frPoll(){if(FR.off||FR.busy||!S||(S.ep0&&!S.ep0.done)||!(window.__TEST||rkOn()))return;FR.busy=true;try{frBadge(await frRpc('friend_inbox'))}catch(e){if(rkNoFn(e))FR.off=true}finally{FR.busy=false}}
+setTimeout(frPoll,8000);setInterval(()=>{if(!document.hidden)frPoll()},180000);
+
+/* ---------- 화면 ---------- */
+const frWho=(r,sub)=>`<span class="rkw"><b>${esc(r.nick)}</b><small>${sub}</small></span><span class="rkf">${(Array.isArray(r.top)?r.top:[]).slice(0,4).map(rkMerc).join('')}</span>`;
+const frPw=r=>r.power==null?'전투력 기록 없음':`전투력 ${numF(r.power)}`;
+const frBtn=(act,code,t,cls='')=>`<button data-act="${act}" data-v="${esc(code)}" ${cls?`class="${cls}"`:''}>${t}</button>`;
+const frTop=r=>Array.isArray(r.top)&&r.top[0]&&typeof r.top[0]==='object'?r.top[0]:null;
+const frMN=t=>rkHas(UNIQ,t.uq)?UNIQ[t.uq].name:rkHas(JOBS,t.job)?JOBS[t.job].n:'용병';
+function frRent(d){const g=S.guest;
+ if(g)return`<div class="rkme frg">${rkMerc({uq:g.uq,base:g.base,job:g.job,gr:g.gr,lv:g.lv,p:mPow(g)})}<span class="rkw"><small>${esc(g.from)}님에게 빌린 용병</small><b>${esc(g.name)} Lv.${g.lv}</b><small>다음 던전에 함께 가고, 다녀오면 돌아가요. 파티가 4명이면 마지막 자리 용병이 쉬어요.</small></span></div>`;
+ return`<p class="dim rknote">${d.rent&&d.rent.used?FRMSG.used:'하루에 한 번, 친구의 가장 강한 용병을 빌려 던전에 한 번 함께 갈 수 있어요. (한국 시간 자정에 초기화)'}</p>`}
+function frList(d){if(!d.friends.length)return rkMsg('아직 친구가 없어요. 친구의 닉네임으로 신청해 보세요.','<button class="pri" data-act="frtab" data-v="find">친구 찾기</button>');
+ const can=!S.guest&&!(d.rent&&d.rent.used);
+ return frRent(d)+`<ul class="rkl">${d.friends.map(r=>{const t=frTop(r);return`<li class="frr fl">${t?rkMerc(t):'<span class="rkm"></span>'}<span class="rkw"><b>${esc(r.nick)}</b><small>${t?`최강 용병 ${esc(frMN(t))} Lv.${+t.lv||1} · <em>전투력 ${numF(t.p)}</em>`:'용병 기록 없음'}</small><small>길드 Lv.${+r.glv||1}${r.seen_h==null?'':` · ${frSeen(r.seen_h)}`}</small></span><span class="frbt">${FR.ask===r.code?`${frBtn('frdel',r.code,'친구 끊기','frno')}${frBtn('frask','','취소')}`:`<button data-act="frborrow" data-v="${esc(r.code)}" class="pri" ${can&&t?'':'disabled'}>빌리기</button>${frBtn('frask',r.code,'끊기')}`}</span></li>`}).join('')}</ul>`}
+function frIn(d){return d.in.length?`<ul class="rkl">${d.in.map(r=>`<li class="frr">${frWho(r,`길드 Lv.${+r.glv||1} · <em>${frPw(r)}</em>`)}<span class="frbt">${frBtn('frok',r.code,'수락','pri')}${frBtn('frrej',r.code,'거절')}</span></li>`).join('')}</ul>`:rkMsg('받은 신청이 없어요.')}
+function frFind(d){const nk=d.me&&d.me.nick_set;
+ return(nk?`<div class="rkme frme"><span class="rkw"><small>친구에게 알려 줄 내 닉네임</small><b>${esc(S.nick||(window.ACCT&&ACCT.profile&&ACCT.profile.nickname)||'')}</b></span></div>
+ <form class="rknick" id="frform"><label for="frinp">친구의 닉네임을 입력해 주세요.</label><div class="row"><input id="frinp" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="닉네임"><button class="pri">신청</button></div><small id="frerr" role="status"></small></form>`
+ :rkNickForm('친구를 맺으려면 내 닉네임이 필요해요. 친구도 이 이름으로 나를 찾아요.'))
+ +`<h3 class="frh">보낸 신청 ${d.out.length}</h3>${d.out.length?`<ul class="rkl">${d.out.map(r=>`<li class="frr"><span class="rkw"><b>${esc(r.nick)}</b><small>답을 기다리는 중</small></span><span class="frbt">${frBtn('frcan',r.code,'취소')}</span></li>`).join('')}</ul>`:'<p class="dim rknote">보낸 신청이 없어요.</p>'}`}
+function frDraw(){const d=FR.d,b=$('#frbody');if(!b||!d)return;frBadge(d.in.length);const c=$('#frcnt');if(c)c.textContent=` ${d.friends.length}/${d.max}`;
+ document.querySelectorAll('.frtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===FR.tab));
+ b.innerHTML=FR.tab==='in'?frIn(d):FR.tab==='find'?frFind(d):frList(d);
+ const f=$('#frform');if(f){const i=$('#frinp');i.onkeydown=i.onkeyup=e=>e.stopPropagation();f.onsubmit=frSubmit}rkNickBind(()=>openFriends('find'))}
+async function frLoad(){const my=++FR.seq,live=()=>my===FR.seq&&!!$('#frbody');
+ try{let d=await frRpc('get_friends');if(d&&d.me&&!d.me.nick_set&&!window.__TEST&&await rkNick())d=await frRpc('get_friends');FR.off=false;if(live()){FR.d=d;frDraw()}}
+ catch(e){if(live()){FR.d=null;$('#frbody').innerHTML=rkNoFn(e)?rkMsg('친구 서버를 준비하고 있어요. 조금만 기다려 주세요.'):rkMsg(esc(ACCT.korErr(e)),'<button data-act="friends">다시 시도</button>')}}}
+function openFriends(tab){FR.tab=tab||(FR.n?'in':'list');FR.ask='';FR.d=null;const on=window.__TEST||rkOn();
+ const T=(k,t)=>`<button role="tab" data-act="frtab" data-v="${k}" aria-selected="${k===FR.tab}">${t}</button>`;
+ modal(`<div class="mhead"><h2>친구</h2><button data-act="close">닫기</button></div>${window.__TEST?'<p class="dim rknote"><b>테스트서버라서 예시 친구예요. 눌러 봐도 저장되지 않아요.</b></p>':''}
+ <div class="frtabs" role="tablist">${T('list','내 친구<span id="frcnt"></span>')}${T('in',`받은 신청<span id="frtin" class="frtn">${FR.n?' '+FR.n:''}</span>`)}${T('find','친구 찾기')}</div><div id="frbody">${rkMsg(on?'불러오는 중…':'로그인하면 친구를 사귈 수 있어요.')}</div>`,'rkmod frmod');
+ if(on)frLoad()}
+/* 버튼 하나 처리: 처리 중에는 중복으로 못 누르게 */
+async function frAct(n,a,done){if(FR.acting)return;FR.acting=true;const m=$('.frmod');if(m)m.classList.add('busy');
+ try{const r=await frRpc(n,a);toast(r&&r.ok?done:frMsg(r))}catch(e){toast(window.ACCT&&ACCT.korErr?ACCT.korErr(e):'서버에 연결할 수 없어요.')}
+ finally{FR.acting=false;FR.ask='';const k=$('.frmod');if(k)k.classList.remove('busy');if($('#frbody'))await frLoad()}}
+async function frSubmit(e){e.preventDefault();const i=$('#frinp'),er=$('#frerr'),v=i.value.trim(),bt=e.target.querySelector('button');if(!v){er.textContent='닉네임을 입력해 주세요.';return}if(bt.disabled)return;
+ bt.disabled=true;er.textContent='신청하는 중…';let r,err='';try{r=await frRpc('friend_request',{p_nick:v})}catch(x){err=rkNoFn(x)?'친구 서버를 준비하고 있어요.':ACCT.korErr(x)}
+ if(!document.body.contains(er)){if(r&&r.ok)toast(r.friend?`${r.nick}님과 친구가 되었어요`:`${r.nick}님에게 친구 신청을 보냈어요`);return}
+ bt.disabled=false;if(err||!r||!r.ok){er.textContent=err||frMsg(r);return}
+ toast(r.friend?`${r.nick}님과 친구가 되었어요`:`${r.nick}님에게 친구 신청을 보냈어요`);if(r.friend)FR.tab='list';await frLoad()}
+ACT.friends=()=>openFriends();
+ACT.frtab=v=>{FR.tab=v;FR.ask='';frDraw()};
+ACT.frask=v=>{FR.ask=v||'';frDraw()};
+ACT.frdel=v=>frAct('friend_remove',{p_code:v},'친구를 끊었어요');
+ACT.frok=v=>frAct('friend_answer',{p_code:v,p_accept:true},'친구가 되었어요');
+ACT.frrej=v=>frAct('friend_answer',{p_code:v,p_accept:false},'신청을 거절했어요');
+ACT.frcan=v=>frAct('friend_cancel',{p_code:v},'신청을 취소했어요');
+
+/* ===== 용병 대여: 현실 하루 1번(날짜는 서버가 정함) · 던전 한 번 동행 =====
+   S.guest = 빌린 용병. S.roster/S.party 에는 절대 넣지 않아요 → 판매·장비 벗기기·합성·랭킹에 끼지 않아요.
+   gst = 빌린 순간의 능력치(얼림). 남의 세이브에서 온 값이라 아는 이름·정해진 범위만 받아들여요. */
+const GCAP=20000; // SQL 의 rank_merc_cap() 과 같은 상한
+function guestMake(r){
+ const num=(v,lo,hi,d=lo)=>typeof v==='number'&&isFinite(v)?Math.min(hi,Math.max(lo,v)):d,int=(v,lo,hi)=>Math.round(num(v,lo,hi));
+ if(!r||!rkHas(CL,r.base))return null;const uq=rkHas(UNIQ,r.uq)?r.uq:null,job=rkHas(JOBS,r.job)?r.job:r.base,txt=(v,d)=>(typeof v==='string'&&v.replace(/[^가-힣A-Za-z0-9 #·]/g,'').slice(0,12).trim())||d;
+ const m={id:'guest',name:uq?UNIQ[uq].name:txt(r.name,'용병'),from:txt(r.from,'친구'),base:r.base,job,gr:rkHas(GRADE,r.gr)?r.gr:'N',lv:int(r.lv,1,MAX_LV),xp:0,hp:1,eq:{},qk:[],ps:rkHas(PERS,r.ps)?r.ps:'calm',gt:rkHas(GTYPE,r.gt)?r.gt:'bal',fat:0,inj:0,tr:int(r.tr,0,5),elix:int(r.elix,0,5)};
+ if(uq)m.uq=uq;let sk=int(r.ulv,0,5);if(r.skl&&typeof r.skl==='object')for(const v of Object.values(r.skl))sk=Math.max(sk,int(v,0,5));if(sk)m.ulv=sk;
+ if(r.tb&&typeof r.tb==='object')m.tb={hp:num(r.tb.hp,0,15),atk:num(r.tb.atk,0,15),def:num(r.tb.def,0,15)};
+ const its=(Array.isArray(r.items)?r.items:[]).slice(0,8).map((it,i)=>{const o={id:'g'+i,en:int(it&&it.en,0,10),opt:(Array.isArray(it&&it.opt)?it.opt:[]).filter(x=>Array.isArray(x)&&rkHas(OPT,x[0])).slice(0,6).map(x=>[x[0],num(x[1],0,x[0]==='crit'?.5:500)])};for(const k of['atk','def','hp','spd'])o[k]=num(it&&it[k],0,3000);o.crit=num(it&&it.crit,0,.5);m.eq['s'+i]=o.id;return o});
+ const K=['items','forge','petOn','buff'],sv=K.map(k=>S[k]);let st;
+ try{S.items=its;S.forge={w:int(r.forge&&r.forge.w,0,10),a:int(r.forge&&r.forge.a,0,10)};S.petOn=null;S.buff=null;st=stats(m)}finally{K.forEach((k,i)=>S[k]=sv[i])}
+ m.eq={};delete m.tb;const pw=st.hp/2+st.atk*3+st.def*2+st.spd*2;if(!(pw>0))return null;if(pw>GCAP)for(const k of['hp','atk','def','spd'])st[k]=Math.max(1,Math.round(st[k]*GCAP/pw));
+ st.crit=Math.min(1,st.crit);m.gst=st;m.hp=st.hp;return m}
+/* 던전 시작: 살아 있는 파티 뒤에 합류 (최대 4명). 4명이면 마지막 자리가 쉬어요 */
+function guestJoin(L){const g=S.guest;if(!g||!g.gst||!L.length)return L;g.on=1;g.hp=g.gst.hp;g.bench=L.length>=4?L[3].id:null;
+ setTimeout(()=>{if(D)toast(`${g.from}님의 ${g.name}이(가) 함께 싸워요!${g.bench!=null&&byId(g.bench)?` (${byId(g.bench).name}은(는) 쉬어요)`:''}`)},900);return[...L.slice(0,3),g]}
+/* 던전 끝: 돌려보내고, 쉬었던 용병 번호를 알려 줘요 (피로가 쌓이지 않게) */
+function guestLeave(){const g=S.guest;if(!g||!g.on)return null;S.guest=null;setTimeout(()=>toast(`${g.name}이(가) ${g.from}님에게 돌아갔어요. 고마워요!`),1200);return g.bench==null?null:g.bench}
+ACT.frborrow=async code=>{if(FR.acting)return;if(D)return toast('던전에서는 빌릴 수 없어요');if(S.guest)return toast('이미 빌린 용병이 있어요. 던전에 함께 다녀온 뒤에 빌려 주세요');
+ FR.acting=true;const k=$('.frmod');if(k)k.classList.add('busy');
+ try{const r=await frRpc('borrow_merc',{p_code:code});if(!r||!r.ok)toast(frMsg(r));
+  else if(r.again&&S.rentDay===r.day)toast(FRMSG.used); // 오늘 이미 받아서 쓴 용병
+  else{const g=guestMake(r.merc);if(!g)toast(FRMSG.nomerc);else{S.guest=g;S.rentDay=r.day;save();try{SFX.play('fanfare')}catch(e){}toast(`${g.from}님의 ${g.name}을(를) 빌렸어요! 다음 던전에 함께 가요`)}}}
+ catch(e){toast(window.ACCT&&ACCT.korErr?(rkNoFn(e)?'친구 서버를 준비하고 있어요.':ACCT.korErr(e)):'서버에 연결할 수 없어요.')}
+ finally{FR.acting=false;const z=$('.frmod');if(z)z.classList.remove('busy');if($('#frbody'))await frLoad()}};
 /* ===================== 메인 EP.03 「신에게 버림받은 자들」 ===================== */
 const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3PR=t=>({n:'왕자',f:'assets/book/bboss_face.png?v=1',t});
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};

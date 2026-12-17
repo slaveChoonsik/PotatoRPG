@@ -42,11 +42,13 @@ function rkFrame(body,note=''){const t=rkTop();
 const rkMsg=(t,btn='')=>`<div class="rkmsg"><p>${t}</p>${btn}</div>`;
 function rkFill(d){const b=$('#rkbody'),my=$('#rkmy');if(!b)return;if(my)my.textContent=d.rank?`${numF(d.rank)}위`:'-';
  const inList=(d.list||[]).some(r=>r.me);
- b.innerHTML=(d.nick_set?'':`<form class="rknick" id="rknick"><label for="rkni">랭킹에 보일 닉네임을 정해 주세요. 정하기 전에는 ‘모험가 #번호’로 보여요.</label><div class="row"><input id="rkni" maxlength="12" autocomplete="off" spellcheck="false" placeholder="닉네임 (2~12자)" value="${esc(S.nick||'')}"><button class="pri">정하기</button></div><small id="rkne" role="status"></small></form>`)
+ b.innerHTML=(d.nick_set?'':rkNickForm('랭킹에 보일 닉네임을 정해 주세요. 정하기 전에는 ‘모험가 #번호’로 보여요.'))
  +((d.list||[]).length?`<ol class="rkl">${d.list.map(rkRow).join('')}</ol>${d.total>d.list.length?`<p class="dim rknote">전체 ${numF(d.total)}명 중 ${d.list.length}위까지 보여요.${d.rank&&!inList?` 내 순위는 ${numF(d.rank)}위예요.`:''}</p>`:''}`:rkMsg('아직 랭킹에 오른 플레이어가 없어요.'));
- const f=$('#rknick');if(f){const inp=$('#rkni'),er=$('#rkne');inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
+ rkNickBind(openRank)}
+const rkNickForm=t=>`<form class="rknick" id="rknick"><label for="rkni">${t}</label><div class="row"><input id="rkni" maxlength="12" autocomplete="off" spellcheck="false" placeholder="닉네임 (2~12자)" value="${esc(S.nick||'')}"><button class="pri">정하기</button></div><small id="rkne" role="status"></small></form>`;
+function rkNickBind(done){const f=$('#rknick');if(f){const inp=$('#rkni'),er=$('#rkne');inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
   f.onsubmit=async e=>{e.preventDefault();const v=inp.value.trim(),x=nickErr(v);if(x){er.textContent=x;return}const bt=f.querySelector('button');bt.disabled=true;er.textContent='등록하는 중…';
-   const r=await nickClaim(v);if(!document.body.contains(f))return;bt.disabled=false;if(!r.ok){er.textContent=r.msg;return}if(r.local){er.textContent='닉네임 기능이 아직 준비되지 않았어요.';return}nickApply(v);toast(`닉네임을 「${v}」(으)로 정했어요`);openRank()}}}
+   const r=await nickClaim(v);if(!document.body.contains(f))return;bt.disabled=false;if(!r.ok){er.textContent=r.msg;return}if(r.local){er.textContent='닉네임 기능이 아직 준비되지 않았어요.';return}nickApply(v);toast(`닉네임을 「${v}」(으)로 정했어요`);done()}}}
 async function openRank(){const my=++PRK.seq,live=()=>my===PRK.seq&&!!$('#rkbody');
  if(window.__TEST){modal(rkFrame('',' <b>테스트서버라서 예시 순위예요.</b>'),'rkmod');return rkFill(rkDemo())}
  if(!rkOn()){modal(rkFrame(rkMsg('로그인하면 다른 플레이어의 순위를 볼 수 있어요.')),'rkmod');return}
