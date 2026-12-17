@@ -21,6 +21,7 @@ TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge"
 <small style="color:#f0b0a0;font-weight:normal">세이브는 본 서버와 분리돼 있고 클라우드 저장은 꺼져 있어요.</small>
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="gold">골드 +10,000</button>
+<button data-t="doya">길드마스터 도야 받기 (★5)</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
 <button data-t="reset">테스트 세이브 초기화</button>
@@ -32,6 +33,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
   if(!best)return alert('이 브라우저에 본 서버 세이브가 없어요. 본 서버에서 한 번 플레이(로그인)한 뒤 다시 눌러 주세요.');
   if(!confirm(bd+'일차 세이브를 테스트 서버로 복사할까요? (본 서버 세이브는 그대로예요)'))return;localStorage.setItem('guild-rpg-test',JSON.stringify(best));localStorage.removeItem('guild-rpg-test_bak');location.reload()}
  else if(t==='gold'){if(G&&G.S){G.S.gold+=10000;try{__ev('save();render()')}catch(e){}}}
+ else if(t==='doya'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else if(S.roster.some(m=>m.uq==='doya'))toast('도야가 이미 있어요');else if(S.roster.length>=capOf())toast('용병 자리가 가득 찼어요');else{closeModal();const u=UNIQ.doya,m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:'doya',qk:(UQQK.doya||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();showAcquire(m)}")}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>"""
