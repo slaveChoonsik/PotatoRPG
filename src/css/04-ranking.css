@@ -1,7 +1,8 @@
 /* 전투력 랭킹 */
-.rankb{position:absolute;right:64px;top:10px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:2.5px solid #e0b060;background:radial-gradient(circle at 50% 35%,#7a3a94,#3a1650 75%);box-shadow:inset 0 0 0 2px #2a0f3c,0 2px 4px #0008;display:grid;place-items:center;line-height:0;zoom:var(--tz,1);cursor:pointer}
-.rankb svg{width:28px;height:28px;display:block}.rankb:hover{filter:brightness(1.15)}
-@media(max-aspect-ratio:5/4){.rankb{right:10px;top:calc(96px/var(--tz,1))}}
+/* 마을 오른쪽 위 단추 3개(친구·랭킹·설정)는 같은 틀·같은 크기. 그림은 tools/topbtn.py */
+.rankb{position:absolute;right:62px;top:8px;width:50px;height:50px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;line-height:0;zoom:var(--tz,1);cursor:pointer}
+.rankb img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px #0008)}.rankb:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
+@media(max-aspect-ratio:5/4){.rankb{right:8px;top:calc(96px/var(--tz,1) - 2px)}}
 /* 좁은 화면에서 춘식이워치가 랭킹 창을 가리지 않게 */
 body:has(.rkmod) .ep0w,body:has(#rkov) .ep0w{visibility:hidden}
 body.cutmode .rankb{opacity:0!important;pointer-events:none!important}

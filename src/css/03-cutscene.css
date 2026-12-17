@@ -222,8 +222,8 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 .hudv.hudn b{font-size:14px;color:#fff3d8;text-shadow:0 1px 0 #2a0a30,0 0 4px #00000080;font-weight:800}
 .hudn .lv{font-style:normal;font-weight:900;font-size:11px;color:#ffd88a;text-shadow:0 1px 0 #2a0a30}
 .hudn .phs,.hudn .ttl{color:#f0d8f0;font-size:11px}
-.gearb.gimg{background:none!important;padding:0!important;border:0}
-.gearb.gimg img{width:46px;height:46px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.gearb.gimg{right:8px;top:8px;min-width:0;background:none!important;padding:0!important;border:0;box-shadow:none}
+.gearb.gimg img{width:50px;height:50px;display:block;filter:drop-shadow(0 2px 3px #0008)}
 .gearb.gimg:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
 #ptov .ptslot,#ptov .ptc{touch-action:none}#ptov .ptc img{-webkit-user-drag:none}#ptov .ptdrop{position:absolute;pointer-events:none}#ptov .ptslot img{-webkit-user-drag:none;user-select:none}#ptov .ptno{position:absolute;left:4px;top:2px;font:900 14px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;z-index:3}#ptov .ptover{outline:3px solid #ffd76a;outline-offset:-3px}
 #rwtip{position:fixed;z-index:99990;max-width:280px;background:#2a1d14f2;border:2px solid #d9b26a;border-radius:10px;padding:8px 12px;color:#fff3dc;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 6px 16px #0008}#rwtip b{display:block;color:#ffd77a;margin-bottom:2px}
