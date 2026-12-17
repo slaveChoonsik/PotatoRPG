@@ -107,10 +107,10 @@ queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.')
  ACT.petsel=v=>{PETSEL.k=v;try{SFX.play('ui')}catch(e){}ACT.pets()};
  ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();if(v)toast(`${PETS[v]}와(과) 함께 다녀요!`);ACT.pets()}});
 /* 춘식이워치 메뉴 */
-function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';const E=epCur(),o=E&&E.obj;
- d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="todo">📋 지금 할 일</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
+function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';
+ d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="quest">📜 퀘스트</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
  d.onclick=e=>{const b=e.target.closest('[data-w]');if(!b){if(e.target===d)d.remove();return}const w=b.dataset.w;d.remove();try{SFX.play('ui')}catch(_){}
-  if(w==='todo'){const ob=epObjT();epW(ob?'지금 할일: '+ob:'지금은 따로 할일 없음 ㅎㅎ',ob?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')}else if(w==='bag')openBag();else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
+  if(w==='quest')openQlog();else if(w==='bag')openBag();else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
  document.body.appendChild(d)}
 queueMicrotask(()=>{const _w=ACT.ep0w;ACT.ep0w=()=>{if(S.ep0&&!S.ep0.done)return _w();if(CUT.on)return;wmenuOpen()}});
 /* 마스터실에서 도야에게 말 걸기 */

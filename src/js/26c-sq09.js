@@ -84,7 +84,7 @@ async function sq9d(){const a=CUT.acts.doc9;sqBgm('village');cutAnim('dy9','idle
  await epSay(M4('축하하긴 하는데 그….'));clearInterval(iv);a.hop=0;a.shine=0;d9P('plain');sqBgm('');await epSay(M4('반짝?번쩍은 무슨 뜻이에요?'));await wait(1300);d9P('right');await wait(700);
  d9P('deny',{ms:260});cutEmo('doc9','sigh',1500);await epSay(DO('님 그것도 모름? 에바에바…'));await wait(900);cutEmo('me','gloom',1500);await epSay(M4('…….'));await sq9Fin()}
 async function sq9Fin(){await cutFade(1,900);const Q=sq9();sq9Up();Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});CUT.arrow=null;await sqCommit(sv=>sv.sq&&sv.sq.SQ_009&&sv.sq.SQ_009.done);epClear();sq9End();
- await sqDone('09','저도 강해지고싶음.',`<span>완료 보상</span><p><img src="${UQ4.doctor.face}" alt="">의사맨 4성 영구 승급</p><p>⭐ ★★★ → ★★★★</p>`,'님아 저 강함!');toast('자동 저장 완료 ✔');try{epHudUpd();render()}catch(e){}await cutFade(0,600)}
+ await sqDone('09','저도 강해지고싶음.',`<span>완료 보상</span><p><img src="${UQ4.doctor.face}" alt="">의사맨 4성</p><p>⭐ 영구 승급</p>`,'님아 저 강함!');toast('자동 저장 완료 ✔');try{epHudUpd();render()}catch(e){}await cutFade(0,600)}
 
 /* ---------- 배치 · 발동 · 이어하기 ---------- */
 function sq9Follow(){sqfOn([['doc9',d9K()]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}

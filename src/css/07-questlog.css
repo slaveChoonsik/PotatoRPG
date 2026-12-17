@@ -1,0 +1,15 @@
+/* 퀘스트 창 (26c-questlog.js) — 틀은 친구 창(05-friends.css)과 같고 카드 안쪽만 달라요 */
+.qlh{margin:calc(14*var(--u)) calc(60*var(--u)) calc(-6*var(--u));font-size:calc(28*var(--u));line-height:1.2;color:#ffe9b8;text-shadow:0 1px 2px #3a0a3a}
+.qlc .frtx{display:flex;flex-direction:column;justify-content:center;gap:calc(5*var(--u));top:37%;height:49%;width:78%;overflow:hidden}.qlc .frtx b{font-size:calc(29*var(--u))}.qlc .frfa img{object-fit:cover}.qlc .frtx p{margin:0;display:flex;align-items:baseline;gap:calc(14*var(--u))}.qlc .frtx p small{color:#ffd98a;font-weight:800;opacity:1}.qlc:has(.frbt) .frtx{width:64%}
+.qlc .frtx>span{white-space:nowrap}.qlc .frbt button{font-size:calc(27*var(--u))}
+.qlq{font-size:calc(52*var(--u));line-height:1;color:#d8b8e8}.qlc.no{filter:saturate(.45) brightness(.86)}.qlc.no .frtx span{color:#e6d4ee}
+#qlbar>span{max-width:94%;max-height:96%}
+.qlv{display:grid;grid-template-columns:44% 1fr;gap:calc(34*var(--u));align-items:center;min-height:100%;box-sizing:border-box;padding:calc(20*var(--u)) calc(34*var(--u))}
+.qlim{aspect-ratio:16/10;border:calc(5*var(--u)) solid #e0b060;background:radial-gradient(circle,#8a4a9a,#4a1a58);overflow:hidden;display:grid;place-items:center}.qlim img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}.qlim.fit img{width:88%;height:88%;object-fit:contain}
+.qltx{display:flex;flex-direction:column;align-items:flex-start;gap:calc(14*var(--u))}.qltx small{font-size:calc(24*var(--u));color:#ffd98a;font-weight:700}.qltx h3{margin:0;font-size:calc(38*var(--u));line-height:1.25;color:#fff;word-break:keep-all}
+.qltx p{margin:0;font-size:calc(26*var(--u));line-height:1.6;word-break:keep-all;text-wrap:pretty;color:#fff3e6}.qltx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(10*var(--u))}.qltx li{font-size:calc(23*var(--u));line-height:1.3;padding:calc(7*var(--u)) calc(16*var(--u));background:#ffe8d0;color:#6a2058;font-weight:700}
+@media(max-aspect-ratio:1/1){
+.qlh{margin:calc(24*var(--u)) calc(50*var(--u)) calc(4*var(--u));font-size:calc(40*var(--u))}
+.qlc .frtx,.qlc:has(.frbt) .frtx{width:46%;top:34%;height:46%;align-items:flex-start;gap:calc(14*var(--u))}.qlc:has(.frbt) .frtx{height:31%}.qlc .frtx p{flex-direction:column;gap:calc(6*var(--u))}.qlc .frtx b{font-size:calc(40*var(--u))}.qlc .frtx b,.qlc .frtx>span{white-space:normal;word-break:keep-all}.qlc .frtx>span{line-height:1.3}
+.qlc .frbt button{font-size:calc(36*var(--u))}.qlq{font-size:calc(84*var(--u))}
+.qlv{grid-template-columns:1fr;align-content:start;gap:calc(34*var(--u));padding:calc(30*var(--u)) calc(44*var(--u))}.qltx{gap:calc(22*var(--u))}.qltx small{font-size:calc(34*var(--u))}.qltx h3{font-size:calc(52*var(--u))}.qltx p{font-size:calc(38*var(--u))}.qltx li{font-size:calc(33*var(--u))}}

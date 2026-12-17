@@ -9,8 +9,7 @@
 #e4route .ln em{position:relative;flex:1;height:8px;border-radius:9px;background:#4a3272;overflow:hidden}#e4route .ln u{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#8ad0ff,#ffd86a);transform-origin:0 50%;animation:e4ln 1.75s ease-in-out both}@keyframes e4ln{from{transform:scaleX(0)}}
 #e4up{position:fixed;inset:0;z-index:9050;background:rgba(8,2,24,.55);overflow:hidden;cursor:pointer;transition:opacity .4s}#e4up.out{opacity:0}
 #e4up canvas{position:absolute;inset:0;width:100%;height:100%}
-#e4up .pn{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(circle at 50% 42%,#6a38a8 0,#2c1058 48%,#12042a 100%);display:flex;align-items:center;justify-content:center;gap:min(5vw,60px);overflow:hidden}#e4up.p1 .pn{opacity:1}
-#e4up .ry{position:absolute;left:50%;top:50%;width:180vmax;height:180vmax;margin:-90vmax;background:repeating-conic-gradient(#ffe08a1f 0 8deg,transparent 8deg 20deg);animation:spin 40s linear infinite}
+#e4up .pn{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:#000;display:flex;align-items:center;justify-content:center;gap:min(5vw,60px);overflow:hidden}#e4up.p1 .pn{opacity:1}
 #e4up .fu{position:relative;height:min(78vh,130vw);max-width:44vw;object-fit:contain;filter:drop-shadow(0 0 26px #ffcf6acc)}
 #e4up .tx{position:relative;display:flex;flex-direction:column;align-items:center;gap:min(2.2vh,16px);font-family:'GameKR','Nanum Gothic','Malgun Gothic',sans-serif;color:#fff;text-align:center}
 #e4up .ss{display:flex;height:min(17vh,13vw)}#e4up .ss img{height:100%;width:auto;margin:0 -.4vw;opacity:0;transform:scale(2.2) rotate(-30deg);transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1)}
