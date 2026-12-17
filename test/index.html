@@ -3216,9 +3216,9 @@ function genFloor(){for(const m of S.roster)if(uq4(m))GIMG('assets/u/'+uqK(m)+'_
  D.forest=D.mart||isForest(D.floor);D.deco={};
  const WS=['tree1','tree2','tree3','tree4','pine','pine','bush2','bushtall','bush1','bush5','pine_s','tree1','tree2'],FL=['flower1','flower2','mush','tuft','tuft','rock','stump1','flower1'];
  g.forEach((r,y)=>r.forEach((v,x)=>{const h=(x*73856093^y*19349663)>>>0,k=x+','+y;
-  if(v===1)D.deco[k]={b:['g1','g4','g5','g2','g8'][h%5],s:WS[(h>>3)%WS.length]};
+  if(v===1)D.deco[k]={b:['g1','g4','g5','g2','g8'][h%5],s:WS[(h>>>3)%WS.length]};
   else if(v===2)D.deco[k]={b:'g1'};
-  else D.deco[k]={b:path.has(k)?['dirt','g7','dirt'][h%3]:['g1','g2','g3','g4','g5','g8','g1','g4'][h%8],f:!path.has(k)&&(h>>5)%11===0?FL[(h>>8)%FL.length]:null}}));
+  else D.deco[k]={b:path.has(k)?['dirt','g7','dirt'][h%3]:['g1','g2','g3','g4','g5','g8','g1','g4'][h%8],f:!path.has(k)&&(h>>>5)%11===0?FL[(h>>>8)%FL.length]:null}}));
  if(D.raid)raidSetup(g,far);else if(D.novice||D.mart){}else{floorHook();S.best=Math.max(S.best,D.floor)}reveal();dSetup();
 }
 function reveal(){if(D&&D.mart&&D._allSeen!==D.floor+":"+D.W){D._allSeen=D.floor+":"+D.W;for(let y=0;y<D.H;y++)for(let x=0;x<D.W;x++)D.seen.add(x+','+y)}const vr=visR();for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<=vr)D.seen.add((D.px+x)+','+(D.py+y))}
@@ -3858,7 +3858,7 @@ function move(dx,dy){
   if((D.ev||[]).some(e=>e.x===nx&&e.y===ny))setTimeout(()=>dEventAt(nx,ny),180);
   /* 포탈: 마법진 아무 곳이나 밟으면 바로 다음 층으로 이동 (수호자가 살아 있으면 안내는 한 번만) */
   if(!onPortal(nx,ny))D.pzHold=0;else if(!D.pzHold||nx===D.sx&&ny===D.sy){if(D.bossFloor&&!D.bossDead){if(D.pzHold!==2)dlog('수호자가 아직 버티고 있어요!','bad');D.pzHold=2;return}
-   D.pzHold=1;setTimeout(pathChoice,160);return false}else if(D.pzHold===2&&D.bossDead){D.pzHold=1;setTimeout(pathChoice,160);return false}
+   D.pzHold=1;pathSoon();return false}else if(D.pzHold===2&&D.bossDead){D.pzHold=1;pathSoon();return false}
  });
 }
 function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D.lead,D.lead.face);dlog('앞에 적이 없어요 (턴 소비 없음)','bad');hud();draw();return}pAct(()=>basicHit(D.lead,t))}
@@ -4111,7 +4111,7 @@ const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(esc
 /* 하루 진행 */
 function afterRun(alive){const gb=guestLeave();partyM().filter(m=>m.id!==gb).forEach(m=>{m.ran=1;if(!(m.ps==='cheer'&&Math.random()<.5))m.fat=(m.fat||0)+1;if(alive&&m.hp>0&&m.hp<stats(m).hp*.35)m.inj=Math.max(m.inj||0,1)})}
 function endDay(mode){
- const log=[];const need=Math.ceil(S.roster.length/2);let fed=false;{let a=need;const p=Math.min(S.food.p,a);S.food.p-=p;a-=p;const sw=Math.min(S.food.s,a);S.food.s-=sw;a-=sw;fed=a===0;log.push(fed?`용병단이 식량 ${need}개(감자·고구마)를 먹고 배불리 쉬었어요 (회복 +10%)`:need-a?`식량이 모자라 ${need-a}/${need}개만 먹었어요. 회복 보너스는 없지만 다른 불이익은 없어요`:`식량이 없어 저녁을 걸렀어요. 회복 보너스는 없지만 다른 불이익은 없어요 (농장에서 감자·고구마를 거두세요)`)}
+ const log=[];const fed=true; /* 밤마다 감자·고구마를 자동으로 먹던 것은 삭제(사용자 요청). 그때 받던 회복 +10%는 그대로 */
  const innB=1+.05*(fl('inn')-1)+(fed?.1:0);let rec=0;
  S.roster.forEach(m=>{const mx=stats(m).hp;
   if(m.hp>0&&m.hp<mx&&mode!=='rest'){const k=.25*innB*(m.ps==='kind'?1.1:1)*(m.ps==='lazy'?1.2:1);m.hp=Math.min(mx,m.hp+Math.round(mx*k));rec++}
@@ -5768,11 +5768,15 @@ const PATHS={
  altar:{n:'피의 제단',ic:'🩸',d:'파티 체력 20%를 바치고 이번 탐험 동안 공격력 +15% (중복 가능)',altar:1}};
 function pathMod(){return D&&D.pmod?PATHS[D.pmod]:null}
 function mergeMod(m){const p=pathMod();if(!p)return m;const o={...m};for(const k of ['gold','xp','fatk','fhp','key','elite'])if(p[k])o[k]=(m[k]||1)*p[k];for(const k of ['chest','ev','grp'])if(p[k])o[k]=(m[k]||0)+p[k];if(p.vis)o.vis=Math.min(m.vis||42,p.vis);return o}
-function pathChoice(){if(!D||SCREEN!=='dungeon')return;return ACT.path('normal');const boss=(D.floor+1)%5===0;let opts;
+/* 마지막 층: 완주 처리 중에 포탈을 밟아도 없는 층으로 넘어가지 않게 */
+const lastFl=()=>!!D&&(D.mart?D.floor>=MLF():D.novice?D.floor>=3:!!D.raid);
+/* 포탈을 밟은 그 층에서 한 번만: 방향키가 겹쳐 두 번 예약돼도 층을 건너뛰지 않게 */
+function pathSoon(){const W=D,f=D.floor;setTimeout(()=>{if(D===W&&D.floor===f)pathChoice()},160)}
+function pathChoice(){if(!D||SCREEN!=='dungeon'||lastFl())return;return ACT.path('normal');const boss=(D.floor+1)%5===0;let opts;
  if(boss)opts=['normal','spring','altar'];else{const pool=shuffle(['danger','treasure','herb','dark','spring','altar']);opts=['normal',...pool.slice(0,2)]}
  SFX.play('event');tut('path');
  modal(`<div class="mhead"><h2>갈림길 · 지하 ${D.floor+1}층으로</h2></div><p class="dim">${boss?'아래층에서 수호자가 기다리고 있어요. 결전을 준비하세요.':'계단 아래로 길이 갈라져 있어요. 고른 길의 효과는 다음 층에만 적용돼요.'}</p><div class="cards">${opts.map(k=>{const p=PATHS[k];return`<div class="mc"><b>${p.ic} ${p.n}</b><small>${p.d}</small><button class="${k==='normal'?'':'pri'}" data-act="path" data-v="${k}">이 길로</button></div>`}).join('')}</div><div class="row"><button data-act="pathno">아직 내려가지 않기</button></div>`)}
-ACT.path=k=>{if(!D||!PATHS[k])return;closeModal();const p=PATHS[k];
+ACT.path=k=>{if(!D||!PATHS[k]||lastFl())return;closeModal();const p=PATHS[k];
  if(p.heal)for(const a of D.party)if(a.hp>0)a.hp=Math.min(a.maxhp,a.hp+Math.round(a.maxhp*p.heal));
  if(p.altar){for(const a of D.party)if(a.hp>0){a.hp=Math.max(1,a.hp-Math.round(a.maxhp*.2));a.atk=Math.round(a.atk*1.15)}D.altar=(D.altar||0)+1}
  dSync();D.pmod=k;D.floor++;D.tq=null;SFX.play('stairs');D.party.forEach(u=>u.cd={});genFloor();
@@ -5899,7 +5903,7 @@ const EPN={suit:'정장대머리',doc:'의사맨',w:'춘식이워치'};
 const SF=i=>'assets/ep0/suit_f'+i+'.png?v=1',DOCF='assets/u/doctor_face.png?v=501';
 const epMe=()=>S.roster.find(z=>z.id===S.party[0])||S.roster[0];
 const epMeN=()=>{if(S.nick)return S.nick;const m=epMe();return m?m.name:'나'};
-const epMeF=()=>{const m=epMe();return m&&m.uq?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:''};
+const epMeF=()=>{const m=epMe();const u=m&&m.uq&&uqOf(m);return u?u.face||`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:''};
 const ME=t=>({n:epMeN(),f:epMeF(),t});
 const IN=t=>({n:epMeN(),f:epMeF(),t,k:'in'});
 const SU=(t,i=0)=>({n:'정장대머리',f:SF(i),t});
@@ -7013,15 +7017,24 @@ const SRK=(t,i=0)=>({n:'신입사원 대머리',f:['assets/sq/rookie_fc.png?v=3'
 {const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{_x(x,a,E,im,fi,k,px,py,sz,chH,now);if(!a.mark)return;const b=Math.abs(Math.sin(now/300))*chH*.08,cx=px,cy=py-chH*1.3-b,r=chH*.17;x.save();x.fillStyle='#ffd84a';x.strokeStyle='#6a3a00';x.lineWidth=Math.max(2,chH*.03);x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.stroke();x.fillStyle='#6a3a00';x.font=`900 ${Math.round(r*1.5)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('!',cx,cy+r*.05);x.restore()}}
 /* ---- 임시 동행 (여러 명 · 맵 전환에도 유지) ---- */
 const SQF={ids:[],trail:[]};
-function sqfOn(list){SQF.trail=[];SQF.ids=list.map(([id])=>id);for(const [id,k] of list){const q=cutSnap(T2P[T2.pan],T2.x-.04,T2.y+.01);if(!CUT.acts[id]||CUT.acts[id].pan!==T2.pan)cutAct(id,k,q[0],q[1],'idle');CUT.acts[id].pan=T2.pan}}
+/* list: [이름, 그림, x, y] — x,y 를 주면(장면이 끝난 자리) 거기서부터 걸어서 따라와요 */
+function sqfOn(list){SQF.trail=[];SQF.ids=list.map(([id])=>id);for(const [id,k,x,y] of list){let a=CUT.acts[id];if(x!=null){a=cutAct(id,k,x,y,'idle');delete a._in}else if(!a||a.pan!==T2.pan){a=cutAct(id,k,T2.x,T2.y,'idle');sqfIn(a)}a.pan=T2.pan}}
 function sqfOff(){for(const id of SQF.ids)delete CUT.acts[id];SQF.ids=[]}
+/* 장소가 바뀌면 주인공 옆에 갑자기 나타나지 않고, 주인공이 들어온 자리에서 걸어 나와요 (가만히 서 있으면 잠시 뒤 옆에 스르르) */
+function sqfIn(a){a.x=T2.x;a.y=T2.y;a.pan=T2.pan;a.vis=0;a.alpha=0;a._in={x:T2.x,y:T2.y,at:performance.now()}}
+/* 이동 방향에 맞는 걷기: 좌우는 옆모습(가는 쪽을 봄), 위는 뒷모습, 아래는 앞모습. 대각선에서 왔다 갔다 하지 않게 지금 방향을 조금 더 유지 */
+function sqfFace(a,dx,dy,now){const E=EPA[a.k],ax=Math.abs(dx),ay=Math.abs(dy),side=ax>ay*(a._ax==='y'?1.35:.75)||!E.F.bw;a._ax=side?'x':'y';let an='run';
+ if(BALDK[a.k]||!String(a.k).startsWith('mf_')){if(!side)an=dy>0?'fw':'bw'}
+ if(side){if(ax>1e-4)a.flip=(dx>0)!==!!(E.runR&&!BALDK[a.k])?1:0}else if(an==='bw'||String(E.F.fw)!==String(E.F.run))a.flip=0;else{const lx=T2.x-a.x;if(Math.abs(lx)>.006)a.flip=(lx>0)!==!!E.runR?1:0} /* 앞걷기 그림이 따로 없으면 주인공 쪽을 봄 */
+ if(a.anim!==an){a.anim=an;a.t0=now}a.ms=an==='run'?95:105}
 function sqfTick(dt){if(!SQF.ids.length||CUT.on||SCREEN!=='village')return;const L=SQF.trail,l=L[L.length-1];if(!l||l[2]!==T2.pan||Math.hypot((l[0]-T2.x)*1.33,l[1]-T2.y)>.004)L.push([T2.x,T2.y,T2.pan]);if(L.length>300)L.shift();
  const now=performance.now();let gap=.065;for(const id of SQF.ids){const a=CUT.acts[id];if(!a)continue;
-  if(a.pan!==T2.pan){const q=cutSnap(T2P[T2.pan],T2.x-.04,T2.y+.01);a.x=q[0];a.y=q[1];a.pan=T2.pan;SQF.trail=[[T2.x,T2.y,T2.pan]];continue}
+  if(a.pan!==T2.pan){sqfIn(a);SQF.trail=[[T2.x,T2.y,T2.pan]];continue}
+  if(a._in){const q=a._in;if(Math.hypot((q.x-T2.x)*1.33,q.y-T2.y)>=gap*.8){delete a._in;a.vis=1;a._fd=now}else if(now-q.at>900&&!T2.mv){const p=cutSnap(T2P[T2.pan],T2.x-.045,T2.y+.004);a.x=p[0];a.y=p[1];delete a._in;a.vis=1;a._fd=now}else{gap+=.055;continue}}
+  if(a._fd){const k=(now-a._fd)/280;if(k>=1){delete a._fd;delete a.alpha}else a.alpha=Math.max(0,k)}
   let acc=0,tgt=null,prev=[T2.x,T2.y];for(let i=L.length-1;i>=0;i--){if(L[i][2]!==T2.pan)break;const sd=Math.hypot((L[i][0]-prev[0])*1.33,L[i][1]-prev[1]);if(acc+sd>=gap){const k=sd?(gap-acc)/sd:0;tgt=[prev[0]+(L[i][0]-prev[0])*k,prev[1]+(L[i][1]-prev[1])*k];break}acc+=sd;prev=L[i]}
-  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>.0015){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(BALDK[a.k]){if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.flip=dx>0?1:0}else{a.anim=dy>0?'fw':'bw';a.flip=0}}else if(Math.abs(dx)>.01)a.flip=(dx>0)!==!!EPA[a.k].runR?1:0}}
-  if(!BALDK[a.k]){if(mv||T2.mv){a._still=0;if(a.anim!=='run'){a.anim='run';a.t0=now}a.ms=95}else{a._still=a._still||now;if(a.anim==='run'&&now-a._still>220){a.anim='idle';a.t0=now;a.ms=260}}}
-  else{a.ms=mv?100:140;if(!mv){a._still=a._still||now;if(now-a._still>220&&a.anim!=='idle'){a.anim='idle';a.t0=now}}else a._still=0}
+  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>(a._go?.0015:.008)){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(mv)sqfFace(a,dx,dy,now)}}
+  a._go=mv;if(mv)a._still=0;else{a._still=a._still||now;if(now-a._still>160&&['run','fw','bw'].includes(a.anim)){const up=a.anim==='bw'&&EPA[a.k].F.back;a.anim=up&&!BALDK[a.k]?'back':'idle';a.t0=now;a.ms=260}}
   gap+=.055}}
 {const _t=sqTick;sqTick=dt=>{_t(dt);sqfTick(dt)}}
 /* 대화용 핫스팟 (따라오는 의사맨 · 수용소 의사맨 · 사무실 신입사원) */
@@ -7704,7 +7717,8 @@ setInterval(ep3Poll,600);
    - 머쉬 분신은 별도 보스 데이터 EN.mushc (나중에 나올 머쉬 본체와 다름) */
 const heroM=()=>S.roster.find(m=>m.uq==='kail'||m.uq==='rina')||null;   // 파티장이 아니라 처음 고른 주인공
 const e4F=()=>{const m=heroM();return m?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:epMeF()};
-const M4=t=>({n:epMeN(),f:e4F(),t}),I4=t=>({n:epMeN(),f:e4F(),t,k:'in'});
+const e4N=()=>S.nick||(heroM()||{}).name||epMeN(); // 얼굴(주인공)과 이름이 어긋나지 않게
+const M4=t=>({n:e4N(),f:e4F(),t}),I4=t=>({n:e4N(),f:e4F(),t,k:'in'});
 {const _e=cutEnd;cutEnd=()=>{CUT.meM=null;return _e()}}
 function e4Cut(){epClear();cutStart();CUT.meM=heroM()}
 const E4ARW={sub:Object.assign({ghq3:[.91,.31],ghq2:[.79,.31]},EP2ARW),
@@ -8113,13 +8127,14 @@ SQIDS.push('SQ_009');
 /* ★4 의사맨 컷신 배우. 다른 장면이 'doc'(★3 도트)을 부르면 승급 뒤에는 이 그림으로 바꿔 준다 */
 {const r=(a,n)=>Array.from({length:n},(_,i)=>a+i);EPA.doc4={im:UQ4.doctor.ws,cw:120,ch:120,ref:102,foot:5,runR:1,F:{idle:r(0,4),hold:r(0,4),heart:r(0,4),eat:r(0,4),stand:r(0,4),nod:r(0,4),fw:r(4,8),run:r(12,7),bw:r(19,7),up:r(26,8),point:[26,27,28,29],back:[35],plain:[34],left:[36],right:[37],hit:r(38,4),deny:[36,34,37,34]}};WALKERS.doc4=1}
 {const _a=cutAct;cutAct=function(id,k,...r){return _a(id,k==='doc'&&docUp()?'doc4':k,...r)}}
-/* 선물받은 완드를 품에 안은 모습 (★4 그림에는 이미 완드가 있음) */
-{const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{_x(x,a,E,im,fi,k,px,py,sz,chH,now);if(!a.wand||a.k==='doc4'||a.anim==='back'||a.anim==='bw')return;const w=GIMG('assets/sq/wand_c.png?v=1');if(!w.complete||!w.naturalWidth)return;
- const s=chH*.62,d=a.anim==='run'?(a.flip?-1:1):1,hy=a.hop?Math.abs(Math.sin(now/165+(a.ph||0)))*chH*.16:0;x.save();x.translate(px+d*chH*.13,py-chH*.33-hy);if(d<0)x.scale(-1,1);if(a.wand>1){x.shadowColor='#d8ff7a';x.shadowBlur=chH*.25*(1+.4*Math.sin(now/90));x.filter='brightness(1.25)'}x.rotate(-.42);x.drawImage(w,-s*.5,-s*.5,s,s*w.naturalHeight/w.naturalWidth);x.restore()}}
+/* 선물받은 완드는 몸 뒤쪽 어깨에 멘 모습으로 그린다 — 몸보다 먼저 그려서 얼굴·팔을 가리지 않음 (★4 그림에는 이미 완드가 있음) */
+{const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{const w=a.wand&&a.k!=='doc4'&&GIMG('assets/sq/wand_c.png?v=1');if(w&&w.complete&&w.naturalWidth){
+ const s=chH*.56,side=a.anim==='run'||a.anim==='fw'&&String(E.F.fw)===String(E.F.run),d=side?(a.flip?1:-1):1,hy=a.hop?Math.abs(Math.sin(now/165+(a.ph||0)))*chH*.16:0;x.save();if(a.alpha!=null)x.globalAlpha=a.alpha;x.translate(px+d*chH*(side?.2:.27),py-chH*.4-hy);if(d<0)x.scale(-1,1);if(a.wand>1){x.shadowColor='#d8ff7a';x.shadowBlur=chH*.25*(1+.4*Math.sin(now/90));x.filter='brightness(1.25)'}x.rotate(.12);x.drawImage(w,-s*.5,-s*.5,s,s*w.naturalHeight/w.naturalWidth);x.restore()}
+ _x(x,a,E,im,fi,k,px,py,sz,chH,now)}}
 let SQ9ON=0;{const n=T2P.ghq3.npc,_h=n.hide;n.hide=()=>!!SQ9ON||!!(_h&&_h())} // 장면 중에는 도야도 배우로 세운다
 const d9K=()=>docUp()?'doc4':uqActor('doctor');
 function d9P(anim,o={}){const a=CUT.acts.doc9;if(!a)return;if(docUp()){a.k='doc4';cutAnim('doc9',EPA.doc4.F[anim]?anim:'idle',Object.assign({ms:240,flip:0},o));return}a.k='mf_doc8';mfP('doc9',anim,Object.assign({flip:0},o))}
-async function d9W(x,y,spd=.16){const a=CUT.acts.doc9;a.k=d9K();a.anim='run';a.t0=performance.now();await cutWalk('doc9',x,y,{spd,direct:true});d9P('idle')}
+async function d9W(x,y,spd=.16,path){const a=CUT.acts.doc9;a.k=d9K();a.anim='run';a.t0=performance.now();await cutWalk('doc9',x,y,{spd,direct:!path});d9P('idle')}
 const d9Look=tx=>{const a=CUT.acts.doc9;if(a)d9P('stand',{flip:tx>a.x?1:0})};
 const sq9St=st=>sqSet('SQ_009',{st});
 const hero9=()=>{const m=heroM()||epMe();return m&&m.name||'주인공'},josaW=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'과':'와'};
@@ -8143,13 +8158,13 @@ async function sq9a(){const Q=sq9();if(!Q||Q.st!=='AVAILABLE')return;sq9St('STAR
  await epSay(M4('저도 마스터님이 해주신 거예요.'),DO8('그럼 마스터한테 가면 됨?',6),M4('해주실지는 모르겠는데… 한번 물어볼까요?'));d9P('idle');cutEmo('doc9','ex',1000);await wait(300);
  await epSay(DO8('님도 같이 가주셈.',0),M4('혼자 가면 되잖아요.'),DO8('님이 말하면 더 잘해줄 것 같음.',5));cutEmo('me','sigh',1300);await wait(600);await epSay(M4('…알겠어요. 같이 가요.'));
  {const a=CUT.acts.doc9;a.hop=1;a.wand=1}cutEmo('doc9','e:heart',1600);try{SFX.play('buff')}catch(e){}await epSay(DO8('ㄱㄱ!!!',0));CUT.acts.doc9.hop=0;
- sq9St('VISIT_MASTER');sq9Zoom(0);await wait(500);delete CUT.acts.doc9;cutEnd();sq9Follow();await sqCard('퀘스트 갱신','의사맨과 함께 마스터를 찾아가기','✔ 의사맨의 부탁 듣기');sq9Obj()}
+ sq9St('VISIT_MASTER');sq9Zoom(0);await wait(500);const p9=CUT.acts.doc9;cutEnd();sq9Follow(p9.x,p9.y);await sqCard('퀘스트 갱신','의사맨과 함께 마스터를 찾아가기','✔ 의사맨의 부탁 듣기');sq9Obj()}
 
 /* ---------- 마스터실 무대 ---------- */
-async function sq9Set(walk){const f=CUT.acts.doc9,fx=f&&f.pan==='ghq3'?[f.x,f.y]:null;sqfOff();e4Cut();SQ9ON=1;T2.goal=null;
+async function sq9Set(walk){const f=CUT.acts.doc9,fx=f&&f.pan==='ghq3'&&!f._in?[f.x,f.y]:walk&&T2.pan==='ghq3'?[T2.x,T2.y]:null;sqfOff();e4Cut();SQ9ON=1;T2.goal=null;
  if(T2.pan!=='ghq3'){await cutGo('ghq3',.545,.475,0);walk=0}const N=T2P.ghq3.npc;cutAct('dy9',uqActor('doya'),N.x,N.y,'idle',{ms:240,free:1});
  cutAct('doc9',docUp()?'doc4':'mf_doc8',fx&&walk?fx[0]:.455,fx&&walk?fx[1]:.475,'idle',{free:1,wand:1,ms:500});
- if(walk){await Promise.all([cutWalk('me',.545,.475,{spd:.2}),(async()=>{await wait(150);await d9W(.455,.475,.2)})()])}T2.x=.545;T2.y=.475;cutFace('me',0);d9P('back');T2.camX=.5;T2.camY=.40}
+ if(walk){await Promise.all([cutWalk('me',.545,.475,{spd:.2}),(async()=>{if(CUT.acts.doc9)CUT.acts.doc9.vis=Math.hypot((fx[0]-T2.x)*1.33,fx[1]-T2.y)>.03?1:0;await wait(330);CUT.acts.doc9.vis=1;await d9W(.455,.475,.2,1)})()])}T2.x=.545;T2.y=.475;cutFace('me',0);d9P('back');T2.camX=.5;T2.camY=.40}
 /* ---------- SCENE 04~05 : 모범납세대머리 → 조건 ---------- */
 async function sq9b(){sq9St('MASTER_CONDITION');sqObjOf('SQ_009',null,null);await sq9Set(1);await wait(300);
  await epSay(DY('무슨 일이야?'));await d9W(.478,.435,.07);d9P('plead',{ms:420});await epSay(DO8('님앙.. 저도 강해지고싶음..',9));cutEmo('dy9','e:q',1500);await wait(500);await epSay(DY('?'));
@@ -8176,7 +8191,7 @@ async function sq9c(){sqSet('SQ_009',{st:'RETURN_MASTER'});sqObjOf('SQ_009',null
  cutEmo('dy9','ex',1200);await epSay(DY('그걸 진짜 했어?'),DY('농담이었는데….'));sqBgm('');d9P('shock');await wait(1700);sq9Say('doc9','?????',2200);cutEmo('doc9','e:q',1800);cutEmo('me','e:q',1500);await epSay(DO8('?????',6));await epSay(M4('…….'),I4('다섯 번이나 탈모의원 원장을 죽이고 왔는데.'));
  await wait(500);{const a=CUT.acts.dy9,y0=a.y;await cutTween(600,e=>{a.y=y0+.02*e})}await epSay(DY('약속은 약속이니까.'));await sq9Magic()}
 async function sq9Magic(){sq9St('POWERUP_MAGIC');const a=CUT.acts.doc9;d9P('idle');sqBgm('boss');cutAnim('dy9','point',{once:true,ms:220});try{SFX.play('buff')}catch(e){}await cutWalk('me',.60,.50,{spd:.12});cutFace('me',3);
- {const x0=a.x,y0=a.y;await cutTween(400,e=>{a.x=x0+(.49-x0)*e;a.y=y0+(.46-y0)*e})}await cutCam(.49,.42,400);
+ await d9W(.49,.46,.12);await cutCam(.49,.42,400);
  CUT.fx=[{x:a.x,y:a.y,t0:performance.now()}];for(const [w,d] of [[4.4,6500],[2.9,6500]])mfx('circ',a.x,a.y,{under:1,w,ay:.74,dur:d,ms:110});try{SFX.play('portal')}catch(e){}await wait(1100);a.wand=2;d9P('shine',{ms:200});try{SFX.play('fire')}catch(e){}
  for(let i=0;i<5;i++)mfx('spark',a.x+(i%2?.02:-.02),a.y,{up:.3+i*.2,w:2,ay:.5,ms:110,t0:performance.now()+i*260/(EP0.sp||1)});cutShake(900);a.shake=.5;await wait(1300);mfx('start',a.x,a.y,{up:.5,w:2.4,ay:.6,ms:170});try{SFX.play('genesis')}catch(e){}await wait(700);sqFlash(900,'#fff8dc');
  /* 실제 승급 → 저장 → 연출 */
@@ -8192,7 +8207,7 @@ async function sq9Fin(){await cutFade(1,900);const Q=sq9();sq9Up();Object.assign
  await sqDone('09','저도 강해지고싶음.',`<span>완료 보상</span><p><img src="${UQ4.doctor.face}" alt="">의사맨 4성</p><p>⭐ 영구 승급</p>`,'님아 저 강함!');toast('자동 저장 완료 ✔');try{epHudUpd();render()}catch(e){}await cutFade(0,600)}
 
 /* ---------- 배치 · 발동 · 이어하기 ---------- */
-function sq9Follow(){sqfOn([['doc9',d9K()]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}
+function sq9Follow(x,y){sqfOn([['doc9',d9K(),x,y]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}
 /* 지금 의사맨을 이 퀘스트가 데리고 있는지 (수용소의 평소 의사맨은 잠시 숨김) */
 function sq9Has(){const Q=S&&S.sq&&S.sq.SQ_009;return !!Q&&!mainOn()&&!SQC.on&&!SQF.ids.includes('docF')&&(['AVAILABLE','STARTED','POWERUP_REQUEST','MASTER_CONDITION'].includes(Q.st)||D9GO.includes(Q.st))}
 {const _h=t2H;t2H=P=>{const L=_h(P),a=CUT.acts.doc9N;return a&&!CUT.on&&P===T2P.camp&&T2.pan==='camp'?[{id:'sq9doc',n:'의사맨 · 대화',r:[a.x-.035,a.y-.13,a.x+.035,a.y+.01],door:[a.x+.05,a.y+.01]}].concat(L):L}}
