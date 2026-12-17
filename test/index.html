@@ -814,54 +814,69 @@ body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 .frbad,.frdot{display:grid;place-items:center;background:url(assets/ui/friend/dot.png?v=1) center/100% 100%;color:#fff;font-style:normal;font-weight:800;text-shadow:0 1px 1px #5a0a18;line-height:1}.frbad[hidden],.frdot[hidden]{display:none}
 .frbad{position:absolute;right:-5px;top:-4px;width:23px;height:23px;font-size:11px}
 @media(max-aspect-ratio:5/4){.friendb{right:8px;top:calc(96px/var(--tz,1) + 52px)}}
-body:has(#frov) .ep0w{visibility:hidden}body:has(#frov) #toast{z-index:70}
+body:has(:is(#frov,#qlov)) .ep0w{visibility:hidden}body:has(:is(#frov,#qlov)) #toast{z-index:70}
 .frst{--u:calc(100cqw/1536);position:relative;container-type:inline-size;width:min(100vw,150vh);width:min(100vw,150dvh);aspect-ratio:1536/1024;color:#fff3e6}
 .frst::before{content:'';position:absolute;inset:0;background:url(assets/ui/friend/win.webp?v=1) center/100% 100%}
 .frst>*{position:absolute;margin:0;box-sizing:border-box}
-#frov button{min-height:0;min-width:0;margin:0;border:0;border-radius:0;box-shadow:none;cursor:pointer;font-family:inherit;font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 2px #3a0a3a;white-space:nowrap;background:url(assets/ui/friend/b_pur.png?v=1) center/100% 100% no-repeat;width:calc(184*var(--u));height:calc(64*var(--u));padding:0;font-size:calc(26*var(--u))}
-#frov button.pri{background-image:url(assets/ui/friend/b_pink.png?v=1)}#frov button.frno{background-image:url(assets/ui/friend/b_red.png?v=1)}#frov button:disabled{background-image:url(assets/ui/friend/b_gray.png?v=1);cursor:default;opacity:1;color:#e4e0ea}#frov button:not(:disabled):hover{filter:brightness(1.1)}#frov button:focus-visible{outline:2px solid #ffe3a0;outline-offset:1px}
+:is(#frov,#qlov) button{min-height:0;min-width:0;margin:0;border:0;border-radius:0;box-shadow:none;cursor:pointer;font-family:inherit;font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 2px #3a0a3a;white-space:nowrap;background:url(assets/ui/friend/b_pur.png?v=1) center/100% 100% no-repeat;width:calc(184*var(--u));height:calc(64*var(--u));padding:0;font-size:calc(26*var(--u))}
+:is(#frov,#qlov) button.pri{background-image:url(assets/ui/friend/b_pink.png?v=1)}:is(#frov,#qlov) button.frno{background-image:url(assets/ui/friend/b_red.png?v=1)}:is(#frov,#qlov) button:disabled{background-image:url(assets/ui/friend/b_gray.png?v=1);cursor:default;opacity:1;color:#e4e0ea}:is(#frov,#qlov) button:not(:disabled):hover{filter:brightness(1.1)}:is(#frov,#qlov) button:focus-visible{outline:2px solid #ffe3a0;outline-offset:1px}
 .frst>h2{left:calc(600*var(--u));width:calc(336*var(--u));top:calc(64*var(--u));height:calc(74*var(--u));display:grid;place-items:center;font-size:calc(44*var(--u));line-height:1;color:#ffe9b8;text-shadow:0 2px 3px #2a0a3a}
-#frov .frx{left:calc(1336*var(--u));top:calc(66*var(--u));width:calc(114*var(--u));height:calc(125*var(--u));background-image:url(assets/ui/friend/x.png?v=1)}
+:is(#frov,#qlov) .frx{left:calc(1336*var(--u));top:calc(66*var(--u));width:calc(114*var(--u));height:calc(125*var(--u));background-image:url(assets/ui/friend/x.png?v=1)}
 .frtabs{left:calc(178*var(--u));top:calc(170*var(--u));width:calc(1180*var(--u));height:calc(92*var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(8*var(--u))}
-#frov .frtabs button{width:100%;height:100%;padding:calc(16*var(--u)) 0 0;font-size:calc(30*var(--u));color:#d8c4e4;background-image:url(assets/ui/friend/tab.png?v=1)}#frov .frtabs button[aria-selected=true]{color:#fff;background-image:url(assets/ui/friend/tab_on.png?v=1)}
+:is(#frov,#qlov) .frtabs button{width:100%;height:100%;padding:calc(16*var(--u)) 0 0;font-size:calc(30*var(--u));color:#d8c4e4;background-image:url(assets/ui/friend/tab.png?v=1)}:is(#frov,#qlov) .frtabs button[aria-selected=true]{color:#fff;background-image:url(assets/ui/friend/tab_on.png?v=1)}
 .frdot{left:calc(912*var(--u));top:calc(170*var(--u));width:calc(52*var(--u));height:calc(51*var(--u));font-size:calc(25*var(--u));pointer-events:none}
-#frbar{left:calc(172*var(--u));top:calc(284*var(--u));width:calc(1192*var(--u));height:calc(78*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(16*var(--u));color:#5a2048;text-align:center}
-#frbar>span{display:grid;gap:calc(3*var(--u));min-width:0}#frbar b{font-size:calc(29*var(--u));line-height:1.15}#frbar small{font-size:calc(22*var(--u));line-height:1.2;opacity:.85}
+:is(#frbar,#qlbar){left:calc(172*var(--u));top:calc(284*var(--u));width:calc(1192*var(--u));height:calc(78*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(16*var(--u));color:#5a2048;text-align:center}
+:is(#frbar,#qlbar)>span{display:grid;gap:calc(3*var(--u));min-width:0}:is(#frbar,#qlbar) b{font-size:calc(29*var(--u));line-height:1.15}:is(#frbar,#qlbar) small{font-size:calc(22*var(--u));line-height:1.2;opacity:.85}
 .frgf{flex:none;position:relative;width:calc(82*var(--u));height:calc(86*var(--u));margin-top:calc(-12*var(--u));display:block}.frgf img{position:absolute;left:11%;top:25%;width:78%;height:66%;object-fit:contain;background:#4a1a5a}.frgf::after{content:'';position:absolute;inset:0;background:url(assets/ui/friend/face.png?v=1) center/100% 100%}
-#frbody{left:calc(156*var(--u));top:calc(394*var(--u));width:calc(1226*var(--u));height:calc(512*var(--u));overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e0b060 transparent}
-.frst.busy #frbody{opacity:.6;pointer-events:none}
+:is(#frbody,#qlbody){left:calc(156*var(--u));top:calc(394*var(--u));width:calc(1226*var(--u));height:calc(512*var(--u));overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e0b060 transparent}
+.frst.busy :is(#frbody,#qlbody){opacity:.6;pointer-events:none}
 .frl,.fro{list-style:none;margin:0;padding:0}.frl{display:grid}
 .frc{position:relative;width:calc(1215*var(--u));height:calc(170*var(--u));margin:0 auto;background:url(assets/ui/friend/card.png?v=1) center/100% 100%}.frc.on{background-image:url(assets/ui/friend/card_on.png?v=1)}
 .frc>*{position:absolute}.frfa{left:6.79%;top:39.21%;width:5.92%;height:41.37%;display:grid;place-items:center;overflow:hidden}.frfa img{width:96%;height:96%;object-fit:contain;display:block}
 .frtx{left:14.6%;top:33%;height:52%;width:47%;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:baseline;gap:calc(9*var(--u)) calc(16*var(--u))}.frtx>*{white-space:nowrap;min-width:0}.frtx>span{grid-column:1/-1;grid-row:2}
 .frtx b{font-size:calc(31*var(--u));line-height:1.15;color:#fff}.frtx span{font-size:calc(25*var(--u));line-height:1.15}.frtx em{font-style:normal;color:#ffe08a;font-weight:700}.frtx small{font-size:calc(22*var(--u));line-height:1.15;color:#e8cdf0}
 .frbt{right:6.4%;top:39.21%;height:41.37%;display:flex;align-items:center;gap:calc(10*var(--u))}
-.fremp{height:100%;display:grid;place-content:center;justify-items:center;gap:calc(24*var(--u));text-align:center;font-size:calc(30*var(--u));line-height:1.5}.fremp p{margin:0}#frov .fremp button{width:calc(240*var(--u));height:calc(78*var(--u));font-size:calc(30*var(--u))}
+.fremp{height:100%;display:grid;place-content:center;justify-items:center;gap:calc(24*var(--u));text-align:center;font-size:calc(30*var(--u));line-height:1.5}.fremp p{margin:0}:is(#frov,#qlov) .fremp button{width:calc(240*var(--u));height:calc(78*var(--u));font-size:calc(30*var(--u))}
 .frfd{padding:calc(18*var(--u)) calc(60*var(--u))}.frfd .rknick{background:none;border:0;padding:0;margin:0;gap:calc(10*var(--u));font-size:calc(28*var(--u))}.frfd .rknick .row{display:flex;flex-wrap:nowrap;gap:calc(20*var(--u));align-items:center}
-#frov .frfd input{flex:1;min-width:0;height:calc(104*var(--u));border:0;border-radius:0;background:none;border-image:url(assets/ui/friend/inp.png?v=1) 0 100 fill/0 calc(76*var(--u)) stretch;padding:0 calc(80*var(--u));color:#5a2048;font-size:max(16px,calc(34*var(--u)));font-weight:700;outline-offset:2px}#frov .frfd input::placeholder{color:#a87a90}
-#frov .frfd .rknick button{width:calc(250*var(--u));height:calc(88*var(--u));font-size:calc(32*var(--u))}.frfd .rknick small{font-size:calc(25*var(--u));color:#ffc0cc}
+:is(#frov,#qlov) .frfd input{flex:1;min-width:0;height:calc(104*var(--u));border:0;border-radius:0;background:none;border-image:url(assets/ui/friend/inp.png?v=1) 0 100 fill/0 calc(76*var(--u)) stretch;padding:0 calc(80*var(--u));color:#5a2048;font-size:max(16px,calc(34*var(--u)));font-weight:700;outline-offset:2px}:is(#frov,#qlov) .frfd input::placeholder{color:#a87a90}
+:is(#frov,#qlov) .frfd .rknick button{width:calc(250*var(--u));height:calc(88*var(--u));font-size:calc(32*var(--u))}.frfd .rknick small{font-size:calc(25*var(--u));color:#ffc0cc}
 .frfd h3{margin:calc(20*var(--u)) 0 calc(8*var(--u));font-size:calc(28*var(--u));color:#ffe9b8}.frno0{margin:0;font-size:calc(25*var(--u));opacity:.8}
 .fro li{display:flex;align-items:center;gap:calc(16*var(--u));padding:calc(9*var(--u)) calc(20*var(--u));background:#6a2a78;border:calc(2*var(--u)) solid #e0b060;margin-bottom:calc(8*var(--u))}.fro b{font-size:calc(28*var(--u))}.fro small{font-size:calc(22*var(--u));color:#e8cdf0}.fro button{margin-left:auto!important}
 .frtest{left:calc(170*var(--u));top:calc(915*var(--u));font-size:calc(19*var(--u));line-height:1;color:#d8b8e0}
 /* 세로 화면 */
 @media(max-aspect-ratio:1/1){
 .frst{--u:calc(100cqw/1176);width:min(100vw,calc(100vh*1176/1904));width:min(100vw,calc(100dvh*1176/1904));aspect-ratio:1176/1904}.frst::before{background-image:url(assets/ui/friend/win_p.webp?v=1)}
-#frov button{width:calc(222*var(--u));height:calc(86*var(--u));font-size:calc(36*var(--u))}
-.frst>h2{left:calc(420*var(--u));font-size:calc(50*var(--u))}#frov .frx{left:calc(960*var(--u));top:calc(54*var(--u));width:calc(140*var(--u));height:calc(153*var(--u))}
-.frtabs{left:calc(140*var(--u));top:calc(196*var(--u));width:calc(896*var(--u));height:calc(134*var(--u));gap:calc(6*var(--u))}#frov .frtabs button{font-size:calc(38*var(--u));padding-top:calc(26*var(--u));background-image:url(assets/ui/friend/tab_p.png?v=1)}#frov .frtabs button[aria-selected=true]{background-image:url(assets/ui/friend/tab_p_on.png?v=1)}
+:is(#frov,#qlov) button{width:calc(222*var(--u));height:calc(86*var(--u));font-size:calc(36*var(--u))}
+.frst>h2{left:calc(420*var(--u));font-size:calc(50*var(--u))}:is(#frov,#qlov) .frx{left:calc(960*var(--u));top:calc(54*var(--u));width:calc(140*var(--u));height:calc(153*var(--u))}
+.frtabs{left:calc(140*var(--u));top:calc(196*var(--u));width:calc(896*var(--u));height:calc(134*var(--u));gap:calc(6*var(--u))}:is(#frov,#qlov) .frtabs button{font-size:calc(38*var(--u));padding-top:calc(26*var(--u));background-image:url(assets/ui/friend/tab_p.png?v=1)}:is(#frov,#qlov) .frtabs button[aria-selected=true]{background-image:url(assets/ui/friend/tab_p_on.png?v=1)}
 .frdot{left:calc(682*var(--u));top:calc(196*var(--u));width:calc(66*var(--u));height:calc(65*var(--u));font-size:calc(33*var(--u))}
-#frbar{left:calc(176*var(--u));top:calc(358*var(--u));width:calc(824*var(--u));height:calc(178*var(--u))}#frbar b{font-size:calc(42*var(--u))}#frbar small{font-size:calc(34*var(--u))}.frgf{width:calc(124*var(--u));height:calc(131*var(--u));margin:0}
-#frbody{left:calc(154*var(--u));top:calc(576*var(--u));width:calc(868*var(--u));height:calc(1206*var(--u))}
+:is(#frbar,#qlbar){left:calc(176*var(--u));top:calc(358*var(--u));width:calc(824*var(--u));height:calc(178*var(--u))}:is(#frbar,#qlbar) b{font-size:calc(42*var(--u))}:is(#frbar,#qlbar) small{font-size:calc(34*var(--u))}.frgf{width:calc(124*var(--u));height:calc(131*var(--u));margin:0}
+:is(#frbody,#qlbody){left:calc(154*var(--u));top:calc(576*var(--u));width:calc(868*var(--u));height:calc(1206*var(--u))}
 .frc{width:calc(862*var(--u));height:calc(434*var(--u));background-image:url(assets/ui/friend/card_p.png?v=1)}.frc.on{background-image:url(assets/ui/friend/card_p_on.png?v=1)}
 .frfa{left:17.4%;top:42.19%;width:15.22%;height:29.95%}.frtx{left:36.5%;top:35%;height:30%;width:47%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:0}.frtx b{font-size:calc(42*var(--u))}.frtx span{font-size:calc(34*var(--u))}.frtx small{font-size:calc(31*var(--u))}
-.frbt{left:36%;right:auto;top:67%;height:19.5%;gap:calc(8*var(--u))}#frov .frbt button{width:calc(198*var(--u))}
-.fremp{font-size:calc(42*var(--u))}#frov .fremp button{width:calc(340*var(--u));height:calc(112*var(--u));font-size:calc(42*var(--u))}
-.frfd{padding:calc(40*var(--u)) calc(40*var(--u))}.frfd .rknick{font-size:calc(38*var(--u));gap:calc(18*var(--u))}.frfd .rknick .row{flex-wrap:wrap;justify-content:center}#frov .frfd input{flex:0 0 100%;height:calc(150*var(--u));border-image-width:0 calc(110*var(--u))}#frov .frfd .rknick button{width:calc(360*var(--u));height:calc(118*var(--u));font-size:calc(42*var(--u))}.frfd .rknick small{font-size:calc(35*var(--u));text-align:center}
+.frbt{left:36%;right:auto;top:67%;height:19.5%;gap:calc(8*var(--u))}:is(#frov,#qlov) .frbt button{width:calc(198*var(--u))}
+.fremp{font-size:calc(42*var(--u))}:is(#frov,#qlov) .fremp button{width:calc(340*var(--u));height:calc(112*var(--u));font-size:calc(42*var(--u))}
+.frfd{padding:calc(40*var(--u)) calc(40*var(--u))}.frfd .rknick{font-size:calc(38*var(--u));gap:calc(18*var(--u))}.frfd .rknick .row{flex-wrap:wrap;justify-content:center}:is(#frov,#qlov) .frfd input{flex:0 0 100%;height:calc(150*var(--u));border-image-width:0 calc(110*var(--u))}:is(#frov,#qlov) .frfd .rknick button{width:calc(360*var(--u));height:calc(118*var(--u));font-size:calc(42*var(--u))}.frfd .rknick small{font-size:calc(35*var(--u));text-align:center}
 .frfd h3{font-size:calc(40*var(--u));margin-top:calc(36*var(--u))}.frno0{font-size:calc(35*var(--u))}.fro li{padding:calc(14*var(--u)) calc(22*var(--u))}.fro b{font-size:calc(38*var(--u))}.fro small{font-size:calc(31*var(--u))}
 .frtest{left:calc(180*var(--u));top:calc(1796*var(--u));font-size:calc(27*var(--u))}}
 /* ===== SUB QUEST #08 ===== */
 #sqzoom.mf .bg{background:radial-gradient(circle,#e8c8ff 0,#5a2a90 42%,#10041e 100%)}#sqzoom.mfb .bg{background:radial-gradient(circle,#9a90a8 0,#4a4258 50%,#14101c 100%)}#sqzoom.mfb .ln{display:none}#sqzoom.mfb img{width:min(86vw,150vh);height:auto}#sqzoom.mf img{top:37%}
 #sq8boom{position:fixed;left:50%;top:24%;z-index:9240;transform:translate(-50%,-50%) scale(2.4) rotate(5deg);opacity:0;transition:.16s cubic-bezier(.2,1.5,.4,1);pointer-events:none;font-size:clamp(30px,7.4vw,86px);font-weight:900;color:#fff;-webkit-text-stroke:7px #a05a00;paint-order:stroke fill;text-shadow:0 5px 0 #a05a00,0 0 34px #ffd84a;white-space:nowrap}#sq8boom.in{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}#sq8boom.out{opacity:0;transform:translate(-50%,-60%) scale(1.15) rotate(-4deg)}
+/* 퀘스트 창 (26c-questlog.js) — 틀은 친구 창(05-friends.css)과 같고 카드 안쪽만 달라요 */
+.qlh{margin:calc(14*var(--u)) calc(60*var(--u)) calc(-6*var(--u));font-size:calc(28*var(--u));line-height:1.2;color:#ffe9b8;text-shadow:0 1px 2px #3a0a3a}
+.qlc .frtx{display:flex;flex-direction:column;justify-content:center;gap:calc(5*var(--u));top:37%;height:49%;width:78%;overflow:hidden}.qlc .frtx b{font-size:calc(29*var(--u))}.qlc .frfa img{object-fit:cover}.qlc .frtx p{margin:0;display:flex;align-items:baseline;gap:calc(14*var(--u))}.qlc .frtx p small{color:#ffd98a;font-weight:800;opacity:1}.qlc:has(.frbt) .frtx{width:64%}
+.qlc .frtx>span{white-space:nowrap}.qlc .frbt button{font-size:calc(27*var(--u))}
+.qlq{font-size:calc(52*var(--u));line-height:1;color:#d8b8e8}.qlc.no{filter:saturate(.45) brightness(.86)}.qlc.no .frtx span{color:#e6d4ee}
+#qlbar>span{max-width:94%;max-height:96%}
+.qlv{display:grid;grid-template-columns:44% 1fr;gap:calc(34*var(--u));align-items:center;min-height:100%;box-sizing:border-box;padding:calc(20*var(--u)) calc(34*var(--u))}
+.qlim{aspect-ratio:16/10;border:calc(5*var(--u)) solid #e0b060;background:radial-gradient(circle,#8a4a9a,#4a1a58);overflow:hidden;display:grid;place-items:center}.qlim img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}.qlim.fit img{width:88%;height:88%;object-fit:contain}
+.qltx{display:flex;flex-direction:column;align-items:flex-start;gap:calc(14*var(--u))}.qltx small{font-size:calc(24*var(--u));color:#ffd98a;font-weight:700}.qltx h3{margin:0;font-size:calc(38*var(--u));line-height:1.25;color:#fff;word-break:keep-all}
+.qltx p{margin:0;font-size:calc(26*var(--u));line-height:1.6;word-break:keep-all;text-wrap:pretty;color:#fff3e6}.qltx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(10*var(--u))}.qltx li{font-size:calc(23*var(--u));line-height:1.3;padding:calc(7*var(--u)) calc(16*var(--u));background:#ffe8d0;color:#6a2058;font-weight:700}
+@media(max-aspect-ratio:1/1){
+.qlh{margin:calc(24*var(--u)) calc(50*var(--u)) calc(4*var(--u));font-size:calc(40*var(--u))}
+.qlc .frtx,.qlc:has(.frbt) .frtx{width:46%;top:34%;height:46%;align-items:flex-start;gap:calc(14*var(--u))}.qlc:has(.frbt) .frtx{height:31%}.qlc .frtx p{flex-direction:column;gap:calc(6*var(--u))}.qlc .frtx b{font-size:calc(40*var(--u))}.qlc .frtx b,.qlc .frtx>span{white-space:normal;word-break:keep-all}.qlc .frtx>span{line-height:1.3}
+.qlc .frbt button{font-size:calc(36*var(--u))}.qlq{font-size:calc(84*var(--u))}
+.qlv{grid-template-columns:1fr;align-content:start;gap:calc(34*var(--u));padding:calc(30*var(--u)) calc(44*var(--u))}.qltx{gap:calc(22*var(--u))}.qltx small{font-size:calc(34*var(--u))}.qltx h3{font-size:calc(52*var(--u))}.qltx p{font-size:calc(38*var(--u))}.qltx li{font-size:calc(33*var(--u))}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -6678,10 +6693,10 @@ queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.')
  ACT.petsel=v=>{PETSEL.k=v;try{SFX.play('ui')}catch(e){}ACT.pets()};
  ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();if(v)toast(`${PETS[v]}와(과) 함께 다녀요!`);ACT.pets()}});
 /* 춘식이워치 메뉴 */
-function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';const E=epCur(),o=E&&E.obj;
- d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="todo">📋 지금 할 일</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
+function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';
+ d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="quest">📜 퀘스트</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
  d.onclick=e=>{const b=e.target.closest('[data-w]');if(!b){if(e.target===d)d.remove();return}const w=b.dataset.w;d.remove();try{SFX.play('ui')}catch(_){}
-  if(w==='todo'){const ob=epObjT();epW(ob?'지금 할일: '+ob:'지금은 따로 할일 없음 ㅎㅎ',ob?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')}else if(w==='bag')openBag();else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
+  if(w==='quest')openQlog();else if(w==='bag')openBag();else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
  document.body.appendChild(d)}
 queueMicrotask(()=>{const _w=ACT.ep0w;ACT.ep0w=()=>{if(S.ep0&&!S.ep0.done)return _w();if(CUT.on)return;wmenuOpen()}});
 /* 마스터실에서 도야에게 말 걸기 */
@@ -7998,6 +8013,54 @@ function sq8Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'||!
  const q=S.sq.SQ_008;if(q&&q.st!=='COMPLETED'&&sqFree()&&sqVil()&&!$('#alc'))sqRun(sq8Run)}catch(e){console.error('sq8Poll',e)}}
 setInterval(sq8Poll,300);
 
+/* ===================== 퀘스트 창 (춘식이워치 → 퀘스트) =====================
+   - 탭: 진행중 · 완료 · ??? (아직 시작하지 않은 퀘스트 — 제목·내용은 절대 보여 주지 않음)
+   - 저장 데이터는 읽기만 해요. 새 퀘스트를 만들면 QLOG에 한 줄만 추가 (안 넣으면 창에 안 나옴)
+   - 창 그림은 친구 창과 같은 assets/ui/friend, 자리는 05-friends.css + 07-questlog.css */
+const QLOG=[
+ {id:'ep0',no:'00',t:'신입사원 교육',ic:'assets/ep0/suit_f0.png?v=1',im:'assets/ep0/cg_contract.jpg?v=1',d:'면접을 보러 갔다가 질문 하나 없이 합격했다. 숙소는 「춘식이 수용소」, 복지는 풀리지 않는 춘식이워치. 출근길에 부딪힌 의사맨까지 얼떨결에 동료가 되었다.',r:()=>['의사맨 합류','춘식이워치']},
+ {id:'ep1',no:'01',t:'500골드짜리 심부름',ic:'assets/ep1/mochi.png?v=1',im:'assets/ep1/cg_doc_mochi.jpg?v=1',d:'길드마스터 도야가 광진마트에서만 파는 초코크림찹쌀떡을 사 오라고 했다. 마트는 던전이었고, 빈손으로 돌아갈 뻔한 순간 의사맨이 챙겨 둔 찹쌀떡을 내밀었다.',r:()=>['1,000 골드','메타몽값 납부 해금']},
+ {id:'ep2',no:'02',t:'동료임.',ic:'assets/u/doctor_face.png?v=501',im:'assets/clinic/cg_flyer.jpg?v=1',d:'성공률 999%라는 탈모 치료 광고지를 주웠다. 의사맨이 실망할까 봐 혼자 먼저 확인하러 간 연세탈모의원은 역시 사기였고, 이 일은 의사맨에게 말하지 않기로 했다.',r:()=>['연세탈모의원 해금']},
+ {id:'ep3',no:'03',t:'신에게 버림받은 자들',ic:'assets/mush/face0.png?v=10',im:'assets/ep3/cg_letter.jpg?v=1',d:'머쉬라는 여자가 길드 전체에 유죄를 선고하는 「정상화 경고장」을 건넸다. 300살이 넘은 마법상점 주인에게서, 신에게 버림받은 종족이 바로 대머리들이라는 이야기를 들었다.',r:()=>['동화 속 세계 해금','트럼프카드 궁전 해금']},
+ {id:'ep4',no:'04',t:'파워업.',ic:'assets/g/doya_face.png?v=3',im:'assets/ep4/cg_doya_magic.jpg?v=1',d:'지하철로 2시간 30분을 달려 간 트럼프카드 궁전에서 머쉬와 다시 만나 싸웠지만, 쓰러뜨린 것은 분신이었다. 이야기를 들은 도야가 마법으로 힘을 끌어올려 주었다.',r:()=>['주인공 ★4 승급']},
+ {id:'SQ_001',no:'01',t:'유기몽',ic:'assets/pet/mong1_ic.png?v=1',im:'assets/pet/mong1_ic.png?v=1',fit:1,d:'의사맨이 메타몽에게 속아 밥값까지 내고 왔다. 길드마스터를 함께 찾아간 끝에, 사기꾼 메타몽은 새 가족이 되었다.',r:()=>['펫 유기몽','펫 시스템 해금']},
+ {id:'SQ_002',no:'02',t:'새 완드가 가지고싶어요.',ic:'assets/sq/newwand.png?v=2',im:'assets/sq/cg_wand_new.jpg?v=1',d:'의사맨의 낡은 완드를 바꿔 주려고 광산에서 직접 광석을 캐고 대장간에서 완드를 만들었다. 의사맨은 평생 쓰겠다며 기뻐했고, 답례로 검을 건넸다.',r:()=>['★4 한손검']},
+ {id:'SQ_003',no:'03',t:'어디가는대머리',ic:'assets/sq/rookie_fc.png?v=3',im:'assets/sq/rookie_big.png?v=2',fit:1,d:'첫 출근 날 지하철을 반대로 탄 신입사원이 디저트가게 던전에서 실종됐다. 최종 보스를 쓰러뜨리고 생크림 범벅이 된 신입을 길드까지 데려왔다.',r:()=>['디저트가게 해금']},
+ {id:'SQ_004',no:'04',t:'종족의 비밀',ic:'assets/sq/clerk_f.png?v=1',im:'assets/sq/clerk_f.png?v=1',fit:1,d:'편의점 직원이 이 동네 대머리들에 얽힌 옛이야기를 들려주었다. 신을 거역해 저주를 받았다는 종족, 리선족의 전설이었다.',r:()=>['세계관 정보 「리선족의 전설」']},
+ {id:'SQ_005',no:'05',t:'감자인간',ic:'assets/sq/dmage_fp.png?v=1',im:'assets/sq/dmage_fp.png?v=1',fit:1,d:'비밀창고의 흑마법사가 감자로 사람을 만드는 연금술을 가르쳐 주었다. 정말로 사람이 태어났지만, 체험은 유료였다.',r:Q=>[Q.mName?`동료 ${Q.mName}`:'',Q.paid>0?`체험비 -${(+Q.paid).toLocaleString()} 골드`:'']},
+ {id:'SQ_006',no:'06',t:'의사면허가 가지고싶어요.',ic:'assets/u/doctor_face.png?v=501',im:'assets/u/doctor_full.png?v=2',fit:1,d:'아침부터 기다리던 의사맨이 무면허 의료행위를 하면 어떻게 되는지 물었다. 설마 면허가 없냐고 되묻자, 그대로 순간이동해 사라졌다.'},
+ {id:'SQ_007',no:'07',t:'너임마번쩍',ic:'assets/sq/polish.png?v=2',im:'assets/sq/polish.png?v=2',fit:1,d:'식당에서 대머리들이 광택제를 두고 다투더니 한꺼번에 도망쳤다. 떨어뜨리고 간 광택제는 의사맨에게 500골드를 받고 넘겼다.',r:()=>['500 골드']},
+ {id:'SQ_008',no:'08',t:'메타몽 마피아',ic:'assets/sq/mf/doc_f1.png?v=1',im:'assets/sq/mf/doc_f1.png?v=1',fit:1,d:'비밀창고에서 대머리로 변신한 메타몽을 찾는 마피아 게임이 열렸다. 무고한 대머리가 처형되는 사이 진짜 메타몽들은 지루해하며 나가 버렸고, 나도 집에 갔다.'}];
+const QL={tab:'on',id:'',y:0},qlMain=q=>q.id[0]==='e';
+/* 이 상태들은 아직 퀘스트를 만나기 전 (날짜 세는 중·발동 대기) */
+const QLPRE=['LOCKED','WAITING','COUNTING','AVAILABLE','VISIT_RECORDED','UNLOCKED'];
+const qlQ=q=>qlMain(q)?S[q.id]:S.sq&&S.sq[q.id];
+function qlSt(q){const Q=qlQ(q);if(!Q)return'no';if(qlMain(q))return Q.done?'done':'on';return Q.st==='COMPLETED'?'done':!Q.st||QLPRE.includes(Q.st)?'no':'on'}
+const qlTag=q=>qlMain(q)?`EP.${q.no}`:`SUB #${q.no}`;
+const qlDay=Q=>{const d=Q.doneDay!=null?Q.doneDay:Q.endDay;return d==null?'':`${d}일차 완료`};
+function qlCard(q,st){const Q=qlQ(q)||{},hid=st==='no'||st==='on'&&Q.wait; // 다음 날 시작을 기다리는 에피소드는 제목을 아직 가려요
+ const sub=st==='no'?'아직 만나지 못한 이야기예요':st==='done'?qlDay(Q)||'완료':!qlMain(q)&&mainOn()?'메인 퀘스트가 끝나면 이어져요':Q.obj||'이야기가 진행되고 있어요';
+ return`<li class="frc qlc ${st==='on'?'on':''} ${st==='no'?'no':''}"><span class="frfa">${hid?'<b class="qlq">?</b>':`<img src="${q.ic}" alt="">`}</span><div class="frtx"><p><small>${qlTag(q)}</small><b>${hid?'???':esc(q.t)}</b></p><span>${esc(sub)}</span></div>${st==='done'?`<span class="frbt"><button data-act="qlsee" data-v="${q.id}" aria-label="${esc(q.t)} 다시 보기">보기</button></span>`:''}</li>`}
+function qlView(q){const Q=qlQ(q)||{},r=(q.r?q.r(Q):[]).filter(Boolean);
+ return`<div class="qlv"><div class="qlim ${q.fit?'fit':''}"><img src="${q.im}" alt=""></div><div class="qltx"><small>${qlTag(q)}${qlDay(Q)?' · '+qlDay(Q):''}</small><h3>${esc(q.t)}</h3><p>${esc(q.d)}</p>${r.length?`<ul>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button data-act="qlsee" data-v="">목록으로</button></div></div>`}
+function qlDraw(){const b=$('#qlbody');if(!b)return;const G={on:[],done:[],no:[]};for(const q of QLOG)G[qlSt(q)].push(q);const L=G[QL.tab],v=QL.tab==='done'&&L.find(q=>q.id===QL.id);
+ document.querySelectorAll('#qlov .frtabs button').forEach(x=>{const k=x.dataset.v;x.setAttribute('aria-selected',k===QL.tab);x.firstElementChild.textContent=`${{on:'진행중',done:'완료',no:'???'}[k]} ${G[k].length}`});
+ const ob=epObjT();$('#qlbar').innerHTML=QL.tab==='on'?`<span><b>${ob?'지금 할 일':'지금은 따로 할 일이 없어요'}</b><small>${ob?esc(ob.replace(/^\[서브\] /,'')):'마을을 돌아다니면 새로운 이야기를 만날 수 있어요'}</small></span>`
+  :QL.tab==='done'?`<span><b>완료한 퀘스트 ${L.length} / ${QLOG.length}</b><small>지나온 이야기를 다시 볼 수 있어요</small></span>`:`<span><b>아직 만나지 못한 퀘스트 ${L.length}개</b><small>시작하면 「진행중」으로 옮겨져요</small></span>`;
+ const sec=(t,A)=>A.length?`<h3 class="qlh">${t}</h3><ul class="frl">${A.map(q=>qlCard(q,QL.tab)).join('')}</ul>`:'';
+ b.innerHTML=v?qlView(v):L.length?sec('메인 퀘스트',L.filter(qlMain))+sec('서브 퀘스트',L.filter(q=>!qlMain(q))):`<div class="fremp"><p>${{on:'진행 중인 퀘스트가 없어요.',done:'아직 완료한 퀘스트가 없어요.',no:'모든 퀘스트를 만났어요!'}[QL.tab]}</p></div>`;
+ b.scrollTop=v?0:QL.y;qlFit()}
+/* 칸보다 긴 글자는 잘리지 않게 줄여요 (두 줄까지는 그대로) */
+function qlFit(){const st=$('#qlov .frst');if(!st)return;const W=st.clientWidth;st.querySelectorAll('.frtx,#qlbar>span').forEach(b=>{const E=[...b.querySelectorAll('b,small,span')];E.forEach(e=>e.style.fontSize='');for(let i=0;i<10&&(b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1);i++)E.forEach(e=>e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.94/W*100+'cqw')})}
+addEventListener('resize',()=>{if($('#qlov'))qlFit()});
+function closeQlog(){const o=$('#qlov');if(!o)return;o.remove();try{SFX.play('close')}catch(e){}}
+function openQlog(tab){QL.tab=tab||(QLOG.some(q=>qlSt(q)==='on')||epObjT()?'on':'done');QL.id='';QL.y=0;if(!$('#modal').hidden)closeModal();
+ let o=$('#qlov');if(!o){o=document.createElement('div');o.id='qlov';o.className='uiov';o.onclick=e=>{if(e.target===o)closeQlog()};document.body.appendChild(o);try{SFX.play('open')}catch(e){}}
+ const T=k=>`<button role="tab" data-act="qltab" data-v="${k}"><span></span></button>`;
+ o.innerHTML=`<div class="frst" role="dialog" aria-label="퀘스트"><h2>퀘스트</h2><button class="frx" data-act="qlclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('on')}${T('done')}${T('no')}</div><div id="qlbar"></div><div id="qlbody"></div></div>`;qlDraw()}
+queueMicrotask(()=>{ACT.qlog=()=>openQlog();ACT.qlclose=closeQlog;ACT.qltab=v=>{QL.tab=v;QL.id='';QL.y=0;try{SFX.play('ui')}catch(e){}qlDraw()};
+ ACT.qlsee=v=>{if(v)QL.y=$('#qlbody').scrollTop;QL.id=v||'';try{SFX.play('ui')}catch(e){}qlDraw()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#qlov')){e.stopImmediatePropagation();if(QL.id)ACT.qlsee('');else closeQlog()}},true);
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
 window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,EVT,SK};
