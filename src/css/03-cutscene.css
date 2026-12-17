@@ -179,7 +179,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #taxov .txv{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff4d8;font-weight:900;font-size:1.9cqw;text-shadow:0 .15cqw 0 #3a1030;line-height:1.1}
 #taxov .txv small{font-size:.95cqw;color:#f0d0e8;font-weight:700}
 #taxov .txms{position:absolute;color:#6a2a5a;font-weight:900;font-size:1.5cqw;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
-#taxov .txms small{font-size:.95cqw;color:#8a5a6a;font-weight:700}
+#taxov .txms small{font-size:.95cqw;word-break:keep-all;line-height:1.25;color:#8a5a6a;font-weight:700}
 #taxov .txbar{position:absolute;border-radius:99px;background:#4a1a4a;overflow:hidden;box-shadow:inset 0 .2cqw .4cqw #0008}
 #taxov .txbar i{display:block;height:100%;background:linear-gradient(180deg,#e8a0ff,#a050d8);border-radius:99px;box-shadow:0 0 .8cqw #d890ff}
 #taxov .txnd{position:absolute;display:flex;flex-direction:column;justify-content:center;color:#6a2a5a;line-height:1.15}

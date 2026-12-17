@@ -152,11 +152,11 @@ async function ep1s05(){window.__bgmForce='ep0silly';
  await epSay(WA('님앙 세금은 성실하게 납부하셈..',5),WA('부탁임..',8),IN('…넌 대체 무슨 일을 겪은 거냐.'));
  ep1Save('06');return ep1s06()}
 async function ep1s06(){
- await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('메타몽값.'),ME('…네?'),DY('메타몽 사야 된다고.'));
+ await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('세금.'),ME('…네?'),DY('메타몽 사야 된다고.'));
  window.__bgmForce=null;await wait(1300);window.__bgmForce='ep0silly';
  await epSay(IN('내가 지금 메타몽을 사주려고 취업한 건가?'),DY('나머지 설명은 춘식이워치한테 들어.'));
- mtaxUnlock();await epUnlock('메타몽값 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
- await epW('님앙!! 새로운 기능 생김!!','메타몽값 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
+ mtaxUnlock();await epUnlock('세금 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
+ await epW('님앙!! 새로운 기능 생김!!','세금 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
  await epSay(IN('좋은 건 사장님뿐인 것 같은데.'));
  if(!S.ep1.ttut){await mtaxTutorial();S.ep1.ttut=1}
  ep1Save('07');return ep1s07()}
@@ -298,10 +298,10 @@ setInterval(ep1Poll,500);
 /* 도야에게 말 걸기 */
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){
   if(S.ep1&&S.ep1.st==='14'&&S.ep1.mochi){ep1Run(ep1s15);return true}
-  if(S.mtax&&S.mtax.on){dlgShow([DY(mtaxDue()?pick(['메타몽값 낼 때 됐지?','왔어? 이번 주 메타몽값.']):pick(['왔어?','메타몽은 언제 봐도 귀엽지.','납부일 아니면 그냥 쉬어도 돼.']))]).then(()=>openTax());return true}}
+  if(S.mtax&&S.mtax.on){dlgShow([DY(mtaxDue()?pick(['세금 낼 때 됐지?','왔어? 이번 주 세금.']):pick(['왔어?','메타몽은 언제 봐도 귀엽지.','납부일 아니면 그냥 쉬어도 돼.']))]).then(()=>openTax());return true}}
  return _i(o)}}
 
-/* ===================== 메타몽값 납부 ===================== */
+/* ===================== 세금 납부 ===================== */
 const MTAX_T=[ // 납부 구간: 금액 · 보상
  {g:100,r:{}},{g:300,r:{heal:1}},{g:600,r:{mimic:1}},{g:1000,r:{mimic:1,heal:2,fame:10}},{g:2000,r:{mimic:2,heal:3,fame:20,key:1}},{g:5000,r:{mimic:3,heal:5,fame:40,key:2}}];
 const MTAX_MS=n=>n<4?[1000,3000,6000,10000][n]:10000+(n-3)*5000; // 누적 납부 보상 구간
@@ -355,29 +355,31 @@ function mmBubble(x,r){const now=performance.now(),P=T2P[T2.pan],sz=r.h*(P.cs||.
  x.save();x.globalAlpha=al;x.font=`900 ${fs}px GameKR,"Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+fs*1.1,hh=fs*1.75;x.fillStyle='#fffafd';x.strokeStyle='#8a4ab0';x.lineWidth=Math.max(2,fs*.12);x.beginPath();x.roundRect(px-w/2,py-hh/2,w,hh,hh*.45);x.fill();x.stroke();x.beginPath();x.moveTo(px-fs*.32,py+hh/2-x.lineWidth*.4);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2-x.lineWidth*.4);x.fill();x.beginPath();x.moveTo(px-fs*.32,py+hh/2);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2);x.stroke();x.fillStyle='#7a2a9a';x.fillText(t,px,py+fs*.05);x.restore()})}
 /* 납부 알림 */
 function mtaxPoll(){const M=S.mtax;if(!M||!M.on||!mtaxDue()||M.ntf===M.next)return;if(SCREEN!=='village'||CUT.on||EP1.busy||modalOpen())return;M.ntf=M.next;save();epHudUpd();
- EP1.busy=1;epW('님앙!! 메타몽값 낼 시간임!!','마스터님이 세금 요청함!','얼마 낼지 정하셈!').then(()=>{EP1.busy=0;openTax()})}
+ EP1.busy=1;epW('님앙!! 세금 낼 시간임!!','마스터님이 세금 요청함!','얼마 낼지 정하셈!').then(()=>{EP1.busy=0;openTax()})}
 /* 납부 UI (assets/ui/tax.webp 1536x1024) */
 const TXS={sel:2};
 const TXROW=[298,371,443,517,593,670],TXRH=[62,62,64,68,64,75];
+/* 칸보다 긴 글자는 잘리거나 옆 그림을 덮지 않게 줄여요 */
+function txFit(st){requestAnimationFrame(()=>st.querySelectorAll('.txms,.txnd,.txv').forEach(b=>{const E=[...b.querySelectorAll('b,small')].concat(b.firstChild&&b.firstChild.nodeType===3?[b]:[]);for(let i=0;i<12&&(b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1);i++)E.forEach(e=>e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.93/st.clientWidth*100+'cqw')}))}
 function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 않았어요');mmSync();closeModal();const W=1536,H=1024,st=uiOv('taxov','assets/ui/tax.webp?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),M=S.mtax,due=mtaxDue(),T=MTAX_T[TXS.sel];
  const ms=MTAX_MS(M.ms),prevMs=M.ms?MTAX_MS(M.ms-1):0,pr=Math.max(0,Math.min(1,(M.total-prevMs)/(ms-prevMs))),left=Math.max(0,M.next-S.day);
  let h=`<button class="txx" style="${X(1398,88,92,92)}" data-tx="close" aria-label="닫기"></button>`;
  h+=`<div class="txgold" style="${X(500,749,420,28)}">보유 골드 <b>${S.gold.toLocaleString()}</b></div>`;
  MTAX_T.forEach((t,i)=>{const on=i===TXS.sel,poor=S.gold<t.g,rw=mtRw(t.r);h+=`<button class="txrow ${on?'on':''} ${poor?'poor':''}" style="${X(494,TXROW[i]+2,428,TXRH[i]-4)}" data-tx="sel" data-v="${i}"><i class="ck"></i><b>${t.g.toLocaleString()} 골드</b><small>메타몽 +1${mtRwS(t.r).map(x=>' · '+x).join('')}</small></button>`});
  h+=`<div class="txv" style="${X(1275,304,160,48)}">${M.cnt}회<small>누적 ${M.total.toLocaleString()}G</small></div><div class="txv" style="${X(1275,376,160,48)}">${S.mongs||0}마리</div>`;
- h+=`<div class="txms" style="${X(1052,562,250,50)}">${Math.max(0,ms-M.total).toLocaleString()} 골드 더<small>누적 ${ms.toLocaleString()}G 달성 시 보상 상자</small></div>`;
+ h+=`<div class="txms" style="${X(1052,556,196,62)}">${Math.max(0,ms-M.total).toLocaleString()} 골드 더<small>누적 ${ms.toLocaleString()}G 달성 시 보상 상자</small></div>`;
  h+=`<div class="txbar" style="${X(1004,622,428,30)}"><i style="width:${pr*100}%"></i></div>`;
- h+=`<div class="txnd" style="${X(1138,768,180,60)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차${M.last?` · 지난 납부 ${M.last}일차`:''}</small></div>`;
+ h+=`<div class="txnd" style="${X(1138,760,142,76)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차</small>${M.last?`<small>지난 납부 ${M.last}일차</small>`:''}</div>`;
  const can=due&&S.gold>=T.g&&!o.tut;
  h+=`<button class="txpay ${can?'':'off'}" style="${X(500,800,425,104)}" data-tx="pay">${o.tut?'':`<small>${due?(S.gold<T.g?'골드가 부족해요':`${T.g.toLocaleString()}골드 납부`):`다음 납부일 ${M.next}일차 (D-${left})`}</small>`}</button>`;
-  st.innerHTML=h;st.parentNode.classList.toggle('tut',!!o.tut);
+  st.innerHTML=h;txFit(st);st.parentNode.classList.toggle('tut',!!o.tut);
  st.onclick=e=>{const b=e.target.closest('[data-tx]');if(!b||o.tut&&b.dataset.tx!=='x')return;const k=b.dataset.tx;
   if(k==='close'){st.parentNode.remove();return}
   if(k==='sel'){TXS.sel=+b.dataset.v;try{SFX.play('ui')}catch(_){}return openTax(o)}
   if(k==='pay'){if(!mtaxDue())return toast(`다음 납부일은 ${S.mtax.next}일차예요 (D-${S.mtax.next-S.day})`);const T=MTAX_T[TXS.sel];if(S.gold<T.g)return toast('골드가 부족해요');
    mtaxConfirm(T).then(okk=>{if(!okk)return;const got=mtaxPay(TXS.sel);if(!got)return toast('납부할 수 없어요');try{SFX.play('coin');setTimeout(()=>SFX.play('fanfare'),300)}catch(_){}try{rTop()}catch(_){}openTax(o);
-    EP1.busy=1;epW('님앙!! 메타몽값 납부 완료임!!','마스터님 좋아하심!!','마을에 메타몽 한 마리 추가됨!!').then(()=>{EP1.busy=0;if(got.length)toast('납부 보상: '+got.join(' · '))})})}}}
-function mtaxConfirm(T){return new Promise(res=>{const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>메타몽값 납부</b><p><em>${T.g.toLocaleString()}골드</em>를 납부할까요?<br><small>보유 ${S.gold.toLocaleString()} → ${(S.gold-T.g).toLocaleString()}골드</small></p><p class="rw">받는 보상: 메타몽 +1${mtRw(T.r).map(s=>' · '+s).join('')}</p><div class="row"><button data-c="0">취소</button><button class="pri" data-c="1">납부하기</button></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();res(!!(b&&b.dataset.c==='1'))}})}
+    EP1.busy=1;epW('님앙!! 세금 납부 완료임!!','마스터님 좋아하심!!','마을에 메타몽 한 마리 추가됨!!').then(()=>{EP1.busy=0;if(got.length)toast('납부 보상: '+got.join(' · '))})})}}}
+function mtaxConfirm(T){return new Promise(res=>{const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>세금 납부</b><p><em>${T.g.toLocaleString()}골드</em>를 납부할까요?<br><small>보유 ${S.gold.toLocaleString()} → ${(S.gold-T.g).toLocaleString()}골드</small></p><p class="rw">받는 보상: 메타몽 +1${mtRw(T.r).map(s=>' · '+s).join('')}</p><div class="row"><button data-c="0">취소</button><button class="pri" data-c="1">납부하기</button></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();res(!!(b&&b.dataset.c==='1'))}})}
 async function mtaxTutorial(){openTax({tut:1});const ov=$('#taxov');if(!ov)return;EP0.dlgSide=1;const st=ov.querySelector('.uist'),W=1536,H=1024;
  const hl=(x,y,w,h)=>{let d=st.querySelector('.txhl');if(!d){d=document.createElement('div');d.className='txhl';st.appendChild(d)}d.setAttribute('style',PX(x,y,w,h,W,H))};
  hl(490,240,436,512);await epW('님앙 여기서 낼 금액 고르면 됨!','누르면 선택됨 ㅎㅎ');

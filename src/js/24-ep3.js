@@ -45,7 +45,7 @@ async function ep3Doya(){const E=S.ep3;epClear();cutStart();await dyMeet();
  await epSay(ME('마스터님, 아까 마을에 처음 보는 사람이 찾아왔는데요.'),ME('길드에 전달하라면서 이런 걸 주고 갔습니다.'));
  if(!E.given){S.qitems=S.qitems||{};if(S.qitems.warn>0)S.qitems.warn--;E.given=1;E.st='04';save()}
  sqBgm('cave');await cutCG('assets/ep3/cg_doya_read.jpg?v=1');await wait(1600);try{SFX.play('brk')}catch(e){}await cutCG('assets/ep3/cg_trash.jpg?v=1',{ms:400});sqBgm('');await wait(700);
- await epSay(ME('……?'),DY('춘식이가 세금만 잘 내면 됐지'),ME('아니, 저희 길드가 유죄라는데요?'),ME('신에게 버림받은 종족을 보호하고 있다잖아요.'),IN('저 사람한테는 신의 경고보다 메타몽값이 중요한 건가?'));
+ await epSay(ME('……?'),DY('춘식이가 세금만 잘 내면 됐지'),ME('아니, 저희 길드가 유죄라는데요?'),ME('신에게 버림받은 종족을 보호하고 있다잖아요.'),IN('저 사람한테는 신의 경고보다 세금이 중요한 건가?'));
  await epW('님앙.. 일단 보고는 완료함..');await epSay(IN('이렇게 끝내도 되는 거 맞아?'));await cutCGHide(400);
  E.st='05';E.reported=1;save();sqBgm(undefined);
  await epSay(IN('아무리 생각해도 그냥 넘어갈 일은 아닌 것 같은데.'),IN('길드 전체가 유죄라잖아.'),IN('마스터님은 세금 말고는 관심도 없어 보이고…….'));cutEmo('me','sigh',1400);await epSay(IN('누구하고 좀 의논해 봐야겠다.'));
@@ -66,7 +66,7 @@ async function ep3Rookie(){const E=S.ep3;epClear();cutStart();sqBgm('ep0calm');
  /* SCENE 08 : 동화 속 세계 해금 */
  E.bookOpen=1;E.st='08';E.rookTalk=1;await sqCommit(sv=>sv.ep3&&sv.ep3.bookOpen);
  epWatchFx('shake');await sqItemAcq({top:'NEW DUNGEON',title:'신규 지역 발견',img:'assets/book/f1.png?v=1',name:'동화 속 세계',desc:'총 6층 · 지하철 → 던전 선택에서 입장',saved:1});epWatchFx(null);
- await epW('님앙!! 새로운 던전 발견됨!!','동화 속 세계 갈수있음!!','왕관 얻으면 부자되는거임?','님앙 부자되면 메타몽값 많이 내셈 ㅎㅎ');await epSay(IN('얘는 무슨 이야기든 세금으로 끝나는구나.'));
+ await epW('님앙!! 새로운 던전 발견됨!!','동화 속 세계 갈수있음!!','왕관 얻으면 부자되는거임?','님앙 부자되면 세금 많이 내셈 ㅎㅎ');await epSay(IN('얘는 무슨 이야기든 세금으로 끝나는구나.'));
  delete CUT.acts.rk;sqBgm(undefined);cutEnd();E.st='09';ep3Obj('동화 속 세계 방문 및 클리어 (지하철 → 던전 선택)',EP2ARW)}
 /* SCENE 09 : 왕자의 원망 (EP.03 진행 중 최초 1회) */
 {const _c=bookClear;bookClear=u=>{const E=S.ep3;if(!(E&&E.st==='09'&&!E.prince&&D&&D.th==='book'))return _c(u);
