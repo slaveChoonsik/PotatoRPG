@@ -71,6 +71,8 @@ body.tut-joy #joy{filter:drop-shadow(0 0 12px #ffd86a) drop-shadow(0 0 6px #ffd8
 #cutsub b{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);padding:8px 22px;border-radius:99px;background:#1a5a2aee;border:2px solid #9aff9a;color:#fff;font-size:clamp(14px,2vw,20px);letter-spacing:.1em;white-space:nowrap}
 #cutsub.out{animation:subOut .8s both}@keyframes subIn{from{opacity:0}}@keyframes subOut{to{opacity:0}}@keyframes subZoom{from{transform:scale(1.18) translateX(4%)}to{transform:scale(1.02)}}
 #dlg.top{top:8vh;bottom:auto}
+/* 편성 창 위에서는 대사를 위쪽에 작게 (아래쪽 「편성 완료」·장비칸을 가리지 않게) */
+body:has(#ptov) #dlg:not(.side){top:1vh;bottom:auto;width:min(92vw,600px,120vh)}
 body.cutmode #dlg:not(.kw){width:min(92vw,660px)}
 .fgslot.empty{background:none!important;box-shadow:none!important}
 .fgslot:not(.empty){clip-path:polygon(9% 0,91% 0,100% 8%,100% 92%,91% 100%,9% 100%,0 92%,0 8%);box-shadow:none!important;transform:scale(.88)}

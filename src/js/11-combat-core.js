@@ -177,7 +177,7 @@ function win(){
   if(r.lv>=40)r.xp=0;if(up){r.hp=stats(r).hp;ups.push(`${r.name} Lv.${r.lv}`)}}
  D.runGold+=gold;D.runOre+=ore;
  const ml=matLv(D.floor),got={};
- for(const e of B.e){if(EN[e.type].boss){for(const k of ['metal','hide','ess'])got[mkey(k,Math.min(10,ml+1))]=(got[mkey(k,Math.min(10,ml+1))]||0)+2}else if(Math.random()<.55){const k=mkey(ENMAT[e.type],ml);got[k]=(got[k]||0)+1}}
+ for(const e of B.e){if(EN[e.type].boss){for(const k of ['metal','hide','ess'])got[mkey(k,Math.min(10,ml+1))]=(got[mkey(k,Math.min(10,ml+1))]||0)+2}else if(Math.random()<.55){const k=mkey(enMat(e.type),ml);got[k]=(got[k]||0)+1}}
  for(const k in got)D.runMats[k]=(D.runMats[k]||0)+got[k];
  const dead=rollDeaths();
  B.res={win:true,html:`<h2 style="margin:0">승리!</h2><div>경험치 +${xp} · 골드 +${gold}${ore?` · 광석 +${ore}`:''}${B.boss?' · 수호자의 증표 +1':''}</div>${Object.keys(got).length?`<div>부산물: ${Object.entries(got).map(([k,n])=>`${matName(k)} ×${n}`).join(', ')}</div>`:''}${deathHtml(dead)}${ups.length?`<div style="color:var(--gold)">레벨 업! ${ups.map(esc).join(', ')}</div>`:''}<small class="dim">쓰러진 용병은 경험치를 받지 못해요.</small>`};

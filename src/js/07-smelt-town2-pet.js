@@ -84,7 +84,7 @@ function rVillage(){
 }
 function mercCard(m,extra=''){
  const st=stats(m),j=JOBS[m.job],on=S.party.includes(m.id);
- return`<div class="mc ${on?'on':''} ${j.tier===2?'t2':''} ${m.uq?'uqc':''}" style="border-color:${GRADE[m.gr||'N'].c}${m.gr&&m.gr!=='N'?'aa':'33'}"><div class="hd"><img class="px" src="${mercSpr(m).url}" alt=""><div>${grHtml(m)} <b>${esc(m.name)}</b> <span class="tag">${j.n}${j.tier?' · '+j.tier+'차':''}</span><br><small>${CL[m.base].n} 계열 · ${j.role} · Lv.${m.lv}${m.elix?` · 비약 ${m.elix}회`:''}</small><br><small>${PERS[m.ps]?`<span class="tipt" data-tip="성격 ${PERS[m.ps].n} — ${PERS[m.ps].d}">성격 ${PERS[m.ps].n}</span> · `:''}<span class="tipt" data-tip="${(GTYPE[m.gt]||GTYPE.bal).n} — ${(GTYPE[m.gt]||GTYPE.bal).d}">${(GTYPE[m.gt]||GTYPE.bal).n}</span> ${condHtml(m)}</small>${m.qk&&m.qk.length?`<div class="qks">${qkHtml(m)}</div>`:''}</div></div>
+ return`<div class="mc ${on?'on':''} ${j.tier===2?'t2':''} ${m.uq?'uqc':''}" style="border-color:${GRADE[m.gr||'N'].c}${m.gr&&m.gr!=='N'?'aa':'33'}"><div class="hd"><img class="px" src="${mercSpr(m).url}" alt=""><div>${grHtml(m)} <b>${esc(m.name)}</b> <span class="tag">${j.n}</span><br><small>${CL[m.base].n} 계열 · ${j.role} · Lv.${m.lv}${m.elix?` · 비약 ${m.elix}회`:''}</small><br><small>${PERS[m.ps]?`<span class="tipt" data-tip="성격 ${PERS[m.ps].n} — ${PERS[m.ps].d}">성격 ${PERS[m.ps].n}</span> · `:''}<span class="tipt" data-tip="${(GTYPE[m.gt]||GTYPE.bal).n} — ${(GTYPE[m.gt]||GTYPE.bal).d}">${(GTYPE[m.gt]||GTYPE.bal).n}</span> ${condHtml(m)}</small>${m.qk&&m.qk.length?`<div class="qks">${qkHtml(m)}</div>`:''}</div></div>
  <div class="bar"><i style="width:${m.hp/st.hp*100}%"></i></div><small>체력 ${m.hp}/${st.hp} · 공격 ${st.atk} · 방어 ${st.def} · 속도 ${st.spd}</small>
  <div class="bar xp"><i style="width:${m.xp/xpNeed(m.lv)*100}%"></i></div><small>경험치 ${m.xp}/${xpNeed(m.lv)}</small>
  ${skillsOf(m).map(k=>`<div class="sk">${II('sk_'+k)}<b>${SK[k].n}</b> · ${SK[k].d}</div>`).join('')}<small>${SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`${SLOTN[sl]}: ${it?itName(it):'없음'}`}).join(' · ')}</small>${extra}</div>`;
@@ -100,7 +100,7 @@ const P={
   <div class="pslots"><small class="dim">출전 순서 (1번이 앞줄)</small>${[0,1,2,3].map(slot).join('')}</div>
   <div class="inn">${S.roster.map(m=>{const st=stats(m),j=JOBS[m.job],idx=S.party.indexOf(m.id),opts=advOpts(m),r=opts.length?advReq(m):null;
    return`<div class="ir ${idx>=0?'on':''}"><img class="px" src="${mercSpr(m).url}" alt="">
-   <div class="nm"><b>${esc(m.name)}</b><small>${j.n}${j.tier?' '+j.tier+'차':''} · ${j.role}</small></div>
+   <div class="nm"><b>${esc(m.name)}</b><small>${j.n} · ${j.role}</small></div>
    <div class="lv">Lv.${m.lv}<div class="bar xp" title="경험치 ${m.xp}/${xpNeed(m.lv)}"><i style="width:${m.xp/xpNeed(m.lv)*100}%"></i></div></div>
    <div class="hpb"><div class="bar"><i style="width:${m.hp/st.hp*100}%"></i></div><small>${m.hp<=0?'쓰러짐':m.hp+'/'+st.hp}</small></div>
    <div class="st" title="${skillsOf(m).map(k=>SK[k].n+': '+SK[k].d).join('\n')}">공 ${st.atk} · 방 ${st.def} · 속 ${st.spd}<small>${skillsOf(m).map(k=>SK[k].n).join(' · ')}</small></div>

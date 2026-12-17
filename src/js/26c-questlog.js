@@ -28,14 +28,14 @@ function qlSt(q){const Q=qlQ(q);if(!Q)return'no';if(qlMain(q))return Q.done?'don
 const qlTag=q=>qlMain(q)?`EP.${q.no}`:`SUB #${q.no}`;
 const qlDay=Q=>{const d=Q.doneDay!=null?Q.doneDay:Q.endDay;return d==null?'':`${d}일차 완료`};
 function qlCard(q,st){const Q=qlQ(q)||{},hid=st==='no'||st==='on'&&Q.wait; // 다음 날 시작을 기다리는 에피소드는 제목을 아직 가려요
- const sub=st==='no'?qlHint(q):st==='done'?qlDay(Q)||'완료':!qlMain(q)&&mainOn()?'메인 퀘스트가 끝나면 이어져요':Q.obj||'이야기가 진행되고 있어요';
+ const sub=st==='no'?qlHint(q):st==='done'?qlDay(Q)||'완료':!qlMain(q)&&mainOn()?'메인 퀘스트가 끝나면 이어져요':Q.wait?'하룻밤 자고 나면 이야기가 시작돼요':Q.obj||'이야기가 진행되고 있어요';
  return`<li class="frc qlc ${st==='on'?'on':''} ${st==='no'?'no':''}"><span class="frfa">${hid?'<b class="qlq">?</b>':`<img src="${q.ic}" alt="">`}</span><div class="frtx"><p><small>${qlTag(q)}</small><b>${hid?'???':esc(q.t)}</b></p><span>${esc(sub)}</span></div>${st==='done'?`<span class="frbt"><button data-act="qlsee" data-v="${q.id}" aria-label="${esc(q.t)} 다시 보기">보기</button></span>`:''}</li>`}
 function qlView(q){const Q=qlQ(q)||{},r=(q.r?q.r(Q):[]).filter(Boolean);
  return`<div class="qlv"><div class="qlim ${q.fit?'fit':''}"><img src="${q.im}" alt=""></div><div class="qltx"><small>${qlTag(q)}${qlDay(Q)?' · '+qlDay(Q):''}</small><h3>${esc(q.t)}</h3><p>${esc(q.d)}</p>${r.length?`<ul>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button data-act="qlsee" data-v="">목록으로</button></div></div>`}
 function qlDraw(){const b=$('#qlbody');if(!b)return;const G={on:[],done:[],no:[]};for(const q of QLOG)G[qlSt(q)].push(q);const L=G[QL.tab],v=QL.tab==='done'&&L.find(q=>q.id===QL.id);
  document.querySelectorAll('#qlov .frtabs button').forEach(x=>{const k=x.dataset.v;x.setAttribute('aria-selected',k===QL.tab);x.firstElementChild.textContent=`${{on:'진행중',done:'완료',no:'???'}[k]} ${G[k].length}`});
  const ob=epObjT();$('#qlbar').innerHTML=QL.tab==='on'?`<span><b>${ob?'지금 할 일':'지금은 따로 할 일이 없어요'}</b><small>${ob?esc(ob.replace(/^\[서브\] /,'')):'마을을 돌아다니면 새로운 이야기를 만날 수 있어요'}</small></span>`
-  :QL.tab==='done'?`<span><b>완료한 퀘스트 ${L.length} / ${QLOG.length}</b><small>지나온 이야기를 다시 볼 수 있어요</small></span>`:`<span><b>아직 만나지 못한 퀘스트 ${L.length}개</b><small>${mainOn()?'메인 퀘스트 중에는 서브 퀘스트가 시작되지 않아요':'힌트를 따라 새로운 이야기를 찾아보세요'}</small></span>`;
+  :QL.tab==='done'?`<span><b>완료한 퀘스트 ${L.length} / ${QLOG.length}</b><small>지나온 이야기를 다시 볼 수 있어요</small></span>`:`<span><b>아직 만나지 못한 퀘스트 ${L.length}개</b><small>${!L.length?'모든 이야기를 만났어요':mainOn()?'메인 퀘스트 중에는 서브 퀘스트가 시작되지 않아요':'힌트를 따라 새로운 이야기를 찾아보세요'}</small></span>`;
  const sec=(t,A)=>A.length?`<h3 class="qlh">${t}</h3><ul class="frl">${A.map(q=>qlCard(q,QL.tab)).join('')}</ul>`:'';
  b.innerHTML=v?qlView(v):L.length?sec('메인 퀘스트',L.filter(qlMain))+sec('서브 퀘스트',L.filter(q=>!qlMain(q))):`<div class="fremp"><p>${{on:'진행 중인 퀘스트가 없어요.',done:'아직 완료한 퀘스트가 없어요.',no:'모든 퀘스트를 만났어요!'}[QL.tab]}</p></div>`;
  b.scrollTop=v?0:QL.y;qlFit()}

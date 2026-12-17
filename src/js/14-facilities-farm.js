@@ -23,7 +23,7 @@ const FAC={
  train:{d:'용병 훈련',eff:l=>`훈련 ${l}명 · 밤마다 다음 레벨 경험치의 ${12+4*l}%${l>=3?' · 집중 훈련(능력치 특화)':''}`},
  shop:{d:'물건 사고팔기',eff:l=>`진열 ${4+l}종 · 할인 ${(l-1)*5}% · 3일마다 재고 갱신`},
  kitchen:{d:'식사 · 하루 버프',eff:l=>`메뉴 ${Math.min(5,l+1)}종 · 버프 +${(l-1)*10}%`},
- store:{d:'장비 보관',eff:l=>`장비 보관 ${30+15*l}개 (기본 30)`}};
+ store:{d:'장비 보관',eff:l=>`장비 보관 ${100+40*l}개 (기본 100)`}};
 const facMax=id=>id==='guild'?5:Math.min(5,fl('guild')+1);
 const guildNeed=t=>t*2-1; // 길드 본부 Lv.t 에 필요한 길드 레벨
 function facCost(id,t){const core=BDEF[id].core,g=Math.round((core?70:90)*t*t*(t>=5?2.2:t>=4?1.6:1)),c={gold:g,wood:2+t*2,stone:t>=2?t*3:0};if(t>=3)c.copper=(t-2)*2;if(t>=3&&['inn','kitchen','shop'].includes(id))c.cloth=(t-2)*3;if(t>=3&&id==='alchemy')c.dust=(t-2)*2;return c}
@@ -62,7 +62,7 @@ function bmKey(k){if(!BM)return false;const m={ArrowUp:[0,-1],ArrowDown:[0,1],Ar
 function dRes(k,n){D.runRes=D.runRes||{};D.runRes[k]=(D.runRes[k]||0)+n;return` · ${RES[k]} +${n}`}
 function killRes(u){if(!D)return'';let t='';const fo=isForest(D.floor);if(Math.random()<(fo?.35:.22))t+=dRes('wood',1);if(Math.random()<(fo?.22:.3))t+=dRes('stone',1);if(Math.random()<.08)t+=dRes('cloth',1);if(D.floor>=8&&Math.random()<.06)t+=dRes('dust',1);if(u.elite||u.boss){t+=dRes('wood',2)+dRes('stone',2);if(Math.random()<.5)t+=dRes('copper',1)}return t}
 /* 창고 용량 */
-const storeCap=()=>30+15*fl('store');
+const storeCap=()=>100+40*fl('store');
 /* 상점: 3일마다 재고 갱신 */
 const SHOPPOOL=[{k:'res:wood',n:'목재 5개',p:40,f:()=>S.res.wood+=5},{k:'res:stone',n:'석재 5개',p:55,f:()=>S.res.stone+=5},{k:'res:cloth',n:'천 3개',p:60,f:()=>S.res.cloth+=3},{k:'res:copper',n:'구리광석 2개',p:90,f:()=>S.res.copper+=2,lv:2},
  {k:'pot:heal',n:'회복 물약',p:45,f:()=>S.pots.heal++},{k:'pot:rage',n:'투지의 영약',p:80,f:()=>S.pots.rage++,lv:2},{k:'food:p',n:'감자 5개',p:30,f:()=>S.food.p+=5},{k:'food:s',n:'고구마 3개',p:35,f:()=>S.food.s+=3},

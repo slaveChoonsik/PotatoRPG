@@ -141,7 +141,7 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
   h+=[['s',374,'#8affa0'],['f',436,'#ff8a9a'],['d',498,'#ff6a7a']].map(([k,y,c])=>`<div class="alv fgp" style="${X(1462,y,96,36)};color:${c}">${o?pc(o[k]):'-'}</div>`).join('');
   h+=`<button class="fggo ${it&&!mx&&fgHave('g')>=I.g&&fgHave('w')>=I.w&&fgHave('i')>=I.i&&(!FG.eeu||fgHave('e')>=I.e)?'':'off'}" style="${X(882,708,556,122)}" data-fg="enh">${mx?'<i class="fgmax">최대 강화</i>':''}</button>`;
   if(FG.list){const L=S.items.filter(x=>x.wt!=null).sort((a,b)=>(b.wst||0)-(a.wst||0)||(b.en||0)-(a.en||0));h+=`<div class="fglist" style="${X(330,250,380,610)}"><b>강화할 무기</b><div>${L.map(x=>`<button data-fg="sel" data-v="${x.id}" class="${x.id===FG.sel?'on':''}">${fgIcon(x)}<span>${esc(x.name)}${x.en?' +'+x.en:''}<small>${'★'.repeat(x.wst||2)}${ownerOf(x)?' · '+esc(ownerOf(x).name)+' 착용':''}</small></span></button>`).join('')||'<p>강화할 무기가 없어요. 먼저 무기를 제작하세요.</p>'}</div></div>`}}
- st.innerHTML=h;
+ const ly=st.querySelector('.fglist>div'),y0=ly?ly.scrollTop:0;st.innerHTML=h;{const l=st.querySelector('.fglist>div');if(l)l.scrollTop=y0}
  st.onclick=e=>{const t=e.target.closest('[data-fg]');if(!t)return;const a=t.dataset.fg,v=t.dataset.v,mul=e.shiftKey?10:1;
   if(a==='close')return $('#fgov').remove();if(a==='tab'){FG.tab=v;FG.list=false;$('#fgov').remove();return fgR()}
   const adj=(I,sgn)=>{const [,mn,stp]=FGR[v];I[v]=Math.max(0,Math.min(fgHave(v),I[v]+sgn*stp*mul));if(v!=='e'&&I[v]<mn&&sgn<0)I[v]=0;if(v!=='e'&&sgn>0&&I[v]<mn&&fgHave(v)>=mn)I[v]=mn;fgR()};

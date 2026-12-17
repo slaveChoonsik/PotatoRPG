@@ -140,6 +140,9 @@ const MAT={metal:'쇳조각',hide:'가죽',ess:'마력 결정'};
 const ENMAT={bun:'hide',bunA:'hide',bunC:'ess',bunS:'metal',slime:'ess',bat:'hide',goblin:'metal',skel:'metal',orc:'hide',dmage:'ess'};
 const matLv=f=>Math.min(10,Math.ceil(f/3));
 const mkey=(k,l)=>k+':'+l;
+/* 던전 몬스터별 부산물. 새 몬스터를 여기 안 넣어도 마력 결정으로 나와요 */
+for(const [k,v] of Object.entries({metal:'cookie soldier igob ispike igolem icrys clockrab sheart sspade sdia sclub knight rook mcart mreg mfreeze mscale',hide:'cake roll brownie bunroll macaron marsh pancake donut gift wolf pumpkin frog shroom ibunny ifox isnow ibat hound mbox mtp mbanana mbag mrec',ess:'cupcake jelly crown icecream sundae pudding parfait cotton apple grim fairy islime ifairy iwisp ibud card teacup cgrim ghost bboss2 mramen mslime mice'}))for(const t of v.split(' '))ENMAT[t]=k;
+const enMat=t=>MAT[ENMAT[t]]?ENMAT[t]:'ess';
 const matName=key=>{const [k,l]=key.split(':');return`${MAT[k]} Lv${l}`};
 const TIER=['','청동','철','강철','은빛','미스릴','아다만','용린','성은','심연','천공'];
 const RAR=[{n:'일반',m:1,c:'#cfc6b8',p:.6},{n:'고급',m:1.25,c:'#6be37a',p:.28},{n:'희귀',m:1.5,c:'#6ab0ff',p:.1},{n:'영웅',m:2,c:'#c98aff',p:.02},{n:'전설',m:2.6,c:'#ffb040',p:.005}];
