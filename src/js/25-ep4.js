@@ -4,7 +4,8 @@
    - 머쉬 분신은 별도 보스 데이터 EN.mushc (나중에 나올 머쉬 본체와 다름) */
 const heroM=()=>S.roster.find(m=>m.uq==='kail'||m.uq==='rina')||null;   // 파티장이 아니라 처음 고른 주인공
 const e4F=()=>{const m=heroM();return m?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:epMeF()};
-const M4=t=>({n:epMeN(),f:e4F(),t}),I4=t=>({n:epMeN(),f:e4F(),t,k:'in'});
+const e4N=()=>S.nick||(heroM()||{}).name||epMeN(); // 얼굴(주인공)과 이름이 어긋나지 않게
+const M4=t=>({n:e4N(),f:e4F(),t}),I4=t=>({n:e4N(),f:e4F(),t,k:'in'});
 {const _e=cutEnd;cutEnd=()=>{CUT.meM=null;return _e()}}
 function e4Cut(){epClear();cutStart();CUT.meM=heroM()}
 const E4ARW={sub:Object.assign({ghq3:[.91,.31],ghq2:[.79,.31]},EP2ARW),

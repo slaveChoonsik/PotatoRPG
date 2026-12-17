@@ -24,9 +24,9 @@ function genFloor(){if(D&&D.floor>1)SFX.play('portal');if(D){D.drops=[];D.hz=[];
  D.forest=D.mart||isForest(D.floor);D.deco={};
  const WS=['tree1','tree2','tree3','tree4','pine','pine','bush2','bushtall','bush1','bush5','pine_s','tree1','tree2'],FL=['flower1','flower2','mush','tuft','tuft','rock','stump1','flower1'];
  g.forEach((r,y)=>r.forEach((v,x)=>{const h=(x*73856093^y*19349663)>>>0,k=x+','+y;
-  if(v===1)D.deco[k]={b:['g1','g4','g5','g2','g8'][h%5],s:WS[(h>>3)%WS.length]};
+  if(v===1)D.deco[k]={b:['g1','g4','g5','g2','g8'][h%5],s:WS[(h>>>3)%WS.length]};
   else if(v===2)D.deco[k]={b:'g1'};
-  else D.deco[k]={b:path.has(k)?['dirt','g7','dirt'][h%3]:['g1','g2','g3','g4','g5','g8','g1','g4'][h%8],f:!path.has(k)&&(h>>5)%11===0?FL[(h>>8)%FL.length]:null}}));
+  else D.deco[k]={b:path.has(k)?['dirt','g7','dirt'][h%3]:['g1','g2','g3','g4','g5','g8','g1','g4'][h%8],f:!path.has(k)&&(h>>>5)%11===0?FL[(h>>>8)%FL.length]:null}}));
  if(D.raid)raidSetup(g,far);else if(D.novice||D.mart){}else{floorHook();S.best=Math.max(S.best,D.floor)}reveal();dSetup();
 }
 function reveal(){if(D&&D.mart&&D._allSeen!==D.floor+":"+D.W){D._allSeen=D.floor+":"+D.W;for(let y=0;y<D.H;y++)for(let x=0;x<D.W;x++)D.seen.add(x+','+y)}const vr=visR();for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<=vr)D.seen.add((D.px+x)+','+(D.py+y))}

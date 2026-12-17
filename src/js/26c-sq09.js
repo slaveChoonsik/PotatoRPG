@@ -8,13 +8,14 @@ SQIDS.push('SQ_009');
 /* ★4 의사맨 컷신 배우. 다른 장면이 'doc'(★3 도트)을 부르면 승급 뒤에는 이 그림으로 바꿔 준다 */
 {const r=(a,n)=>Array.from({length:n},(_,i)=>a+i);EPA.doc4={im:UQ4.doctor.ws,cw:120,ch:120,ref:102,foot:5,runR:1,F:{idle:r(0,4),hold:r(0,4),heart:r(0,4),eat:r(0,4),stand:r(0,4),nod:r(0,4),fw:r(4,8),run:r(12,7),bw:r(19,7),up:r(26,8),point:[26,27,28,29],back:[35],plain:[34],left:[36],right:[37],hit:r(38,4),deny:[36,34,37,34]}};WALKERS.doc4=1}
 {const _a=cutAct;cutAct=function(id,k,...r){return _a(id,k==='doc'&&docUp()?'doc4':k,...r)}}
-/* 선물받은 완드를 품에 안은 모습 (★4 그림에는 이미 완드가 있음) */
-{const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{_x(x,a,E,im,fi,k,px,py,sz,chH,now);if(!a.wand||a.k==='doc4'||a.anim==='back'||a.anim==='bw')return;const w=GIMG('assets/sq/wand_c.png?v=1');if(!w.complete||!w.naturalWidth)return;
- const s=chH*.62,d=a.anim==='run'?(a.flip?-1:1):1,hy=a.hop?Math.abs(Math.sin(now/165+(a.ph||0)))*chH*.16:0;x.save();x.translate(px+d*chH*.13,py-chH*.33-hy);if(d<0)x.scale(-1,1);if(a.wand>1){x.shadowColor='#d8ff7a';x.shadowBlur=chH*.25*(1+.4*Math.sin(now/90));x.filter='brightness(1.25)'}x.rotate(-.42);x.drawImage(w,-s*.5,-s*.5,s,s*w.naturalHeight/w.naturalWidth);x.restore()}}
+/* 선물받은 완드는 몸 뒤쪽 어깨에 멘 모습으로 그린다 — 몸보다 먼저 그려서 얼굴·팔을 가리지 않음 (★4 그림에는 이미 완드가 있음) */
+{const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{const w=a.wand&&a.k!=='doc4'&&GIMG('assets/sq/wand_c.png?v=1');if(w&&w.complete&&w.naturalWidth){
+ const s=chH*.56,side=a.anim==='run'||a.anim==='fw'&&String(E.F.fw)===String(E.F.run),d=side?(a.flip?1:-1):1,hy=a.hop?Math.abs(Math.sin(now/165+(a.ph||0)))*chH*.16:0;x.save();if(a.alpha!=null)x.globalAlpha=a.alpha;x.translate(px+d*chH*(side?.2:.27),py-chH*.4-hy);if(d<0)x.scale(-1,1);if(a.wand>1){x.shadowColor='#d8ff7a';x.shadowBlur=chH*.25*(1+.4*Math.sin(now/90));x.filter='brightness(1.25)'}x.rotate(.12);x.drawImage(w,-s*.5,-s*.5,s,s*w.naturalHeight/w.naturalWidth);x.restore()}
+ _x(x,a,E,im,fi,k,px,py,sz,chH,now)}}
 let SQ9ON=0;{const n=T2P.ghq3.npc,_h=n.hide;n.hide=()=>!!SQ9ON||!!(_h&&_h())} // 장면 중에는 도야도 배우로 세운다
 const d9K=()=>docUp()?'doc4':uqActor('doctor');
 function d9P(anim,o={}){const a=CUT.acts.doc9;if(!a)return;if(docUp()){a.k='doc4';cutAnim('doc9',EPA.doc4.F[anim]?anim:'idle',Object.assign({ms:240,flip:0},o));return}a.k='mf_doc8';mfP('doc9',anim,Object.assign({flip:0},o))}
-async function d9W(x,y,spd=.16){const a=CUT.acts.doc9;a.k=d9K();a.anim='run';a.t0=performance.now();await cutWalk('doc9',x,y,{spd,direct:true});d9P('idle')}
+async function d9W(x,y,spd=.16,path){const a=CUT.acts.doc9;a.k=d9K();a.anim='run';a.t0=performance.now();await cutWalk('doc9',x,y,{spd,direct:!path});d9P('idle')}
 const d9Look=tx=>{const a=CUT.acts.doc9;if(a)d9P('stand',{flip:tx>a.x?1:0})};
 const sq9St=st=>sqSet('SQ_009',{st});
 const hero9=()=>{const m=heroM()||epMe();return m&&m.name||'주인공'},josaW=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'과':'와'};
@@ -38,13 +39,13 @@ async function sq9a(){const Q=sq9();if(!Q||Q.st!=='AVAILABLE')return;sq9St('STAR
  await epSay(M4('저도 마스터님이 해주신 거예요.'),DO8('그럼 마스터한테 가면 됨?',6),M4('해주실지는 모르겠는데… 한번 물어볼까요?'));d9P('idle');cutEmo('doc9','ex',1000);await wait(300);
  await epSay(DO8('님도 같이 가주셈.',0),M4('혼자 가면 되잖아요.'),DO8('님이 말하면 더 잘해줄 것 같음.',5));cutEmo('me','sigh',1300);await wait(600);await epSay(M4('…알겠어요. 같이 가요.'));
  {const a=CUT.acts.doc9;a.hop=1;a.wand=1}cutEmo('doc9','e:heart',1600);try{SFX.play('buff')}catch(e){}await epSay(DO8('ㄱㄱ!!!',0));CUT.acts.doc9.hop=0;
- sq9St('VISIT_MASTER');sq9Zoom(0);await wait(500);delete CUT.acts.doc9;cutEnd();sq9Follow();await sqCard('퀘스트 갱신','의사맨과 함께 마스터를 찾아가기','✔ 의사맨의 부탁 듣기');sq9Obj()}
+ sq9St('VISIT_MASTER');sq9Zoom(0);await wait(500);const p9=CUT.acts.doc9;cutEnd();sq9Follow(p9.x,p9.y);await sqCard('퀘스트 갱신','의사맨과 함께 마스터를 찾아가기','✔ 의사맨의 부탁 듣기');sq9Obj()}
 
 /* ---------- 마스터실 무대 ---------- */
-async function sq9Set(walk){const f=CUT.acts.doc9,fx=f&&f.pan==='ghq3'?[f.x,f.y]:null;sqfOff();e4Cut();SQ9ON=1;T2.goal=null;
+async function sq9Set(walk){const f=CUT.acts.doc9,fx=f&&f.pan==='ghq3'&&!f._in?[f.x,f.y]:walk&&T2.pan==='ghq3'?[T2.x,T2.y]:null;sqfOff();e4Cut();SQ9ON=1;T2.goal=null;
  if(T2.pan!=='ghq3'){await cutGo('ghq3',.545,.475,0);walk=0}const N=T2P.ghq3.npc;cutAct('dy9',uqActor('doya'),N.x,N.y,'idle',{ms:240,free:1});
  cutAct('doc9',docUp()?'doc4':'mf_doc8',fx&&walk?fx[0]:.455,fx&&walk?fx[1]:.475,'idle',{free:1,wand:1,ms:500});
- if(walk){await Promise.all([cutWalk('me',.545,.475,{spd:.2}),(async()=>{await wait(150);await d9W(.455,.475,.2)})()])}T2.x=.545;T2.y=.475;cutFace('me',0);d9P('back');T2.camX=.5;T2.camY=.40}
+ if(walk){await Promise.all([cutWalk('me',.545,.475,{spd:.2}),(async()=>{if(CUT.acts.doc9)CUT.acts.doc9.vis=Math.hypot((fx[0]-T2.x)*1.33,fx[1]-T2.y)>.03?1:0;await wait(330);CUT.acts.doc9.vis=1;await d9W(.455,.475,.2,1)})()])}T2.x=.545;T2.y=.475;cutFace('me',0);d9P('back');T2.camX=.5;T2.camY=.40}
 /* ---------- SCENE 04~05 : 모범납세대머리 → 조건 ---------- */
 async function sq9b(){sq9St('MASTER_CONDITION');sqObjOf('SQ_009',null,null);await sq9Set(1);await wait(300);
  await epSay(DY('무슨 일이야?'));await d9W(.478,.435,.07);d9P('plead',{ms:420});await epSay(DO8('님앙.. 저도 강해지고싶음..',9));cutEmo('dy9','e:q',1500);await wait(500);await epSay(DY('?'));
@@ -71,7 +72,7 @@ async function sq9c(){sqSet('SQ_009',{st:'RETURN_MASTER'});sqObjOf('SQ_009',null
  cutEmo('dy9','ex',1200);await epSay(DY('그걸 진짜 했어?'),DY('농담이었는데….'));sqBgm('');d9P('shock');await wait(1700);sq9Say('doc9','?????',2200);cutEmo('doc9','e:q',1800);cutEmo('me','e:q',1500);await epSay(DO8('?????',6));await epSay(M4('…….'),I4('다섯 번이나 탈모의원 원장을 죽이고 왔는데.'));
  await wait(500);{const a=CUT.acts.dy9,y0=a.y;await cutTween(600,e=>{a.y=y0+.02*e})}await epSay(DY('약속은 약속이니까.'));await sq9Magic()}
 async function sq9Magic(){sq9St('POWERUP_MAGIC');const a=CUT.acts.doc9;d9P('idle');sqBgm('boss');cutAnim('dy9','point',{once:true,ms:220});try{SFX.play('buff')}catch(e){}await cutWalk('me',.60,.50,{spd:.12});cutFace('me',3);
- {const x0=a.x,y0=a.y;await cutTween(400,e=>{a.x=x0+(.49-x0)*e;a.y=y0+(.46-y0)*e})}await cutCam(.49,.42,400);
+ await d9W(.49,.46,.12);await cutCam(.49,.42,400);
  CUT.fx=[{x:a.x,y:a.y,t0:performance.now()}];for(const [w,d] of [[4.4,6500],[2.9,6500]])mfx('circ',a.x,a.y,{under:1,w,ay:.74,dur:d,ms:110});try{SFX.play('portal')}catch(e){}await wait(1100);a.wand=2;d9P('shine',{ms:200});try{SFX.play('fire')}catch(e){}
  for(let i=0;i<5;i++)mfx('spark',a.x+(i%2?.02:-.02),a.y,{up:.3+i*.2,w:2,ay:.5,ms:110,t0:performance.now()+i*260/(EP0.sp||1)});cutShake(900);a.shake=.5;await wait(1300);mfx('start',a.x,a.y,{up:.5,w:2.4,ay:.6,ms:170});try{SFX.play('genesis')}catch(e){}await wait(700);sqFlash(900,'#fff8dc');
  /* 실제 승급 → 저장 → 연출 */
@@ -87,7 +88,7 @@ async function sq9Fin(){await cutFade(1,900);const Q=sq9();sq9Up();Object.assign
  await sqDone('09','저도 강해지고싶음.',`<span>완료 보상</span><p><img src="${UQ4.doctor.face}" alt="">의사맨 4성</p><p>⭐ 영구 승급</p>`,'님아 저 강함!');toast('자동 저장 완료 ✔');try{epHudUpd();render()}catch(e){}await cutFade(0,600)}
 
 /* ---------- 배치 · 발동 · 이어하기 ---------- */
-function sq9Follow(){sqfOn([['doc9',d9K()]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}
+function sq9Follow(x,y){sqfOn([['doc9',d9K(),x,y]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}
 /* 지금 의사맨을 이 퀘스트가 데리고 있는지 (수용소의 평소 의사맨은 잠시 숨김) */
 function sq9Has(){const Q=S&&S.sq&&S.sq.SQ_009;return !!Q&&!mainOn()&&!SQC.on&&!SQF.ids.includes('docF')&&(['AVAILABLE','STARTED','POWERUP_REQUEST','MASTER_CONDITION'].includes(Q.st)||D9GO.includes(Q.st))}
 {const _h=t2H;t2H=P=>{const L=_h(P),a=CUT.acts.doc9N;return a&&!CUT.on&&P===T2P.camp&&T2.pan==='camp'?[{id:'sq9doc',n:'의사맨 · 대화',r:[a.x-.035,a.y-.13,a.x+.035,a.y+.01],door:[a.x+.05,a.y+.01]}].concat(L):L}}

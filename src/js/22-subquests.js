@@ -398,15 +398,24 @@ const SRK=(t,i=0)=>({n:'신입사원 대머리',f:['assets/sq/rookie_fc.png?v=3'
 {const _x=cutDrawX;cutDrawX=(x,a,E,im,fi,k,px,py,sz,chH,now)=>{_x(x,a,E,im,fi,k,px,py,sz,chH,now);if(!a.mark)return;const b=Math.abs(Math.sin(now/300))*chH*.08,cx=px,cy=py-chH*1.3-b,r=chH*.17;x.save();x.fillStyle='#ffd84a';x.strokeStyle='#6a3a00';x.lineWidth=Math.max(2,chH*.03);x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.stroke();x.fillStyle='#6a3a00';x.font=`900 ${Math.round(r*1.5)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('!',cx,cy+r*.05);x.restore()}}
 /* ---- 임시 동행 (여러 명 · 맵 전환에도 유지) ---- */
 const SQF={ids:[],trail:[]};
-function sqfOn(list){SQF.trail=[];SQF.ids=list.map(([id])=>id);for(const [id,k] of list){const q=cutSnap(T2P[T2.pan],T2.x-.04,T2.y+.01);if(!CUT.acts[id]||CUT.acts[id].pan!==T2.pan)cutAct(id,k,q[0],q[1],'idle');CUT.acts[id].pan=T2.pan}}
+/* list: [이름, 그림, x, y] — x,y 를 주면(장면이 끝난 자리) 거기서부터 걸어서 따라와요 */
+function sqfOn(list){SQF.trail=[];SQF.ids=list.map(([id])=>id);for(const [id,k,x,y] of list){let a=CUT.acts[id];if(x!=null){a=cutAct(id,k,x,y,'idle');delete a._in}else if(!a||a.pan!==T2.pan){a=cutAct(id,k,T2.x,T2.y,'idle');sqfIn(a)}a.pan=T2.pan}}
 function sqfOff(){for(const id of SQF.ids)delete CUT.acts[id];SQF.ids=[]}
+/* 장소가 바뀌면 주인공 옆에 갑자기 나타나지 않고, 주인공이 들어온 자리에서 걸어 나와요 (가만히 서 있으면 잠시 뒤 옆에 스르르) */
+function sqfIn(a){a.x=T2.x;a.y=T2.y;a.pan=T2.pan;a.vis=0;a.alpha=0;a._in={x:T2.x,y:T2.y,at:performance.now()}}
+/* 이동 방향에 맞는 걷기: 좌우는 옆모습(가는 쪽을 봄), 위는 뒷모습, 아래는 앞모습. 대각선에서 왔다 갔다 하지 않게 지금 방향을 조금 더 유지 */
+function sqfFace(a,dx,dy,now){const E=EPA[a.k],ax=Math.abs(dx),ay=Math.abs(dy),side=ax>ay*(a._ax==='y'?1.35:.75)||!E.F.bw;a._ax=side?'x':'y';let an='run';
+ if(BALDK[a.k]||!String(a.k).startsWith('mf_')){if(!side)an=dy>0?'fw':'bw'}
+ if(side){if(ax>1e-4)a.flip=(dx>0)!==!!(E.runR&&!BALDK[a.k])?1:0}else if(an==='bw'||String(E.F.fw)!==String(E.F.run))a.flip=0;else{const lx=T2.x-a.x;if(Math.abs(lx)>.006)a.flip=(lx>0)!==!!E.runR?1:0} /* 앞걷기 그림이 따로 없으면 주인공 쪽을 봄 */
+ if(a.anim!==an){a.anim=an;a.t0=now}a.ms=an==='run'?95:105}
 function sqfTick(dt){if(!SQF.ids.length||CUT.on||SCREEN!=='village')return;const L=SQF.trail,l=L[L.length-1];if(!l||l[2]!==T2.pan||Math.hypot((l[0]-T2.x)*1.33,l[1]-T2.y)>.004)L.push([T2.x,T2.y,T2.pan]);if(L.length>300)L.shift();
  const now=performance.now();let gap=.065;for(const id of SQF.ids){const a=CUT.acts[id];if(!a)continue;
-  if(a.pan!==T2.pan){const q=cutSnap(T2P[T2.pan],T2.x-.04,T2.y+.01);a.x=q[0];a.y=q[1];a.pan=T2.pan;SQF.trail=[[T2.x,T2.y,T2.pan]];continue}
+  if(a.pan!==T2.pan){sqfIn(a);SQF.trail=[[T2.x,T2.y,T2.pan]];continue}
+  if(a._in){const q=a._in;if(Math.hypot((q.x-T2.x)*1.33,q.y-T2.y)>=gap*.8){delete a._in;a.vis=1;a._fd=now}else if(now-q.at>900&&!T2.mv){const p=cutSnap(T2P[T2.pan],T2.x-.045,T2.y+.004);a.x=p[0];a.y=p[1];delete a._in;a.vis=1;a._fd=now}else{gap+=.055;continue}}
+  if(a._fd){const k=(now-a._fd)/280;if(k>=1){delete a._fd;delete a.alpha}else a.alpha=Math.max(0,k)}
   let acc=0,tgt=null,prev=[T2.x,T2.y];for(let i=L.length-1;i>=0;i--){if(L[i][2]!==T2.pan)break;const sd=Math.hypot((L[i][0]-prev[0])*1.33,L[i][1]-prev[1]);if(acc+sd>=gap){const k=sd?(gap-acc)/sd:0;tgt=[prev[0]+(L[i][0]-prev[0])*k,prev[1]+(L[i][1]-prev[1])*k];break}acc+=sd;prev=L[i]}
-  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>.0015){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(BALDK[a.k]){if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.flip=dx>0?1:0}else{a.anim=dy>0?'fw':'bw';a.flip=0}}else if(Math.abs(dx)>.01)a.flip=(dx>0)!==!!EPA[a.k].runR?1:0}}
-  if(!BALDK[a.k]){if(mv||T2.mv){a._still=0;if(a.anim!=='run'){a.anim='run';a.t0=now}a.ms=95}else{a._still=a._still||now;if(a.anim==='run'&&now-a._still>220){a.anim='idle';a.t0=now;a.ms=260}}}
-  else{a.ms=mv?100:140;if(!mv){a._still=a._still||now;if(now-a._still>220&&a.anim!=='idle'){a.anim='idle';a.t0=now}}else a._still=0}
+  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>(a._go?.0015:.008)){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(mv)sqfFace(a,dx,dy,now)}}
+  a._go=mv;if(mv)a._still=0;else{a._still=a._still||now;if(now-a._still>160&&['run','fw','bw'].includes(a.anim)){const up=a.anim==='bw'&&EPA[a.k].F.back;a.anim=up&&!BALDK[a.k]?'back':'idle';a.t0=now;a.ms=260}}
   gap+=.055}}
 {const _t=sqTick;sqTick=dt=>{_t(dt);sqfTick(dt)}}
 /* 대화용 핫스팟 (따라오는 의사맨 · 수용소 의사맨 · 사무실 신입사원) */

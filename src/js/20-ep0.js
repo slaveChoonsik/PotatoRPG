@@ -11,7 +11,7 @@ const EPN={suit:'정장대머리',doc:'의사맨',w:'춘식이워치'};
 const SF=i=>'assets/ep0/suit_f'+i+'.png?v=1',DOCF='assets/u/doctor_face.png?v=501';
 const epMe=()=>S.roster.find(z=>z.id===S.party[0])||S.roster[0];
 const epMeN=()=>{if(S.nick)return S.nick;const m=epMe();return m?m.name:'나'};
-const epMeF=()=>{const m=epMe();return m&&m.uq?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:''};
+const epMeF=()=>{const m=epMe();const u=m&&m.uq&&uqOf(m);return u?u.face||`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:''};
 const ME=t=>({n:epMeN(),f:epMeF(),t});
 const IN=t=>({n:epMeN(),f:epMeF(),t,k:'in'});
 const SU=(t,i=0)=>({n:'정장대머리',f:SF(i),t});

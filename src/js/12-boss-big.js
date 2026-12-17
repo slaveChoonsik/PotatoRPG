@@ -214,7 +214,7 @@ function move(dx,dy){
   if((D.ev||[]).some(e=>e.x===nx&&e.y===ny))setTimeout(()=>dEventAt(nx,ny),180);
   /* 포탈: 마법진 아무 곳이나 밟으면 바로 다음 층으로 이동 (수호자가 살아 있으면 안내는 한 번만) */
   if(!onPortal(nx,ny))D.pzHold=0;else if(!D.pzHold||nx===D.sx&&ny===D.sy){if(D.bossFloor&&!D.bossDead){if(D.pzHold!==2)dlog('수호자가 아직 버티고 있어요!','bad');D.pzHold=2;return}
-   D.pzHold=1;setTimeout(pathChoice,160);return false}else if(D.pzHold===2&&D.bossDead){D.pzHold=1;setTimeout(pathChoice,160);return false}
+   D.pzHold=1;pathSoon();return false}else if(D.pzHold===2&&D.bossDead){D.pzHold=1;pathSoon();return false}
  });
 }
 function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D.lead,D.lead.face);dlog('앞에 적이 없어요 (턴 소비 없음)','bad');hud();draw();return}pAct(()=>basicHit(D.lead,t))}

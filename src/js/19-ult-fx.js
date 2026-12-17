@@ -172,11 +172,15 @@ const PATHS={
  altar:{n:'피의 제단',ic:'🩸',d:'파티 체력 20%를 바치고 이번 탐험 동안 공격력 +15% (중복 가능)',altar:1}};
 function pathMod(){return D&&D.pmod?PATHS[D.pmod]:null}
 function mergeMod(m){const p=pathMod();if(!p)return m;const o={...m};for(const k of ['gold','xp','fatk','fhp','key','elite'])if(p[k])o[k]=(m[k]||1)*p[k];for(const k of ['chest','ev','grp'])if(p[k])o[k]=(m[k]||0)+p[k];if(p.vis)o.vis=Math.min(m.vis||42,p.vis);return o}
-function pathChoice(){if(!D||SCREEN!=='dungeon')return;return ACT.path('normal');const boss=(D.floor+1)%5===0;let opts;
+/* 마지막 층: 완주 처리 중에 포탈을 밟아도 없는 층으로 넘어가지 않게 */
+const lastFl=()=>!!D&&(D.mart?D.floor>=MLF():D.novice?D.floor>=3:!!D.raid);
+/* 포탈을 밟은 그 층에서 한 번만: 방향키가 겹쳐 두 번 예약돼도 층을 건너뛰지 않게 */
+function pathSoon(){const W=D,f=D.floor;setTimeout(()=>{if(D===W&&D.floor===f)pathChoice()},160)}
+function pathChoice(){if(!D||SCREEN!=='dungeon'||lastFl())return;return ACT.path('normal');const boss=(D.floor+1)%5===0;let opts;
  if(boss)opts=['normal','spring','altar'];else{const pool=shuffle(['danger','treasure','herb','dark','spring','altar']);opts=['normal',...pool.slice(0,2)]}
  SFX.play('event');tut('path');
  modal(`<div class="mhead"><h2>갈림길 · 지하 ${D.floor+1}층으로</h2></div><p class="dim">${boss?'아래층에서 수호자가 기다리고 있어요. 결전을 준비하세요.':'계단 아래로 길이 갈라져 있어요. 고른 길의 효과는 다음 층에만 적용돼요.'}</p><div class="cards">${opts.map(k=>{const p=PATHS[k];return`<div class="mc"><b>${p.ic} ${p.n}</b><small>${p.d}</small><button class="${k==='normal'?'':'pri'}" data-act="path" data-v="${k}">이 길로</button></div>`}).join('')}</div><div class="row"><button data-act="pathno">아직 내려가지 않기</button></div>`)}
-ACT.path=k=>{if(!D||!PATHS[k])return;closeModal();const p=PATHS[k];
+ACT.path=k=>{if(!D||!PATHS[k]||lastFl())return;closeModal();const p=PATHS[k];
  if(p.heal)for(const a of D.party)if(a.hp>0)a.hp=Math.min(a.maxhp,a.hp+Math.round(a.maxhp*p.heal));
  if(p.altar){for(const a of D.party)if(a.hp>0){a.hp=Math.max(1,a.hp-Math.round(a.maxhp*.2));a.atk=Math.round(a.atk*1.15)}D.altar=(D.altar||0)+1}
  dSync();D.pmod=k;D.floor++;D.tq=null;SFX.play('stairs');D.party.forEach(u=>u.cd={});genFloor();

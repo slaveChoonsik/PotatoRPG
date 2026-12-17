@@ -126,7 +126,7 @@ const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(esc
 /* 하루 진행 */
 function afterRun(alive){const gb=guestLeave();partyM().filter(m=>m.id!==gb).forEach(m=>{m.ran=1;if(!(m.ps==='cheer'&&Math.random()<.5))m.fat=(m.fat||0)+1;if(alive&&m.hp>0&&m.hp<stats(m).hp*.35)m.inj=Math.max(m.inj||0,1)})}
 function endDay(mode){
- const log=[];const need=Math.ceil(S.roster.length/2);let fed=false;{let a=need;const p=Math.min(S.food.p,a);S.food.p-=p;a-=p;const sw=Math.min(S.food.s,a);S.food.s-=sw;a-=sw;fed=a===0;log.push(fed?`용병단이 식량 ${need}개(감자·고구마)를 먹고 배불리 쉬었어요 (회복 +10%)`:need-a?`식량이 모자라 ${need-a}/${need}개만 먹었어요. 회복 보너스는 없지만 다른 불이익은 없어요`:`식량이 없어 저녁을 걸렀어요. 회복 보너스는 없지만 다른 불이익은 없어요 (농장에서 감자·고구마를 거두세요)`)}
+ const log=[];const fed=true; /* 밤마다 감자·고구마를 자동으로 먹던 것은 삭제(사용자 요청). 그때 받던 회복 +10%는 그대로 */
  const innB=1+.05*(fl('inn')-1)+(fed?.1:0);let rec=0;
  S.roster.forEach(m=>{const mx=stats(m).hp;
   if(m.hp>0&&m.hp<mx&&mode!=='rest'){const k=.25*innB*(m.ps==='kind'?1.1:1)*(m.ps==='lazy'?1.2:1);m.hp=Math.min(mx,m.hp+Math.round(mx*k));rec++}
