@@ -691,7 +691,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #taxov .txv{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff4d8;font-weight:900;font-size:1.9cqw;text-shadow:0 .15cqw 0 #3a1030;line-height:1.1}
 #taxov .txv small{font-size:.95cqw;color:#f0d0e8;font-weight:700}
 #taxov .txms{position:absolute;color:#6a2a5a;font-weight:900;font-size:1.5cqw;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
-#taxov .txms small{font-size:.95cqw;color:#8a5a6a;font-weight:700}
+#taxov .txms small{font-size:.95cqw;word-break:keep-all;line-height:1.25;color:#8a5a6a;font-weight:700}
 #taxov .txbar{position:absolute;border-radius:99px;background:#4a1a4a;overflow:hidden;box-shadow:inset 0 .2cqw .4cqw #0008}
 #taxov .txbar i{display:block;height:100%;background:linear-gradient(180deg,#e8a0ff,#a050d8);border-radius:99px;box-shadow:0 0 .8cqw #d890ff}
 #taxov .txnd{position:absolute;display:flex;flex-direction:column;justify-content:center;color:#6a2a5a;line-height:1.15}
@@ -2739,7 +2739,7 @@ const P={
   const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7),price=taxOf(wk),paid=S.taxWeek===wk,sp=S.spirits||0,top=Math.max(...S.roster.map(m=>m.lv));
   modal(`<div class="mhead"><h2>길드 본부</h2><div class="row"><button class="pri" data-act="open" data-v="build">건설 · 시설</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="close">닫기</button></div></div>
   <div class="mc"><div class="hd"><img src="assets/g/doya_face.png" alt="" style="object-fit:cover;border-radius:8px"><div><b>길드마스터 도야 <span class="tag">화염술사</span></b><br><small>${doyaAway()?'책상 위에 「메타몽 팝업 갔어요」라고 적힌 쪽지가 놓여 있다.':doyaOut()?'“(왕좌 위에 쪽지가 놓여 있다) 출전 중이다. 세금은 세금함에 넣어 두도록.”':paid?'“이번 주 세금은 확인했다. 몽들도… 뭐, 기뻐하는 것 같군. 다음 주도 기한 엄수다.”':'“이번 주 세금 납부일이다. 납부하면 몽을 한 마리 본부에 들이도록 하지. …약속은 지킨다.”'}</small></div></div></div>
-  ${S.mtax&&S.mtax.on?`<div class="mc"><b>메타몽값 납부</b><small>${mtaxDue()?'오늘은 납부일이에요!':`다음 납부일 ${S.mtax.next}일차 (D-${S.mtax.next-S.day})`} · 납부 ${S.mtax.cnt}회 · 마을의 메타몽 ${S.mongs||0}마리</small><button class="pri" data-act="mtax">메타몽값 납부 열기</button></div>`:`<div class="mc"><b>${wk}주차 세금 · ${price}골드</b><small>세금을 내면 몽이 한 마리 본부에 들어와요. 다음 주까지 ${left}일 남았어요. 주마다 세금이 올라요.</small>
+  ${S.mtax&&S.mtax.on?`<div class="mc"><b>세금 납부</b><small>${mtaxDue()?'오늘은 납부일이에요!':`다음 납부일 ${S.mtax.next}일차 (D-${S.mtax.next-S.day})`} · 납부 ${S.mtax.cnt}회 · 마을의 메타몽 ${S.mongs||0}마리</small><button class="pri" data-act="mtax">세금 납부 열기</button></div>`:`<div class="mc"><b>${wk}주차 세금 · ${price}골드</b><small>세금을 내면 몽이 한 마리 본부에 들어와요. 다음 주까지 ${left}일 남았어요. 주마다 세금이 올라요.</small>
   <button class="pri" data-act="tax" ${paid||S.gold<price?'disabled':''}>${paid?'이번 주 납부 완료':S.gold<price?`골드가 부족해요 (${S.gold}/${price})`:'세금 내고 몽 받기'}</button></div>`}
   <div class="mc"><div class="hd"><img class="px" src="${icon('spirit')}" alt=""><div><b>본부에 사는 몽 ${S.mongs||0}마리 · 남은 흉내 ${sp}번</b><br><small>몽의 흉내: 용병 1명을 길드에서 레벨이 가장 높은 용병(Lv.${top})과 같은 레벨로 만들어요. 세금을 걷을 때마다 몽이 한 마리씩 본부에 들어와요.</small></div></div>
   <div class="row">${S.roster.map(m=>`<button data-act="mimic" data-v="${m.id}" ${sp<1||m.lv>=top?'disabled':''}>${esc(m.name)} Lv.${m.lv} → ${top}</button>`).join('')}</div></div>`);
@@ -4125,7 +4125,7 @@ function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
  <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
- <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`메타몽값 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
+ <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`세금 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
 function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="roster">용병단</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
@@ -6143,7 +6143,7 @@ function epWaitFor(fn,iv=250){return new Promise(res=>{const w=setInterval(()=>{
 function campArw(){const F=S.roster.filter(m=>m.fav).slice(0,CAMPSP.length);let i=F.findIndex(m=>m.uq==='kail');if(i<0)i=F.length?0:-1;if(i<0)return [.30,.50];const [x,y]=CAMPSP[i];return [x,y-.065]}
 function epObj(t,arrows){S.ep0=S.ep0||{};S.ep0.obj=t||null;CUT.arrow=arrows||null;S.ep0.arw=arrows||null;epHudUpd()}
 const epCur=()=>S.ep0&&!S.ep0.done?S.ep0:S.ep1&&!S.ep1.done?S.ep1:null;
-const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;if(S.g0&&S.g0.obj&&!S.ep1&&!(typeof sqActObj==='function'&&sqActObj()))return S.g0.obj;{const M=(S.ep4&&!S.ep4.done&&!S.ep4.wait&&S.ep4.obj)||(S.ep3&&!S.ep3.done&&S.ep3.obj)||(S.ep2&&!S.ep2.done&&S.ep2.obj);if(M)return M}const Q=sqActObj();if(Q)return '[서브] '+Q.obj;return typeof mtaxDue==='function'&&mtaxDue()?'메타몽값 납부일! (워치를 눌러 납부)':(typeof ep4Idle==='function'&&ep4Idle())||''};
+const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;if(S.g0&&S.g0.obj&&!S.ep1&&!(typeof sqActObj==='function'&&sqActObj()))return S.g0.obj;{const M=(S.ep4&&!S.ep4.done&&!S.ep4.wait&&S.ep4.obj)||(S.ep3&&!S.ep3.done&&S.ep3.obj)||(S.ep2&&!S.ep2.done&&S.ep2.obj);if(M)return M}const Q=sqActObj();if(Q)return '[서브] '+Q.obj;return typeof mtaxDue==='function'&&mtaxDue()?'세금 납부일! (워치를 눌러 납부)':(typeof ep4Idle==='function'&&ep4Idle())||''};
 function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=2" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
 function epHudUpd(){const b=$('.ep0w .ep0o'),o=epObjT();if(b){b.hidden=!o;b.textContent=o;b.parentNode.classList.toggle('due',typeof mtaxDue==='function'&&mtaxDue())}else if(SCREEN==='village'&&$('#town2')&&S.ep0&&(S.ep0.watch||S.ep0.done)){const sec=$('.townw');if(sec&&!$('.ep0w'))sec.insertAdjacentHTML('beforeend',epHud())}}
 (()=>{for(let i=0;i<=11;i++){const im=new Image();im.src='assets/ep0/watch_e'+i+'.png?v=1'}})();
@@ -6381,11 +6381,11 @@ async function ep1s05(){window.__bgmForce='ep0silly';
  await epSay(WA('님앙 세금은 성실하게 납부하셈..',5),WA('부탁임..',8),IN('…넌 대체 무슨 일을 겪은 거냐.'));
  ep1Save('06');return ep1s06()}
 async function ep1s06(){
- await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('메타몽값.'),ME('…네?'),DY('메타몽 사야 된다고.'));
+ await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('세금.'),ME('…네?'),DY('메타몽 사야 된다고.'));
  window.__bgmForce=null;await wait(1300);window.__bgmForce='ep0silly';
  await epSay(IN('내가 지금 메타몽을 사주려고 취업한 건가?'),DY('나머지 설명은 춘식이워치한테 들어.'));
- mtaxUnlock();await epUnlock('메타몽값 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
- await epW('님앙!! 새로운 기능 생김!!','메타몽값 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
+ mtaxUnlock();await epUnlock('세금 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
+ await epW('님앙!! 새로운 기능 생김!!','세금 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
  await epSay(IN('좋은 건 사장님뿐인 것 같은데.'));
  if(!S.ep1.ttut){await mtaxTutorial();S.ep1.ttut=1}
  ep1Save('07');return ep1s07()}
@@ -6527,10 +6527,10 @@ setInterval(ep1Poll,500);
 /* 도야에게 말 걸기 */
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()){
   if(S.ep1&&S.ep1.st==='14'&&S.ep1.mochi){ep1Run(ep1s15);return true}
-  if(S.mtax&&S.mtax.on){dlgShow([DY(mtaxDue()?pick(['메타몽값 낼 때 됐지?','왔어? 이번 주 메타몽값.']):pick(['왔어?','메타몽은 언제 봐도 귀엽지.','납부일 아니면 그냥 쉬어도 돼.']))]).then(()=>openTax());return true}}
+  if(S.mtax&&S.mtax.on){dlgShow([DY(mtaxDue()?pick(['세금 낼 때 됐지?','왔어? 이번 주 세금.']):pick(['왔어?','메타몽은 언제 봐도 귀엽지.','납부일 아니면 그냥 쉬어도 돼.']))]).then(()=>openTax());return true}}
  return _i(o)}}
 
-/* ===================== 메타몽값 납부 ===================== */
+/* ===================== 세금 납부 ===================== */
 const MTAX_T=[ // 납부 구간: 금액 · 보상
  {g:100,r:{}},{g:300,r:{heal:1}},{g:600,r:{mimic:1}},{g:1000,r:{mimic:1,heal:2,fame:10}},{g:2000,r:{mimic:2,heal:3,fame:20,key:1}},{g:5000,r:{mimic:3,heal:5,fame:40,key:2}}];
 const MTAX_MS=n=>n<4?[1000,3000,6000,10000][n]:10000+(n-3)*5000; // 누적 납부 보상 구간
@@ -6584,29 +6584,31 @@ function mmBubble(x,r){const now=performance.now(),P=T2P[T2.pan],sz=r.h*(P.cs||.
  x.save();x.globalAlpha=al;x.font=`900 ${fs}px GameKR,"Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+fs*1.1,hh=fs*1.75;x.fillStyle='#fffafd';x.strokeStyle='#8a4ab0';x.lineWidth=Math.max(2,fs*.12);x.beginPath();x.roundRect(px-w/2,py-hh/2,w,hh,hh*.45);x.fill();x.stroke();x.beginPath();x.moveTo(px-fs*.32,py+hh/2-x.lineWidth*.4);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2-x.lineWidth*.4);x.fill();x.beginPath();x.moveTo(px-fs*.32,py+hh/2);x.lineTo(px,py+hh/2+fs*.5);x.lineTo(px+fs*.32,py+hh/2);x.stroke();x.fillStyle='#7a2a9a';x.fillText(t,px,py+fs*.05);x.restore()})}
 /* 납부 알림 */
 function mtaxPoll(){const M=S.mtax;if(!M||!M.on||!mtaxDue()||M.ntf===M.next)return;if(SCREEN!=='village'||CUT.on||EP1.busy||modalOpen())return;M.ntf=M.next;save();epHudUpd();
- EP1.busy=1;epW('님앙!! 메타몽값 낼 시간임!!','마스터님이 세금 요청함!','얼마 낼지 정하셈!').then(()=>{EP1.busy=0;openTax()})}
+ EP1.busy=1;epW('님앙!! 세금 낼 시간임!!','마스터님이 세금 요청함!','얼마 낼지 정하셈!').then(()=>{EP1.busy=0;openTax()})}
 /* 납부 UI (assets/ui/tax.webp 1536x1024) */
 const TXS={sel:2};
 const TXROW=[298,371,443,517,593,670],TXRH=[62,62,64,68,64,75];
+/* 칸보다 긴 글자는 잘리거나 옆 그림을 덮지 않게 줄여요 */
+function txFit(st){requestAnimationFrame(()=>st.querySelectorAll('.txms,.txnd,.txv').forEach(b=>{const E=[...b.querySelectorAll('b,small')].concat(b.firstChild&&b.firstChild.nodeType===3?[b]:[]);for(let i=0;i<12&&(b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1);i++)E.forEach(e=>e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.93/st.clientWidth*100+'cqw')}))}
 function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 않았어요');mmSync();closeModal();const W=1536,H=1024,st=uiOv('taxov','assets/ui/tax.webp?v=2',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),M=S.mtax,due=mtaxDue(),T=MTAX_T[TXS.sel];
  const ms=MTAX_MS(M.ms),prevMs=M.ms?MTAX_MS(M.ms-1):0,pr=Math.max(0,Math.min(1,(M.total-prevMs)/(ms-prevMs))),left=Math.max(0,M.next-S.day);
  let h=`<button class="txx" style="${X(1398,88,92,92)}" data-tx="close" aria-label="닫기"></button>`;
  h+=`<div class="txgold" style="${X(500,749,420,28)}">보유 골드 <b>${S.gold.toLocaleString()}</b></div>`;
  MTAX_T.forEach((t,i)=>{const on=i===TXS.sel,poor=S.gold<t.g,rw=mtRw(t.r);h+=`<button class="txrow ${on?'on':''} ${poor?'poor':''}" style="${X(494,TXROW[i]+2,428,TXRH[i]-4)}" data-tx="sel" data-v="${i}"><i class="ck"></i><b>${t.g.toLocaleString()} 골드</b><small>메타몽 +1${mtRwS(t.r).map(x=>' · '+x).join('')}</small></button>`});
  h+=`<div class="txv" style="${X(1275,304,160,48)}">${M.cnt}회<small>누적 ${M.total.toLocaleString()}G</small></div><div class="txv" style="${X(1275,376,160,48)}">${S.mongs||0}마리</div>`;
- h+=`<div class="txms" style="${X(1052,562,250,50)}">${Math.max(0,ms-M.total).toLocaleString()} 골드 더<small>누적 ${ms.toLocaleString()}G 달성 시 보상 상자</small></div>`;
+ h+=`<div class="txms" style="${X(1052,556,196,62)}">${Math.max(0,ms-M.total).toLocaleString()} 골드 더<small>누적 ${ms.toLocaleString()}G 달성 시 보상 상자</small></div>`;
  h+=`<div class="txbar" style="${X(1004,622,428,30)}"><i style="width:${pr*100}%"></i></div>`;
- h+=`<div class="txnd" style="${X(1138,768,180,60)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차${M.last?` · 지난 납부 ${M.last}일차`:''}</small></div>`;
+ h+=`<div class="txnd" style="${X(1138,760,142,76)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차</small>${M.last?`<small>지난 납부 ${M.last}일차</small>`:''}</div>`;
  const can=due&&S.gold>=T.g&&!o.tut;
  h+=`<button class="txpay ${can?'':'off'}" style="${X(500,800,425,104)}" data-tx="pay">${o.tut?'':`<small>${due?(S.gold<T.g?'골드가 부족해요':`${T.g.toLocaleString()}골드 납부`):`다음 납부일 ${M.next}일차 (D-${left})`}</small>`}</button>`;
-  st.innerHTML=h;st.parentNode.classList.toggle('tut',!!o.tut);
+  st.innerHTML=h;txFit(st);st.parentNode.classList.toggle('tut',!!o.tut);
  st.onclick=e=>{const b=e.target.closest('[data-tx]');if(!b||o.tut&&b.dataset.tx!=='x')return;const k=b.dataset.tx;
   if(k==='close'){st.parentNode.remove();return}
   if(k==='sel'){TXS.sel=+b.dataset.v;try{SFX.play('ui')}catch(_){}return openTax(o)}
   if(k==='pay'){if(!mtaxDue())return toast(`다음 납부일은 ${S.mtax.next}일차예요 (D-${S.mtax.next-S.day})`);const T=MTAX_T[TXS.sel];if(S.gold<T.g)return toast('골드가 부족해요');
    mtaxConfirm(T).then(okk=>{if(!okk)return;const got=mtaxPay(TXS.sel);if(!got)return toast('납부할 수 없어요');try{SFX.play('coin');setTimeout(()=>SFX.play('fanfare'),300)}catch(_){}try{rTop()}catch(_){}openTax(o);
-    EP1.busy=1;epW('님앙!! 메타몽값 납부 완료임!!','마스터님 좋아하심!!','마을에 메타몽 한 마리 추가됨!!').then(()=>{EP1.busy=0;if(got.length)toast('납부 보상: '+got.join(' · '))})})}}}
-function mtaxConfirm(T){return new Promise(res=>{const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>메타몽값 납부</b><p><em>${T.g.toLocaleString()}골드</em>를 납부할까요?<br><small>보유 ${S.gold.toLocaleString()} → ${(S.gold-T.g).toLocaleString()}골드</small></p><p class="rw">받는 보상: 메타몽 +1${mtRw(T.r).map(s=>' · '+s).join('')}</p><div class="row"><button data-c="0">취소</button><button class="pri" data-c="1">납부하기</button></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();res(!!(b&&b.dataset.c==='1'))}})}
+    EP1.busy=1;epW('님앙!! 세금 납부 완료임!!','마스터님 좋아하심!!','마을에 메타몽 한 마리 추가됨!!').then(()=>{EP1.busy=0;if(got.length)toast('납부 보상: '+got.join(' · '))})})}}}
+function mtaxConfirm(T){return new Promise(res=>{const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>세금 납부</b><p><em>${T.g.toLocaleString()}골드</em>를 납부할까요?<br><small>보유 ${S.gold.toLocaleString()} → ${(S.gold-T.g).toLocaleString()}골드</small></p><p class="rw">받는 보상: 메타몽 +1${mtRw(T.r).map(s=>' · '+s).join('')}</p><div class="row"><button data-c="0">취소</button><button class="pri" data-c="1">납부하기</button></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();res(!!(b&&b.dataset.c==='1'))}})}
 async function mtaxTutorial(){openTax({tut:1});const ov=$('#taxov');if(!ov)return;EP0.dlgSide=1;const st=ov.querySelector('.uist'),W=1536,H=1024;
  const hl=(x,y,w,h)=>{let d=st.querySelector('.txhl');if(!d){d=document.createElement('div');d.className='txhl';st.appendChild(d)}d.setAttribute('style',PX(x,y,w,h,W,H))};
  hl(490,240,436,512);await epW('님앙 여기서 낼 금액 고르면 됨!','누르면 선택됨 ㅎㅎ');
@@ -6728,7 +6730,7 @@ queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.')
  ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();if(v)toast(`${PETS[v]}와(과) 함께 다녀요!`);ACT.pets()}});
 /* 춘식이워치 메뉴 */
 function wmenuOpen(){EP0.ev['w:menu']=1;let d=$('#wmenu');if(d){d.remove();return}d=document.createElement('div');d.id='wmenu';
- d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="quest">📜 퀘스트</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 메타몽값${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
+ d.innerHTML=`<div class="wm"><b class="t">춘식이워치</b><button data-w="quest">📜 퀘스트</button><button data-w="bag">🎒 가방</button>${petOk()?`<button data-w="pets">🐾 펫${S.petNew?'<i>NEW</i>':''}</button>`:''}${S.mtax&&S.mtax.on?`<button data-w="tax" class="${mtaxDue()?'due':''}">💰 세금${mtaxDue()?'<i>!</i>':''}</button>`:''}<button data-w="x" class="x">닫기</button></div>`;
  d.onclick=e=>{const b=e.target.closest('[data-w]');if(!b){if(e.target===d)d.remove();return}const w=b.dataset.w;d.remove();try{SFX.play('ui')}catch(_){}
   if(w==='quest')openQlog();else if(w==='bag')openBag();else if(w==='pets')ACT.pets();else if(w==='tax')openTax()};
  document.body.appendChild(d)}
@@ -7622,7 +7624,7 @@ async function ep3Doya(){const E=S.ep3;epClear();cutStart();await dyMeet();
  await epSay(ME('마스터님, 아까 마을에 처음 보는 사람이 찾아왔는데요.'),ME('길드에 전달하라면서 이런 걸 주고 갔습니다.'));
  if(!E.given){S.qitems=S.qitems||{};if(S.qitems.warn>0)S.qitems.warn--;E.given=1;E.st='04';save()}
  sqBgm('cave');await cutCG('assets/ep3/cg_doya_read.jpg?v=1');await wait(1600);try{SFX.play('brk')}catch(e){}await cutCG('assets/ep3/cg_trash.jpg?v=1',{ms:400});sqBgm('');await wait(700);
- await epSay(ME('……?'),DY('춘식이가 세금만 잘 내면 됐지'),ME('아니, 저희 길드가 유죄라는데요?'),ME('신에게 버림받은 종족을 보호하고 있다잖아요.'),IN('저 사람한테는 신의 경고보다 메타몽값이 중요한 건가?'));
+ await epSay(ME('……?'),DY('춘식이가 세금만 잘 내면 됐지'),ME('아니, 저희 길드가 유죄라는데요?'),ME('신에게 버림받은 종족을 보호하고 있다잖아요.'),IN('저 사람한테는 신의 경고보다 세금이 중요한 건가?'));
  await epW('님앙.. 일단 보고는 완료함..');await epSay(IN('이렇게 끝내도 되는 거 맞아?'));await cutCGHide(400);
  E.st='05';E.reported=1;save();sqBgm(undefined);
  await epSay(IN('아무리 생각해도 그냥 넘어갈 일은 아닌 것 같은데.'),IN('길드 전체가 유죄라잖아.'),IN('마스터님은 세금 말고는 관심도 없어 보이고…….'));cutEmo('me','sigh',1400);await epSay(IN('누구하고 좀 의논해 봐야겠다.'));
@@ -7643,7 +7645,7 @@ async function ep3Rookie(){const E=S.ep3;epClear();cutStart();sqBgm('ep0calm');
  /* SCENE 08 : 동화 속 세계 해금 */
  E.bookOpen=1;E.st='08';E.rookTalk=1;await sqCommit(sv=>sv.ep3&&sv.ep3.bookOpen);
  epWatchFx('shake');await sqItemAcq({top:'NEW DUNGEON',title:'신규 지역 발견',img:'assets/book/f1.png?v=1',name:'동화 속 세계',desc:'총 6층 · 지하철 → 던전 선택에서 입장',saved:1});epWatchFx(null);
- await epW('님앙!! 새로운 던전 발견됨!!','동화 속 세계 갈수있음!!','왕관 얻으면 부자되는거임?','님앙 부자되면 메타몽값 많이 내셈 ㅎㅎ');await epSay(IN('얘는 무슨 이야기든 세금으로 끝나는구나.'));
+ await epW('님앙!! 새로운 던전 발견됨!!','동화 속 세계 갈수있음!!','왕관 얻으면 부자되는거임?','님앙 부자되면 세금 많이 내셈 ㅎㅎ');await epSay(IN('얘는 무슨 이야기든 세금으로 끝나는구나.'));
  delete CUT.acts.rk;sqBgm(undefined);cutEnd();E.st='09';ep3Obj('동화 속 세계 방문 및 클리어 (지하철 → 던전 선택)',EP2ARW)}
 /* SCENE 09 : 왕자의 원망 (EP.03 진행 중 최초 1회) */
 {const _c=bookClear;bookClear=u=>{const E=S.ep3;if(!(E&&E.st==='09'&&!E.prince&&D&&D.th==='book'))return _c(u);
@@ -8070,7 +8072,7 @@ setInterval(sq8Poll,300);
    - 창 그림은 친구 창과 같은 assets/ui/friend, 자리는 05-friends.css + 07-questlog.css */
 const QLOG=[
  {id:'ep0',no:'00',t:'신입사원 교육',ic:'assets/ep0/suit_f0.png?v=1',im:'assets/ep0/cg_contract.jpg?v=1',d:'면접을 보러 갔다가 질문 하나 없이 합격했다. 숙소는 「춘식이 수용소」, 복지는 풀리지 않는 춘식이워치. 출근길에 부딪힌 의사맨까지 얼떨결에 동료가 되었다.',r:()=>['의사맨 합류','춘식이워치']},
- {id:'ep1',no:'01',t:'500골드짜리 심부름',ic:'assets/ep1/mochi.png?v=1',im:'assets/ep1/cg_doc_mochi.jpg?v=1',d:'길드마스터 도야가 광진마트에서만 파는 초코크림찹쌀떡을 사 오라고 했다. 마트는 던전이었고, 빈손으로 돌아갈 뻔한 순간 의사맨이 챙겨 둔 찹쌀떡을 내밀었다.',r:()=>['1,000 골드','메타몽값 납부 해금']},
+ {id:'ep1',no:'01',t:'500골드짜리 심부름',ic:'assets/ep1/mochi.png?v=1',im:'assets/ep1/cg_doc_mochi.jpg?v=1',d:'길드마스터 도야가 광진마트에서만 파는 초코크림찹쌀떡을 사 오라고 했다. 마트는 던전이었고, 빈손으로 돌아갈 뻔한 순간 의사맨이 챙겨 둔 찹쌀떡을 내밀었다.',r:()=>['1,000 골드','세금 납부 해금']},
  {id:'ep2',no:'02',t:'동료임.',ic:'assets/u/doctor_face.png?v=501',im:'assets/clinic/cg_flyer.jpg?v=1',d:'성공률 999%라는 탈모 치료 광고지를 주웠다. 의사맨이 실망할까 봐 혼자 먼저 확인하러 간 연세탈모의원은 역시 사기였고, 이 일은 의사맨에게 말하지 않기로 했다.',r:()=>['연세탈모의원 해금']},
  {id:'ep3',no:'03',t:'신에게 버림받은 자들',ic:'assets/mush/face0.png?v=10',im:'assets/ep3/cg_letter.jpg?v=1',d:'머쉬라는 여자가 길드 전체에 유죄를 선고하는 「정상화 경고장」을 건넸다. 300살이 넘은 마법상점 주인에게서, 신에게 버림받은 종족이 바로 대머리들이라는 이야기를 들었다.',r:()=>['동화 속 세계 해금','트럼프카드 궁전 해금']},
  {id:'ep4',no:'04',t:'파워업.',ic:'assets/g/doya_face.png?v=3',im:'assets/ep4/cg_doya_magic.jpg?v=1',d:'지하철로 2시간 30분을 달려 간 트럼프카드 궁전에서 머쉬와 다시 만나 싸웠지만, 쓰러뜨린 것은 분신이었다. 이야기를 들은 도야가 마법으로 힘을 끌어올려 주었다.',r:()=>['주인공 ★4 승급']},
@@ -8200,7 +8202,7 @@ async function sq9Magic(){sq9St('POWERUP_MAGIC');const a=CUT.acts.doc9;d9P('idle
 function sq9Up(){const Q=sq9(),m=docM();if(!Q||Q.up)return m;if(m&&(m.gr||'R')==='R'){const h0=stats(m).hp;m.gup='E';m.gr='E';if(m.hp>0)m.hp=Math.min(stats(m).hp,m.hp+Math.max(0,stats(m).hp-h0))}Q.up=1;Q.st='DOCTOR_UPGRADED';save();return m}
 async function sq9Fx(){const m=docM();await imgReady('assets/u/doctor4_full.png',4000);if(m)await ep4UpFx(m,{top:'CHARACTER POWER UP',t1:'4성 승급 성공!'});sqSet('SQ_009',{upSeen:1,st:'FINAL_DIALOGUE'});try{render()}catch(e){}await wait(60)}
 /* ---------- SCENE 07 : 반짝?번쩍! ---------- */
-async function sq9d(){const a=CUT.acts.doc9;sqBgm('village');cutAnim('dy9','idle',{ms:240});a.x=.49;a.y=.46;T2.x=.585;T2.y=.475;cutFace('me',3);d9P('left',{ms:300});await wait(600);d9P('right',{ms:300});await wait(600);d9P('idle');await wait(400);
+async function sq9d(){const a=CUT.acts.doc9;sqBgm('village');cutAnim('dy9','idle',{ms:240});/* 이어하기일 때만 제자리로 옮기고, 장면이 이어지면 걸어서 */const far=(x,y,X,Y)=>Math.hypot((x-X)*1.33,y-Y)>.12;if(far(a.x,a.y,.49,.46)){a.x=.49;a.y=.46}else if(far(a.x,a.y,.49,.46)===false&&Math.hypot(a.x-.49,a.y-.46)>.005)await d9W(.49,.46,.12);if(far(T2.x,T2.y,.585,.475)){T2.x=.585;T2.y=.475}else await cutWalk('me',.585,.475,{spd:.1});cutFace('me',3);d9P('left',{ms:300});await wait(600);d9P('right',{ms:300});await wait(600);d9P('idle');await wait(400);
  d9P('up',{ms:130});a.hop=1;const iv=setInterval(()=>{try{SFX.play('pop')}catch(e){}},520);const fl=()=>{a.shine=2;mfx('flash',a.x,a.y,{up:.95,w:1.5,ay:.5,ms:85});try{SFX.play('buff')}catch(e){}};setTimeout(fl,500);await epSay(DO('님아 저 강함! 반짝?번쩍!'));fl();sqFlash(350,'rgba(255,244,190,.7)');await wait(1100);
  await epSay(M4('축하하긴 하는데 그….'));clearInterval(iv);a.hop=0;a.shine=0;d9P('plain');sqBgm('');await epSay(M4('반짝?번쩍은 무슨 뜻이에요?'));await wait(1300);d9P('right');await wait(700);
  d9P('deny',{ms:260});cutEmo('doc9','sigh',1500);await epSay(DO('님 그것도 모름? 에바에바…'));await wait(900);cutEmo('me','gloom',1500);await epSay(M4('…….'));await sq9Fin()}
