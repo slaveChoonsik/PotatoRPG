@@ -20,15 +20,15 @@ function mkAlly(r){const s=stats(r);return{id:'a'+r.id,side:'a',m:r,name:r.name,
 // 맵 전투에서는 파티 4명이 한 마리를 둘러싸므로 적을 더 튼튼하고 세게 (보스는 조금 덜)
 const FOE_HP=2.15,FOE_ATK=1.7,FOE_DEF=1.3,BOSS_HP=1.45,BOSS_ATK=1.3;
 function mkFoe(t,x,y,boss){return foeTrait(mkFoe0(t,x,y,boss))}
-function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length)]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),hp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
+function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length+(S.guest&&S.guest.on?1:0))]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),hp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
 function freeNear(x,y,r=3){if(dWalk(x,y)&&!occAt(x,y))return[x,y];for(let k=1;k<=r;k++)for(let a=-k;a<=k;a++)for(let b=-k;b<=k;b++){if(Math.max(Math.abs(a),Math.abs(b))!==k)continue;const X=x+a,Y=y+b;if(dWalk(X,Y)&&!occAt(X,Y)&&!(X===D.sx&&Y===D.sy))return[X,Y]}return null}
 function place(u,x,y){u.x=x;u.y=y;u.ax=null;u.on=true}
 function syncLead(anim){const L=D.lead;if(!L)return;if(anim){D.pax=L.ax;D.pay=L.ay;D.pat=L.at}else{D.pax=null;D.pat=0}D.px=L.x;D.py=L.y;reveal()}
 /** 층이 만들어질 때: 파티 배치 + 적 그룹을 개별 유닛으로 펼친다 */
 function dSetup(){
  D.uid=D.uid||0;D.turn=D.turn||0;
- if(!D.party)D.party=partyM().filter(r=>r.hp>0).map(mkAlly);
- D.units=D.party.filter(u=>u.hp>0&&S.roster.includes(u.m));D.units.forEach(u=>{u.on=false;u.st={};u.defending=false});
+ if(!D.party)D.party=guestJoin(partyM().filter(r=>r.hp>0)).map(mkAlly);
+ D.units=D.party.filter(u=>u.hp>0&&inRun(u.m));D.units.forEach(u=>{u.on=false;u.st={};u.defending=false});
  const L=D.units[0];if(!L)return;D.lead=L;place(L,D.px,D.py);let pv=L;for(const u of D.units.slice(1)){const p=D4.map(([a,b])=>[pv.x+a,pv.y+b]).find(([x,y])=>dWalk(x,y)&&!occAt(x,y)&&!(x===D.sx&&y===D.sy))||freeNear(pv.x,pv.y,2);if(p){place(u,...p);pv=u}}
  for(const e of D.en){for(const t of e.types){const p=freeNear(e.x,e.y,2);if(!p)continue;const f=mkFoe(t,...p,e.boss&&EN[t].boss);if(e.boss)f.aware=false;if(EN[t].big){f.big=EN[t].big;f.x=e.x;f.y=e.y}D.units.push(f)}}
  D.en=[];D.pops=[];D.fl=[];syncLead(false);dExtra();
@@ -58,7 +58,7 @@ function plan(u,k){
  if(s.tg==='s')return{er:k==='thunderfall'?4:1,ar:0};
  return{er:0,ar:3}; // a / aa / da
 }
-function revivable(){return(D.party||[]).filter(u=>!u.on&&u.hp<=0&&S.roster.includes(u.m))}
+function revivable(){return(D.party||[]).filter(u=>!u.on&&u.hp<=0&&inRun(u.m))}
 function doSkill(u,k,p){
  const s=SK[k];let t=p.t;
  if(t&&t.side!==u.side){faceTo(u,t);lunge(u,u.face)}
@@ -154,7 +154,7 @@ function reap(){
    txt+=dHerb(.3,u.boss)+killRes(u);if(Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 열쇠 +1'}
    if(Math.random()<.12){D.runOre++;txt+=' · 광석'}
    dlog(txt,'gold');
-   for(const a of onMap('a')){const r=a.m,b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
+   for(const a of onMap('a')){const r=a.m;if(r.gst)continue;const b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
     if(up){const s=stats(r);Object.assign(a,{maxhp:s.hp,hp:s.hp,atk:Math.round(s.atk*Math.pow(1.15,D.altar||0)),def:s.def,spd:s.spd,crit:s.crit,lv:r.lv,skills:[ultOf(r)]});dlog(`${r.name} 레벨 업! Lv.${r.lv} (체력 +${s.hp-b4.hp} · 공격 +${s.atk-b4.atk} · 방어 +${s.def-b4.def} · 속도 +${s.spd-b4.spd})`,'gold');dpop(a.id,'LEVEL UP','crit');SFX.play('lvup');{const [lx,ly]=C32(a);fxAdd({t:'pillar',x:lx,y:ly,c:'#ffe07a',dur:700});fxAdd({t:'rise',x:lx,y:ly,glyph:'✦',pal:PAL.gold,n:6,dur:900})}if(advOpts(r).length&&canAdv(r)){toast(`${r.name}이(가) ${advOpts(r).some(([,j])=>j.aw)?'각성':'전직'}할 수 있어요! (여관)`);tut(advOpts(r).some(([,j])=>j.aw)?'awaken':'adv')}}}}
   else{u.m.hp=0;if(false){dlog(`${u.name}이(가) 끝내 숨을 거뒀어요… 장비는 길드 창고로 돌아왔어요.`,'red');killMerc(u.m);toast(`${u.name}이(가) 세상을 떠났어요`)}else dlog(`${u.name}이(가) 쓰러졌어요. 마을로 옮겨져 치료가 필요해요.`,'bad');
    if(u===D.lead){const n=onMap('a')[0];if(n){D.lead=n;syncLead(false);dlog(`${n.name}이(가) 앞장서요.`)}}}}

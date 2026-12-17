@@ -28,7 +28,7 @@ const OPT={atk:{n:'공격',v:l=>R(1,2+l)},def:{n:'방어',v:l=>R(1,1+l)},hp:{n:'
 const optTxt=([k,v])=>`${OPT[k].n} +${OPT[k].p?Math.round(v*100)+'%':v}`;
 const eqOpt=(m,k)=>eqOf(m).reduce((a,it)=>a+(it.opt||[]).filter(o=>o[0]===k).reduce((b,o)=>b+o[1],0),0);
 const xpMul=m=>1+(hasQ(m,'veteran')?.15:0)+.03*Math.max(0,fl('guild')-1)+(m.ps==='proud'?.05:0)+eqOpt(m,'xp');
-function stats(m){
+function stats(m){if(m.gst)return{...m.gst}; /* 빌린 용병: 빌린 순간의 능력치 */
  const c=CL[m.base],L=m.lv-1,GG=(GTYPE[m.gt]||GTYPE.bal).g;
  let hp=c.hp+c.g[0]*L*GG[0],atk=c.atk+c.g[1]*L*GG[1],def=c.def+c.g[2]*L*GG[2],spd=c.spd+c.g[3]*L*GG[3],crit=c.crit;
  for(const j of chain(m.job)){const b=JOBS[j].b;hp*=b.hp||1;atk*=b.atk||1;def*=b.def||1;spd*=b.spd||1;crit+=b.crit||0}
@@ -125,6 +125,7 @@ function load(){let got=null,src='';for(const k of [KEY,KEY+'_bak']){try{const v
  if(!got){newGame();S=migrate(S);syncBLD();save();return}S=migrate(got);if(!S.ep0)S.ep0={done:1};if(S.ep0.done&&S.ep0.endDay==null)S.ep0.endDay=S.day;uqPurge();(S.roster||[]).forEach(m=>{if(m.uq==='doya')m.gr='L'});if(S.scout&&S.scout.uq==='doya')S.scout.gr='L';syncBLD();if(src!==KEY)setTimeout(()=>toast('저장 데이터가 손상돼 백업에서 복구했어요'),600)}
 const byId=id=>S.roster.find(r=>r.id===id);
 const partyM=()=>S.party.map(byId).filter(Boolean);
+const inRun=m=>!!m&&(S.roster.includes(m)||!!m.gst); /* 던전에 함께 있는 용병(빌린 용병 포함) */
 function toast(t){const box=$('#toast');if(!box)return;const same=[...box.children].find(c=>c.dataset.t===t);if(same){same.dataset.n=(+same.dataset.n||1)+1;same.textContent=t+' ×'+same.dataset.n;clearTimeout(same._tm);same._tm=setTimeout(()=>same.remove(),2700);return}
  const d=document.createElement('div');d.dataset.t=t;d.textContent=t;box.appendChild(d);d._tm=setTimeout(()=>d.remove(),2700);while(box.children.length>3)box.firstChild.remove()}
 function modal(html,cls=''){const m=$('#modal');if(m.hidden)try{SFX.play('open')}catch(e){}m.innerHTML=`<div class="modal ${cls}" role="dialog">${html}</div>`;m.hidden=false}

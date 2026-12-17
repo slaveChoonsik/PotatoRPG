@@ -1,0 +1,14 @@
+/* 친구 (목록 모양은 04-ranking.css 를 함께 써요) */
+.friendb{right:118px;overflow:visible}.friendb[hidden]{display:none}
+.frbad{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e0364a;color:#fff;border:2px solid #2a0f3c;font:700 12px/16px inherit;font-size:12px;line-height:16px;font-style:normal;text-align:center;box-sizing:border-box}.frbad[hidden]{display:none}
+@media(max-aspect-ratio:5/4){.friendb{right:10px;top:calc(96px/var(--tz,1) + 54px)}}
+.frtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.frtabs button{padding:9px 4px;white-space:nowrap}.frtabs button[aria-selected=true]{background:#4a2560;border-color:#e0b060;color:#ffe3a0}.frtn{color:#ff9aa6;font-weight:700}
+.frr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px}
+.frr em{font-style:normal;color:#ffe3a0}.frr .rkw small{line-height:1.45}
+.frbt{display:flex;gap:6px;justify-content:flex-end;grid-column:-2/-1}.frbt button{white-space:nowrap;padding:7px 11px;font-size:13px}.frbt .frno{background:#8a2434;border-color:#e0707e;color:#fff}
+.frme,.frg{margin-bottom:10px}.rkme.frg{flex-wrap:nowrap}.frg .rkw b{font-size:16px;white-space:normal}.frg .rkm,.fl .rkm{width:44px;height:44px;flex:none}
+.frr.fl{grid-template-columns:44px minmax(0,1fr) auto;padding-left:10px}.frbt button:disabled{opacity:.45;cursor:default}#frbody>.rknote{margin-bottom:10px}
+.frh{margin:12px 0 6px;font-size:15px}
+.frmod.busy #frbody{opacity:.55;pointer-events:none}
+@media(max-width:620px){.frr.fl .frbt{flex-direction:column;gap:5px}.frr:not(.fl){grid-template-columns:minmax(0,1fr) auto;row-gap:7px}.frr:not(.fl) .rkf:empty{display:none}.frr:not(.fl) .rkf{grid-column:1/-1;grid-row:2}.frr:not(.fl) .frbt{grid-column:2;grid-row:1}}
+@media(max-width:350px){.frtabs button{font-size:13px;padding:9px 2px}}
