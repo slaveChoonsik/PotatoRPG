@@ -237,10 +237,11 @@ function iceClear(u){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const 
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=300;lines.push('완주 보상: 골드 +300')}
  const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'얼음 궁전의 마녀',f:'assets/ice/iboss_face.png?v=1',t:'…봄이 오는 소리가, 이렇게 따뜻했던가.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('얼음 궁전 완주!','얼어붙었던 궁전에 따스한 햇살이 스며들었어요.',lines)})},1300)}
-/* 여우 신사 전용 영웅: 몬스터 처치 시 확률 드랍 (★4 이하: 일반 1.2% · 중간보스 15% · 최종 보스 21% / ★5 청월·블러프: 최종 보스에서만 UQ5_DROP 고정) */
-const UQ5_DROP=.005;
+/* 던전 전용 영웅 드랍 — 최종 보스를 쓰러뜨릴 때 한 번만 굴려요 (사용자 지정: ★5 0.5% 고정 · ★4 5%). 일반 몹·중간 보스에서는 나오지 않아요
+   ★3 이하는 따로 정한 값이 없어 UQ3_DROP 10%로 둠 */
+const UQ5_DROP=.005,UQ4_DROP=.05,UQ3_DROP=.10;
 function foxUqDrop(u){const fin=u.boss&&D.floor>=DT().F,pool=Object.keys(UNIQ).filter(k=>UNIQ[k].drop===D.th&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&(UNIQ[k].gr!=='L'||fin));if(!pool.length||S.roster.length>=capOf())return;
- const L5=pool.filter(k=>UNIQ[k].gr==='L'),lo=pool.filter(k=>UNIQ[k].gr!=='L'),ch=lo.length?(u.boss?(fin?.21:.15):.012):0,p5=L5.length?UQ5_DROP:0,rr=Math.random();if(rr>=p5+ch)return;const k=rr<p5?pick(L5):pick(lo),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
+ if(!fin)return;const G=g=>pool.filter(k=>(UNIQ[k].gr||'L')===g),L5=G('L'),L4=G('E'),L3=pool.filter(k=>!['L','E'].includes(UNIQ[k].gr||'L')),p5=L5.length?UQ5_DROP:0,p4=L4.length?UQ4_DROP:0,p3=L3.length?UQ3_DROP:0,rr=Math.random();if(rr>=p5+p4+p3)return;const k=pick(rr<p5?L5:rr<p5+p4?L4:L3),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
  try{const [bx,by]=C32(u);dropFx(bx,by+14,GSTAR[q.gr]||3,1)}catch(e){}dlog(`✦ ★${GSTAR[q.gr]||3} 영웅의 기운이 바닥에 피어올랐어요! 던전이 끝나면 만날 수 있어요`,'gold');(S.acqQ=S.acqQ||[]).push({id:m.id,uq:k});save()}
 /* 던전에서 얻은 영웅: 마을로 돌아와 보상창까지 닫은 뒤 한 명씩 획득 연출 (도중에 새로고침해도 이어짐) */
 function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D||SCREEN!=='village'||modalOpen()||document.querySelector('#cutsub,#petacq,#sqdone,#heropick,#wmenu')||CUT.on||SQ.busy||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
