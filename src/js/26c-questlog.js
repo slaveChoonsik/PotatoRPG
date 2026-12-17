@@ -1,6 +1,6 @@
 /* ===================== 퀘스트 창 (춘식이워치 → 퀘스트) =====================
    - 탭: 진행중 · 완료 · ??? (아직 시작하지 않은 퀘스트 — 제목·내용은 절대 보여 주지 않음)
-   - 저장 데이터는 읽기만 해요. 새 퀘스트를 만들면 QLOG에 한 줄만 추가 (안 넣으면 창에 안 나옴)
+   - 저장 데이터는 읽기만 해요. 새 퀘스트를 만들면 QLOG 한 줄 + QLH 힌트 한 줄 추가 (안 넣으면 창에 안 나옴)
    - 창 그림은 친구 창과 같은 assets/ui/friend, 자리는 05-friends.css + 07-questlog.css */
 const QLOG=[
  {id:'ep0',no:'00',t:'신입사원 교육',ic:'assets/ep0/suit_f0.png?v=1',im:'assets/ep0/cg_contract.jpg?v=1',d:'면접을 보러 갔다가 질문 하나 없이 합격했다. 숙소는 「춘식이 수용소」, 복지는 풀리지 않는 춘식이워치. 출근길에 부딪힌 의사맨까지 얼떨결에 동료가 되었다.',r:()=>['의사맨 합류','춘식이워치']},
@@ -17,6 +17,10 @@ const QLOG=[
  {id:'SQ_007',no:'07',t:'너임마번쩍',ic:'assets/sq/polish.png?v=2',im:'assets/sq/polish.png?v=2',fit:1,d:'식당에서 대머리들이 광택제를 두고 다투더니 한꺼번에 도망쳤다. 떨어뜨리고 간 광택제는 의사맨에게 500골드를 받고 넘겼다.',r:()=>['500 골드']},
  {id:'SQ_008',no:'08',t:'메타몽 마피아',ic:'assets/sq/mf/doc_f1.png?v=1',im:'assets/sq/mf/doc_f1.png?v=1',fit:1,d:'비밀창고에서 대머리로 변신한 메타몽을 찾는 마피아 게임이 열렸다. 무고한 대머리가 처형되는 사이 진짜 메타몽들은 지루해하며 나가 버렸고, 나도 집에 갔다.'}];
 const QL={tab:'on',id:'',y:0},qlMain=q=>q.id[0]==='e';
+/* ??? 탭 힌트: [먼저 끝내야 하는 퀘스트들, 힌트]. 실제 시작 조건과 같아야 하고, 이야기 내용은 적지 않아요 */
+const QLH={ep0:[[],'길드에 첫발을 들이면 시작돼요'],ep1:[['ep0'],'교육을 마친 다음 날 아침을 맞이해 보세요'],ep2:[['ep1'],'며칠 지낸 뒤 중앙 광장을 걸어 보세요'],ep3:[['ep2','SQ_003'],'광장 분수대 앞의 낯선 사람에게 말을 걸어 보세요'],ep4:[['ep3'],'곧 이야기가 이어질 거예요'],
+ SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[[],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[[],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[[],'춘식이 식당에 들러 보세요'],SQ_008:[[],'사흘 연속으로 비밀창고에 들러 보세요']};
+function qlHint(q){const H=QLH[q.id];if(!H)return'아직 만나지 못한 이야기예요';const w=H[0].map(id=>QLOG.find(x=>x.id===id)).find(x=>x&&qlSt(x)!=='done');return w?`먼저 ${qlTag(w)}${/[136780]$/.test(w.no)?'을':'를'} 마쳐 주세요`:H[1]}
 /* 이 상태들은 아직 퀘스트를 만나기 전 (날짜 세는 중·발동 대기) */
 const QLPRE=['LOCKED','WAITING','COUNTING','AVAILABLE','VISIT_RECORDED','UNLOCKED'];
 const qlQ=q=>qlMain(q)?S[q.id]:S.sq&&S.sq[q.id];
@@ -24,14 +28,14 @@ function qlSt(q){const Q=qlQ(q);if(!Q)return'no';if(qlMain(q))return Q.done?'don
 const qlTag=q=>qlMain(q)?`EP.${q.no}`:`SUB #${q.no}`;
 const qlDay=Q=>{const d=Q.doneDay!=null?Q.doneDay:Q.endDay;return d==null?'':`${d}일차 완료`};
 function qlCard(q,st){const Q=qlQ(q)||{},hid=st==='no'||st==='on'&&Q.wait; // 다음 날 시작을 기다리는 에피소드는 제목을 아직 가려요
- const sub=st==='no'?'아직 만나지 못한 이야기예요':st==='done'?qlDay(Q)||'완료':!qlMain(q)&&mainOn()?'메인 퀘스트가 끝나면 이어져요':Q.obj||'이야기가 진행되고 있어요';
+ const sub=st==='no'?qlHint(q):st==='done'?qlDay(Q)||'완료':!qlMain(q)&&mainOn()?'메인 퀘스트가 끝나면 이어져요':Q.obj||'이야기가 진행되고 있어요';
  return`<li class="frc qlc ${st==='on'?'on':''} ${st==='no'?'no':''}"><span class="frfa">${hid?'<b class="qlq">?</b>':`<img src="${q.ic}" alt="">`}</span><div class="frtx"><p><small>${qlTag(q)}</small><b>${hid?'???':esc(q.t)}</b></p><span>${esc(sub)}</span></div>${st==='done'?`<span class="frbt"><button data-act="qlsee" data-v="${q.id}" aria-label="${esc(q.t)} 다시 보기">보기</button></span>`:''}</li>`}
 function qlView(q){const Q=qlQ(q)||{},r=(q.r?q.r(Q):[]).filter(Boolean);
  return`<div class="qlv"><div class="qlim ${q.fit?'fit':''}"><img src="${q.im}" alt=""></div><div class="qltx"><small>${qlTag(q)}${qlDay(Q)?' · '+qlDay(Q):''}</small><h3>${esc(q.t)}</h3><p>${esc(q.d)}</p>${r.length?`<ul>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button data-act="qlsee" data-v="">목록으로</button></div></div>`}
 function qlDraw(){const b=$('#qlbody');if(!b)return;const G={on:[],done:[],no:[]};for(const q of QLOG)G[qlSt(q)].push(q);const L=G[QL.tab],v=QL.tab==='done'&&L.find(q=>q.id===QL.id);
  document.querySelectorAll('#qlov .frtabs button').forEach(x=>{const k=x.dataset.v;x.setAttribute('aria-selected',k===QL.tab);x.firstElementChild.textContent=`${{on:'진행중',done:'완료',no:'???'}[k]} ${G[k].length}`});
  const ob=epObjT();$('#qlbar').innerHTML=QL.tab==='on'?`<span><b>${ob?'지금 할 일':'지금은 따로 할 일이 없어요'}</b><small>${ob?esc(ob.replace(/^\[서브\] /,'')):'마을을 돌아다니면 새로운 이야기를 만날 수 있어요'}</small></span>`
-  :QL.tab==='done'?`<span><b>완료한 퀘스트 ${L.length} / ${QLOG.length}</b><small>지나온 이야기를 다시 볼 수 있어요</small></span>`:`<span><b>아직 만나지 못한 퀘스트 ${L.length}개</b><small>시작하면 「진행중」으로 옮겨져요</small></span>`;
+  :QL.tab==='done'?`<span><b>완료한 퀘스트 ${L.length} / ${QLOG.length}</b><small>지나온 이야기를 다시 볼 수 있어요</small></span>`:`<span><b>아직 만나지 못한 퀘스트 ${L.length}개</b><small>${mainOn()?'메인 퀘스트 중에는 서브 퀘스트가 시작되지 않아요':'힌트를 따라 새로운 이야기를 찾아보세요'}</small></span>`;
  const sec=(t,A)=>A.length?`<h3 class="qlh">${t}</h3><ul class="frl">${A.map(q=>qlCard(q,QL.tab)).join('')}</ul>`:'';
  b.innerHTML=v?qlView(v):L.length?sec('메인 퀘스트',L.filter(qlMain))+sec('서브 퀘스트',L.filter(q=>!qlMain(q))):`<div class="fremp"><p>${{on:'진행 중인 퀘스트가 없어요.',done:'아직 완료한 퀘스트가 없어요.',no:'모든 퀘스트를 만났어요!'}[QL.tab]}</p></div>`;
  b.scrollTop=v?0:QL.y;qlFit()}
