@@ -45,3 +45,5 @@ body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 #rkov .rkmsg{padding:7cqw 2cqw 2cqw;font-size:1.6cqw;gap:1.2cqw}
 #rkov .rkmsg button,#rkov .rknick button{background:linear-gradient(#c04ab8,#8a2a94);border:.17cqw solid #f0c04a;border-radius:.9cqw;padding:.7cqw 1.8cqw;font-weight:900;font-size:1.45cqw;white-space:nowrap}
 #rkov .rknick{background:#3d1457;font-size:1.3cqw;gap:.6cqw;padding:1cqw;margin-bottom:.8cqw;border-radius:1cqw}#rkov .rknick .row{display:flex;gap:.8cqw}#rkov .rknick input{font-size:max(16px,1.4cqw);padding:.6cqw 1cqw;user-select:text}#rkov .rknick small{font-size:1.15cqw}
+
+#c5cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;pointer-events:none}body.c5on #toast,body.c5on .tutor{opacity:0!important}

@@ -132,7 +132,7 @@ function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u
  if(oy<-2){x.save();x.globalAlpha=.3;x.fillStyle='#000';x.beginPath();x.ellipse(ux+ox,by-3-oy,11,3.5,0,0,7);x.restore()}
  window.__um=1;drawUnit(x,u,T);window.__um=0;x.restore()}
 function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performance.now(),e=now-g.at;if(e>F.dur){D.ufx=null;document.body.classList.remove('ulting');return}
- const M=x.getTransform(),W=cv.width,H=cv.height,fade=e<180?e/180:e>F.dur-450?(F.dur-e)/450:1,T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
+ const M=x.getTransform(),W=cv.width,H=cv.height,fade=e-(g.sk||0)<180?(e-(g.sk||0))/180:e>F.dur-450?(F.dur-e)/450:1,T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*(g.k==='samdo'?.78:g.k==='heartshot'?.25:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
  if(g.k==='samdo'&&t>1080&&t<1240){x.globalAlpha=(1-(t-1080)/160)*.55;x.fillStyle='#ff2030';x.fillRect(0,0,W,H)}
  x.restore();
