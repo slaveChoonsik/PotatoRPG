@@ -183,8 +183,8 @@ const sqVil=()=>SCREEN==='village'&&!modalOpen()&&!$('#wmenu')&&!$('#petacq')&&!
    sqFreeB() : 컷신·대화가 안 돌고 있음. 메인 EP.02~ 진행 확인과 마을 NPC 배치는 이것만 본다
    mainOn()  : 메인 EP가 진행 중. 새 메인 에피소드를 만들면 MAINEPS에 이름만 추가
    sqFree()  : 서브퀘스트를 시작·진행해도 됨. 서브퀘 코드에서만 쓴다 (메인 EP·NPC 배치에는 쓰지 말 것) */
-const MAINEPS=['ep1','ep2','ep3'];
-const mainOn=()=>MAINEPS.some(k=>S[k]&&!S[k].done);
+const MAINEPS=['ep1','ep2','ep3','ep4'];
+const mainOn=()=>MAINEPS.some(k=>S[k]&&!S[k].done&&!S[k].wait); // wait: 다음 날을 기다리는 중 (서브퀘는 할 수 있음)
 const sqFreeB=()=>!epCur()&&!EP0.run&&!(typeof EP1!=='undefined'&&EP1.busy)&&!CUT.on&&!SQ.busy,sqFree=()=>sqFreeB()&&!mainOn();
 /* 퀘스트 아이템 (가방 · 퀘스트 탭에 표시, 판매·분해·사용 불가) */
 const QITEM={polish:{n:'대머리 전용 광택제',d:'대머리의 광택을 한층 더 빛나게 해주는 물건.',img:'assets/sq/polish.png?v=2'}};

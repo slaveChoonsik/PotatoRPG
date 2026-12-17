@@ -1,0 +1,5 @@
+window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
+window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
+window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,EVT,SK};
+window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advReq,canAdv,advOpts,mk:(b,l)=>mk(b,l),facCost,canCost,facMax,guildNeed,capOf,canWear,itemById,ownerOf,mkey,matLv,MAT,storeCap,MEAL,mealOk,POT,canPay,QOf,CHAIN,clinicCost,taxOf,SCOUT,dWalk:(x,y)=>dWalk(x,y),occAt:(x,y)=>occAt(x,y),onMap:s=>onMap(s),skLv,spLeft,skillsOf,stats,condOf,canSortie,GLV,BDEF,rcLock,craftCost,itPrice,get BM(){return BM},bmBar,canPlace,shopStock,CROP,HERB};
+}

@@ -224,12 +224,12 @@ function startBook(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 �
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'book',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('펼쳐진 책 속으로 빨려 들어갔어요…');setTimeout(()=>tut('gauge'),600)}
 function startCastle(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'castle',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('트럼프 문양의 성문이 열렸어요…');setTimeout(()=>tut('gauge'),600)}
-function castleClear(u){const first=!S.castleClear;S.castleClear=(S.castleClear||0)+1;const lines=[];
+function castleClear(u,quiet){const first=!S.castleClear;S.castleClear=(S.castleClear||0)+1;const lines=[];
  if(first){D.runGold+=1800;lines.push('첫 완주 보상: 골드 +1800');S.titles=S.titles||[];if(!S.titles.includes('궁성의 관객')){S.titles.push('궁성의 관객');addFame(60);lines.push('칭호 「궁성의 관객」 · 명성 +60')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+6;lines.push('회복약 6개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=360;lines.push('완주 보상: 골드 +360')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
 function startIce(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'ice',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('차가운 숨결이 감도는 얼음 궁전에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function iceClear(u){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const lines=[];

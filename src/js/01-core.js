@@ -123,7 +123,8 @@ const UNIQ={
  rose:{gr:'R',name:'로제',title:'장미의 마도사',base:'mag',job:'rosemage',lv:4,cost:450,img:'assets/u/rose.png?v=11',ws:'assets/u/rose_w.png?v=513',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:[11,12,13,14,15,16],l:[5,6,7,8,9,10],a:[17,18,19,20,21,22,23]},face:'assets/u/rose_face.png?v=511',line:'…장미는 가시가 있어서 예쁜 거야. 나처럼.'},
  grok:{gr:'R',name:'그록',title:'명청한 돌격병',base:'war',job:'clubber',lv:4,cost:450,img:'assets/u/grok.png?v=11',ws:'assets/u/grok_w.png?v=512',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:[11,12,13,14,15,16],l:[5,6,7,8,9,10],a:[17,18,19,20,21]},face:'assets/u/grok_face.png?v=511',line:'…그록 세다! 몽둥이로 쾅!'},
  doya:{gr:'L',name:'도야',title:'길드마스터',base:'mag',job:'fire',lv:6,cost:900,img:'assets/u/doya.png?v=13',ws:'assets/u/doya_w.png?v=15',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:[11,12,13,14,15,16],l:[5,6,7,8,9,10],a:[17,18,19,20,21,22,23]},face:'assets/g/doya_face.png?v=3',line:'길드마스터가 직접 출전한다. 감사히 여기도록.'}};
-const doyaOut=()=>S.roster.some(m=>m.uq==='doya'&&S.party.includes(m.id));
+const doyaAway=()=>!!(S.ep4&&S.ep4.away&&!S.ep4.done); // EP.04: 메타몽 팝업 가서 마스터실이 비어 있음
+const doyaOut=()=>doyaAway()||S.roster.some(m=>m.uq==='doya'&&S.party.includes(m.id));
 const JW={};for(const j of ["war", "knight", "gsword", "fencer", "paladin", "berserk", "smaster", "arc", "xbow", "archer", "siege", "sniper", "rog", "dual", "thief", "bmaster", "assassin", "mag", "thunder", "ice", "fire", "tgod", "frost", "archmage", "hea", "priest", "bard", "music", "dancer", "bishop", "bmast", "diva", "maestro"])JW[j]={S:120,ws:'assets/j/'+j+'_w.png',img:'assets/j/'+j+'.png',wf:{d:["war", "knight", "fencer", "arc", "mag"].includes(j)?[0,1]:[0],u:[3],l:[2]},lf:1};
 function mercSpr(m){
  if(m.uq&&UNIQ[m.uq]){const u=UNIQ[m.uq];return{url:u.img,im:GIMG(u.img)}}

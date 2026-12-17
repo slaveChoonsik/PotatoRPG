@@ -117,7 +117,7 @@ function migrate(s){
  s.items=s.items||[];s.items.forEach(wpnFix);s.mats=s.mats||{};s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
  s.guild=s.guild||{lv:1,fame:0};s.rec=s.rec||{runs:0,kills:0,bossKills:0,deep:s.best||0,zones:[]};s.ach=s.ach||[];
  if(!PHN[s.phase])s.phase='morning';
- const fix=m=>{m.eq=m.eq||{};if(m.base==='rog'&&!m.lpc){m.lpc=1;if(m.qk&&Math.random()<.2&&!m.qk.includes('lockpick'))m.qk.push('lockpick')}if(!m.qk)m.qk=m.uq?(UQQK[m.uq]||[]):rollQuirks();if(m.uq&&UNIQ[m.uq]){m.gr=UNIQ[m.uq].gr||'L';m.name=UNIQ[m.uq].name}if(!m.gr)m.gr='N';if(!m.ps)m.ps=rollPers();if(!m.gt)m.gt=rollGT();m.fat=m.fat||0;m.inj=m.inj||0};
+ const fix=m=>{m.eq=m.eq||{};if(m.base==='rog'&&!m.lpc){m.lpc=1;if(m.qk&&Math.random()<.2&&!m.qk.includes('lockpick'))m.qk.push('lockpick')}if(!m.qk)m.qk=m.uq?(UQQK[m.uq]||[]):rollQuirks();if(m.uq&&UNIQ[m.uq]){m.gr=m.gup||UNIQ[m.uq].gr||'L';m.name=UNIQ[m.uq].name}if(!m.gr)m.gr='N';if(!m.ps)m.ps=rollPers();if(!m.gt)m.gt=rollGT();m.fat=m.fat||0;m.inj=m.inj||0};
  s.roster.forEach(fix);if(s.scout)fix(s.scout);s.items.forEach(it=>{it.opt=it.opt||[]});
  if(!s.res)s.res={wood:12,stone:8};s.res=Object.assign({wood:0,stone:0,copper:0,cloth:0,dust:0,wheat:0,carrot:0,dried:0},s.res);
  s.fac=s.fac||{inn:1,tavern:1,forge:1,clinic:1,farm:1,guild:1,alchemy:1};s.pos=s.pos||{};s.opt=s.opt||{tac:true};if(!s.opt.diff)s.opt.diff='normal';s.train=s.train||[];s.brew=s.brew||[];s.dry=s.dry||[];s.chain=s.chain||0;if(s.keys==null)s.keys=1;

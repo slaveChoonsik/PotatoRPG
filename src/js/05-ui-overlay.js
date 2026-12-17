@@ -27,7 +27,7 @@ function t2Inner(o){
  if(o.id==='mclerk'){dlgShow([{n:'마법상인',f:'assets/ui/mshop_face.png?v=1',t:pick(['어서 오게. 별빛이 자네를 이곳으로 이끌었군.','물약이 필요한가? 내 물건은 효과 하나는 확실하다네.','흠… 약초 냄새가 나는군. 좋은 모험가의 냄새야.'])}]).then(()=>openMShop());return true}
  if(o.id==='mbrew')return P.alchemy(),true;
  if(o.id==='gcheck')return P.ginfo(),true;
- if(o.id==='gmaster'){if(doyaOut())return P.guild(),true;dlgShow([{n:'도야',f:'assets/g/doya_face.png?v=3',t:pick(['왔군. 길드마스터실까지 올라온 걸 보니 용건이 있는 모양이다.','…세금 얘기라면 서두르도록. 나는 바쁘다.','길드의 명예는 너희 손에 달려 있다. 잊지 말도록.'])}]).then(()=>P.guild());return true}
+ if(o.id==='gmaster'){if(doyaOut())return P.guild(),true;dlgShow([{n:'도야',f:'assets/g/doya_face.png?v=3',t:(typeof ep5Line==='function'&&ep5Line())||pick(['왔군. 길드마스터실까지 올라온 걸 보니 용건이 있는 모양이다.','…세금 얘기라면 서두르도록. 나는 바쁘다.','길드의 명예는 너희 손에 달려 있다. 잊지 말도록.'])}]).then(()=>P.guild());return true}
  if(o.id==='grecep')return P.guild(),true;
  if(o.id==='gboard')return P.quests(),true;
  if(o.id==='ghonor')return P.ginfo(),true;
