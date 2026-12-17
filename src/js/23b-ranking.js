@@ -21,8 +21,7 @@ async function rkSend(){ // 바뀐 게 있을 때만 올려요
 setInterval(()=>{try{rkSend()}catch(e){}},60000);
 
 /* ---------- 화면 ---------- */
-const RKICO=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8H5.5c0 5 2 7.5 5.2 8M23 8h3.5c0 5-2 7.5-5.2 8" fill="none" stroke="#ffd77a" stroke-width="2.2" stroke-linecap="round"/><path d="M9 5h14v7.500c0 4.5-3 7.5-7 7.500s-7-3-7-7.500z" fill="#ffd77a" stroke="#8a5218" stroke-width="1.2"/><path d="M12 7.500v5c0 1.8.7 3.2 1.8 4.2" fill="none" stroke="#fff6d8" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 20h3v3.500h-3z" fill="#e0a848"/><path d="M10.5 23.500h11V27h-11z" fill="#ffd77a" stroke="#8a5218" stroke-width="1.2"/></svg>`;
-const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb" data-act="rank" title="전투력 랭킹" aria-label="전투력 랭킹">${RKICO}</button>`;
+const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb gimg" data-act="rank" title="전투력 랭킹" aria-label="전투력 랭킹"><img src="assets/ui/btn_rank.png?v=1" alt=""></button>`;
 /* 서버가 준 값은 아는 이름일 때만 써요 (모르는 용병이면 기본 직업 얼굴) */
 const rkHas=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 function rkMerc(t){const b=rkHas(CL,t.base)?t.base:'war',uq=rkHas(UNIQ,t.uq)?t.uq:null,job=rkHas(JOBS,t.job)?t.job:b,gr=rkHas(GRADE,t.gr)?t.gr:'N';

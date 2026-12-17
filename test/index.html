@@ -734,17 +734,18 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 .hudv.hudn b{font-size:14px;color:#fff3d8;text-shadow:0 1px 0 #2a0a30,0 0 4px #00000080;font-weight:800}
 .hudn .lv{font-style:normal;font-weight:900;font-size:11px;color:#ffd88a;text-shadow:0 1px 0 #2a0a30}
 .hudn .phs,.hudn .ttl{color:#f0d8f0;font-size:11px}
-.gearb.gimg{background:none!important;padding:0!important;border:0}
-.gearb.gimg img{width:46px;height:46px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.gearb.gimg{right:8px;top:8px;min-width:0;background:none!important;padding:0!important;border:0;box-shadow:none}
+.gearb.gimg img{width:50px;height:50px;display:block;filter:drop-shadow(0 2px 3px #0008)}
 .gearb.gimg:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
 #ptov .ptslot,#ptov .ptc{touch-action:none}#ptov .ptc img{-webkit-user-drag:none}#ptov .ptdrop{position:absolute;pointer-events:none}#ptov .ptslot img{-webkit-user-drag:none;user-select:none}#ptov .ptno{position:absolute;left:4px;top:2px;font:900 14px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;z-index:3}#ptov .ptover{outline:3px solid #ffd76a;outline-offset:-3px}
 #rwtip{position:fixed;z-index:99990;max-width:280px;background:#2a1d14f2;border:2px solid #d9b26a;border-radius:10px;padding:8px 12px;color:#fff3dc;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 6px 16px #0008}#rwtip b{display:block;color:#ffd77a;margin-bottom:2px}
 .petc .petbf{display:block;font-style:normal;font-size:11px;color:#ffd77a;font-weight:700}
 #hrage{position:fixed;inset:0;z-index:99500;pointer-events:none;opacity:0;transition:opacity .3s}#hrage.on{opacity:1}#hrage .hb{position:absolute;left:0;right:0;top:30%;height:40%;background:linear-gradient(90deg,#2a0a40e0,#7a2aa8e0 50%,#2a0a40e0);transform:skewY(-4deg);box-shadow:0 0 40px #c060ff}#hrage img{position:absolute;left:50%;top:50%;height:34vh;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);transform:translate(-62%,-50%) scale(.7);transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}#hrage.on img{transform:translate(-62%,-50%) scale(1)}#hrage b{position:absolute;left:56%;top:50%;transform:translateY(-50%) skewX(-10deg);font:900 min(7vw,64px) sans-serif;color:#fff;text-shadow:0 0 12px #ff60e0,0 4px 0 #4a0a6a}
 /* 전투력 랭킹 */
-.rankb{position:absolute;right:64px;top:10px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:2.5px solid #e0b060;background:radial-gradient(circle at 50% 35%,#7a3a94,#3a1650 75%);box-shadow:inset 0 0 0 2px #2a0f3c,0 2px 4px #0008;display:grid;place-items:center;line-height:0;zoom:var(--tz,1);cursor:pointer}
-.rankb svg{width:28px;height:28px;display:block}.rankb:hover{filter:brightness(1.15)}
-@media(max-aspect-ratio:5/4){.rankb{right:10px;top:calc(96px/var(--tz,1))}}
+/* 마을 오른쪽 위 단추 3개(친구·랭킹·설정)는 같은 틀·같은 크기. 그림은 tools/topbtn.py */
+.rankb{position:absolute;right:62px;top:8px;width:50px;height:50px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;line-height:0;zoom:var(--tz,1);cursor:pointer}
+.rankb img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px #0008)}.rankb:hover img{filter:brightness(1.12) drop-shadow(0 2px 3px #0008)}
+@media(max-aspect-ratio:5/4){.rankb{right:8px;top:calc(96px/var(--tz,1) - 2px)}}
 /* 좁은 화면에서 춘식이워치가 랭킹 창을 가리지 않게 */
 body:has(.rkmod) .ep0w,body:has(#rkov) .ep0w{visibility:hidden}
 body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
@@ -810,7 +811,7 @@ body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 @media(max-aspect-ratio:1/1){#e4up .pn{flex-direction:column;gap:1vh}#e4up .fu{height:52vh;max-width:80vw}#e4up .ss{height:min(11vh,20vw)}}
 #hud{transition:opacity .35s}body.e4cine #hud{opacity:0;pointer-events:none}
 /* 친구: 그림 창 (assets/ui/friend, tools/friendui.py). 길이는 그림 픽셀 단위 --u 로 적어요 */
-.friendb{right:116px;overflow:visible;background:none;border:0;box-shadow:none;width:50px;height:50px;top:8px}.friendb img{width:100%;height:100%;display:block}
+.friendb{right:116px;overflow:visible}
 .frbad,.frdot{display:grid;place-items:center;background:url(assets/ui/friend/dot.png?v=1) center/100% 100%;color:#fff;font-style:normal;font-weight:800;text-shadow:0 1px 1px #5a0a18;line-height:1}.frbad[hidden],.frdot[hidden]{display:none}
 .frbad{position:absolute;right:-5px;top:-4px;width:23px;height:23px;font-size:11px}
 @media(max-aspect-ratio:5/4){.friendb{right:8px;top:calc(96px/var(--tz,1) + 52px)}}
@@ -2555,7 +2556,7 @@ let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(O
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${rankBtn()}${friendBtn()}${epHud()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui/btn_set.png?v=1" alt=""></button>${rankBtn()}${friendBtn()}${epHud()}</section></div>`;
  const cv=$('#town2');
  const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])||mmHit(x,y)]};
  cv.addEventListener('click',e=>{const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;if(o.id==='mmong')return void mmTalk(o.i);T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
@@ -2612,7 +2613,7 @@ function rVillage(){
  const tip=PH_TIP[S.phase];
  const [VW,VH]=sizeTown();buildTown();
  const lab=b=>{const B2=BLD.find(x=>x.id===b.id);let p;if(b.id==='cave')p=iso(4.6,4.6,62);else if(b.id==='farm')p=iso(21,21,26);else p=iso(B2.x+B2.w/2,B2.y+B2.d/2,B2.H+B2.rh+6);return`<button class="tl" data-act="place" data-v="${b.id}" aria-label="${b.n}" title="${b.n}${B2&&B2.lv?' Lv.'+B2.lv:''}" style="left:${p[0]/TW*100}%;top:${p[1]/TH*100}%">${ic(b.id)}${B2&&B2.lv>1?`<i class="tlv">${B2.lv}</i>`:''}</button>`};
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui2/top/gear.png?v=1" alt=""></button>${rankBtn()}${friendBtn()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui/btn_set.png?v=1" alt=""></button>${rankBtn()}${friendBtn()}</section></div>`;
  const cv=$('#town');
  cv.addEventListener('mousemove',e=>{const id=townHit(e);if(id!==HOV)setHov(id);const tt=$('#ttip'),n=hovName(id);tt.hidden=!n;if(n){const r=cv.getBoundingClientRect();tt.textContent=n;tt.style.left=(e.clientX-r.left+14)+'px';tt.style.top=(e.clientY-r.top+10)+'px'}});
  cv.addEventListener('mouseleave',()=>{setHov(null);$('#ttip').hidden=true});
@@ -7360,8 +7361,7 @@ async function rkSend(){ // 바뀐 게 있을 때만 올려요
 setInterval(()=>{try{rkSend()}catch(e){}},60000);
 
 /* ---------- 화면 ---------- */
-const RKICO=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8H5.5c0 5 2 7.5 5.2 8M23 8h3.5c0 5-2 7.5-5.2 8" fill="none" stroke="#ffd77a" stroke-width="2.2" stroke-linecap="round"/><path d="M9 5h14v7.500c0 4.5-3 7.5-7 7.500s-7-3-7-7.500z" fill="#ffd77a" stroke="#8a5218" stroke-width="1.2"/><path d="M12 7.500v5c0 1.8.7 3.2 1.8 4.2" fill="none" stroke="#fff6d8" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 20h3v3.500h-3z" fill="#e0a848"/><path d="M10.5 23.500h11V27h-11z" fill="#ffd77a" stroke="#8a5218" stroke-width="1.2"/></svg>`;
-const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb" data-act="rank" title="전투력 랭킹" aria-label="전투력 랭킹">${RKICO}</button>`;
+const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb gimg" data-act="rank" title="전투력 랭킹" aria-label="전투력 랭킹"><img src="assets/ui/btn_rank.png?v=1" alt=""></button>`;
 /* 서버가 준 값은 아는 이름일 때만 써요 (모르는 용병이면 기본 직업 얼굴) */
 const rkHas=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 function rkMerc(t){const b=rkHas(CL,t.base)?t.base:'war',uq=rkHas(UNIQ,t.uq)?t.uq:null,job=rkHas(JOBS,t.job)?t.job:b,gr=rkHas(GRADE,t.gr)?t.gr:'N';
