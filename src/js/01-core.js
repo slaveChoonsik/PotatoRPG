@@ -129,6 +129,8 @@ const JW={};for(const j of ["war", "knight", "gsword", "fencer", "paladin", "ber
 /* ★4(EP.04 등급 상승)가 된 카일·리나 전용 그림. 용병 그림은 UNIQ[m.uq] 대신 uqOf(m), 파일 이름은 uqK(m)로 찾는다 */
 const UQ4={kail:{n:17,u:[11,12,13,14,15,16]},rina:{n:16,u:[11,12,13,14,15]}};
 for(const k in UQ4){const c=UQ4[k],p='assets/u/'+k+'4';UQ4[k]={...UNIQ[k],img:p+'.png?v=1',face:p+'_face.png?v=1',ws:p+'_w.png?v=1',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:c.u,l:[5,6,7,8,9,10],a:Array.from({length:23-c.n},(_,i)=>c.n+i)}}}
+/* 의사맨 ★4(서브퀘 #09): tools/doccut.py. fwk = 앞걷기 그림이 따로 있음 */
+UQ4.doctor={...UNIQ.doctor,img:'assets/u/doctor4.png?v=1',face:'assets/u/doctor4_face.png?v=1',ws:'assets/u/doctor4_w.png?v=1',S:120,lf:1,fwk:1,wf:{i:[0,1,2,3],d:[4,5,6,7,8,9,10,11],l:[12,13,14,15,16,17,18],u:[19,20,21,22,23,24,25],a:[26,27,28,29,30,31,32,33]}};
 const uq4=m=>!!(m&&m.uq&&UQ4[m.uq]&&(m.gup||m.gr)==='E'),uqK=m=>uq4(m)?m.uq+'4':m.uq,uqOf=m=>uq4(m)?UQ4[m.uq]:UNIQ[m.uq];
 function mercSpr(m){
  if(m.uq&&UNIQ[m.uq]){const u=uqOf(m);return{url:u.img,im:GIMG(u.img)}}

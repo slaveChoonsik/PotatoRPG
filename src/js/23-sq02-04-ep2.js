@@ -225,7 +225,7 @@ setInterval(sqPoll3,600);
 /* 마을 NPC 배치 — 서브퀘 진행과 분리: 메인 EP 중에도 항상 서 있어요. 메인 중엔 의사맨의 새 서브퀘 「!」만 숨김 */
 function sqNpcs(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'||!sqFreeB())return;const pan=SCREEN==='village'?T2.pan:null,Q2=S.sq&&S.sq.SQ_002;
  const put=(id,k,on,x,y,anim,o)=>{if(!on){delete CUT.acts[id];return}if(!CUT.acts[id]||CUT.acts[id].pan!==pan){const q=cutSnap(T2P[pan],x,y);cutAct(id,k,q[0],q[1],anim,o)}};
- const doc=pan==='camp'&&Q2&&['AVAILABLE','COMPLETED'].includes(Q2.st)&&!SQC.on;
+ const doc=pan==='camp'&&Q2&&['AVAILABLE','COMPLETED'].includes(Q2.st)&&!SQC.on&&!sq9Has(); // 서브퀘 #09가 데리고 있으면 숨김
  put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=Q2.st==='AVAILABLE'&&!mainOn()?1:0;
  put('rookN','rookie',pan==='ghq2'&&S.rookieNPC,.30,.64,'doc',{ms:420});
  }catch(e){console.error('sqNpcs',e)}}

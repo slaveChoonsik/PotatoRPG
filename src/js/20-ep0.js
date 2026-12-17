@@ -15,7 +15,8 @@ const epMeF=()=>{const m=epMe();return m&&m.uq?`assets/u/${uqK(m)}_face.png${FV[
 const ME=t=>({n:epMeN(),f:epMeF(),t});
 const IN=t=>({n:epMeN(),f:epMeF(),t,k:'in'});
 const SU=(t,i=0)=>({n:'정장대머리',f:SF(i),t});
-const DO=t=>({n:'의사맨',f:DOCF,t});
+const docM=()=>S.roster.find(m=>m.uq==='doctor')||null,docUp=()=>uq4(docM()),docF=()=>docUp()?UQ4.doctor.face:DOCF; // 의사맨 얼굴은 지금 등급에 맞춰
+const DO=t=>({n:'의사맨',f:docF(),t});
 const WEX=t=>/일어나셈/.test(t)?6:/6시까지|교육 시작/.test(t)?3:/잘함|ㅊㅋ|축하|끝남|완료|생김|획득/.test(t)?10:/\?/.test(t)?4:/ㅎㅎ|ㄱㄱ/.test(t)?2:/!!/.test(t)?1:0;
 const WA=(t,e)=>({n:'춘식이워치',t,k:'w',e:e!=null?e:WEX(t)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms/(EP0.sp||1)));

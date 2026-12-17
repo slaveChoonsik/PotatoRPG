@@ -402,7 +402,7 @@ function sqfTick(dt){if(!SQF.ids.length||CUT.on||SCREEN!=='village')return;const
  const now=performance.now();let gap=.065;for(const id of SQF.ids){const a=CUT.acts[id];if(!a)continue;
   if(a.pan!==T2.pan){const q=cutSnap(T2P[T2.pan],T2.x-.04,T2.y+.01);a.x=q[0];a.y=q[1];a.pan=T2.pan;SQF.trail=[[T2.x,T2.y,T2.pan]];continue}
   let acc=0,tgt=null,prev=[T2.x,T2.y];for(let i=L.length-1;i>=0;i--){if(L[i][2]!==T2.pan)break;const sd=Math.hypot((L[i][0]-prev[0])*1.33,L[i][1]-prev[1]);if(acc+sd>=gap){const k=sd?(gap-acc)/sd:0;tgt=[prev[0]+(L[i][0]-prev[0])*k,prev[1]+(L[i][1]-prev[1])*k];break}acc+=sd;prev=L[i]}
-  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>.0015){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(BALDK[a.k]){if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.flip=dx>0?1:0}else{a.anim=dy>0?'fw':'bw';a.flip=0}}else if(Math.abs(dx)>.01)a.flip=dx>0?1:0}}
+  let mv=false;if(tgt){const dx=(tgt[0]-a.x)*1.33,dy=tgt[1]-a.y,d=Math.hypot(dx,dy);if(d>.0015){const v=Math.min(.34,Math.max(.12,d*7)),st=Math.min(d,v*dt);a.x+=dx/d*st/1.33;a.y+=dy/d*st;mv=st>.0004;if(BALDK[a.k]){if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.flip=dx>0?1:0}else{a.anim=dy>0?'fw':'bw';a.flip=0}}else if(Math.abs(dx)>.01)a.flip=(dx>0)!==!!EPA[a.k].runR?1:0}}
   if(!BALDK[a.k]){if(mv||T2.mv){a._still=0;if(a.anim!=='run'){a.anim='run';a.t0=now}a.ms=95}else{a._still=a._still||now;if(a.anim==='run'&&now-a._still>220){a.anim='idle';a.t0=now;a.ms=260}}}
   else{a.ms=mv?100:140;if(!mv){a._still=a._still||now;if(now-a._still>220&&a.anim!=='idle'){a.anim='idle';a.t0=now}}else a._still=0}
   gap+=.055}}

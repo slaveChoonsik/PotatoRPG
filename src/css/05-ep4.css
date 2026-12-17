@@ -15,7 +15,7 @@
 #e4up .tx{position:relative;display:flex;flex-direction:column;align-items:center;gap:min(2.2vh,16px);font-family:'GameKR','Nanum Gothic','Malgun Gothic',sans-serif;color:#fff;text-align:center}
 #e4up .ss{display:flex;height:min(17vh,13vw)}#e4up .ss img{height:100%;width:auto;margin:0 -.4vw;opacity:0;transform:scale(2.2) rotate(-30deg);transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1)}
 #e4up.z0 .s0,#e4up.z1 .s1,#e4up.z2 .s2,#e4up.z3 .s3{opacity:1;transform:none}#e4up.z3 .s3{animation:e4star 1.2s .3s ease-in-out infinite alternate}@keyframes e4star{from{filter:drop-shadow(0 0 4px #fff6c0)}to{filter:drop-shadow(0 0 20px #ffe27a) brightness(1.35)}}
-#e4up .t1,#e4up .t2,#e4up em,#e4up button{opacity:0;transition:opacity .4s}#e4up.z3 .t1,#e4up.z3 .t2,#e4up.z3 em,#e4up.rdy button{opacity:1}
+#e4up .tx small{font-size:clamp(12px,1.9vw,20px);font-weight:800;letter-spacing:.14em;color:#e6cdff}#e4up .t1,#e4up .t2,#e4up em,#e4up button{opacity:0;transition:opacity .4s}#e4up.z3 .t1,#e4up.z3 .t2,#e4up.z3 em,#e4up.rdy button{opacity:1}
 #e4up .t1{font-size:clamp(22px,4.6vw,46px);font-weight:900;color:#fff2c0;text-shadow:0 3px 0 #6a3a00,0 0 20px #ffb84a;white-space:nowrap}
 #e4up .t2{font-size:clamp(15px,2.8vw,28px);font-weight:800}#e4up .t2 i{font-style:normal;color:#ffd24a}#e4up em{font-style:normal;font-size:clamp(17px,3vw,30px);font-weight:900}
 #e4up button{font:800 16px inherit;font-family:inherit;padding:10px 38px;border-radius:12px;border:2px solid #ffd86a;background:#5a2c90;color:#fff;cursor:pointer}
