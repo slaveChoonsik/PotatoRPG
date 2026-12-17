@@ -126,8 +126,12 @@ const UNIQ={
 const doyaAway=()=>!!(S.ep4&&S.ep4.away&&!S.ep4.done); // EP.04: 메타몽 팝업 가서 마스터실이 비어 있음
 const doyaOut=()=>doyaAway()||S.roster.some(m=>m.uq==='doya'&&S.party.includes(m.id));
 const JW={};for(const j of ["war", "knight", "gsword", "fencer", "paladin", "berserk", "smaster", "arc", "xbow", "archer", "siege", "sniper", "rog", "dual", "thief", "bmaster", "assassin", "mag", "thunder", "ice", "fire", "tgod", "frost", "archmage", "hea", "priest", "bard", "music", "dancer", "bishop", "bmast", "diva", "maestro"])JW[j]={S:120,ws:'assets/j/'+j+'_w.png',img:'assets/j/'+j+'.png',wf:{d:["war", "knight", "fencer", "arc", "mag"].includes(j)?[0,1]:[0],u:[3],l:[2]},lf:1};
+/* ★4(EP.04 등급 상승)가 된 카일·리나 전용 그림. 용병 그림은 UNIQ[m.uq] 대신 uqOf(m), 파일 이름은 uqK(m)로 찾는다 */
+const UQ4={kail:{n:17,u:[11,12,13,14,15,16]},rina:{n:16,u:[11,12,13,14,15]}};
+for(const k in UQ4){const c=UQ4[k],p='assets/u/'+k+'4';UQ4[k]={...UNIQ[k],img:p+'.png?v=1',face:p+'_face.png?v=1',ws:p+'_w.png?v=1',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:c.u,l:[5,6,7,8,9,10],a:Array.from({length:23-c.n},(_,i)=>c.n+i)}}}
+const uq4=m=>!!(m&&m.uq&&UQ4[m.uq]&&(m.gup||m.gr)==='E'),uqK=m=>uq4(m)?m.uq+'4':m.uq,uqOf=m=>uq4(m)?UQ4[m.uq]:UNIQ[m.uq];
 function mercSpr(m){
- if(m.uq&&UNIQ[m.uq]){const u=UNIQ[m.uq];return{url:u.img,im:GIMG(u.img)}}
+ if(m.uq&&UNIQ[m.uq]){const u=uqOf(m);return{url:u.img,im:GIMG(u.img)}}
  if(JW[m.job]){const q=JW[m.job];return{url:q.img,im:GIMG(q.img)}}
  const ch=chain(m.job),bp=CL[m.base].pal;let pal={h:bp.h,c:bp.c,a:bp.g,g:bp.g},wp=[];
  for(const j of ch){const p=JOBS[j].p||{};if(p.c)pal.c=p.c;if(p.g)pal.a=pal.g=p.g;if(JOBS[j].wp)wp=JOBS[j].wp}

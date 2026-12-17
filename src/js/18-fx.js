@@ -113,7 +113,7 @@ function stageUlt(x,g,F,t,fade,T,ux,uy,part){const im=GIMG('assets/ufx/'+SHEETU[
    for(let i=0;i<4;i++){const q=((e/700)+i/4)%1,ax2=cx+(i-1.5)*T*.28,ay=fy-q*T*1.7;x.globalAlpha=a*(1-q);x.fillStyle=i%2?'#ffe27a':'#e8b8ff';x.beginPath();x.moveTo(ax2,ay-7);x.lineTo(ax2+5,ay);x.lineTo(ax2+2,ay);x.lineTo(ax2+2,ay+6);x.lineTo(ax2-2,ay+6);x.lineTo(ax2-2,ay);x.lineTo(ax2-5,ay);x.closePath();x.fill()}
    x.restore();
 })}}
-function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u.m.uq&&UNIQ[u.m.uq],AF=uq&&uq.wf&&uq.wf.a,AL=AF?AF.length*ATKF:400;
+function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u.m.uq&&uqOf(u.m),AF=uq&&uq.wf&&uq.wf.a,AL=AF?AF.length*ATKF:400;
  const ally=!!F.ally,tx=g.tx*T+16,ux=g.ux*T+16,dir=Math.sign(tx-ux)||((u.face===3)?-1:1);
  let ox=0,oy=0,sc=1;const E=k=>k<0?0:k>1?1:k*k*(3-2*k);
  if(g.k==='broadside'){oy=t<250?0:t<600?-Math.sin((t-250)/350*Math.PI)*4:0;if(t<1100){u.atkAt=now-(t%AL);u.atkL=dir<0}}

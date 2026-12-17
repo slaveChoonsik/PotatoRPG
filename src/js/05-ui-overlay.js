@@ -68,7 +68,7 @@ const PX=(x,y,w,h,W,H)=>`left:${x/W*100}%;top:${y/H*100}%;width:${w/W*100}%;heig
 function uiOv(id,img,W,H){let d=$('#'+id);if(!d){d=document.createElement('div');d.id=id;d.className='uiov';d.innerHTML=`<div class="uist" style="aspect-ratio:${W}/${H};width:min(100vw,calc(100vh*${W/H}));background-image:url(${img})"></div>`;document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d&&id!=='cook'&&id!=='alc')d.remove()})}return d.querySelector('.uist')}
 const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,'0');return`${z(h)}:${z(m)}:${z(s%60)}`};
 const GST={C:1,N:2,R:3,E:4,L:5};
-const faceOf=m=>m.uq&&UNIQ[m.uq]?(UNIQ[m.uq].face||UNIQ[m.uq].img):mercSpr(m).url;
+const faceOf=m=>m.uq&&UNIQ[m.uq]?(uqOf(m).face||uqOf(m).img):mercSpr(m).url;
 const numF=n=>Number(n||0).toLocaleString('ko-KR');
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const c=$('#chefsel');if(c){c.remove();return}const a=$('#dsov')||$('#qbov')||$('#mdov')||$('#bgov')||$('#cook')||$('#alc')||$('#fgov')||$('#ptov')||$('#fmov')||$('#smov');if(a)a.remove()},true);
 
@@ -270,7 +270,7 @@ queueMicrotask(()=>{ACT.bgeat=id=>{const c=ckS(),o=MEAL.find(x=>x.id===id),arr=c
 
 /* ===== 용병 상세 UI (assets/ui/mdet.jpg 1448x1086) ===== */
 function openMdet(id){const m=byId(id);if(!m)return;closeModal();const W=1448,H=1086,st=uiOv('mdov','assets/ui/mdet.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),q=m.uq&&UNIQ[m.uq],j=JOBS[m.job]||{},sx=stats(m),idx=S.party.indexOf(m.id);
- const MINI={kail:1,rina:1},art=q?(MINI[m.uq]?'assets/u/'+m.uq+'_mini.png?v=1':'assets/u/'+m.uq+'_full.png'+(FV[m.uq]||'')):mercSpr(m).url,gs=GST[m.gr||'N']||2;
+ const MINI={kail:1,rina:1},art=q?(MINI[m.uq]?'assets/u/'+uqK(m)+'_mini.png?v=1':'assets/u/'+m.uq+'_full.png'+(FV[m.uq]||'')):mercSpr(m).url,gs=GST[m.gr||'N']||2;
  let h=`<button class="uix mdx" style="${X(1360,28,62,58)}" data-md="close">✕</button>`;
  h+=`<div class="mdtt" style="${X(360,48,728,80)}"><b>${esc(m.name)}</b><small>${'★'.repeat(gs)} · ${esc(q&&q.title||j.n||'')}</small></div>`;
  h+=`<div class="mdart" style="${X(104,250,328,440)}"><img src="${art}" alt=""></div><div class="mdlv" style="${X(218,180,104,44)}">Lv.${m.lv}</div>`;

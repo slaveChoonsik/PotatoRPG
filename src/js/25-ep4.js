@@ -3,7 +3,7 @@
    - 해금은 EP.03 직후, 본편은 다음 날 아침부터 (하루 마치기는 플레이어가 직접)
    - 머쉬 분신은 별도 보스 데이터 EN.mushc (나중에 나올 머쉬 본체와 다름) */
 const heroM=()=>S.roster.find(m=>m.uq==='kail'||m.uq==='rina')||null;   // 파티장이 아니라 처음 고른 주인공
-const e4F=()=>{const m=heroM();return m?`assets/u/${m.uq}_face.png${FV[m.uq]||''}`:epMeF()};
+const e4F=()=>{const m=heroM();return m?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:epMeF()};
 const M4=t=>({n:epMeN(),f:e4F(),t}),I4=t=>({n:epMeN(),f:e4F(),t,k:'in'});
 {const _e=cutEnd;cutEnd=()=>{CUT.meM=null;return _e()}}
 function e4Cut(){epClear();cutStart();CUT.meM=heroM()}
@@ -170,7 +170,7 @@ async function ep4s13(){const E=S.ep4;sqBgm('');await epSay(DY('그렇구나..')
  ep4Up();await sqCommit(sv=>sv.ep4&&sv.ep4.up);CUT.fx=[];await ep4UpFx();cutAnim('dy4','idle',{ms:240});E.upSeen=1;save();try{render()}catch(e){}await wait(60);
  await epW('님앙!!!!','4성 됐음!!!!');cutEmo('me','exq',1500);await epSay(M4('……네?'));await ep4s14()}
 /* 각성 연출: 금빛·보랏빛 마법진 → 빛기둥 → 별 세 개 옆에 네 번째 별 */
-function ep4UpFx(){return new Promise(res=>{const m=heroM()||epMe(),q=UNIQ[m.uq]||{},d=cutOv('e4up');d.innerHTML=`<canvas></canvas><div class="pn"><div class="ry"></div><img class="fu" src="assets/u/${m.uq}_full.png${FV[m.uq]||''}" alt=""><div class="tx"><div class="ss">${[0,1,2,3].map(i=>`<img class="s${i}" src="assets/tr/st2.png?v=2" alt="★">`).join('')}</div><b class="t1">캐릭터 등급 상승!</b><span class="t2"><i>★★★</i> → <i>★★★★</i></span><em>${esc(q.name||m.name)}</em><button>확인</button></div></div>`;
+function ep4UpFx(){return new Promise(res=>{const m=heroM()||epMe(),q=UNIQ[m.uq]||{},fk=UQ4[m.uq]?m.uq+'4':m.uq,d=cutOv('e4up');d.innerHTML=`<canvas></canvas><div class="pn"><div class="ry"></div><img class="fu" src="assets/u/${fk}_full.png${FV[fk]||''}" alt=""><div class="tx"><div class="ss">${[0,1,2,3].map(i=>`<img class="s${i}" src="assets/tr/st2.png?v=2" alt="★">`).join('')}</div><b class="t1">캐릭터 등급 상승!</b><span class="t2"><i>★★★</i> → <i>★★★★</i></span><em>${esc(q.name||m.name)}</em><button>확인</button></div></div>`;
  const c=d.querySelector('canvas'),x=c.getContext('2d'),im=GIMG('assets/emo/magic.png?v=1'),t0=performance.now();let dead=0;const PT=Array.from({length:110},()=>({a:Math.random()*6.283,r:.15+Math.random()*.85,s:Math.random(),v:.5+Math.random(),g:Math.random()<.5}));
  try{SFX.play('genesis');setTimeout(()=>SFX.play('lvup'),900);setTimeout(()=>SFX.play('boom'),1500)}catch(e){}
  const fr=()=>{if(dead)return;requestAnimationFrame(fr);const e=performance.now()-t0,W=c.width=d.clientWidth,H=c.height=d.clientHeight,px=W/2,py=H*.8,R_=Math.min(W,H)*.42*Math.min(1,e/900),al=Math.max(0,1-Math.max(0,e-2900)/900);x.clearRect(0,0,W,H);x.globalAlpha=al;

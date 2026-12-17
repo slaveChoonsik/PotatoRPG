@@ -54,7 +54,7 @@ function rDungeon(){dLoop();
  <div class="vpad dpad"><span></span><button data-act="mv" data-v="u" aria-label="위">▲</button><span></span><button data-act="mv" data-v="l" aria-label="왼쪽">◀</button><button data-act="dat" aria-label="공격">Z</button><button data-act="mv" data-v="r" aria-label="오른쪽">▶</button><span></span><button data-act="mv" data-v="d" aria-label="아래">▼</button><span></span></div><div class="u2 u2pad" hidden><span></span><button class="pu" data-act="mv" data-v="u" aria-label="위"></button><span></span><button class="pl" data-act="mv" data-v="l" aria-label="왼쪽"></button><button class="pz" data-act="dat" aria-label="공격"><img src="assets/ui2/ic_atk.png" alt=""></button><button class="pr" data-act="mv" data-v="r" aria-label="오른쪽"></button><span></span><button class="pd" data-act="mv" data-v="d" aria-label="아래"></button><span></span></div></section>`}
  draw();hud();
 }
-function u2face(m){const u=m&&m.uq&&UNIQ[m.uq];return u&&u.face?{u:u.face,c:''}:{u:mercSpr(m).url,c:'spr'}}
+function u2face(m){const u=m&&m.uq&&uqOf(m);return u&&u.face?{u:u.face,c:''}:{u:mercSpr(m).url,c:'spr'}}
 function u2logIc(l){const t=l.t||'';const k=/회복|HP를/.test(t)?'heal':/방어막|보호막|막아/.test(t)?'barrier':/골드|보물|획득|얻었/.test(t)||l.c==='gold'?'gold':/피해|처치|공격|쓰러/.test(t)||l.c==='red'?'atk':/궁극기|각성/.test(t)?'ult':l.c==='bad'?'alert':'def';return`<img src="assets/ui2/ic_${k}.png" alt="">`}
 function u2bar(v,m,cls,txt){const p=Math.max(0,Math.min(1,m?v/m:0));return`<div class="u2bar ${cls||''}"><i style="right:calc(1.6% + 96.8% * ${(1-p).toFixed(4)});${p<=0?'display:none':''}"></i><b>${txt}</b></div>`}
 function hud(){

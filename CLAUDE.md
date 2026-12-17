@@ -80,6 +80,8 @@
 - 펫 추가: `assets/pet/키.png`(64px 칸 10개: 대기 4 + 오른쪽 걷기 6, 바닥 그림자 제외) + `키_ic.png`(256) → `PETS`·`PETG`·`PETB`에 등록하면 보스 드랍에 자동 포함.
 - 머쉬 그림은 `tools/mushcut.py`로 시트에서 딴다(`mush.png` 50칸, `face0~3`). 전투·표정 시트의 공격·피격·이펙트는 아직 안 씀.
 - EP.04 등급 상승은 용병에 `m.gup='E'`로 저장(불러올 때 `UNIQ` 등급보다 우선). 진행은 `S.ep4`. EP.05는 자리만 있음: `ep5Ready/ep5Line/ep5Start`(25-ep4.js)를 채우면 된다.
+- ★4가 된 카일·리나는 전용 그림(`assets/u/kail4*`, `rina4*`)을 쓴다. 용병 그림을 그릴 때는 `UNIQ[m.uq]` 대신 `uqOf(m)`, 파일 이름은 `uqK(m)`(01-core.js). 그림은 `tools/herocut.py`로 딴다. ★4 전용 획득 그림(`assets/acq/`)은 아직 없음.
+- 테스트서버 메뉴(`tools/mktest.py`): 도야 받기, 내 카일·리나 ★4 켜기/끄기.
 - 서브퀘 #08은 3일 연속 방문 `S.mfv={d,n}`으로 시작, 장면 단계는 `SQ8STEP`. 그림은 `tools/mafiacut.py <시트 폴더>`, 펫 시트는 `tools/petcut.py`로 딴다.
 - 서브퀘 #07 대머리 모임: 새 대머리 용병은 `SQ7UQ`에 이름만 추가. 걷기 시트는 `uqActor(k)`로 컷신 배우가 된다.
 
