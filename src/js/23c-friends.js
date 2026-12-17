@@ -5,13 +5,13 @@
    - 친구는 닉네임으로 찾아요(코드는 화면에 안 보이는 내부 구분값). 서버가 준 글자는 모두 esc() 로 감싸요.
    - 테스트서버는 클라우드가 꺼져 있어 예시 친구(FR.demo)로 눌러 볼 수 있어요 (저장 안 됨). */
 const FR={tab:'list',d:null,n:0,seq:0,busy:false,off:false,demo:null,ask:''};
-const FRICO=`<svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#8a5218" stroke-width="1.2"><path d="M17 26c0-5 2.2-7.8 5.5-7.800S28 21 28 26z" fill="#e0a848"/><circle cx="22.5" cy="12.5" r="4" fill="#e0a848"/><path d="M3.5 27c0-6 3-9.2 7.5-9.200s7.5 3.2 7.5 9.200z" fill="#ffd77a"/><circle cx="11" cy="11" r="5" fill="#ffd77a"/></g></svg>`;
-const friendBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb friendb" data-act="friends" title="친구" aria-label="친구">${FRICO}<i class="frbad" ${FR.n?'':'hidden'}>${FR.n>99?'99+':FR.n}</i></button>`;
-function frBadge(n){FR.n=+n||0;const b=$('.friendb .frbad');if(b){b.hidden=!FR.n;b.textContent=FR.n>99?'99+':FR.n}const t=$('#frtin');if(t)t.textContent=FR.n?` ${FR.n}`:''}
+const FRUI='assets/ui/friend/';
+const friendBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb friendb gimg" data-act="friends" title="친구" aria-label="친구"><img src="${FRUI}btn.png?v=1" alt=""><i class="frbad" ${FR.n?'':'hidden'}>${FR.n>99?'99+':FR.n}</i></button>`;
+function frBadge(n){FR.n=+n||0;const b=$('.friendb .frbad');if(b){b.hidden=!FR.n;b.textContent=FR.n>99?'99+':FR.n}const t=$('#frtin');if(t){t.hidden=!FR.n;t.textContent=FR.n>99?'99+':FR.n}}
 const FRMSG={notfound:'그런 닉네임의 플레이어가 없어요. 다시 확인해 주세요.',self:'내 닉네임이에요. 친구의 닉네임을 입력해 주세요.',nonick:'내 닉네임을 먼저 정해 주세요.',used:'오늘은 이미 빌렸어요. 자정(한국 시간)이 지나면 다시 빌릴 수 있어요.',notfriend:'친구가 아니어서 빌릴 수 없어요.',nomerc:'이 친구는 빌려줄 용병 기록이 아직 없어요.',already:'이미 친구예요.',sent:'이미 신청을 보냈어요. 답을 기다려 주세요.',
  full:'내 친구 목록이 가득 찼어요.',full_other:'상대의 친구 목록이 가득 찼어요.',many:'보낸 신청이 너무 많아요. 보낸 신청을 취소한 뒤 다시 해 주세요.',gone:'이미 취소되었거나 사라진 신청이에요.'};
 const frMsg=r=>FRMSG[r&&r.reason]||'처리하지 못했어요. 잠시 후 다시 시도해 주세요.';
-const frSeen=h=>h==null?'':h<1?'1시간 안에 접속':h<24?`${+h}시간 전 접속`:h<24*30?`${Math.floor(h/24)}일 전 접속`:'한 달 넘게 쉬는 중';
+const frSeen=h=>h==null?'':h<1?'1시간 안에 접속':h<24?`${+h}시간 전 접속`:h<24*30?`${Math.floor(h/24)}일 전 접속`:'오래 쉬는 중';
 
 function frDemo(){ // 테스트서버용 예시
  const K=Object.keys(UNIQ),one=(nick,code,power,glv,seen_h,i,lv)=>({nick,code,power,glv,seen_h,top:[0,1,2,3].map(j=>{const uq=K[(i*7+j*3)%K.length],u=UNIQ[uq];return{p:Math.round(power*[.32,.26,.23,.19][j]),uq,base:u.base,job:u.job,gr:u.gr||'L',lv:Math.max(1,lv-j)}})});
@@ -31,45 +31,57 @@ async function frPoll(){if(FR.off||FR.busy||!S||(S.ep0&&!S.ep0.done)||!(window._
 setTimeout(frPoll,8000);setInterval(()=>{if(!document.hidden)frPoll()},180000);
 
 /* ---------- 화면 ---------- */
-const frWho=(r,sub)=>`<span class="rkw"><b>${esc(r.nick)}</b><small>${sub}</small></span><span class="rkf">${(Array.isArray(r.top)?r.top:[]).slice(0,4).map(rkMerc).join('')}</span>`;
+/* 그림 창: #frov > .frst (assets/ui/friend, tools/friendui.py 로 만듦). 세로 화면은 win_p·card_p·tab_p 를 쓰고 자리는 05-friends.css 가 정해요 */
 const frPw=r=>r.power==null?'전투력 기록 없음':`전투력 ${numF(r.power)}`;
 const frBtn=(act,code,t,cls='')=>`<button data-act="${act}" data-v="${esc(code)}" ${cls?`class="${cls}"`:''}>${t}</button>`;
 const frTop=r=>Array.isArray(r.top)&&r.top[0]&&typeof r.top[0]==='object'?r.top[0]:null;
 const frMN=t=>rkHas(UNIQ,t.uq)?UNIQ[t.uq].name:rkHas(JOBS,t.job)?JOBS[t.job].n:'용병';
-function frRent(d){const g=S.guest;
- if(g)return`<div class="rkme frg">${rkMerc({uq:g.uq,base:g.base,job:g.job,gr:g.gr,lv:g.lv,p:mPow(g)})}<span class="rkw"><small>${esc(g.from)}님에게 빌린 용병</small><b>${esc(g.name)} Lv.${g.lv}</b><small>다음 던전에 함께 가고, 다녀오면 돌아가요. 파티가 4명이면 마지막 자리 용병이 쉬어요.</small></span></div>`;
- return`<p class="dim rknote">${d.rent&&d.rent.used?FRMSG.used:'하루에 한 번, 친구의 가장 강한 용병을 빌려 던전에 한 번 함께 갈 수 있어요. (한국 시간 자정에 초기화)'}</p>`}
-function frList(d){if(!d.friends.length)return rkMsg('아직 친구가 없어요. 친구의 닉네임으로 신청해 보세요.','<button class="pri" data-act="frtab" data-v="find">친구 찾기</button>');
+const frFace=t=>{const b=rkHas(CL,t.base)?t.base:'war';let f='';try{f=faceOf({base:b,job:rkHas(JOBS,t.job)?t.job:b,uq:rkHas(UNIQ,t.uq)?t.uq:null,gr:t.gr,lv:+t.lv||1})}catch(e){}return f?`<img src="${f}" alt="${esc(frMN(t))}">`:''};
+const frCard=(r,l3,btn,on='')=>{const t=frTop(r);return`<li class="frc ${on}"><span class="frfa">${t?frFace(t):''}</span><span class="frtx"><b>${esc(r.nick)}</b><span>${t?`${esc(frMN(t))} Lv.${+t.lv||1} <em>전투력 ${numF(t.p)}</em>`:'용병 기록 없음'}</span><small>${l3}</small></span><span class="frbt">${btn}</span></li>`};
+const frEmpty=(t,btn='')=>`<div class="fremp"><p>${t}</p>${btn}</div>`;
+function frTopBar(d){const g=S.guest,nk=S.nick||(window.ACCT&&ACCT.profile&&ACCT.profile.nickname)||'';
+ if(!d)return'';
+ if(FR.tab==='in')return`<span><b>받은 신청 ${d.in.length}건</b><small>수락하면 바로 친구가 돼요</small></span>`;
+ if(FR.tab==='find')return d.me&&d.me.nick_set?`<span><small>친구에게 알려 줄 내 닉네임</small><b>${esc(nk)}</b></span>`:'<span><b>내 닉네임이 필요해요</b><small>친구도 이 이름으로 나를 찾아요</small></span>';
+ if(g)return`<i class="frgf">${frFace(g)}</i><span><b>${esc(g.from)}님의 ${esc(g.name)} Lv.${g.lv}</b><small>다음 던전에 함께 가요 · 파티가 4명이면 마지막 자리는 쉬어요</small></span>`;
+ return d.rent&&d.rent.used?'<span><b>오늘은 이미 빌렸어요</b><small>자정(한국 시간)이 지나면 다시 빌릴 수 있어요</small></span>':'<span><b>하루 한 번, 친구의 최강 용병 빌리기</b><small>던전에 한 번 함께 가요 · 한국 시간 자정에 초기화</small></span>'}
+function frList(d){if(!d.friends.length)return frEmpty('아직 친구가 없어요.<br>친구의 닉네임으로 신청해 보세요.','<button class="pri" data-act="frtab" data-v="find">친구 찾기</button>');
  const can=!S.guest&&!(d.rent&&d.rent.used);
- return frRent(d)+`<ul class="rkl">${d.friends.map(r=>{const t=frTop(r);return`<li class="frr fl">${t?rkMerc(t):'<span class="rkm"></span>'}<span class="rkw"><b>${esc(r.nick)}</b><small>${t?`최강 용병 ${esc(frMN(t))} Lv.${+t.lv||1} · <em>전투력 ${numF(t.p)}</em>`:'용병 기록 없음'}</small><small>길드 Lv.${+r.glv||1}${r.seen_h==null?'':` · ${frSeen(r.seen_h)}`}</small></span><span class="frbt">${FR.ask===r.code?`${frBtn('frdel',r.code,'친구 끊기','frno')}${frBtn('frask','','취소')}`:`<button data-act="frborrow" data-v="${esc(r.code)}" class="pri" ${can&&t?'':'disabled'}>빌리기</button>${frBtn('frask',r.code,'끊기')}`}</span></li>`}).join('')}</ul>`}
-function frIn(d){return d.in.length?`<ul class="rkl">${d.in.map(r=>`<li class="frr">${frWho(r,`길드 Lv.${+r.glv||1} · <em>${frPw(r)}</em>`)}<span class="frbt">${frBtn('frok',r.code,'수락','pri')}${frBtn('frrej',r.code,'거절')}</span></li>`).join('')}</ul>`:rkMsg('받은 신청이 없어요.')}
+ return`<ul class="frl">${d.friends.map(r=>frCard(r,`길드 Lv.${+r.glv||1}${r.seen_h==null?'':` · ${frSeen(r.seen_h)}`}`,FR.ask===r.code?`${frBtn('frdel',r.code,'친구 끊기','frno')}${frBtn('frask','','취소')}`:`<button data-act="frborrow" data-v="${esc(r.code)}" class="pri" ${can&&frTop(r)?'':'disabled'}>빌리기</button>${frBtn('frask',r.code,'끊기')}`,S.guest&&S.guest.from===r.nick?'on':'')).join('')}</ul>`}
+function frIn(d){return d.in.length?`<ul class="frl">${d.in.map(r=>frCard(r,`길드 Lv.${+r.glv||1} · ${frPw(r)}`,frBtn('frok',r.code,'수락','pri')+frBtn('frrej',r.code,'거절'))).join('')}</ul>`:frEmpty('받은 신청이 없어요.')}
 function frFind(d){const nk=d.me&&d.me.nick_set;
- return(nk?`<div class="rkme frme"><span class="rkw"><small>친구에게 알려 줄 내 닉네임</small><b>${esc(S.nick||(window.ACCT&&ACCT.profile&&ACCT.profile.nickname)||'')}</b></span></div>
- <form class="rknick" id="frform"><label for="frinp">친구의 닉네임을 입력해 주세요.</label><div class="row"><input id="frinp" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="닉네임"><button class="pri">신청</button></div><small id="frerr" role="status"></small></form>`
- :rkNickForm('친구를 맺으려면 내 닉네임이 필요해요. 친구도 이 이름으로 나를 찾아요.'))
- +`<h3 class="frh">보낸 신청 ${d.out.length}</h3>${d.out.length?`<ul class="rkl">${d.out.map(r=>`<li class="frr"><span class="rkw"><b>${esc(r.nick)}</b><small>답을 기다리는 중</small></span><span class="frbt">${frBtn('frcan',r.code,'취소')}</span></li>`).join('')}</ul>`:'<p class="dim rknote">보낸 신청이 없어요.</p>'}`}
+ return`<div class="frfd">${nk?`<form class="rknick" id="frform"><label for="frinp">친구의 닉네임을 입력해 주세요</label><div class="row"><input id="frinp" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="닉네임"><button class="pri">신청</button></div><small id="frerr" role="status"></small></form>`:rkNickForm('사용할 닉네임을 정해 주세요')}
+ <h3>보낸 신청 ${d.out.length}</h3>${d.out.length?`<ul class="fro">${d.out.map(r=>`<li><b>${esc(r.nick)}</b><small>답을 기다리는 중</small>${frBtn('frcan',r.code,'취소')}</li>`).join('')}</ul>`:'<p class="frno0">보낸 신청이 없어요.</p>'}</div>`}
 function frDraw(){const d=FR.d,b=$('#frbody');if(!b||!d)return;frBadge(d.in.length);const c=$('#frcnt');if(c)c.textContent=` ${d.friends.length}/${d.max}`;
- document.querySelectorAll('.frtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===FR.tab));
- b.innerHTML=FR.tab==='in'?frIn(d):FR.tab==='find'?frFind(d):frList(d);
- const f=$('#frform');if(f){const i=$('#frinp');i.onkeydown=i.onkeyup=e=>e.stopPropagation();f.onsubmit=frSubmit}rkNickBind(()=>openFriends('find'))}
+ document.querySelectorAll('.frtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===FR.tab));$('#frbar').innerHTML=frTopBar(d);
+ const y=FR.last===FR.tab?b.scrollTop:0;FR.last=FR.tab;b.innerHTML=FR.tab==='in'?frIn(d):FR.tab==='find'?frFind(d):frList(d);b.scrollTop=y;
+ const f=$('#frform');if(f){const i=$('#frinp');i.onkeydown=i.onkeyup=e=>{if(e.key!=='Escape')e.stopPropagation()};f.onsubmit=frSubmit}rkNickBind(()=>openFriends('find'));frFit()}
+/* 칸보다 긴 글자는 잘리지 않게 글자 크기를 줄여요 */
+function frFit(){const st=$('#frov .frst');if(!st)return;const W=st.clientWidth;st.querySelectorAll('.frtx>*,#frbar b,#frbar small').forEach(e=>{e.style.fontSize='';const box=e.closest('.frtx')||$('#frbar'),r=document.createRange();r.selectNodeContents(e);const a=r.getBoundingClientRect(),b=box.getBoundingClientRect(),room=b.right-a.left;if(a.right>b.right+.5&&room>20)e.style.fontSize=Math.max(.6,room/a.width*.98)*parseFloat(getComputedStyle(e).fontSize)/W*100+'cqw'})}
+addEventListener('resize',()=>{if($('#frov'))frFit()});
 async function frLoad(){const my=++FR.seq,live=()=>my===FR.seq&&!!$('#frbody');
  try{let d=await frRpc('get_friends');if(d&&d.me&&!d.me.nick_set&&!window.__TEST&&await rkNick())d=await frRpc('get_friends');FR.off=false;if(live()){FR.d=d;frDraw()}}
- catch(e){if(live()){FR.d=null;$('#frbody').innerHTML=rkNoFn(e)?rkMsg('친구 서버를 준비하고 있어요. 조금만 기다려 주세요.'):rkMsg(esc(ACCT.korErr(e)),'<button data-act="friends">다시 시도</button>')}}}
-function openFriends(tab){FR.tab=tab||(FR.n?'in':'list');FR.ask='';FR.d=null;const on=window.__TEST||rkOn();
- const T=(k,t)=>`<button role="tab" data-act="frtab" data-v="${k}" aria-selected="${k===FR.tab}">${t}</button>`;
- modal(`<div class="mhead"><h2>친구</h2><button data-act="close">닫기</button></div>${window.__TEST?'<p class="dim rknote"><b>테스트서버라서 예시 친구예요. 눌러 봐도 저장되지 않아요.</b></p>':''}
- <div class="frtabs" role="tablist">${T('list','내 친구<span id="frcnt"></span>')}${T('in',`받은 신청<span id="frtin" class="frtn">${FR.n?' '+FR.n:''}</span>`)}${T('find','친구 찾기')}</div><div id="frbody">${rkMsg(on?'불러오는 중…':'로그인하면 친구를 사귈 수 있어요.')}</div>`,'rkmod frmod');
+ catch(e){if(live()){FR.d=null;$('#frbody').innerHTML=rkNoFn(e)?frEmpty('친구 서버를 준비하고 있어요. 조금만 기다려 주세요.'):frEmpty(esc(ACCT.korErr(e)),'<button data-act="friends">다시 시도</button>')}}}
+function closeFriends(){const o=$('#frov');if(!o)return;o.remove();FR.seq++;try{SFX.play('close')}catch(e){}}
+function openFriends(tab){FR.tab=tab||(FR.n?'in':'list');FR.ask='';FR.d=null;FR.last='';const on=window.__TEST||rkOn();
+ const T=(k,t)=>`<button role="tab" data-act="frtab" data-v="${k}" aria-selected="${k===FR.tab}"><span>${t}</span></button>`;
+ if(!$('#modal').hidden)closeModal();let o=$('#frov');if(!o){o=document.createElement('div');o.id='frov';o.className='uiov';o.onclick=e=>{if(e.target===o)closeFriends()};document.body.appendChild(o);try{SFX.play('open')}catch(e){}}
+ o.innerHTML=`<div class="frst" role="dialog" aria-label="친구"><h2>친구</h2><button class="frx" data-act="frclose" aria-label="닫기"></button>
+ <div class="frtabs" role="tablist">${T('list','내 친구<span id="frcnt"></span>')}${T('in','받은 신청')}${T('find','친구 찾기')}</div><i class="frdot" id="frtin" ${FR.n?'':'hidden'}>${FR.n}</i>
+ <div id="frbar"></div><div id="frbody">${frEmpty(on?'불러오는 중…':'로그인하면 친구를 사귈 수 있어요.')}</div>${window.__TEST?'<p class="frtest">예시 친구 · 저장 안 됨</p>':''}</div>`;
  if(on)frLoad()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#frov')){e.stopPropagation();closeFriends()}},true);
 /* 버튼 하나 처리: 처리 중에는 중복으로 못 누르게 */
-async function frAct(n,a,done){if(FR.acting)return;FR.acting=true;const m=$('.frmod');if(m)m.classList.add('busy');
+async function frAct(n,a,done){if(FR.acting)return;FR.acting=true;const m=$('.frst');if(m)m.classList.add('busy');
  try{const r=await frRpc(n,a);toast(r&&r.ok?done:frMsg(r))}catch(e){toast(window.ACCT&&ACCT.korErr?ACCT.korErr(e):'서버에 연결할 수 없어요.')}
- finally{FR.acting=false;FR.ask='';const k=$('.frmod');if(k)k.classList.remove('busy');if($('#frbody'))await frLoad()}}
+ finally{FR.acting=false;FR.ask='';const k=$('.frst');if(k)k.classList.remove('busy');if($('#frbody'))await frLoad()}}
 async function frSubmit(e){e.preventDefault();const i=$('#frinp'),er=$('#frerr'),v=i.value.trim(),bt=e.target.querySelector('button');if(!v){er.textContent='닉네임을 입력해 주세요.';return}if(bt.disabled)return;
  bt.disabled=true;er.textContent='신청하는 중…';let r,err='';try{r=await frRpc('friend_request',{p_nick:v})}catch(x){err=rkNoFn(x)?'친구 서버를 준비하고 있어요.':ACCT.korErr(x)}
  if(!document.body.contains(er)){if(r&&r.ok)toast(r.friend?`${r.nick}님과 친구가 되었어요`:`${r.nick}님에게 친구 신청을 보냈어요`);return}
  bt.disabled=false;if(err||!r||!r.ok){er.textContent=err||frMsg(r);return}
  toast(r.friend?`${r.nick}님과 친구가 되었어요`:`${r.nick}님에게 친구 신청을 보냈어요`);if(r.friend)FR.tab='list';await frLoad()}
 ACT.friends=()=>openFriends();
+ACT.frclose=()=>closeFriends();
 ACT.frtab=v=>{FR.tab=v;FR.ask='';frDraw()};
 ACT.frask=v=>{FR.ask=v||'';frDraw()};
 ACT.frdel=v=>frAct('friend_remove',{p_code:v},'친구를 끊었어요');
@@ -94,13 +106,13 @@ function guestMake(r){
  st.crit=Math.min(1,st.crit);m.gst=st;m.hp=st.hp;return m}
 /* 던전 시작: 살아 있는 파티 뒤에 합류 (최대 4명). 4명이면 마지막 자리가 쉬어요 */
 function guestJoin(L){const g=S.guest;if(!g||!g.gst||!L.length)return L;g.on=1;g.hp=g.gst.hp;g.bench=L.length>=4?L[3].id:null;
- setTimeout(()=>{if(D)toast(`${g.from}님의 ${g.name}이(가) 함께 싸워요!${g.bench!=null&&byId(g.bench)?` (${byId(g.bench).name}은(는) 쉬어요)`:''}`)},900);return[...L.slice(0,3),g]}
+ setTimeout(()=>{if(D){toast(`${g.from}님의 ${g.name} 합류!`);if(g.bench!=null&&byId(g.bench))toast(`${byId(g.bench).name} 휴식 (파티 4명)`)}},900);return[...L.slice(0,3),g]}
 /* 던전 끝: 돌려보내고, 쉬었던 용병 번호를 알려 줘요 (피로가 쌓이지 않게) */
-function guestLeave(){const g=S.guest;if(!g||!g.on)return null;S.guest=null;setTimeout(()=>toast(`${g.name}이(가) ${g.from}님에게 돌아갔어요. 고마워요!`),1200);return g.bench==null?null:g.bench}
-ACT.frborrow=async code=>{if(FR.acting)return;if(D)return toast('던전에서는 빌릴 수 없어요');if(S.guest)return toast('이미 빌린 용병이 있어요. 던전에 함께 다녀온 뒤에 빌려 주세요');
- FR.acting=true;const k=$('.frmod');if(k)k.classList.add('busy');
+function guestLeave(){const g=S.guest;if(!g||!g.on)return null;S.guest=null;setTimeout(()=>toast(`${g.name}, ${g.from}님에게 복귀`),1200);return g.bench==null?null:g.bench}
+ACT.frborrow=async code=>{if(FR.acting)return;if(D)return toast('던전에서는 빌릴 수 없어요');if(S.guest)return toast('이미 빌린 용병이 있어요');
+ FR.acting=true;const k=$('.frst');if(k)k.classList.add('busy');
  try{const r=await frRpc('borrow_merc',{p_code:code});if(!r||!r.ok)toast(frMsg(r));
   else if(r.again&&S.rentDay===r.day)toast(FRMSG.used); // 오늘 이미 받아서 쓴 용병
-  else{const g=guestMake(r.merc);if(!g)toast(FRMSG.nomerc);else{S.guest=g;S.rentDay=r.day;save();try{SFX.play('fanfare')}catch(e){}toast(`${g.from}님의 ${g.name}을(를) 빌렸어요! 다음 던전에 함께 가요`)}}}
+  else{const g=guestMake(r.merc);if(!g)toast(FRMSG.nomerc);else{S.guest=g;S.rentDay=r.day;save();try{SFX.play('fanfare')}catch(e){}toast(`${g.from}님의 ${g.name} 대여 완료!`)}}}
  catch(e){toast(window.ACCT&&ACCT.korErr?(rkNoFn(e)?'친구 서버를 준비하고 있어요.':ACCT.korErr(e)):'서버에 연결할 수 없어요.')}
- finally{FR.acting=false;const z=$('.frmod');if(z)z.classList.remove('busy');if($('#frbody'))await frLoad()}};
+ finally{FR.acting=false;const z=$('.frst');if(z)z.classList.remove('busy');if($('#frbody'))await frLoad()}};
