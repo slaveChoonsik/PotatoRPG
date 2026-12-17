@@ -21,7 +21,7 @@ async function rkSend(){ // 바뀐 게 있을 때만 올려요
 setInterval(()=>{try{rkSend()}catch(e){}},60000);
 
 /* ---------- 화면 ---------- */
-const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb gimg" data-act="rank" title="전투력 랭킹" aria-label="전투력 랭킹"><img src="assets/ui/btn_rank.png?v=1" alt=""></button>`;
+const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb gimg" data-act="rank" title="전투력 랭킹" aria-label="전투력 랭킹"><img src="assets/ui/btn_rank.png?v=2" alt=""></button>`;
 /* 서버가 준 값은 아는 이름일 때만 써요 (모르는 용병이면 기본 직업 얼굴) */
 const rkHas=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 function rkMerc(t){const b=rkHas(CL,t.base)?t.base:'war',uq=rkHas(UNIQ,t.uq)?t.uq:null,job=rkHas(JOBS,t.job)?t.job:b,gr=rkHas(GRADE,t.gr)?t.gr:'N';
