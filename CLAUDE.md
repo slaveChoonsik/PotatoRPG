@@ -73,7 +73,7 @@
 - 던전 영웅 드랍: `dropFx(x,y,등급,1)`이면 오라가 그 층 바닥에 남고, 획득 연출은 `S.acqQ`에 쌓였다가 마을에서 `acqPoll`이 보상창 뒤에 보여 준다. 던전 안에서 `showAcquire`를 바로 부르지 않는다.
 - 마을 메타몽 말 걸기는 `mmTalk`, 목소리는 `MONGA.play()`(`assets/sfx/mong.mp3`).
 - 위층 포탈 범위는 `PZONE`(08-rooms.js)에 층별 마법진 타원으로 적혀 있고 `onPortal(x,y)`로 판정한다. 던전 층 그림을 바꾸거나 새 던전을 만들면 여기도 추가.
-- 전투력 랭킹은 `23b-ranking.js`(화면·전송) + `supabase/004_ranking.sql`(서버). 가장 강한 용병 4명의 합이고 요리·펫 버프, 피로·부상은 뺀다(`rkPow`). 만렙·장비 한계를 올리면 SQL의 `rank_merc_cap()`(용병 1명 상한 20000)도 올린다. 테스트서버는 예시 순위(`rkDemo`)만 나온다.
+- 전투력 랭킹은 `23b-ranking.js`(화면·전송) + `supabase/004_ranking.sql`(서버). 가장 강한 용병 4명의 합이고 요리·펫 버프, 피로·부상은 뺀다(`rkPow`). 만렙·장비 한계를 올리면 SQL의 `rank_merc_cap()`(용병 1명 상한 20000)도 올린다. 테스트서버는 예시 순위(`rkDemo`)만 나온다. 화면은 가로면 그림 화면 `#rkov`(`assets/ui/rank.jpg` 1672×941, `rkShow`), 세로면 기존 창(`rkFrame`). 순위 줄·메달·얼굴 액자는 `assets/ui/rank/*.webp`(`tools/rankcut.py`로 시트에서 땀).
 - 친구·용병 대여는 `23c-friends.js` + `supabase/005_friends.sql`. 친구는 닉네임으로만 찾고, 대여는 한국 시간 자정 기준 하루 1번(친구 전체 통틀어)·던전 1회 동행. 빌린 용병은 `S.guest`(얼린 능력치 `gst`)이며 **`S.roster`/`S.party`에 넣지 않는다**(장비 복사·랭킹 부풀리기 방지). 던전 안의 용병인지 볼 때는 `S.roster.includes` 대신 `inRun(m)`을 쓴다. 합류 `guestJoin`, 반납 `guestLeave`(afterRun). 테스트서버는 예시 친구(`frDemo`)만 나온다.
 - 친구 창 그림은 `assets/ui/friend/`(`tools/friendui.py`로 시트에서 만듦), 자리는 `05-friends.css`에 그림 픽셀 단위 `--u`로 적는다. 세로 화면(가로≤세로)은 `win_p`·`card_p`·`tab_p`를 따로 쓴다. 긴 글자는 `frFit`이 줄인다.
 - SQL 003·004·005(닉네임·랭킹·친구)는 실서버에 적용 완료(2026-12-17 확인).
