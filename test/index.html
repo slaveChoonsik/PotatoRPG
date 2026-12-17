@@ -367,7 +367,7 @@ body,#cutmono p,#cutsys .cs b,.tutor,.ep0w .ep0o{word-break:keep-all;overflow-wr
 .dish{display:inline-block;background-size:500% 300%;background-repeat:no-repeat;image-rendering:auto}
 .dish.sm{width:2.4cqw;height:2.4cqw;vertical-align:middle;margin-right:.3cqw}
 .ckempty{display:flex;align-items:center;justify-content:center;text-align:center;color:#6a4a40;font-size:1.25cqw;font-weight:700}
-.ckar{border-radius:30%}.ckar:hover{background:#ffd98a44!important}
+.ckar{border-radius:30%}.ckar.off{opacity:.35;pointer-events:none}.ptbar{position:absolute;cursor:pointer;touch-action:none}.ptbar i{position:absolute;left:12%;right:12%;min-height:8%;border-radius:99px;background:linear-gradient(90deg,#fff4c8,#ffd27a);border:.15cqw solid #8a3a7a;box-shadow:0 0 .5cqw #fff;pointer-events:none}.ckar:hover{background:#ffd98a44!important}
 .ckinfo{display:flex;align-items:center;gap:1cqw;font-size:1.02cqw;color:#5a3a30;line-height:1.35}
 .ckinfo span{flex:1}.ckinfo b{color:#4a2018}.ckinfo .bad{color:#c03020}.ckinfo .dim{color:#8a6a5a}
 .ckgo{flex:none;background:#7a4a3a!important;color:#fff4e0!important;border:.2cqw solid #e8b878!important;border-radius:.8cqw!important;padding:.6cqw 1.2cqw!important;font-size:1.1cqw!important;font-weight:800}
@@ -2380,7 +2380,7 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),
  const m=S.roster.find(z=>z.id===PT.sel),g=m?(GST[m.gr||'N']||2):0,j=m&&JOBS[m.job];
  st.innerHTML=`<button class="uix csx" style="${X(1484,95,76,72)}" data-pt="close"></button>${tabs}
  <button class="cssort" style="${X(806,198,124,52)}" data-pt="sort" title="정렬 방향 바꾸기">${PT.asc?'<i>▲</i>':''}</button>${cells}
- <button class="ckar" style="${X(885,286,38,46)}" data-pt="up"></button><button class="ckar" style="${X(885,658,38,46)}" data-pt="dn"></button>${sl}
+ <button class="ckar ${PT.off>0?'':'off'}" style="${X(885,286,38,46)}" data-pt="up" aria-label="위로"></button><button class="ckar ${PT.off<rows-3?'':'off'}" style="${X(885,658,38,46)}" data-pt="dn" aria-label="아래로"></button><div class="ptbar" style="${X(893,336,22,318)}"><i style="top:${rows>3?PT.off/(rows-3)*(100-300/rows):0}%;height:${Math.min(100,300/rows)}%"></i></div>${sl}
  <div class="csport" style="${X(980,508,150,155)}">${m?`<img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt="">`:''}</div>
  <div class="csstar pts" style="${X(1158,484,290,62)}">${m?`<b class="fit1"><i>${esc(m.name)}</i> <small>Lv.${m.lv}</small></b><span class="ystar">${'★'.repeat(g)}</span>`:'<b class="dim">용병을 골라요</b>'}</div>
  ${(()=>{const t1=m?((j&&j.role)||'-'):'-';return`<div class="csv ptv ptrole" style="${X(1376,566,150,46)}">${esc(t1)}</div>`})()}
@@ -2398,7 +2398,9 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),
    if(PT.sel!==id){PT.sel=id;if(i<0&&S.party.length<4&&canSortie(mm))S.party.push(id);save();return ptR()}
    if(i>=0){if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(i,1)}else{if(!canSortie(mm))return toast('부상이 심해서 출전할 수 없어요');if(S.party.length>=4)return toast('파티는 최대 4명이에요. 위 칸을 눌러 먼저 빼 주세요');S.party.push(id)}save();return ptR()}
   if(a==='auto'){const c=S.roster.filter(canSortie).sort((x,y)=>mPow(y)-mPow(x)).slice(0,4);if(!c.length)return;const rk=x=>{const b=(JOBS[x.job]||{}).base;return b==='war'?0:b==='rog'?1:b==='arc'?2:b==='mag'?3:4};S.party=c.sort((x,y)=>rk(x)-rk(y)).map(x=>x.id);save();toast('전투력 순으로 자동 편성했어요');return ptR()}};
- st.onwheel=e=>{if(e.clientX<st.getBoundingClientRect().left+st.clientWidth*.56){PT.off+=e.deltaY>0?1:-1;ptR()}}}
+ /* 휠: 목록 쪽 아무 데서나 (트랙패드는 조금씩 모아서 한 줄) · 막대: 누르거나 끌어서 이동 */
+ st.onwheel=e=>{if(e.clientX>=st.getBoundingClientRect().left+st.clientWidth*.56)return;e.preventDefault();PT.wh=(PT.wh||0)+e.deltaY*(e.deltaMode?40:1);if(Math.abs(PT.wh)<40)return;const d=PT.wh>0?1:-1;PT.wh=0;const o=PT.off;PT.off=Math.max(0,Math.min(rows-3,PT.off+d));if(PT.off!==o)ptR()};
+ {const bar=st.querySelector('.ptbar');if(bar&&rows>3)bar.onpointerdown=e=>{e.preventDefault();e.stopPropagation();bar.setPointerCapture(e.pointerId);const go=q=>{const r=bar.getBoundingClientRect(),k=Math.max(0,Math.min(1,(q.clientY-r.top)/r.height)),n=Math.round(k*(rows-3));if(n!==PT.off){PT.off=n;ptR()}};go(e);bar.onpointermove=go;bar.onpointerup=bar.onpointercancel=()=>{bar.onpointermove=null}}}}
 
 
 /* ===== 시작 주인공 선택 ===== */
