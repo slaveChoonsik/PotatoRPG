@@ -237,9 +237,10 @@ function iceClear(u){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const 
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=300;lines.push('완주 보상: 골드 +300')}
  const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'얼음 궁전의 마녀',f:'assets/ice/iboss_face.png?v=1',t:'…봄이 오는 소리가, 이렇게 따뜻했던가.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('얼음 궁전 완주!','얼어붙었던 궁전에 따스한 햇살이 스며들었어요.',lines)})},1300)}
-/* 여우 신사 전용 영웅: 몬스터 처치 시 확률 드랍 (일반 1.2% · 중간보스 15% · 수호자 35%) */
+/* 여우 신사 전용 영웅: 몬스터 처치 시 확률 드랍 (★4 이하: 일반 1.2% · 중간보스 15% · 최종 보스 21% / ★5 청월·블러프: 최종 보스에서만 UQ5_DROP 고정) */
+const UQ5_DROP=.005;
 function foxUqDrop(u){const fin=u.boss&&D.floor>=DT().F,pool=Object.keys(UNIQ).filter(k=>UNIQ[k].drop===D.th&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&(UNIQ[k].gr!=='L'||fin));if(!pool.length||S.roster.length>=capOf())return;
- const ch=u.boss?(fin?.35:.15):.012;if(Math.random()>=ch)return;const L5=pool.filter(k=>UNIQ[k].gr==='L'),k=fin&&L5.length&&Math.random()<.4?pick(L5):pick(pool.filter(k=>UNIQ[k].gr!=='L').length?pool.filter(k=>UNIQ[k].gr!=='L'):pool),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
+ const L5=pool.filter(k=>UNIQ[k].gr==='L'),lo=pool.filter(k=>UNIQ[k].gr!=='L'),ch=lo.length?(u.boss?(fin?.21:.15):.012):0,p5=L5.length?UQ5_DROP:0,rr=Math.random();if(rr>=p5+ch)return;const k=rr<p5?pick(L5):pick(lo),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
  try{const [bx,by]=C32(u);dropFx(bx,by+14,GSTAR[q.gr]||3,1)}catch(e){}dlog(`✦ ★${GSTAR[q.gr]||3} 영웅의 기운이 바닥에 피어올랐어요! 던전이 끝나면 만날 수 있어요`,'gold');(S.acqQ=S.acqQ||[]).push({id:m.id,uq:k});save()}
 /* 던전에서 얻은 영웅: 마을로 돌아와 보상창까지 닫은 뒤 한 명씩 획득 연출 (도중에 새로고침해도 이어짐) */
 function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D||SCREEN!=='village'||modalOpen()||document.querySelector('#cutsub,#petacq,#sqdone,#heropick,#wmenu')||CUT.on||SQ.busy||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
