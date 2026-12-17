@@ -878,6 +878,22 @@ body:has(:is(#frov,#qlov)) .ep0w{visibility:hidden}body:has(:is(#frov,#qlov)) #t
 .qlc .frtx,.qlc:has(.frbt) .frtx{width:46%;top:34%;height:46%;align-items:flex-start;gap:calc(14*var(--u))}.qlc:has(.frbt) .frtx{height:31%}.qlc .frtx p{flex-direction:column;gap:calc(6*var(--u))}.qlc .frtx b{font-size:calc(40*var(--u))}.qlc .frtx b,.qlc .frtx>span{white-space:normal;word-break:keep-all}.qlc .frtx>span{line-height:1.3}
 .qlc .frbt button{font-size:calc(36*var(--u))}.qlq{font-size:calc(84*var(--u))}
 .qlv{grid-template-columns:1fr;align-content:start;gap:calc(34*var(--u));padding:calc(30*var(--u)) calc(44*var(--u))}.qltx{gap:calc(22*var(--u))}.qltx small{font-size:calc(34*var(--u))}.qltx h3{font-size:calc(52*var(--u))}.qltx p{font-size:calc(38*var(--u))}.qltx li{font-size:calc(33*var(--u))}}
+/* 서브퀘 #11 롤렉스 확대 · 후원 선택창 */
+#sqzoom.rolex .bg{background:radial-gradient(circle,#fff3c0 0,#c98a1c 42%,#241004 100%)}#sqzoom.rolex img{width:min(52vh,58vw);height:min(60vh,66vw);object-fit:contain}
+#sqzoom.rolexb .bg{background:radial-gradient(circle,#ffe9b0 0,#8a5a2a 45%,#1c0c08 100%)}#sqzoom.rolexb img{width:auto;height:150vh;top:88%;left:42%;image-rendering:auto}
+#sqzoom .rxs{position:absolute;z-index:3;left:50%;top:50%;width:min(30vh,30vw);height:min(30vh,30vw);margin:calc(min(30vh,30vw)/-2);background:radial-gradient(circle,#fff 0 6%,#fff6c8aa 12%,transparent 46%);opacity:0;pointer-events:none;animation:rxs 1.1s ease-out infinite}
+#sqzoom .rxs:before,#sqzoom .rxs:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fffbe0 50%,transparent) center/100% 5% no-repeat}#sqzoom .rxs:after{transform:rotate(90deg)}
+@keyframes rxs{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1.15) rotate(30deg)}100%{opacity:0;transform:scale(.5) rotate(70deg)}}
+#sq11c{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:#0a041499;animation:sqFade .25s;font-family:'GameKR','Nanum Gothic','Malgun Gothic',sans-serif}
+#sq11c .bx{width:min(88vw,460px);box-sizing:border-box;padding:24px 24px 22px;border-radius:20px;border:3px solid #e9b866;background:linear-gradient(180deg,#5a2a7a,#2a1040);box-shadow:0 0 0 2px #2a0f3c,0 10px 40px #000a;color:#fff;text-align:center;display:grid;gap:12px}
+#sq11c p{margin:0 0 4px;font-size:clamp(17px,2.6vw,21px);font-weight:900;color:#fff2c8;line-height:1.4}
+#sq11c button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 18px;border-radius:14px;border:2px solid #e9b866;background:linear-gradient(#8a3aa8,#5a2080);color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer;text-align:left}
+#sq11c button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffe08a;color:#4a1a5a;font-size:15px}#sq11c button span{flex:1;min-width:0}#sq11c button small{font-size:13px;font-weight:700;color:#ffe9a8;white-space:nowrap}
+#sq11c button:hover:not(:disabled),#sq11c button:focus-visible{filter:brightness(1.18);outline:2px solid #fff2c8}#sq11c button:disabled{filter:grayscale(.8);opacity:.6;cursor:default}#sq11c button:disabled small{color:#ffb0a0}
+#sq11c.out{opacity:0;transition:opacity .2s}
+.hls4{position:absolute;left:0;right:0;bottom:-2%;display:flex;justify-content:center}.hls4 img{width:19%!important;height:auto!important;opacity:0;animation:hls4 .4s cubic-bezier(.2,1.6,.4,1) forwards!important}@keyframes hls4{from{opacity:0;transform:scale(2.4) rotate(-40deg)}to{opacity:1;transform:none}}
+#petacq .pic.rel,#petacq .pic{position:relative}
+@media(max-width:480px){#sq11c .bx{padding:20px 16px 18px}#sq11c button{font-size:16px;padding:10px 12px;gap:9px}#sq11c button span{white-space:nowrap}#sq11c button small{font-size:12px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -1547,7 +1563,7 @@ const OUTN=["여행자 코트", "세일러 교복", "숲지기 망토", "견습 
 const ofiOk=it=>{if(!it||it.slot!=='a')return it;const r=it.rar||0;if(r<1)return it;const row=it.ofi==null?-1:Math.floor(it.ofi/10),want=r>=4?[3,4]:[r-1];if(!want.includes(row)){it.ofi=ofiRoll(r);it.name=OUTN[it.ofi]}return it};
 const ofiRoll=ri=>{const row=ri>=4?(Math.random()<.5?3:4):ri-1;return row*10+Math.floor(Math.random()*10)};
 const ASL={h:0,a:1,g:2,b:3,k:4},aSetOf=it=>it.aset!=null?it.aset:it.rc==='heavy'?1:it.rc==='light'?0:it.rc==='robe'?2:(it.id||0)%3;
-const aIcon=(it,c='')=>it.ofi!=null?`<i class="wic oic ${c}" style="background-position:${(it.ofi%10)/9*100}% ${Math.floor(it.ofi/10)/4*100}%"></i>`:`<i class="wic aic ${c}" style="background-position:${(aSetOf(it)*5+ASL[it.slot])/14*100}% ${Math.min(4,it.rar||0)/4*100}%"></i>`;
+const aIcon=(it,c='')=>it.pic?`<i class="wic ${c}" style="background:url(${it.pic}) center/contain no-repeat"></i>`:it.ofi!=null?`<i class="wic oic ${c}" style="background-position:${(it.ofi%10)/9*100}% ${Math.floor(it.ofi/10)/4*100}%"></i>`:`<i class="wic aic ${c}" style="background-position:${(aSetOf(it)*5+ASL[it.slot])/14*100}% ${Math.min(4,it.rar||0)/4*100}%"></i>`;
 const itName=it=>`${ofiOk(it)&&''}${it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc)}<b style="color:${RAR[it.rar].c}">${it.wst?`<span class="wst">${'★'.repeat(it.wst)}</span> `:`[${RAR[it.rar].n}] `}${esc(it.name)}${it.en?' +'+it.en:''}</b>`;
 const canWear=(m,it)=>it.sq2?'선물할 물건':!it.cls.includes(m.base)?'직업 제한':it.slot!=='w'&&m.lv<it.req?`Lv.${it.req} 필요`:'';
 const reqTx=it=>it.slot==='w'?'':` · 착용 Lv.${it.req} 이상`; // 무기는 레벨 제한 없음
@@ -6764,6 +6780,8 @@ function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fan
   <div class="lb" style="left:39.42%;top:63.27%;width:21.33%;height:3.79%">${esc(lab)}</div>
   ${its.map((o,k)=>`<div class="sl ${o.neg?'neg':''}" style="${SL[k]};top:69.19%;width:12.4%;height:13.02%">${o.ic}<em>${esc(o.tx)}</em></div>`).join('')}
   <button style="left:29.18%;top:87.95%;width:41.81%;height:9.72%">확인</button></div>`;
+ /* 긴 제목은 이름판 안에 들어가게 줄여요 */
+ {const b=d.querySelector('.np b'),fit=()=>{if(!b||!b.isConnected)return;b.style.fontSize='';b.style.whiteSpace='nowrap';const W=b.parentNode.clientWidth*.82,w=b.offsetWidth;if(w>W)b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)*W/w+'px'};requestAnimationFrame(fit);try{document.fonts.ready.then(fit)}catch(e){}}
  let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;setTimeout(()=>{d.onclick=go},500);if(window.EP0AUTO)setTimeout(go,1200)})}
 /* 저장 확인(로컬 + 클라우드) */
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}
@@ -8034,11 +8052,12 @@ const QLOG=[
  {id:'SQ_006',no:'06',t:'의사면허가 가지고싶어요.',ic:'assets/u/doctor_face.png?v=501',im:'assets/u/doctor_full.png?v=2',fit:1,d:'아침부터 기다리던 의사맨이 무면허 의료행위를 하면 어떻게 되는지 물었다. 설마 면허가 없냐고 되묻자, 그대로 순간이동해 사라졌다.'},
  {id:'SQ_007',no:'07',t:'너임마번쩍',ic:'assets/sq/polish.png?v=2',im:'assets/sq/polish.png?v=2',fit:1,d:'식당에서 대머리들이 광택제를 두고 다투더니 한꺼번에 도망쳤다. 떨어뜨리고 간 광택제는 의사맨에게 500골드를 받고 넘겼다.',r:()=>['500 골드']},
  {id:'SQ_008',no:'08',t:'메타몽 마피아',ic:'assets/sq/mf/doc_f1.png?v=1',im:'assets/sq/mf/doc_f1.png?v=1',fit:1,d:'비밀창고에서 대머리로 변신한 메타몽을 찾는 마피아 게임이 열렸다. 무고한 대머리가 처형되는 사이 진짜 메타몽들은 지루해하며 나가 버렸고, 나도 집에 갔다.'},
- {id:'SQ_009',no:'09',t:'저도 강해지고싶음.',ic:'assets/sq/mf/doc_f0.png?v=1',im:'assets/u/doctor4_full.png?v=1',fit:1,d:'파워업한 모습을 부러워한 의사맨과 함께 도야를 찾아갔다. 연세탈모의원 5바퀴는 농담이었다지만 정말로 돌고 왔고, 도야는 약속대로 마법을 걸어 주었다. 반짝?번쩍이 무슨 뜻인지는 끝내 듣지 못했다.',r:()=>['의사맨 ★4 승급']}];
+ {id:'SQ_009',no:'09',t:'저도 강해지고싶음.',ic:'assets/sq/mf/doc_f0.png?v=1',im:'assets/u/doctor4_full.png?v=1',fit:1,d:'파워업한 모습을 부러워한 의사맨과 함께 도야를 찾아갔다. 연세탈모의원 5바퀴는 농담이었다지만 정말로 돌고 왔고, 도야는 약속대로 마법을 걸어 주었다. 반짝?번쩍이 무슨 뜻인지는 끝내 듣지 못했다.',r:()=>['의사맨 ★4 승급']},
+ {id:'SQ_011',no:'11',t:'롤렉스차고있지만 컵라면은 먹고싶어',ic:'assets/sq/rolex/f0.png?v=1',im:'assets/sq/rolex/big.png?v=1',fit:1,d:'금빛 롤렉스를 찬 정장 대머리가 컵라면이 먹고 싶다며 천 골드를 달라고 했다. 왜 시계를 팔지 않는지는 끝내 알 수 없었다.',r:Q=>Q.choice==='give'?['★4 핑크하이힐','후원금 -1,000 골드']:Q.choice?['후원하지 않음']:[]}];
 const QL={tab:'on',id:'',y:0},qlMain=q=>q.id[0]==='e';
 /* ??? 탭 힌트: [먼저 끝내야 하는 퀘스트들, 힌트]. 실제 시작 조건과 같아야 하고, 이야기 내용은 적지 않아요 */
 const QLH={ep0:[[],'길드에 첫발을 들이면 시작돼요'],ep1:[['ep0'],'교육을 마친 다음 날 아침을 맞이해 보세요'],ep2:[['ep1'],'며칠 지낸 뒤 중앙 광장을 걸어 보세요'],ep3:[['ep2','SQ_003'],'광장 분수대 앞의 낯선 사람에게 말을 걸어 보세요'],ep4:[['ep3'],'곧 이야기가 이어질 거예요'],
- SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[[],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[[],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[[],'춘식이 식당에 들러 보세요'],SQ_008:[[],'사흘 연속으로 비밀창고에 들러 보세요'],SQ_009:[['ep4','SQ_002'],'수용소 안 주인공 숙소를 둘러보세요']};
+ SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[[],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[[],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[[],'춘식이 식당에 들러 보세요'],SQ_008:[[],'사흘 연속으로 비밀창고에 들러 보세요'],SQ_009:[['ep4','SQ_002'],'수용소 안 주인공 숙소를 둘러보세요'],SQ_011:[[],'던전을 다섯 번 완주한 뒤 모험가 길드에 들러 보세요']};
 function qlHint(q){const H=QLH[q.id];if(!H)return'아직 만나지 못한 이야기예요';const w=H[0].map(id=>QLOG.find(x=>x.id===id)).find(x=>x&&qlSt(x)!=='done');return w?`먼저 ${qlTag(w)}${/[136780]$/.test(w.no)?'을':'를'} 마쳐 주세요`:H[1]}
 /* 이 상태들은 아직 퀘스트를 만나기 전 (날짜 세는 중·발동 대기) */
 const QLPRE=['LOCKED','WAITING','COUNTING','AVAILABLE','VISIT_RECORDED','UNLOCKED'];
@@ -8181,6 +8200,68 @@ function sq9Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(Q.st==='FINAL_DIALOGUE')return sqRun(async()=>{await sq9Set(0);await sq9d()})
  }catch(e){console.error('sq9Poll',e)}}
 setInterval(sq9Poll,300);
+/* ===================== SUB QUEST #11 「롤렉스차고있지만 컵라면은 먹고싶어」 (모험가길드 1층) =====================
+   - 개방: 모든 던전 완주 횟수 합계 5회 이상(예전 기록 포함). 그 뒤 길드 건물에 새로 들어오면 자동 시작
+   - S.sq.SQ_011 = {st, choice:'give'|'no', paid, given, itemId, done}. 고르는 순간 골드·장비·선택을 한 번에 저장하고, 그 뒤엔 다시 고를 수 없음
+   - 도중에 꺼지면: 고르기 전이면 다음에 길드에 들어올 때 이어지고, 고른 뒤면 고른 쪽의 남은 장면부터 */
+const sq11=()=>sqQ('SQ_011'),SQ11COST=1000,RXA='assets/sq/rolex/';SQIDS.push('SQ_011');
+/* 던전 완주 횟수: S.martClear, S.castleClear … 처럼 '이름+Clear' 숫자를 전부 더한다 (새 던전도 자동 포함) */
+const dunClears=()=>Object.keys(S).reduce((a,k)=>a+(/Clear$/.test(k)&&typeof S[k]==='number'?S[k]:0),0);
+{const r=(a,n)=>Array.from({length:n},(_,i)=>a+i);EPA.rolex={im:RXA+'man.png?v=1',cw:230,ch:190,ref:150,foot:10,runR:1,F:{idle:r(0,5),front:[5],stand:[7],back:[6],fw:r(9,8),run:r(17,8),bw:r(25,8),greet:[33],hand:[34],hand2:[35],say:[36],show:[37],coin:[38],bag:[39],pocket:[40,41],heel:[42],give:[43],sigh:[44],noodle:[45],sway:[46,47],fall:[48,49,50],down:[50]}}}
+const RX=(t,i=0)=>({n:'정장 대머리',f:RXA+'f'+i+'.png?v=1',t}),sq11St=st=>sqSet('SQ_011',{st});
+const rxP=(an,o={})=>cutAnim('rx',an,Object.assign({ms:230,flip:0},o));
+const SQ11ME=[.545,.745],SQ11RX=[.45,.745];
+/* 손목의 롤렉스 반짝 (동작마다 손목 위치가 다름) */
+function rxShine(dx=.014,up=.52){const a=CUT.acts.rx;if(!a)return;mfx('spark',a.x+dx,a.y,{up,w:.9,ay:.5,ms:90});try{SFX.play('harp')}catch(e){}}
+function rxHead(){const a=CUT.acts.rx;if(!a)return;mfx('flash',a.x,a.y,{up:.97,w:.9,ay:.5,ms:80});try{SFX.play('buff')}catch(e){}}
+async function rxZoom(big){try{SFX.play('harp')}catch(e){}await sqZoom(RXA+(big?'big':'watch')+'.png?v=1',big?'rolexb':'rolex');const d=$('#sqzoom');if(d)d.insertAdjacentHTML('beforeend','<i class="rxs"></i>');for(let i=0;i<2;i++){try{SFX.play('harp')}catch(e){}await wait(window.EP0AUTO?500:900)}await sqZoomHide()}
+/* 무대: 이어하기용으로 두 사람을 자리에 세운다 */
+async function sq11Set(){e4Cut();T2.goal=null;if(T2.pan!=='ghq1'){await cutGo('ghq1',SQ11ME[0],SQ11ME[1],3)}T2.x=SQ11ME[0];T2.y=SQ11ME[1];cutFace('me',3);T2.camX=.5;T2.camY=.85;cutAct('rx','rolex',SQ11RX[0],SQ11RX[1],'idle',{free:1,ms:230});await imgReady(EPA.rolex.im,3000)}
+
+/* ---------- SCENE 01 : 배고픈 대머리 ---------- */
+async function sq11a(){sq11St('STARTED');e4Cut();T2.goal=null;await imgReady(EPA.rolex.im,3000);const ex=T2P.ghq1.exit;await cutWalk('me',.5,.74,{spd:.17});cutFace('me',0);
+ sq11St('BALD_ARRIVAL');try{SFX.play('door')}catch(e){}cutAct('rx','rolex',ex[0],.965,'bw',{free:1,ms:95});cutCam(.5,.85,900);const st=setInterval(()=>{try{SFX.play('step')}catch(e){}},330);await cutWalk('rx',.5,.845,{spd:.085,direct:true});clearInterval(st);rxP('back');await wait(350);
+ await epSay(RX('님아.',1));cutFace('me',2);cutEmo('me','e:q',1300);await epSay(ME('네?'));
+ await Promise.all([cutWalk('me',SQ11ME[0],SQ11ME[1],{spd:.14}),(async()=>{await wait(200);await cutWalk('rx',SQ11RX[0],SQ11RX[1],{spd:.11,direct:true})})()]);cutFace('me',3);rxP('idle');rxHead();await wait(500);
+ sq11St('DONATION_REQUEST');rxP('greet');await epSay(RX('님아 저 배고픔. 후원하셈.'),ME('…후원이요?'));rxP('hand');await epSay(RX('천골드만 주셈.'));rxP('show');rxShine(.02,.5);await wait(700);await rxZoom(0);
+ rxP('hand2');await epSay(IN('저 시계가 내 전 재산보다 비싸 보이는데.'));await sqCard('SUB QUEST #11','롤렉스차고있지만 컵라면은 먹고싶어','서브퀘스트 발생!');await sq11b()}
+/* ---------- SCENE 02 : 컵라면이 먹고 싶음. ---------- */
+async function sq11b(){sq11St('CUP_NOODLE_DIALOGUE');rxP('hand2');await wait(1300);rxP('noodle');try{SFX.play('pop')}catch(e){}await epSay(RX('저 컵라면 먹고싶음. 주셈.'));cutEmo('me','gloom',1500);await epSay(ME('…….'));await rxZoom(1);
+ await epSay(IN('컵라면 하나 사 먹을 돈이 없다고?'));rxP('hand2');{const a=CUT.acts.rx,x0=a.x;await cutTween(450,e=>{a.x=x0+.016*e})}for(let i=0;i<2;i++){rxHead();await wait(420);rxShine(.03,.44);await wait(480)}
+ await epSay(IN('시계를 팔면 컵라면 공장도 살 수 있을 것 같은데.'));await sq11c()}
+/* ---------- SCENE 03 : 선택 ---------- */
+function sq11Ask(){return new Promise(res=>{const d=cutOv('sq11c'),t0=performance.now(),poor=(S.gold|0)<SQ11COST;try{SFX.play('open')}catch(e){}
+ d.innerHTML=`<div class="bx" role="dialog" aria-label="후원 선택"><p>정장 대머리에게 후원하시겠습니까?</p><button data-c="give" ${poor?'disabled':''}><b>1</b><span>1,000골드 주기</span><small>${poor?'골드 부족':'보유 '+numF(S.gold)+'골드'}</small></button><button data-c="no"><b>2</b><span>안 주기</span></button></div>`;
+ const go=v=>{if(d._gone||performance.now()-t0<350)return;if(v==='give'&&(S.gold|0)<SQ11COST)return;d._gone=1;removeEventListener('keydown',kd,true);try{SFX.play('event')}catch(e){}sq11Pick(v);d.classList.add('out');setTimeout(()=>{d.remove();res(v)},220)};
+ const kd=e=>{if(e.key==='1'||e.key==='2'){go(e.key==='1'?'give':'no')}if(!['Tab','Enter',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',kd,true);
+ d.onclick=e=>{const b=e.target.closest('[data-c]');if(b&&!b.disabled)go(b.dataset.c)};if(window.SQ11AUTO)setTimeout(()=>go(window.SQ11AUTO),700)})}
+/* 선택 확정: 골드 차감 + 장비 지급 + 선택 기록을 한 번에 (최초 1회) */
+function sq11Pick(v){const Q=sq11();if(!Q||Q.choice)return;if(v==='give'){if((S.gold|0)<SQ11COST)return;const it=sq11Heels();S.gold-=SQ11COST;S.items.push(it);Object.assign(Q,{choice:'give',paid:SQ11COST,given:1,itemId:it.id,st:'DONATION_ACCEPTED'})}else Object.assign(Q,{choice:'no',paid:0,given:0,st:'DONATION_REFUSED'});save()}
+/* ★4(영웅) 신발. 전용 능력치가 정해지기 전이라 같은 등급 신발의 기본 능력치만 쓰고 추가 옵션은 없음 */
+function sq11Heels(){const rc=RECIPE.find(r=>r.id==='boots'),lv=Math.max(1,Math.min(10,Math.ceil(Math.max(1,...S.roster.map(m=>m.lv))/4))),k=RAR[3].m;return{id:++S.uid,rc:'boots',slot:'b',cls:rc.cls.slice(),lv,rar:3,req:reqLv(lv),name:'핑크하이힐',spd:Math.round((1+lv*.5)*k),def:Math.round(lv*k),aset:0,opt:[],pic:RXA+'heels.png?v=1',sq11:1}}
+async function sq11c(){sq11St('CHOICE_PENDING');rxP('hand2');rxShine(.03,.44);await wait(500);const v=await sq11Ask();await sqCommit(sv=>sv.sq&&sv.sq.SQ_011&&sv.sq.SQ_011.choice);try{render()}catch(e){}await (v==='give'?sq11d():sq11e())}
+/* ---------- SCENE 04-A : 1,000골드 주기 ---------- */
+async function sq11d(){const Q=sq11();if(Q.st!=='HEELS_ACQUIRED'){cutFace('me',3);rxP('coin');try{SFX.play('coin')}catch(e){}await sqPop('-1,000 G','정장 대머리에게 후원했습니다.','#ffd84a');rxP('bag');try{SFX.play('coin')}catch(e){}await wait(800);rxP('idle');await epSay(RX('감사감사.'));
+  rxP('pocket',{ms:330});for(let i=0;i<4;i++){try{SFX.play('nd')}catch(e){}await wait(330)}rxP('heel');try{SFX.play('pop')}catch(e){}await wait(900);await epSay(RX('며칠전에 주운거임.',1));rxP('give');{const a=CUT.acts.rx,x0=a.x;await cutTween(500,e=>{a.x=x0+(SQ11RX[0]+.022-x0)*e})}cutEmo('me','e:q',1500);await epSay(ME('……?'));
+  await cutFade(.85,500);sq11St('HEELS_ACQUIRED');const it=S.items.find(x=>x.id===Q.itemId);
+  await sqItemAcq({top:'SPECIAL ITEM ACQUIRED',title:'특별 장비 획득!',html:`<img src="${RXA}heels.png?v=1" alt=""><span class="hls4">${[0,1,2,3].map(i=>`<img src="assets/tr/st4.png?v=1" alt="★" style="animation-delay:${.6+i*.22}s!important">`).join('')}</span>`,name:'핑크하이힐 × 1',desc:'“며칠 전에 주운 물건이라고 한다.”'+(it?` 신발 · ${itStat(it).replace(/<[^>]+>/g,'').trim()}`:''),saved:1});rxP('idle');await cutFade(0,400)}
+ await epSay(IN('이걸 팔아서 컵라면을 사 먹으면 되는 거 아닌가….'));await sq11Fin()}
+/* ---------- SCENE 04-B : 안 주기 ---------- */
+async function sq11e(){const Q=sq11(),a=CUT.acts.rx;if(Q.st!=='BALD_COLLAPSED'){rxP('hand');await wait(700);rxP('sigh');try{SFX.play('ep0sigh')}catch(e){}await wait(900);await epSay(RX('아.. 배고픔..',3));rxP('sway',{ms:280});{const x0=a.x;await cutTween(1500,e=>{a.x=x0+Math.sin(e*Math.PI*4)*.007})}
+  sqBgm('');await cutAnim('rx','fall',{once:true,ms:300});try{SFX.play('die');SFX.play('heavy')}catch(e){}cutShake(350);for(let i=0;i<5;i++)mfx('fade',a.x+(i-2)*.02,a.y+.01,{w:.8,ay:.9,ms:70,t0:performance.now()+i*40});sq11St('BALD_COLLAPSED')}
+ else sqBgm('');rxP('down');mfZoom(a.x+.035,a.y-.06,2,1100);await wait(1400);for(let i=0;i<3;i++){rxShine(.017,.16);await wait(800)}await epSay(ME('…….'));rxShine(.017,.16);await wait(1300);await sq11Fin()}
+async function sq11Fin(){await cutFade(1,900);const Q=sq11();Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});await sqCommit(sv=>sv.sq&&sv.sq.SQ_011&&sv.sq.SQ_011.done);epClear();CUT.mfx=[];mfZoom(.5,.5,1,0);T2.camX=T2.camY=null;sqBgm(undefined);cutEnd();try{render()}catch(e){}
+ await sqDone('11','롤렉스차고있지만 컵라면은 먹고싶어',Q.choice==='give'?`<span>획득 보상</span><p><img src="${RXA}heels.png?v=1" alt="">핑크하이힐 ×1</p>`:'<span>획득 보상 없음</span>');toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,600)}
+
+/* ---------- 개방 · 발동 · 이어하기 ---------- */
+let SQ11PAN=null,SQ11IN=0;const inGH=p=>!!p&&p.startsWith('ghq');
+function sq11Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const pan=SCREEN==='village'?T2.pan:null;if(!pan){SQ11IN=0}else if(pan!==SQ11PAN){if(!inGH(pan))SQ11IN=0;else if(!inGH(SQ11PAN))SQ11IN=1}SQ11PAN=pan;
+ S.sq=S.sq||{};let Q=S.sq.SQ_011;if(!Q){if(dunClears()<5)return;Q=S.sq.SQ_011={st:'AVAILABLE',openDay:S.day};save();SQ11IN=0}
+ if(Q.st==='COMPLETED'||!pan||!sqFree()||!sqVil())return;
+ if(Q.choice)return sqRun(async()=>{await sq11Set();await (Q.choice==='give'?sq11d():sq11e())});
+ if(SQ11IN&&pan==='ghq1')return sqRun(async()=>{if(Q.st==='CHOICE_PENDING'){await sq11Set();await sq11c()}else await sq11a()})
+ }catch(e){console.error('sq11Poll',e)}}
+setInterval(sq11Poll,300);
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
 window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,EVT,SK};
@@ -8194,7 +8275,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <small style="color:#f0b0a0;font-weight:normal">세이브는 본 서버와 분리돼 있고 클라우드 저장은 꺼져 있어요.</small>
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button>
+<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
 <button data-t="reset">테스트 세이브 초기화</button>
@@ -8209,6 +8290,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='hero4'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 쓸 수 있어요');else{const L=S.roster.filter(m=>UQ4[m.uq]);if(!L.length)toast('카일이나 리나가 없어요');else{closeModal();const on=!uq4(L[0]);for(const m of L){if(on){m.gup='E';m.gr='E'}else{delete m.gup;m.gr=UNIQ[m.uq].gr}m.hp=Math.min(m.hp,stats(m).hp)}save();render();if(on)ep4UpFx();else toast('★3으로 되돌렸어요')}}")}catch(e){alert(e)}}
  else if(t==='sq9'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else if(!docM())toast('의사맨이 없어요');else{closeModal();sqfOff();const m=docM();delete m.gup;m.gr='R';m.hp=Math.min(m.hp,stats(m).hp);S.sq=S.sq||{};S.sq.SQ_009={st:'AVAILABLE',openDay:S.day};save();T2.pan='camp';T2.x=.745;T2.y=.775;render();toast('주인공 숙소 구석의 의사맨에게 말을 걸어 보세요')}")}catch(e){alert(e)}}
  else if(t==='sq9n'){try{M.hidden=true;__ev("{const Q=S.sq&&S.sq.SQ_009;if(!Q||Q.st!=='DUNGEON_PROGRESS')toast('도야에게 병원 5바퀴 조건을 들은 뒤에 쓸 수 있어요');else{Q.n=Math.min(5,(Q.n||0)+1);save();toast('병원 완주 '+Q.n+' / 5')}}")}catch(e){alert(e)}}
+ else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='doya'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else if(S.roster.some(m=>m.uq==='doya'))toast('도야가 이미 있어요');else if(S.roster.length>=capOf())toast('용병 자리가 가득 찼어요');else{closeModal();const u=UNIQ.doya,m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:'doya',qk:(UQQK.doya||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();showAcquire(m)}")}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}

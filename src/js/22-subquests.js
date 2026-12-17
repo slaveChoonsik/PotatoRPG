@@ -174,6 +174,8 @@ function sqDone(num,title,rows,quote){return new Promise(res=>{try{SFX.play('fan
   <div class="lb" style="left:39.42%;top:63.27%;width:21.33%;height:3.79%">${esc(lab)}</div>
   ${its.map((o,k)=>`<div class="sl ${o.neg?'neg':''}" style="${SL[k]};top:69.19%;width:12.4%;height:13.02%">${o.ic}<em>${esc(o.tx)}</em></div>`).join('')}
   <button style="left:29.18%;top:87.95%;width:41.81%;height:9.72%">확인</button></div>`;
+ /* 긴 제목은 이름판 안에 들어가게 줄여요 */
+ {const b=d.querySelector('.np b'),fit=()=>{if(!b||!b.isConnected)return;b.style.fontSize='';b.style.whiteSpace='nowrap';const W=b.parentNode.clientWidth*.82,w=b.offsetWidth;if(w>W)b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)*W/w+'px'};requestAnimationFrame(fit);try{document.fonts.ready.then(fit)}catch(e){}}
  let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;setTimeout(()=>{d.onclick=go},500);if(window.EP0AUTO)setTimeout(go,1200)})}
 /* 저장 확인(로컬 + 클라우드) */
 async function sqCommit(check){try{save()}catch(e){}let ok=true;try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ok=!check||check(sv)}catch(e){}if(window.CLOUD&&CLOUD.flush){try{await Promise.race([CLOUD.flush(),wait(3500)])}catch(e){}}return ok}

@@ -200,7 +200,7 @@ const OUTN=["여행자 코트", "세일러 교복", "숲지기 망토", "견습 
 const ofiOk=it=>{if(!it||it.slot!=='a')return it;const r=it.rar||0;if(r<1)return it;const row=it.ofi==null?-1:Math.floor(it.ofi/10),want=r>=4?[3,4]:[r-1];if(!want.includes(row)){it.ofi=ofiRoll(r);it.name=OUTN[it.ofi]}return it};
 const ofiRoll=ri=>{const row=ri>=4?(Math.random()<.5?3:4):ri-1;return row*10+Math.floor(Math.random()*10)};
 const ASL={h:0,a:1,g:2,b:3,k:4},aSetOf=it=>it.aset!=null?it.aset:it.rc==='heavy'?1:it.rc==='light'?0:it.rc==='robe'?2:(it.id||0)%3;
-const aIcon=(it,c='')=>it.ofi!=null?`<i class="wic oic ${c}" style="background-position:${(it.ofi%10)/9*100}% ${Math.floor(it.ofi/10)/4*100}%"></i>`:`<i class="wic aic ${c}" style="background-position:${(aSetOf(it)*5+ASL[it.slot])/14*100}% ${Math.min(4,it.rar||0)/4*100}%"></i>`;
+const aIcon=(it,c='')=>it.pic?`<i class="wic ${c}" style="background:url(${it.pic}) center/contain no-repeat"></i>`:it.ofi!=null?`<i class="wic oic ${c}" style="background-position:${(it.ofi%10)/9*100}% ${Math.floor(it.ofi/10)/4*100}%"></i>`:`<i class="wic aic ${c}" style="background-position:${(aSetOf(it)*5+ASL[it.slot])/14*100}% ${Math.min(4,it.rar||0)/4*100}%"></i>`;
 const itName=it=>`${ofiOk(it)&&''}${it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc)}<b style="color:${RAR[it.rar].c}">${it.wst?`<span class="wst">${'★'.repeat(it.wst)}</span> `:`[${RAR[it.rar].n}] `}${esc(it.name)}${it.en?' +'+it.en:''}</b>`;
 const canWear=(m,it)=>it.sq2?'선물할 물건':!it.cls.includes(m.base)?'직업 제한':it.slot!=='w'&&m.lv<it.req?`Lv.${it.req} 필요`:'';
 const reqTx=it=>it.slot==='w'?'':` · 착용 Lv.${it.req} 이상`; // 무기는 레벨 제한 없음
