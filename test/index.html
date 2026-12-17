@@ -746,7 +746,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 .rankb svg{width:28px;height:28px;display:block}.rankb:hover{filter:brightness(1.15)}
 @media(max-aspect-ratio:5/4){.rankb{right:10px;top:calc(96px/var(--tz,1))}}
 /* 좁은 화면에서 춘식이워치가 랭킹 창을 가리지 않게 */
-body:has(.rkmod) .ep0w{visibility:hidden}
+body:has(.rkmod) .ep0w,body:has(#rkov) .ep0w{visibility:hidden}
 body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 .modal.rkmod{width:min(680px,100%)}
 .rkmod .rknote{margin:0;font-size:13px;line-height:1.5}
@@ -764,6 +764,29 @@ body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 .rkmsg{text-align:center;padding:28px 12px;display:grid;gap:12px;justify-items:center}.rkmsg p{margin:0}
 .rknick{background:var(--p2);border:1px solid #e0b060;border-radius:10px;padding:12px;display:grid;gap:8px;margin-bottom:10px;font-size:14px}.rknick input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#1c1418;color:#fff}.rknick small:empty{display:none}.rknick small{color:#ffb0a0}
 @media(max-width:520px){.rkr{grid-template-columns:34px minmax(0,1fr) auto;row-gap:5px}.rkr .rkf{grid-column:2/4;grid-row:2}.rkr .rkn{grid-row:1/3}.rkme{flex-wrap:wrap;gap:8px 12px}.rkme .rkf{order:3;flex-basis:100%}}
+/* 그림 화면 (가로) */
+#rkov .uist{font-family:'GameKR','Nanum Gothic',sans-serif}
+#rkov .rkt{margin:0;display:flex;align-items:center;justify-content:center;font-size:2.6cqw;line-height:1;font-weight:900;letter-spacing:.04em;color:#fff5d0;text-shadow:0 .2cqw 0 #4a0a5a,0 0 .8cqw #4a0a5a}
+#rkov .rkx{display:grid;place-items:center;border-radius:50%}#rkov .rkx img{width:60%;height:60%;display:block}#rkov .rkx:hover img{filter:brightness(1.2) drop-shadow(0 0 .3cqw #ff9ad8)}
+#rkov .rkme{background:none;border:0;border-radius:0;padding:0;gap:2cqw;flex-wrap:nowrap}
+#rkov .rkw{gap:.15cqw}#rkov .rkw small{font-size:1.15cqw;line-height:1.2;color:#f0d8ff;opacity:1}#rkov .rkme .rkw b{font-size:2.1cqw;line-height:1.1;text-shadow:0 .12cqw 0 #3a0a4a}
+#rkov .rkme .rkf{order:0;flex-basis:auto}#rkov .rkr .rkm{width:3.35cqw;height:3.35cqw}#rkov .rkf{gap:.45cqw}#rkov .rkm{position:relative;width:4.05cqw;height:4.36cqw;border:0;border-radius:0;overflow:visible;background:url(assets/ui/rank/face.webp?v=1) center/100% 100% no-repeat}#rkov .rkm:before{content:'';position:absolute;left:10%;right:10%;top:29%;bottom:9.5%;border-radius:.35cqw;background:linear-gradient(180deg,#2a0d3c 10%,var(--g,#888));opacity:.8}#rkov .rkm img{position:absolute;left:14%;top:24%;width:72%;height:67%}
+#rkov .rksw{width:3.5cqw;height:auto;flex:none;margin-right:-1cqw}
+#rkov .rkscr{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding-right:.7cqw;scrollbar-width:thin;scrollbar-color:#e0b060 #2c0d40;outline:0}
+#rkov .rknote{margin:0 0 .6cqw;text-align:center;font-size:1.1cqw;line-height:1.5;color:#e6cdf5;font-weight:400}#rkov .rknote b{color:#ffe3a0}
+#rkov .rkl{gap:.1cqw}
+#rkov .rkr{grid-template-columns:5cqw minmax(0,1fr) auto 7.2cqw;gap:.9cqw;height:4.86cqw;padding:.22cqw 10.6% 0 10.4%;border:0;border-radius:0;background:url(assets/ui/rank/row.webp?v=1) center/100% 100% no-repeat}
+#rkov .rkr .rkm{width:3.35cqw;height:3.61cqw}#rkov .rkr .rkf{grid-column:auto;grid-row:auto;gap:.2cqw}#rkov .rkr .rkn{grid-row:auto}
+#rkov .rkn{width:3.9cqw;height:3.9cqw;margin:auto;border-radius:0;font-size:1.4cqw;line-height:1;font-weight:900;color:#fff;text-shadow:0 .1cqw 0 #2a0a3a,0 0 .3cqw #2a0a3a;background:url(assets/ui/rank/badge.webp?v=1) center/contain no-repeat}
+#rkov .rkr.t1 .rkn,#rkov .rkr.t2 .rkn,#rkov .rkr.t3 .rkn{width:5cqw;height:4.7cqw;padding-top:.42cqw;margin-top:-.22cqw;font-size:1.7cqw;color:#fff;background:center/contain no-repeat}
+#rkov .rkr.t1 .rkn{background-image:url(assets/ui/rank/m1.webp?v=1)}#rkov .rkr.t2 .rkn{background-image:url(assets/ui/rank/m2.webp?v=1)}#rkov .rkr.t3 .rkn{background-image:url(assets/ui/rank/m3.webp?v=1)}
+#rkov .rkr.t1{background-image:url(assets/ui/rank/row1.webp?v=1)}#rkov .rkr.t2{background-image:url(assets/ui/rank/row2.webp?v=1)}#rkov .rkr.t3{background-image:url(assets/ui/rank/row3.webp?v=1)}#rkov .rkr.me{background-image:url(assets/ui/rank/rowme.webp?v=1)}
+#rkov .rkr .rkw{gap:0}#rkov .rkr .rkw>b{font-size:1.45cqw;line-height:1.2;text-shadow:0 .1cqw 0 #2a0a3a}#rkov .rkp{font-size:1.75cqw;text-shadow:0 .1cqw 0 #2a0a3a}
+#rkov .rkr.me .rkw small{color:#fff}#rkov .rkr.me .rkp{color:#fff6c8}
+#rkov .rkw i{font-size:.95cqw;padding:0 .5cqw;margin-left:.4cqw;text-shadow:none}
+#rkov .rkmsg{padding:7cqw 2cqw 2cqw;font-size:1.6cqw;gap:1.2cqw}
+#rkov .rkmsg button,#rkov .rknick button{background:linear-gradient(#c04ab8,#8a2a94);border:.17cqw solid #f0c04a;border-radius:.9cqw;padding:.7cqw 1.8cqw;font-weight:900;font-size:1.45cqw;white-space:nowrap}
+#rkov .rknick{background:#3d1457;font-size:1.3cqw;gap:.6cqw;padding:1cqw;margin-bottom:.8cqw;border-radius:1cqw}#rkov .rknick .row{display:flex;gap:.8cqw}#rkov .rknick input{font-size:max(16px,1.4cqw);padding:.6cqw 1cqw;user-select:text}#rkov .rknick small{font-size:1.15cqw}
 /* ===== EP.04 ===== */
 #cutcg.e4inv img{filter:invert(1) saturate(1.1) brightness(.85)!important}
 #e4route{position:fixed;inset:0;z-index:8780;display:flex;align-items:center;justify-content:center;background:rgba(10,4,24,.55);animation:acqPop .25s both}
@@ -7285,7 +7308,7 @@ const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb" data-act="rank" t
 const rkHas=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 function rkMerc(t){const b=rkHas(CL,t.base)?t.base:'war',uq=rkHas(UNIQ,t.uq)?t.uq:null,job=rkHas(JOBS,t.job)?t.job:b,gr=rkHas(GRADE,t.gr)?t.gr:'N';
  const m={base:b,job,uq,gr,lv:+t.lv||1};let f='';try{f=faceOf(m)}catch(e){}
- return`<span class="rkm" style="border-color:${GRADE[gr].c}" title="${esc(uq?UNIQ[uq].name:JOBS[job].n)} Lv.${m.lv} · 전투력 ${numF(t.p)}"><img src="${f}" alt="${esc(uq?UNIQ[uq].name:JOBS[job].n)}" loading="lazy"></span>`}
+ return`<span class="rkm" style="border-color:${GRADE[gr].c};--g:${GRADE[gr].c}" title="${esc(uq?UNIQ[uq].name:JOBS[job].n)} Lv.${m.lv} · 전투력 ${numF(t.p)}"><img src="${f}" alt="${esc(uq?UNIQ[uq].name:JOBS[job].n)}" loading="lazy"></span>`}
 const rkRow=r=>`<li class="rkr ${r.me?'me':''} ${r.rank<=3?'t'+r.rank:''}"><b class="rkn">${+r.rank}</b><span class="rkw"><b>${esc(r.nick)}${r.me?'<i>나</i>':''}</b><small>길드 Lv.${+r.glv||1}</small></span><span class="rkf">${(r.top||[]).slice(0,4).map(rkMerc).join('')}</span><b class="rkp">${numF(r.power)}</b></li>`;
 const rkMine=t=>t.map(x=>({p:x.p,uq:x.m.uq,base:x.m.base,job:x.m.job,gr:x.m.gr,lv:x.m.lv}));
 function rkDemo(){ // 테스트서버: 클라우드가 꺼져 있어 예시 순위를 보여 줘요
@@ -7307,10 +7330,23 @@ const rkNickForm=t=>`<form class="rknick" id="rknick"><label for="rkni">${t}</la
 function rkNickBind(done){const f=$('#rknick');if(f){const inp=$('#rkni'),er=$('#rkne');inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
   f.onsubmit=async e=>{e.preventDefault();const v=inp.value.trim(),x=nickErr(v);if(x){er.textContent=x;return}const bt=f.querySelector('button');bt.disabled=true;er.textContent='등록하는 중…';
    const r=await nickClaim(v);if(!document.body.contains(f))return;bt.disabled=false;if(!r.ok){er.textContent=r.msg;return}if(r.local){er.textContent='닉네임 기능이 아직 준비되지 않았어요.';return}nickApply(v);toast(`닉네임을 「${v}」(으)로 정했어요`);done()}}}
+/* 가로 화면은 그림 화면(assets/ui/rank.jpg 1672x941), 세로로 긴 화면은 글자가 너무 작아져서 기존 창을 써요 */
+const rkWide=()=>innerWidth>innerHeight;
+function rkShow(body,note=''){
+ if(!rkWide()){const o=$('#rkov');if(o)o.remove();modal(rkFrame(body,note),'rkmod');return}
+ closeModal();const W=1672,H=941,st=uiOv('rkov','assets/ui/rank.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),t=rkTop();
+ st.innerHTML=`<h2 class="rkt" style="${X(610,111,452,56)}">전투력 랭킹</h2><button class="rkx" data-rkx style="${X(1540,32,102,102)}" aria-label="닫기"><img src="assets/ui/rank/x.webp?v=1" alt=""></button>
+ <div class="rkme" id="rkme" style="${X(376,242,920,78)}"><img class="rksw" src="assets/ui/rank/sword.webp?v=1" alt=""><span class="rkw"><small>내 전투력</small><b class="rkp">${numF(rkSum(t))}</b></span><span class="rkf">${rkMine(t).map(rkMerc).join('')}</span><span class="rkw r"><small>내 순위</small><b id="rkmy">-</b></span></div>
+ <div class="rkscr" style="${X(312,368,1048,454)}" tabindex="0"><p class="rknote">가장 강한 용병 4명의 전투력을 더해요. 요리·펫 버프와 피로·부상은 빼고 계산해요.${note}</p><div id="rkbody">${body}</div></div>`;
+ st.onclick=e=>{if(e.target.closest('[data-rkx]'))rkClose()}}
+function rkClose(){const o=$('#rkov');if(!o)return;try{SFX.play('close')}catch(e){}o.remove()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rkov')&&$('#modal').hidden){e.stopImmediatePropagation();rkClose()}},true);
+/* 화면을 돌리면 알맞은 모양으로 다시 열어요 (닉네임을 쓰는 중이면 그대로 둬요) */
+addEventListener('resize',()=>{const img=!!$('#rkov'),old=!$('#modal').hidden&&!!$('#rkbody')&&!img;if((img&&!rkWide()||old&&rkWide())&&!(document.activeElement&&document.activeElement.id==='rkni'))openRank()});
 async function openRank(){const my=++PRK.seq,live=()=>my===PRK.seq&&!!$('#rkbody');
- if(window.__TEST){modal(rkFrame('',' <b>테스트서버라서 예시 순위예요.</b>'),'rkmod');return rkFill(rkDemo())}
- if(!rkOn()){modal(rkFrame(rkMsg('로그인하면 다른 플레이어의 순위를 볼 수 있어요.')),'rkmod');return}
- modal(rkFrame(rkMsg('순위를 불러오는 중…')),'rkmod');
+ if(window.__TEST){rkShow('',' <b>테스트서버라서 예시 순위예요.</b>');return rkFill(rkDemo())}
+ if(!rkOn()){rkShow(rkMsg('로그인하면 다른 플레이어의 순위를 볼 수 있어요.'));return}
+ rkShow(rkMsg('순위를 불러오는 중…'));
  try{PRK.off=false;try{if(CLOUD.info().dirty)await CLOUD.flush()}catch(e){}await rkSend();let d=await rkRpc('get_ranking',{p_limit:100});
   if(d&&!d.nick_set&&await rkNick())d=await rkRpc('get_ranking',{p_limit:100});
   if(live())rkFill(d||{list:[]})}

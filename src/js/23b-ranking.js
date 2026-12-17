@@ -27,7 +27,7 @@ const rankBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb" data-act="rank" t
 const rkHas=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 function rkMerc(t){const b=rkHas(CL,t.base)?t.base:'war',uq=rkHas(UNIQ,t.uq)?t.uq:null,job=rkHas(JOBS,t.job)?t.job:b,gr=rkHas(GRADE,t.gr)?t.gr:'N';
  const m={base:b,job,uq,gr,lv:+t.lv||1};let f='';try{f=faceOf(m)}catch(e){}
- return`<span class="rkm" style="border-color:${GRADE[gr].c}" title="${esc(uq?UNIQ[uq].name:JOBS[job].n)} Lv.${m.lv} · 전투력 ${numF(t.p)}"><img src="${f}" alt="${esc(uq?UNIQ[uq].name:JOBS[job].n)}" loading="lazy"></span>`}
+ return`<span class="rkm" style="border-color:${GRADE[gr].c};--g:${GRADE[gr].c}" title="${esc(uq?UNIQ[uq].name:JOBS[job].n)} Lv.${m.lv} · 전투력 ${numF(t.p)}"><img src="${f}" alt="${esc(uq?UNIQ[uq].name:JOBS[job].n)}" loading="lazy"></span>`}
 const rkRow=r=>`<li class="rkr ${r.me?'me':''} ${r.rank<=3?'t'+r.rank:''}"><b class="rkn">${+r.rank}</b><span class="rkw"><b>${esc(r.nick)}${r.me?'<i>나</i>':''}</b><small>길드 Lv.${+r.glv||1}</small></span><span class="rkf">${(r.top||[]).slice(0,4).map(rkMerc).join('')}</span><b class="rkp">${numF(r.power)}</b></li>`;
 const rkMine=t=>t.map(x=>({p:x.p,uq:x.m.uq,base:x.m.base,job:x.m.job,gr:x.m.gr,lv:x.m.lv}));
 function rkDemo(){ // 테스트서버: 클라우드가 꺼져 있어 예시 순위를 보여 줘요
@@ -49,10 +49,23 @@ const rkNickForm=t=>`<form class="rknick" id="rknick"><label for="rkni">${t}</la
 function rkNickBind(done){const f=$('#rknick');if(f){const inp=$('#rkni'),er=$('#rkne');inp.onkeydown=inp.onkeyup=e=>e.stopPropagation();
   f.onsubmit=async e=>{e.preventDefault();const v=inp.value.trim(),x=nickErr(v);if(x){er.textContent=x;return}const bt=f.querySelector('button');bt.disabled=true;er.textContent='등록하는 중…';
    const r=await nickClaim(v);if(!document.body.contains(f))return;bt.disabled=false;if(!r.ok){er.textContent=r.msg;return}if(r.local){er.textContent='닉네임 기능이 아직 준비되지 않았어요.';return}nickApply(v);toast(`닉네임을 「${v}」(으)로 정했어요`);done()}}}
+/* 가로 화면은 그림 화면(assets/ui/rank.jpg 1672x941), 세로로 긴 화면은 글자가 너무 작아져서 기존 창을 써요 */
+const rkWide=()=>innerWidth>innerHeight;
+function rkShow(body,note=''){
+ if(!rkWide()){const o=$('#rkov');if(o)o.remove();modal(rkFrame(body,note),'rkmod');return}
+ closeModal();const W=1672,H=941,st=uiOv('rkov','assets/ui/rank.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),t=rkTop();
+ st.innerHTML=`<h2 class="rkt" style="${X(610,111,452,56)}">전투력 랭킹</h2><button class="rkx" data-rkx style="${X(1540,32,102,102)}" aria-label="닫기"><img src="assets/ui/rank/x.webp?v=1" alt=""></button>
+ <div class="rkme" id="rkme" style="${X(376,242,920,78)}"><img class="rksw" src="assets/ui/rank/sword.webp?v=1" alt=""><span class="rkw"><small>내 전투력</small><b class="rkp">${numF(rkSum(t))}</b></span><span class="rkf">${rkMine(t).map(rkMerc).join('')}</span><span class="rkw r"><small>내 순위</small><b id="rkmy">-</b></span></div>
+ <div class="rkscr" style="${X(312,368,1048,454)}" tabindex="0"><p class="rknote">가장 강한 용병 4명의 전투력을 더해요. 요리·펫 버프와 피로·부상은 빼고 계산해요.${note}</p><div id="rkbody">${body}</div></div>`;
+ st.onclick=e=>{if(e.target.closest('[data-rkx]'))rkClose()}}
+function rkClose(){const o=$('#rkov');if(!o)return;try{SFX.play('close')}catch(e){}o.remove()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rkov')&&$('#modal').hidden){e.stopImmediatePropagation();rkClose()}},true);
+/* 화면을 돌리면 알맞은 모양으로 다시 열어요 (닉네임을 쓰는 중이면 그대로 둬요) */
+addEventListener('resize',()=>{const img=!!$('#rkov'),old=!$('#modal').hidden&&!!$('#rkbody')&&!img;if((img&&!rkWide()||old&&rkWide())&&!(document.activeElement&&document.activeElement.id==='rkni'))openRank()});
 async function openRank(){const my=++PRK.seq,live=()=>my===PRK.seq&&!!$('#rkbody');
- if(window.__TEST){modal(rkFrame('',' <b>테스트서버라서 예시 순위예요.</b>'),'rkmod');return rkFill(rkDemo())}
- if(!rkOn()){modal(rkFrame(rkMsg('로그인하면 다른 플레이어의 순위를 볼 수 있어요.')),'rkmod');return}
- modal(rkFrame(rkMsg('순위를 불러오는 중…')),'rkmod');
+ if(window.__TEST){rkShow('',' <b>테스트서버라서 예시 순위예요.</b>');return rkFill(rkDemo())}
+ if(!rkOn()){rkShow(rkMsg('로그인하면 다른 플레이어의 순위를 볼 수 있어요.'));return}
+ rkShow(rkMsg('순위를 불러오는 중…'));
  try{PRK.off=false;try{if(CLOUD.info().dirty)await CLOUD.flush()}catch(e){}await rkSend();let d=await rkRpc('get_ranking',{p_limit:100});
   if(d&&!d.nick_set&&await rkNick())d=await rkRpc('get_ranking',{p_limit:100});
   if(live())rkFill(d||{list:[]})}
