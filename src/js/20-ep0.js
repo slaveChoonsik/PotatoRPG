@@ -289,7 +289,7 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const st=()=>S.ep0.
   await epW('님앙 이제 마을 구경 ㄱㄱ','밖으로 나가셈!');
   await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza'&&!modalOpen());epObj(null);
   cutStart();EP0.dlgTop=1;await wait(300);
-  CUT.ptr={plaza:[.17,.80]};await cutCam(.20,.74,900);await epW('여기 편의점임! 치료받고 물약 사는 곳임!','HP 없으면 여기 오셈!');
+  CUT.ptr={plaza:[.17,.80]};await cutCam(.20,.74,900);await epW('여기 편의점임! 물약이랑 먹을거 사는 곳임!','던전 가기 전에 들르셈!');
   CUT.ptr={plaza:[.30,.83]};await cutCam(.30,.78,700);await epW('푸드트럭임! 감자로 밥 해먹을 수 있음 ㅎㅎ','밥 먹으면 힘남!');
   CUT.ptr={plaza:[.72,.87]};await cutCam(.72,.80,800);await epW('지하철임!! 여기가 던전 입구임!','일은 여기서 하는거임 ㅎㅎ');
   CUT.ptr={plaza:[.04,.52]};await cutCam(.12,.52,800);await epW('왼쪽 상점가엔 무기 상점이랑 대장간 있음!','연금술사한테 가면 동료 소환도 됨!');

@@ -238,7 +238,7 @@ function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H
  [['all',559,679],['heal',683,798],['buff',806,921],['sp',929,1045]].forEach(([k,a,b])=>h+=`<button class="cvtab ${CV.tab===k?'on':''}" style="${X(a,250,b-a,42)}" data-cv="tab" data-v="${k}"></button>`);
  const CX=[557,681,805,929],CY=[336,497,660];
  for(let j=0;j<12;j++){const o=L[j];if(!o)continue;const i=CVS.indexOf(o);h+=`<button class="cvsl ${j===CV.sel?'on':''}" style="${X(CX[j%4],CY[Math.floor(j/4)],114,142)}" data-cv="s" data-v="${j}"><i style="background-position:${i*100/7}% 0"></i><small>${numF(o.g)}G</small></button>`}
- if(!L.length)h+=CV.cat==='etc2'||CV.cat==='etc'?`<button class="cvheal" style="${X(600,480,400,90)};border:3px solid #ffe08a;border-radius:18px;background:linear-gradient(#c070d0,#7a3090);color:#fff4e6;font-weight:900;font-size:clamp(11px,1.6cqw,24px);cursor:pointer" data-cv="heal">다친 용병 치료하기</button>`:`<div class="cvemp" style="${X(557,520,486,60)}">준비 중인 상품이에요</div>`;
+ if(!L.length)h+=`<div class="cvemp" style="${X(557,520,486,60)}">준비 중인 상품이에요</div>`;
  const o=L[CV.sel];if(o){const i=CVS.indexOf(o),mx=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)));CV.n=Math.max(1,Math.min(CV.n,mx));
   h+=`<div class="cvic" style="${X(1166,306,112,120)}"><i style="background-position:${i*100/7}% 0"></i></div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${S.pots[o.pot]||0}</div>
   <div class="cvnm" style="${X(1270,440,300,30)}">${esc(o.n)}</div><div class="cvd" style="${X(1118,480,460,82)}">${o.d}</div>
@@ -247,7 +247,6 @@ function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H
  st.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;const a=b.dataset.cv,v=b.dataset.v,L=cvsList();
  if(a==='close'){$('#cvov')&&$('#cvov').remove();return}
- if(a==='heal'){$('#cvov')&&$('#cvov').remove();P.clinic();return}
  if(a==='cat'){CV.cat=v;CV.sel=0;CV.n=1}else if(a==='tab'){CV.tab=v;CV.sel=0;CV.n=1}else if(a==='s'){CV.sel=+v;CV.n=1}
  else if(a==='n')CV.n=Math.max(1,CV.n+(+v));else if(a==='max'){const o=L[CV.sel];if(o)CV.n=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)))}
  else if(a==='buy'){const o=L[CV.sel];if(!o)return;const c=o.g*CV.n;if(S.gold<c)return toast('골드가 부족해요');S.gold-=c;S.pots=S.pots||{};S.pots[o.pot]=(S.pots[o.pot]||0)+o.q*CV.n;save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! ${o.pot==='heal'?'회복 물약':'투지의 영약'} +${o.q*CV.n}`);CV.n=1;if(typeof render==='function'&&!$('#town2'))render()}

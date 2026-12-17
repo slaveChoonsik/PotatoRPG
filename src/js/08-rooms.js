@@ -216,13 +216,13 @@ function portalOf(g,st,ex){const th=(D.th&&DTH[D.th])?D.th:'mart',F=MLF();if(D.f
 const onPortal=(x,y)=>D.pz?D.pz.s.has(x+','+y):x===D.sx&&y===D.sy;
 function martGrid(){const m=MG(),W=m.W+6,H=m.H+6,g=[];for(let y=0;y<H;y++){const r=[];for(let x=0;x<W;x++){const v=m.g[y-3]&&m.g[y-3][x-3];r.push(v==='1'?0:1)}g.push(r)}return{g,st:[m.st[0]+3,m.st[1]+3],ex:[m.ex[0]+3,m.ex[1]+3]}}
 function martGround(){const m=MG(),cv=document.createElement('canvas');cv.width=D.W*64;cv.height=D.H*64;const c=cv.getContext('2d');c.fillStyle='#120a18';c.fillRect(0,0,cv.width,cv.height);const im=GIMG(MFLR());const go=()=>{c.imageSmoothingEnabled=false;c.drawImage(im,3*64,3*64,m.W*64,m.H*64);if(D.floor===1&&!DT()){const ex=(3+17.5)*64,ey=(3+17.2)*64;c.font='bold 44px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';c.textAlign='center';c.textBaseline='middle';const w=c.measureText('입구').width+44;c.fillStyle='rgba(60,20,70,.85)';c.beginPath();c.roundRect(ex-w/2,ey-30,w,60,30);c.fill();c.lineWidth=4;c.strokeStyle='#ffd8f4';c.stroke();c.fillStyle='#fff';c.fillText('입구',ex,ey+2)}};if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',()=>{go();if(SCREEN==='dungeon')draw()});D.gc=cv}
-function startMart(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startMart(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('마트에 들어섰어요… 뭔가 카트가 움직여요');setTimeout(()=>tut('gauge'),600)}
-function startCafe(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startCafe(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,cafe:true,th:'cafe',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('디저트카페에 들어섰어요… 달콤한 냄새가 수상해요');setTimeout(()=>tut('gauge'),600)}
-function startBook(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startBook(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'book',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('펼쳐진 책 속으로 빨려 들어갔어요…');setTimeout(()=>tut('gauge'),600)}
-function startCastle(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startCastle(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'castle',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('트럼프 문양의 성문이 열렸어요…');setTimeout(()=>tut('gauge'),600)}
 function castleClear(u,quiet){const first=!S.castleClear;S.castleClear=(S.castleClear||0)+1;const lines=[];
  if(first){D.runGold+=1800;lines.push('첫 완주 보상: 골드 +1800');S.titles=S.titles||[];if(!S.titles.includes('궁성의 관객')){S.titles.push('궁성의 관객');addFame(60);lines.push('칭호 「궁성의 관객」 · 명성 +60')}
@@ -230,7 +230,7 @@ function castleClear(u,quiet){const first=!S.castleClear;S.castleClear=(S.castle
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=360;lines.push('완주 보상: 골드 +360')}
  const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
-function startIce(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startIce(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'ice',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('차가운 숨결이 감도는 얼음 궁전에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function iceClear(u){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const lines=[];
  if(first){D.runGold+=1500;lines.push('첫 완주 보상: 골드 +1500');S.titles=S.titles||[];if(!S.titles.includes('얼어붙은 왕좌를 녹인 자')){S.titles.push('얼어붙은 왕좌를 녹인 자');addFame(50);lines.push('칭호 「얼어붙은 왕좌를 녹인 자」 · 명성 +50')}
@@ -247,7 +247,7 @@ function foxUqDrop(u){const fin=u.boss&&D.floor>=DT().F,pool=Object.keys(UNIQ).f
 function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D||SCREEN!=='village'||modalOpen()||document.querySelector('#cutsub,#petacq,#sqdone,#heropick,#wmenu')||CUT.on||SQ.busy||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
  const q=S.acqQ.shift(),m=S.roster.find(x=>x.id===q.id)||S.roster.find(x=>x.uq===q.uq);save();if(!m)return;if(m.id!==q.id){SFX.play('drop4');toast(`${UNIQ[q.uq].name} 중복 획득! 초월석 +1 (용병 상세에서 초월할 수 있어요)`);return}showAcquire(m)}catch(e){console.error('acqPoll',e)}}
 setInterval(acqPoll,350);
-function startFox(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startFox(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'fox',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('등나무 꽃잎이 흩날리는 여우 신사에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function foxClear(u){const first=!S.foxClear;S.foxClear=(S.foxClear||0)+1;const lines=[];
  if(first){D.runGold+=900;lines.push('첫 완주 보상: 골드 +900');S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+3;lines.push('회복약 3개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}

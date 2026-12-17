@@ -115,7 +115,7 @@ function raidEnd(win,b){const r=raidState(),pm=partyM(),fallen=pm.filter(m=>m.hp
  modal(`<div class="mhead"><h2>${win?'레이드 토벌!':'레이드 실패'}</h2><button data-act="close">닫기</button></div><p>${lines.join('<br>')}</p>`)}
 
 /* ===== 초보 던전: 견습 숲길 (3층, 영구 사망 없음, 약한 몬스터) ===== */
-function startNovice(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+function startNovice(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,novice:true,runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('견습 숲길에 들어섰어요');setTimeout(()=>tut('gauge'),600)}
 function noviceClear(u){const first=!S.novClear;S.novClear=(S.novClear||0)+1;const lines=[];
  if(first){D.runGold+=300;lines.push('첫 완주 보상: 골드 +300');S.titles=S.titles||[];if(!S.titles.includes('견습 모험가')){S.titles.push('견습 모험가');addFame(15);lines.push('칭호 「견습 모험가」 · 명성 +15')}

@@ -257,7 +257,7 @@ const ep2=()=>S.ep2||null;
 function clinicState(){const E=S.ep2;if(!E)return 'lock';if(E.open)return 'open';if(E.temp)return 'temp';return 'lock'}
 function startClinic(){const cs=clinicState();if(cs==='lock')return toast('🔒 아직 갈 수 없는 곳이에요');
  if(cs==='temp'&&partyM().some(m=>m.uq==='doctor')){closeModal();return sqRun(ep2DocBlock)}
- if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
+ if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  const story=cs==='temp'&&!S.ep2.entered;
  S.phase='afternoon';S.rec.runs++;closeModal();if(story){try{subwayFx()}catch(e){}}D={floor:1,mart:true,th:'clinic',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('연세탈모의원에 들어섰어요… 소독약 냄새가 나요');if(story)setTimeout(()=>sqRun(ep2Intro),1600)}
 queueMicrotask(()=>{ACT.clinic=()=>startClinic();ACT.clinlock=()=>toast('🔒 아직 갈 수 없는 곳이에요')});

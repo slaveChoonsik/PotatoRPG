@@ -42,7 +42,7 @@ function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
  draw();{const n=performance.now();if(!window.__mt||n-window.__mt>90){window.__mt=n;try{mini()}catch(e){}}}};DRAF=requestAnimationFrame(f)}
 function startDungeon(f){
- if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 여관이나 의료시설을 이용하세요.');
+ if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');
  if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:f,runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast(`지하 ${f}층에 들어섰어요`);setTimeout(()=>tut('gauge'),600);
 }
@@ -202,7 +202,7 @@ function fight(e){
  });
 }
 function wipe(){if(D&&D.raid)return raidEnd(false);if(D&&D.runRes)D.runRes={};D=null;const nr=ensureRoster();S.roster.forEach(m=>{if(S.party.includes(m.id))m.hp=Math.max(0,m.hp)});afterRun(false);endDay();SCREEN='village';render();
- modal(`<div class="mhead"><h2>파티 전멸</h2><button data-act="close">닫기</button></div><p>정신을 차려 보니 마을이었어요. 이번 탐험의 전리품은 모두 잃었어요. 의료시설이나 여관에서 용병을 회복하세요.${nr?` 길드가 텅 비어 도야가 신입 용병 ${esc(nr.name)}을(를) 보내 줬어요.`:''}</p>`)}
+ modal(`<div class="mhead"><h2>파티 전멸</h2><button data-act="close">닫기</button></div><p>정신을 차려 보니 마을이었어요. 이번 탐험의 전리품은 모두 잃었어요. 수용소 「하루 마치기」에서 야식을 먹고 자면 용병들이 회복돼요.${nr?` 길드가 텅 비어 도야가 신입 용병 ${esc(nr.name)}을(를) 보내 줬어요.`:''}</p>`)}
 function retreat(){
  if(D&&D.raid){if(D.px!==D.stx||D.py!==D.sty)return toast('시작 지점의 푸른 포탈 위에서만 포기할 수 있어요');return raidEnd(false)}
  if(D.px!==D.stx||D.py!==D.sty)return toast('시작 지점의 푸른 포탈 위에서만 귀환할 수 있어요');

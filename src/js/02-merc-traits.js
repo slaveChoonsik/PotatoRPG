@@ -18,7 +18,7 @@ const GTYPE={bal:{n:'균형형',d:'고르게 성장',g:[1,1,1,1]},hp:{n:'체력�
  def:{n:'수비형',d:'방어가 잘 오름',g:[1.1,.95,1.2,.9]},spd:{n:'속도형',d:'속도가 잘 오름',g:[.95,1.05,.9,1.25]}};
 const rollPers=()=>pick(Object.keys(PERS)),rollGT=()=>pick(['bal','bal','hp','atk','def','spd']);
 const COND={ok:{n:'정상',c:'#7ad67a',d:'문제없어요'},tired:{n:'피로',c:'#e8c25a',d:'공격·속도 -8% · 하루 쉬면 풀려요'},hurt:{n:'경미한 부상',c:'#ff9a5a',d:'공격·방어·속도 -10% · 하루 지나거나 치료하면 나아요'},
- severe:{n:'중상',c:'#ff5a5a',d:'출정 불가 · 의료시설에서 치료하세요'},rest:{n:'회복 중',c:'#7ab8ff',d:'치료 직후라 오늘은 공격·방어 -10%'}};
+ severe:{n:'중상',c:'#ff5a5a',d:'출정 불가 · 하루 마치기에서 야식 먹고 자면 나아요'},rest:{n:'회복 중',c:'#7ab8ff',d:'치료 직후라 오늘은 공격·방어 -10%'}};
 function condOf(m){if(m.hp<=0)return'severe';if(m.rest)return'rest';if((m.inj||0)>0)return'hurt';if((m.fat||0)>=2)return'tired';return'ok'}
 const condHtml=m=>{const k=condOf(m),c=COND[k];return`<span class="cnd" data-tip="컨디션 ${c.n} — ${c.d}" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`};
 const canSortie=m=>condOf(m)!=='severe';
