@@ -303,9 +303,9 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   CUT.ptr={plaza:[.04,.52]};await cutCam(.12,.52,800);await epW('왼쪽 상점가엔 무기 상점이랑 대장간 있음!','연금술사한테 가면 동료 소환도 됨!');
   CUT.ptr={plaza:[.5,.96]};await cutCam(.5,.95,800);await epW('아래쪽은 서울 감자 농업단지임!','감자 키워서 밥 해먹으셈! 농사도 업무임 ㅎㅎ');
   CUT.ptr=null;EP0.dlgTop=0;await cutCamBack(800);cutEnd();step(6)}
- const W2={plaza:[.03,.52],west:[.25,.76],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5]};
- if(st()<=6){await wait(800);epObj('서쪽 비밀통로 → 연금술사에게 가기',Object.assign({},W2,{lab:[.5,.53]}));EP0.ev={};
-  await epWq('님앙 동료 더 필요하지 않음?','서쪽 상점가 「비밀통로」 들어가면 연금술사 있음!','거기서 동료 소환함! 가보셈 ㄱㄱ');
+ const W2={v3:1,plaza:[.853,.68],ghq1:[.5,.95],camp:[.5,.88]}; /* 새 지도: 동쪽 「수상한 비밀창고」(춘식이 제작소) 문 */
+ if(st()<=6){await wait(800);epObj('동쪽 「수상한 비밀창고」 → 춘식이 제작하기',Object.assign({},W2,{lab:[.5,.53]}));EP0.ev={};
+  await epWq('님앙 동료 더 필요하지 않음?','동쪽 「수상한 비밀창고」 들어가면 연금술사 있음!','거기서 춘식이 제작함! 가보셈 ㄱㄱ');
   await epWaitFor(()=>EP0.ev['o:alc']);await wait(700);
   await epW('여기가 연금 소환임!!','감자랑 골드 넣고 돌리면 새 동료 나옴!','많이 넣을수록 쎈 애 나올 확률 올라감 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(7)}

@@ -162,7 +162,7 @@ function alRoll(g,p){const o=alOdds(g,p),r=Math.random(),gr=r<o.L?'L':r<o.L+o.E?
  let m;if(uq){const u=UNIQ[uq];m=mk(u.base,Math.max(u.lv||1,top-1));Object.assign(m,{name:u.name,job:u.job,uq,qk:UQQK[uq]||[],gr:u.gr||gr})}
  else{m=mk(pick(Object.keys(CL)),R(Math.max(1,top-2),top));m.gr=gr==='L'?'E':gr}
  m.hp=stats(m).hp;return m}
-function alTick(){const a=S.alc;if(!a||!a.sl)return;let ch=false;a.sl.forEach(x=>{if(x&&!x.ok&&Date.now()>=x.t0+x.dur){x.ok=1;ch=true}});if(ch){save();toast('🔮 연금 소환이 끝났어요! 비밀통로에서 수령하세요 · 자동 저장됨')}}
+function alTick(){const a=S.alc;if(!a||!a.sl)return;let ch=false;a.sl.forEach(x=>{if(x&&!x.ok&&Date.now()>=x.t0+x.dur){x.ok=1;ch=true}});if(ch){save();toast('🔮 춘식이 제작이 끝났어요! 수상한 비밀창고에서 수령하세요 · 자동 저장됨')}}
 function openAlc(){AL.g=Math.min(S.gold,AL.g||0);AL.p=Math.min(S.food.p,AL.p||0);alR();clearInterval(openAlc.iv);openAlc.iv=setInterval(()=>{if(!$('#alc'))return clearInterval(openAlc.iv);alUpd()},250)}
 function alUpd(){const a=alS();let re=false;a.sl.forEach((x,i)=>{if(!x)return;const el=$('#alslot'+i);if(!el)return;const done=Date.now()>=x.t0+x.dur;if(done!==(el.dataset.st==='done')){re=true;return}if(!done){$('#altm'+i).textContent=fmtT(x.t0+x.dur-Date.now());$('#albar'+i).style.width=Math.min(100,(Date.now()-x.t0)/x.dur*100)+'%'}});if(re&&!document.activeElement?.matches?.('.alin'))alR()}
 function alR(){const W=1670,H=941,st=uiOv('alc','assets/alc/base.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),a=alS();
@@ -201,7 +201,7 @@ const mPow=m=>{const s=stats(m);return Math.round(s.hp/2+s.atk*3+s.def*2+s.spd*2
 function ptList(){const jb=m=>JOBS[m.job]||{},bs=m=>jb(m).base||m.base,sh=m=>['knight','paladin'].includes(m.job)||/탱/.test(jb(m).role||'')||(m.uq&&/탱/.test((UNIQ[m.uq]||{}).role||''));
  const f={all:()=>1,sw:m=>bs(m)==='war'&&!sh(m),sh,rg:m=>bs(m)==='rog',hl:m=>bs(m)==='hea',bw:m=>bs(m)==='arc',mg:m=>bs(m)==='mag'}[PT.tab];
  const k=m=>(GST[m.gr||'N']||2)*1e5+mPow(m);return S.roster.filter(f).sort((a,b)=>PT.asc?k(a)-k(b):k(b)-k(a))}
-queueMicrotask(()=>{P.inn=()=>openParty();P.tavern=()=>toast('용병은 비밀통로의 연금술사에게서 소환할 수 있어요')});
+queueMicrotask(()=>{P.inn=()=>openParty();P.tavern=()=>toast('춘식이(용병)는 수상한 비밀창고의 가마솥에서 제작할 수 있어요')});
 
 /* ===== 인벤토리 UI (assets/ui/bag.jpg 1448x1086) ===== */
 const BG={tab:'wpn',sel:0},BGT=[['wpn','무기'],['arm','방어구'],['acc','장신구'],['use','소비'],['mat','재료'],['farm','농장'],['etc','기타']];
