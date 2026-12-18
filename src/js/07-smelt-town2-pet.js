@@ -63,7 +63,7 @@ function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'
  x.drawImage(sh,f0*S0,S0*K,S0/2,S0*(1-K),-w/2,y0+w*K-lL,w/2,w*(1-K));x.drawImage(sh,f0*S0+S0/2,S0*K,S0/2,S0*(1-K),0,y0+w*K-lR,w/2,w*(1-K));
  x.drawImage(sh,f0*S0,0,S0,S0*(K+.04),-w/2,y0-bob,w,w*(K+.04))}else{if(flip)x.scale(-1,1);x.drawImage(sh,fr*S0,0,S0,S0,-w/2,-w*.97,w,w)}x.restore();drawn=true}}
   if(!drawn){const sp=mercSpr(m).im;if(sp.complete){const b=T2.mv?Math.abs(Math.sin(t/90))*sz*.06:0;x.imageSmoothingEnabled=false;x.save();x.translate(px,py-b);if(T2.face===3)x.scale(-1,1);x.drawImage(sp,-sz/2,-sz,sz,sz);x.restore()}}}
- cutDraw(x,r,t,1);
+ try{t3Front(x,r)}catch(e){}cutDraw(x,r,t,1);
  try{mmBubble(x,r)}catch(e){}
  const tp=$('#tprompt');if(tp){if(nr&&!CUT.on&&!(typeof mmList==='function'&&mmList().some((m,i)=>m.p===T2.pan&&MMS[i]&&MMS[i].tk&&performance.now()-MMS[i].tk<MMT))){tp.hidden=false;tp.textContent='Z · '+nr.n;const dp=cv.width/cv.getBoundingClientRect().width;tp.style.left=(r.ox+T2.x*r.w)/dp+'px';tp.style.top=(r.oy+T2.y*r.h-r.h*.1)/dp+'px'}else tp.hidden=true}}
 function rVillage(){
