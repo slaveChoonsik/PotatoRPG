@@ -252,7 +252,7 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 const SM={n:0},SM_T=15000;
 const smS=()=>{S.smelt=S.smelt||{job:null};return S.smelt};
 function openSmelt2(){SM.n=Math.min(SM.n,S.res.iore||0);smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0){if(t.textContent!=='완료!')smR();return}t.textContent=fmtT(l)}},250)}
-function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
+function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
  const ic=(k,n,x,y)=>`<div class="smslot" style="${X(x,y,108,100)}"><i class="smi" style="background-position:${k*100}% 0"></i>${n!=null?`<b>${numF(n)}</b>`:''}</div>`;
  let h=`<button class="uix csx" style="${X(1405,132,58,54)}" data-sm="close"></button>`;
  h+=`<div class="uival smv" style="${X(1170,18,120,34)}">${numF(S.gold)}</div><div class="smlab" style="${X(1418,18,100,34)}">철괴</div><div class="uival smv" style="${X(1530,18,92,34)}">${numF(S.ore||0)}</div>`;
@@ -270,5 +270,5 @@ function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=3',W,
  st.onclick=e=>{const t=e.target.closest('[data-sm]');if(!t)return;const a=t.dataset.sm,mul=e.shiftKey?10:1;
   if(a==='close')return $('#smov').remove();
   if(a==='+'){SM.n=Math.min(have,SM.n+mul);return smR()}if(a==='-'){SM.n=Math.max(0,SM.n-mul);return smR()}
-  if(a==='go'){if(j)return toast('제련 중이에요. 끝나면 결과를 받아 주세요');if(SM.n<=0)return toast(have?'투입할 광석 수량을 정해 주세요':'철광석이 없어요. 탄광이나 던전에서 모아 와요');S.res.iore-=SM.n;sm.job={n:SM.n,t0:Date.now(),dur:SM.n*SM_T};SM.n=0;save();render();smR();return toast('🔥 제련을 시작했어요!')}
+  if(a==='go'){if(j)return toast('제련 중이에요. 끝나면 결과를 받아 주세요');if(SM.n<=0)return toast(have?'투입할 광석 수량을 정해 주세요':'철광석이 없어요. 탄광이나 던전에서 모아 오세요');S.res.iore-=SM.n;sm.job={n:SM.n,t0:Date.now(),dur:SM.n*SM_T};SM.n=0;save();render();smR();return toast('🔥 제련을 시작했어요!')}
   if(a==='claim'){if(!j)return;if(!done)return toast('아직 제련 중이에요');S.ore=(S.ore||0)+j.n;sm.job=null;save();render();smR();try{SFX.play('coin')}catch(e){}return toast(`철괴 ${j.n}개를 받았어요!`)}}}
