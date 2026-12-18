@@ -325,7 +325,7 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   await epW('다 자란거 누르면 뽑을 수 있음 ㅎㅎ','씨앗 심고 물 한 번만 주면 진짜 시간으로 자람!! 게임 꺼도 자람!','당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간!','다 자란건 안 시드니까 천천히 와도 됨! 씨앗은 편의점에서 팜!!','감자는 밥, 요리, 납품, 연금 소환까지 다 씀!!');
   await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(9)}
  if(st()<=9){epObj('지하철 · 던전 입구로 가기',tutA('cave',{south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],smithy:[.5,.92],lab:[.5,.9],ghq1:[.5,.95],camp:[.5,.88]}));
-  await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 층 고르는거 나옴! 1층 ㄱㄱ');
+  await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 던전 고르는거 나옴! 광진마트 ㄱㄱ');
   await epWaitFor(()=>SCREEN==='dungeon'&&D);epObj(null);const k0=(S.rec&&S.rec.kills)||0;await wait(1500);
   await epW('님앙 던전임!!','몹한테 가까이 가서 공격 버튼 누르셈!','게이지 꽉 차면 궁극기 쓸 수 있음! 의사맨은 힐해줌 ㅎㅎ','아래 용병 정보창이 화면 가리면 위에 ✥ 잡고 끌어서 옮기셈!','▾ 누르면 작게 접힘! ✥ 두 번 누르면 원래 자리로 돌아감 ㅎㅎ');
   await epWaitFor(()=>((S.rec&&S.rec.kills)||0)>k0||SCREEN!=='dungeon');
