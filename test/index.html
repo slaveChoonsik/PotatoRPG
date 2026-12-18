@@ -3339,7 +3339,9 @@ function startDungeon(f){
  if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:f,runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast(`지하 ${f}층에 들어섰어요`);setTimeout(()=>tut('gauge'),600);
 }
-function martPx(){const dpr=window.devicePixelRatio||1;return Math.max(32,Math.round(innerHeight*dpr/13.5))}
+/* 테마 던전 한 칸 크기 = 화면 높이÷17. 층 그림이 1536×1024(한 칸 32px)라 ÷13.5(PC 1080에서 한 칸 80px, 그림 2.5배 확대)는 흐려 보여서 낮춤.
+   더 크게 보려면 층 그림을 더 큰 해상도로 다시 받아야 함. */
+function martPx(){const dpr=window.devicePixelRatio||1;return Math.max(32,Math.round(innerHeight*dpr/17))}
 function DSC(){if(D&&D.mart)return martPx()/32;return Math.min(6,Math.max(2.5,Math.ceil(innerWidth*(window.devicePixelRatio||1)/(VW*32)*2)/2))}
 function dView(){if(D&&D.mart){const dpr=window.devicePixelRatio||1,P=martPx();VW=Math.ceil(innerWidth*dpr/P)+1;VH=Math.ceil(innerHeight*dpr/P)+1;return}const ar=innerWidth/Math.max(300,innerHeight);VH=15;VW=Math.max(13,Math.min(D?D.W:40,Math.round(15*ar)))}
 function rDungeon(){dLoop();
