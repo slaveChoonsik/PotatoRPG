@@ -1,9 +1,14 @@
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
-#cutcg.sq10hu img{object-fit:contain;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
+#cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
 #sq10ph{position:fixed;left:50%;top:14vh;z-index:9100;pointer-events:none;transform:translate(-50%,24px) rotate(-4deg);opacity:0;transition:.45s}#sq10ph.on{opacity:1;transform:translate(-50%,0) rotate(-4deg)}
 #sq10ph .ph{width:min(46vw,210px);aspect-ratio:9/16;border-radius:22px;background:#111;border:5px solid #2b2b33;box-shadow:0 10px 30px #000a;padding:10px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
 #sq10ph .mp{flex:1;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(135deg,#cfe8c8 0 30%,#e8e4d4 30% 34%,#cfe8c8 34% 62%,#e8e4d4 62% 66%,#9fd08f 66%);}
 #sq10ph .mp::before{content:'';position:absolute;left:8%;right:8%;top:58%;height:5px;background:#7aa0e8;transform:rotate(-24deg);border-radius:3px}
 #sq10ph .mp i{position:absolute;font-style:normal;font-size:22px;filter:drop-shadow(0 2px 2px #0006)}#sq10ph .mp .a{left:14%;bottom:16%}#sq10ph .mp .b{right:12%;top:14%;animation:s10pin 1s ease-in-out infinite}@keyframes s10pin{50%{transform:translateY(-5px)}}
 #sq10ph .tx{color:#fff;font-size:12px;line-height:1.35;background:#ffffff14;border-radius:10px;padding:6px 8px}#sq10ph .tx b{display:block;font-size:13px;color:#ffd88a}
+
+/* 여우신 그림 (2026-12-18): 잠든 여우 → 눈 뜬 여우, 변신, 소용돌이 */
+#cutcg.sq10wake>img.wk{opacity:0;animation:s10wk 1.6s 1.4s ease-out forwards}@keyframes s10wk{0%{opacity:0;filter:brightness(2.2) blur(3px)}100%{opacity:1;filter:none}}
+#cutcg.sq10ch>img{animation:s10hu 1.4s ease-out both}
+#cutcg.sq10vx>img{animation:s10vx 4s ease-out both}@keyframes s10vx{0%{transform:scale(1);filter:brightness(1)}100%{transform:scale(1.08);filter:brightness(1.35) saturate(1.2)}}

@@ -1,0 +1,6 @@
+/* 서브퀘스트 #12~#15 */
+#sqzoom.sq1314 .bg{background:radial-gradient(circle,#fff6e0 0,#e8a8c8 45%,#3a1438 100%)}#sqzoom.sq1314 img{object-fit:contain;image-rendering:auto;width:min(58vh,64vw);height:min(58vh,64vw)}
+#petacq .pic img.sq1314i{object-fit:contain;image-rendering:auto}
+#sqmsg.sq14w .fr{font-size:17px;color:#6a2a72;margin:10px 0 8px}#sqmsg.sq14w .wt{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:#ffffffaa;border:2px solid #e9c48a;text-align:left}
+#sqmsg.sq14w .wt img{width:64px;height:64px;border-radius:12px;border:2px solid #e9b866;object-fit:cover;background:#fff;flex:none}#sqmsg.sq14w .wt em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#a06aa8}#sqmsg.sq14w .wt b{font-size:17px;color:#c47a10}
+#sqmsg.sq14w ul{margin:10px 0 14px;padding:0 0 0 20px;text-align:left;font-size:14px;font-weight:800;line-height:1.7}

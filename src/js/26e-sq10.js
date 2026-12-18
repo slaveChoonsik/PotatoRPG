@@ -31,7 +31,7 @@ function sq10Phone(on){let d=$('#sq10ph');if(!on){if(d){d.classList.remove('on')
 
 /* ---------- SCENE 01~02 : 편의점 소문 → 던전 해금 ---------- */
 async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(300);try{await cutWalk('me',.44,.62,{spd:.16})}catch(e){}cutFace('me',3);await wait(300);
- await epSay(SCLK('혹시 그 얘기 들어보셨어요?'),M4('무슨 얘기요?'),SCLK('숲속에 여우신이 살고 있대요.'),M4('여우신이요?'),SCLK('네. 아주 오래전부터 그 숲에 살고 있었다는데, 얼마나 오래 살았는지는 아무도 모른대요.'));
+ await epSay(SCLK('혹시 그 얘기 들어보셨어요?'),M4('무슨 얘기요?'),SCLK('숲속에 여우신이 살고 있대요.'));try{SFX.play('harp')}catch(e){}await cutCG(F10+'cg_fox_sleep.jpg?v=1',{cls:'dawn',ms:600});await epSay(M4('여우신이요?'),SCLK('네. 아주 오래전부터 그 숲에 살고 있었다는데, 얼마나 오래 살았는지는 아무도 모른대요.'));await cutCGHide(500);
  sq10St('FOX_RUMOR');await wait(500);await epSay(I4('여우신이라면 상당히 오랜 세월을 살아왔겠지.'));
  try{SFX.play('harp')}catch(e){}await cutCG('assets/ep3/cg_mshop.jpg?v=1',{cls:'fb',ms:600});await epSay(Object.assign(E3MS('진실이 궁금하다면 나보다 더 오래된 존재들을 찾아가 보거라.'),{n:'마법상점 주인 (회상)'}));await cutCGHide(500);
  await epSay(I4('리선족의 저주에 대해서도 뭔가 알고 있지 않을까?'),M4('그 숲이 어디에 있는데요?'));
@@ -70,7 +70,7 @@ async function sq10Mid(W){W._sq10m=0;const ok=()=>D===W;e4Cine(1);try{SFX.play('
 {const _e=eAI;eAI=function(u){try{const Q=sq10(),T=D&&D.th==='fox'&&D.sq10&&DT();if(T&&Q&&!u.aware&&((D.floor===T.mid&&u.type===T.midBoss&&!Q.miko)||(D.floor===T.F&&u.type===T.boss&&!Q.met)))return}catch(e){}return _e.apply(this,arguments)}}
 /* ---------- SCENE 04~05 : 9층 여우신 ---------- */
 async function sq10Meet(W,b){const ok=()=>D===W;W.dlgLock=true;sqSet('SQ_010',{st:'FOX_ENCOUNTER',met:1});e4Cine(1);sqBgm('');await wait(600);
- try{SFX.play('harp')}catch(e){}await cutCG('assets/fox/kboss_full.jpg?v=1',{cls:'sq10eye',ms:900});await wait(1600);sqBgm('cave');
+ try{SFX.play('harp')}catch(e){}await cutCG(F10+'cg_fox_sleep.jpg?v=1',{cls:'sq10eye sq10wake',ms:900,html:`<img class="wk" src="${F10}cg_fox_stand.jpg?v=1" alt="">`});await imgReady(F10+'cg_fox_stand.jpg?v=1',2500);await wait(1400);try{SFX.play('genesis')}catch(e){}await wait(1700);sqBgm('cave');
  await epSay(I4('저게… 여우신?'));await wait(300);
  await epSay(M4('잠깐. 싸우러 온 게 아니에요.'),M4('물어보고 싶은 게 있어요.'),FXK('미물과는 대화할 필요가 없지.'),FXK('힘을 증명해라.'));
  if(!ok())return ep4Clean();const bx=(b.x+((b.big||1)-1)/2)*32+16,by=(b.y+(b.big||1))*32-6;mfxAdd({t:'circ',x:bx,y:by,r:32*3,dur:3000});W.shake={at:performance.now(),amp:10};try{SFX.play('genesis');SFX.play('heavy')}catch(e){}sqFlash(300,'#e8d8ff');await wait(1100);
@@ -89,7 +89,7 @@ function sq10VilRw(){const first=!S.foxClear;S.foxClear=(S.foxClear||0)+1;const 
  S.gold+=g;window.LASTRUN={gold:g,pets:[],floor:9};sqSet('SQ_010',{rwd:1});return['여우신의 숲 완주!','“여우는 변덕스러운 존재이기 때문일지도.”',L.concat('전리품: 여우신의 스태프')]}
 
 /* SCENE 06~09. W: 던전(도트로 연출) / null: 마을에서 이어하기(그림으로 연출) */
-async function sq10Story(W){const Q=sq10(),V=!W,now=()=>performance.now(),hu=()=>V?cutCG(F10+'cg_human.jpg?v=1',{cls:'sq10hu',ms:500}):0;
+async function sq10Story(W){const Q=sq10(),V=!W,now=()=>performance.now(),hu=()=>V?cutCG(F10+'cg_human2.jpg?v=1',{cls:'sq10hu',ms:500}):0;
  const P=(an,o={})=>{if(W&&W.foxh)Object.assign(W.foxh,{an,once:0,ms:220,t0:now()},o)};
  if(V){await hu()}
  /* SCENE 06 : 변신 */
@@ -97,12 +97,12 @@ async function sq10Story(W){const Q=sq10(),V=!W,now=()=>performance.now(),hu=()=
   if(!V&&!s10at(Q,'HUMAN_TRANSFORMATION')){const u=SQ10U||{},L=W.lead;let fx=u.x!=null?u.x+((u.big||1)-1)/2:L.x+2,fy=u.y!=null?u.y+(u.big||1)-1:L.y;
    /* 보스가 쓰러진 자리가 파티에서 멀면(원거리로 잡았을 때) 리더 앞 2칸 쪽 빈 칸에 나타나게 */
    if(L&&Math.max(Math.abs(Math.round(fx)-L.x),Math.abs(Math.round(fy)-L.y))>2){const dx=Math.sign(Math.round(fx)-L.x),dy=Math.sign(Math.round(fy)-L.y);let p0=null;for(const [a,b] of [[dx*2,dy*2],[dx*2,0],[0,dy*2],[dx*2,dy],[dx,dy*2],[dx,dy]]){const X=L.x+a,Y=L.y+b;if((a||b)&&dWalk(X,Y)&&!occAt(X,Y)){p0=[X,Y];break}}p0=p0||freeNear(L.x+dx*2,L.y+dy*2,2);if(p0){fx=p0[0];fy=p0[1]}}
-   await cutCG('assets/fox/kboss_full.jpg?v=1',{ms:500});await wait(900);
-   for(let i=0;i<3;i++){sqFlash(260,'#eef4ff');try{SFX.play('harp')}catch(e){}await wait(340)}await cutCGHide(200);
+   await cutCG(F10+'cg_fox_stand.jpg?v=1',{ms:500});await wait(900);
+   for(let i=0;i<3;i++){sqFlash(260,'#eef4ff');try{SFX.play('harp')}catch(e){}await wait(340)}await cutCG(F10+'cg_fox_change.jpg?v=1',{cls:'sq10ch',ms:400});await wait(1500);await cutCGHide(200);
    const cx=fx*32+16,cy=fy*32+26;mfxAdd({t:'circ',x:cx,y:cy,r:32*2,dur:4600});for(let i=0;i<26;i++){const a=i*.62;mfxAdd({t:'petal',x0:cx+Math.cos(a)*100,y0:cy-30+Math.sin(a)*70,x1:cx,y1:cy-28,p:a,c:i%2?'#ffffff':'#d8e4ff',dur:700+i*36})}
    W.foxh={x:fx,y:fy,an:'pillar',t0:now(),ms:220,flip:L&&L.x<fx?1:0};if(L){const f=D4.findIndex(o=>o[0]===(Math.sign(fx-L.x)||1)&&o[1]===0);if(f>=0)L.face=f}try{SFX.play('genesis')}catch(e){}await wait(1200);
    P('vortex');try{SFX.play('portal')}catch(e){}await wait(900);sqFlash(800,'#ffffff');P('idle');await wait(700);
-   sq10St('HUMAN_TRANSFORMATION');sqBgm('ep0calm');await cutCG(F10+'cg_human.jpg?v=1',{cls:'sq10hu',ms:700});await wait(600)}
+   sq10St('HUMAN_TRANSFORMATION');sqBgm('ep0calm');await cutCG(F10+'cg_human2.jpg?v=1',{cls:'sq10hu',ms:700});await wait(600)}
   else sq10St('HUMAN_TRANSFORMATION');
   await epSay(FXH('제법이군.','smug'),FXH('미물이라 생각했건만, 나를 이길 정도의 힘을 지니고 있을 줄이야.','calm'));if(!V)await cutCGHide(400);
   P('crossC');await epSay(FXH('좋다. 네게 내어줄 시간 정도는 있겠지.','close'));P('talk',{ms:260});await epSay(FXH('너는 무엇을 묻고자 이곳까지 도달하였느냐?','n'));P('idle');
@@ -126,14 +126,14 @@ async function sq10Story(W){const Q=sq10(),V=!W,now=()=>performance.now(),hu=()=
   /* 스태프 생성 */
   P('make',{once:1,ms:300});try{SFX.play('buff')}catch(e){}if(W&&W.foxh){const cx=W.foxh.x*32+16,cy=W.foxh.y*32-6;for(let i=0;i<18;i++){const a=i*.7;mfxAdd({t:'petal',x0:cx+Math.cos(a)*70,y0:cy-20+Math.sin(a)*50,x1:cx+12,y1:cy-22,p:a,c:i%2?'#ffffff':'#bfd4ff',dur:900+i*60})}}
   await wait(V?600:8*300+200);P('hold');try{SFX.play('genesis')}catch(e){}sqFlash(400,'#eef4ff');await wait(700);
-  await epSay(FXH('가져가거라.','close'));P('give',{once:1,ms:320});await wait(900);await epSay(FXH('네가 앞으로 걸어갈 길에 조금이나마 도움이 되겠지.','smile'));
+  await cutCG(F10+'cg_give.jpg?v=1',{ms:500});await epSay(FXH('가져가거라.','close'));P('give',{once:1,ms:320});await wait(900);await epSay(FXH('네가 앞으로 걸어갈 길에 조금이나마 도움이 되겠지.','smile'));if(V)await hu();else await cutCGHide(400);
   /* 실제 지급 → 저장 → 획득 연출 */
   sq10Grant();await sqCommit(sv=>sv.sq&&sv.sq.SQ_010&&sv.sq.SQ_010.staffGot);P('smug');
   await sqItemAcq({top:'SPECIAL ITEM ACQUIRED',title:'여우신의 스태프',img:F10+'staff.png?v=1',name:'★★★★ 여우신의 스태프',desc:'“신을 따르고 싶지 않다면, 신을 쓰러뜨릴 수 있는 존재가 되거라.”',saved:1});P('idle')}
  /* SCENE 09 : 강제 귀환 */
  await epSay(M4('그런데 이걸 왜 저한테 주시는 거예요?'),M4('저를 도와주실 이유는 없잖아요.'));P('crossC');await epSay(FXH('글쎄다.','think'));P('smug');await epSay(FXH('여우는 변덕스러운 존재이기 때문일지도.','smug'));
- P('cast',{ms:200});if(W&&W.lead){const L=W.lead;mfxAdd({t:'circ',x:L.x*32+16,y:L.y*32+26,r:32*1.7,dur:7000});W.shake={at:now(),amp:4}}try{SFX.play('portal')}catch(e){}await wait(900);
- await epSay(M4('…어?'),M4('잠깐만요, 아직 물어볼 게…!'));sqFlash(900,'#ffffff');try{SFX.play('genesis')}catch(e){}await cutFade(1,250);if(V)await cutCGHide(10);
+ P('cast',{ms:200});if(W&&W.lead){const L=W.lead;mfxAdd({t:'circ',x:L.x*32+16,y:L.y*32+26,r:32*1.7,dur:7000});W.shake={at:now(),amp:4}}try{SFX.play('portal')}catch(e){}await wait(500);await cutCG(F10+'cg_vortex.jpg?v=1',{cls:'sq10vx',ms:500});await wait(500);
+ await epSay(M4('…어?'),M4('잠깐만요, 아직 물어볼 게…!'));sqFlash(900,'#ffffff');try{SFX.play('genesis')}catch(e){}await cutFade(1,250);await cutCGHide(10);
  sq10St('FORCED_RETURN');await sqCommit(sv=>sv.sq&&sv.sq.SQ_010&&sv.sq.SQ_010.st==='FORCED_RETURN')}
 
 /* 광장 도착 → 던전 클리어 → 퀘스트 완료 */
