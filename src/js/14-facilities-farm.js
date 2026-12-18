@@ -60,7 +60,7 @@ function bmDraw(c){if(!BM)return;const B0=BDEF[BM.id];let w=B0.w,d=B0.d;if(BM.r)
 function bmKey(k){if(!BM)return false;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];if(m){BM.x+=m[0];BM.y+=m[1];bmBar();return true}if(k==='r'||k==='R'){BM.r^=1;bmBar();return true}if(k==='Escape'){BM=null;bmBar();return true}return false}
 /* 자원 획득 (던전) */
 function dRes(k,n){D.runRes=D.runRes||{};D.runRes[k]=(D.runRes[k]||0)+n;return` · ${RES[k]} +${n}`}
-function killRes(u){if(!D)return'';let t='';const fo=isForest(D.floor);if(Math.random()<(fo?.35:.22))t+=dRes('wood',1);if(Math.random()<(fo?.22:.3))t+=dRes('stone',1);if(Math.random()<.08)t+=dRes('cloth',1);if(D.floor>=8&&Math.random()<.06)t+=dRes('dust',1);if(u.elite||u.boss){t+=dRes('wood',2)+dRes('stone',2);if(Math.random()<.5)t+=dRes('copper',1)}return t}
+function killRes(u){if(!D)return'';let t='';const fo=isForest(D.floor);if(Math.random()<(fo?.35:.22))t+=dRes('wood',1);if(Math.random()<(fo?.22:.3))t+=dRes('stone',1);if(Math.random()<.08)t+=dRes('cloth',1);/* 정수(마법 가루): 예전엔 8층 이상에서만 떨어져 6층까지인 던전(마트·테마)에선 사실상 안 나왔음 → 모든 던전에서. 보스 확정 */{const fin=u.boss&&(!DT()||D.floor>=DT().F)&&!D.raid,n=u.boss?(fin?2:1):Math.random()<(u.elite?.25:Math.min(.12,.05+D.floor*.008))?1:0;if(n)t+=dRes('dust',n)}if(u.elite||u.boss){t+=dRes('wood',2)+dRes('stone',2);if(Math.random()<.5)t+=dRes('copper',1)}return t}
 /* 창고 용량 */
 const storeCap=()=>100+40*fl('store');
 /* 상점: 3일마다 재고 갱신 */

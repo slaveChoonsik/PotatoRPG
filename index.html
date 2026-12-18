@@ -942,10 +942,15 @@ body:has(:is(#frov,#qlov)) .ep0w{visibility:hidden}body:has(:is(#frov,#qlov)) #t
 .cvsl .cvim{display:block;width:78%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.cvic .cvim{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 
 #fmov .frpl:has(.frst){justify-content:flex-end;padding-bottom:.55cqw!important}
-#fmov .frpl .frst{position:absolute;left:50%;top:2%;width:6.4cqw;height:6.4cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
+#fmov .frpl .frst{position:absolute;left:50%;top:.1cqw;width:5.9cqw;height:5.9cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
 #fmov .frpl .frnm,#fmov .frpl .frbar,#fmov .frpl .frtm,#fmov .frpl .frhint{position:relative}
 #fmov .fmgot{white-space:nowrap}
 #fmov .fmgot.frgoff{font-size:1.9cqw}
+#fmov .frpl:has(.frst) .frnm:not(.frnb){position:absolute;top:.35cqw;right:.4cqw;font-size:.85cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .45cqw;text-shadow:none}
+#fmov .frpl:has(.frst) .frhint{font-size:.9cqw;padding:.05cqw .5cqw}
+#fmov .frpl:has(.frst) .frtm{font-size:.85cqw;line-height:1}
+#fmov .frpl:has(.frst) .frbar{height:.45cqw}
+#fmov .frpl .frnm.frnb{font-size:.95cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .5cqw;text-shadow:none}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:contain;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -4414,7 +4419,7 @@ function bmDraw(c){if(!BM)return;const B0=BDEF[BM.id];let w=B0.w,d=B0.d;if(BM.r)
 function bmKey(k){if(!BM)return false;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];if(m){BM.x+=m[0];BM.y+=m[1];bmBar();return true}if(k==='r'||k==='R'){BM.r^=1;bmBar();return true}if(k==='Escape'){BM=null;bmBar();return true}return false}
 /* 자원 획득 (던전) */
 function dRes(k,n){D.runRes=D.runRes||{};D.runRes[k]=(D.runRes[k]||0)+n;return` · ${RES[k]} +${n}`}
-function killRes(u){if(!D)return'';let t='';const fo=isForest(D.floor);if(Math.random()<(fo?.35:.22))t+=dRes('wood',1);if(Math.random()<(fo?.22:.3))t+=dRes('stone',1);if(Math.random()<.08)t+=dRes('cloth',1);if(D.floor>=8&&Math.random()<.06)t+=dRes('dust',1);if(u.elite||u.boss){t+=dRes('wood',2)+dRes('stone',2);if(Math.random()<.5)t+=dRes('copper',1)}return t}
+function killRes(u){if(!D)return'';let t='';const fo=isForest(D.floor);if(Math.random()<(fo?.35:.22))t+=dRes('wood',1);if(Math.random()<(fo?.22:.3))t+=dRes('stone',1);if(Math.random()<.08)t+=dRes('cloth',1);/* 정수(마법 가루): 예전엔 8층 이상에서만 떨어져 6층까지인 던전(마트·테마)에선 사실상 안 나왔음 → 모든 던전에서. 보스 확정 */{const fin=u.boss&&(!DT()||D.floor>=DT().F)&&!D.raid,n=u.boss?(fin?2:1):Math.random()<(u.elite?.25:Math.min(.12,.05+D.floor*.008))?1:0;if(n)t+=dRes('dust',n)}if(u.elite||u.boss){t+=dRes('wood',2)+dRes('stone',2);if(Math.random()<.5)t+=dRes('copper',1)}return t}
 /* 창고 용량 */
 const storeCap=()=>100+40*fl('store');
 /* 상점: 3일마다 재고 갱신 */
@@ -5261,7 +5266,7 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
   else if(s==='empty')in_=`<em class="frhint">＋ 씨앗 심기</em>`;
   else if(s==='dry')in_=`${frImg(p.k,0)}<span class="frnm">${C.n}</span><em class="frhint frw">💧 물 주기</em>`;
   else if(s==='grow'){const pr=1-frLeft(p)/frDur(p);in_=`${frImg(p.k,pr<.4?1:2)}<span class="frnm">${C.n}</span><span class="frbar"><i data-frb="${i}" style="width:${Math.min(100,pr*100)}%"></i></span><small class="frtm" data-frt="${i}">${fmtT(frLeft(p))}</small>`}
-  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
+  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm frnb">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
   if(p&&p.f&&s!=='lock')in_+=`<img class="frft" src="assets/farm/fert.png?v=1" alt="비료" title="비료를 줬어요">`;
   h+=`<button class="frpl s-${s}" style="${X(x,y,pw,ph)}" data-fr="plot" data-v="${i}">${in_}</button>`});
  if(FRU.pick!=null){h+=`<div class="frpk" style="${X(586,330,506,430)}"><b class="frpkt">어떤 씨앗을 심을까요?</b><div class="frpkl">${FRK.map(k=>{const C=FRC[k],n=f.sd[k];return`<button class="frpki ${n?'':'off'}" data-fr="plant" data-v="${k}">${frSeedIc(k)}<b>${C.n}</b><small>${frTm(C.m)} · ${C.y}개</small><em>${n?`씨앗 ${n}개`:'편의점에서 사요'}</em></button>`}).join('')}</div><button class="frpkx" data-fr="unpick">취소</button></div>`}
@@ -6475,10 +6480,15 @@ async function epWq(...t){if(modalOpen())await epWaitFor(()=>!modalOpen());retur
 function epHook(){if(EP0.hooked)return;EP0.hooked=1;
  for(const k of ['quests','roster','mdet','bag','ginfo','eq']){if(typeof P[k]==='function'){const f=P[k];P[k]=(...a)=>{EP0.ev['p:'+k]=1;return f(...a)}}}
  {const f=openParty;openParty=(...a)=>{EP0.ev.party=1;return f(...a)}}
- {const f=t2Open;t2Open=o=>{if(o)EP0.ev['o:'+o.id]=1;return f(o)}}}
+ {const f=t2Open;t2Open=o=>{if(o&&!tutLk(o))EP0.ev['o:'+o.id]=1;return f(o)}}}
 /* 튜토리얼 화살표: 새 마을 지도(T2P.plaza.h)의 건물 문 좌표를 그대로 씀(v3). 건물 위치가 바뀌어도 t3Door만 따라감 */
 function tutA(id,o){const d=typeof t3Door==='function'&&t3Door(id);return Object.assign({},o||{},d?{v3:1,plaza:[d[0],d[1]+.012]}:{})}
 function tutCam(id){const d=t3Door(id);return cutCam(d[0],d[1]-.08,800)}
+/* 신입사원 교육(EP.0) 중에는 마을 건물을 튜토리얼이 안내한 단계부터 열어요. 교육을 마친 세이브(S.ep0.done)는 전부 그대로 열림.
+   숫자 = 그 건물이 열리는 튜토리얼 단계(S.ep0.tut). 길드는 처음부터, 5단계 마을 구경 뒤(6)에 소개한 가게들이 열림. */
+const TUTLK={tavern:3,clinic:6,kitchen:6,shop:6,alchemy:6,secret:6,store:6,ranch:6,passage:6,forge:7,farm:8,cave:9};
+function tutLk(o){if(!o||typeof S==='undefined'||!S||!S.ep0||S.ep0.done||T2.pan!=='plaza')return false;const n=TUTLK[o.id];return n!=null&&(S.ep0.tut||0)<n}
+{const f=t2Open;t2Open=o=>{if(!CUT.on&&tutLk(o)){toast('🔒 아직 신입사원 교육 중이에요 · 춘식이워치 안내를 먼저 따라가 주세요');return}return f(o)}}
 const modalOpen=()=>($('#modal')&&!$('#modal').hidden)||$('.uiov')||$('#dlg')||$('#acq');
 async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,st=()=>S.ep0.tut;
  const step=n=>{if((EP0.gen||0)!==g)return;/* 지난 판의 튜토리얼이면 새 세이브에 손대지 않음 */S.ep0.tut=n;save()};
