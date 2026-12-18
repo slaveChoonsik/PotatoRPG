@@ -1673,7 +1673,7 @@ const II=(k,c='')=>{const i=ICI[k];return i==null?`<img class="ii ${c}" src="${I
 
 const BUILD=[
  {id:'inn',n:'여관',d:'파티 편성 · 휴식'},{id:'tavern',n:'주점',d:'용병 고용'},{id:'clinic',n:'편의점 24',d:'물약 · 생활용품'},
- {id:'forge',n:'대장간',d:'장비 강화'},{id:'farm',n:'농장',d:'아침 수확'},{id:'guild',n:'길드 본부',d:'길드마스터 도야 · 주간 세금'},{id:'alchemy',n:'연금술사의 집',d:'약초로 물약 달이기'},{id:'cave',n:'던전 입구',d:'지하 미궁'}];
+ {id:'forge',n:'대장간',d:'장비 강화'},{id:'farm',n:'농장',d:'아침 수확'},{id:'guild',n:'길드 본부',d:'길드마스터 도야 · 주간 세금'},{id:'alchemy',n:'마법·잡화점',d:'약초로 물약 달이기'},{id:'cave',n:'던전 입구',d:'지하 미궁'}];
 let TW=400,TH=256,OX=200,OY=48,TS=1;
 function sizeTown(){TS=Math.min(6,Math.max(1,Math.ceil(innerWidth*(window.devicePixelRatio||1)/400)));const W=innerWidth,H=Math.max(240,innerHeight),ar=W/H;if(ar>=400/256){TH=256;TW=Math.round(256*ar);OX=Math.round(TW/2);OY=48}else{TW=400;TH=Math.round(400/ar);OX=200;OY=48+Math.round((TH-256)/2)}return[W,H]}
 const iso=(x,y,z=0)=>[Math.round(OX+(x-y)*8),Math.round(OY+(x+y)*4-z)];
@@ -1687,7 +1687,7 @@ const BLD=[
  {id:'guild',x:18,y:9,w:4,d:4,H:24,rh:12,wall:'#c8c0b0',wallD:'#9a9284',roof:'#2a4a8a',roofD:'#1a3060',mat:'stone',two:1,flag:1},
  {id:'alchemy',x:8,y:22,w:3,d:3,H:16,rh:11,wall:'#cfc0dc',wallD:'#a898b8',roof:'#5a3a8a',roofD:'#3a2460',mat:'frame',chim:1}];
 let ST=null,HULL={},DYN={},WALK=[],HOV=null,TA=0,TT=0,PH=[],DH=[];
-const TNAME={inn:'여관',tavern:'주점',clinic:'편의점 24',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'연금술사의 집'};
+const TNAME={inn:'여관',tavern:'주점',clinic:'편의점 24',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'마법·잡화점'};
 function pr(id,n,x,y,w,h){const [sx,sy]=iso(x,y);PH.push({id,n,r:[sx-w/2,sy-h,w,h+2]})}
 function tileAt(x,y){
  if(x<0||y<0||x>27||y>27)return'forest';
@@ -2251,9 +2251,9 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
   b1:o?null:{t:it.lock?'잠금 해제':'잠그기',a:'lock',v:it.id},b2:o?null:{t:`판매 · ${itPrice(it)}골드`,a:'sell',v:it.id,off:it.lock}})});
  if(t==='wpn')eq(['w']);if(t==='arm')eq(['h','a','g','b','k']);if(t==='acc')eq(['n','c']);
  if(t==='use'){const c=ckS(),bf=BUFF();Object.entries(c.st).forEach(([id,arr])=>{const o=MEAL.find(x=>x.id===id);if(!o||!arr||!arr.length)return;const mx=Math.max(...arr);L.push({ic:dishIc(id),n:o.n,q:arr.length,l2:`보유 ${arr.length}개 · 품질 ×${mx.toFixed(2)}`,d:`${o.d} (오늘 하루, 파티 전원)<br>마을에서 먹어 두면 오늘 던전 전투 내내 효과가 유지돼요.<br>하루에 한 가지만 먹을 수 있어요.${bf?`<br><b style="color:#ffd77a">지금 효과: ${esc(bf.n)} · ${esc(bf.d)}</b>`:''}`,b1:{t:bf?'오늘은 이미 먹었어요':'먹기 (오늘 하루 버프)',a:'bgeat',v:id,off:!!bf}})});}
- if(t==='use')Object.entries(POT).forEach(([k,o])=>{const q=S.pots[k]||0;if(q)L.push({ic:II('p_'+k),n:o.n,q,l2:`보유 ${q}개`,d:`${o.d}<br>사용: 던전에서 물약 버튼 (턴 소비)<br>획득: 연금술사의 집`})});
+ if(t==='use')Object.entries(POT).forEach(([k,o])=>{const q=S.pots[k]||0;if(q)L.push({ic:II('p_'+k),n:o.n,q,l2:`보유 ${q}개`,d:`${o.d}<br>사용: 던전에서 물약 버튼 (턴 소비)<br>획득: 마법·잡화점`})});
  if(t==='mat'){Object.keys(S.mats).filter(k=>S.mats[k]>0).sort().forEach(k=>{const p=k.split(':')[1]*4;L.push({ic:II(k.split(':')[0]),n:matName(k),q:S.mats[k],l2:`보유 ${S.mats[k]}개`,d:'몬스터 부산물. 레벨이 높을수록 좋은 장비가 나와요.<br>사용: 대장간 장비 제작',b2:{t:`1개 판매 · ${p}골드`,a:'sellm',v:k}})});
-  Object.keys(HERB).forEach(k=>{if(S.herbs[k])L.push({ic:II('h_'+k),n:HERB[k],q:S.herbs[k],l2:`보유 ${S.herbs[k]}개`,d:'던전에서 주운 약초<br>사용: 연금술사의 집에서 물약·비약'})});
+  Object.keys(HERB).forEach(k=>{if(S.herbs[k])L.push({ic:II('h_'+k),n:HERB[k],q:S.herbs[k],l2:`보유 ${S.herbs[k]}개`,d:'던전에서 주운 약초<br>사용: 마법·잡화점에서 물약·비약'})});
   if(S.res.iore)L.push({ic:II('ironore'),n:'철광석',q:S.res.iore,l2:`보유 ${S.res.iore}개`,d:'탄광에서 캔 철광석<br>사용: 대장간 제련소에서 철괴로'});
   if(S.ore)L.push({ic:II('ironore'),n:'철괴',q:S.ore,l2:`보유 ${S.ore}개`,d:'제련한 철괴<br>사용: 대장간 제작·강화',b2:{t:'1개 판매 · 15골드',a:'sello'}});
   Object.keys(RES).filter(k=>!['wheat','carrot','iore'].includes(k)&&S.res[k]>0).forEach(k=>L.push({ic:II(k),n:RES[k],q:S.res[k],l2:`보유 ${S.res[k]}개`,d:(RESD[k]||'').replace('. ','<br>')}))}
@@ -2829,7 +2829,7 @@ const P={
  alchemy(){
   const hb=`<div class="row">${Object.keys(HERB).map(k=>`<span class="herb">${II('h_'+k)}${HERB[k]} <b>${S.herbs[k]||0}</b></span>`).join('')}</div>`;
   const bad=S.roster.filter(m=>(m.qk||[]).some(q=>QK[q].g===0));
-  modal(`<div class="mhead"><h2>연금술사의 집</h2><button data-act="close">닫기</button></div>
+  modal(`<div class="mhead"><h2>마법·잡화점</h2><button data-act="close">닫기</button></div>
   <p class="dim">던전에서 주운 약초로 물약과 비약을 달여요. 약초는 몬스터를 쓰러뜨리거나 보물상자에서 나와요. 황금 약초는 깊은 층과 수호자에게서 자주 나와요.</p>${hb}
   <h2>물약 <small class="dim">던전에서 아래 버튼으로 사용 (턴 소비)</small></h2><div class="cards">${Object.entries(POT).map(([k,o])=>`<div class="mc">${II('p_'+k,'big')}<b>${o.n}</b> <span class="tag">보유 ${S.pots[k]||0}</span><small>${o.d}</small><small>${needTxt(o)}</small><button class="pri" data-act="brew" data-v="${k}" ${canPay(o)?'':'disabled'}>달이기</button></div>`).join('')}</div>
   <h2>${ELIX.n} <small class="dim">${ELIX.d} · ${needTxt(ELIX)}</small></h2><div class="row">${S.roster.map(m=>`<button data-act="elix" data-v="${m.id}" ${canPay(ELIX)&&(m.elix||0)<5?'':'disabled'}>${esc(m.name)} ${m.elix||0}/5</button>`).join('')}</div>
@@ -3039,8 +3039,6 @@ const ROOMS={
  clinic:{n:'의료시설',floor:'tile',npc:{n:'치유사 엘린',x:8,y:3,body:'hea',pal:{h:'#e8d26a',c:'#f0ece0',a:'#3a7aa8',g:'#3a7aa8'},line:'다친 사람은 이쪽으로. 치료비는 정직하게 받아요.',act:()=>P.clinic()},
   furn:[['shelf',5,2,6,1,'shelf','약장'],['cot',1,4,2,1,'cot','간이 침대'],['cot',1,6,2,1,'cot','간이 침대'],['cot',1,8,2,1,'cot','간이 침대'],['cot',13,4,2,1,'cot','간이 침대'],['cot',13,6,2,1,'cot','간이 침대'],['cot',13,8,2,1,'cot','간이 침대'],['img',11,8,1,1,'plant','물약','pot_r']],
   guests:()=>S.roster.filter(m=>m.hp<=0),spots:[[1,4],[1,6],[1,8],[13,4],[13,6],[13,8]],lying:true},
- alchemy:{n:'연금술사의 집',floor:'wood',npc:{n:'연금술사 루미',x:8,y:4,body:'mag',pal:{h:'#d8d0e0',c:'#5a3a8a',a:'#7dea8a',g:'#7dea8a'},line:'약초를 가져왔어? 좋은 걸 달여 줄게.',act:()=>P.alchemy()},
-  furn:[['cauldron',7,5,2,1,'alchemy','가마솥'],['shelf',2,2,5,1,'shelf','약병 선반'],['shelf',10,2,4,1,'shelf','약병 선반'],['herbs',1,5,2,2,'herbs','약초 건조대'],['table',12,6,3,2,'table','작업대'],['img',2,8,1,1,'plant','물약','pot_r'],['img',13,8,1,1,'stash','약초 상자','assets/f/crate.png']]},
  farm:{n:'농장 헛간',floor:'hay',npc:{n:'농부 바름',x:7,y:4,body:'arc',pal:{h:'#c9893a',c:'#6a8a3a',a:'#8a5a2b',g:'#8a5a2b'},line:'아침마다 밭을 봐 주면 감자랑 고구마를 나눠 줄게.',act:()=>P.farm()},
   furn:[['hay',1,2,3,2,'hay','건초 더미'],['hay',12,2,3,2,'hay','건초 더미'],['img',5,7,1,1,'stash','곡식 상자','assets/f/crate.png'],['img',10,7,1,1,'stash','곡식 상자','assets/f/crate.png'],['rack',6,2,4,1,'tools','농기구']]}};
 let RM=null,RA=0,RTT=0;const RKEY={};
@@ -3772,7 +3770,7 @@ const dWalk=(x,y)=>!!(D.g[y]&&D.g[y][x]===0);
 const occAt=(x,y)=>D.units.find(u=>u.on&&(u.big?x>=u.x&&x<u.x+u.big&&y>=u.y&&y<u.y+u.big:u.x===x&&u.y===y));
 const onMap=side=>D.units.filter(u=>u.on&&u.hp>0&&(!side||u.side===side));
 const skRange=k=>SKRANGED.has(k)?'직선 5칸':SK[k].tg==='e'?'앞 1칸':SK[k].tg==='ae'?(SKAROUND.has(k)?'주변 1칸':'반경 3칸'):SK[k].tg==='s'?'자신':'반경 3칸 아군';
-/* 약초·물약 (연금술사의 집) */
+/* 약초·물약 (마법·잡화점) */
 const HERB={r:'붉은 약초',b:'푸른 약초',g:'황금 약초'},HCOL={r:'#e0504a',b:'#4a8ae0',g:'#f2c94c'};
 const POT={heal:{n:'회복 물약',d:'가장 다친 동료 1명의 체력 50% 회복',need:{r:2},gold:20},
  rage:{n:'투지의 영약',d:'파티 전원 3턴 동안 공격력 30% 증가',need:{r:1,b:2},gold:40},
@@ -4312,9 +4310,9 @@ Object.assign(P,{
   const eqCards=sl=>{const its=S.items.filter(i=>sl.includes(i.slot)).sort(itSort);return its.length?its.map(it=>{const o=ownerOf(it);ofiOk(it);return card({i:it.rc,wi:it.wt!=null?it:null,ai:ASL[it.slot]!=null?it:null,n:esc(it.name),g:RAR[it.rar].n,c:RAR[it.rar].c,d:`${SLOTN[it.slot]}${it.wt!=null?'':' · 장비 Lv'+it.lv} · ${itStat(it)}`,use:o?`${esc(o.name)} 착용 중`:'용병단에서 장착',src:'대장간 제작',cls:it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/'),price:itPrice(it),btn:o?'':`<div class="row"><button data-act="lock" data-v="${it.id}">${it.lock?'🔒 잠금 해제':'잠그기'}</button><button data-act="sell" data-v="${it.id}" ${it.lock?'disabled title="잠긴 장비는 팔 수 없어요"':''}>판매 · ${itPrice(it)}골드</button></div>`})}).join(''):'<p class="dim">없어요. 대장간에서 만들 수 있어요.</p>'};
   let body='';
   if(BAGT==='wpn')body=eqCards(['w']);if(BAGT==='arm')body=eqCards(['h','a','g','b','k']);if(BAGT==='acc')body=eqCards(['n','c']);
-  if(BAGT==='use')body=Object.entries(POT).map(([k,o])=>card({i:'p_'+k,n:o.n,q:S.pots[k]||0,d:o.d,use:'던전에서 아래 물약 버튼 (턴 소비)',src:'연금술사의 집'})).join('');
+  if(BAGT==='use')body=Object.entries(POT).map(([k,o])=>card({i:'p_'+k,n:o.n,q:S.pots[k]||0,d:o.d,use:'던전에서 아래 물약 버튼 (턴 소비)',src:'마법·잡화점'})).join('');
   if(BAGT==='mat')body=Object.keys(S.mats).filter(k=>S.mats[k]>0).sort().map(k=>{const l=+k.split(':')[1],p=l*4;return card({i:k.split(':')[0],n:matName(k),q:S.mats[k],d:'몬스터 부산물. 레벨이 높을수록 좋은 장비가 나와요.',use:'대장간 장비 제작',src:'던전 몬스터',price:p,btn:`<button data-act="sellm" data-v="${k}">1개 판매 · ${p}골드</button>`})}).join('')
-   +Object.keys(HERB).map(k=>card({i:'h_'+k,n:HERB[k],q:S.herbs[k]||0,d:'던전에서 주운 약초',use:'연금술사의 집에서 물약·비약',src:'던전 몬스터·보물상자'})).join('')
+   +Object.keys(HERB).map(k=>card({i:'h_'+k,n:HERB[k],q:S.herbs[k]||0,d:'던전에서 주운 약초',use:'마법·잡화점에서 물약·비약',src:'던전 몬스터·보물상자'})).join('')
    +card({i:'ironore',n:'철광석',q:S.ore,d:'단단한 철광석',use:'대장간 길드 강화',src:'던전',price:15,btn:S.ore>0?`<button data-act="sello">1개 판매 · 15골드</button>`:''})+Object.keys(RES).filter(k=>!['wheat','carrot'].includes(k)).map(k=>card({i:k,n:RES[k],q:S.res[k]||0,d:RESD[k].split('. ')[1]||'',use:RESD[k].split('. ')[1]||'',src:RESD[k].split('. ')[0]})).join('');
   if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'요리 · 연금술사 소환 · 의뢰 납품',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'요리 · 의뢰 납품',src:'농장 수확'});
   if(BAGT==='relic')body=card({i:'key',n:'보물상자 열쇠',q:S.keys||0,d:'던전 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'던전 보물상자 열기',src:'몬스터(드물게)·정예(30%)·수호자(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'2차 전직 조건',src:'수호자 처치'});
@@ -4341,13 +4339,13 @@ Object.assign(ACT,{
 /* ===== 확장 ③ 시설 · 본거지 건설 · 자원 · 상점 · 농장/식량 · 훈련장 · 연금 대기열 · 의뢰 · 일일 이벤트 ===== */
 const RES={iore:'철광석',wood:'목재',stone:'석재',copper:'구리광석',cloth:'천',dust:'마법 가루',wheat:'밀',carrot:'당근',dried:'건조 약초',g_gold:'금광석',g_silver:'은광석',g_blue:'사파이어',g_purple:'자수정',g_red:'루비',g_green:'에메랄드'};
 const RESD={g_gold:'탄광 금광맥. 곧 대장간에서 쓰여요',g_silver:'탄광 은광맥. 곧 대장간에서 쓰여요',g_blue:'탄광 사파이어 광맥',g_purple:'탄광 자수정 광맥',g_red:'탄광 루비 광맥',g_green:'탄광 에메랄드 광맥',wood:'숲 층 몬스터·보물상자·벌목 지점, 상점. 시설 건설·업그레이드',stone:'동굴 층 몬스터·광맥, 상점. 시설 건설·업그레이드',copper:'동굴 광맥. 상위 시설 업그레이드',cloth:'몬스터 드롭, 상점. 숙소·식당·상점 업그레이드',
- dust:'정수 부산물 분해·깊은 층. 연금술사의 집 업그레이드',wheat:'농장. 식당 요리 재료',carrot:'농장. 식당 요리 재료',dried:'연금술사의 집 건조대. 정화제·강화 물약 재료'};
+ dust:'정수 부산물 분해·깊은 층. 마법·잡화점 가마솥 업그레이드',wheat:'농장. 식당 요리 재료',carrot:'농장. 식당 요리 재료',dried:'마법·잡화점 건조대. 정화제·강화 물약 재료'};
 const fl=id=>(S.fac&&S.fac[id])||0;
 /* 건물 기본 모양 · 위치 (core: 철거 불가) */
 const BDEF={
  inn:{n:'숙소(여관)',core:1,...BLD.find(b=>b.id==='inn')},tavern:{n:'주점',core:1,...BLD.find(b=>b.id==='tavern')},forge:{n:'대장간',core:1,...BLD.find(b=>b.id==='forge')},
  clinic:{n:'편의점 24',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
- alchemy:{n:'연금술사의 집',core:1,...BLD.find(b=>b.id==='alchemy')},
+ alchemy:{n:'마법·잡화점',core:1,...BLD.find(b=>b.id==='alchemy')},
  train:{n:'훈련장',id:'train',x:23,y:4,w:3,d:3,H:10,rh:7,wall:'#a8885a',wallD:'#7e6440',roof:'#8a3a2a',roofD:'#5e2618',mat:'wood',need:2},
  shop:{n:'상점',id:'shop',x:2,y:13,w:3,d:3,H:16,rh:10,wall:'#f0e0c0',wallD:'#c8b490',roof:'#2a8a6a',roofD:'#1c5e48',mat:'frame',need:1},
  kitchen:{n:'식당',id:'kitchen',x:22,y:9,w:3,d:3,H:16,rh:10,wall:'#e8d8b0',wallD:'#bfae86',roof:'#c0603a',roofD:'#8a3e22',mat:'frame',chim:1,need:2},
@@ -4452,7 +4450,7 @@ function genQuests(){const pool=QT.filter(q=>(!q.sp||fl('guild')>=3)&&(!q.ok||q.
  return{day:S.day,list:out}}
 const QOf=q=>QT.find(x=>x.t===q.t);
 const CHAIN=[{n:'숲에서 붉은 약초 4개 모으기',ok:()=>S.herbs.r>=4,pay:()=>S.herbs.r-=4,d:'숲 던전에서 약초를 모아 오세요. 납품하면 다음 단계로 넘어가요.'},
- {n:'회복 물약 2개 만들어 납품하기',ok:()=>S.pots.heal>=2,pay:()=>S.pots.heal-=2,d:'연금술사의 집에서 회복 물약을 달여 오세요.'},
+ {n:'회복 물약 2개 만들어 납품하기',ok:()=>S.pots.heal>=2,pay:()=>S.pots.heal-=2,d:'마법·잡화점에서 회복 물약을 달여 오세요.'},
  {n:'지하 4층 이상에서 부상당한 탐험가 찾기',ok:()=>S.chainFound,pay:()=>{},d:'지하 4층 이상 어딘가에 쓰러진 탐험가가 있다는 소문이에요. 그 칸으로 가 보세요.'},
  {n:'탐험가를 마을로 데려와 돌보기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'탐험가가 쉬어 갈 숙소비와 약값을 대신 내 주세요.'},
  {n:'감사의 선물 받기',ok:()=>true,pay:()=>{},d:'회복한 탐험가가 귀한 장비를 건네줘요.'}];
@@ -4535,7 +4533,7 @@ P.alchemy=function(){const now=tickNow();S.brew=S.brew||[];S.dry=S.dry||[];const
  const bad=S.roster.filter(m=>(m.qk||[]).some(q=>QK[q].g===0)),left=d=>d-now;
  const qrow=(o,i,kind)=>{const l=left(o.done);return`<div class="mc ${l<=0?'on':''}"><b>${kind==='b'?POT[o.k].n:'건조 약초'}</b><small>${l<=0?'완성! 수령하세요':`남은 시간 ${l} 시간대`}</small><div class="row">${l<=0?`<button class="pri" data-act="${kind}claim" data-v="${i}">수령</button>`:`<button data-act="${kind}cancel" data-v="${i}">취소 · 재료 환불</button>`}</div></div>`};
  const why=(o,k)=>S.brew.length>=qSlots()?'대기열이 가득 찼어요':!canPay(o)?'재료 부족: '+Object.entries(o.need).filter(([h,n])=>hHave(h)<n).map(([h,n])=>`${herbName(h)} ${n-hHave(h)}`).join(', ')+(S.gold<o.gold?` · 골드 ${o.gold-S.gold}`:''):'';
- modal(`<div class="mhead"><h2>연금술사의 집 <small class="dim">Lv.${L}</small></h2><button data-act="close">닫기</button></div>
+ modal(`<div class="mhead"><h2>마법·잡화점 <small class="dim">Lv.${L}</small></h2><button data-act="close">닫기</button></div>
  <p class="dim">약초를 말리고 물약을 달여요. 제작에는 시간이 걸려요 (아침→오전→오후→저녁→밤이 한 칸씩). 완성되면 수령하세요.</p>${hb}
  <h2>제작 대기열 <small class="dim">${S.brew.length}/${qSlots()}</small></h2><div class="cards">${S.brew.map((o,i)=>qrow(o,i,'b')).join('')||'<p class="dim">비어 있어요.</p>'}</div>
  <h2>물약 <small class="dim">던전 아래 버튼으로 사용 (턴 소비)</small></h2><div class="cards">${Object.entries(POT).map(([k,o])=>{const w=why(o,k),t=Math.max(1,BREW[k].t-cut);return`<div class="mc">${II('p_'+k,'big')}<b>${o.n}</b> <span class="tag">보유 ${S.pots[k]||0}</span><small>${o.d}</small><small>${needTxt(o)} · ${t} 시간대</small>${w?`<small class="bad">${w}</small>`:''}<button class="pri" data-act="brew" data-v="${k}" ${w?'disabled':''}>달이기</button></div>`}).join('')}</div>
@@ -5215,7 +5213,9 @@ function frTake(i,qte,fast){const f=frS(),p=f.pl[i];if(!p||frSt(p,i)!=='ripe')re
 function frHarvestOne(i,qte,fast){const r=frTake(i,qte,fast);if(!r)return;save();render2();
  try{SFX.play(qte>0&&r.kd===2?'lvup':'coin')}catch(e){}
  toast(qte>0?`${r.kd===2?'🌟 황금 '+r.nm+'! ':r.kd===1?'쌍둥이 '+r.nm+'! ':''}${fast?'퍼펙트! ':''}${r.nm} ${r.n}개 수확!${r.g?` · 골드 +${r.g}`:''}`:`${r.nm} ${r.n}개 수확!`)}
-function render2(){try{if(typeof render==='function'&&!$('#town2'))render()}catch(e){}if($('#fmov')&&FRU.on)frR()}
+function frJo(w){const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'}
+function frHud(){try{document.querySelectorAll('.hudv').forEach(h=>{const t=document.createElement('div');t.innerHTML=hudHtml();const n=t.querySelector('.hudv');if(n)h.replaceWith(n)})}catch(e){}}
+function render2(){frHud();if($('#fmov')&&FRU.on)frR()}
 const FRU={on:0,tool:'seed',pick:null,iv:0,rp:-1};
 function frOpen(){frS();FRU.on=1;FRU.pick=null;const o=$('#fmov');if(o)o.remove();frR();clearInterval(FRU.iv);FRU.iv=setInterval(frTick,1000)}
 function frClose(){FRU.on=0;FRU.pick=null;clearInterval(FRU.iv);const o=$('#fmov');if(o)o.remove()}
@@ -5230,7 +5230,7 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
  const cnt={pl:ST.filter(s=>s==='dry'||s==='grow'||s==='ripe').length,gr:ST.filter(s=>s==='grow'||s==='dry').length,rd:FRU.rp},seeds=FRK.reduce((a,k)=>a+f.sd[k],0);
  let h=`<button class="uix" style="${X(1585,150,52,52)}" data-fr="close" aria-label="닫기">✕</button>`;
  h+=T(672,48,348,64,'감자 농장','fmtitle')+T(730,118,210,34,'내 밭','fmsub')+T(303,180,130,58,'감자<br>농장','fmbadge');
- h+=T(500,168,690,94,FRU.pick!=null?'심을 씨앗을 골라요 · 씨앗은 <b>편의점</b>에서 팔아요':FRU.tool==='fert'?'자라는 작물을 눌러 <b>비료</b>를 줘요 · 수확할 때 <b>+1개</b>':'씨앗을 심고 <b>물을 한 번</b> 주면 게임을 꺼도 자라요 · 다 자란 작물은 시들지 않아요<br>당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간','fmwel');
+ h+=T(500,168,690,94,FRU.pick!=null?'심을 씨앗을 골라요 · 씨앗은 <b>편의점</b>에서 팔아요':FRU.tool==='fert'?'자라는 작물을 눌러 <b>비료</b>를 줘요 · 수확할 때 <b>+1개</b>':'씨앗 심고 <b>물 한 번</b>이면 게임을 꺼도 자라요 · 시들지 않아요<br>당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간','fmwel');
  h+=T(292,308,136,36,'밭 정보','fmhd')+T(272,366,175,60,`밭 크기<br><small>${cap}칸 (농장 Lv.${Math.max(1,fl('farm')||1)})</small>`,'fmrow')+T(272,441,175,54,`씨앗 보유<br><small>${seeds}개</small>`,'fmrow')+T(272,514,190,54,`다음 수확<br><small data-frt="n">${frNextTx()}</small>`,'fmrow');
  h+=T(250,606,200,38,'수확 보너스','fmhd')+`<button class="frqt ${f.qte?'on':''}" style="${X(284,650,206,84)}" data-fr="qte"><b>방향키 액션 ${f.qte?'켜짐':'꺼짐'}</b><small>성공 +1 · 쌍둥이 ×2<br>실패해도 기본 수확</small></button>`;
  h+=T(1262,304,158,38,'농사 도구','fmhd');
@@ -5247,14 +5247,14 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
   if(p&&p.f&&s!=='lock')in_+=`<img class="frft" src="assets/farm/fert.png?v=1" alt="비료" title="비료를 줬어요">`;
   h+=`<button class="frpl s-${s}" style="${X(x,y,pw,ph)}" data-fr="plot" data-v="${i}">${in_}</button>`});
  if(FRU.pick!=null){h+=`<div class="frpk" style="${X(586,330,506,430)}"><b class="frpkt">어떤 씨앗을 심을까요?</b><div class="frpkl">${FRK.map(k=>{const C=FRC[k],n=f.sd[k];return`<button class="frpki ${n?'':'off'}" data-fr="plant" data-v="${k}">${frSeedIc(k)}<b>${C.n}</b><small>${frTm(C.m)} · ${C.y}개</small><em>${n?`씨앗 ${n}개`:'편의점에서 사요'}</em></button>`}).join('')}</div><button class="frpkx" data-fr="unpick">취소</button></div>`}
- h+=`<button class="fmgo ${FRU.rp?'':'off'}" style="${X(640,830,425,78)}" data-fr="all"></button>`+T(745,838,260,60,FRU.rp?`모두 수확 (${FRU.rp})`:'다 자라면 수확해요','fmgot');
+ h+=`<button class="fmgo ${FRU.rp?'':'off'}" style="${X(640,830,425,78)}" data-fr="all"></button>`+T(745,838,260,60,FRU.rp?`모두 수확 (${FRU.rp})`:'다 자라면 수확','fmgot');
  st.innerHTML=h;
  st.onclick=e=>{const t=e.target.closest('[data-fr]');if(!t)return;e.stopPropagation();const a=t.dataset.fr,v=t.dataset.v;
   if(a==='close')return frClose();
   if(a==='tool'){FRU.tool=v;FRU.pick=null;if(v==='water')toast('물뿌리개는 무제한이에요 · 씨앗을 심은 칸을 눌러 물을 한 번 줘요');if(v==='fert'&&!(f.ft>0))toast('비료가 없어요 · 편의점 「기타」에서 살 수 있어요');return frR()}
   if(a==='qte'){f.qte=f.qte?0:1;save();return frR()}
   if(a==='unpick'){FRU.pick=null;return frR()}
-  if(a==='plant'){const i=FRU.pick,k=v;if(i==null||f.pl[i])return;if(!(f.sd[k]>0))return toast(`${FRC[k].n} 씨앗이 없어요 · 편의점 「기타」에서 살 수 있어요`);f.sd[k]--;f.pl[i]={k,t0:Date.now(),w:0,f:0};FRU.pick=null;S.farmed=true;save();try{SFX.play('pop')}catch(e){}toast(`${FRC[k].n}을(를) 심었어요 · 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 다 자라요`);return frR()}
+  if(a==='plant'){const i=FRU.pick,k=v;if(i==null||f.pl[i])return;if(!(f.sd[k]>0))return toast(`${FRC[k].n} 씨앗이 없어요 · 편의점 「기타」에서 살 수 있어요`);f.sd[k]--;f.pl[i]={k,t0:Date.now(),w:0,f:0};FRU.pick=null;S.farmed=true;save();try{SFX.play('pop')}catch(e){}toast(`${FRC[k].n}${frJo(FRC[k].n)} 심었어요 · 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 다 자라요`);return frR()}
   if(a==='all'){if(!FRU.rp)return toast('아직 다 자란 작물이 없어요');const got={};let g=0;f.pl.forEach((p,i)=>{const r=frTake(i,0);if(r){got[r.nm]=(got[r.nm]||0)+r.n;g+=r.g}});save();try{SFX.play('coin')}catch(e){}toast('수확! '+Object.entries(got).map(([n,c])=>`${n} ${c}개`).join(' · '));return render2()}
   if(a==='plot'){const i=+v,p=f.pl[i],s=frSt(p,i);FRU.pick=null;
    if(s==='lock')return toast(`농장을 Lv.${frNeedLv(i)}로 올리면 열리는 밭이에요`);
@@ -6535,12 +6535,12 @@ ACT.ep0w=()=>{if(typeof mtaxDue==='function'&&mtaxDue()&&!(S.ep0&&!S.ep0.done))r
 /* ===== 마법·잡화점 (마법상인) ===== */
 T2P.mshop={n:'마법·잡화점',iw:1672,ih:941,cs:.11,mask:'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|000000000000000000000000000011100000000000000000000000000000000001100000000000000000000000000000|000000000000000001111000001111100000000000000000000000000000000001111100000000000000000000000000|000000000000000000111100011111100000000000000000000000000000000001111110001011111110011000000000|000000000000000000011111111111100000000000000000000000000000000001111111111100000000111100000000|000000010000000000001111111111110000000000000000000000000000000001111111111111111110001100000000|000000011111110000011111111111110000000000000000000000000000000011111111111111111100000110000000|000000011111110000011111111111111100000000000000000000000000011111111111111111111100000110000000|000000011111111100111111111111111111111111111100001111111111111101111111111111111000000010000000|000000011111111111111111111110000111111111111111111111111111110000011111111111100000000010000000|000000011111111111111111111000000011111111111111111111111111100000011111111111100000000000000000|000000111111111111111111110000000000001111111111111111111110000000001111111111100000000000000000|000000011000000001111111100000000000000011111111111111111100000000000011111111100011100000000000|000000011000000000111111100000000000000011111011111111111000000000000001111111110111000000000000|000000011000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000011000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111011111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111100000000000000011111111111111111000000000000001111111111111000000000000|000000000000000000111111110000000000000011111111111111111000000000000001111111110000000000000000|000000000000000000111111111000000000000111111111111111111100000000000011111111110000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111111100000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111100000000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111000000000000000000000|000000000000000000011111111111111111111111111111111111111111111111111111111000000000000000000000|000000000000000000011111111111111111100111111111111111111110111111111111111000000111000000000000|000100001000000111111111111111111111100111111111111111111100011111111111111000001111111111111000|000111111111000000011111111111111000000011111111111111111100010111111111111000001111111111100000|000000001110000000000111111110000000000011111111111111111100000000110000000000000000000000000000|000000000000000000000000000000000000000011111111111111111000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111100000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111100000000000000000000000000000000000000000|000000000000000000000000000000000000000001111111111111100000000000000000000000000000000000000000|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',ex:{},out:{pan:'west',x:.17,y:.44},exit:[.5,.955,.07],clamp:(x,y)=>[Math.max(.02,Math.min(.98,x)),Math.max(.25,Math.min(.985,y))],
  h:[{id:'mclerk',n:'마법상인 · 물건 사기',r:[.33,.12,.68,.42],door:[.5,.47]},{id:'mbrew',n:'가마솥 · 물약 제조',r:[.76,.10,.93,.33],door:[.82,.37]}]};
-T2IN.alchemy=Object.assign(T2IN.alchemy||{},{west:'mshop',plaza:'mshop'}); /* 새 오픈월드 마을(plaza)에서도 마법·잡화점 문은 이 실내로: 빠지면 옛 '연금술사의 집' 방이 열림 */
+T2IN.alchemy=Object.assign(T2IN.alchemy||{},{west:'mshop',plaza:'mshop'}); /* 새 오픈월드 마을(plaza)에서도 마법·잡화점 문은 이 실내로: 옛 타일 방(연금술사 방)은 2026-12-18 삭제 */
 const MSI=[
  {t:0,k:'pot:heal',n:'회복 물약',ic:'p_heal',g:60,d:'가장 다친 동료 1명의 체력 50% 회복'},
  {t:0,k:'pot:rage',n:'투지의 영약',ic:'p_rage',g:120,d:'파티 전원 3턴 동안 공격력 30% 증가'},
  {t:0,k:'pot:revive',n:'소생의 물약',ic:'p_revive',g:240,d:'던전에서 쓰러진 동료 1명을 체력 50%로 일으킴'},
- {t:2,k:'res:dust',n:'마법 가루',ic:'dust',g:50,d:'반짝이는 마력의 가루. 연금술사의 집 업그레이드 재료'},
+ {t:2,k:'res:dust',n:'마법 가루',ic:'dust',g:50,d:'반짝이는 마력의 가루. 마법·잡화점 가마솥 업그레이드 재료'},
  {t:2,k:'res:dried',n:'건조 약초',ic:'dried',g:35,d:'잘 말린 약초. 정화제·강화 물약 재료'},
  {t:3,k:'herb:r',n:'붉은 약초',ic:'h_r',g:15,d:'물약의 기본 재료. 회복 물약에 들어가요'},
  {t:3,k:'herb:b',n:'푸른 약초',ic:'h_b',g:25,d:'투지의 영약 · 단련의 비약 재료'},

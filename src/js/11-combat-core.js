@@ -219,7 +219,7 @@ const dWalk=(x,y)=>!!(D.g[y]&&D.g[y][x]===0);
 const occAt=(x,y)=>D.units.find(u=>u.on&&(u.big?x>=u.x&&x<u.x+u.big&&y>=u.y&&y<u.y+u.big:u.x===x&&u.y===y));
 const onMap=side=>D.units.filter(u=>u.on&&u.hp>0&&(!side||u.side===side));
 const skRange=k=>SKRANGED.has(k)?'직선 5칸':SK[k].tg==='e'?'앞 1칸':SK[k].tg==='ae'?(SKAROUND.has(k)?'주변 1칸':'반경 3칸'):SK[k].tg==='s'?'자신':'반경 3칸 아군';
-/* 약초·물약 (연금술사의 집) */
+/* 약초·물약 (마법·잡화점) */
 const HERB={r:'붉은 약초',b:'푸른 약초',g:'황금 약초'},HCOL={r:'#e0504a',b:'#4a8ae0',g:'#f2c94c'};
 const POT={heal:{n:'회복 물약',d:'가장 다친 동료 1명의 체력 50% 회복',need:{r:2},gold:20},
  rage:{n:'투지의 영약',d:'파티 전원 3턴 동안 공격력 30% 증가',need:{r:1,b:2},gold:40},

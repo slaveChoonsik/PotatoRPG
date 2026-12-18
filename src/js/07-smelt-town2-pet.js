@@ -122,7 +122,7 @@ const P={
  alchemy(){
   const hb=`<div class="row">${Object.keys(HERB).map(k=>`<span class="herb">${II('h_'+k)}${HERB[k]} <b>${S.herbs[k]||0}</b></span>`).join('')}</div>`;
   const bad=S.roster.filter(m=>(m.qk||[]).some(q=>QK[q].g===0));
-  modal(`<div class="mhead"><h2>연금술사의 집</h2><button data-act="close">닫기</button></div>
+  modal(`<div class="mhead"><h2>마법·잡화점</h2><button data-act="close">닫기</button></div>
   <p class="dim">던전에서 주운 약초로 물약과 비약을 달여요. 약초는 몬스터를 쓰러뜨리거나 보물상자에서 나와요. 황금 약초는 깊은 층과 수호자에게서 자주 나와요.</p>${hb}
   <h2>물약 <small class="dim">던전에서 아래 버튼으로 사용 (턴 소비)</small></h2><div class="cards">${Object.entries(POT).map(([k,o])=>`<div class="mc">${II('p_'+k,'big')}<b>${o.n}</b> <span class="tag">보유 ${S.pots[k]||0}</span><small>${o.d}</small><small>${needTxt(o)}</small><button class="pri" data-act="brew" data-v="${k}" ${canPay(o)?'':'disabled'}>달이기</button></div>`).join('')}</div>
   <h2>${ELIX.n} <small class="dim">${ELIX.d} · ${needTxt(ELIX)}</small></h2><div class="row">${S.roster.map(m=>`<button data-act="elix" data-v="${m.id}" ${canPay(ELIX)&&(m.elix||0)<5?'':'disabled'}>${esc(m.name)} ${m.elix||0}/5</button>`).join('')}</div>

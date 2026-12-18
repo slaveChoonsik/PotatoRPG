@@ -264,7 +264,7 @@ const II=(k,c='')=>{const i=ICI[k];return i==null?`<img class="ii ${c}" src="${I
 
 const BUILD=[
  {id:'inn',n:'여관',d:'파티 편성 · 휴식'},{id:'tavern',n:'주점',d:'용병 고용'},{id:'clinic',n:'편의점 24',d:'물약 · 생활용품'},
- {id:'forge',n:'대장간',d:'장비 강화'},{id:'farm',n:'농장',d:'아침 수확'},{id:'guild',n:'길드 본부',d:'길드마스터 도야 · 주간 세금'},{id:'alchemy',n:'연금술사의 집',d:'약초로 물약 달이기'},{id:'cave',n:'던전 입구',d:'지하 미궁'}];
+ {id:'forge',n:'대장간',d:'장비 강화'},{id:'farm',n:'농장',d:'아침 수확'},{id:'guild',n:'길드 본부',d:'길드마스터 도야 · 주간 세금'},{id:'alchemy',n:'마법·잡화점',d:'약초로 물약 달이기'},{id:'cave',n:'던전 입구',d:'지하 미궁'}];
 let TW=400,TH=256,OX=200,OY=48,TS=1;
 function sizeTown(){TS=Math.min(6,Math.max(1,Math.ceil(innerWidth*(window.devicePixelRatio||1)/400)));const W=innerWidth,H=Math.max(240,innerHeight),ar=W/H;if(ar>=400/256){TH=256;TW=Math.round(256*ar);OX=Math.round(TW/2);OY=48}else{TW=400;TH=Math.round(400/ar);OX=200;OY=48+Math.round((TH-256)/2)}return[W,H]}
 const iso=(x,y,z=0)=>[Math.round(OX+(x-y)*8),Math.round(OY+(x+y)*4-z)];
@@ -278,7 +278,7 @@ const BLD=[
  {id:'guild',x:18,y:9,w:4,d:4,H:24,rh:12,wall:'#c8c0b0',wallD:'#9a9284',roof:'#2a4a8a',roofD:'#1a3060',mat:'stone',two:1,flag:1},
  {id:'alchemy',x:8,y:22,w:3,d:3,H:16,rh:11,wall:'#cfc0dc',wallD:'#a898b8',roof:'#5a3a8a',roofD:'#3a2460',mat:'frame',chim:1}];
 let ST=null,HULL={},DYN={},WALK=[],HOV=null,TA=0,TT=0,PH=[],DH=[];
-const TNAME={inn:'여관',tavern:'주점',clinic:'편의점 24',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'연금술사의 집'};
+const TNAME={inn:'여관',tavern:'주점',clinic:'편의점 24',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'마법·잡화점'};
 function pr(id,n,x,y,w,h){const [sx,sy]=iso(x,y);PH.push({id,n,r:[sx-w/2,sy-h,w,h+2]})}
 function tileAt(x,y){
  if(x<0||y<0||x>27||y>27)return'forest';

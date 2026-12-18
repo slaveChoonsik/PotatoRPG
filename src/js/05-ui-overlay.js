@@ -209,9 +209,9 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
   b1:o?null:{t:it.lock?'잠금 해제':'잠그기',a:'lock',v:it.id},b2:o?null:{t:`판매 · ${itPrice(it)}골드`,a:'sell',v:it.id,off:it.lock}})});
  if(t==='wpn')eq(['w']);if(t==='arm')eq(['h','a','g','b','k']);if(t==='acc')eq(['n','c']);
  if(t==='use'){const c=ckS(),bf=BUFF();Object.entries(c.st).forEach(([id,arr])=>{const o=MEAL.find(x=>x.id===id);if(!o||!arr||!arr.length)return;const mx=Math.max(...arr);L.push({ic:dishIc(id),n:o.n,q:arr.length,l2:`보유 ${arr.length}개 · 품질 ×${mx.toFixed(2)}`,d:`${o.d} (오늘 하루, 파티 전원)<br>마을에서 먹어 두면 오늘 던전 전투 내내 효과가 유지돼요.<br>하루에 한 가지만 먹을 수 있어요.${bf?`<br><b style="color:#ffd77a">지금 효과: ${esc(bf.n)} · ${esc(bf.d)}</b>`:''}`,b1:{t:bf?'오늘은 이미 먹었어요':'먹기 (오늘 하루 버프)',a:'bgeat',v:id,off:!!bf}})});}
- if(t==='use')Object.entries(POT).forEach(([k,o])=>{const q=S.pots[k]||0;if(q)L.push({ic:II('p_'+k),n:o.n,q,l2:`보유 ${q}개`,d:`${o.d}<br>사용: 던전에서 물약 버튼 (턴 소비)<br>획득: 연금술사의 집`})});
+ if(t==='use')Object.entries(POT).forEach(([k,o])=>{const q=S.pots[k]||0;if(q)L.push({ic:II('p_'+k),n:o.n,q,l2:`보유 ${q}개`,d:`${o.d}<br>사용: 던전에서 물약 버튼 (턴 소비)<br>획득: 마법·잡화점`})});
  if(t==='mat'){Object.keys(S.mats).filter(k=>S.mats[k]>0).sort().forEach(k=>{const p=k.split(':')[1]*4;L.push({ic:II(k.split(':')[0]),n:matName(k),q:S.mats[k],l2:`보유 ${S.mats[k]}개`,d:'몬스터 부산물. 레벨이 높을수록 좋은 장비가 나와요.<br>사용: 대장간 장비 제작',b2:{t:`1개 판매 · ${p}골드`,a:'sellm',v:k}})});
-  Object.keys(HERB).forEach(k=>{if(S.herbs[k])L.push({ic:II('h_'+k),n:HERB[k],q:S.herbs[k],l2:`보유 ${S.herbs[k]}개`,d:'던전에서 주운 약초<br>사용: 연금술사의 집에서 물약·비약'})});
+  Object.keys(HERB).forEach(k=>{if(S.herbs[k])L.push({ic:II('h_'+k),n:HERB[k],q:S.herbs[k],l2:`보유 ${S.herbs[k]}개`,d:'던전에서 주운 약초<br>사용: 마법·잡화점에서 물약·비약'})});
   if(S.res.iore)L.push({ic:II('ironore'),n:'철광석',q:S.res.iore,l2:`보유 ${S.res.iore}개`,d:'탄광에서 캔 철광석<br>사용: 대장간 제련소에서 철괴로'});
   if(S.ore)L.push({ic:II('ironore'),n:'철괴',q:S.ore,l2:`보유 ${S.ore}개`,d:'제련한 철괴<br>사용: 대장간 제작·강화',b2:{t:'1개 판매 · 15골드',a:'sello'}});
   Object.keys(RES).filter(k=>!['wheat','carrot','iore'].includes(k)&&S.res[k]>0).forEach(k=>L.push({ic:II(k),n:RES[k],q:S.res[k],l2:`보유 ${S.res[k]}개`,d:(RESD[k]||'').replace('. ','<br>')}))}

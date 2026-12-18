@@ -48,8 +48,6 @@ const ROOMS={
  clinic:{n:'의료시설',floor:'tile',npc:{n:'치유사 엘린',x:8,y:3,body:'hea',pal:{h:'#e8d26a',c:'#f0ece0',a:'#3a7aa8',g:'#3a7aa8'},line:'다친 사람은 이쪽으로. 치료비는 정직하게 받아요.',act:()=>P.clinic()},
   furn:[['shelf',5,2,6,1,'shelf','약장'],['cot',1,4,2,1,'cot','간이 침대'],['cot',1,6,2,1,'cot','간이 침대'],['cot',1,8,2,1,'cot','간이 침대'],['cot',13,4,2,1,'cot','간이 침대'],['cot',13,6,2,1,'cot','간이 침대'],['cot',13,8,2,1,'cot','간이 침대'],['img',11,8,1,1,'plant','물약','pot_r']],
   guests:()=>S.roster.filter(m=>m.hp<=0),spots:[[1,4],[1,6],[1,8],[13,4],[13,6],[13,8]],lying:true},
- alchemy:{n:'연금술사의 집',floor:'wood',npc:{n:'연금술사 루미',x:8,y:4,body:'mag',pal:{h:'#d8d0e0',c:'#5a3a8a',a:'#7dea8a',g:'#7dea8a'},line:'약초를 가져왔어? 좋은 걸 달여 줄게.',act:()=>P.alchemy()},
-  furn:[['cauldron',7,5,2,1,'alchemy','가마솥'],['shelf',2,2,5,1,'shelf','약병 선반'],['shelf',10,2,4,1,'shelf','약병 선반'],['herbs',1,5,2,2,'herbs','약초 건조대'],['table',12,6,3,2,'table','작업대'],['img',2,8,1,1,'plant','물약','pot_r'],['img',13,8,1,1,'stash','약초 상자','assets/f/crate.png']]},
  farm:{n:'농장 헛간',floor:'hay',npc:{n:'농부 바름',x:7,y:4,body:'arc',pal:{h:'#c9893a',c:'#6a8a3a',a:'#8a5a2b',g:'#8a5a2b'},line:'아침마다 밭을 봐 주면 감자랑 고구마를 나눠 줄게.',act:()=>P.farm()},
   furn:[['hay',1,2,3,2,'hay','건초 더미'],['hay',12,2,3,2,'hay','건초 더미'],['img',5,7,1,1,'stash','곡식 상자','assets/f/crate.png'],['img',10,7,1,1,'stash','곡식 상자','assets/f/crate.png'],['rack',6,2,4,1,'tools','농기구']]}};
 let RM=null,RA=0,RTT=0;const RKEY={};

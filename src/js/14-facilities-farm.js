@@ -1,13 +1,13 @@
 /* ===== 확장 ③ 시설 · 본거지 건설 · 자원 · 상점 · 농장/식량 · 훈련장 · 연금 대기열 · 의뢰 · 일일 이벤트 ===== */
 const RES={iore:'철광석',wood:'목재',stone:'석재',copper:'구리광석',cloth:'천',dust:'마법 가루',wheat:'밀',carrot:'당근',dried:'건조 약초',g_gold:'금광석',g_silver:'은광석',g_blue:'사파이어',g_purple:'자수정',g_red:'루비',g_green:'에메랄드'};
 const RESD={g_gold:'탄광 금광맥. 곧 대장간에서 쓰여요',g_silver:'탄광 은광맥. 곧 대장간에서 쓰여요',g_blue:'탄광 사파이어 광맥',g_purple:'탄광 자수정 광맥',g_red:'탄광 루비 광맥',g_green:'탄광 에메랄드 광맥',wood:'숲 층 몬스터·보물상자·벌목 지점, 상점. 시설 건설·업그레이드',stone:'동굴 층 몬스터·광맥, 상점. 시설 건설·업그레이드',copper:'동굴 광맥. 상위 시설 업그레이드',cloth:'몬스터 드롭, 상점. 숙소·식당·상점 업그레이드',
- dust:'정수 부산물 분해·깊은 층. 연금술사의 집 업그레이드',wheat:'농장. 식당 요리 재료',carrot:'농장. 식당 요리 재료',dried:'연금술사의 집 건조대. 정화제·강화 물약 재료'};
+ dust:'정수 부산물 분해·깊은 층. 마법·잡화점 가마솥 업그레이드',wheat:'농장. 식당 요리 재료',carrot:'농장. 식당 요리 재료',dried:'마법·잡화점 건조대. 정화제·강화 물약 재료'};
 const fl=id=>(S.fac&&S.fac[id])||0;
 /* 건물 기본 모양 · 위치 (core: 철거 불가) */
 const BDEF={
  inn:{n:'숙소(여관)',core:1,...BLD.find(b=>b.id==='inn')},tavern:{n:'주점',core:1,...BLD.find(b=>b.id==='tavern')},forge:{n:'대장간',core:1,...BLD.find(b=>b.id==='forge')},
  clinic:{n:'편의점 24',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
- alchemy:{n:'연금술사의 집',core:1,...BLD.find(b=>b.id==='alchemy')},
+ alchemy:{n:'마법·잡화점',core:1,...BLD.find(b=>b.id==='alchemy')},
  train:{n:'훈련장',id:'train',x:23,y:4,w:3,d:3,H:10,rh:7,wall:'#a8885a',wallD:'#7e6440',roof:'#8a3a2a',roofD:'#5e2618',mat:'wood',need:2},
  shop:{n:'상점',id:'shop',x:2,y:13,w:3,d:3,H:16,rh:10,wall:'#f0e0c0',wallD:'#c8b490',roof:'#2a8a6a',roofD:'#1c5e48',mat:'frame',need:1},
  kitchen:{n:'식당',id:'kitchen',x:22,y:9,w:3,d:3,H:16,rh:10,wall:'#e8d8b0',wallD:'#bfae86',roof:'#c0603a',roofD:'#8a3e22',mat:'frame',chim:1,need:2},
@@ -112,7 +112,7 @@ function genQuests(){const pool=QT.filter(q=>(!q.sp||fl('guild')>=3)&&(!q.ok||q.
  return{day:S.day,list:out}}
 const QOf=q=>QT.find(x=>x.t===q.t);
 const CHAIN=[{n:'숲에서 붉은 약초 4개 모으기',ok:()=>S.herbs.r>=4,pay:()=>S.herbs.r-=4,d:'숲 던전에서 약초를 모아 오세요. 납품하면 다음 단계로 넘어가요.'},
- {n:'회복 물약 2개 만들어 납품하기',ok:()=>S.pots.heal>=2,pay:()=>S.pots.heal-=2,d:'연금술사의 집에서 회복 물약을 달여 오세요.'},
+ {n:'회복 물약 2개 만들어 납품하기',ok:()=>S.pots.heal>=2,pay:()=>S.pots.heal-=2,d:'마법·잡화점에서 회복 물약을 달여 오세요.'},
  {n:'지하 4층 이상에서 부상당한 탐험가 찾기',ok:()=>S.chainFound,pay:()=>{},d:'지하 4층 이상 어딘가에 쓰러진 탐험가가 있다는 소문이에요. 그 칸으로 가 보세요.'},
  {n:'탐험가를 마을로 데려와 돌보기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'탐험가가 쉬어 갈 숙소비와 약값을 대신 내 주세요.'},
  {n:'감사의 선물 받기',ok:()=>true,pay:()=>{},d:'회복한 탐험가가 귀한 장비를 건네줘요.'}];
@@ -195,7 +195,7 @@ P.alchemy=function(){const now=tickNow();S.brew=S.brew||[];S.dry=S.dry||[];const
  const bad=S.roster.filter(m=>(m.qk||[]).some(q=>QK[q].g===0)),left=d=>d-now;
  const qrow=(o,i,kind)=>{const l=left(o.done);return`<div class="mc ${l<=0?'on':''}"><b>${kind==='b'?POT[o.k].n:'건조 약초'}</b><small>${l<=0?'완성! 수령하세요':`남은 시간 ${l} 시간대`}</small><div class="row">${l<=0?`<button class="pri" data-act="${kind}claim" data-v="${i}">수령</button>`:`<button data-act="${kind}cancel" data-v="${i}">취소 · 재료 환불</button>`}</div></div>`};
  const why=(o,k)=>S.brew.length>=qSlots()?'대기열이 가득 찼어요':!canPay(o)?'재료 부족: '+Object.entries(o.need).filter(([h,n])=>hHave(h)<n).map(([h,n])=>`${herbName(h)} ${n-hHave(h)}`).join(', ')+(S.gold<o.gold?` · 골드 ${o.gold-S.gold}`:''):'';
- modal(`<div class="mhead"><h2>연금술사의 집 <small class="dim">Lv.${L}</small></h2><button data-act="close">닫기</button></div>
+ modal(`<div class="mhead"><h2>마법·잡화점 <small class="dim">Lv.${L}</small></h2><button data-act="close">닫기</button></div>
  <p class="dim">약초를 말리고 물약을 달여요. 제작에는 시간이 걸려요 (아침→오전→오후→저녁→밤이 한 칸씩). 완성되면 수령하세요.</p>${hb}
  <h2>제작 대기열 <small class="dim">${S.brew.length}/${qSlots()}</small></h2><div class="cards">${S.brew.map((o,i)=>qrow(o,i,'b')).join('')||'<p class="dim">비어 있어요.</p>'}</div>
  <h2>물약 <small class="dim">던전 아래 버튼으로 사용 (턴 소비)</small></h2><div class="cards">${Object.entries(POT).map(([k,o])=>{const w=why(o,k),t=Math.max(1,BREW[k].t-cut);return`<div class="mc">${II('p_'+k,'big')}<b>${o.n}</b> <span class="tag">보유 ${S.pots[k]||0}</span><small>${o.d}</small><small>${needTxt(o)} · ${t} 시간대</small>${w?`<small class="bad">${w}</small>`:''}<button class="pri" data-act="brew" data-v="${k}" ${w?'disabled':''}>달이기</button></div>`}).join('')}</div>
