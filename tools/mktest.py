@@ -13,6 +13,7 @@ def rep(a,b):
     s=s.replace(a,b)
 rep('<head>','<head>\n<base href="../">')
 rep("let KEY='guild-rpg-v1';","let KEY='guild-rpg-test'+((/[?&]slot=(\\w+)/.exec(location.search)||[])[1]?'-'+/[?&]slot=(\\w+)/.exec(location.search)[1]:'');")
+rep('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="test/manifest.webmanifest">')
 m=re.search(r'<script src="config\.js[^"]*"></script>',s);assert m
 s=s[:m.end()]+'\n<script>window.SUPA&&(window.SUPA.enabled=false);window.__TEST=1</script>'+s[m.end():]
 TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge" style="position:fixed;left:6px;bottom:6px;z-index:99999;font:bold 12px sans-serif">

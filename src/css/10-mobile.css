@@ -1,0 +1,78 @@
+
+/* ===== 모바일(터치) 화면 — 2026-12-18. PC(마우스) 화면은 바뀌지 않게 모두 (pointer:coarse) 안에만 둔다 ===== */
+/* 휴대폰 브라우저가 글자를 멋대로 키우던 것 막기 (대장간 메뉴·요리실 안내 글자가 넘치던 원인) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#rotov{display:none}
+@media (pointer:coarse){
+ html,body{overscroll-behavior:none;background:#0b0514}
+ body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+ img{-webkit-user-drag:none}
+ /* 주소창이 보일 때도 화면이 아래로 잘리지 않게 실제 보이는 높이(dvh) 기준 */
+ @supports (height:100dvh){
+  :root{--u:min(1vw,1.7778dvh)}
+  #trui .tb{width:min(100vw,177.78dvh)}
+  .modal{max-height:88dvh}
+ }
+ /* 세로로 들면 가로로 돌려 달라는 안내 (가로 고정) */
+ #rotov{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(ellipse at center,#3a2050 0%,#0b0514 75%);color:#fff3fb;font-family:'Nanum Gothic',sans-serif;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;box-sizing:border-box}
+ #rotov .ph{width:64px;height:108px;border:5px solid #ffd86a;border-radius:14px;position:relative;animation:rotph 2.2s ease-in-out infinite;box-shadow:0 0 24px #ff8ad066}
+ #rotov .ph::after{content:'';position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#ffd86a}
+ #rotov b{font-size:20px;font-weight:800;color:#ffe08a}
+ #rotov small{font-size:14px;color:#e6d4ff;line-height:1.5}
+ @keyframes rotph{0%,20%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+}
+@media (pointer:coarse) and (orientation:portrait){
+ #rotov{display:flex}
+}
+
+/* ===== 휴대폰 가로(높이 600px 이하) ===== */
+@media (pointer:coarse) and (max-height:600px){
+ /* 시작 주인공 고르기: 위아래가 잘리던 것 → 그림 왼쪽·설명 오른쪽 가로 카드 */
+ #heropick{padding:max(8px,env(safe-area-inset-top)) 14px 8px;overflow:auto;align-items:center}
+ .hpw h2{font-size:clamp(16px,5.2vh,22px);margin:0 0 .15em}
+ .hpw p{font-size:12px;margin:0 0 .6em}
+ .hpr{gap:12px}
+ .hpc{flex-direction:row!important;align-items:center;gap:6px;padding:6px 10px 6px 4px!important;border-width:3px!important;border-radius:16px!important;max-width:none}
+ .hpc:hover{transform:none}
+ .hpc img{height:min(66vh,300px);height:min(66dvh,300px);width:auto;max-width:42%;flex:none}
+ .hpi{margin:0;text-align:left;align-items:flex-start;min-width:0}
+ .hpi b{font-size:20px}.hpi small{font-size:12px}.hpi span{font-size:13px}
+ .hpi em{font-size:12px;line-height:1.45}
+ /* 실내(여관·주점 등) 위쪽 메뉴: 자원 막대와 겹치던 것 → ☰ 메뉴로 접기 (오른쪽 위) */
+ .qmtog{display:block!important}
+ .qmenu{top:8px;right:52px;max-width:none;flex-direction:column;align-items:flex-end;gap:6px;z-index:6}
+ .qmenu>button:not(.qmtog){display:none}.qmenu.open>button{display:block}
+ .qmenu button{padding:8px 14px;font-size:14px;min-width:96px;text-align:center}
+ /* 마을·실내 아래 안내 글자: 너무 작던 것 키움 (글은 터치용으로 바뀜) */
+ .ghint{font-size:12px!important;padding:3px 12px!important;bottom:4px!important;max-width:60vw;white-space:normal;line-height:1.35}
+ /* 실내 이동 패드: 누르기 쉽게 */
+ .vpad button{min-width:46px;min-height:46px}
+ /* 던전 화면: 글자가 5px 정도로 작던 체력·층·로그 창을 키움 (휴대폰은 화면이 16:9보다 넓어 자리가 남음) */
+ .dgn .pcards{zoom:1.5}.dgn .dfl,.dgn .dmmw,.dgn .drun{zoom:1.32}
+ .dgn .dlead{zoom:1.45}
+ .dgn .dlogw{zoom:1.22}
+ .dgn .u2act{zoom:1.12}
+ #joy{zoom:1.08}
+ /* 그림 창의 작은 ✕ 단추: 손가락으로 누르기 쉽게 누르는 범위만 넓힘 (모양은 그대로) */
+ .uix{overflow:visible!important}
+ .uix::after{content:'';position:absolute;inset:-60%}
+ /* 대장간 제작 방식 단추·요리실 안내: 고정 크기 글자가 작은 그림 창 밖으로 넘쳐서 창 크기에 맞춤 */
+ .fgmode{font-size:calc(min(100vw,177.78dvh)*.0115)!important}
+ .fgmode small{font-size:calc(min(100vw,177.78dvh)*.009)!important}
+ .ckinfo .dim{font-size:calc(min(100vw,177.78dvh)*.0125);line-height:1.25}
+ /* 마을 안내 말풍선(곰 메달 + 할 일)과 튜토리얼 안내창: 폰에서는 건물을 덜 가리게 작게 */
+ .ep0w{top:56px;left:6px}
+ .ep0w img{width:50px}
+ .ep0w .ep0o{font-size:11px;padding:4px 9px;max-width:190px;border-width:1.5px}
+ .tutor{top:52px;max-width:min(380px,58vw);padding:6px 10px 6px 9px}
+ .tutor small{font-size:11.5px;line-height:1.35}
+ .tutor b{font-size:12.5px}
+ .tutor button{white-space:nowrap;flex:none}
+ /* 테스트 서버 단추(테스트 전용)가 이동 패드와 겹쳐서 왼쪽 가운데로 */
+ #testbadge{bottom:auto!important;top:46%!important}
+ #tbB{padding:3px 7px!important;font-size:11px!important;opacity:.75!important}
+ #tbM{bottom:auto!important;top:24px!important;max-height:50dvh;overflow:auto}
+ /* 알림 글자 */
+ #toast div{font-size:13px}
+}
