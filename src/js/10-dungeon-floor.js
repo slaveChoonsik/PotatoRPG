@@ -186,6 +186,7 @@ function drawForest(x,T,cx,cy,bob){
  for(const z of (D.trees||[]))if(sn(z.x,z.y))L.push([z.y-.05,()=>treeDraw(x,z,T)]);
  if(D.harp){const hu=D.units.find(u=>u.id===D.harp.u&&u.on);if(hu){const vy=vpos(hu)[1];L.push([vy+.29,()=>harpPerch(x,hu,T)])}}
  if(D.mush)L.push([D.mush.y+.3,()=>mushDraw(x,D.mush,T)]);
+ if(D.foxh)L.push([D.foxh.y+.3,()=>foxhDraw(x,D.foxh,T)]);
  L.push([-1,()=>dOverlay(x,T,performance.now())]);L.push([9999,()=>dBadges(x,T)]);
  for(const u of (D.units||[]))if(u.on&&(u.side==='a'||near(u.x,u.y))){const vy=vpos(u)[1];L.push([vy+.3,()=>{drawUnit(x,u,T);x.imageSmoothingEnabled=true}])}
  L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());

@@ -220,7 +220,7 @@ const eqOf=m=>Object.values(m.eq||{}).map(itemById).filter(Boolean);
 const ownerOf=it=>S.roster.find(m=>m.eq&&Object.values(m.eq).includes(it.id));
 const itStat=it=>[it.atk&&`공격 +${it.atk}`,it.def&&`방어 +${it.def}`,it.hp&&`체력 +${it.hp}`,it.spd&&`속도 +${it.spd}`,it.crit&&`치명 +${Math.round(it.crit*100)}%`].filter(Boolean).join(' · ')+((it.opt||[]).length?` <span class="opt">✦ ${it.opt.map(optTxt).join(' · ')}</span>`:'');
 const WROW=it=>it.wst===2?0:it.wst===3?1:{lily:2,rose:3,wing:4}[it.wset]||2;
-const wIcon=(it,c='')=>`<i class="wic ${c}" style="background-position:${it.wt/7*100}% ${WROW(it)/4*100}%"></i>`;
+const wIcon=(it,c='')=>it.pic?`<i class="wic ${c}" style="background:url(${it.pic}) center/contain no-repeat"></i>`:`<i class="wic ${c}" style="background-position:${it.wt/7*100}% ${WROW(it)/4*100}%"></i>`;
 const OUTN=["여행자 코트", "세일러 교복", "숲지기 망토", "견습 무도복", "찻집 원피스", "해적 후드", "우편배달부 제복", "허수아비 밀짚옷", "무녀복", "노란 우비", "기사단 정장", "라일락 드레스", "사냥꾼 모피코트", "의사 가운", "마녀 로브", "그림자 망토", "백합 기모노", "메이드복", "홍매 치파오", "악사 예복", "진홍 왕실 망토", "서리 깃털 드레스", "보랏빛 귀족 드레스", "암살자 외투", "벚꽃 기모노", "제독 군복", "보라 날개 드레스", "숲의 요정 드레스", "성가대 예복", "핏빛 귀족 코트", "하트 여왕 드레스", "천사 날개 예복", "달빛 마도 로브", "카드 여왕 드레스", "벚꽃 공주 드레스", "빙정 드레스", "천사 고리 망토", "꽃의 정령 드레스", "태양신 예복", "까마귀 군주 코트", "붉은 깃털 여왕 드레스", "요정왕 날개옷", "순백 신부 드레스", "흑장미 고딕 드레스", "토끼 공주 후드", "황금 성녀 망토", "겨울 왕실 코트", "보랏빛 무희 드레스", "얼음 요정 드레스", "초승달 마녀 망토"];
 const ofiOk=it=>{if(!it||it.slot!=='a')return it;const r=it.rar||0;if(r<1)return it;const row=it.ofi==null?-1:Math.floor(it.ofi/10),want=r>=4?[3,4]:[r-1];if(!want.includes(row)){it.ofi=ofiRoll(r);it.name=OUTN[it.ofi]}return it};
 const ofiRoll=ri=>{const row=ri>=4?(Math.random()<.5?3:4):ri-1;return row*10+Math.floor(Math.random()*10)};
