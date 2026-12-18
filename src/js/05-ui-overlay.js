@@ -41,7 +41,7 @@ function t2Inner(o){
  if(o.id==='wclerk'){dlgShow([{n:'상점 주인',f:'assets/town/wshop_face.png?v=2',t:pick(['어서 오세요! 오늘 막 들어온 장비가 있어요~','튼튼한 무기, 든든한 방어구! 골라 보세요!','모험 떠나기 전엔 장비 점검 필수예요!'])}]).then(()=>P.shop());return true}
  if(o.id==='wdisp'||o.id==='adisp')return P.shop(),true;
  if(o.id==='frack')return toast('반짝이는 무기들이 진열돼 있어요'),true;
- if(o.id==='farm'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['어서 와! 오늘도 감자가 잘 자라고 있어~','서울 감자는 세계 최고야! 밭 좀 같이 봐 줄래?','흙 냄새 좋지? 감자 캐러 왔구나!'])}]).then(()=>openFarm());return true}
+ if(o.id==='farm'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['어서 와! 씨앗 심고 물 한 번만 주면 알아서 쑥쑥 자라~','다 자란 작물은 안 시드니까 천천히 와도 돼!','씨앗은 편의점에서 팔아! 비료를 주면 더 많이 나와~'])}]).then(()=>openFarm());return true}
  if(o.id==='fgreen')return toast('유리 온실 안에 새싹들이 자라고 있어요. 곧 열려요!'),true;
  if(o.id==='fmarket')return openPlace('shop'),true;
  if(o.id==='fpot')return openPlace('kitchen'),true;
@@ -215,7 +215,9 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
   if(S.res.iore)L.push({ic:II('ironore'),n:'철광석',q:S.res.iore,l2:`보유 ${S.res.iore}개`,d:'탄광에서 캔 철광석<br>사용: 대장간 제련소에서 철괴로'});
   if(S.ore)L.push({ic:II('ironore'),n:'철괴',q:S.ore,l2:`보유 ${S.ore}개`,d:'제련한 철괴<br>사용: 대장간 제작·강화',b2:{t:'1개 판매 · 15골드',a:'sello'}});
   Object.keys(RES).filter(k=>!['wheat','carrot','iore'].includes(k)&&S.res[k]>0).forEach(k=>L.push({ic:II(k),n:RES[k],q:S.res[k],l2:`보유 ${S.res[k]}개`,d:(RESD[k]||'').replace('. ','<br>')}))}
- if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 의뢰 납품'})}
+ if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 던전 식량 · 의뢰 납품'});
+  if(S.res.carrot)L.push({ic:II('carrot'),n:'당근',q:S.res.carrot,l2:`보유 ${S.res.carrot}개`,d:'농장에서 거둔 당근<br>사용: 요리(해시브라운·수프·샐러드·스튜) · 의뢰 납품'});if(S.res.wheat)L.push({ic:II('wheat'),n:'밀',q:S.res.wheat,l2:`보유 ${S.res.wheat}개`,d:'농장에서 거둔 밀<br>사용: 요리(그라탕·크로켓·감자전·뇨끼) · 의뢰 납품'});
+  {const f=frS();FRK.forEach(k=>{if(f.sd[k])L.push({ic:frSeedIc(k,'bgsd'),n:FRC[k].n+' 씨앗',q:f.sd[k],l2:`보유 ${f.sd[k]}개 · ${frTm(FRC[k].m)}`,d:`서울 감자농장 밭에 심고 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 ${FRC[k].n} ${FRC[k].y}개<br>살 곳: 편의점 「기타」`})});if(f.ft)L.push({ic:'<img class="frsd bgsd" src="assets/farm/fert.png?v=1" alt="">',n:'비료',q:f.ft,l2:`보유 ${f.ft}개`,d:'자라는 작물에 주면 수확량 +1<br>살 곳: 편의점 「기타」'})}}
  if(t==='etc'){if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
   if(S.ep1&&S.ep1.mochi)L.push({ic:'<img src="assets/ep1/mochi.png?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'초코크림찹쌀떡',q:1,l2:'퀘스트 아이템 · 판매·사용·버리기 불가',d:'광진마트에서만 판매하는 초코크림찹쌀떡. 의사맨이 언제 챙겼는지는 아무도 모른다. 길드마스터가 몹시 먹고 싶어 한다.'});
   const Q=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);Q.forEach(q=>L.push({ic:'📜',n:'의뢰서',q:1,l2:QOf(q).n(q),d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}<br>${q.done?'완료! 게시판에서 보고':'진행 중'}`}))}
@@ -237,10 +239,10 @@ function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H
  [['food',332],['drink',430],['snack',522],['etc',614],['etc2',706]].forEach(([k,y])=>h+=`<button class="cvcat ${CV.cat===k?'on':''}" style="${X(384,y-42,148,84)}" data-cv="cat" data-v="${k}"></button>`);
  [['all',559,679],['heal',683,798],['buff',806,921],['sp',929,1045]].forEach(([k,a,b])=>h+=`<button class="cvtab ${CV.tab===k?'on':''}" style="${X(a,250,b-a,42)}" data-cv="tab" data-v="${k}"></button>`);
  const CX=[557,681,805,929],CY=[336,497,660];
- for(let j=0;j<12;j++){const o=L[j];if(!o)continue;const i=CVS.indexOf(o);h+=`<button class="cvsl ${j===CV.sel?'on':''}" style="${X(CX[j%4],CY[Math.floor(j/4)],114,142)}" data-cv="s" data-v="${j}"><i style="background-position:${i*100/7}% 0"></i><small>${numF(o.g)}G</small></button>`}
+ for(let j=0;j<12;j++){const o=L[j];if(!o)continue;const i=CVS.indexOf(o);h+=`<button class="cvsl ${j===CV.sel?'on':''}" style="${X(CX[j%4],CY[Math.floor(j/4)],114,142)}" data-cv="s" data-v="${j}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}<small>${numF(o.g)}G</small></button>`}
  if(!L.length)h+=`<div class="cvemp" style="${X(557,520,486,60)}">준비 중인 상품이에요</div>`;
  const o=L[CV.sel];if(o){const i=CVS.indexOf(o),mx=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)));CV.n=Math.max(1,Math.min(CV.n,mx));
-  h+=`<div class="cvic" style="${X(1166,306,112,120)}"><i style="background-position:${i*100/7}% 0"></i></div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${S.pots[o.pot]||0}</div>
+  h+=`<div class="cvic" style="${X(1166,306,112,120)}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}</div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.have?o.gr:o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${o.have?o.have():S.pots[o.pot]||0}</div>
   <div class="cvnm" style="${X(1270,440,300,30)}">${esc(o.n)}</div><div class="cvd" style="${X(1118,480,460,82)}">${o.d}</div>
   <button class="cvb" style="${X(1286,586,50,46)}" data-cv="n" data-v="-1"></button><div class="cvn" style="${X(1340,586,76,46)}">${CV.n}</div><button class="cvb" style="${X(1420,586,50,46)}" data-cv="n" data-v="1"></button><button class="cvb" style="${X(1484,586,98,46)}" data-cv="max"></button>
   <div class="cvtot" style="${X(1390,650,190,42)}">${numF(o.g*CV.n)}</div><button class="cvbuy ${S.gold<o.g*CV.n?'off':''}" style="${X(1132,718,432,94)}" data-cv="buy"></button>`}
@@ -249,7 +251,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!
  if(a==='close'){$('#cvov')&&$('#cvov').remove();return}
  if(a==='cat'){CV.cat=v;CV.sel=0;CV.n=1}else if(a==='tab'){CV.tab=v;CV.sel=0;CV.n=1}else if(a==='s'){CV.sel=+v;CV.n=1}
  else if(a==='n')CV.n=Math.max(1,CV.n+(+v));else if(a==='max'){const o=L[CV.sel];if(o)CV.n=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)))}
- else if(a==='buy'){const o=L[CV.sel];if(!o)return;const c=o.g*CV.n;if(S.gold<c)return toast('골드가 부족해요');S.gold-=c;S.pots=S.pots||{};S.pots[o.pot]=(S.pots[o.pot]||0)+o.q*CV.n;save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! ${o.pot==='heal'?'회복 물약':'투지의 영약'} +${o.q*CV.n}`);CV.n=1;if(typeof render==='function'&&!$('#town2'))render()}
+ else if(a==='buy'){const o=L[CV.sel];if(!o)return;const c=o.g*CV.n;if(S.gold<c)return toast('골드가 부족해요');S.gold-=c;if(o.buy){o.buy(CV.n);save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! 보유 ${o.have()}개`)}else{S.pots=S.pots||{};S.pots[o.pot]=(S.pots[o.pot]||0)+o.q*CV.n;save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! ${o.pot==='heal'?'회복 물약':'투지의 영약'} +${o.q*CV.n}`)};CV.n=1;if(typeof render==='function'&&!$('#town2'))render()}
  openCvs()});
 
 function openBag(tab){if(tab&&BG.tab!==tab){BG.tab=tab;BG.sel=0}const W=1448,H=1086,st=uiOv('bgov','assets/ui/bag.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=bgItems(BG.tab),BP=637.5/5,rows=Math.max(5,Math.ceil(L.length/6)),old=st.querySelector('.bggrid'),keep=old&&old.dataset.t===BG.tab?old.scrollTop:0;if(BG.sel>=L.length)BG.sel=0;

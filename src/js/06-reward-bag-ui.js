@@ -173,7 +173,8 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
 const FM={tool:'seed'};
 function fmNew(){const l=Math.max(1,fl('farm')||1);return{day:S.day,on:0,g:Array(49).fill(0),seed:12+l*3,water:18+l*2,fert:2+l,turn:30+l*3,goal:8+l*2,got:0,sw:0,tick:0}}
 function fmS(){if(!S.fm||S.fm.day!==S.day)S.fm=fmNew();return S.fm}
-function openFarm(){fmS();FM.tool='seed';fmR()}
+function openFarm(){return frOpen()}// 2026-12-18: 현실 시간 밭(16b-farmrt.js). 옛 7×7 미니게임은 openFarmMini()
+function openFarmMini(){fmS();FM.tool='seed';fmR()}
 function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),f=fmS(),done=f.on===2;
  const cnt={pl:f.g.filter(v=>v>0).length,gr:f.g.filter(v=>v>=1&&v<=3).length,rd:f.g.filter(v=>v===4).length};
  const T=(x,y,w,h,t,c='')=>`<div class="fmt ${c}" style="${X(x,y,w,h)}">${String(t).split('<br>').map(z=>`<span>${z}</span>`).join('')}</div>`;
@@ -215,13 +216,13 @@ const QA={u:'↑',d:'↓',l:'←',r:'→'},QK_={ArrowUp:'u',ArrowDown:'d',ArrowL
 let FQ=null;
 function fmQte(i){const f=fmS(),n=3+fmKind(f,i)+Math.min(2,Math.floor(f.got/6)),seq=Array.from({length:n},()=>pick(['u','d','l','r'])),lim=2200+n*500;
  FQ={i,seq,k:0,t0:performance.now(),lim};const st=$('#fmov .uist');let q=document.createElement('div');q.id='fmq';st.appendChild(q);fmQdraw();
- const tick=()=>{if(!FQ)return;const left=FQ.lim-(performance.now()-FQ.t0),b=$('#fmqbar');if(b)b.style.width=Math.max(0,left/FQ.lim*100)+'%';if(left<=0)return fmQend(false);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+ const tick=()=>{if(!FQ)return;const left=FQ.lim-(performance.now()-FQ.t0),b=$('#fmqbar');if(b)b.style.width=Math.max(0,left/FQ.lim*100)+'%';if(left<=0)return fmQend(false,'time');requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 function fmQdraw(){const q=$('#fmq');if(!q||!FQ)return;const KI={u:0,d:1,l:2,r:3};q.innerHTML=`<div class="fmqw"><div class="fmqf"><div class="fmqin"><b>방향키를 순서대로 눌러요!</b><div class="fmqs" style="--n:${FQ.seq.length}">${FQ.seq.map((d,j)=>`<i class="qk ${j<FQ.k?'ok':j===FQ.k?'now':''}" style="background-position:${KI[d]*25}% 100%!important"></i>`).join('')}</div><div class="fmqt"><i id="fmqbar"></i></div></div></div><div class="fmqp">${['u','d','l','r'].map(d=>`<button class="qk" data-q="${d}" style="background-position:${KI[d]*25}% 100%!important"></button>`).join('')}</div></div>`;
  q.querySelectorAll('[data-q]').forEach(b=>b.onclick=e=>{e.stopPropagation();fmQkey(b.dataset.q)})}
-function fmQkey(d){if(!FQ)return;if(FQ.seq[FQ.k]===d){FQ.k++;try{SFX.play('hit')}catch(e){}if(FQ.k>=FQ.seq.length)return fmQend(true);fmQdraw()}else fmQend(false)}
-function fmQend(ok){const f=fmS(),q=FQ;FQ=null;const el=$('#fmq');if(el)el.remove();if(!q)return;
+function fmQkey(d){if(!FQ)return;if(FQ.seq[FQ.k]===d){FQ.k++;try{SFX.play('hit')}catch(e){}if(FQ.k>=FQ.seq.length)return fmQend(true);fmQdraw()}else fmQend(false,'key')}
+function fmQend(ok,why){const q=FQ;FQ=null;const el=$('#fmq');if(el)el.remove();if(!q)return;if(q.rt)return frQend(ok,q,why);const f=fmS();
  if(ok){const fast=performance.now()-q.t0<q.lim*.5,kd=fmKind(f,q.i),mul=[1,2,5][kd],n=mul+(fast?1:0);f.g[q.i]=0;delete f.kk[q.i];f.got+=n;if(kd===2)try{SFX.play('lvup')}catch(e){};if(Math.random()<.1){S.food.s=(S.food.s||0)+1;toast('🍠 고구마도 하나 나왔어요!')}toast(`${kd===2?'🌟 황금 감자! ':kd===1?'🥔🥔 쌍둥이 감자! ':''}${fast?'퍼펙트! ':''}감자 ${n}개 수확!`)}
- else{f.g[q.i]=3;if(f.kk)delete f.kk[q.i];toast('앗, 감자가 덜 뽑혔어요… 조금 더 키워서 다시 도전!')}
+ else{f.g[q.i]=3;if(f.kk)delete f.kk[q.i];toast(why==='time'?'시간이 다 됐어요! 감자가 다시 흙 속으로 들어갔어요… 다시 도전!':'방향이 틀렸어요! 감자가 다시 흙 속으로 들어갔어요… 다시 도전!')}
  f.turn--;f.tick++;if(f.tick%3===0)f.g=f.g.map(x=>x>=1&&x<=3?x+1:x);save();if(f.turn<=0)return fmEnd();fmR()}
 addEventListener('keydown',e=>{if(!FQ)return;const d=QK_[e.key];if(!d)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||performance.now()-FQ.t0<150)return;fmQkey(d)},true);
 

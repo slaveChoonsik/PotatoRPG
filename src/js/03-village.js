@@ -85,7 +85,7 @@ function facStatus(id){
   tavern:S.scout?`찾아온 용병: ${S.scout.name}`:'감자와 골드로 용병 스카우트',
   clinic:hurt?`치료가 필요한 용병 ${hurt}명 · ${clinicCost()}골드`:'모두 건강해요',
   forge:`무기 +${S.forge.w} · 방어구 +${S.forge.a} · 광석 ${S.ore}`,
-  farm:S.phase==='morning'&&!S.farmed?'작물이 다 익었어요 · 수확 가능':'오늘 수확 완료',
+  farm:frStatus(),
   alchemy:`약초 ${(S.herbs.r||0)+(S.herbs.b||0)+(S.herbs.g||0)}개 · 물약 ${(S.pots.heal||0)+(S.pots.rage||0)+(S.pots.revive||0)}병`,
   cave:`최고 도달 지하 ${S.best}층`}[id];
 }
