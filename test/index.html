@@ -6812,11 +6812,8 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   CUT.ptr=tutA('farm');await tutCam('farm');await epW('왼쪽 위는 서울 감자농장임!','감자 키워서 밥 해먹으셈! 농사도 업무임 ㅎㅎ');
   CUT.ptr=null;EP0.dlgTop=0;await cutCamBack(800);cutEnd();step(6)}
  const W2={v3:1,plaza:[.853,.68],ghq1:[.5,.95],camp:[.5,.88]}; /* 새 지도: 동쪽 「수상한 비밀창고」(춘식이 제작소) 문 */
- if(st()<=6){await wait(800);epObj('동쪽 「수상한 비밀창고」 → 춘식이 제작하기',tutA('secret',Object.assign({},W2,{lab:[.5,.53]})));EP0.ev={};
-  await epWq('님앙 동료 더 필요하지 않음?','동쪽 「수상한 비밀창고」 들어가면 연금술사 있음!','거기서 춘식이 제작함! 가보셈 ㄱㄱ');
-  await epWaitFor(()=>EP0.ev['o:alc']);await wait(700);
-  await epW('여기가 연금 소환임!!','감자랑 골드 넣고 돌리면 새 동료 나옴!','많이 넣을수록 쎈 애 나올 확률 올라감 ㅎㅎ');
-  await epWaitFor(()=>!modalOpen());step(7)}
+ /* 6단계(수상한 비밀창고 연금술사 만나기)는 사용자 요청으로 교육이 끝난 뒤로 옮김(2026-12-19): 교육 끝난 날 춘식이워치가 비밀창고 가마솥으로 안내 → 서브퀘스트 #05. 6단계에 멈춰 있던 세이브는 바로 7단계로 */
+ if(st()<=6)step(7);
  if(st()<=7){epObj('대장간 가보기',tutA('forge',Object.assign({},W2,{west:[.43,.26],lab:[.5,.9]})));EP0.ev={};
   await epWq('다음은 대장간임!','마을 왼쪽 무기 상점 옆에 있음! 가보셈!');
   await epWaitFor(()=>EP0.ev['o:forge']||T2.pan==='smithy');await wait(900);
@@ -7122,9 +7119,9 @@ const G0ARW={farm:{plaza:[.5,.97],west:[.93,.5],east:[.03,.5],smithy:[.5,.92],ws
  alc:{plaza:[.97,.5],east:[.70,.29],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],camp:[.5,.88],ghq1:[.5,.95],lab:[.5,.53]},
  sleep:{plaza:[.76,.40],camp:[.5,.43],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],east:[.03,.5],lab:[.5,.9],ghq1:[.5,.95]}};
 const G0OBJ={farm:'서울 감자농장에서 밭 돌보기',alc:'동쪽 「수상한 비밀창고」 가마솥 살펴보기',sleep:'수용소 「벽난로 라운지」에서 하루 마치기'};
-const G0W={farm:['님앙 좋은 아침임!!','오늘도 「서울 감자농장」 가서 밭부터 돌보셈!','다 자란거 캐고, 빈 밭엔 씨앗 심고 물 한 번!'],alc:['감자 잘 캤음!!','근데 동쪽 거리에 「수상한 비밀창고」 있음..','안에 커다란 가마솥이 있다는 소문임. 한번 가보셈!'],sleep:['오늘 할 일 다 했음!! 수고하셈 ㅎㅎ','수용소 「벽난로 라운지」에서 하루 마치셈!','내일부터 진짜 출근임!!']};
+const G0W={farm:['님앙 좋은 아침임!!','오늘도 「서울 감자농장」 가서 밭부터 돌보셈!','다 자란거 캐고, 빈 밭엔 씨앗 심고 물 한 번!'],alc:['님앙 좋은 아침임!!','근데 동쪽 거리에 「수상한 비밀창고」 있음..','안에 커다란 가마솥이 있다는 소문임. 한번 가보셈!'],sleep:['오늘 할 일 다 했음!! 수고하셈 ㅎㅎ','수용소 「벽난로 라운지」에서 하루 마치셈!','내일부터 진짜 출근임!!']};
 function g0Guide(){if(!S.ep0||!S.ep0.done||S.ep1||S.day!==S.ep0.endDay)return;
- const q=S.sq&&S.sq.SQ_005,st=!S.farmed?'farm':!(q&&q.st==='COMPLETED')?'alc':'sleep';
+ const q=S.sq&&S.sq.SQ_005,st=!(q&&q.st==='COMPLETED')?'alc':'sleep';// 2026-12-18: '감자농장에서 밭 돌보기' 단계 뺌 (감자가 현실 시간 1시간이라 바로 못 캐서 막힘). 멈춰 있던 세이브는 다음 확인 때 비밀창고 단계로
  if(st==='alc'&&q){if(S.g0&&S.g0.obj){S.g0.st='alc';S.g0.obj=null;CUT.arrow=null;save();try{epHudUpd()}catch(e){}}return} // 서브퀘스트가 시작되면 퀘스트 목표가 대신 안내
  if(!S.g0||S.g0.st!==st||!S.g0.obj){const fresh=!S.g0||S.g0.st!==st;S.g0={st,obj:G0OBJ[st]};CUT.arrow=G0ARW[st];save();try{epHudUpd()}catch(e){}
   if(fresh&&SCREEN==='village'&&!modalOpen()&&!CUT.on&&!SQ.busy){SQ.busy=1;(async()=>{try{await epW(...G0W[st])}catch(e){}finally{SQ.busy=0}})()}}

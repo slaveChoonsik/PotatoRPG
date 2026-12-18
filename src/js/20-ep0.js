@@ -321,11 +321,8 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   CUT.ptr=tutA('farm');await tutCam('farm');await epW('왼쪽 위는 서울 감자농장임!','감자 키워서 밥 해먹으셈! 농사도 업무임 ㅎㅎ');
   CUT.ptr=null;EP0.dlgTop=0;await cutCamBack(800);cutEnd();step(6)}
  const W2={v3:1,plaza:[.853,.68],ghq1:[.5,.95],camp:[.5,.88]}; /* 새 지도: 동쪽 「수상한 비밀창고」(춘식이 제작소) 문 */
- if(st()<=6){await wait(800);epObj('동쪽 「수상한 비밀창고」 → 춘식이 제작하기',tutA('secret',Object.assign({},W2,{lab:[.5,.53]})));EP0.ev={};
-  await epWq('님앙 동료 더 필요하지 않음?','동쪽 「수상한 비밀창고」 들어가면 연금술사 있음!','거기서 춘식이 제작함! 가보셈 ㄱㄱ');
-  await epWaitFor(()=>EP0.ev['o:alc']);await wait(700);
-  await epW('여기가 연금 소환임!!','감자랑 골드 넣고 돌리면 새 동료 나옴!','많이 넣을수록 쎈 애 나올 확률 올라감 ㅎㅎ');
-  await epWaitFor(()=>!modalOpen());step(7)}
+ /* 6단계(수상한 비밀창고 연금술사 만나기)는 사용자 요청으로 교육이 끝난 뒤로 옮김(2026-12-19): 교육 끝난 날 춘식이워치가 비밀창고 가마솥으로 안내 → 서브퀘스트 #05. 6단계에 멈춰 있던 세이브는 바로 7단계로 */
+ if(st()<=6)step(7);
  if(st()<=7){epObj('대장간 가보기',tutA('forge',Object.assign({},W2,{west:[.43,.26],lab:[.5,.9]})));EP0.ev={};
   await epWq('다음은 대장간임!','마을 왼쪽 무기 상점 옆에 있음! 가보셈!');
   await epWaitFor(()=>EP0.ev['o:forge']||T2.pan==='smithy');await wait(900);
