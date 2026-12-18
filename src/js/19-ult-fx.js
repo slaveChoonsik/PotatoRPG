@@ -184,7 +184,7 @@ ACT.path=k=>{if(!D||!PATHS[k]||lastFl())return;closeModal();const p=PATHS[k];
  if(p.heal)for(const a of D.party)if(a.hp>0)a.hp=Math.min(a.maxhp,a.hp+Math.round(a.maxhp*p.heal));
  if(p.altar){for(const a of D.party)if(a.hp>0){a.hp=Math.max(1,a.hp-Math.round(a.maxhp*.2));a.atk=Math.round(a.atk*1.15)}D.altar=(D.altar||0)+1}
  dSync();D.pmod=k;D.floor++;D.tq=null;SFX.play('stairs');D.party.forEach(u=>u.cd={});genFloor();
- dlog(D.mart?`${DT()?DT().n:'마트'} ${D.floor}층에 올라왔어요`:`지하 ${D.floor}층에 도착했어요`,'gold');toast(D.mart?`${DT()?DT().n:'마트'} ${D.floor}층`:`지하 ${D.floor}층`);hud();draw()};
+ {const fn=DT()&&DT().fl?DT().fl(D.floor).replace(/ \/ \d+층$/,'층'):D.floor+'층';dlog(D.mart?`${DT()?DT().n:'마트'} ${fn}에 올라왔어요`:`지하 ${D.floor}층에 도착했어요`,'gold');toast(D.mart?`${DT()?DT().n:'마트'} ${fn}`:`지하 ${D.floor}층`)};hud();draw()};
 ACT.pathno=()=>{closeModal();dlog('계단 앞에서 잠시 숨을 골라요. 다시 계단에 올라서면 길을 고를 수 있어요.')};
 /* ===== 볼륨 · 칭호 · 첫 경험 안내 ===== */
 function sfxV(){return S&&S.opt&&S.opt.sfxv!=null?S.opt.sfxv:1}

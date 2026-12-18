@@ -61,7 +61,7 @@ function u2logIc(l){const t=l.t||'';const k=/회복|HP를/.test(t)?'heal':/방�
 function u2bar(v,m,cls,txt){const p=Math.max(0,Math.min(1,m?v/m:0));return`<div class="u2bar ${cls||''}"><i style="right:calc(1.6% + 96.8% * ${(1-p).toFixed(4)});${p<=0?'display:none':''}"></i><b>${txt}</b></div>`}
 function hud(){
  const h=$('#hud');if(!h||!D)return;const L=D.lead,pm=(D.party||[]).filter(u=>inRun(u.m)),loot=Object.values(D.runMats).reduce((a,b)=>a+b,0);
- const tn=DT()?`${DT().n}`:D.mart?'마트':D.novice?'견습 숲길':D.raid?'심연의 왕좌':'지하 던전',tf=DT()?`${D.floor} / ${DT().F}층`:D.mart?`${D.floor} / 3층`:D.novice?`${D.floor} / 3층`:D.raid?(D.rleft!=null?`남은 ${Math.max(0,D.rleft)}턴`:'레이드'):`${D.floor}층`;
+ const tn=DT()?`${DT().n}`:D.mart?'마트':D.novice?'견습 숲길':D.raid?'심연의 왕좌':'지하 던전',tf=DT()?(DT().fl?DT().fl(D.floor):`${D.floor} / ${DT().F}층`):D.mart?`${D.floor} / 3층`:D.novice?`${D.floor} / 3층`:D.raid?(D.rleft!=null?`남은 ${Math.max(0,D.rleft)}턴`:'레이드'):`${D.floor}층`;
  const card=u=>{const f=u2face(u.m),g=Math.floor(u.gauge||0);return`<div class="pcard u2fr ${u.hp<=0?'dead':''}"><div class="pf ${f.c}" style="background-image:url('${f.u}')"></div><div class="pr"><div class="pn">${esc(u.name)}<small>Lv.${u.m.lv}</small></div>${u2bar(u.hp,u.maxhp,'',`${Math.max(0,Math.ceil(u.hp))} / ${u.maxhp}`)}${u2bar(g,100,'ult',`궁극기 ${g}%`)}</div>${u===L?'<span class="star">✦</span>':''}<span class="dst2">${Object.keys(u.st).filter(k=>STN[k]).map(k=>`<i title="${STN[k]}">${II('st_'+k,'s')}</i>`).join('')}</span></div>`};
  let lead='';
  if(L){const f=u2face(L.m),g=Math.floor(L.gauge||0),jb=JOBS[L.m.job],uq=L.m.uq&&UNIQ[L.m.uq],P=[L,...(D.party||[]).filter(u=>u!==L&&u.on&&u.hp>0)].slice(0,4);
