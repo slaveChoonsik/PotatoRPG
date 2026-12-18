@@ -42,7 +42,7 @@ function bossWorld(x,T){if(!D)return;const now=performance.now();waveDraw(x,T,no
 // 화면 좌표: 등장 연출 · 페이즈 연출 · 보스 체력바
 function bossScreen(x,cv){if(!D)return;const now=performance.now(),W=cv.width,H=cv.height,s=Math.min(W,H)/700;x.save();x.setTransform(1,0,0,1,0,0);
  const b=bossNow();
- if(b&&!(D.bfx&&now-D.bfx.at<2200)){const bw=Math.min(W*.6,520*s*1.4),bx=(W-bw)/2,by=14*s,bh=14*s,r=b.hp/b.maxhp;
+ if(b&&!(D.bfx&&now-D.bfx.at<2200)){const bw=Math.min(W*.6,520*s*1.4),bx=(W-bw)/2,bh=14*s,r=b.hp/b.maxhp;let by=14*s;{/* 가운데 위 대장 카드(.dlead)가 체력바·보스 이름을 가리면 카드 바로 아래로 내림 */const el=document.querySelector('.dlead'),cr=cv.getBoundingClientRect();if(el&&cr.height){const q=el.getBoundingClientRect(),k=H/cr.height,kx=W/cr.width;let bot=q.bottom;for(const c of el.querySelectorAll('*')){const z=c.getBoundingClientRect();if(z.height&&z.bottom>bot)bot=z.bottom}if(q.height&&(q.left-cr.left)*kx<bx+bw&&(q.right-cr.left)*kx>bx)by=Math.max(by,(bot-cr.top)*k+10*s)}}
   x.fillStyle='rgba(0,0,0,.65)';x.fillRect(bx-8*s,by-6*s,bw+16*s,bh+38*s);
   x.font=`bold ${Math.round(13*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.fillStyle='#ffe0d0';x.fillText(`${b.name}${b.down?' · 그로기!':b.guard>0?' · 방어 태세':''}`,W/2,by+bh+16*s);
   x.fillStyle='#3a0a0a';x.fillRect(bx,by,bw,bh);const g=x.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#ff4a3a');g.addColorStop(1,'#ff9a5a');x.fillStyle=g;x.fillRect(bx,by,bw*r,bh);
