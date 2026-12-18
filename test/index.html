@@ -1512,7 +1512,7 @@ function group0(f){
 }
 
 /* ---------- 상태 / 저장 ---------- */
-let KEY='guild-rpg-test';const NAMES=['레온','미라','카엘','세라','브람','이안','루나','테오','리아','하겐','엘라','로웬','시안','네라','오린','페이','가론','유나','다엘','실비'];
+let KEY='guild-rpg-test'+((/[?&]slot=(\w+)/.exec(location.search)||[])[1]?'-'+/[?&]slot=(\w+)/.exec(location.search)[1]:'');const NAMES=['레온','미라','카엘','세라','브람','이안','루나','테오','리아','하겐','엘라','로웬','시안','네라','오린','페이','가론','유나','다엘','실비'];
 let S,D=null,B=null,F=null,SCREEN='village';const SET={auto:false,fast:false};
 function mk(base,lv){
  const used=new Set(S.roster.map(r=>r.name).concat(S.tavern?S.tavern.map(r=>r.name):[]).concat(S.scout?[S.scout.name]:[]));
@@ -6482,10 +6482,15 @@ async function epWq(...t){if(modalOpen())await epWaitFor(()=>!modalOpen());retur
 function epHook(){if(EP0.hooked)return;EP0.hooked=1;
  for(const k of ['quests','roster','mdet','bag','ginfo','eq']){if(typeof P[k]==='function'){const f=P[k];P[k]=(...a)=>{EP0.ev['p:'+k]=1;return f(...a)}}}
  {const f=openParty;openParty=(...a)=>{EP0.ev.party=1;return f(...a)}}
- {const f=t2Open;t2Open=o=>{if(o)EP0.ev['o:'+o.id]=1;return f(o)}}}
+ {const f=t2Open;t2Open=o=>{if(o&&!tutLk(o))EP0.ev['o:'+o.id]=1;return f(o)}}}
 /* 튜토리얼 화살표: 새 마을 지도(T2P.plaza.h)의 건물 문 좌표를 그대로 씀(v3). 건물 위치가 바뀌어도 t3Door만 따라감 */
 function tutA(id,o){const d=typeof t3Door==='function'&&t3Door(id);return Object.assign({},o||{},d?{v3:1,plaza:[d[0],d[1]+.012]}:{})}
 function tutCam(id){const d=t3Door(id);return cutCam(d[0],d[1]-.08,800)}
+/* 신입사원 교육(EP.0) 중에는 마을 건물을 튜토리얼이 안내한 단계부터 열어요. 교육을 마친 세이브(S.ep0.done)는 전부 그대로 열림.
+   숫자 = 그 건물이 열리는 튜토리얼 단계(S.ep0.tut). 길드는 처음부터, 5단계 마을 구경 뒤(6)에 소개한 가게들이 열림. */
+const TUTLK={tavern:3,clinic:6,kitchen:6,shop:6,alchemy:6,secret:6,store:6,ranch:6,passage:6,forge:7,farm:8,cave:9};
+function tutLk(o){if(!o||typeof S==='undefined'||!S||!S.ep0||S.ep0.done||T2.pan!=='plaza')return false;const n=TUTLK[o.id];return n!=null&&(S.ep0.tut||0)<n}
+{const f=t2Open;t2Open=o=>{if(!CUT.on&&tutLk(o)){toast('🔒 아직 신입사원 교육 중이에요 · 춘식이워치 안내를 먼저 따라가 주세요');return}return f(o)}}
 const modalOpen=()=>($('#modal')&&!$('#modal').hidden)||$('.uiov')||$('#dlg')||$('#acq');
 async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,st=()=>S.ep0.tut;
  const step=n=>{if((EP0.gen||0)!==g)return;/* 지난 판의 튜토리얼이면 새 세이브에 손대지 않음 */S.ep0.tut=n;save()};
@@ -8978,6 +8983,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="dgo">던전 바로 가기 (던전·층 고르기, 파티 회복)</button>
 <button data-t="forge">대장간 바로 열기 (나무·철괴·가루·증표 받기)</button>
 <button data-t="smelt">제련소 바로 열기 (철광석 101개 맞춤)</button>
+<button data-t="tut">튜토리얼 단계로 이동 (1~11)</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="farm">농장 작물 바로 다 자라게</button>
 <button data-t="farmo">농장 밭 바로 열기</button>
@@ -9005,6 +9011,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='forge'){try{M.hidden=true;__ev("closeModal();S.res.wood=(S.res.wood||0)+200;S.ore=(S.ore||0)+100;S.res.dust=(S.res.dust||0)+30;S.marks=(S.marks||0)+5;S.gold+=5000;save();render();openForge()")}catch(e){alert(e)}}
  else if(t==='farmo'){try{M.hidden=true;__ev('frOpen()')}catch(e){alert(e)}}
  else if(t==='farm'){try{M.hidden=true;__ev('frRipeAll()')}catch(e){alert(e)}}
+ else if(t==='tut'){M.hidden=true;const n=parseInt(prompt('튜토리얼 단계 (1 걷기 · 2 게시판 · 3 편성 · 4 숙소 · 5 마을 구경 · 6 비밀창고 · 7 대장간 · 8 감자농장 · 9 지하철 · 10 하루 마치기 · 11 끝)','5'),10);if(!(n>=1&&n<=11))return;try{__ev("(function(n){closeModal();S.ep0=Object.assign(S.ep0||{},{st:'T',tut:n,watch:1,contract:1,doc:1,done:0,obj:null,arw:null});if(!S.roster.some(m=>m.uq==='doctor')){const u=UNIQ.doctor,m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq:'doctor',qk:(UQQK.doctor||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.roster.push(m);S.docGot=1}T2.pan=n>=5?'plaza':'ghq1';T2.x=.5;T2.y=n>=5?.62:.7;save();location.reload()})("+n+")")}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>

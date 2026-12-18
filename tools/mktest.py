@@ -12,7 +12,7 @@ def rep(a,b):
     assert s.count(a)==1,a
     s=s.replace(a,b)
 rep('<head>','<head>\n<base href="../">')
-rep("let KEY='guild-rpg-v1';","let KEY='guild-rpg-test';")
+rep("let KEY='guild-rpg-v1';","let KEY='guild-rpg-test'+((/[?&]slot=(\\w+)/.exec(location.search)||[])[1]?'-'+/[?&]slot=(\\w+)/.exec(location.search)[1]:'');")
 m=re.search(r'<script src="config\.js[^"]*"></script>',s);assert m
 s=s[:m.end()]+'\n<script>window.SUPA&&(window.SUPA.enabled=false);window.__TEST=1</script>'+s[m.end():]
 TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge" style="position:fixed;left:6px;bottom:6px;z-index:99999;font:bold 12px sans-serif">
@@ -26,6 +26,7 @@ TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge"
 <button data-t="dgo">던전 바로 가기 (던전·층 고르기, 파티 회복)</button>
 <button data-t="forge">대장간 바로 열기 (나무·철괴·가루·증표 받기)</button>
 <button data-t="smelt">제련소 바로 열기 (철광석 101개 맞춤)</button>
+<button data-t="tut">튜토리얼 단계로 이동 (1~11)</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="farm">농장 작물 바로 다 자라게</button>
 <button data-t="farmo">농장 밭 바로 열기</button>
@@ -53,6 +54,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='forge'){try{M.hidden=true;__ev("closeModal();S.res.wood=(S.res.wood||0)+200;S.ore=(S.ore||0)+100;S.res.dust=(S.res.dust||0)+30;S.marks=(S.marks||0)+5;S.gold+=5000;save();render();openForge()")}catch(e){alert(e)}}
  else if(t==='farmo'){try{M.hidden=true;__ev('frOpen()')}catch(e){alert(e)}}
  else if(t==='farm'){try{M.hidden=true;__ev('frRipeAll()')}catch(e){alert(e)}}
+ else if(t==='tut'){M.hidden=true;const n=parseInt(prompt('튜토리얼 단계 (1 걷기 · 2 게시판 · 3 편성 · 4 숙소 · 5 마을 구경 · 6 비밀창고 · 7 대장간 · 8 감자농장 · 9 지하철 · 10 하루 마치기 · 11 끝)','5'),10);if(!(n>=1&&n<=11))return;try{__ev("(function(n){closeModal();S.ep0=Object.assign(S.ep0||{},{st:'T',tut:n,watch:1,contract:1,doc:1,done:0,obj:null,arw:null});if(!S.roster.some(m=>m.uq==='doctor')){const u=UNIQ.doctor,m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq:'doctor',qk:(UQQK.doctor||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.roster.push(m);S.docGot=1}T2.pan=n>=5?'plaza':'ghq1';T2.x=.5;T2.y=n>=5?.62:.7;save();location.reload()})("+n+")")}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>"""

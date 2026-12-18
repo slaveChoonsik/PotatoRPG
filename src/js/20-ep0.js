@@ -266,10 +266,15 @@ async function epWq(...t){if(modalOpen())await epWaitFor(()=>!modalOpen());retur
 function epHook(){if(EP0.hooked)return;EP0.hooked=1;
  for(const k of ['quests','roster','mdet','bag','ginfo','eq']){if(typeof P[k]==='function'){const f=P[k];P[k]=(...a)=>{EP0.ev['p:'+k]=1;return f(...a)}}}
  {const f=openParty;openParty=(...a)=>{EP0.ev.party=1;return f(...a)}}
- {const f=t2Open;t2Open=o=>{if(o)EP0.ev['o:'+o.id]=1;return f(o)}}}
+ {const f=t2Open;t2Open=o=>{if(o&&!tutLk(o))EP0.ev['o:'+o.id]=1;return f(o)}}}
 /* 튜토리얼 화살표: 새 마을 지도(T2P.plaza.h)의 건물 문 좌표를 그대로 씀(v3). 건물 위치가 바뀌어도 t3Door만 따라감 */
 function tutA(id,o){const d=typeof t3Door==='function'&&t3Door(id);return Object.assign({},o||{},d?{v3:1,plaza:[d[0],d[1]+.012]}:{})}
 function tutCam(id){const d=t3Door(id);return cutCam(d[0],d[1]-.08,800)}
+/* 신입사원 교육(EP.0) 중에는 마을 건물을 튜토리얼이 안내한 단계부터 열어요. 교육을 마친 세이브(S.ep0.done)는 전부 그대로 열림.
+   숫자 = 그 건물이 열리는 튜토리얼 단계(S.ep0.tut). 길드는 처음부터, 5단계 마을 구경 뒤(6)에 소개한 가게들이 열림. */
+const TUTLK={tavern:3,clinic:6,kitchen:6,shop:6,alchemy:6,secret:6,store:6,ranch:6,passage:6,forge:7,farm:8,cave:9};
+function tutLk(o){if(!o||typeof S==='undefined'||!S||!S.ep0||S.ep0.done||T2.pan!=='plaza')return false;const n=TUTLK[o.id];return n!=null&&(S.ep0.tut||0)<n}
+{const f=t2Open;t2Open=o=>{if(!CUT.on&&tutLk(o)){toast('🔒 아직 신입사원 교육 중이에요 · 춘식이워치 안내를 먼저 따라가 주세요');return}return f(o)}}
 const modalOpen=()=>($('#modal')&&!$('#modal').hidden)||$('.uiov')||$('#dlg')||$('#acq');
 async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,st=()=>S.ep0.tut;
  const step=n=>{if((EP0.gen||0)!==g)return;/* 지난 판의 튜토리얼이면 새 세이브에 손대지 않음 */S.ep0.tut=n;save()};
