@@ -8679,7 +8679,7 @@ function sq10Phone(on){let d=$('#sq10ph');if(!on){if(d){d.classList.remove('on')
  d=cutOv('sq10ph');d.innerHTML=`<div class="ph"><div class="mp"><i class="a">🏪</i><i class="b">📍</i></div><div class="tx"><b>여우신의 숲</b>🚇 지하철 약 30분</div></div>`;void d.offsetWidth;d.classList.add('on');try{SFX.play('pop')}catch(e){}return wait(500)}
 
 /* ---------- SCENE 01~02 : 편의점 소문 → 던전 해금 ---------- */
-async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(400);
+async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(300);try{await cutWalk('me',.44,.62,{spd:.16})}catch(e){}cutFace('me',3);await wait(300);
  await epSay(SCLK('혹시 그 얘기 들어보셨어요?'),M4('무슨 얘기요?'),SCLK('숲속에 여우신이 살고 있대요.'),M4('여우신이요?'),SCLK('네. 아주 오래전부터 그 숲에 살고 있었다는데, 얼마나 오래 살았는지는 아무도 모른대요.'));
  sq10St('FOX_RUMOR');await wait(500);await epSay(I4('여우신이라면 상당히 오랜 세월을 살아왔겠지.'));
  try{SFX.play('harp')}catch(e){}await cutCG('assets/ep3/cg_mshop.jpg?v=1',{cls:'fb',ms:600});await epSay(Object.assign(E3MS('진실이 궁금하다면 나보다 더 오래된 존재들을 찾아가 보거라.'),{n:'마법상점 주인 (회상)'}));await cutCGHide(500);
@@ -8715,6 +8715,8 @@ async function sq10Mid(W){W._sq10m=0;const ok=()=>D===W;e4Cine(1);try{SFX.play('
  await epSay(I4('이상한 여자라….'),I4('대체 여기서 무슨 일이 있었던 거지?'));e4Cine(0);
  sqObjOf('SQ_010','여우신의 숲 가장 깊은 곳(9층)에서 여우신 만나기',null);if(!ok())return;W.dlgLock=false;toast('중간 보스 격파! 다음 층으로 이동해요');try{SFX.play('portal')}catch(e){}ACT.path('normal')}
 
+/* 장면 전에는 무녀·여우신이 먼저 알아채지 않게 (장면이 끝나면 aware=true) */
+{const _e=eAI;eAI=function(u){try{const Q=sq10(),T=D&&D.th==='fox'&&D.sq10&&DT();if(T&&Q&&!u.aware&&((D.floor===T.mid&&u.type===T.midBoss&&!Q.miko)||(D.floor===T.F&&u.type===T.boss&&!Q.met)))return}catch(e){}return _e.apply(this,arguments)}}
 /* ---------- SCENE 04~05 : 9층 여우신 ---------- */
 async function sq10Meet(W,b){const ok=()=>D===W;W.dlgLock=true;sqSet('SQ_010',{st:'FOX_ENCOUNTER',met:1});e4Cine(1);sqBgm('');await wait(600);
  try{SFX.play('harp')}catch(e){}await cutCG('assets/fox/kboss_full.jpg?v=1',{cls:'sq10eye',ms:900});await wait(1600);sqBgm('cave');
@@ -8980,7 +8982,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button>
+<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="bosshp1">던전 보스 체력 1로 (한 대에 쓰러짐)</button>
 <button data-t="dgo">던전 바로 가기 (던전·층 고르기, 파티 회복)</button>
 <button data-t="forge">대장간 바로 열기 (나무·철괴·가루·증표 받기)</button>
 <button data-t="smelt">제련소 바로 열기 (철광석 101개 맞춤)</button>
@@ -9004,6 +9006,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq9n'){try{M.hidden=true;__ev("{const Q=S.sq&&S.sq.SQ_009;if(!Q||Q.st!=='DUNGEON_PROGRESS')toast('도야에게 병원 5바퀴 조건을 들은 뒤에 쓸 수 있어요');else{Q.n=Math.min(5,(Q.n||0)+1);save();toast('병원 완주 '+Q.n+' / 5')}}")}catch(e){alert(e)}}
  else if(t==='sq10'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};if(!S.sq.SQ_009||!S.sq.SQ_009.done)S.sq.SQ_009=Object.assign(S.sq.SQ_009||{},{st:'COMPLETED',done:1,up:1});S.sq.SQ_010={st:'AVAILABLE',openDay:S.day,pend:1};save();T2.pan='cvs';T2.x=.52;T2.y=.9;render();toast('편의점에서 서브퀘 #10이 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq10f5'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{S.sq=S.sq||{};S.sq.SQ_010={st:'FOREST_ENTERED',openDay:S.day,unlockDay:S.day};save();ACT.tstgo('fox|5')}")}catch(e){alert(e)}}
+ else if(t==='bosshp1'){try{M.hidden=true;__ev("if(!D)toast('던전 안에서 눌러 주세요');else{let n=0;for(const u of D.units)if(u.side==='e'&&(u.boss||u.big)&&u.hp>0){u.hp=1;n++}render();toast(n?'보스 체력을 1로 맞췄어요':'이 층에는 보스가 없어요')}")}catch(e){alert(e)}}
  else if(t==='sq10f9'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{S.sq=S.sq||{};S.sq.SQ_010={st:'MID_BOSS_DEFEATED',openDay:S.day,unlockDay:S.day,miko:1,midDone:1};save();ACT.tstgo('fox|9')}")}catch(e){alert(e)}}
  else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='doya'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else if(S.roster.some(m=>m.uq==='doya'))toast('도야가 이미 있어요');else if(S.roster.length>=capOf())toast('용병 자리가 가득 찼어요');else{closeModal();const u=UNIQ.doya,m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:'doya',qk:(UQQK.doya||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();showAcquire(m)}")}catch(e){alert(e)}}

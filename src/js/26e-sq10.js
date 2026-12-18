@@ -30,7 +30,7 @@ function sq10Phone(on){let d=$('#sq10ph');if(!on){if(d){d.classList.remove('on')
  d=cutOv('sq10ph');d.innerHTML=`<div class="ph"><div class="mp"><i class="a">🏪</i><i class="b">📍</i></div><div class="tx"><b>여우신의 숲</b>🚇 지하철 약 30분</div></div>`;void d.offsetWidth;d.classList.add('on');try{SFX.play('pop')}catch(e){}return wait(500)}
 
 /* ---------- SCENE 01~02 : 편의점 소문 → 던전 해금 ---------- */
-async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(400);
+async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(300);try{await cutWalk('me',.44,.62,{spd:.16})}catch(e){}cutFace('me',3);await wait(300);
  await epSay(SCLK('혹시 그 얘기 들어보셨어요?'),M4('무슨 얘기요?'),SCLK('숲속에 여우신이 살고 있대요.'),M4('여우신이요?'),SCLK('네. 아주 오래전부터 그 숲에 살고 있었다는데, 얼마나 오래 살았는지는 아무도 모른대요.'));
  sq10St('FOX_RUMOR');await wait(500);await epSay(I4('여우신이라면 상당히 오랜 세월을 살아왔겠지.'));
  try{SFX.play('harp')}catch(e){}await cutCG('assets/ep3/cg_mshop.jpg?v=1',{cls:'fb',ms:600});await epSay(Object.assign(E3MS('진실이 궁금하다면 나보다 더 오래된 존재들을 찾아가 보거라.'),{n:'마법상점 주인 (회상)'}));await cutCGHide(500);
@@ -66,6 +66,8 @@ async function sq10Mid(W){W._sq10m=0;const ok=()=>D===W;e4Cine(1);try{SFX.play('
  await epSay(I4('이상한 여자라….'),I4('대체 여기서 무슨 일이 있었던 거지?'));e4Cine(0);
  sqObjOf('SQ_010','여우신의 숲 가장 깊은 곳(9층)에서 여우신 만나기',null);if(!ok())return;W.dlgLock=false;toast('중간 보스 격파! 다음 층으로 이동해요');try{SFX.play('portal')}catch(e){}ACT.path('normal')}
 
+/* 장면 전에는 무녀·여우신이 먼저 알아채지 않게 (장면이 끝나면 aware=true) */
+{const _e=eAI;eAI=function(u){try{const Q=sq10(),T=D&&D.th==='fox'&&D.sq10&&DT();if(T&&Q&&!u.aware&&((D.floor===T.mid&&u.type===T.midBoss&&!Q.miko)||(D.floor===T.F&&u.type===T.boss&&!Q.met)))return}catch(e){}return _e.apply(this,arguments)}}
 /* ---------- SCENE 04~05 : 9층 여우신 ---------- */
 async function sq10Meet(W,b){const ok=()=>D===W;W.dlgLock=true;sqSet('SQ_010',{st:'FOX_ENCOUNTER',met:1});e4Cine(1);sqBgm('');await wait(600);
  try{SFX.play('harp')}catch(e){}await cutCG('assets/fox/kboss_full.jpg?v=1',{cls:'sq10eye',ms:900});await wait(1600);sqBgm('cave');
