@@ -24,7 +24,7 @@ function dBadges(x,T){if(!D)return;const now=performance.now();dyingDraw(x,T);
   else{for(const [a,b] of [[-2.5,1.5],[2.5,1.5],[0,-2.5]]){x.beginPath();x.arc(bx+a,by+b,1.6,0,7);x.fill()}}}
  fxDraw(x);
  if(D.hurtAt&&performance.now()-D.hurtAt<350){const k=(performance.now()-D.hurtAt)/350;x.save();x.setTransform(1,0,0,1,0,0);const W=x.canvas.width,H=x.canvas.height,g=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,`rgba(255,30,20,${.45*(1-k)})`);x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
- if(D.warn){const b=D.units.find(z=>z.id===D.warn.u);if(b&&b.on){const [vx,vy]=vpos(b);x.font='bold 11px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000c';x.strokeText('스킬로 끊기!',vx*T+16,vy*T-18);x.fillStyle='#ffd86a';x.fillText('스킬로 끊기!',vx*T+16,vy*T-18);x.textAlign='start'}}}
+ try{bBadge(x,T)}catch(e){}}
 const skUseful=(L,k)=>{const s=SK[k];if(L.cd[k]>0||plan(L,k).err)return false;if(s.k==='atk')return true;if(s.k==='heal')return onMap('a').some(a=>a.hp/a.maxhp<.7)||(k==='revive'&&revivable().length>0);return onMap('e').some(e=>e.aware&&cheb(e,L)<=4)};
 document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('[data-act="dsk"]');if(b&&SCREEN==='dungeon')setPv(+b.dataset.v,'mouse')});
 document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('[data-act="dsk"]');if(b&&D&&D.pv&&D.pv.from==='mouse')clearPv()});

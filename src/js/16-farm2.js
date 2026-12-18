@@ -279,16 +279,16 @@ function bossDmg(u,t,v,cr){if(!t.boss||!t.bz||u.side!=='a')return v;if(t.inv){dp
  let front=false;if(t.guard>0){const [fx,fy]=D4[t.face]||[0,1];front=(u.x-t.x)*fx+(u.y-t.y)*fy>0}
  if(t.down>0)v*=1.5;else if(front)v*=.25;
  if(!t.down){const g=(D.skillHit?25:(cr?12:8))*(t.guard>0&&!front?2:1)*(t.guard>0&&front?.3:1);t.brk=Math.max(0,t.brk-g);
-  if(t.brk<=0){t.down=2;t.guard=0;if(D.warn&&D.warn.u===t.id&&!D.warn.noStop)D.warn=null;dpop(t.id,'그로기!','crit');tut('groggy');dlog(`${t.name}이(가) 무너졌어요! 2턴 동안 그로기 · 받는 피해 1.5배`,'gold');SFX.play('brk');D.shake={at:performance.now(),amp:6}}}
+  if(t.brk<=0){t.down=2;t.guard=0;if(D.warn&&D.warn.u===t.id&&['hit','groggy','taunt'].includes(bStop(D.warn))){D.warn=null;t.lastW=D.turn;dlog(`그로기로 ${t.name}의 기술이 취소됐어요!`,'gold')}dpop(t.id,'그로기!','crit');tut('groggy');dlog(`${t.name}이(가) 무너졌어요! 2턴 동안 그로기 · 받는 피해 1.5배`,'gold');SFX.play('brk');D.shake={at:performance.now(),amp:6}}}
  // 저지: 경고 중에 3번 맞히면(궁극기는 한 방) 끊긴다
- if(D.warn&&D.warn.u===t.id&&!D.warn.noStop){D.warn.hits=(D.warn.hits||0)+(D.skillHit?3:1);if(D.warn.hits>=3){D.warn=null;t.lastW=D.turn;dpop(t.id,'저지!','crit');dlog(`${t.name}의 기술을 끊었어요!`,'gold')}else dpop(t.id,`저지 ${D.warn.hits}/3`,'skill')}
+ if(D.warn&&D.warn.u===t.id&&bStop(D.warn)==='hit'){const nd=bNeed(D.warn);D.warn.hits=(D.warn.hits||0)+(D.skillHit?3:1);if(D.warn.hits>=nd){const W0=D.warn;D.warn=null;t.lastW=D.turn;dpop(t.id,'저지!','crit');dlog(`${t.name}의 기술을 끊었어요!`,'gold');try{bCut(t,W0)}catch(e){}}else dpop(t.id,`저지 ${D.warn.hits}/${nd}`,'skill')}
  return v}
 // 보스 차례
 function bossTurn(u){bInit(u);
  if(D.wave&&D.wave.u===u.id){waveStep(u);return true}
- if(D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt'){if(D.warn.cd>1){D.warn.cd--;dpop(u.id,`박치기 ${D.warn.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${D.warn.cd}턴 뒤 박치기!`,'red');return true}bossResolve(u);return true}
+ if(D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt'){if(D.warn.cd>1){D.warn.cd--;bCdLog(u);return true}bossResolve(u);return true}
  if(u.down>0){u.down--;dpop(u.id,'그로기','crit');dlog(`${u.name}은(는) 그로기 상태예요`);if(!u.down){u.brk=u.brkMax;dlog(`${u.name}이(가) 다시 일어났어요`,'bad')}return true}
- if(D.warn&&D.warn.u===u.id){if(D.warn.cd>1){D.warn.cd--;dpop(u.id,`박치기 ${D.warn.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${D.warn.cd}턴 뒤 박치기!`,'red');return true}bossResolve(u);return true}
+ if(D.warn&&D.warn.u===u.id){if(D.warn.cd>1){D.warn.cd--;bCdLog(u);return true}bossResolve(u);return true}
  if(u.bz==='raid'&&raidTurn(u))return true;
  const cd=u.type==='octo'?10:u.phase>=3?4:u.phase===2?5:6;
  if(u.aware&&D.turn-(u.lastW||0)>=cd&&onMap('a').some(a=>cheb(a,u)<=6)){const P=BINFO[u.bz].pats,k=(u.type==='octo'&&u.phase===1)?'headbutt':P[u.pi++%P.length];u.lastW=D.turn;if(bossStart(u,k))return true}

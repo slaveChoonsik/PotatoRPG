@@ -445,7 +445,7 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .fgpick{background:#fff0faf2;border:.3cqw solid #d080c0;border-radius:1.4cqw;padding:.8cqw;z-index:4;display:flex;flex-direction:column;gap:.5cqw;color:#5a2448;box-shadow:0 1cqw 3cqw #0008}.fgpick>b{font-size:1.25cqw}.fgpick>div{display:grid;grid-template-columns:repeat(4,1fr);gap:.4cqw;flex:1;min-height:0}
 .fgpick button{position:static!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1cqw;padding:.2cqw!important;border-radius:.8cqw!important;background:#f8d8ec!important;border:.2cqw solid transparent!important;min-height:0!important}.fgpick button.on{background:#e8a8d8!important;border-color:#a03890!important}
 .fgpick .wic.fgi{width:3.4cqw;height:3.4cqw}.fgpick span{display:flex;flex-direction:column;align-items:center;font-size:1cqw;font-weight:900}.fgpick span small{font-size:.75cqw;color:#a06a20}.fgpick p{margin:0;font-size:.95cqw;font-weight:800;text-align:center}.fgpick em{font-style:normal}.fgpick em.bad{color:#d02040}
-.fgpinfo{display:flex;align-items:center;justify-content:center;border-radius:1cqw;background:#3a1650f0;color:#ffe9f6;font-size:1.05cqw;font-weight:800;pointer-events:none}.fgpinfo b{color:#ffd84a;margin:0 .3cqw}
+.fgpinfo{display:flex;align-items:center;justify-content:center;border-radius:1cqw;background:#3a1650;color:#ffe9f6;font-size:1.05cqw;font-weight:800;pointer-events:none}.fgpinfo b{color:#ffd84a;margin:0 .3cqw}
 .fgodd{display:flex;justify-content:center;gap:1.2cqw;font-size:1.05cqw;font-weight:800;color:#ffe8a8;text-shadow:0 .1cqw .3cqw #000}
 .fgtm{font-size:1.9cqw}.fggo{border-radius:3cqw}.fggo:hover{box-shadow:0 0 2cqw #ff9af0aa!important}.fggo.off{filter:grayscale(.7) brightness(.8);background:#0002!important}
 .fgmax{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:2.4cqw;font-weight:900;color:#fff;background:#5a2a5acc;border-radius:3cqw}
@@ -517,6 +517,7 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .ystar{color:#ffc61a;text-shadow:0 .12cqw 0 #a86a00,0 0 .4cqw #fff6}
 .ptv2{flex-direction:column;line-height:1.15;overflow:hidden;text-align:center}.ptv2 span{display:block;white-space:nowrap}.smv{justify-content:flex-end;padding-right:.5cqw;font-size:1.4cqw}.smlab{display:flex;align-items:center;font-size:1.35cqw;font-weight:800;color:#fff3e6}.smslot{display:flex;align-items:center;justify-content:center;border-radius:.8cqw}.smi{display:block;width:66%;height:66%;margin-bottom:12%;background:url(assets/forge/oreing.png?v=2) 0 0/200% 100% no-repeat}.smslot b{position:absolute;right:6%;bottom:5%;font-size:1.05cqw;line-height:1;padding:.15cqw .45cqw;border-radius:.6cqw;background:rgba(40,10,40,.75);color:#fff;text-shadow:0 .15cqw 0 #3a1030,0 0 .3cqw #000}.smout em{position:absolute;top:4%;left:0;right:0;text-align:center;font-style:normal;font-size:1.1cqw;font-weight:900;color:#ffe680;text-shadow:0 .1cqw .2cqw #000}.smout.done{animation:fgglow 1.2s ease-in-out infinite}.smq{font-size:2cqw}.smq2{font-size:1.6cqw}.smmax{display:flex;align-items:center;white-space:nowrap;font-size:1.3cqw;font-weight:800;color:#fff}
 .smin{box-sizing:border-box;margin:0;padding:0;border:0;outline:0;background:transparent;text-align:center;font-family:inherit;cursor:text;caret-color:#ffd86b;-webkit-appearance:none;appearance:none;border-radius:.4cqw}.smin:hover{background:rgba(255,255,255,.08)}.smin:focus{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 .12cqw #ffd86b}.smtime{font-size:2cqw;color:#fff}.sminfo{display:flex;align-items:center;white-space:nowrap;font-size:.95cqw;font-weight:800;color:#5a2a4a}#smov{z-index:61}
+.ultb.bcut{outline:2px solid #ffd84a;outline-offset:1px;animation:bcutb .6s steps(2) infinite}@keyframes bcutb{50%{outline-color:transparent}}
 /* ===== EP.0 컷신 ===== */
 body.cutmode .hudv,body.cutmode .vpad,body.cutmode .t2ex,body.cutmode .gearb,body.cutmode .ghint,body.cutmode #tprompt,body.cutmode .t2nm,body.cutmode #joy,body.cutmode #joyt,body.cutmode .ep0w,body.cutmode .tutor{opacity:0!important;pointer-events:none!important}
 body::before,body::after{content:'';position:fixed;left:0;right:0;height:0;background:#000;z-index:8600;transition:height .5s;pointer-events:none}
@@ -2541,7 +2542,7 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
   {const pk=FG.mode==='pick',rcs=RECIPE.filter(r=>r.wt!=null),cap=fgCap(),left=FPITY-(S.fpity||0);
    h+=`<button class="fgmode ${pk?'':'on'}" style="${X(18,404,236,62)}" data-fg="mode" data-v="rand">🎲 무작위 제작<small>파티 무기 종류 중</small></button><button class="fgmode ${pk?'on':''}" style="${X(18,474,236,62)}" data-fg="mode" data-v="pick">🎯 지정 제작<small>종류를 골라요</small></button>`;
    h+=`<div class="fgpity" style="${X(18,546,236,58)}">${cap<4?'<b>★4 천장</b><small>대장간 Lv3부터 ★4가 나와요</small>':left<=1?'<b>다음 제작 ★4 확정!</b><small>무작위·지정 공통</small>':`<b>★4 확정까지 ${left}회</b><small>무작위·지정 공통</small>`}</div>`;
-   if(pk){const xg=fgXG(I),mk=S.marks||0;h+=`<div class="fgpick" style="${X(400,140,420,350)}"><b>만들 무기 고르기</b><div>${rcs.map(r=>`<button data-fg="wt" data-v="${r.wt}" class="${FG.wt===r.wt?'on':''}">${wIcon({wt:r.wt,wst:3},'fgi')}<span>${r.n}<small>${r.cls.map(c=>CL[c].n).join('·')}</small></span></button>`).join('')}</div><p>추가 비용 · 골드 +${numF(xg)} · 수호자의 증표 1 <em class="${mk<1?'bad':''}">(보유 ${mk})</em></p></div><div class="fgpinfo" style="${X(806,592,420,52)}">${FG.wt!=null?`고른 무기 <b>${RECIPE.find(r=>r.wt===FG.wt).n}</b>이(가) 만들어져요`:'위에서 무기 종류를 골라 주세요'}</div>`}}
+   if(pk){const xg=fgXG(I),mk=S.marks||0;h+=`<div class="fgpick" style="${X(400,140,420,350)}"><b>만들 무기 고르기</b><div>${rcs.map(r=>`<button data-fg="wt" data-v="${r.wt}" class="${FG.wt===r.wt?'on':''}">${wIcon({wt:r.wt,wst:3},'fgi')}<span>${r.n}<small>${r.cls.map(c=>CL[c].n).join('·')}</small></span></button>`).join('')}</div><p>추가 비용 · 골드 +${numF(xg)} · 수호자의 증표 1 <em class="${mk<1?'bad':''}">(보유 ${mk})</em></p></div><div class="fgpinfo" style="${X(798,578,436,78)}">${FG.wt!=null?`고른 무기 <b>${RECIPE.find(r=>r.wt===FG.wt).n}</b>이(가) 만들어져요`:'위에서 무기 종류를 골라 주세요'}</div>`}}
   h+=`<div class="fgodd" style="${X(812,748,412,24)}"><span>★2 ${pc(o.p2)}</span><span>★3 ${pc(o.p3)}</span><span>★4 ${pc(o.p4)}</span></div><div class="alv fgtm" style="${X(1058,797,150,34)}">${fmtT(fgDur(I,FG.eu))}</div><button class="fggo ${ok?'':'off'}" style="${X(1265,615,278,170)}" data-fg="start"></button>`+(q2?`<div class="fgq2" style="${X(780,860,800,60)}">🪄 퀘스트 · 의사맨에게 줄 완드를 만들어요 (광산에서 캐 온 재료 사용)</div>`:'')}
  else{const it=itemById(FG.sel),I=FG.ein,o=it&&enOdds(it,I,FG.eeu),pc=v=>Math.round(v*100)+'%',mx=it&&(it.en||0)>=EN_MAX;
   h+=`<button class="fgtab2" style="${X(590,150,300,70)}" data-fg="tab" data-v="craft"></button>`;
@@ -4637,7 +4638,7 @@ function dBadges(x,T){if(!D)return;const now=performance.now();dyingDraw(x,T);
   else{for(const [a,b] of [[-2.5,1.5],[2.5,1.5],[0,-2.5]]){x.beginPath();x.arc(bx+a,by+b,1.6,0,7);x.fill()}}}
  fxDraw(x);
  if(D.hurtAt&&performance.now()-D.hurtAt<350){const k=(performance.now()-D.hurtAt)/350;x.save();x.setTransform(1,0,0,1,0,0);const W=x.canvas.width,H=x.canvas.height,g=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,`rgba(255,30,20,${.45*(1-k)})`);x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
- if(D.warn){const b=D.units.find(z=>z.id===D.warn.u);if(b&&b.on){const [vx,vy]=vpos(b);x.font='bold 11px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000c';x.strokeText('스킬로 끊기!',vx*T+16,vy*T-18);x.fillStyle='#ffd86a';x.fillText('스킬로 끊기!',vx*T+16,vy*T-18);x.textAlign='start'}}}
+ try{bBadge(x,T)}catch(e){}}
 const skUseful=(L,k)=>{const s=SK[k];if(L.cd[k]>0||plan(L,k).err)return false;if(s.k==='atk')return true;if(s.k==='heal')return onMap('a').some(a=>a.hp/a.maxhp<.7)||(k==='revive'&&revivable().length>0);return onMap('e').some(e=>e.aware&&cheb(e,L)<=4)};
 document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('[data-act="dsk"]');if(b&&SCREEN==='dungeon')setPv(+b.dataset.v,'mouse')});
 document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('[data-act="dsk"]');if(b&&D&&D.pv&&D.pv.from==='mouse')clearPv()});
@@ -5123,16 +5124,16 @@ function bossDmg(u,t,v,cr){if(!t.boss||!t.bz||u.side!=='a')return v;if(t.inv){dp
  let front=false;if(t.guard>0){const [fx,fy]=D4[t.face]||[0,1];front=(u.x-t.x)*fx+(u.y-t.y)*fy>0}
  if(t.down>0)v*=1.5;else if(front)v*=.25;
  if(!t.down){const g=(D.skillHit?25:(cr?12:8))*(t.guard>0&&!front?2:1)*(t.guard>0&&front?.3:1);t.brk=Math.max(0,t.brk-g);
-  if(t.brk<=0){t.down=2;t.guard=0;if(D.warn&&D.warn.u===t.id&&!D.warn.noStop)D.warn=null;dpop(t.id,'그로기!','crit');tut('groggy');dlog(`${t.name}이(가) 무너졌어요! 2턴 동안 그로기 · 받는 피해 1.5배`,'gold');SFX.play('brk');D.shake={at:performance.now(),amp:6}}}
+  if(t.brk<=0){t.down=2;t.guard=0;if(D.warn&&D.warn.u===t.id&&['hit','groggy','taunt'].includes(bStop(D.warn))){D.warn=null;t.lastW=D.turn;dlog(`그로기로 ${t.name}의 기술이 취소됐어요!`,'gold')}dpop(t.id,'그로기!','crit');tut('groggy');dlog(`${t.name}이(가) 무너졌어요! 2턴 동안 그로기 · 받는 피해 1.5배`,'gold');SFX.play('brk');D.shake={at:performance.now(),amp:6}}}
  // 저지: 경고 중에 3번 맞히면(궁극기는 한 방) 끊긴다
- if(D.warn&&D.warn.u===t.id&&!D.warn.noStop){D.warn.hits=(D.warn.hits||0)+(D.skillHit?3:1);if(D.warn.hits>=3){D.warn=null;t.lastW=D.turn;dpop(t.id,'저지!','crit');dlog(`${t.name}의 기술을 끊었어요!`,'gold')}else dpop(t.id,`저지 ${D.warn.hits}/3`,'skill')}
+ if(D.warn&&D.warn.u===t.id&&bStop(D.warn)==='hit'){const nd=bNeed(D.warn);D.warn.hits=(D.warn.hits||0)+(D.skillHit?3:1);if(D.warn.hits>=nd){const W0=D.warn;D.warn=null;t.lastW=D.turn;dpop(t.id,'저지!','crit');dlog(`${t.name}의 기술을 끊었어요!`,'gold');try{bCut(t,W0)}catch(e){}}else dpop(t.id,`저지 ${D.warn.hits}/${nd}`,'skill')}
  return v}
 // 보스 차례
 function bossTurn(u){bInit(u);
  if(D.wave&&D.wave.u===u.id){waveStep(u);return true}
- if(D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt'){if(D.warn.cd>1){D.warn.cd--;dpop(u.id,`박치기 ${D.warn.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${D.warn.cd}턴 뒤 박치기!`,'red');return true}bossResolve(u);return true}
+ if(D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt'){if(D.warn.cd>1){D.warn.cd--;bCdLog(u);return true}bossResolve(u);return true}
  if(u.down>0){u.down--;dpop(u.id,'그로기','crit');dlog(`${u.name}은(는) 그로기 상태예요`);if(!u.down){u.brk=u.brkMax;dlog(`${u.name}이(가) 다시 일어났어요`,'bad')}return true}
- if(D.warn&&D.warn.u===u.id){if(D.warn.cd>1){D.warn.cd--;dpop(u.id,`박치기 ${D.warn.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${D.warn.cd}턴 뒤 박치기!`,'red');return true}bossResolve(u);return true}
+ if(D.warn&&D.warn.u===u.id){if(D.warn.cd>1){D.warn.cd--;bCdLog(u);return true}bossResolve(u);return true}
  if(u.bz==='raid'&&raidTurn(u))return true;
  const cd=u.type==='octo'?10:u.phase>=3?4:u.phase===2?5:6;
  if(u.aware&&D.turn-(u.lastW||0)>=cd&&onMap('a').some(a=>cheb(a,u)<=6)){const P=BINFO[u.bz].pats,k=(u.type==='octo'&&u.phase===1)?'headbutt':P[u.pi++%P.length];u.lastW=D.turn;if(bossStart(u,k))return true}
@@ -5445,6 +5446,51 @@ function iceDraw(x,g,t,fade,T,ux,uy){const P=g.P,R=T*3.6*uEase(t/450);
  glow(x,ux,uy-T*.8,T*2.4,'rgba(170,210,255,A)',fade*.55);
  const pose=t<500?'kk_c1':t<900?'kk_c3':(Math.floor(t/220)%2?'kk_cage':'kk_cage2');uPose(x,pose,ux,uy+3,{kk_c1:.7,kk_c3:.6,kk_cage:.55,kk_cage2:.55}[pose],fade)}
 
+/* ===== 보스 공통 개선: 끊기 배지 · 카운트다운 · 공격 가능 칸 표시 (테스트 서버) ===== */
+// 예고 종류: stop 'hit'(때려서 끊기) / 'no'(피하기) / 'groggy' / 'obj' / 'taunt'
+const bStop=W=>!W?'':W.tb?'no':(W.stop||(W.noStop?'no':'hit'));
+const bNeed=W=>(W&&W.need)||3;
+const BFONT='"Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+function bUltReady(){if(!D)return null;return onMap('a').find(u=>u.hp>0&&(u.gauge||0)>=100&&u.skills&&u.skills[0])||null}
+// 큰 보스 칸 가운데 (월드 좌표, 32px 칸)
+function bMid(b){const [vx,vy]=vpos(b),B=b.big||1;return[(vx+B/2)*32,vy*32]}
+function bPill(x,cx,cy,txt,bg,fg){x.font=`bold 12px ${BFONT}`;const w=x.measureText(txt).width+14,h=18;x.fillStyle=bg;x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,cy-h/2,w,h,9);else x.rect(cx-w/2,cy-h/2,w,h);x.fill();x.strokeStyle='#000a';x.lineWidth=1.5;x.stroke();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+1);return w}
+// 보스 머리 위 배지 (dBadges 안에서 그려짐)
+function bBadge(x,T){if(D&&D.wave&&D.wave.cd>0){const o=D.units.find(z=>z.id===D.wave.u);if(o&&o.on){const [cx,top]=bMid(o);x.save();bPill(x,cx,top-22,'피하세요!','rgba(230,40,30,.95)','#fff');x.restore();x.textAlign='start';x.textBaseline='alphabetic'}}const W=D&&D.warn;if(!W)return;const b=D.units.find(z=>z.id===W.u);if(!b||!b.on)return;const now=performance.now(),[cx,top]=bMid(b),st=bStop(W);
+ x.save();let y=top-22;
+ if(W.cd>1){x.font=`900 26px ${BFONT}`;x.textAlign='center';x.textBaseline='alphabetic';x.lineWidth=5;x.strokeStyle='#000';const s=`${W.nm||''}${W.nm?' ':''}${W.cd}`;x.strokeText(s,cx,y-14);x.fillStyle=st==='no'?'#ffb0a0':'#ffe9a0';x.fillText(s,cx,y-14)}
+ if(W.tb){bPill(x,cx,y,'탱커가 받아요!','#ff9a30','#2a1200')}
+ else if(st==='hit'){const r=bUltReady(),need=bNeed(W),n=Math.min(need,W.hits||0),w=bPill(x,cx,y,`끊기 ${n}/${need}`,'#ffd84a','#2a2000');
+  x.font=`bold 10px ${BFONT}`;x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';const s2=r?'궁극기 OK':'궁극기 없음 · 때려서 끊기';x.strokeText(s2,cx,y+16);x.fillStyle=r?'#a8ff9a':'#ffe0b0';x.fillText(s2,cx,y+16)}
+ else if(st==='no')bPill(x,cx,y,'피하세요!',`rgba(230,40,30,${.85+.15*Math.sin(now/120)})`,'#fff');
+ else if(st==='groggy')bPill(x,cx,y,'그로기로 취소','#a46aff','#fff');
+ else if(st==='obj'){bPill(x,cx,y,`${W.objN||'오브젝트'} 부수기`,'#7ad4ff','#002030');for(const o of D.units.filter(z=>z.on&&z.hp>0&&z.bobj===W.u)){const [ox,oy]=vpos(o),b2=Math.sin(now/150)*3;x.fillStyle='#7ad4ff';x.beginPath();x.moveTo(ox*32+16,oy*32-4+b2);x.lineTo(ox*32+9,oy*32-14+b2);x.lineTo(ox*32+23,oy*32-14+b2);x.fill()}}
+ else if(st==='taunt')bPill(x,cx,y,'도발로 떼어 내기','#ff9a30','#2a1200');
+ x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
+// 바닥: 큰 보스 실제 칸 테두리 · 붙은 면 「공격 가능」 · 그로기 깜빡임 (dOverlay = 유닛 아래 층)
+function bCells(x,T,now){if(!D)return;for(const b of D.units){if(!b.boss||!b.on||b.hp<=0||!b.intro||b.surf)continue;const B=b.big||1;if(B<2&&!b.down)continue;const [vx,vy]=vpos(b),X=vx*T,Y=vy*T;
+  x.save();const gl=b.down?.55+.45*Math.sin(now/110):.55;x.strokeStyle=b.down?`rgba(255,214,80,${gl})`:'rgba(255,214,110,.55)';x.lineWidth=b.down?3:1.5;x.setLineDash(b.down?[]:[6,4]);x.strokeRect(X+1.5,Y+1.5,B*T-3,B*T-3);x.setLineDash([]);
+  if(b.down){x.fillStyle=`rgba(255,214,80,${.10+.08*Math.sin(now/110)})`;x.fillRect(X,Y,B*T,B*T);x.font=`bold 12px ${BFONT}`;x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.strokeText('지금 때리세요',X+B*T/2,Y+B*T+12);x.fillStyle='#ffe07a';x.fillText('지금 때리세요',X+B*T/2,Y+B*T+12)}
+  const L=D.lead;if(L&&L.hp>0){const s=bSide(L,b);if(s>=0){const [dx,dy]=D4[s],lx=L.x*T+16,ly=L.y*T+16,ax=lx+dx*13,ay=ly+dy*13,k=.6+.4*Math.sin(now/160);x.fillStyle=`rgba(255,230,120,${.18*k})`;x.fillRect(L.x*T+1,L.y*T+1,T-2,T-2);x.fillStyle=`rgba(255,220,90,${.9*k})`;x.beginPath();x.moveTo(ax+dx*7,ay+dy*7);x.lineTo(ax-dy*6,ay+dx*6);x.lineTo(ax+dy*6,ay-dx*6);x.fill()}}
+  x.restore()}}
+// u가 보스 b 칸에 붙어 있으면 b 쪽 방향(D4 인덱스), 아니면 -1
+function bSide(u,b){const B=b.big||1;for(let i=0;i<4;i++){const [dx,dy]=D4[i],X=u.x+dx,Y=u.y+dy;if(X>=b.x&&X<b.x+B&&Y>=b.y&&Y<b.y+B)return i}return -1}
+// 리더 옆 적: 보스 우선
+function bAdjFoe(L){let best=null;for(const e of D.units){if(!e.on||e.hp<=0||e.side===L.side)continue;const s=bSide(L,e);if(s<0)continue;if(!best||(e.boss&&!best.e.boss))best={e,s}}return best}
+{const _d=dOverlay;dOverlay=function(x,T,now){try{bCells(x,T,now)}catch(e){}return _d.apply(this,arguments)}}
+// 공격: 앞이 비었고 옆에 적(보스 우선)이 붙어 있으면 그쪽을 보고 바로 공격
+{const _a=pAttack;pAttack=function(){if(D&&D.lead&&!frontFoe(D.lead)){const q=bAdjFoe(D.lead);if(q){D.lead.face=q.s;syncLead&&syncLead(false)}}return _a.apply(this,arguments)}}
+// 궁극기: '앞 1칸'류가 앞에 적이 없다며 막히면, 옆에 붙은 보스 쪽으로 돌려 다시 계획
+{const _p=pSkill;pSkill=function(i){const L=D&&D.lead;if(L){const k=L.skills[i];if(k){const p=plan(L,k);if(p.err){const q=bAdjFoe(L);if(q){const f0=L.face;L.face=q.s;if(plan(L,k).err)L.face=f0}}}}return _p.apply(this,arguments)}}
+{const _s=setPv;setPv=function(i,from){const L=D&&D.lead;if(L){const k=L.skills[i];if(k&&plan(L,k).err){const q=bAdjFoe(L);if(q){const f0=L.face;L.face=q.s;if(plan(L,k).err)L.face=f0}}}const r=_s.apply(this,arguments);try{const pv=D&&D.pv;if(pv&&L){const b=D.units.find(z=>z.boss&&z.on&&z.hp>0&&z.intro);if(b){const B=b.big||1,on=(pv.tiles||[]).some(([X,Y])=>X>=b.x&&X<b.x+B&&Y>=b.y&&Y<b.y+B);if(on)pv.col='120,230,120';else if(pv.err&&/앞/.test(pv.err)){const ax=b.x+(B-1)/2-L.x,ay=b.y+(B-1)/2-L.y;const d=Math.abs(ax)>=Math.abs(ay)?(ax>0?'오른쪽':'왼쪽'):(ay>0?'아래':'위');pv.err=`앞 칸이 비었어요 · 보스는 ${d}쪽`;pvBar()}}}}catch(e){}return r}}
+// 끊기 가능할 때 궁극기 준비된 용병 스킬바에 노란 테두리
+{const _u=ultBar;ultBar=function(L){let s=_u.apply(this,arguments);if(D&&D.warn&&bStop(D.warn)==='hit')s=s.replace(/class="ultb rdy"/g,'class="ultb rdy bcut"');return s}}
+// 예고가 뜰 때 끊을 수 없으면 로그
+{const _b=bossStart;bossStart=function(u,k){const r=_b.apply(this,arguments);if(r&&D.warn&&D.warn.u===u.id&&bStop(D.warn)==='no'&&!D.warn.tb)dlog('이 기술은 끊을 수 없어요 · 붉은 칸 밖으로 피하세요','red');return r}}
+// 카운트다운 로그 (박치기는 원래 문구 그대로)
+function bCdLog(u){const W=D.warn;if(W.k==='headbutt'){dpop(u.id,`박치기 ${W.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${W.cd}턴 뒤 박치기!`,'red');return}dpop(u.id,`${W.nm||'대기술'} ${W.cd}`,'crit');dlog(`${u.name}의 ${W.nm||'대기술'}까지 ${W.cd}턴!${bStop(W)==='hit'?` · 끊기 ${W.hits||0}/${bNeed(W)}`:''}`,'red')}
+// 끊었을 때 보스별 반응 (뒤에서 채움)
+function bCut(u,W){if(W&&W.onCut)W.onCut(u)}
 function nekoDraw(x,g,t,fade,T,ux,uy){const P=g.P;
  glow(x,ux,uy-T*.7,T*2.8,'rgba(150,190,255,A)',fade*.55);
  // 파티 둘레 수정 방벽
@@ -5914,7 +5960,7 @@ const TUT={
  ult:['궁극기 준비!','게이지가 꽉 찼어요. 아래 초상화 버튼(또는 숫자키 1~4)을 누르면 그 용병이 궁극기를 써요. 동료 궁극기는 리더 턴을 쓰지 않아요.'],
  gauge:['궁극기 게이지','용병은 때리거나 맞을 때, 전투 중엔 매 턴 게이지가 차요. 100%가 되면 궁극기를 쓸 수 있어요.'],
  boss:['수호자 전투','위쪽 큰 체력바 아래 노란 줄이 그로기 게이지예요. 다 깎으면 2턴 동안 쓰러져 받는 피해가 1.5배! 궁극기를 그때 쏟아부으세요.'],
- warn:['보스의 대기술','붉은 칸은 다음 차례에 공격이 떨어지는 곳이에요. 피하거나, 보스를 3번 때려서(궁극기는 한 방) 끊으세요.'],
+ warn:['보스의 대기술','붉은 칸은 공격이 떨어지는 곳이에요. 노란 배지는 끊을 수 있고(보스를 3번 때리거나 궁극기 한 방), 빨간 배지는 피해야 해요.'],
  tele:['몬스터의 예고 공격','머리 위에 ! 가 뜬 몬스터는 다음 차례에 붉은 칸을 공격해요. 칸 밖으로 피하면 피해를 받지 않아요. 궁극기로 맞히면 공격을 끊을 수 있어요.'],
  path:['갈림길','계단에서 다음 층으로 갈 길을 골라요. 위험한 길일수록 보상이 커요.'],
  groggy:['그로기!','지금이 기회예요. 모아둔 궁극기를 전부 쓰세요.'],
