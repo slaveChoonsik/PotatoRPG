@@ -22,6 +22,7 @@ TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge"
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="gold">골드 +10,000</button>
 <button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button>
+<button data-t="forge">대장간 바로 열기 (나무·철괴·가루·증표 받기)</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
 <button data-t="reset">테스트 세이브 초기화</button>
@@ -38,6 +39,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq9n'){try{M.hidden=true;__ev("{const Q=S.sq&&S.sq.SQ_009;if(!Q||Q.st!=='DUNGEON_PROGRESS')toast('도야에게 병원 5바퀴 조건을 들은 뒤에 쓸 수 있어요');else{Q.n=Math.min(5,(Q.n||0)+1);save();toast('병원 완주 '+Q.n+' / 5')}}")}catch(e){alert(e)}}
  else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='doya'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else if(S.roster.some(m=>m.uq==='doya'))toast('도야가 이미 있어요');else if(S.roster.length>=capOf())toast('용병 자리가 가득 찼어요');else{closeModal();const u=UNIQ.doya,m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:'doya',qk:(UQQK.doya||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();showAcquire(m)}")}catch(e){alert(e)}}
+ else if(t==='forge'){try{M.hidden=true;__ev("closeModal();S.res.wood=(S.res.wood||0)+200;S.ore=(S.ore||0)+100;S.res.dust=(S.res.dust||0)+30;S.marks=(S.marks||0)+5;S.gold+=5000;save();render();openForge()")}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>"""
