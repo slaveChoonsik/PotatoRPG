@@ -5296,9 +5296,9 @@ function frQend(ok,q,why){if(ok){const fast=performance.now()-q.t0<q.lim*.4;retu
 /* 테스트 서버용: 심어 둔 작물 바로 다 자라게 */
 function frRipeAll(){const f=frS();let n=0;f.pl.forEach(p=>{if(p){if(!p.w)p.w=Date.now();p.w=Math.min(p.w,Date.now()-frDur(p)-1000);n++}});save();toast(n?`작물 ${n}칸을 다 자라게 했어요`:'심은 작물이 없어요');render2()}
 /* 편의점: 씨앗·비료 (「기타」 칸, 유형 특수) */
-CVS.push(...FRK.map(k=>({id:'seed_'+k,n:FRC[k].n+' 씨앗',cat:'etc2',t:'sp',g:FRC[k].g,gr:'씨앗',img:`assets/farm/seed_${k}.png?v=1`,have:()=>frS().sd[k],buy:n=>{frS().sd[k]+=n},
+CVS.push(...FRK.map(k=>({id:'seed_'+k,n:FRC[k].n+' 씨앗',cat:'etc2',t:'sp',g:FRC[k].g,gr:'일반',img:`assets/farm/seed_${k}.png?v=1`,have:()=>frS().sd[k],buy:n=>{frS().sd[k]+=n},
   d:`서울 감자농장 밭에 심어요. 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 ${FRC[k].n} ${FRC[k].y}개 (게임을 꺼도 자라요)`})),
- {id:'fert',n:'비료',cat:'etc2',t:'sp',g:FR_FERT_G,gr:'비료',img:'assets/farm/fert.png?v=1',have:()=>frS().ft||0,buy:n=>{const f=frS();f.ft=(f.ft||0)+n},d:'자라는 작물에 한 번 주면 수확량이 1개 늘어요. 심은 뒤 수확 전까지 언제든 줄 수 있어요'});
+ {id:'fert',n:'비료',cat:'etc2',t:'sp',g:FR_FERT_G,gr:'일반',img:'assets/farm/fert.png?v=1',have:()=>frS().ft||0,buy:n=>{const f=frS();f.ft=(f.ft||0)+n},d:'자라는 작물에 한 번 주면 수확량이 1개 늘어요. 심은 뒤 수확 전까지 언제든 줄 수 있어요'});
 /* 말 걸기·입장 버튼, 이동 패드: 눌러도 키보드 포커스를 가져가지 않게 (눌린 뒤 Z·방향키가 안 먹던 문제) */
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('#joyt,[data-pad],button[data-act="vz"]'))e.preventDefault()},true);
 /* 마우스로 누른 버튼은 포커스를 놓아 줌 → 마을·실내에서 방향키·Z가 바로 먹힘 (키보드로 누른 건 그대로) */
