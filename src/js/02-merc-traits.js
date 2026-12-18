@@ -180,7 +180,9 @@ function wpnAtk(am,st,en){const s=Math.max(1,Math.min(5,st||2));return Math.roun
 /* 이미 가진 무기에도 같은 규칙 적용 (저장·불러오기 때마다): 레벨·착용 Lv 삭제, 희귀도는 별에 맞추고 공격력·부가 능력 다시 계산 */
 function wpnFix(it){if(it&&it.slot==='w'&&it.wt!=null){const rc=RECIPE.find(r=>r.wt===it.wt);if(rc){const st=wSt(it),b=WB[st];it.wst=st;it.rar=wRar(st);if(st>=4&&!it.wset)it.wset=['lily','rose','wing'][(it.id||0)%3];delete it.lv;delete it.req;it.cls=rc.cls;it.atk=wpnAtk(rc.am,st,it.en);
   for(const k of ['def','hp','spd','crit'])delete it[k];
-  if(rc.id==='w_shield'){it.def=Math.round(b*1.4);it.hp=Math.round(b*4.5)}if(rc.id==='w_dagger')it.crit=+(.01+.012*st).toFixed(3);if(rc.id==='w_fan'||rc.id==='w_harp')it.spd=st+1;if(rc.id==='w_staff')it.hp=Math.round(b*3)}}return it}
+  if(rc.id==='w_shield'){it.def=Math.round(b*1.4);it.hp=Math.round(b*4.5)}if(rc.id==='w_dagger')it.crit=+(.01+.012*st).toFixed(3);if(rc.id==='w_fan'||rc.id==='w_harp')it.spd=st+1;if(rc.id==='w_staff')it.hp=Math.round(b*3);
+  /* 옛 무기 옵션은 장비 Lv(최대 10) 기준이라 더 클 수 있어요: 서버 랭킹(007)처럼 별 값(WSV) 기준 최대치로 줄여요 */
+  const l=WSV[st],OM={atk:2+l,def:1+l,hp:8+l*4,spd:1+Math.ceil(l/3)};if(Array.isArray(it.opt))it.opt=it.opt.filter(Array.isArray).map(o=>OM[o[0]]!=null?[o[0],Math.min(OM[o[0]],o[1])]:o)}}return it}
 /* 무기 별 상한: 던전 안에서는 그 던전, 마을에서는 대장간 시설 Lv (★1·★5 그림이 생기기 전까지 ★2~★4) */
 const WCAP_TH={cafe:3,clinic:3,book:4,castle:4,ice:4,fox:4};
 const fgCap=()=>((S.fac&&S.fac.forge)||1)>=3?4:3;
