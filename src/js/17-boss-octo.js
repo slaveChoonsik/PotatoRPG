@@ -107,7 +107,7 @@ function raidEnd(win,b){const r=raidState(),pm=partyM(),fallen=pm.filter(m=>m.hp
  const lines=[];let res=D;
  if(win){const turns=D.turn-(D.bst?D.bst.t0:0);r.clears=(r.clears||0)+1;S.rc=(S.rc||0);const rk=turns<=30&&!fallen.length?'S':turns<=45&&fallen.length<=1?'A':'B',rc={S:12,A:8,B:5}[rk];S.rc+=rc;
   const first=!r.best;if(!r.best||turns<r.best)r.best=turns;lines.push(`등급 <b>${rk}</b> · ${turns}턴 · 쓰러진 용병 ${fallen.length}명`,`심연 결정 +${rc} (보유 ${S.rc})`,`골드 +${res.runGold+600}`);S.gold+=res.runGold+600;
-  if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(q=>!rcLock(q))),10);it.rar=Math.max(it.rar,rk==='S'?4:3);S.items.push(it);lines.push(`전리품: ${it.name}`)}
+  if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(q=>!rcLock(q))),10,rk==='S'?4:3);itMinR(it,rk==='S'?4:3);S.items.push(it);lines.push(`전리품: ${it.name}`)}
   S.titles=S.titles||[];if(!S.titles.includes('심연을 넘어선 자')){S.titles.push('심연을 넘어선 자');addFame(80);lines.push('첫 토벌! 칭호 「심연을 넘어선 자」 · 명성 +80')}}
  else lines.push('군주를 쓰러뜨리지 못했어요.',`남은 도전 ${RAID.tries-r.used}회`);
  if(fallen.length)lines.push(`이번 주 레이드에 다시 못 나가요: ${fallen.map(m=>esc(m.name)).join(', ')}`);
@@ -120,14 +120,14 @@ function startNovice(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 
 function noviceClear(u){const first=!S.novClear;S.novClear=(S.novClear||0)+1;const lines=[];
  if(first){D.runGold+=300;lines.push('첫 완주 보상: 골드 +300');S.titles=S.titles||[];if(!S.titles.includes('견습 모험가')){S.titles.push('견습 모험가');addFame(15);lines.push('칭호 「견습 모험가」 · 명성 +15')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+2;S.pots.revive=(S.pots.revive||0)+1;lines.push('회복약 2개 · 부활약 1개');
-  if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),2);it.rar=Math.max(it.rar,2);S.items.push(it);lines.push(`전리품: ${it.name}`)}}
+  if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),2,2);itMinR(it,2);S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=60;lines.push('완주 보상: 골드 +60')}
  const W=D;setTimeout(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('견습 숲길 완주!',u.name+'을(를) 쓰러뜨리고 숲길을 빠져나왔어요.'+(first?' 이제 진짜 던전에 도전해 보세요!':''),lines)},1500)}
 
 function bossWin(u){if(!D)return;if(DT()){if(D.floor<DT().F){dlog(`${u.name}을(를) 쓰러뜨렸어요! 다음 층으로 이동해요`,'gold');toast('중간 보스 격파! 잠시 후 다음 층으로 이동해요');save();const W=D,f0=D.floor;setTimeout(()=>{if(D===W&&D.floor===f0&&SCREEN==='dungeon'){try{SFX.play('portal')}catch(e){}ACT.path('normal')}},2200);return}return DT().clear(u)}if(D.mart)return martClear(u);if(D.novice)return noviceClear(u);if(D.raid){dSync();const W=D;setTimeout(()=>{if(D===W)raidEnd(true,u)},1400);return}const st=D.bst||{t0:D.turn,falls:0},turns=D.turn-st.t0,falls=st.falls,rk=turns<=18&&!falls?'S':turns<=30&&falls<=1?'A':'B',z=u.bz||BZONE(D.floor);
  const bg={S:1,A:.5,B:0}[rk],gold=Math.round((80+D.floor*25)*bg);D.runGold+=gold;const lines=[`등급 <b style="color:${rk==='S'?'#ffd84a':rk==='A'?'#9ad0ff':'#cfc6b8'}">${rk}</b> · ${turns}턴 · 쓰러진 동료 ${falls}명`];if(gold)lines.push(`등급 보너스 골드 +${gold}`);
- if(rk==='S'&&S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1));it.rar=Math.max(it.rar,2);S.items.push(it);lines.push(`S등급 보상: ${it.name}`)}
- S.bossFirst=S.bossFirst||{};if(!S.bossFirst[D.floor]){S.bossFirst[D.floor]=1;const tt=BTITLE[z]+(z==='abyss'?` ${Math.floor(D.floor/5)-2}`:'');S.titles=S.titles||[];if(!S.titles.includes(tt))S.titles.push(tt);addFame(30);lines.push(`첫 토벌! 칭호 「${tt}」 · 명성 +30`);if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1));it.rar=Math.max(it.rar,3);S.items.push(it);lines.push(`첫 토벌 전리품: ${it.name}`)}}
+ if(rk==='S'&&S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),2);itMinR(it,2);S.items.push(it);lines.push(`S등급 보상: ${it.name}`)}
+ S.bossFirst=S.bossFirst||{};if(!S.bossFirst[D.floor]){S.bossFirst[D.floor]=1;const tt=BTITLE[z]+(z==='abyss'?` ${Math.floor(D.floor/5)-2}`:'');S.titles=S.titles||[];if(!S.titles.includes(tt))S.titles.push(tt);addFame(30);lines.push(`첫 토벌! 칭호 「${tt}」 · 명성 +30`);if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),3);itMinR(it,3);S.items.push(it);lines.push(`첫 토벌 전리품: ${it.name}`)}}
  D.hz=[];D.curse=null;D.warn=null;D.bst=null;
  setTimeout(()=>{if(SCREEN!=='dungeon')return;modal(`<div class="mhead"><h2>수호자 토벌!</h2></div><p>${u.name}을(를) 쓰러뜨렸어요.</p><p>${lines.join('<br>')}</p><div class="row"><button class="pri" data-act="close">계속</button></div>`)},700)}
 function stIcons(x,sts,cx,ty){let ok=false;sts.slice(0,3).forEach((k,i)=>{x.imageSmoothingEnabled=true;if(icoDraw(x,'st_'+k,cx+4+i*-9,ty-3,9,9))ok=true});return ok}

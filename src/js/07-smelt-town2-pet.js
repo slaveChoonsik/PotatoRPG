@@ -148,7 +148,7 @@ const P={
    ${S.items.length>=storeCap()?'<small class="bad">장비 보관함이 가득 찼어요 (창고를 짓거나 올리세요)</small>':''}${!ok?`<small class="bad">부족: ${Object.entries(rc.need).filter(([k,n])=>(S.mats[mkey(k,FS.l)]||0)<n).map(([k,n])=>`${MAT[k]} Lv${FS.l} ${n-(S.mats[mkey(k,FS.l)]||0)}개`).join(', ')}</small>`:''}<button class="pri" data-act="craft" ${ok&&S.gold>=cost&&lvs.length&&!rcLock(rc)&&S.items.length<storeCap()?'':'disabled'}>제작하기</button></div>`;
   }
   if(FT==='bag'){
-   body=S.items.length?`<div class="cards">${S.items.slice().sort((x,y)=>y.lv-x.lv||y.rar-x.rar).map(it=>{const o=ownerOf(it);return`<div class="mc">${itName(it)}<small>${SLOTN[it.slot]} · 장비 Lv${it.lv}${reqTx(it)} · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')+' 전용'}</small><small>${itStat(it)}</small><small>${o?`${esc(o.name)} 착용 중`:'창고 보관 중'}</small>${enBtn(it)}${o?'':`<div class="row"><button data-act="scrap" data-v="${it.id}">분해 · 재료 일부 회수</button><button data-act="sell" data-v="${it.id}">판매 · ${itPrice(it)}골드</button></div>`}</div>`}).join('')}</div>`:'<p class="dim">아직 만든 장비가 없어요.</p>';
+   body=S.items.length?`<div class="cards">${S.items.slice().sort(itSort).map(it=>{const o=ownerOf(it);return`<div class="mc">${itName(it)}<small>${SLOTN[it.slot]}${it.wt!=null?'':' · 장비 Lv'+it.lv}${reqTx(it)} · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')+' 전용'}</small><small>${itStat(it)}</small><small>${o?`${esc(o.name)} 착용 중`:'창고 보관 중'}</small>${enBtn(it)}${o?'':`<div class="row"><button data-act="scrap" data-v="${it.id}">분해 · 재료 일부 회수</button><button data-act="sell" data-v="${it.id}">판매 · ${itPrice(it)}골드</button></div>`}</div>`}).join('')}</div>`:'<p class="dim">아직 만든 장비가 없어요.</p>';
   }
   if(FT==='up'){
    const row=(k,n,e)=>{const lv=S.forge[k],g=forgeCost(lv),o=lv+1;return`<div class="mc"><b>${n} +${lv}</b><small>${e} (단계당 8%)</small>${lv>=10?'<small>최대 강화</small>':`<button class="pri" data-act="forge" data-v="${k}" ${S.gold<g||S.ore<o?'disabled':''}>강화 · ${g}골드 · 광석 ${o}</button>`}</div>`};
@@ -157,7 +157,7 @@ const P={
   modal(`<div class="mhead"><h2>대장간</h2><button data-act="close">닫기</button></div>${tabs}${body}`);
  },
  stash(){
-  const it=S.items.slice().sort((x,y)=>y.lv-x.lv||y.rar-x.rar);
+  const it=S.items.slice().sort(itSort);
   modal(`<div class="mhead"><h2>길드 창고</h2><button data-act="close">닫기</button></div>
   <b>부산물</b><div class="row">${Object.keys(S.mats).filter(k=>S.mats[k]>0).sort().map(k=>`<span class="tag">${matName(k)} ×${S.mats[k]}</span>`).join('')||'<span class="dim">없음</span>'}</div>
   <b>장비</b>${it.length?`<div class="cards">${it.map(i=>{const o=ownerOf(i);return`<div class="mc">${itName(i)}<small>${SLOTN[i.slot]}${reqTx(i)} · ${i.cls.length>2?'모든 직업':i.cls.map(c=>CL[c].n).join('/')}</small><small>${itStat(i)}</small><small>${o?esc(o.name)+' 착용 중':'보관 중'}</small></div>`}).join('')}</div>`:'<p class="dim">보관 중인 장비가 없어요.</p>'}<p class="dim">장비 착용은 여관에서, 제작과 분해는 대장간에서 해요.</p>`);
@@ -185,7 +185,7 @@ const P={
 let FT='craft',FS={r:0,l:1};
 const taxOf=wk=>100+wk*50;
 const clinicCost=()=>Math.round((1-.1*(fl('clinic')-1))*S.roster.reduce((a,m)=>{const mx=stats(m).hp;return a+Math.ceil(((m.hp<=0?30:0)+Math.ceil((mx-m.hp)*.2)+((m.inj||0)>0?10:0))*(hasQ(m,'thrifty')?.6:1))},0));
-const EN_RATE=[1,.9,.75,.6,.45],enCost=it=>Math.round((60+it.lv*40)*RAR[it.rar].m*((it.en||0)+1));
+const EN_RATE=[1,.9,.75,.6,.45],enCost=it=>Math.round((60+itLv(it)*40)*RAR[it.rar].m*((it.en||0)+1));
 const enBtn=it=>(it.en||0)>=5?'<small>최대 강화 +5</small>':`<button data-act="enh" data-v="${it.id}" ${S.gold<enCost(it)?'disabled':''} title="성공하면 기본 능력치 +8%. 실패해도 장비는 그대로예요.">강화 +${(it.en||0)+1} · ${enCost(it)}골드 · 성공률 ${Math.round(EN_RATE[it.en||0]*100)}%</button>`;
 const rcLock=r=>r.old?99:({helm:2,boots:2,glove:3,neck:3})[r.id]>((S.fac&&S.fac.forge)||1)?({helm:2,boots:2,glove:3,neck:3})[r.id]:0;
 const craftCost=l=>Math.round(l*30*(S.roster.some(m=>hasQ(m,'smith'))?.8:1));

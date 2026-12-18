@@ -46,10 +46,10 @@ async function sq2Smithy(){const Q=sq2();Q.forgeTut=1;save();epWatchFx('shake');
  await epW('님아 직접 모은 재료로 장비 제작 가능함.','대장간 제작 메뉴 여셈.');epWatchFx(null);sq2Obj()}
 async function sq2ForgeTalk(){await epW('제작 메뉴에서 만들고 싶은 무기 선택하면 됨.','이번에는 완드 만들어야 함.','재료 충분한지 확인하셈.','준비됐으면 제작 ㄱㄱ.')}
 /* 대장간: 퀘스트 완드 제작 (직접 캐 온 재료로 · 결과는 완드로 확정) */
-function sq2Wand(){const top=Math.max(1,...S.roster.map(m=>m.lv)),lv=Math.max(1,Math.min(10,Math.ceil(top/4))),rc=RECIPE.find(r=>r.id==='w_wand'),it=rollItem(rc,lv);it.sq2=1;it.name='의사맨을 위한 '+it.name;return it}
+function sq2Wand(){const rc=RECIPE.find(r=>r.id==='w_wand'),it=rollItem(rc,1);it.sq2=1;it.name='의사맨을 위한 '+it.name;return it}
 function sq2Crafted(it){const Q=sq2();if(!Q)return;it.sq2=1;Q.st='GIVE_WAND';Q.wandId=it.id;Q.crafted=1;save()}
 async function sq2CraftTalk(){const Q=sq2();Q.craftTalk=1;save();try{SFX.play('event')}catch(e){}await epW('제작 성공했음.','님아 이제 무기도 직접 만들 줄 앎.','점점 쓸모 있는 인재가 되어가고 있음.');await epSay(ME('…….'));sq2Obj()}
-/* SCENE 06~08 : 선물 → 한손검 */
+/* SCENE 06~08 : 선물 → 덩굴 대검 */
 async function sq2Give(){const Q=sq2();const w=S.items.find(x=>x.sq2);if(!w){Q.st='CRAFT_WAND';Q.craftTalk=0;save();toast('직접 만든 완드가 없어요. 대장간에서 다시 만들어 주세요');return sq2Obj()}
  epClear();cutStart();const a=CUT.acts.docF;sqfOff();const q=a?[a.x,a.y]:cutSnap(T2P[T2.pan],T2.x+.05,T2.y);cutAct('doc','doc',q[0],q[1],'idle',{flip:T2.x<q[0]?0:1});cutFace('me',T2.x<q[0]?1:3);
  await epSay(DO('님아 만들었음?'),ME('네. 여기요.'));
@@ -59,9 +59,9 @@ async function sq2Give(){const Q=sq2();const w=S.items.find(x=>x.sq2);if(!w){Q.s
  cutAnim('doc','heart');cutEmo('doc','e:heart',2200);await epSay(DO('평생 쓸 거임.'),IN('그래도 기뻐하는 모습을 보니 나쁘지는 않네.'));
  /* SCENE 07 */
  cutAnim('doc','idle');await epSay(DO('님아 잠깐만.'),ME('네?'),DO('나도 줄 거 있음.'));
- /* 완드 회수 + 4성 한손검 지급 + 기록 → 한 번에 저장 */
+ /* 완드 회수 + ★3 덩굴 대검 지급 + 기록 → 한 번에 저장 (무기 밸런스 2026-12-18: ★4 → ★3) */
  let sw=null;if(!Q.rewarded){const w2=S.items.find(x=>x.sq2);if(w2){const ow=ownerOf(w2);if(ow)for(const k of Object.keys(ow.eq))if(ow.eq[k]===w2.id)delete ow.eq[k];S.items=S.items.filter(x=>x!==w2)}Q.wandGiven=1;
-  const rc=RECIPE.find(r=>r.id==='w_gs'),top=Math.max(1,...S.roster.map(m=>m.lv));sw=rollItem(rc,Math.max(1,Math.min(10,Math.ceil(top/4))));const m0=RAR[sw.rar].m,m1=RAR[3].m;for(const k of ['atk','def','hp','spd'])if(sw[k])sw[k]=Math.round(sw[k]/m0*m1);sw.rar=3;sw.wst=4;sw.wset=sw.wset||pick(['lily','rose','wing']);sw.name={lily:'백합의',rose:'장미의',wing:'날개의'}[sw.wset]+' 한손검';sw.sqRew=2;sw.id=sw.id||++S.uid;wpnFix(sw);
+  const rc=RECIPE.find(r=>r.id==='w_gs');sw=mkWpn(rc,3);sw.name='덩굴 대검';sw.sqRew=2;
   S.items.push(sw);Q.swordId=sw.id;Q.rewarded=1;Q.st='COMPLETED';Q.done=1;Q.doneDay=S.day;Q.obj=null;Q.arw=null}
  else sw=S.items.find(x=>x.id===Q.swordId);
  const ok=await sqCommit(sv=>sv.sq&&sv.sq.SQ_002&&sv.sq.SQ_002.rewarded);
@@ -69,9 +69,9 @@ async function sq2Give(){const Q=sq2();const w=S.items.find(x=>x.sq2);if(!w){Q.s
  await sqZoom('assets/u/doctor_full.png?v=1','doc docfull');await epSay(DO('동료임.'));await sqZoomHide();cutEmo('doc','e:heart',1600);
  await epSay(ME('…고마워요.'),DO('ㅇㅇ 다음에 방어구도 만들어주셈.'),ME('싫어요.'));await wait(900);sqBgm(undefined);
  try{SFX.play('event')}catch(e){}
- await sqItemAcq({top:'NEW EQUIPMENT',title:'신규 장비 획득!',html:sw?`<div class="wbig">${wIcon(sw,'')}</div>`:'',img:'',name:`★★★★ ${sw?sw.name:'한손검'} × 1`,desc:sw?itStat(sw).replace(/<[^>]+>/g,''):'',saved:ok});
- epWatchFx('shake');await epW('님아 장비 획득했음.','무려 4성임.','동료 잘 사귀면 이런 것도 생기는 거임.','세이브도 했음.','소중하게 쓰셈.');epWatchFx(null);
- await cutFade(1,600);await sqDone('02','새 완드가 가지고싶어요.',`<span>획득 보상</span><p>⚔️ ★★★★ ${esc(sw?sw.name:'한손검')} × 1</p>`);delete CUT.acts.doc;cutEnd();await cutFade(0,600);try{render()}catch(e){}}
+ await sqItemAcq({top:'NEW EQUIPMENT',title:'신규 장비 획득!',html:sw?`<div class="wbig">${wIcon(sw,'')}</div>`:'',img:'',name:`★★★ ${sw?sw.name:'덩굴 대검'} × 1`,desc:sw?itStat(sw).replace(/<[^>]+>/g,''):'',saved:ok});
+ epWatchFx('shake');await epW('님아 장비 획득했음.','무려 3성임.','동료 잘 사귀면 이런 것도 생기는 거임.','세이브도 했음.','소중하게 쓰셈.');epWatchFx(null);
+ await cutFade(1,600);await sqDone('02','새 완드가 가지고싶어요.',`<span>획득 보상</span><p>⚔️ ★★★ ${esc(sw?sw.name:'덩굴 대검')} × 1</p>`);delete CUT.acts.doc;cutEnd();await cutFade(0,600);try{render()}catch(e){}}
 
 /* =============== #03 =============== */
 const sq3=()=>sqQ('SQ_003');

@@ -219,7 +219,7 @@ function chestLoot(c){if(c&&c.mart){const out=[];if(S.items.length<storeCap()){c
  if(Math.random()<.5){const n=R(1,2);D.runOre+=n;out.push(`광석 +${n}`)}
  if(Math.random()<.5){const kk=mkey(pick(Object.keys(MAT)),Math.min(10,matLv(D.floor)+1));D.runMats[kk]=(D.runMats[kk]||0)+R(1,2);out.push(matName(kk))}
  const h=dHerb(.7,false);if(h)out.push(h.replace(' · ',''));out.push(dRes(isForest(D.floor)?'wood':'stone',R(2,3)).replace(' · ',''));
- if(Math.random()<.35&&S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1));if(it.rar<1)it.rar=1;S.items.push(it);out.push(`장비 ${it.name}`)}
+ if(Math.random()<.35&&S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),1);itMinR(it,1);S.items.push(it);out.push(`장비 ${it.name}`)}
  return out.join(', ')}
 ACT.chopen=v=>{const [i,how,uid]=v.split('|'),c=D&&D.ch[+i];if(!c||c.open)return closeModal();
  if(how==='free'){if(c.gold)return}

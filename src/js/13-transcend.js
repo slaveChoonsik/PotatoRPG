@@ -59,9 +59,9 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  fsel:v=>{if(v[0]==='r')FS.r=+v.slice(1);else FS.l=+v.slice(1);P.forge()},
  craft:()=>{const rc=RECIPE[FS.r],l=FS.l,cost=craftCost(l);if(rcLock(rc)||S.items.length>=storeCap())return;if(S.gold<cost||!Object.entries(rc.need).every(([k,n])=>(S.mats[mkey(k,l)]||0)>=n))return;
   for(const [k,n] of Object.entries(rc.need))S.mats[mkey(k,l)]-=n;S.gold-=cost;const it=rollItem(rc,l);S.items.push(it);save();render();P.forge();
-  modal(`<div class="mhead"><h2>제작 완료!</h2><button data-act="open" data-v="forge">대장간으로</button></div><div class="mc">${itName(it)}<small>${SLOTN[it.slot]} · 장비 Lv${it.lv}${reqTx(it)} · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')+' 전용'}</small><small>${itStat(it)}</small></div><p class="dim">여관이나 용병단에서 장비 버튼을 눌러 착용하세요.</p>`)},
+  modal(`<div class="mhead"><h2>제작 완료!</h2><button data-act="open" data-v="forge">대장간으로</button></div><div class="mc">${itName(it)}<small>${SLOTN[it.slot]}${it.wt!=null?'':' · 장비 Lv'+it.lv}${reqTx(it)} · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')+' 전용'}</small><small>${itStat(it)}</small></div><p class="dim">여관이나 용병단에서 장비 버튼을 눌러 착용하세요.</p>`)},
  enh:v=>{const it=itemById(+v);if(!it||(it.en||0)>=5)return;const c=enCost(it);if(S.gold<c)return;S.gold-=c;if(Math.random()<EN_RATE[it.en||0]){it.en=(it.en||0)+1;toast(`강화 성공! ${it.name} +${it.en}`)}else toast('강화 실패… 골드만 사라졌어요');save();render();P.forge('bag')},
- scrap:v=>{const it=itemById(+v);if(!it||ownerOf(it)||it.lock)return;S.items=S.items.filter(i=>i!==it);const rc=RECIPE.find(r=>r.id===it.rc),k=Object.keys(rc.need)[0];S.mats[mkey(k,it.lv)]=(S.mats[mkey(k,it.lv)]||0)+1;save();P.forge('bag');toast(`분해해서 ${MAT[k]} Lv${it.lv} 1개를 얻었어요`)},
+ scrap:v=>{const it=itemById(+v);if(!it||ownerOf(it)||it.lock)return;S.items=S.items.filter(i=>i!==it);const rc=RECIPE.find(r=>r.id===it.rc),k=Object.keys(rc.need)[0],l=Math.min(10,itLv(it));S.mats[mkey(k,l)]=(S.mats[mkey(k,l)]||0)+1;save();P.forge('bag');toast(`분해해서 ${MAT[k]} Lv${l} 1개를 얻었어요`)},
  eqm:v=>P.eq(+v),
  doeq:v=>{const [mid,iid]=v.split('|').map(Number),m=byId(mid),it=itemById(iid);if(!m||!it||ownerOf(it)||canWear(m,it))return;const old=stats(m).hp;m.eq[it.slot]=it.id;m.hp=Math.min(stats(m).hp,m.hp+Math.max(0,stats(m).hp-old));save();render();P.eq(mid)},
  uneq:v=>{const [mid,sl]=v.split('|'),m=byId(+mid);if(!m)return;delete m.eq[sl];m.hp=Math.min(m.hp,stats(m).hp);save();render();P.eq(+mid)},
@@ -116,7 +116,7 @@ function achCheck(){if(!S||!S.ach||!S.rec)return;for(const a of ACH)if(!S.ach.in
 /* 저장: 버전 · 마이그레이션 · 하루 단위 백업 */
 function validSave(s){return!!(s&&Array.isArray(s.roster)&&s.forge&&typeof s.day==='number')}
 function migrate(s){
- s.items=s.items||[];s.items.forEach(wpnFix);s.mats=s.mats||{};for(const k of Object.keys(s.mats))if(k.startsWith('undefined:')){/* 예전에 이름 없이 저장된 부산물을 세 종류로 고르게 되돌려요 */const l=k.slice(10),n=+s.mats[k]||0;delete s.mats[k];['metal','hide','ess'].forEach((t,i)=>{const c=Math.floor((n+2-i)/3);if(c>0)s.mats[t+':'+l]=(s.mats[t+':'+l]||0)+c})}s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
+ s.items=s.items||[];s.items.forEach(wpnFix);(s.fcraft||[]).forEach(x=>{if(x&&x.it)wpnFix(x.it)});s.mats=s.mats||{};for(const k of Object.keys(s.mats))if(k.startsWith('undefined:')){/* 예전에 이름 없이 저장된 부산물을 세 종류로 고르게 되돌려요 */const l=k.slice(10),n=+s.mats[k]||0;delete s.mats[k];['metal','hide','ess'].forEach((t,i)=>{const c=Math.floor((n+2-i)/3);if(c>0)s.mats[t+':'+l]=(s.mats[t+':'+l]||0)+c})}s.herbs=s.herbs||{r:0,b:0,g:0};s.pots=s.pots||{heal:0,rage:0,revive:0};s.tavern=[];
  s.guild=s.guild||{lv:1,fame:0};s.rec=s.rec||{runs:0,kills:0,bossKills:0,deep:s.best||0,zones:[]};s.ach=s.ach||[];
  if(!PHN[s.phase])s.phase='morning';
  const fix=m=>{m.eq=m.eq||{};if(m.base==='rog'&&!m.lpc){m.lpc=1;if(m.qk&&Math.random()<.2&&!m.qk.includes('lockpick'))m.qk.push('lockpick')}if(!m.qk)m.qk=m.uq?(UQQK[m.uq]||[]):rollQuirks();if(m.uq&&UNIQ[m.uq]){m.gr=m.gup||UNIQ[m.uq].gr||'L';m.name=UNIQ[m.uq].name;if(m.uq==='bluff'&&m.base!=='rog'){m.base='rog';m.job='spadejack';m.bfx=1}}if(!m.gr)m.gr='N';if(!m.ps)m.ps=rollPers();if(!m.gt)m.gt=rollGT();m.fat=m.fat||0;m.inj=m.inj||0};
@@ -149,7 +149,7 @@ function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
 function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="roster">용병단</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
 const SLOTS=['w','h','a','g','b','k','n','c'];
-const itPrice=it=>Math.round((8+it.lv*12)*RAR[it.rar].m*(1+.15*(it.opt||[]).length));
+const itPrice=it=>Math.round((8+itLv(it)*12)*RAR[it.rar].m*(1+.15*(it.opt||[]).length));
 const ALLC=['war','arc','rog','mag','hea'];
 Object.assign(P,{
  roster(){EQBACK='roster';
@@ -179,7 +179,7 @@ Object.assign(P,{
   <button data-act="reset">처음부터 다시 시작</button>`)},
  bag(tab){BAGT=tab||BAGT;const T=[['wpn','무기'],['arm','방어구'],['acc','장신구'],['use','소비'],['mat','제작 재료'],['farm','농장 자원'],['relic','던전 유물'],['quest','퀘스트']];
   const card=(o)=>`<div class="mc">${o.wi?wIcon(o.wi,'big'):o.ai?aIcon(o.ai,'big'):o.i?II(o.i,'big'):''}<b style="color:${o.c||'inherit'}">${o.wi?`<span class="wst">${'★'.repeat(o.wi.wst)}</span> `:o.g?`[${o.g}] `:''}${o.n}</b> ${o.q!=null?`<span class="tag">×${o.q}</span>`:''}<small>${o.d}</small>${o.use?`<small>사용: ${o.use}</small>`:''}<small class="dim">획득: ${o.src}${o.cls?` · 착용: ${o.cls}`:''} · ${o.price?`판매가 ${o.price}골드`:'거래 불가'}</small>${o.btn||''}</div>`;
-  const eqCards=sl=>{const its=S.items.filter(i=>sl.includes(i.slot)).sort((x,y)=>y.lv-x.lv||y.rar-x.rar);return its.length?its.map(it=>{const o=ownerOf(it);ofiOk(it);return card({i:it.rc,wi:it.wt!=null?it:null,ai:ASL[it.slot]!=null?it:null,n:esc(it.name),g:RAR[it.rar].n,c:RAR[it.rar].c,d:`${SLOTN[it.slot]} · 장비 Lv${it.lv} · ${itStat(it)}`,use:o?`${esc(o.name)} 착용 중`:'용병단에서 장착',src:'대장간 제작',cls:it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/'),price:itPrice(it),btn:o?'':`<div class="row"><button data-act="lock" data-v="${it.id}">${it.lock?'🔒 잠금 해제':'잠그기'}</button><button data-act="sell" data-v="${it.id}" ${it.lock?'disabled title="잠긴 장비는 팔 수 없어요"':''}>판매 · ${itPrice(it)}골드</button></div>`})}).join(''):'<p class="dim">없어요. 대장간에서 만들 수 있어요.</p>'};
+  const eqCards=sl=>{const its=S.items.filter(i=>sl.includes(i.slot)).sort(itSort);return its.length?its.map(it=>{const o=ownerOf(it);ofiOk(it);return card({i:it.rc,wi:it.wt!=null?it:null,ai:ASL[it.slot]!=null?it:null,n:esc(it.name),g:RAR[it.rar].n,c:RAR[it.rar].c,d:`${SLOTN[it.slot]}${it.wt!=null?'':' · 장비 Lv'+it.lv} · ${itStat(it)}`,use:o?`${esc(o.name)} 착용 중`:'용병단에서 장착',src:'대장간 제작',cls:it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/'),price:itPrice(it),btn:o?'':`<div class="row"><button data-act="lock" data-v="${it.id}">${it.lock?'🔒 잠금 해제':'잠그기'}</button><button data-act="sell" data-v="${it.id}" ${it.lock?'disabled title="잠긴 장비는 팔 수 없어요"':''}>판매 · ${itPrice(it)}골드</button></div>`})}).join(''):'<p class="dim">없어요. 대장간에서 만들 수 있어요.</p>'};
   let body='';
   if(BAGT==='wpn')body=eqCards(['w']);if(BAGT==='arm')body=eqCards(['h','a','g','b','k']);if(BAGT==='acc')body=eqCards(['n','c']);
   if(BAGT==='use')body=Object.entries(POT).map(([k,o])=>card({i:'p_'+k,n:o.n,q:S.pots[k]||0,d:o.d,use:'던전에서 아래 물약 버튼 (턴 소비)',src:'연금술사의 집'})).join('');

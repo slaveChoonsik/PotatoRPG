@@ -268,7 +268,7 @@ function cafeClear(u){const first=!S.cafeClear;S.cafeClear=(S.cafeClear||0)+1;co
 function martClear(u){const first=!S.martClear;S.martClear=(S.martClear||0)+1;const lines=[];
  if(first){D.runGold+=500;lines.push('첫 완주 보상: 골드 +500');S.titles=S.titles||[];if(!S.titles.includes('마트의 지배자')){S.titles.push('마트의 지배자');addFame(25);lines.push('칭호 「마트의 지배자」 · 명성 +25')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+3;lines.push('회복약 3개');
-  if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),3);it.rar=Math.max(it.rar,2);S.items.push(it);lines.push(`전리품: ${it.name}`)}}
+  if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),3,2);itMinR(it,2);S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=120;lines.push('완주 보상: 골드 +120')}
  const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'문어',f:'assets/mart/octo_face.png?v=2',t:'타코야끼만은 참아주셈...'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('마트 완주!','문어는 서핑보드를 끌어안고 어디론가 사라졌어요.',lines)})},1300)}
 const CSH=(k,n)=>({ws:'assets/cafe/'+k+'.png?v=1',S:120,wf:{d:Array.from({length:n},(_,i)=>i),u:Array.from({length:n},(_,i)=>i),l:Array.from({length:n},(_,i)=>i)},src:'assets/cafe/'+k+'_full.png?v=1'});

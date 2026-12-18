@@ -33,7 +33,7 @@ function stats(m){if(m.gst)return{...m.gst}; /* 빌린 용병: 빌린 순간의 
  let hp=c.hp+c.g[0]*L*GG[0],atk=c.atk+c.g[1]*L*GG[1],def=c.def+c.g[2]*L*GG[2],spd=c.spd+c.g[3]*L*GG[3],crit=c.crit;
  for(const j of chain(m.job)){const b=JOBS[j].b;hp*=b.hp||1;atk*=b.atk||1;def*=b.def||1;spd*=b.spd||1;crit+=b.crit||0}
  if(m.uq&&(m.gr||'L')==='L'){hp*=1.15;atk*=1.15;def*=1.15;spd*=1.1;crit+=.03}
- for(const it of (m.eq&&S.items?eqOf(m):[])){const en=1+.08*(it.en||0);atk+=(it.atk||0)*en;def+=(it.def||0)*en;hp+=(it.hp||0)*en;spd+=(it.spd||0)*en;crit+=it.crit||0;for(const [k,v] of it.opt||[]){if(k==='atk')atk+=v;if(k==='def')def+=v;if(k==='hp')hp+=v;if(k==='spd')spd+=v;if(k==='crit')crit+=v}}
+ for(const it of (m.eq&&S.items?eqOf(m):[])){const en=1+.08*(it.en||0);atk+=(it.atk||0)*(it.wt!=null?1:en);def+=(it.def||0)*en;hp+=(it.hp||0)*en;spd+=(it.spd||0)*en;crit+=it.crit||0;for(const [k,v] of it.opt||[]){if(k==='atk')atk+=v;if(k==='def')def+=v;if(k==='hp')hp+=v;if(k==='spd')spd+=v;if(k==='crit')crit+=v}}
  atk*=1+.08*S.forge.w;def*=1+.08*S.forge.a;hp*=1+.05*S.forge.a;
  if(m.elix){const e=1+.04*m.elix;hp*=e;atk*=e;def*=e}
  if(m.gr&&GRADE[m.gr]){const e=GRADE[m.gr].m;hp*=e;atk*=e;def*=e}
@@ -111,7 +111,7 @@ function newGame(){
  S.ep0={st:'01'};
  S.tavern=genTavern();
 }
-function save(){try{S.ver=SAVE_VER;(S.items||[]).forEach(wpnFix);achCheck();const prev=localStorage.getItem(KEY);if(prev&&S._bd!==S.day){try{if(validSave(JSON.parse(prev)))localStorage.setItem(KEY+'_bak',prev)}catch(e){}S._bd=S.day}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{S.ver=SAVE_VER;(S.items||[]).forEach(wpnFix);(S.fcraft||[]).forEach(x=>{if(x&&x.it)wpnFix(x.it)});achCheck();const prev=localStorage.getItem(KEY);if(prev&&S._bd!==S.day){try{if(validSave(JSON.parse(prev)))localStorage.setItem(KEY+'_bak',prev)}catch(e){}S._bd=S.day}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const UQDEL=['chain','neko','talis','bride','ember','sylvi','rafa','tete'];
 function oldWpnPurge(){const OLD=['sword','bow','dagger','staff','relic'];const gone=new Set((S.items||[]).filter(it=>OLD.includes(it.rc)).map(it=>it.id));if(!gone.size)return;S.items=S.items.filter(it=>!gone.has(it.id));(S.roster||[]).forEach(m=>{if(m.eq)for(const k of Object.keys(m.eq))if(gone.has(m.eq[k]))delete m.eq[k];m.hp=Math.min(m.hp,stats(m).hp)})}
 function starterPurge(){if(S.starterGone)return;S.starterGone=1;const OLD=['레온','미라','카엘','세라'];const gone=S.roster.filter(m=>!m.uq&&OLD.includes(m.name));if(!gone.length)return;
@@ -148,13 +148,13 @@ const TIER=['','청동','철','강철','은빛','미스릴','아다만','용린'
 const RAR=[{n:'일반',m:1,c:'#cfc6b8',p:.6},{n:'고급',m:1.25,c:'#6be37a',p:.28},{n:'희귀',m:1.5,c:'#6ab0ff',p:.1},{n:'영웅',m:2,c:'#c98aff',p:.02},{n:'전설',m:2.6,c:'#ffb040',p:.005}];
 const RECIPE=[
  {id:'w_gs',n:'대검',slot:'w',cls:['war'],need:{metal:3},wt:3,am:1.15},
- {id:'w_shield',n:'방패',slot:'w',cls:['war'],need:{metal:2,hide:1},wt:2,am:.35},
+ {id:'w_shield',n:'방패',slot:'w',cls:['war'],need:{metal:2,hide:1},wt:2,am:.5},
  {id:'w_dagger',n:'단검',slot:'w',cls:['rog'],need:{metal:3},wt:1,am:.9},
- {id:'w_fan',n:'부채',slot:'w',cls:['rog'],need:{hide:2,ess:1},wt:5,am:.85},
+ {id:'w_fan',n:'부채',slot:'w',cls:['rog'],need:{hide:2,ess:1},wt:5,am:.9},
  {id:'w_bow',n:'활',slot:'w',cls:['arc'],need:{metal:1,hide:2},wt:0,am:1},
  {id:'w_wand',n:'완드',slot:'w',cls:['mag','hea'],need:{metal:1,ess:2},wt:6,am:1.1},
- {id:'w_staff',n:'지팡이',slot:'w',cls:['hea'],need:{metal:1,ess:2},wt:4,am:.8},
- {id:'w_harp',n:'하프',slot:'w',cls:['hea'],need:{metal:1,hide:1,ess:1},wt:7,am:.7},
+ {id:'w_staff',n:'지팡이',slot:'w',cls:['hea'],need:{metal:1,ess:2},wt:4,am:1.1},
+ {id:'w_harp',n:'하프',slot:'w',cls:['hea'],need:{metal:1,hide:1,ess:1},wt:7,am:1.1},
  {id:'heavy',n:'중갑',slot:'a',cls:['war'],need:{metal:3,hide:1}},
  {id:'light',n:'경갑',slot:'a',cls:['arc','rog'],need:{hide:3}},
  {id:'robe',n:'로브',slot:'a',cls:['mag','hea'],need:{hide:1,ess:2}},
@@ -166,19 +166,39 @@ const RECIPE=[
  {id:'neck',n:'목걸이',slot:'n',cls:['war','arc','rog','mag','hea'],need:{ess:2}}];
 const SLOTN={w:'무기',h:'투구',a:'갑옷',g:'장갑',b:'신발',k:'망토',n:'목걸이',c:'반지'};
 const reqLv=lv=>(lv-1)*4+1;
-/* 무기 공격력: 별이 높으면 장비 레벨과 상관없이 항상 더 세요 (같은 종류 기준. ★2 최고 < ★3 최저, ★3 최고 < ★4 최저)
-   ★2 7~43 · ★3 46~60 · ★4 62~80(희귀) / 63~90(영웅) / 66~115(전설), 여기에 무기 종류 배율(am)을 곱함 */
-function wpnAtk(am,lv,st,rar){const b=st>=4?60+lv*(rar>=4?5.5:rar===3?3:2):st===3?45+lv*1.5:3+lv*4;return Math.round(b*am)}
-/* 이미 가진 무기에도 같은 규칙 적용 (저장할 때마다 확인) */
-function wpnFix(it){if(it&&it.slot==='w'&&it.wt!=null){const rc=RECIPE.find(r=>r.wt===it.wt);if(rc){it.atk=wpnAtk(rc.am,it.lv||1,it.wst||2,it.rar||0);it.cls=rc.cls}}return it}
-function rollItem(rc,ml){
+/* 무기에는 레벨이 없어요. 별(wst)과 강화(en)로만 공격력이 정해져요 (2026-12-18 무기 밸런스)
+   공격력 = (기본[별] + 강화당[별] × 강화) × 종류 배율(am), 반올림
+   배율 1.0 기준: ★1 3~11 · ★2 12~26 · ★3 28~46 · ★4 48~70 · ★5 72~98 (+0 ~ +10)
+   같은 종류라면 아래 별 +10이 위 별 +0보다 항상 약해요. 강화 배율(×1.08)은 무기 공격력에 다시 곱하지 않아요 */
+const WB={1:3,2:12,3:28,4:48,5:72},WE={1:.8,2:1.4,3:1.8,4:2.2,5:2.6},WSV={1:1,2:3,3:5,4:7,5:9};
+const wSt=it=>Math.max(1,Math.min(5,(it&&it.wst)||2)),wSV=it=>WSV[wSt(it)],wRar=st=>st<=2?0:st===3?1:st===4?2:4;
+/* 무기 Lv를 쓰던 곳(강화 비용·판매가·분해)은 별 값으로 */
+const itLv=it=>it.wt!=null?wSV(it):(it.lv||1);
+const itSort=(x,y)=>x.wt!=null&&y.wt!=null?(wSt(y)-wSt(x)||(y.en||0)-(x.en||0)||x.wt-y.wt):(itLv(y)-itLv(x)||y.rar-x.rar);
+const WPRE=(st,set)=>st<=1?'낡은':st===2?'나무':st===3?'덩굴':({lily:'백합의',rose:'장미의',wing:'날개의'}[set]||'빛나는');
+function wpnAtk(am,st,en){const s=Math.max(1,Math.min(5,st||2));return Math.round((WB[s]+WE[s]*(en||0))*am)}
+/* 이미 가진 무기에도 같은 규칙 적용 (저장·불러오기 때마다): 레벨·착용 Lv 삭제, 희귀도는 별에 맞추고 공격력·부가 능력 다시 계산 */
+function wpnFix(it){if(it&&it.slot==='w'&&it.wt!=null){const rc=RECIPE.find(r=>r.wt===it.wt);if(rc){const st=wSt(it),b=WB[st];it.wst=st;it.rar=wRar(st);if(st>=4&&!it.wset)it.wset=['lily','rose','wing'][(it.id||0)%3];delete it.lv;delete it.req;it.cls=rc.cls;it.atk=wpnAtk(rc.am,st,it.en);
+  for(const k of ['def','hp','spd','crit'])delete it[k];
+  if(rc.id==='w_shield'){it.def=Math.round(b*1.4);it.hp=Math.round(b*4.5)}if(rc.id==='w_dagger')it.crit=+(.01+.012*st).toFixed(3);if(rc.id==='w_fan'||rc.id==='w_harp')it.spd=st+1;if(rc.id==='w_staff')it.hp=Math.round(b*3)}}return it}
+/* 무기 별 상한: 던전 안에서는 그 던전, 마을에서는 대장간 시설 Lv (★1·★5 그림이 생기기 전까지 ★2~★4) */
+const WCAP_TH={cafe:3,clinic:3,book:4,castle:4,ice:4,fox:4};
+const fgCap=()=>((S.fac&&S.fac.forge)||1)>=3?4:3;
+const wCap=()=>typeof D!=='undefined'&&D?(D.th?(WCAP_TH[D.th]||3):D.mart?2:3):fgCap();
+/* 지금 파티 용병이 쓸 수 있는 무기 종류 (파티가 비면 전부) */
+const wTypes=()=>{const W=RECIPE.filter(r=>r.wt!=null),pm=(S.party||[]).map(byId).filter(Boolean),L=W.filter(r=>pm.some(m=>r.cls.includes(m.base)));return L.length?L:W};
+/* 무기 만들기: 별을 먼저 정하고 희귀도는 별에 맞춤 */
+function mkWpn(rc,st){st=Math.max(2,Math.min(4,st||2));const set=st>=4?pick(['lily','rose','wing']):null,it={id:++S.uid,rc:rc.id,slot:'w',cls:rc.cls,rar:wRar(st),wt:rc.wt,wst:st,wset:set,name:`${WPRE(st,set)} ${rc.n}`,opt:[]};
+ const ks=Object.keys(OPT);for(let i=0;i<[0,0,0,1,2,2][st];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(WSV[st])])}return wpnFix(it)}
+/* 희귀도 하한: 무기는 희귀도 대신 별을 올려요 (희귀 1 → ★3, 2 이상 → ★4, 상한 안에서) */
+function itMinR(it,r){if(it.wt!=null){const st=Math.min(wCap(),r>=2?4:r>=1?3:2);if(st>wSt(it)){const rc=RECIPE.find(x=>x.wt===it.wt),n=mkWpn(rc,st);n.id=it.id;for(const k of Object.keys(it))delete it[k];Object.assign(it,n)}}else it.rar=Math.max(it.rar,r);return it}
+function rollItem(rc,ml,minR){
  const r=Math.random(),lv=Math.max(1,Math.min(10,ml+(r<.15?1:r<.3?-1:0)));
  const FL=(S.fac&&S.fac.forge)||1;let q=Math.random()-.01*(FL-1),ri=0;for(let i=RAR.length-1;i>=0;i--){const cum=RAR.slice(i).reduce((a,x)=>a+x.p,0);if(q<cum){ri=i;break}}if(ri===4&&FL<4)ri=3;
+ if(rc.wt!=null){const st=Math.min(wCap(),Math.max(ri,minR||0)<=0?2:Math.max(ri,minR||0)===1?3:4);return mkWpn(rc,st)}
  const m=RAR[ri].m,it={id:++S.uid,rc:rc.id,slot:rc.slot,cls:rc.cls,lv,rar:ri,req:reqLv(lv),name:`${TIER[lv]} ${rc.n}`};
  const R2=x=>Math.round(x*m);
- if(rc.slot==='w')it.atk=R2(3+lv*4);
- if(rc.wt!=null){const st=ri<=0?2:ri===1?3:4,set=st===4?pick(['lily','rose','wing']):null;Object.assign(it,{wt:rc.wt,wst:st,wset:set,name:`${st===2?'나무':st===3?'덩굴':{lily:'백합의',rose:'장미의',wing:'날개의'}[set]} ${rc.n}`});it.atk=R2((3+lv*4)*rc.am);
-  if(rc.id==='w_shield'){it.def=R2(2+lv*3);it.hp=R2(8+lv*10)}if(rc.id==='w_fan')it.spd=R2(1+lv*.6);if(rc.id==='w_dagger')it.crit=+((.03+lv*.004)*m).toFixed(3);if(rc.id==='w_harp'||rc.id==='w_staff')it.hp=R2(5+lv*6)}
+ /* 무기는 위 mkWpn에서 만들어요 */
  if(rc.id==='heavy'){it.def=R2(2+lv*3);it.hp=R2(10+lv*14)}
  if(rc.id==='light'){it.def=R2(1+lv*2);it.hp=R2(6+lv*9);it.spd=R2(lv*.6)}
  if(rc.id==='robe'){it.def=R2(1+lv*1.5);it.hp=R2(5+lv*8);it.atk=R2(lv*1.5)}
