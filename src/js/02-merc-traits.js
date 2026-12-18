@@ -108,7 +108,7 @@ function genTavern(){return[]}
 function newGame(){
  S={starterGone:1,herbs:{r:1,b:1,g:0},pots:{heal:1,rage:0,revive:0},items:[],mats:{},graves:[],day:1,phase:'morning',farmed:false,gold:300,ore:0,marks:0,food:{p:2,s:0},forge:{w:0,a:0},roster:[],party:[],tavern:null,uid:0,ckpt:1,best:0,guild:{lv:1,fame:0},rec:{runs:0,kills:0,bossKills:0,deep:0,zones:[]},ach:[],ver:2};
  {const u=UNIQ.kail,m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq:'kail',qk:(UQQK.kail||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.roster.push(m);S.party.push(m.id);S.pickHero=1}
- S.ep0={st:'01'};
+ S.ep0={st:'01'};S.mapLk=1; /* 퀘스트로 열기 전엔 맵 잠금 (26f-maplock.js) */
  S.tavern=genTavern();
 }
 function save(){try{S.ver=SAVE_VER;(S.items||[]).forEach(wpnFix);(S.fcraft||[]).forEach(x=>{if(x&&x.it)wpnFix(x.it)});achCheck();const prev=localStorage.getItem(KEY);if(prev&&S._bd!==S.day){try{if(validSave(JSON.parse(prev)))localStorage.setItem(KEY+'_bak',prev)}catch(e){}S._bd=S.day}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
