@@ -2357,6 +2357,12 @@ function t3Fix(){if(typeof T2==='undefined')return;if(T3OLDP.includes(T2.pan)){c
 {const _t=t2Tick;t2Tick=function(t){if(T3OLDP.includes(T2.pan))t3Fix();return _t(t)}}
 /* 건물 안에서 나올 때 새 지도 문 앞으로 (모든 조각이 읽힌 뒤) */
 setTimeout(()=>{for(const k in T2P){const P=T2P[k];if(!P.out||!T3REV[k])continue;const d=t3Door(T3REV[k]);if(d)P.out={pan:'plaza',x:d[0],y:d[1]}}},0);
+/* 고해상도 조각(4배, 4×4): 화면에 보이는 조각만 불러와 바탕 그림 위에 그림 → 고해상도 화면(휴대폰·레티나)에서도 선명 */
+T2P.plaza.tiles={n:4,src:'assets/town/plaza3/t',v:1,W:6688,H:3764,m:4};
+function t3Tiles(x,r){const T=T2P[T2.pan].tiles;if(!T||r.w<=T.W*.5*1.02)return;const cw=x.canvas.width,ch=x.canvas.height;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ for(let i=0;i<T.n;i++)for(let j=0;j<T.n;j++){const x0=Math.floor(T.W*j/T.n),x1=Math.floor(T.W*(j+1)/T.n),y0=Math.floor(T.H*i/T.n),y1=Math.floor(T.H*(i+1)/T.n),dx=r.ox+x0/T.W*r.w,dy=r.oy+y0/T.H*r.h,dw=(x1-x0)/T.W*r.w,dh=(y1-y0)/T.H*r.h;
+  if(dx>cw||dy>ch||dx+dw<0||dy+dh<0)continue;const im=GIMG(T.src+i+j+'.webp?v='+T.v);if(!im.complete||!im.naturalWidth)continue;const sx=x0>0?T.m:0,sy=y0>0?T.m:0;x.drawImage(im,sx,sy,x1-x0,y1-y0,dx,dy,dw,dh)}
+ x.restore()}
 /* ===== 던전 클리어 보상 창 (assets/ui/reward.jpg 1670x941) ===== */
 function rwIc(t){const k=/골드/.test(t)?'gold':/회복약/.test(t)?'p_heal':/광석/.test(t)?'ironore':/약초/.test(t)?'h_g':/부산물/.test(t)?'ess':/증표/.test(t)?'relic':/열쇠/.test(t)?'key':null;
  return k?II(k,'big'):/칭호|명성/.test(t)?'<i>👑</i>':/전리품|보상:/.test(t)?'<i>⚔️</i>':'<i>🎁</i>'}
@@ -2664,7 +2670,7 @@ queueMicrotask(()=>{ACT.pets=()=>{S.pets=S.pets||[];modal(`<div class="mhead"><h
 ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();ACT.pets()};});
 const T2ANIM={plaza:[],smithy:[{s:'smithy_fire',x:744,y:82,w:184,h:238,n:8,ms:110}],lab:[{s:'lab_cauldron',x:757,y:58,w:166,h:209,n:8,ms:130}]};
 function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'),r=t2Rect();x.fillStyle='#120c1c';x.fillRect(0,0,cv.width,cv.height);
- const im=GIMG(T2P[T2.pan].img||('assets/town/'+T2.pan+'.jpg?v='+(T2V[T2.pan]||6))),owo=OW.pans[T2.pan];if(owo){const wi=GIMG(OW.img);if(wi.complete&&wi.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(wi,r.ox+(OW.x0-owo.ox)*r.w,r.oy+(OW.y0-owo.oy)*r.h,(OW.x1-OW.x0)*r.w,(OW.y1-OW.y0)*r.h)}else if(im.complete&&im.naturalWidth)x.drawImage(im,r.ox,r.oy,r.w,r.h)}else if(im.complete&&im.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,r.ox,r.oy,r.w,r.h)}if(T2.pan==='plaza'&&im.naturalWidth){const k=r.w/im.naturalWidth,nw=performance.now()/1000,P_=(X,Y)=>[r.ox+X*k,r.oy+Y*k];x.save();x.globalCompositeOperation='lighter';
+ const im=GIMG(T2P[T2.pan].img||('assets/town/'+T2.pan+'.jpg?v='+(T2V[T2.pan]||6))),owo=OW.pans[T2.pan];if(owo){const wi=GIMG(OW.img);if(wi.complete&&wi.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(wi,r.ox+(OW.x0-owo.ox)*r.w,r.oy+(OW.y0-owo.oy)*r.h,(OW.x1-OW.x0)*r.w,(OW.y1-OW.y0)*r.h)}else if(im.complete&&im.naturalWidth)x.drawImage(im,r.ox,r.oy,r.w,r.h)}else if(im.complete&&im.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,r.ox,r.oy,r.w,r.h)}if(T2P[T2.pan].tiles)t3Tiles(x,r);if(T2.pan==='plaza'&&im.naturalWidth){const V3=T2P.plaza.v3,k=V3?r.w/1448:r.w/im.naturalWidth,nw=performance.now()/1000,P_=V3?(X,Y)=>[r.ox+.496*r.w+(X-729)*k,r.oy+.508*r.h+(Y-588)*k]:(X,Y)=>[r.ox+X*k,r.oy+Y*k];x.save();x.globalCompositeOperation='lighter';
  for(const [sx,sy,ex,ey,cx_] of [[668,468,646,560,640],[694,478,676,560,672],[790,468,812,560,818],[764,478,782,560,786]])for(let i=0;i<5;i++){const t=(nw*.9+i/5)%1,u=1-t,X=u*u*sx+2*u*t*cx_+t*t*ex,Y=u*u*sy+2*u*t*(sy-28)+t*t*ey,[px,py]=P_(X,Y);x.fillStyle=`rgba(220,240,255,${.55*(1-t*.6)})`;x.beginPath();x.arc(px,py,Math.max(1,2.2*k),0,7);x.fill()}
  for(let i=0;i<9;i++){const a=i*2.39+nw*.25,rr=.35+.6*((i*.37)%1),X=729+Math.cos(a)*108*rr,Y=588+Math.sin(a)*44*rr,f=Math.max(0,Math.sin(nw*3+i*1.7)),[px,py]=P_(X,Y),sz=(2+3*f)*k;x.fillStyle=`rgba(255,255,255,${.6*f})`;x.fillRect(px-sz/2,py-.4*k,sz,.8*k+1);x.fillRect(px-.4*k,py-sz/2,.8*k+1,sz)}
  for(let i=0;i<3;i++){const t=(nw*.35+i/3)%1,[px,py]=P_(729,588);x.strokeStyle=`rgba(210,235,255,${.35*(1-t)})`;x.lineWidth=Math.max(1,1.5*k);x.beginPath();x.ellipse(px,py+8*k,(60+50*t)*k,(18+18*t)*k,0,0,7);x.stroke()}

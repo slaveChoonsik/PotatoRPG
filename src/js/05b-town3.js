@@ -40,3 +40,9 @@ function t3Fix(){if(typeof T2==='undefined')return;if(T3OLDP.includes(T2.pan)){c
 {const _t=t2Tick;t2Tick=function(t){if(T3OLDP.includes(T2.pan))t3Fix();return _t(t)}}
 /* 건물 안에서 나올 때 새 지도 문 앞으로 (모든 조각이 읽힌 뒤) */
 setTimeout(()=>{for(const k in T2P){const P=T2P[k];if(!P.out||!T3REV[k])continue;const d=t3Door(T3REV[k]);if(d)P.out={pan:'plaza',x:d[0],y:d[1]}}},0);
+/* 고해상도 조각(4배, 4×4): 화면에 보이는 조각만 불러와 바탕 그림 위에 그림 → 고해상도 화면(휴대폰·레티나)에서도 선명 */
+T2P.plaza.tiles={n:4,src:'assets/town/plaza3/t',v:1,W:6688,H:3764,m:4};
+function t3Tiles(x,r){const T=T2P[T2.pan].tiles;if(!T||r.w<=T.W*.5*1.02)return;const cw=x.canvas.width,ch=x.canvas.height;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ for(let i=0;i<T.n;i++)for(let j=0;j<T.n;j++){const x0=Math.floor(T.W*j/T.n),x1=Math.floor(T.W*(j+1)/T.n),y0=Math.floor(T.H*i/T.n),y1=Math.floor(T.H*(i+1)/T.n),dx=r.ox+x0/T.W*r.w,dy=r.oy+y0/T.H*r.h,dw=(x1-x0)/T.W*r.w,dh=(y1-y0)/T.H*r.h;
+  if(dx>cw||dy>ch||dx+dw<0||dy+dh<0)continue;const im=GIMG(T.src+i+j+'.webp?v='+T.v);if(!im.complete||!im.naturalWidth)continue;const sx=x0>0?T.m:0,sy=y0>0?T.m:0;x.drawImage(im,sx,sy,x1-x0,y1-y0,dx,dy,dw,dh)}
+ x.restore()}
