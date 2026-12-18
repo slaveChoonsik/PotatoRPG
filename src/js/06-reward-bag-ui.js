@@ -251,19 +251,22 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 /* ===== 제련소 UI ===== */
 const SM={n:0},SM_T=15000;
 const smS=()=>{S.smelt=S.smelt||{job:null};return S.smelt};
-function openSmelt2(){SM.n=Math.min(SM.n,S.res.iore||0);smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0)return smR();t.textContent=fmtT(l)}},250)}
+function openSmelt2(){SM.n=Math.min(SM.n,S.res.iore||0);smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0){if(t.textContent!=='완료!')smR();return}t.textContent=fmtT(l)}},250)}
 function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
  const ic=(k,n,x,y)=>`<div class="smslot" style="${X(x,y,108,100)}"><i class="smi" style="background-position:${k*100}% 0"></i>${n!=null?`<b>${numF(n)}</b>`:''}</div>`;
  let h=`<button class="uix csx" style="${X(1405,132,58,54)}" data-sm="close"></button>`;
  h+=`<div class="uival smv" style="${X(1170,18,120,34)}">${numF(S.gold)}</div><div class="smlab" style="${X(1418,18,100,34)}">철괴</div><div class="uival smv" style="${X(1530,18,92,34)}">${numF(S.ore||0)}</div>`;
  if(have>0)h+=ic(0,have,255,345);
  if(j)h+=`<button class="smslot smout ${done?'done':''}" style="${X(1070,345,108,100)}" data-sm="claim"><i class="smi" style="background-position:100% 0"></i><b>${j.n}</b>${done?'<em>받기</em>':''}</button>`;
- h+=`<button class="alpm" style="${X(366,610,48,48)}" data-sm="-"></button><div class="alv smq" style="${X(415,612,93,42)}">${SM.n}</div><button class="alpm" style="${X(511,610,48,48)}" data-sm="+"></button><div class="smmax" style="${X(565,612,62,42)}">/ ${have}</div>`;
+ h+=`<button class="alpm" style="${X(366,610,48,48)}" data-sm="-"></button><input class="alv smq smin" style="${X(415,612,93,42)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(511,610,48,48)}" data-sm="+"></button><div class="smmax" style="${X(562,612,70,42)}">/&nbsp;${numF(have)}</div>`;
  h+=`<div class="alv smtime" id="smtm" style="${X(770,634,155,40)}">${j?(done?'완료!':fmtT(j.t0+j.dur-Date.now())):fmtT(SM.n*SM_T)}</div>`;
- h+=`<button class="alpm" style="${X(252,828,44,44)}" data-sm="-"></button><div class="alv smq2" style="${X(318,832,80,38)}">${SM.n}</div><button class="alpm" style="${X(410,828,44,44)}" data-sm="+"></button><div class="alv smq2" style="${X(645,832,64,38)}">${SM.n}</div>`;
+ h+=`<button class="alpm" style="${X(252,828,44,44)}" data-sm="-"></button><input class="alv smq2 smin" style="${X(318,832,80,38)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(410,828,44,44)}" data-sm="+"></button><div class="alv smq2" id="smout2" style="${X(645,832,64,38)}">${SM.n}</div>`;
  h+=`<div class="sminfo" style="${X(912,793,188,32)}">철광석 1개 → 철괴 1개</div><div class="sminfo" style="${X(1052,836,110,32)}">${fmtT(SM_T)}</div>`;
  h+=`<button class="fggo ${!j&&SM.n>0?'':'off'}" style="${X(1190,752,322,128)}" data-sm="go"></button>`;
  st.innerHTML=h;
+ /* 숫자 칸을 눌러 직접 입력: 0~보유량으로 맞추고, 두 입력 칸·예상 잉곳·시간을 함께 갱신 */
+ const sync=(n,skip)=>{st.querySelectorAll('.smin').forEach(i=>{if(i!==skip)i.value=n});const o=st.querySelector('#smout2');if(o)o.textContent=n;if(!j){const tm=st.querySelector('#smtm');if(tm)tm.textContent=fmtT(n*SM_T);const g=st.querySelector('.fggo');if(g)g.classList.toggle('off',!(n>0))}};
+ st.querySelectorAll('.smin').forEach(i=>{i.onfocus=()=>i.select();i.oninput=()=>{const v=i.value.replace(/[^0-9]/g,'');if(v!==i.value)i.value=v;if(v)sync(Math.min(have,+v),i)};const ok=()=>{const v=i.value.trim();if(/^[0-9]+$/.test(v))SM.n=Math.max(0,Math.min(have,+v));sync(SM.n,null)};i.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();i.blur()}else if(ev.key==='Escape'){ev.preventDefault();i.value=SM.n;i.blur()}};i.onblur=ok});
  st.onclick=e=>{const t=e.target.closest('[data-sm]');if(!t)return;const a=t.dataset.sm,mul=e.shiftKey?10:1;
   if(a==='close')return $('#smov').remove();
   if(a==='+'){SM.n=Math.min(have,SM.n+mul);return smR()}if(a==='-'){SM.n=Math.max(0,SM.n-mul);return smR()}
