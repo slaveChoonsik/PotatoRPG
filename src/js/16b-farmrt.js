@@ -96,4 +96,5 @@ CVS.push(...FRK.map(k=>({id:'seed_'+k,n:FRC[k].n+' 씨앗',cat:'etc2',t:'sp',g:F
  {id:'fert',n:'비료',cat:'etc2',t:'sp',g:FR_FERT_G,gr:'비료',img:'assets/farm/fert.png?v=1',have:()=>frS().ft||0,buy:n=>{const f=frS();f.ft=(f.ft||0)+n},d:'자라는 작물에 한 번 주면 수확량이 1개 늘어요. 심은 뒤 수확 전까지 언제든 줄 수 있어요'});
 /* 말 걸기·입장 버튼, 이동 패드: 눌러도 키보드 포커스를 가져가지 않게 (눌린 뒤 Z·방향키가 안 먹던 문제) */
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('#joyt,[data-pad],button[data-act="vz"]'))e.preventDefault()},true);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#joyt,[data-pad],button[data-act="vz"]');if(b)setTimeout(()=>{if(document.activeElement===b)b.blur()},0)},true);
+/* 마우스로 누른 버튼은 포커스를 놓아 줌 → 마을·실내에서 방향키·Z가 바로 먹힘 (키보드로 누른 건 그대로) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,#joyt,[data-pad]');if(b&&(e.detail>0||b.matches('#joyt,[data-pad],[data-act="vz"]')))setTimeout(()=>{if(document.activeElement===b&&(SCREEN==='village'||SCREEN==='room'))b.blur()},0)},true);

@@ -28,6 +28,7 @@ TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge"
 <button data-t="smelt">제련소 바로 열기 (철광석 101개 맞춤)</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="farm">농장 작물 바로 다 자라게</button>
+<button data-t="farmo">농장 밭 바로 열기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
 <button data-t="reset">테스트 세이브 초기화</button>
 </div></div>
@@ -47,6 +48,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='dgo'){try{M.hidden=true;const th=(prompt('던전: castle(궁성) cafe(카페) ice(얼음) fox(여우) book(책) clinic(의원) mart(마트)','castle')||'').trim();if(!th)return;const fl=parseInt(prompt('층 번호 (보스층: castle 3·6, cafe 6, ice 6, fox 5·9, book 6, clinic 5, mart 3)','1'),10)||1;__ev("(function(th,fl){if(D){D=null}closeModal();partyM().forEach(m=>{m.hp=stats(m).hp});S.phase='afternoon';D={floor:fl,mart:true,runGold:0,runOre:0,runMark:0,runMats:{}};if(th!=='mart')D.th=th;if(th==='cafe')D.cafe=true;genFloor();SCREEN='dungeon';render();toast('TEST: '+th+' '+fl+'층')})("+JSON.stringify(th)+","+fl+")")}catch(e){alert(e)}}
  else if(t==='smelt'){try{M.hidden=true;__ev("closeModal();S.res.iore=101;save();render();openSmelt2()")}catch(e){alert(e)}}
  else if(t==='forge'){try{M.hidden=true;__ev("closeModal();S.res.wood=(S.res.wood||0)+200;S.ore=(S.ore||0)+100;S.res.dust=(S.res.dust||0)+30;S.marks=(S.marks||0)+5;S.gold+=5000;save();render();openForge()")}catch(e){alert(e)}}
+ else if(t==='farmo'){try{M.hidden=true;__ev('frOpen()')}catch(e){alert(e)}}
  else if(t==='farm'){try{M.hidden=true;__ev('frRipeAll()')}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}

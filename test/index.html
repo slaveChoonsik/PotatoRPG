@@ -5287,7 +5287,8 @@ CVS.push(...FRK.map(k=>({id:'seed_'+k,n:FRC[k].n+' 씨앗',cat:'etc2',t:'sp',g:F
  {id:'fert',n:'비료',cat:'etc2',t:'sp',g:FR_FERT_G,gr:'비료',img:'assets/farm/fert.png?v=1',have:()=>frS().ft||0,buy:n=>{const f=frS();f.ft=(f.ft||0)+n},d:'자라는 작물에 한 번 주면 수확량이 1개 늘어요. 심은 뒤 수확 전까지 언제든 줄 수 있어요'});
 /* 말 걸기·입장 버튼, 이동 패드: 눌러도 키보드 포커스를 가져가지 않게 (눌린 뒤 Z·방향키가 안 먹던 문제) */
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('#joyt,[data-pad],button[data-act="vz"]'))e.preventDefault()},true);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#joyt,[data-pad],button[data-act="vz"]');if(b)setTimeout(()=>{if(document.activeElement===b)b.blur()},0)},true);
+/* 마우스로 누른 버튼은 포커스를 놓아 줌 → 마을·실내에서 방향키·Z가 바로 먹힘 (키보드로 누른 건 그대로) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,#joyt,[data-pad]');if(b&&(e.detail>0||b.matches('#joyt,[data-pad],[data-act="vz"]')))setTimeout(()=>{if(document.activeElement===b&&(SCREEN==='village'||SCREEN==='room'))b.blur()},0)},true);
 /* ===== 문어 2페이즈: 파도타기 (5칸 높이 · 맵 가로 전체를 쓸고 지나감) ===== */
 function waveStart(u){const A=onMap('a').filter(a=>a.hp>0);const near=A.slice().sort((a,b)=>cheb(a,u)-cheb(b,u))[0]||D.lead,H=D.g.length,W=D.g[0].length;
  let y0=Math.max(0,Math.min(H-5,near.y-2));const dir=near.x>=u.x+(u.big||1)/2?1:-1;
@@ -8778,6 +8779,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="smelt">제련소 바로 열기 (철광석 101개 맞춤)</button>
 <button data-t="day">다음 날로 넘기기</button>
 <button data-t="farm">농장 작물 바로 다 자라게</button>
+<button data-t="farmo">농장 밭 바로 열기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
 <button data-t="reset">테스트 세이브 초기화</button>
 </div></div>
@@ -8797,6 +8799,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='dgo'){try{M.hidden=true;const th=(prompt('던전: castle(궁성) cafe(카페) ice(얼음) fox(여우) book(책) clinic(의원) mart(마트)','castle')||'').trim();if(!th)return;const fl=parseInt(prompt('층 번호 (보스층: castle 3·6, cafe 6, ice 6, fox 5·9, book 6, clinic 5, mart 3)','1'),10)||1;__ev("(function(th,fl){if(D){D=null}closeModal();partyM().forEach(m=>{m.hp=stats(m).hp});S.phase='afternoon';D={floor:fl,mart:true,runGold:0,runOre:0,runMark:0,runMats:{}};if(th!=='mart')D.th=th;if(th==='cafe')D.cafe=true;genFloor();SCREEN='dungeon';render();toast('TEST: '+th+' '+fl+'층')})("+JSON.stringify(th)+","+fl+")")}catch(e){alert(e)}}
  else if(t==='smelt'){try{M.hidden=true;__ev("closeModal();S.res.iore=101;save();render();openSmelt2()")}catch(e){alert(e)}}
  else if(t==='forge'){try{M.hidden=true;__ev("closeModal();S.res.wood=(S.res.wood||0)+200;S.ore=(S.ore||0)+100;S.res.dust=(S.res.dust||0)+30;S.marks=(S.marks||0)+5;S.gold+=5000;save();render();openForge()")}catch(e){alert(e)}}
+ else if(t==='farmo'){try{M.hidden=true;__ev('frOpen()')}catch(e){alert(e)}}
  else if(t==='farm'){try{M.hidden=true;__ev('frRipeAll()')}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
