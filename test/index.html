@@ -6468,6 +6468,9 @@ function epHook(){if(EP0.hooked)return;EP0.hooked=1;
  for(const k of ['quests','roster','mdet','bag','ginfo','eq']){if(typeof P[k]==='function'){const f=P[k];P[k]=(...a)=>{EP0.ev['p:'+k]=1;return f(...a)}}}
  {const f=openParty;openParty=(...a)=>{EP0.ev.party=1;return f(...a)}}
  {const f=t2Open;t2Open=o=>{if(o)EP0.ev['o:'+o.id]=1;return f(o)}}}
+/* 튜토리얼 화살표: 새 마을 지도(T2P.plaza.h)의 건물 문 좌표를 그대로 씀(v3). 건물 위치가 바뀌어도 t3Door만 따라감 */
+function tutA(id,o){const d=typeof t3Door==='function'&&t3Door(id);return Object.assign({},o||{},d?{v3:1,plaza:[d[0],d[1]+.012]}:{})}
+function tutCam(id){const d=t3Door(id);return cutCam(d[0],d[1]-.08,800)}
 const modalOpen=()=>($('#modal')&&!$('#modal').hidden)||$('.uiov')||$('#dlg')||$('#acq');
 async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,st=()=>S.ep0.tut;
  const step=n=>{if((EP0.gen||0)!==g)return;/* 지난 판의 튜토리얼이면 새 세이브에 손대지 않음 */S.ep0.tut=n;save()};
@@ -6481,7 +6484,7 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   await epWaitFor(()=>EP0.ev['p:quests']);await epWaitFor(()=>!modalOpen());
   await epW('님 잘함!!','의뢰는 나중에 받으면 됨 ㅎㅎ 깨면 돈 줌!');step(3)}
  const doc=()=>S.roster.find(z=>z.uq==='doctor');
- if(st()<=3){if(!(doc()&&S.party.includes(doc().id))){epObj('수용소 「편성」에서 의사맨 파티에 넣기',{ghq1:[.5,.95],plaza:[.76,.40],camp:[.23,.74]});
+ if(st()<=3){if(!(doc()&&S.party.includes(doc().id))){epObj('수용소 「편성」에서 의사맨 파티에 넣기',tutA('tavern',{ghq1:[.5,.95],camp:[.23,.74]}));
   await epWq('이제 수용소 가서 의사맨 파티에 넣으셈!','수용소 들어가서 「편성」 누르면 됨!','길드 아래쪽 문으로 나가셈 ㄱㄱ');
   await epWaitFor(()=>doc()&&S.party.includes(doc().id));await wait(400);
   if($('#ptov')){EP0.ev={};await epW('님 잘함!! 이제 둘이 같이 싸움!','파티는 최대 4명까지 넣을 수 있음!','오른쪽 아래 작은 칸들이 장비칸임!! 눌러서 장비 확인해보셈!');
@@ -6489,7 +6492,7 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
    if(EP0.ev['p:eq']){await wait(500);await epW('여기가 장비칸임!','칸 누르면 장비 끼고 벗을 수 있음! 쎈거 끼셈 ㅎㅎ')}}
   await epWaitFor(()=>!modalOpen());
   if(!EP0.ev['p:eq'])await epW('님 잘함!! 이제 둘이 같이 싸움!','편성 창 아래 장비칸 누르면 장비도 바꿀 수 있음!')}step(4)}
- if(st()<=4){epObj('「공용 숙소」에서 동료 정보 보기',{camp:campArw(),plaza:[.76,.40],ghq1:[.5,.95]});EP0.ev={};
+ if(st()<=4){epObj('「공용 숙소」에서 동료 정보 보기',tutA('tavern',{camp:campArw(),ghq1:[.5,.95]}));EP0.ev={};
   await epWq('공용 숙소 누르면 용병 목록 볼 수 있음!','들어가서 아무 캐릭터나 눌러보셈!');
   await epWaitFor(()=>EP0.ev['p:mdet']);await wait(600);
   await epW('여기서 레벨업이랑 장비 끼는거 함!','던전에서 주운 장비도 여기서 끼면 됨! 쎄질수록 오래 버팀 ㅎㅎ');
@@ -6498,36 +6501,36 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   await epWq('님앙 이제 마을 구경 ㄱㄱ','밖으로 나가셈!');
   await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza'&&!modalOpen());epObj(null);
   cutStart();EP0.dlgTop=1;await wait(300);
-  CUT.ptr={plaza:[.17,.80]};await cutCam(.20,.74,900);await epW('여기 편의점임! 물약이랑 먹을거 사는 곳임!','던전 가기 전에 들르셈!');
-  CUT.ptr={plaza:[.30,.83]};await cutCam(.30,.78,700);await epW('푸드트럭임! 감자로 밥 해먹을 수 있음 ㅎㅎ','밥 먹으면 힘남!');
-  CUT.ptr={plaza:[.72,.87]};await cutCam(.72,.80,800);await epW('지하철임!! 여기가 던전 입구임!','일은 여기서 하는거임 ㅎㅎ');
-  CUT.ptr={plaza:[.04,.52]};await cutCam(.12,.52,800);await epW('왼쪽 상점가엔 무기 상점이랑 대장간 있음!','연금술사한테 가면 동료 소환도 됨!');
-  CUT.ptr={plaza:[.5,.96]};await cutCam(.5,.95,800);await epW('아래쪽은 서울 감자 농업단지임!','감자 키워서 밥 해먹으셈! 농사도 업무임 ㅎㅎ');
+  CUT.ptr=tutA('clinic');await tutCam('clinic');await epW('여기 편의점임! 물약이랑 먹을거 사는 곳임!','던전 가기 전에 들르셈!');
+  CUT.ptr=tutA('kitchen');await tutCam('kitchen');await epW('춘식이 식당임! 감자로 밥 해먹을 수 있음 ㅎㅎ','밥 먹으면 힘남!');
+  CUT.ptr=tutA('cave');await tutCam('cave');await epW('지하철임!! 여기가 던전 입구임!','일은 여기서 하는거임 ㅎㅎ');
+  CUT.ptr=tutA('shop');await tutCam('shop');await epW('왼쪽엔 무기 상점이랑 대장간 있음!','연금술사한테 가면 동료 소환도 됨!');
+  CUT.ptr=tutA('farm');await tutCam('farm');await epW('왼쪽 위는 서울 감자농장임!','감자 키워서 밥 해먹으셈! 농사도 업무임 ㅎㅎ');
   CUT.ptr=null;EP0.dlgTop=0;await cutCamBack(800);cutEnd();step(6)}
  const W2={v3:1,plaza:[.853,.68],ghq1:[.5,.95],camp:[.5,.88]}; /* 새 지도: 동쪽 「수상한 비밀창고」(춘식이 제작소) 문 */
- if(st()<=6){await wait(800);epObj('동쪽 「수상한 비밀창고」 → 춘식이 제작하기',Object.assign({},W2,{lab:[.5,.53]}));EP0.ev={};
+ if(st()<=6){await wait(800);epObj('동쪽 「수상한 비밀창고」 → 춘식이 제작하기',tutA('secret',Object.assign({},W2,{lab:[.5,.53]})));EP0.ev={};
   await epWq('님앙 동료 더 필요하지 않음?','동쪽 「수상한 비밀창고」 들어가면 연금술사 있음!','거기서 춘식이 제작함! 가보셈 ㄱㄱ');
   await epWaitFor(()=>EP0.ev['o:alc']);await wait(700);
   await epW('여기가 연금 소환임!!','감자랑 골드 넣고 돌리면 새 동료 나옴!','많이 넣을수록 쎈 애 나올 확률 올라감 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(7)}
- if(st()<=7){epObj('서쪽 상점가 대장간 가보기',Object.assign({},W2,{west:[.43,.26],lab:[.5,.9]}));EP0.ev={};
-  await epWq('다음은 대장간임!','서쪽 상점가 언덕 위에 있음! 가보셈!');
+ if(st()<=7){epObj('대장간 가보기',tutA('forge',Object.assign({},W2,{west:[.43,.26],lab:[.5,.9]})));EP0.ev={};
+  await epWq('다음은 대장간임!','마을 왼쪽 무기 상점 옆에 있음! 가보셈!');
   await epWaitFor(()=>EP0.ev['o:forge']||T2.pan==='smithy');await wait(900);
   await epW('여기가 대장간임!!','던전에서 캔 광석 가져오면 장비 만들어줌!','장비 강화도 여기서 함! 쎄지려면 자주 오셈 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(8)}
- if(st()<=8){epObj('서울 감자농장에서 감자 캐기',{plaza:[.5,.97],west:[.93,.5],smithy:[.5,.92],wshop:[.5,.92],lab:[.5,.9],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]});
+ if(st()<=8){epObj('서울 감자농장에서 감자 캐기',tutA('farm',{west:[.93,.5],smithy:[.5,.92],wshop:[.5,.92],lab:[.5,.9],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]}));
   await epWq('님앙!! 제일 중요한거 알려줌!!','「서울 감자농장」 가서 감자 캐셈!','농부 아저씨가 심어 둔 감자 다 익었다고 함!!');
   await epWaitFor(()=>!!$('#fmov'));await wait(600);
   await epW('다 자란거 누르면 뽑을 수 있음 ㅎㅎ','씨앗 심고 물 한 번만 주면 진짜 시간으로 자람!! 게임 꺼도 자람!','당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간!','다 자란건 안 시드니까 천천히 와도 됨! 씨앗은 편의점에서 팜!!','감자는 밥, 요리, 납품, 연금 소환까지 다 씀!!');
   await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(9)}
- if(st()<=9){epObj('지하철 · 던전 입구로 가기',{plaza:[.72,.89],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],smithy:[.5,.92],lab:[.5,.9],ghq1:[.5,.95],camp:[.5,.88]});
+ if(st()<=9){epObj('지하철 · 던전 입구로 가기',tutA('cave',{south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],smithy:[.5,.92],lab:[.5,.9],ghq1:[.5,.95],camp:[.5,.88]}));
   await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 층 고르는거 나옴! 1층 ㄱㄱ');
   await epWaitFor(()=>SCREEN==='dungeon'&&D);epObj(null);const k0=(S.rec&&S.rec.kills)||0;await wait(1500);
   await epW('님앙 던전임!!','몹한테 가까이 가서 공격 버튼 누르셈!','게이지 꽉 차면 궁극기 쓸 수 있음! 의사맨은 힐해줌 ㅎㅎ','아래 용병 정보창이 화면 가리면 위에 ✥ 잡고 끌어서 옮기셈!','▾ 누르면 작게 접힘! ✥ 두 번 누르면 원래 자리로 돌아감 ㅎㅎ');
   await epWaitFor(()=>((S.rec&&S.rec.kills)||0)>k0||SCREEN!=='dungeon');
   if(SCREEN==='dungeon'){await wait(800);await epW('님 잘함!! 첫 처치 ㅊㅋㅊㅋ','오늘은 1층까지만 하셈!','화면에 「귀환」 누르면 마을로 돌아감!')}
   await epWaitFor(()=>SCREEN==='village'&&!modalOpen());step(10)}
- if(st()<=10){const d0=S.day;epObj('수용소 「벽난로 라운지」에서 하루 마치기',{plaza:[.76,.40],camp:[.5,.43],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],ghq1:[.5,.95]});
+ if(st()<=10){const d0=S.day;epObj('수용소 「벽난로 라운지」에서 하루 마치기',tutA('tavern',{camp:[.5,.43],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],ghq1:[.5,.95]}));
   await epWq('오늘 일 끝!! 수고하셈 ㅎㅎ','하루 끝내려면 수용소 「벽난로 라운지」 가서 「하루 마치기」 누르면 됨!','자고 나면 다음 날 아침임! 감자도 다시 캘 수 있음!');
   await epWaitFor(()=>S.day>d0&&SCREEN==='village'&&!modalOpen());await wait(800);step(11)}
  if(st()<=11){await wait(400);return ep0End()}}
