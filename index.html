@@ -6774,11 +6774,8 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
    if(EP0.ev['p:eq']){await wait(500);await epW('여기가 장비칸임!','칸 누르면 장비 끼고 벗을 수 있음! 쎈거 끼셈 ㅎㅎ')}}
   await epWaitFor(()=>!modalOpen());
   if(!EP0.ev['p:eq'])await epW('님 잘함!! 이제 둘이 같이 싸움!','편성 창 아래 장비칸 누르면 장비도 바꿀 수 있음!')}step(4)}
- if(st()<=4){epObj('「공용 숙소」에서 동료 정보 보기',tutA('tavern',{camp:campArw(),ghq1:[.5,.95]}));EP0.ev={};
-  await epWq('공용 숙소 누르면 용병 목록 볼 수 있음!','들어가서 아무 캐릭터나 눌러보셈!');
-  await epWaitFor(()=>EP0.ev['p:mdet']);await wait(600);
-  await epW('여기서 레벨업이랑 장비 끼는거 함!','던전에서 주운 장비도 여기서 끼면 됨! 쎄질수록 오래 버팀 ㅎㅎ');
-  await epWaitFor(()=>!modalOpen());step(5)}
+ /* 4단계(공용 숙소에서 용병 목록 보기)는 사용자 요청으로 뺌(2026-12-19). 그 단계에 멈춰 있던 세이브는 바로 5단계로 넘어감 */
+ if(st()<=4)step(5);
  if(st()<=5){epObj('수용소 밖 광장으로 나가기',{camp:[.5,.88]});
   await epWq('님앙 이제 마을 구경 ㄱㄱ','밖으로 나가셈!');
   await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza'&&!modalOpen());epObj(null);
@@ -6806,7 +6803,7 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   await epW('다 자란거 누르면 뽑을 수 있음 ㅎㅎ','씨앗 심고 물 한 번만 주면 진짜 시간으로 자람!! 게임 꺼도 자람!','당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간!','다 자란건 안 시드니까 천천히 와도 됨! 씨앗은 편의점에서 팜!!','감자는 밥, 요리, 납품, 연금 소환까지 다 씀!!');
   await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(9)}
  if(st()<=9){epObj('지하철 · 던전 입구로 가기',tutA('cave',{south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],smithy:[.5,.92],lab:[.5,.9],ghq1:[.5,.95],camp:[.5,.88]}));
-  await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 층 고르는거 나옴! 1층 ㄱㄱ');
+  await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 던전 고르는거 나옴! 광진마트 ㄱㄱ');
   await epWaitFor(()=>SCREEN==='dungeon'&&D);epObj(null);const k0=(S.rec&&S.rec.kills)||0;await wait(1500);
   await epW('님앙 던전임!!','몹한테 가까이 가서 공격 버튼 누르셈!','게이지 꽉 차면 궁극기 쓸 수 있음! 의사맨은 힐해줌 ㅎㅎ','아래 용병 정보창이 화면 가리면 위에 ✥ 잡고 끌어서 옮기셈!','▾ 누르면 작게 접힘! ✥ 두 번 누르면 원래 자리로 돌아감 ㅎㅎ');
   await epWaitFor(()=>((S.rec&&S.rec.kills)||0)>k0||SCREEN!=='dungeon');
@@ -9107,12 +9104,14 @@ setInterval(sq10Poll,600);
    - 다른 퀘스트가 원래 잠그던 곳(디저트카페·연세탈모의원·동화 속 세계·트럼프카드 궁전·여우신의 숲)은 각 퀘스트 파일 그대로 */
 const MAPLK={
  alchemy:{n:'마법·잡화점',q:'메인 퀘스트 EP.03',ok:()=>!!(S.ep3&&(S.ep3.done||+S.ep3.st>=12))},
- mart:{n:'광진마트',q:'메인 퀘스트 EP.01',ok:()=>!!(S.martClear||S.ep1&&(S.ep1.done||+S.ep1.st>=11))},
+ /* 광진마트는 신입사원 교육(EP.0) 9단계 「지하철 · 던전 입구」부터 열림 (사용자 요청 2026-12-19: 첫 출근 던전) */
+ mart:{n:'광진마트',q:'신입사원 교육',ok:()=>!!(S.martClear||S.ep0&&(S.ep0.done||(S.ep0.tut||0)>=9)||S.ep1&&(S.ep1.done||+S.ep1.st>=11))},
  mine:{n:'탄광',q:'서브퀘스트 #02',ok:()=>{const Q=S.sq&&S.sq.SQ_002;return !!(Q&&['TRAVEL_MINE','MINING','RETURN_TOWN','CRAFT_WAND','GIVE_WAND','COMPLETE','COMPLETED'].includes(Q.st))}}};
 function mapLk(k){if(typeof S==='undefined'||!S||!S.mapLk)return null;const m=MAPLK[k];try{return m&&!m.ok()?m:null}catch(e){return null}}
 const mapLkMsg=m=>`🔒 ${m.n}은(는) 아직 열리지 않았어요 · ${m.q} 진행 중에 열려요`;
 {const f=t2Open;t2Open=o=>{if(o&&!CUT.on&&T2.pan==='plaza'){const m=mapLk(o.id);if(m)return void toast(mapLkMsg(m))}return f(o)}}
-{const _dl=dselList;dselList=()=>{const L=_dl();for(const [a,k] of [['mart','mart'],['tomine','mine']]){const c=L.find(x=>x.a===a),m=mapLk(k);if(c&&m)Object.assign(c,{n:'🔒 '+m.n,d:`아직 갈 수 없는 곳이에요. ${m.q} 진행 중에 열려요.`,b:'잠김',a:k+'lock',hl:0,drops:0})}return L}}
+{const _dl=dselList;dselList=()=>{const L=_dl();for(const [a,k] of [['mart','mart'],['tomine','mine']]){const c=L.find(x=>x.a===a),m=mapLk(k);if(c&&m)Object.assign(c,{n:'🔒 '+m.n,d:`아직 갈 수 없는 곳이에요. ${m.q} 진행 중에 열려요.`,b:'잠김',a:k+'lock',hl:0,drops:0})}
+ {const c=L.find(x=>x.a==='mart');if(c&&S.ep0&&!S.ep0.done&&S.ep0.tut===9)c.hl=1}/* 교육 9단계: 첫 출근은 광진마트 */return L}}
 queueMicrotask(()=>{for(const [a,k] of [['mart','mart'],['tomine','mine']]){ACT[k+'lock']=()=>toast(mapLkMsg(MAPLK[k]));const _o=ACT[a];if(!_o)continue;ACT[a]=(...v)=>{if(mapLk(k))return ACT[k+'lock']();return _o(...v)}}});
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
