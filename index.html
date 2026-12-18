@@ -2369,7 +2369,7 @@ function dselList(){const L=[];
  if(SCREEN==='village'&&!S.oldTown&&T2.pan!=='mine')L.push({n:'탄광 (지하철)',img:'assets/town/mine.jpg?v=5',d:'지하철을 타고 보랏빛 수정이 빛나는 탄광으로 가요. 광석을 캘 수 있어요.',b:'출발',a:'tomine'});
  L.push({hl:S.ep1&&(S.ep1.st==='11'||S.ep1.st==='12'),n:'광진마트 · 3층',img:'assets/mart/f1.png?v=5',d:`폭주 카트와 컵라면이 날뛰는 동네 마트. 3층에 「문어」${S.martClear?` · 완주 ${S.martClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'mart'});
  L.push({n:'디저트카페 · 6층',img:'assets/cafe/f1.png?v=1',d:`케이크·마카롱 몬스터의 달콤한 미궁. 6층에 「슈가」${S.cafeClear?` · 완주 ${S.cafeClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'cafe'});
- L.push({n:'여우 신사 · 9층',drops:1,img:'assets/fox/icon.jpg?v=1',d:`등나무와 여우 석상이 지키는 신비한 신사. 5층 중간보스 · 9층 「아홉 꼬리 신령」 · 전용 영웅 드랍${S.foxClear?` · 완주 ${S.foxClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'fox'});
+ L.push({n:'여우신의 숲 · 9층',drops:1,img:'assets/fox/icon.jpg?v=1',d:`등나무와 여우 석상이 지키는 신비한 숲. 5층 중간보스 · 9층 「여우신」 · 전용 영웅 드랍${S.foxClear?` · 완주 ${S.foxClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'fox'});
  L.push({n:'얼음 궁전 · 6층',img:'assets/ice/icon.jpg?v=1',d:`눈꽃이 흩날리는 수정 궁전. 6층 왕좌에 「얼음 궁전의 마녀」${S.iceClear?` · 완주 ${S.iceClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'ice'});
  L.push({n:'책속세계 · 6층',img:'assets/book/f1.png?v=1',d:`마법서 속 동화 미궁. 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'book'});
  L.push({n:'궁성마녀의 성 · 6층',drops:1,img:'assets/castle/f1.png?v=1',d:`트럼프 병사의 성. 3층 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'castle'});
@@ -3258,11 +3258,11 @@ function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D
  const q=S.acqQ.shift(),m=S.roster.find(x=>x.id===q.id)||S.roster.find(x=>x.uq===q.uq);save();if(!m)return;if(m.id!==q.id){SFX.play('drop4');toast(`${UNIQ[q.uq].name} 중복 획득! 초월석 +1 (용병 상세에서 초월할 수 있어요)`);return}showAcquire(m)}catch(e){console.error('acqPoll',e)}}
 setInterval(acqPoll,350);
 function startFox(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
- S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'fox',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('등나무 꽃잎이 흩날리는 여우 신사에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
+ S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'fox',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('등나무 꽃잎이 흩날리는 여우신의 숲에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function foxClear(u){const first=!S.foxClear;S.foxClear=(S.foxClear||0)+1;const lines=[];
  if(first){D.runGold+=900;lines.push('첫 완주 보상: 골드 +900');S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+3;lines.push('회복약 3개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=220;lines.push('완주 보상: 골드 +220')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('여우 신사 완주!','신사의 방울 소리가 잔잔히 울려 퍼졌어요.',lines)},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('여우신의 숲 완주!','숲의 방울 소리가 잔잔히 울려 퍼졌어요.',lines)},1300)}
 function bookClear(u){const first=!S.bookClear;S.bookClear=(S.bookClear||0)+1;const lines=[];
  if(first){D.runGold+=1300;lines.push('첫 완주 보상: 골드 +1300');S.titles=S.titles||[];if(!S.titles.includes('이야기의 끝을 본 자')){S.titles.push('이야기의 끝을 본 자');addFame(45);lines.push('칭호 「이야기의 끝을 본 자」 · 명성 +45')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');
@@ -5150,7 +5150,7 @@ const BZONE=f=>D&&D.raid?'raid':D&&DT()?DT().bz:D&&D.mart?'mart':D&&D.novice?'no
 const BINFO={forest:{t:'푸른 숲의 주인',c:'#7dea8a',min:['bunA'],pats:['slam','charge','thorn']},
  cave:{t:'이끼 동굴의 문지기',c:'#9ab0c8',min:['skel','skel'],pats:['slam','rock','guard']},
  abyss:{t:'끝없는 어둠의 파수꾼',c:'#c8a8ff',min:['dmage','skel'],pats:['slam','curse','rock']},
- castle:{t:'궁성의 발레 듀오',c:'#ffb0e0',min:['sheart','sspade'],pats:['slam','charge','curse','charge']},  fox:{t:'여우 신사의 주인',c:'#ffb8e8',min:['grim','fairy'],pats:['slam','charge','curse','charge']},  ice:{t:'얼음 궁전의 마녀',c:'#b8d0ff',min:['icrys','iwisp'],pats:['slam','charge','curse','charge']},  book:{t:'동화 속 왕좌의 주인',c:'#ffe9a8',min:['soldier','fairy'],pats:['slam','charge','curse','slam']},  cafe:{t:'디저트카페의 파티시에',c:'#ffb0d8',min:['cupcake','macaron'],pats:['slam','charge','rock','slam']},  mart:{t:'마트 서핑 챔피언',c:'#ff9ad0',min:['mcart','mbag'],pats:['headbutt','charge','wave','headbutt']},
+ castle:{t:'궁성의 발레 듀오',c:'#ffb0e0',min:['sheart','sspade'],pats:['slam','charge','curse','charge']},  fox:{t:'여우신의 숲의 주인',c:'#ffb8e8',min:['grim','fairy'],pats:['slam','charge','curse','charge']},  ice:{t:'얼음 궁전의 마녀',c:'#b8d0ff',min:['icrys','iwisp'],pats:['slam','charge','curse','charge']},  book:{t:'동화 속 왕좌의 주인',c:'#ffe9a8',min:['soldier','fairy'],pats:['slam','charge','curse','slam']},  cafe:{t:'디저트카페의 파티시에',c:'#ffb0d8',min:['cupcake','macaron'],pats:['slam','charge','rock','slam']},  mart:{t:'마트 서핑 챔피언',c:'#ff9ad0',min:['mcart','mbag'],pats:['headbutt','charge','wave','headbutt']},
  novice:{t:'견습 숲길의 골목대장',c:'#8ae88a',min:['slime','slime'],pats:['slam','thorn']},
  raid:{t:'주간 레이드 · 심연의 왕좌',c:'#d08aff',min:[],pats:['slam','curse','rock','charge']}};
 const BTITLE={mart:'마트의 지배자',novice:'견습 모험가',raid:'심연을 넘어선 자',forest:'숲의 정복자',cave:'동굴의 정복자',abyss:'심연을 걷는 자'};
@@ -8652,7 +8652,7 @@ setInterval(sq11Poll,300);
    - 여우신의 숲은 이 퀘스트로 영구 해금. 해금 전부터 여우 신사를 완주했던 저장은 S.foxLegacy=1로 계속 들어갈 수 있음
    - 여우신의 스태프는 ★4 지팡이(능력치는 일반 ★4 지팡이와 같음, 임시). 보관함이 가득 차도 넣는다 */
 const sq10=()=>sqQ('SQ_010'),F10='assets/sq/fox10/';
-SQIDS.push('SQ_010');
+SQIDS.push('SQ_010');if(typeof DTH!=='undefined'&&DTH.fox)DTH.fox.n='여우신의 숲';if(typeof EN!=='undefined'&&EN.kboss)EN.kboss.n='여우신';
 const SQ10S=['AVAILABLE','STARTED','FOX_RUMOR','FOREST_UNLOCKED','FOREST_ENTERED','MID_BOSS_DIALOGUE','MID_BOSS_DEFEATED','FOX_ENCOUNTER','FOX_DEFEATED','HUMAN_TRANSFORMATION','CURSE_HISTORY','NORMALIZATION_REVEALED','FOX_ADVICE','STAFF_ACQUIRED','FORCED_RETURN','DUNGEON_CLEARED','COMPLETED'];
 const s10at=(Q,s)=>!!Q&&SQ10S.indexOf(Q.st)>=SQ10S.indexOf(s);
 const sq10St=st=>sqSet('SQ_010',{st});
@@ -8677,7 +8677,7 @@ function sq10Phone(on){let d=$('#sq10ph');if(!on){if(d){d.classList.remove('on')
  d=cutOv('sq10ph');d.innerHTML=`<div class="ph"><div class="mp"><i class="a">🏪</i><i class="b">📍</i></div><div class="tx"><b>여우신의 숲</b>🚇 지하철 약 30분</div></div>`;void d.offsetWidth;d.classList.add('on');try{SFX.play('pop')}catch(e){}return wait(500)}
 
 /* ---------- SCENE 01~02 : 편의점 소문 → 던전 해금 ---------- */
-async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(400);
+async function sq10a(){const Q=sq10();if(!Q||s10at(Q,'FOREST_UNLOCKED'))return;e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);sqSet('SQ_010',{st:'STARTED',pend:0});await wait(300);try{await cutWalk('me',.44,.62,{spd:.16})}catch(e){}cutFace('me',3);await wait(300);
  await epSay(SCLK('혹시 그 얘기 들어보셨어요?'),M4('무슨 얘기요?'),SCLK('숲속에 여우신이 살고 있대요.'),M4('여우신이요?'),SCLK('네. 아주 오래전부터 그 숲에 살고 있었다는데, 얼마나 오래 살았는지는 아무도 모른대요.'));
  sq10St('FOX_RUMOR');await wait(500);await epSay(I4('여우신이라면 상당히 오랜 세월을 살아왔겠지.'));
  try{SFX.play('harp')}catch(e){}await cutCG('assets/ep3/cg_mshop.jpg?v=1',{cls:'fb',ms:600});await epSay(Object.assign(E3MS('진실이 궁금하다면 나보다 더 오래된 존재들을 찾아가 보거라.'),{n:'마법상점 주인 (회상)'}));await cutCGHide(500);
@@ -8713,6 +8713,8 @@ async function sq10Mid(W){W._sq10m=0;const ok=()=>D===W;e4Cine(1);try{SFX.play('
  await epSay(I4('이상한 여자라….'),I4('대체 여기서 무슨 일이 있었던 거지?'));e4Cine(0);
  sqObjOf('SQ_010','여우신의 숲 가장 깊은 곳(9층)에서 여우신 만나기',null);if(!ok())return;W.dlgLock=false;toast('중간 보스 격파! 다음 층으로 이동해요');try{SFX.play('portal')}catch(e){}ACT.path('normal')}
 
+/* 장면 전에는 무녀·여우신이 먼저 알아채지 않게 (장면이 끝나면 aware=true) */
+{const _e=eAI;eAI=function(u){try{const Q=sq10(),T=D&&D.th==='fox'&&D.sq10&&DT();if(T&&Q&&!u.aware&&((D.floor===T.mid&&u.type===T.midBoss&&!Q.miko)||(D.floor===T.F&&u.type===T.boss&&!Q.met)))return}catch(e){}return _e.apply(this,arguments)}}
 /* ---------- SCENE 04~05 : 9층 여우신 ---------- */
 async function sq10Meet(W,b){const ok=()=>D===W;W.dlgLock=true;sqSet('SQ_010',{st:'FOX_ENCOUNTER',met:1});e4Cine(1);sqBgm('');await wait(600);
  try{SFX.play('harp')}catch(e){}await cutCG('assets/fox/kboss_full.jpg?v=1',{cls:'sq10eye',ms:900});await wait(1600);sqBgm('cave');
@@ -8785,7 +8787,7 @@ async function sq10Home(args){if(!CUT.on)e4Cut();{const d=cutOv('cutfade');d.sty
  const f=$('#cutfade');if(f)f.remove();cutEnd();
  if(args){clearRw(...args);await wait(300);for(let i=0;i<600&&modalOpen();i++)await wait(200)}
  const Q=sq10();Q.st='DUNGEON_CLEARED';Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});await sqCommit(sv=>sv.sq&&sv.sq.SQ_010&&sv.sq.SQ_010.done);try{epHudUpd()}catch(e){}
- await sqDone('10','여우신의 숲',`<span>완료 보상</span><p>🗺️ 여우신의 숲 영구 해금</p><p>✔ 최초 완주</p><p>📜 리선족의 역사 공개</p><p><img src="${F10}staff_ic.png?v=1" alt="">★4 여우신의 스태프</p>`)}
+ await sqDone('10','여우신의 숲',`<span>완료 보상</span><p>🗺️ 여우신의 숲 영구 해금</p><p>✔ 최초 완주</p><p>📜 리선족의 역사 공개</p><p><img src="${F10}staff_ic.png?v=1" alt="">여우신의 스태프</p>`)}
 
 /* 던전 안에서 여우신을 이긴 직후 */
 async function sq10Fox(W){W._sq10p=0;const Q=sq10();if(!s10at(Q,'FOX_DEFEATED'))sq10St('FOX_DEFEATED');
@@ -8818,8 +8820,8 @@ function sq10Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')r
   if(D._sq10p&&!modalOpen())return sqRun(()=>sq10Fox(D));
   if(D._sq10m&&!modalOpen()&&!$('#dlg'))return sqRun(()=>sq10Mid(D));
   if(D.busy||D.tq||D.dlgLock||$('#dlg')||modalOpen())return;const T=DT();if(!T||!D.lead)return;
-  if(D.floor===T.mid&&!Q.miko){const b=D.units.find(u=>u.type===T.midBoss&&u.hp>0);if(b&&cheb(D.lead,b)<=6)return sqRun(()=>sq10Miko(D,b))}
-  if(D.floor===T.F&&!Q.met){const b=D.units.find(u=>u.type===T.boss&&u.hp>0);if(b)return sqRun(()=>sq10Meet(D,b))}
+  if(D.floor===T.mid&&!Q.miko){const b=D.units.find(u=>u.type===T.midBoss&&u.hp>0);if(b&&cheb(D.lead,b)<=4)return sqRun(()=>sq10Miko(D,b))}
+  if(D.floor===T.F&&!Q.met){const b=D.units.find(u=>u.type===T.boss&&u.hp>0);if(b&&cheb(D.lead,b)<=5)return sqRun(()=>sq10Meet(D,b))}
   return}
  if(!sqFree())return;const vil=sqVil();
  if(Q.pend&&!s10at(Q,'FOREST_UNLOCKED')&&pan==='cvs'&&vil)return sqRun(sq10a);
