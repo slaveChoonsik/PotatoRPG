@@ -6,7 +6,7 @@ const fl=id=>(S.fac&&S.fac[id])||0;
 /* 건물 기본 모양 · 위치 (core: 철거 불가) */
 const BDEF={
  inn:{n:'숙소(여관)',core:1,...BLD.find(b=>b.id==='inn')},tavern:{n:'주점',core:1,...BLD.find(b=>b.id==='tavern')},forge:{n:'대장간',core:1,...BLD.find(b=>b.id==='forge')},
- clinic:{n:'의료실',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
+ clinic:{n:'편의점 24',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
  alchemy:{n:'연금술사의 집',core:1,...BLD.find(b=>b.id==='alchemy')},
  train:{n:'훈련장',id:'train',x:23,y:4,w:3,d:3,H:10,rh:7,wall:'#a8885a',wallD:'#7e6440',roof:'#8a3a2a',roofD:'#5e2618',mat:'wood',need:2},
  shop:{n:'상점',id:'shop',x:2,y:13,w:3,d:3,H:16,rh:10,wall:'#f0e0c0',wallD:'#c8b490',roof:'#2a8a6a',roofD:'#1c5e48',mat:'frame',need:1},
@@ -16,7 +16,7 @@ const FAC={
  inn:{d:'밤 회복 · 농장 수확 시간 단축',eff:l=>`밤 회복 +${(l-1)*5}% · 수확 시간 -${(l-1)*6}%`},
  tavern:{d:'용병 스카우트',eff:l=>`희귀 확률 +${(l-1)*4}% · 영웅 확률 +${(l-1)*2}% · 스카우트 레벨 +${l-1}${l>=3?' · 후보 다시 찾기':''}`},
  forge:{d:'장비 제작',eff:l=>`제작 부위 ${[0,3,5,7,7,7][l]}종${l>=2?' · 상위 등급 확률 +'+(l-1)+'%':''}${l>=4?' · 전설 등급 제작 가능':''}`},
- clinic:{d:'부상 치료',eff:l=>`치료비 -${(l-1)*10}%${l>=3?' · 치료하면 피로도 해소':''}${l>=5?' · 회복 중 패널티 없음':''}`},
+ clinic:{d:'물약 · 생활용품',eff:l=>'물약 · 생활용품 판매'},
  alchemy:{d:'약초 가공 · 물약 제작',eff:l=>`제작 대기열 ${l}칸 · 건조대 ${Math.ceil(l/2)+1}칸${l>=3?' · 제작 시간 1단계 단축':''}`},
  guild:{d:'길드 홀 · 시설 상한 · 부지',eff:l=>`다른 시설 최대 Lv.${Math.min(5,l+1)} · 부지 ${l}단계 · 경험치 +${(l-1)*3}%${l>=3?' · 특별 의뢰':''}`},
  farm:{d:'작물 재배',eff:l=>`작물 ${l>=2?'감자·고구마·밀·당근·약초':'감자·고구마·밀·당근'} · 수확량 +${(l-1)*10}%`},
@@ -114,7 +114,7 @@ const QOf=q=>QT.find(x=>x.t===q.t);
 const CHAIN=[{n:'숲에서 붉은 약초 4개 모으기',ok:()=>S.herbs.r>=4,pay:()=>S.herbs.r-=4,d:'숲 던전에서 약초를 모아 오세요. 납품하면 다음 단계로 넘어가요.'},
  {n:'회복 물약 2개 만들어 납품하기',ok:()=>S.pots.heal>=2,pay:()=>S.pots.heal-=2,d:'연금술사의 집에서 회복 물약을 달여 오세요.'},
  {n:'지하 4층 이상에서 부상당한 탐험가 찾기',ok:()=>S.chainFound,pay:()=>{},d:'지하 4층 이상 어딘가에 쓰러진 탐험가가 있다는 소문이에요. 그 칸으로 가 보세요.'},
- {n:'탐험가를 마을로 데려와 치료하기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'의료실 치료비를 대신 내 주세요.'},
+ {n:'탐험가를 마을로 데려와 돌보기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'탐험가가 쉬어 갈 숙소비와 약값을 대신 내 주세요.'},
  {n:'감사의 선물 받기',ok:()=>true,pay:()=>{},d:'회복한 탐험가가 귀한 장비를 건네줘요.'}];
 /* 일일 이벤트 (데이터 기반) */
 const EVT=[
@@ -139,7 +139,7 @@ Object.assign(P,{
   modal(`<div class="mhead"><h2>본거지 건설 <small class="dim">${st}단계 · ${STAGE[st]}</small></h2><button data-act="close">닫기</button></div>
   <div class="row">${Object.keys(RES).filter(k=>!['wheat','carrot','dried'].includes(k)).map(k=>`<span class="tag" title="${RESD[k]}">${RES[k]} ${S.res[k]||0}</span>`).join('')}<span class="tag">골드 ${S.gold}</span></div>
   <p class="dim">길드 본부 레벨이 곧 본거지 단계예요. 단계가 오르면 부지가 넓어지고, 다른 시설을 더 높이 올릴 수 있고, 새 시설을 지을 수 있어요. 시설 레벨이 오르면 건물이 커지고 2층·깃발·금빛 장식이 생겨요.</p>
-  <h2>시설</h2><div class="cards">${['guild','forge','clinic','alchemy','farm'].map(rowB).join('')}</div><h2>새 시설</h2><div class="cards">${['train','shop','kitchen','store'].map(rowB).join('')}</div>`,'wide')},
+  <h2>시설</h2><div class="cards">${['guild','forge','alchemy','farm'].map(rowB).join('')}</div><h2>새 시설</h2><div class="cards">${['train','shop','kitchen','store'].map(rowB).join('')}</div>`,'wide')},
  shop(){const sh=shopStock(),dc=1-.05*(Math.max(1,fl('shop'))-1),pr=o=>Math.round(o.p*dc);
   modal(`<div class="mhead"><h2>상점 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><p class="dim">재고는 3일마다 바뀌어요 (다음 갱신: ${sh.until}일차). 상점 레벨이 오르면 진열이 늘고 값이 싸져요. 파는 건 가방에서 할 수 있어요.</p>
   <div class="cards">${sh.items.map((o,i)=>`<div class="mc"><b>${esc(o.n)}</b>${o.it?`<small>${itStat(o.it)}</small>`:''}<small>남은 수량 ${o.left}</small><button class="pri" data-act="shopbuy" data-v="${i}" ${o.left<1||S.gold<pr(o)||(o.it&&S.items.length>=storeCap())?'disabled':''}>${pr(o)}골드</button></div>`).join('')}</div>`)},

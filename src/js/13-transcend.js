@@ -38,7 +38,7 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  tp:v=>{const id=+v,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length>=4)return toast('출전은 최대 4명이에요');else S.party.push(id);save();P.inn();render()},
  adv:v=>advModal(byId(+v)),
  doadv:v=>{const [id,j]=v.split('|'),m=byId(+id);if(!m||!canAdv(m)||JOBS[j].from!==m.job)return;const r=advReq(m);S.gold-=r.gold;S.marks-=r.mark;m.job=j;m.hp=stats(m).hp;save();render();P.mdet(m.id);if(JOBS[j].aw)awakenModal(m,j);else toast(`${m.name}이(가) ${JOBS[j].n}(으)로 전직했어요!`)},
- rest:()=>{if(S.gold<20)return toast('야식값 20골드가 부족해요');const sl=$('#slpov');if(sl)sl.remove();S.gold-=20;S.roster.forEach(m=>{m.fat=0;m.inj=0;m.rest=0;const mx=stats(m).hp;m.hp=m.hp<=0?Math.round(mx*.3):mx});endDay('rest');render();nightModal('rest',0)},
+ rest:()=>{const sc=snackCost();if(S.gold<sc)return toast(`야식값 ${sc}골드가 부족해요`);const sl=$('#slpov');if(sl)sl.remove();S.gold-=sc;S.roster.forEach(m=>{m.fat=0;m.inj=0;m.rest=0;const mx=stats(m).hp;m.hp=m.hp<=0?Math.round(mx*.3):mx});endDay('rest');render();nightModal('rest',0)},
  dpot:v=>pPot(v),
  brew:v=>{const o=POT[v];if(!o||!canPay(o))return;pay(o);S.pots[v]=(S.pots[v]||0)+1;save();render();P.alchemy();toast(`${o.n}을(를) 만들었어요!`)},
  elix:v=>{const m=byId(+v);if(!m||!canPay(ELIX)||(m.elix||0)>=5)return;pay(ELIX);const old=stats(m).hp;m.elix=(m.elix||0)+1;m.hp=Math.min(stats(m).hp,m.hp+(stats(m).hp-old));save();render();P.alchemy();toast(`${m.name}이(가) 단련의 비약을 마셨어요! (${m.elix}/5)`)},
@@ -73,7 +73,6 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  mv:()=>{},
  ret:()=>{if(D&&!B){dSync();retreat()}},
  t2out:()=>t2Leave(),tomine:()=>{closeModal();t2Enter('mine');toast('🚇 덜컹덜컹… 탄광역에 도착했어요')},dat:()=>pAttack(),dwait:()=>pWait(),dtab:()=>pSwitch(),dsk:v=>pSkill(+v),
- eat:v=>{SFX.play('eat');if(D&&D.lead)return pEat(v);if(!D||B||S.food[v]<=0)return;S.food[v]--;const pc=v==='p'?.2:.35;partyM().forEach(m=>{if(m.hp>0){const mx=stats(m).hp;m.hp=Math.min(mx,m.hp+Math.round(mx*pc))}});hud();rTop();toast(v==='p'?'감자를 나눠 먹었어요':'고구마를 나눠 먹었어요')},
  cmd:v=>{const u=B&&B.waiting;if(!u)return;if(v==='def'){u.defending=true;log(`${u.name} 방어 태세`);return endAct()}
   if(v==='atk'||SK[v].tg==='e'){if(v!=='atk'&&u.cd[v]>0)return;B.sel=v;return rBattle()}
   if(u.cd[v]>0)return;useSkill(u,v,null)},
@@ -82,7 +81,10 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  fast:()=>{SET.fast=!SET.fast;rBattle()},
  bdone:()=>{const cb=B.cb,w=B.res.win;B=null;rBattle();rTop();cb(w)},
  reset:()=>modal(`<div class="mhead"><h2>처음부터 시작할까요?</h2><button data-act="close">닫기</button></div><p>모든 용병과 진행 상황이 사라져요.</p><button class="pri" data-act="reset2">네, 새로 시작</button>`),
- reset2:()=>{newGame();S=migrate(S);syncBLD();D=null;B=null;F&&clearInterval(F.iv);F=null;SCREEN='village';save();closeModal();rBattle();render()}};
+ reset2:()=>{newGame();S=migrate(S);syncBLD();D=null;B=null;F&&clearInterval(F.iv);F=null;SCREEN='village';save();closeModal();
+  /* 새로 시작하면 EP.0이 바로 시작되게: 지난 판의 튜토리얼 상태를 비우고(EP0.gen으로 이전 튜토리얼 흐름은 멈춤) 장면·화살표·워치 말풍선도 정리 */
+  EP0.gen=(EP0.gen||0)+1;EP0.run=0;EP0.tut=0;EP0.ev={};CUT.arrow=null;try{cutEnd();epClear()}catch(e){}document.body.classList.remove('tut-joy');['cutdlg','cutwatch','cutsys','cutstart','cutcg','cutfade'].forEach(i=>{const d=$('#'+i);d&&d.remove()});
+  rBattle();render()}};
 /* ===== 확장 ② 시간대 · 길드 명성/기록/업적 · 저장 · 용병단 · 가방 ===== */
 const PHN={morning:'아침',forenoon:'오전',afternoon:'오후',evening:'저녁',night:'밤'};
 const isDusk=()=>['afternoon','evening','night'].includes(S.phase);
@@ -125,9 +127,12 @@ function migrate(s){
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.trim())));
 /* 하루 진행 */
 function afterRun(alive){const gb=guestLeave();partyM().filter(m=>m.id!==gb).forEach(m=>{m.ran=1;if(!(m.ps==='cheer'&&Math.random()<.5))m.fat=(m.fat||0)+1;if(alive&&m.hp>0&&m.hp<stats(m).hp*.35)m.inj=Math.max(m.inj||0,1)})}
+/* 그냥 잠들기 회복 배율: 기본 25% × (1 + 숙소 보너스 + 하루 마치기 +10%) → 숙소 Lv.1이면 27.5% */
+const snackCost=()=>S.roster.some(m=>hasQ(m,'thrifty'))?10:20; /* 절약가가 길드에 있으면 야식값 반값 */
+const sleepB=()=>1+.05*(fl('inn')-1)+.1,sleepPct=()=>Math.round(25*sleepB()*10)/10;
 function endDay(mode){
  const log=[];const fed=true; /* 밤마다 감자·고구마를 자동으로 먹던 것은 삭제(사용자 요청). 그때 받던 회복 +10%는 그대로 */
- const innB=1+.05*(fl('inn')-1)+(fed?.1:0);let rec=0;
+ const innB=fed?sleepB():sleepB()-.1;let rec=0;
  S.roster.forEach(m=>{const mx=stats(m).hp;
   if(m.hp>0&&m.hp<mx&&mode!=='rest'){const k=.25*innB*(m.ps==='kind'?1.1:1)*(m.ps==='lazy'?1.2:1);m.hp=Math.min(mx,m.hp+Math.round(mx*k));rec++}
   if(mode==='rest'){m.fat=0;m.inj=0}else{if(!m.ran)m.fat=Math.max(0,(m.fat||0)-1-(fl('inn')>=4?1:0));if(m.inj>0)m.inj--}
@@ -137,7 +142,7 @@ function endDay(mode){
  S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.evt=null;S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
 function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
- <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
+ <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 ${sleepPct()}% 회복했어요${fl('inn')>1?` (숙소 Lv.${fl('inn')} 보너스 포함)`:''}. 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
  <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`세금 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
@@ -169,7 +174,7 @@ Object.assign(P,{
   <h2>업적 ${S.ach.length}/${ACH.length}</h2><div class="cards">${ACH.map(a=>{const ok=S.ach.includes(a.id);return`<div class="mc ${ok?'on':''}"><b>${ok?'✓ ':''}${a.n}</b><small>${a.d}</small><small class="dim">보상: 명성 ${a.fame}${a.gold?` · ${a.gold}골드`:''}</small></div>`}).join('')}</div>`,'wide')},
  record(){let bak=null,man=null;try{bak=JSON.parse(localStorage.getItem(KEY+'_bak'))}catch(e){}try{man=JSON.parse(localStorage.getItem(KEY+'_manual'))}catch(e){}
   modal(`<div class="mhead"><h2>저장 · 설정</h2><button data-act="close">닫기</button></div>
-  <p class="dim">행동할 때마다 이 기기와 클라우드(계정)에 자동 저장돼요. 다른 기기에서 같은 계정으로 로그인하면 이어서 할 수 있어요.</p>
+  <p class="dim">${window.__TEST?'행동할 때마다 이 기기에만 자동 저장돼요. 테스트 서버는 클라우드 저장이 꺼져 있어 본 서버 세이브와 섞이지 않아요.':'행동할 때마다 이 기기와 클라우드(계정)에 자동 저장돼요. 다른 기기에서 같은 계정으로 로그인하면 이어서 할 수 있어요.'}</p>
   <div class="mc"><b>배경음악 · ${S.opt.bgm===false?'꺼짐':'켜짐'}</b><small>장면마다 다른 곡이 흘러요 (마을·농장·숲·동굴·보스전). N 키로도 켜고 꺼요.</small><label class="vol">음량 <input type="range" min="0" max="100" data-vol="bgmv" value="${Math.round((S.opt.bgmv??1)*100)}"></label><button data-act="bgm">${S.opt.bgm===false?'배경음악 켜기':'배경음악 끄기'}</button></div><div class="mc"><b>효과음 · ${S.opt.mute?'꺼짐':'켜짐'}</b><small>M 키로도 켜고 끌 수 있어요.</small><label class="vol">음량 <input type="range" min="0" max="100" data-vol="sfxv" value="${Math.round((S.opt.sfxv??1)*100)}"></label><button data-act="mute">${S.opt.mute?'효과음 켜기':'효과음 끄기'}</button></div>
   <button data-act="reset">처음부터 다시 시작</button>`)},
  bag(tab){BAGT=tab||BAGT;const T=[['wpn','무기'],['arm','방어구'],['acc','장신구'],['use','소비'],['mat','제작 재료'],['farm','농장 자원'],['relic','던전 유물'],['quest','퀘스트']];
@@ -181,7 +186,7 @@ Object.assign(P,{
   if(BAGT==='mat')body=Object.keys(S.mats).filter(k=>S.mats[k]>0).sort().map(k=>{const l=+k.split(':')[1],p=l*4;return card({i:k.split(':')[0],n:matName(k),q:S.mats[k],d:'몬스터 부산물. 레벨이 높을수록 좋은 장비가 나와요.',use:'대장간 장비 제작',src:'던전 몬스터',price:p,btn:`<button data-act="sellm" data-v="${k}">1개 판매 · ${p}골드</button>`})}).join('')
    +Object.keys(HERB).map(k=>card({i:'h_'+k,n:HERB[k],q:S.herbs[k]||0,d:'던전에서 주운 약초',use:'연금술사의 집에서 물약·비약',src:'던전 몬스터·보물상자'})).join('')
    +card({i:'ironore',n:'철광석',q:S.ore,d:'단단한 철광석',use:'대장간 길드 강화',src:'던전',price:15,btn:S.ore>0?`<button data-act="sello">1개 판매 · 15골드</button>`:''})+Object.keys(RES).filter(k=>!['wheat','carrot'].includes(k)).map(k=>card({i:k,n:RES[k],q:S.res[k]||0,d:RESD[k].split('. ')[1]||'',use:RESD[k].split('. ')[1]||'',src:RESD[k].split('. ')[0]})).join('');
-  if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'던전에서 파티 체력 20% 회복 · 주점 스카우트 비용',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'던전에서 파티 체력 35% 회복',src:'농장 수확'});
+  if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'요리 · 연금술사 소환 · 의뢰 납품',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'요리 · 의뢰 납품',src:'농장 수확'});
   if(BAGT==='relic')body=card({i:'key',n:'보물상자 열쇠',q:S.keys||0,d:'던전 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'던전 보물상자 열기',src:'몬스터(드물게)·정예(30%)·수호자(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'2차 전직 조건',src:'수호자 처치'});
   if(BAGT==='quest'){const L=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);body=L.map(q=>card({n:'의뢰서 · '+QOf(q).n(q),q:1,d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}`,use:q.done?'완료!':'게시판에서 보고',src:'의뢰 게시판'})).join('')+(S.chain&&S.chain<CHAIN.length?card({n:'탐험가의 부탁',q:1,d:CHAIN[S.chain].n,use:'게시판의 연속 의뢰',src:'의뢰 게시판'}):'')||'<p class="dim">받은 의뢰가 없어요. 광장 의뢰 게시판에서 수주하세요.</p>'}
   modal(`<div class="mhead"><h2>가방 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><div class="row">${T.map(([k,n])=>`<button data-act="bagt" data-v="${k}" ${BAGT===k?'class="pri"':''}>${n}</button>`).join('')}</div><div class="cards">${body||'<p class="dim">비어 있어요.</p>'}</div>`,'wide')}

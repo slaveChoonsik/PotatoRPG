@@ -743,6 +743,9 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #rwtip{position:fixed;z-index:99990;max-width:280px;background:#2a1d14f2;border:2px solid #d9b26a;border-radius:10px;padding:8px 12px;color:#fff3dc;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 6px 16px #0008}#rwtip b{display:block;color:#ffd77a;margin-bottom:2px}
 .petc .petbf{display:block;font-style:normal;font-size:11px;color:#ffd77a;font-weight:700}
 #hrage{position:fixed;inset:0;z-index:99500;pointer-events:none;opacity:0;transition:opacity .3s}#hrage.on{opacity:1}#hrage .hb{position:absolute;left:0;right:0;top:30%;height:40%;background:linear-gradient(90deg,#2a0a40e0,#7a2aa8e0 50%,#2a0a40e0);transform:skewY(-4deg);box-shadow:0 0 40px #c060ff}#hrage img{position:absolute;left:50%;top:50%;height:34vh;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);transform:translate(-62%,-50%) scale(.7);transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}#hrage.on img{transform:translate(-62%,-50%) scale(1)}#hrage b{position:absolute;left:56%;top:50%;transform:translateY(-50%) skewX(-10deg);font:900 min(7vw,64px) sans-serif;color:#fff;text-shadow:0 0 12px #ff60e0,0 4px 0 #4a0a6a}
+/* QA #4: 창이 열려 있을 때는 춘식이워치·목표 말풍선을 숨겨 창을 가리지 않게 */
+body:has(#modal:not([hidden])) .ep0w,body:has(.uiov) .ep0w{visibility:hidden}
+body:has(#dlg) .ep0w .ep0o{visibility:hidden}
 /* 전투력 랭킹 */
 /* 마을 오른쪽 위 단추 3개(친구·랭킹·설정)는 같은 틀·같은 크기. 그림은 tools/topbtn.py */
 .rankb{position:absolute;right:62px;top:8px;width:50px;height:50px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;line-height:0;zoom:var(--tz,1);cursor:pointer}
@@ -1350,7 +1353,7 @@ const skillsOf=m=>chain(m.job).map(j=>JOBS[j].sk);
 /* ---------- 기벽: 용병마다 하나둘씩 타고나는 성격 (좋은 것·나쁜 것·양면) ---------- */
 const QK={
  tough:{n:'강철 피부',g:1,d:'방어 +15%'},swift:{n:'날랜 발',g:1,d:'속도 +15%'},brute:{n:'괴력',g:1,d:'공격 +12%'},lucky:{n:'행운아',g:1,d:'치명타 +6%'},
- glutton:{n:'대식가',g:1,d:'감자·고구마 회복량 2배'},stubborn:{n:'불굴',g:1,d:'최대 체력 +8%'},forager:{n:'채집가',g:1,d:'출전하면 약초가 더 자주 나와요'},
+ glutton:{n:'대식가',g:1,d:'식당 요리 효과 1.5배 (자신만)'},stubborn:{n:'불굴',g:1,d:'최대 체력 +8%'},forager:{n:'채집가',g:1,d:'출전하면 약초가 더 자주 나와요'},
  glass:{n:'유리 몸',g:0,d:'최대 체력 -12%'},coward:{n:'겁쟁이',g:0,d:'체력 30% 이하면 공격 -30%'},clumsy:{n:'덜렁이',g:0,d:'공격 -5% · 치명타 -4%'},
  jinx:{n:'불운아',g:0,d:'치명타 -5%'},sloth:{n:'굼벵이',g:0,d:'속도 -15%'},hothead:{n:'다혈질',g:2,d:'공격 +15% · 방어 -15%'}};
 const UQQK={allr:['lucky','swift'],teddy:['tough','stubborn'],pack:['tough','forager'],crus:['brute','tough'],sprout:['tough','lucky'],moon:['tough','swift'],crim:['tough','brute'],labd:['tough','focus'],aqua:['tough','lucky'],cheer:['lucky','focus'],lazy:['tough','lucky'],agent:['lucky','focus'],shushu:['lucky','swift'],beach:['swift','glutton'],dancer:['swift','lucky'],spear:['swift','brute'],miko:['lucky','tough'],knight3:['brute','swift'],gumiho:['lucky','swift'],butler:[],bear:[],fairy:[],assn:[],bluff:[],seokju:[],angel:['lucky','tough'],jeogyeok:['lucky','swift'],doctor:['lucky','tough'],nerio:['tough','lucky'],rina:['swift','lucky'],kail:['brute','tough'],mudi:['stubborn','lucky'],doya:['brute','hothead'],rafa:['lucky','glutton'],tete:['swift','lucky'],ember:['brute','hothead'],sylvi:['forager','lucky'],baldo:['tough','stubborn'],tissue:['lucky','brute'],noel:['tough','stubborn'],cutie:['glutton','lucky'],gungsung:['swift','hothead'],doyun:['swift','lucky'],yong:['brute','hothead'],bitdol:['swift','clumsy'],polly:['lucky','clumsy'],rose:['lucky','hothead'],grok:['brute','glutton'],pirate:['brute','hothead'],chunsam:['tough','stubborn'],chunbae:['swift','lucky'],minsik:['swift','brute'],banjjak:['lucky','glutton'],chunsik:['swift','brute'],ber:['brute','stubborn'],kafne:['lucky','tough'],chain:['brute','stubborn'],kokyo:['tough','stubborn'],neko:['tough','lucky'],talis:['swift','lucky'],bride:['brute','hothead']};
@@ -1376,7 +1379,7 @@ Object.assign(QK,{
  porter:{n:'짐꾼',g:1,d:'출전하면 모든 채집 이벤트(약초·벌목·광맥)에서 자원 +1'},
  lockpick:{n:'자물쇠따기',g:1,sp:1,d:'열쇠 없이 보물상자 자물쇠를 딸 수 있어요 (등급이 높을수록 잘 따요: 일반 35% · 희귀 50% · 영웅 65% · 전설 80%)'},
  explorer:{n:'탐험가',g:1,d:'출전하면 보물상자 골드 +30%'},
- thrifty:{n:'절약가',g:1,d:'자기 치료비 -40%'},
+ thrifty:{n:'절약가',g:1,d:'길드에 있으면 야식값 반값'},
  smith:{n:'대장장이 기질',g:1,d:'길드에 있으면 대장간 제작비 -20%'},
  veteran:{n:'노련한 전사',g:1,d:'전투 경험치 +15%'},
  focus:{n:'집중력',g:1,d:'치명타 +4%'}});
@@ -1385,7 +1388,7 @@ const PERS={brave:{n:'용감함',d:'공격 +3%'},calm:{n:'침착함',d:'방어 +
 const GTYPE={bal:{n:'균형형',d:'고르게 성장',g:[1,1,1,1]},hp:{n:'체력형',d:'체력이 잘 오름',g:[1.25,.95,1,.95]},atk:{n:'공격형',d:'공격이 잘 오름',g:[.95,1.2,.95,1]},
  def:{n:'수비형',d:'방어가 잘 오름',g:[1.1,.95,1.2,.9]},spd:{n:'속도형',d:'속도가 잘 오름',g:[.95,1.05,.9,1.25]}};
 const rollPers=()=>pick(Object.keys(PERS)),rollGT=()=>pick(['bal','bal','hp','atk','def','spd']);
-const COND={ok:{n:'정상',c:'#7ad67a',d:'문제없어요'},tired:{n:'피로',c:'#e8c25a',d:'공격·속도 -8% · 하루 쉬면 풀려요'},hurt:{n:'경미한 부상',c:'#ff9a5a',d:'공격·방어·속도 -10% · 하루 지나거나 치료하면 나아요'},
+const COND={ok:{n:'정상',c:'#7ad67a',d:'문제없어요'},tired:{n:'피로',c:'#e8c25a',d:'공격·속도 -8% · 하루 쉬면 풀려요'},hurt:{n:'경미한 부상',c:'#ff9a5a',d:'공격·방어·속도 -10% · 하루 지나면 나아요'},
  severe:{n:'중상',c:'#ff5a5a',d:'출정 불가 · 하루 마치기에서 야식 먹고 자면 나아요'},rest:{n:'회복 중',c:'#7ab8ff',d:'치료 직후라 오늘은 공격·방어 -10%'}};
 function condOf(m){if(m.hp<=0)return'severe';if(m.rest)return'rest';if((m.inj||0)>0)return'hurt';if((m.fat||0)>=2)return'tired';return'ok'}
 const condHtml=m=>{const k=condOf(m),c=COND[k];return`<span class="cnd" data-tip="컨디션 ${c.n} — ${c.d}" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`};
@@ -1412,7 +1415,7 @@ function stats(m){if(m.gst)return{...m.gst}; /* 빌린 용병: 빌린 순간의 
  if(hasQ(m,'focus'))crit+=.04;
  if(m.tb){hp*=1+(m.tb.hp||0)/100;atk*=1+(m.tb.atk||0)/100;def*=1+(m.tb.def||0)/100}
  {const pb=S&&S.petOn&&typeof PETB!=='undefined'&&PETB[S.petOn];if(pb&&S.party&&S.party.includes(m.id)){const [k,v]=pb;if(k==='all'){hp*=1+v;atk*=1+v;def*=1+v;spd*=1+v}else if(k==='crit')crit+=v;else if(k==='hp')hp*=1+v;else if(k==='atk')atk*=1+v;else if(k==='def')def*=1+v;else if(k==='spd')spd*=1+v}}
- {const bf=typeof BUFF==='function'&&S&&BUFF();if(bf){hp*=1+(bf.b.hp||0);atk*=1+(bf.b.atk||0);def*=1+(bf.b.def||0);spd*=1+(bf.b.spd||0)}}
+ {const bf=typeof BUFF==='function'&&S&&BUFF();if(bf){const gm=m.qk&&hasQ(m,'glutton')?1.5:1;hp*=1+(bf.b.hp||0)*gm;atk*=1+(bf.b.atk||0)*gm;def*=1+(bf.b.def||0)*gm;spd*=1+(bf.b.spd||0)*gm}}
  if(m.ps==='brave')atk*=1.03;if(m.ps==='calm')def*=1.03;if(m.ps==='quiet')crit+=.02;if(m.ps==='lazy')spd*=.97;
  {const k=condOf(m);if(k==='tired'){atk*=.92;spd*=.92}if(k==='hurt'){atk*=.9;def*=.9;spd*=.9}if(k==='rest'){atk*=.9;def*=.9}}
  crit=Math.max(0,crit);
@@ -1459,7 +1462,7 @@ function mk(base,lv){
 /* 주점 스카우트: 감자 + 골드를 내고 용병을 데려온다 */
 const SCOUT={
  basic:{n:'동네 수소문',pot:1,gold:60,d:'아무 직업 · 낮은 레벨이 많아요 · 희귀 22% · 영웅 4%'},
- elite:{n:'정예 수소문',pot:3,gold:220,d:'직업을 고를 수 있어요 · 길드 최고 레벨 근처 · 25% 확률로 1차 전직자 · 희귀 45% · 영웅 18% · 전설 용병(뮤디·도야·휴대용티슈·블화)이 1% 확률로 찾아와요'}};
+ elite:{n:'정예 수소문',pot:3,gold:220,d:'직업을 고를 수 있어요 · 길드 최고 레벨 근처 · 희귀 45% · 영웅 18% · 전설 용병(뮤디·도야·휴대용티슈·블화)이 1% 확률로 찾아와요'}};
 const UQ_CHANCE=.01;
 function doScout(kind,base){
  const o=SCOUT[kind];if(!o||S.scout||S.roster.length>=capOf()||S.food.p<o.pot||S.gold<o.gold)return null;
@@ -1470,7 +1473,7 @@ function doScout(kind,base){
  if(!uq){const rg=rollGrade(kind);if(Math.random()<({E:.35,R:.15,N:.08}[rg]||0))uq=pick(free(rg))||null} // 영웅 등급이 뜨면 가끔 이름 있는 영웅(라파·티티)
  if(uq){const u=UNIQ[uq];m=mk(u.base,Math.max(u.lv,kind==='elite'?top:1));Object.assign(m,{name:u.name,job:u.job,uq,qk:UQQK[uq]||[],gr:u.gr||'L'})}
  else if(kind==='basic'){m=mk(pick(Object.keys(CL)),R(1,Math.max(1,Math.min(top-2,S.ckpt+2))))}
- else{const b=CL[base]?base:pick(Object.keys(CL));m=mk(b,R(Math.max(1,top-2),top+1));m.gr=rollGrade('elite');if(Math.random()<.25){const opts=Object.entries(JOBS).filter(([,j])=>j.from===b&&!j.uq);if(opts.length){m.job=pick(opts)[0];m.lv=Math.max(m.lv,10)}}}
+ else{const b=CL[base]?base:pick(Object.keys(CL));m=mk(b,R(Math.max(1,top-2),top+1));m.gr=rollGrade('elite')}
  m.hp=stats(m).hp;S.scout=m;save();return m}
 function genTavern(){return[]}
 function newGame(){
@@ -1609,7 +1612,7 @@ const ic=(n,alt)=>`<img class="px ic" src="${icon(n)}" alt="${alt||''}">`;
 const II=(k,c='')=>{const i=ICI[k];return i==null?`<img class="ii ${c}" src="${ICB}" alt="">`:`<img class="ii ${c}" src="${ICB}" alt="" style="background:url(assets/i/atlas_v15.png?v=1) ${(i%16)/15*100}% ${Math.floor(i/16)/10*100}%/1600% 1100%">`};
 
 const BUILD=[
- {id:'inn',n:'여관',d:'파티 편성 · 전직 · 휴식'},{id:'tavern',n:'주점',d:'용병 고용'},{id:'clinic',n:'의료시설',d:'부상 치료'},
+ {id:'inn',n:'여관',d:'파티 편성 · 휴식'},{id:'tavern',n:'주점',d:'용병 고용'},{id:'clinic',n:'편의점 24',d:'물약 · 생활용품'},
  {id:'forge',n:'대장간',d:'장비 강화'},{id:'farm',n:'농장',d:'아침 수확'},{id:'guild',n:'길드 본부',d:'길드마스터 도야 · 주간 세금'},{id:'alchemy',n:'연금술사의 집',d:'약초로 물약 달이기'},{id:'cave',n:'던전 입구',d:'지하 미궁'}];
 let TW=400,TH=256,OX=200,OY=48,TS=1;
 function sizeTown(){TS=Math.min(6,Math.max(1,Math.ceil(innerWidth*(window.devicePixelRatio||1)/400)));const W=innerWidth,H=Math.max(240,innerHeight),ar=W/H;if(ar>=400/256){TH=256;TW=Math.round(256*ar);OX=Math.round(TW/2);OY=48}else{TW=400;TH=Math.round(400/ar);OX=200;OY=48+Math.round((TH-256)/2)}return[W,H]}
@@ -1624,7 +1627,7 @@ const BLD=[
  {id:'guild',x:18,y:9,w:4,d:4,H:24,rh:12,wall:'#c8c0b0',wallD:'#9a9284',roof:'#2a4a8a',roofD:'#1a3060',mat:'stone',two:1,flag:1},
  {id:'alchemy',x:8,y:22,w:3,d:3,H:16,rh:11,wall:'#cfc0dc',wallD:'#a898b8',roof:'#5a3a8a',roofD:'#3a2460',mat:'frame',chim:1}];
 let ST=null,HULL={},DYN={},WALK=[],HOV=null,TA=0,TT=0,PH=[],DH=[];
-const TNAME={inn:'여관',tavern:'주점',clinic:'의료시설',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'연금술사의 집'};
+const TNAME={inn:'여관',tavern:'주점',clinic:'편의점 24',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'연금술사의 집'};
 function pr(id,n,x,y,w,h){const [sx,sy]=iso(x,y);PH.push({id,n,r:[sx-w/2,sy-h,w,h+2]})}
 function tileAt(x,y){
  if(x<0||y<0||x>27||y>27)return'forest';
@@ -1824,7 +1827,7 @@ function townHit(e){const cv=$('#town'),r=cv.getBoundingClientRect(),p=[(e.clien
  for(const id of ['clinic','alchemy','inn','tavern','guild','forge','cave','farm'])if(HULL[id]&&inPoly(p,HULL[id]))return id;return null}
 function hovName(id){if(!id)return'';const o=[...DH,...PH].find(x=>x.id===id);return o?o.n:TNAME[id]||''}
 function setHov(id){HOV=id;const cv=$('#town');if(cv)cv.style.cursor=id?'pointer':'default';document.querySelectorAll('.tl,.fac').forEach(b=>b.classList.toggle('hov',b.dataset.v===id))}
-const TALK=['수호자를 쓰러뜨리면 증표를 떨어뜨린대요. 2차 전직에 꼭 필요하죠.','고구마는 감자보다 든든해요. 던전에서 체력을 더 많이 채워 줘요.','대장간에서 장비를 강화하면 길드 용병 모두가 강해져요.','기사는 도발로 적의 공격을 끌어와요. 앞줄에 세우세요.','전멸하면 그날 번 전리품을 몽땅 잃어요. 욕심은 금물이에요.','빙결 마법사의 얼음은 적을 한 턴 묶어 둔대요.','주점의 브루노에게 감자랑 골드를 주면 용병을 찾아다 준대요.','게시판 의뢰를 해내면 보너스 골드를 받을 수 있어요.','우물물은 하루에 한 번, 용병들 기운을 북돋아 줘요.'];
+const TALK=['수호자를 쓰러뜨리면 증표를 떨어뜨린대요. 2차 전직에 꼭 필요하죠.','고구마는 감자보다 귀해요. 좋은 요리에는 꼭 들어가죠.','대장간에서 장비를 강화하면 길드 용병 모두가 강해져요.','기사는 도발로 적의 공격을 끌어와요. 앞줄에 세우세요.','전멸하면 그날 번 전리품을 몽땅 잃어요. 욕심은 금물이에요.','빙결 마법사의 얼음은 적을 한 턴 묶어 둔대요.','주점의 브루노에게 감자랑 골드를 주면 용병을 찾아다 준대요.','게시판 의뢰를 해내면 보너스 골드를 받을 수 있어요.','우물물은 하루에 한 번, 용병들 기운을 북돋아 줘요.'];
 function genQuest(){const f=Math.max(1,Math.min((S.best||0)+R(0,2),S.ckpt+3));return{day:S.day,floor:f,reward:40+f*25,done:false}}
 function openPlace(id){
  if(!id)return;if(id==='farm')return openFarm();if(SCREEN==='village'&&ROOMS[id])return enterRoom(id);if((id==='guild'||id==='doya')&&SCREEN==='village')return enterGuild();
@@ -2194,7 +2197,7 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
   if(S.res.iore)L.push({ic:II('ironore'),n:'철광석',q:S.res.iore,l2:`보유 ${S.res.iore}개`,d:'탄광에서 캔 철광석<br>사용: 대장간 제련소에서 철괴로'});
   if(S.ore)L.push({ic:II('ironore'),n:'철괴',q:S.ore,l2:`보유 ${S.ore}개`,d:'제련한 철괴<br>사용: 대장간 제작·강화',b2:{t:'1개 판매 · 15골드',a:'sello'}});
   Object.keys(RES).filter(k=>!['wheat','carrot','iore'].includes(k)&&S.res[k]>0).forEach(k=>L.push({ic:II(k),n:RES[k],q:S.res[k],l2:`보유 ${S.res[k]}개`,d:(RESD[k]||'').replace('. ','<br>')}))}
- if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 던전에서 파티 체력 20% 회복 · 요리 · 연금소환'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 던전에서 파티 체력 35% 회복'})}
+ if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 의뢰 납품'})}
  if(t==='etc'){if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
   if(S.ep1&&S.ep1.mochi)L.push({ic:'<img src="assets/ep1/mochi.png?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'초코크림찹쌀떡',q:1,l2:'퀘스트 아이템 · 판매·사용·버리기 불가',d:'광진마트에서만 판매하는 초코크림찹쌀떡. 의사맨이 언제 챙겼는지는 아무도 모른다. 길드마스터가 몹시 먹고 싶어 한다.'});
   const Q=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);Q.forEach(q=>L.push({ic:'📜',n:'의뢰서',q:1,l2:QOf(q).n(q),d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}<br>${q.done?'완료! 게시판에서 보고':'진행 중'}`}))}
@@ -2304,13 +2307,13 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
   if(a==='pg'){if(t.classList.contains('off'))return;DS.pg+=+t.dataset.v;return openDsel()}
   if(a==='go'){const k=t.dataset.a;$('#dsov').remove();if(k==='cave')return caveModalOld();ACT[k]&&ACT[k]()}}}
 /* ===== 하루 마치기 UI (assets/ui/sleep.jpg 1670x941) ===== */
-function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=20,down=S.roster.filter(m=>m.hp<=0).length;
+function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=snackCost(),down=S.roster.filter(m=>m.hp<=0).length;
  st.innerHTML=`<button class="uix slx" style="${X(1536,40,74,70)}" data-sl="close">✕</button>
  
- <button class="slop a ${ok?'':'off'}" style="${X(272,532,526,236)}" data-sl="rest"><span>🍜</span><b>야식 먹고 자기</b><em>💰 20골드 <i>(보유 ${numF(S.gold)})</i></em><small>따끈한 감자 야식을 먹고 푹 자요.<br>모두 완전 회복 · 피로·부상 회복${down?`<br>쓰러진 용병 ${down}명도 30%로 깨어나요`:''}</small></button>
- <button class="slop b" style="${X(872,532,526,236)}" data-sl="sleep2"><span>💤</span><b>그냥 잠들기</b><em>무료</em><small>쓰러지지 않은 용병만 체력 25% 회복.<br>출전하지 않은 용병은 피로가 풀려요.</small></button>`;
+ <button class="slop a ${ok?'':'off'}" style="${X(272,532,526,236)}" data-sl="rest"><span>🍜</span><b>야식 먹고 자기</b><em>💰 ${snackCost()}골드${snackCost()<20?' (절약가 할인)':''} <i>(보유 ${numF(S.gold)})</i></em><small>따끈한 감자 야식을 먹고 푹 자요.<br>모두 완전 회복 · 피로·부상 회복${down?`<br>쓰러진 용병 ${down}명도 30%로 깨어나요`:''}</small></button>
+ <button class="slop b" style="${X(872,532,526,236)}" data-sl="sleep2"><span>💤</span><b>그냥 잠들기</b><em>무료</em><small>쓰러지지 않은 용병만 체력 ${sleepPct()}% 회복.<br>출전하지 않은 용병은 피로가 풀려요.</small></button>`;
  st.onclick=e=>{const t=e.target.closest('[data-sl]');if(!t)return;const a=t.dataset.sl;if(a==='close')return $('#slpov').remove();
-  if(a==='rest'){if(!ok)return toast('야식값 20골드가 부족해요');try{SFX.play('eat')}catch(e){}return ACT.rest()}
+  if(a==='rest'){if(!ok)return toast(`야식값 ${snackCost()}골드가 부족해요`);try{SFX.play('eat')}catch(e){}return ACT.rest()}
   if(a==='sleep2'){try{SFX.play('ui')}catch(e){}return ACT.sleep2()}}}
 /* ===== 새 메인 마을(오픈월드 한 장): 광장·북·남·동·서 5구역을 한 장으로 합침 =====
  - 그림 assets/town/plaza3.jpg (1672×941), 카메라가 주인공을 따라감(zoom). 구역 키는 계속 'plaza'.
@@ -2387,7 +2390,7 @@ function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.
   h+=`<div class="qbbd ${q.done?'done':''}" style="${X(x+22,y+90,214,120)}"><b>${T.n(q)}</b><small>보상 ${q.rw}골드 · 명성 ${5*q.stars}</small>${q.acc&&!q.done?`<div class="qbpr"><i style="width:${Math.min(100,pr/nd*100)}%"></i></div><small>${T.deliver?'보유':'진행'} ${Math.min(pr,nd)}/${nd}</small>`:''}</div>`;
   const bt=q.done?['완료','',1]:q.acc?[T.deliver?'납품하기':'보상 받기','qdone',!ok]:['수주하기','qacc',0];
   h+=`<button class="qbbtn ${bt[2]?'off':''}" style="${X(x+42,y+225,174,52)}" data-qb="${bt[1]}" data-v="${i}">${bt[0]}</button>`});
- for(let i=L.length;i<6;i++){const x=CX[i%3],y=RY[Math.floor(i/3)];h+=`<div class="qbbd done" style="${X(x+22,y+90,214,120)}"><small>내일 새 의뢰가 붙어요</small></div>`}
+ for(let i=L.length;i<6;i++){const x=CX[i%3],y=RY[Math.floor(i/3)];h+=`<div class="qbbd done" style="${X(x+22,y+90,214,120)}"><small>내일 새 의뢰가 붙어요</small></div><button class="qbbtn off" style="${X(x+42,y+225,174,52)}" data-qb="" disabled>빈 자리</button>`} /* QA #7: 그림에 그려진 분홍 버튼이 글자 없이 비어 보이지 않게 */
  h+=`<div class="qbch" style="${X(140,915,1170,104)}">${c>=CHAIN.length?'<b>연속 의뢰 · 길 잃은 탐험가 — 완료!</b><small>탐험가는 무사히 고향으로 돌아갔어요.</small>':`<div><b>연속 의뢰 · 길 잃은 탐험가 ${c+1}/${CHAIN.length}단계 · ${CHAIN[c].n}</b><small>${CHAIN[c].d}</small></div><button class="qbcb ${CHAIN[c].ok()?'':'off'}" data-qb="chainnext">${c===CHAIN.length-1?'선물 받기':'다음 단계로'}</button>`}</div>`;
  st.innerHTML=h;
  st.onclick=e=>{const t=e.target.closest('[data-qb]');if(!t)return;const a=t.dataset.qb;
@@ -2539,7 +2542,7 @@ function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
  st.onclick=e=>{const t=e.target.closest('[data-fm]');if(!t)return;const a=t.dataset.fm,v=t.dataset.v;
   if(a==='close'){$('#fmov').remove();return}
   if(a==='tool'){FM.tool=v;return fmR()}
-  if(a==='go'){if(f.on===0){f.on=1;save();return fmR()}if(f.on===1)return fmEnd();return}
+  if(a==='go'){if(f.on===0){f.on=1;save();return fmR()}if(f.on===1)return fmEndAsk();return}
   if(a==='plot'&&f.on===1){const i=+v,c=f.g[i];
    if(c===4){if(FQ)return;return fmQte(i)}
    else if(FM.tool==='seed'){if(c!==0)return toast('이미 심은 칸이에요');if(f.seed<=0)return toast('씨감자가 없어요');f.seed--;f.g[i]=1}
@@ -2547,6 +2550,11 @@ function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
    else{if(c<1||c>3)return toast('씨감자를 심은 칸에 비료를 줘요');if(f.fert<=0)return toast('비료가 없어요');f.fert--;f.g[i]=Math.min(4,c+2)}
    f.turn--;f.tick++;if(f.tick%3===0)f.g=f.g.map(x=>x>=1&&x<=3?x+1:x);
    save();if(f.turn<=0)return fmEnd();fmR()}};}
+/* 농사 끝내기: 턴이나 씨감자·밭의 감자가 남아 있으면 한 번 더 물어봐요 (QA #3) */
+function fmEndAsk(){const f=fmS();if(f.on!==1)return;const gr=f.g.filter(v=>v>=1&&v<=3).length,rd=f.g.filter(v=>v===4).length;
+ if(f.turn<=0||(f.seed<=0&&!gr&&!rd))return fmEnd();
+ const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>농사를 끝낼까요?</b><p>아직 <em>${f.turn}턴</em>이 남았어요.<br><small>${[f.seed>0?`씨감자 ${f.seed}개`:'',gr?`자라는 감자 ${gr}칸`:'',rd?`수확 가능 ${rd}칸`:''].filter(Boolean).join(' · ')}</small></p><p class="rw">${gr||rd?'밭에 남은 감자는 수확되지 않고 사라져요. ':''}오늘은 다시 할 수 없어요.</p><div class="row"><button data-c="0">계속하기</button><button class="pri" data-c="1">끝내기</button></div></div>`;
+ d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.c==='1')fmEnd()}}
 function fmEnd(){const f=fmS();if(f.on!==1)return;f.on=2;const mul=S.bonus&&S.bonus.day===S.day&&S.bonus.farm?2:1,n=f.got*mul;S.food.p+=n;let g=0;if(f.got>=f.goal){g=80+fl('farm')*30;S.gold+=g}S.farmed=true;S.rec.harvest=(S.rec.harvest||0)+n;save();render();fmR();
  toast(`🥔 감자 ${n}개 수확!${mul>1?' (풍작 2배)':''}${g?` · 목표 달성 골드 +${g}`:''}`)}
 
@@ -2623,7 +2631,8 @@ function openSmelt(){const mx=smeltMax(),opt=[1,5,10].filter(n=>n<=mx);
 queueMicrotask(()=>{ACT.smelt=v=>{const n=Math.min(+v,smeltMax());if(n<=0)return;S.res.stone-=n*SMELT.stone;S.res.wood-=n*SMELT.wood;S.ore=(S.ore||0)+n;save();render();try{SFX.play('coin')}catch(e){}openSmelt();toast(`🔥 철괴 ${n}개를 제련했어요!`)}});
 window.__ev=src=>eval(src);
 function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
-let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=['assets/town/plaza3.jpg?v=1',...['rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v=6'),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=2','assets/ui/party.jpg?v=2','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt.jpg?v=3','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=4','assets/farm/ui.jpg?v=3','assets/forge/enh.jpg?v=5','assets/mine/ore.png?v=1'];
+/* 마을·실내 그림 캐시 번호 (그림을 바꾸면 여기서 그 장소만 올림) */const T2V={cvs:7};
+let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=['assets/town/plaza3.jpg?v=1',...['rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v='+(T2V[p]||6)),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=2','assets/ui/party.jpg?v=2','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt.jpg?v=3','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=4','assets/farm/ui.jpg?v=3','assets/forge/enh.jpg?v=5','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
@@ -2655,7 +2664,7 @@ queueMicrotask(()=>{ACT.pets=()=>{S.pets=S.pets||[];modal(`<div class="mhead"><h
 ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();ACT.pets()};});
 const T2ANIM={plaza:[],smithy:[{s:'smithy_fire',x:744,y:82,w:184,h:238,n:8,ms:110}],lab:[{s:'lab_cauldron',x:757,y:58,w:166,h:209,n:8,ms:130}]};
 function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'),r=t2Rect();x.fillStyle='#120c1c';x.fillRect(0,0,cv.width,cv.height);
- const im=GIMG(T2P[T2.pan].img||('assets/town/'+T2.pan+'.jpg?v=6')),owo=OW.pans[T2.pan];if(owo){const wi=GIMG(OW.img);if(wi.complete&&wi.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(wi,r.ox+(OW.x0-owo.ox)*r.w,r.oy+(OW.y0-owo.oy)*r.h,(OW.x1-OW.x0)*r.w,(OW.y1-OW.y0)*r.h)}else if(im.complete&&im.naturalWidth)x.drawImage(im,r.ox,r.oy,r.w,r.h)}else if(im.complete&&im.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,r.ox,r.oy,r.w,r.h)}if(T2.pan==='plaza'&&im.naturalWidth){const k=r.w/im.naturalWidth,nw=performance.now()/1000,P_=(X,Y)=>[r.ox+X*k,r.oy+Y*k];x.save();x.globalCompositeOperation='lighter';
+ const im=GIMG(T2P[T2.pan].img||('assets/town/'+T2.pan+'.jpg?v='+(T2V[T2.pan]||6))),owo=OW.pans[T2.pan];if(owo){const wi=GIMG(OW.img);if(wi.complete&&wi.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(wi,r.ox+(OW.x0-owo.ox)*r.w,r.oy+(OW.y0-owo.oy)*r.h,(OW.x1-OW.x0)*r.w,(OW.y1-OW.y0)*r.h)}else if(im.complete&&im.naturalWidth)x.drawImage(im,r.ox,r.oy,r.w,r.h)}else if(im.complete&&im.naturalWidth){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,r.ox,r.oy,r.w,r.h)}if(T2.pan==='plaza'&&im.naturalWidth){const k=r.w/im.naturalWidth,nw=performance.now()/1000,P_=(X,Y)=>[r.ox+X*k,r.oy+Y*k];x.save();x.globalCompositeOperation='lighter';
  for(const [sx,sy,ex,ey,cx_] of [[668,468,646,560,640],[694,478,676,560,672],[790,468,812,560,818],[764,478,782,560,786]])for(let i=0;i<5;i++){const t=(nw*.9+i/5)%1,u=1-t,X=u*u*sx+2*u*t*cx_+t*t*ex,Y=u*u*sy+2*u*t*(sy-28)+t*t*ey,[px,py]=P_(X,Y);x.fillStyle=`rgba(220,240,255,${.55*(1-t*.6)})`;x.beginPath();x.arc(px,py,Math.max(1,2.2*k),0,7);x.fill()}
  for(let i=0;i<9;i++){const a=i*2.39+nw*.25,rr=.35+.6*((i*.37)%1),X=729+Math.cos(a)*108*rr,Y=588+Math.sin(a)*44*rr,f=Math.max(0,Math.sin(nw*3+i*1.7)),[px,py]=P_(X,Y),sz=(2+3*f)*k;x.fillStyle=`rgba(255,255,255,${.6*f})`;x.fillRect(px-sz/2,py-.4*k,sz,.8*k+1);x.fillRect(px-.4*k,py-sz/2,.8*k+1,sz)}
  for(let i=0;i<3;i++){const t=(nw*.35+i/3)%1,[px,py]=P_(729,588);x.strokeStyle=`rgba(210,235,255,${.35*(1-t)})`;x.lineWidth=Math.max(1,1.5*k);x.beginPath();x.ellipse(px,py+8*k,(60+50*t)*k,(18+18*t)*k,0,0,7);x.stroke()}
@@ -2709,7 +2718,7 @@ const P={
  inn(){EQBACK='inn';
   const slot=i=>{const m=byId(S.party[i]);return`<div class="pslot">${m?`<img class="px" src="${mercSpr(m).url}" alt=""><span><b>${esc(m.name)}</b><small>${JOBS[m.job].n} Lv.${m.lv}</small></span>`:'<small class="dim">빈 자리</small>'}<em>${i+1}</em></div>`};
   const eqd=m=>SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`<span class="eqs" title="${SLOTN[sl]}: ${it?esc(it.name)+' · '+itStat(it):'없음'}" style="${it?`border-color:${RAR[it.rar].c};color:${RAR[it.rar].c}`:''}">${SLOTN[sl][0]}${it?it.lv:''}</span>`}).join('');
-  modal(`<div class="mhead"><h2>여관</h2><div class="row"><button class="pri" data-act="rest" ${S.gold<20?'disabled':''} title="하루를 보내요. 모두 회복하고 쓰러진 용병은 30%로 깨어나요.">휴식 · 20골드</button><button data-act="close">닫기</button></div></div>
+  modal(`<div class="mhead"><h2>여관</h2><div class="row"><button class="pri" data-act="rest" ${S.gold<snackCost()?'disabled':''} title="하루를 보내요. 모두 회복하고 쓰러진 용병은 30%로 깨어나요.">휴식 · ${snackCost()}골드</button><button data-act="close">닫기</button></div></div>
   <div class="pslots"><small class="dim">출전 순서 (1번이 앞줄)</small>${[0,1,2,3].map(slot).join('')}</div>
   <div class="inn">${S.roster.map(m=>{const st=stats(m),j=JOBS[m.job],idx=S.party.indexOf(m.id),opts=advOpts(m),r=opts.length?advReq(m):null;
    return`<div class="ir ${idx>=0?'on':''}"><img class="px" src="${mercSpr(m).url}" alt="">
@@ -3240,7 +3249,7 @@ EN.bboss2={...EN.slime,n:'블루 프리마',hp:EN.slime.hp*12,atk:Math.round(EN.
 const CASTP={1:['sheart','sdia','card'],2:['sheart','sspade','card','hound'],3:['sdia','sclub','clockrab','teacup'],4:['clockrab','teacup','knight','ghost'],5:['knight','rook','cgrim','ghost','sspade'],6:['rook','cgrim','knight']};
 const CASTG={"1":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000111110000000000000000000000000000000000000000","000111110000000000000000000000000000000000000000","000111110000000000000000000000000000000000000000","000111110000000000000111111000000000000000000000","000111110000000000000111111000000000000000010000","000111110000000000000111111000000000000011111000","000111110000000000000111111000000000001111111100","000111111100000000000111111000000000011111111000","000111111110011111111111111111111110011111111000","000111111110011111111111111111111110011111111000","000111111111100111111111111111111001111111111000","000111111111100111111111111111111001111111111000","000111111111100111111111111111111001111111111000","000000011111100111111111111111111001111110000000","000000001111110111111111111111111011111100000000","000000000001111111111111111111111111100000000000","000000000001110011111111111111110011100000000000","000000000001110001111111111111110011100000000000","000000000001110001111111111111110011100000000000","000000111111110001111111111111110011111111000000","000011111111111011000011110000110111111111110000","000011111111111111000011110000111111111111111000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000"],"st":[24,29],"ex":[24,7]},"2":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000010000","000000111000000001111111111111000000000011111000","000001111000000001111111111111000000011111111100","000101111000000001110000000111000000011111111100","000111111111111111110000000111000000001111111100","001111111111111111110000000111000000001111111100","001111000000000000000111111111000000001111111100","001111000000000000000111111111000001101111111100","001111000000000000000100001111000001111111110000","001111110000000000000100000111000001111111110000","001111110000000000000000000111111111111111110000","001111111111111111000000000111111111111100000000","001111111111111111101100000111111111111100000000","001111111111111111101110011110001100000000000000","000000000000011110011111111100001100000000000000","000000000000011110011111111111001100000000000000","000000000000011110011111111111101111111110011100","000000000000011111111111100011100000000010011100","000011111110011111111111100011100000000010011100","000011111111111111111111100011100000000010011100","000111111111111111111111111111100000000011111100","000111111000000000000000001111100001111111111100","000111110000000000000000001111111111111111111100","000111110000000000000000001111111111111111111100","000111110000000000000000000000000000000000000000","000111110000000000000000000000000000000000000000","000011110000000000000000000000000000000000000000"],"st":[3,26],"ex":[43,5]},"3":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000011111000000000000000000000000000000111110000","000011111111011100011111111111001110111111110000","000011101111011100111111111111001110111101110000","000111101111011100111111111111001110111101111000","001111101111011111111111111111111110111101111100","001111100100011111111111111111111111100000111100","001111000000111111111111111111111111000000111100","001111000000111111111111111111111111000000111100","001111000000111100111111111111001111000000111100","001111110011111100111111111111001111100011111100","001111111111101100111111111111001100000111111100","000001111000001100111111111111001100000111100000","000001111000001100111111111111001100000111100000","000111111110001110111111111111111100000111111100","000111111111111111101111111111111111111111111100","000111111111111111101111111100111111111000000000","000111111011111111101111111100111111111000000000","000111111001110111001111111100111111100000000000","000111111000000000001111111100000000000000000000","000111111000000000001111111100000000000000000000","000111111000000000001111111100000000000000000000","000111111000000000001111111100000000000000000000","000111111000000000001111111100000000000000000000","000011110000000000001111111100000000000000000000"],"st":[3,26],"ex":[24,14]},"4":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000011110000","000000000000000000000000000000000000000011110000","000000000000000000000000000000000000000011110000","000000000000000111111111111111110000001011111000","000000000000000111111111111111111000001011110000","000000000000000111110000000011111000011111111100","000011111111111111110000000011111111111111111100","001111111111111111110000000001111111111111111100","001111111111111110000000000000011111000001111100","001111000000000010000000000000000011000000111100","001111000000000010000000000000000011000000111100","001111000000000010000000000000000011000000111100","001111000000001110000000000000011111000000111100","001111000000001110000000000000011111100000111100","001111100000010010000000000000011111100001111100","001111111111110010000000000000011111111111111100","001111111111110010000000000000011110000111111100","000000000011111111111111111111111110000111111100","000000000011111111111111111111111110000111111100","000000000011111111111111111111111110001111111000","000000000011111111111111111111111111111111111000","001111111111100000001111111111000001111011110000","001111111111100000001111111111000000011011110000","001111111111100000000111111111000000011011110000","001111111111100001111111111111111111111011110000","001111111100000001111111111111111111111011110000","001111111100000001111111111111111111110011110000","000111111000000000111111111111111111000000000000","000000000000000000000000000000000000000000000000"],"st":[43,27],"ex":[43,5]},"5":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000011110000","000000000000000000000000000000000000000011110000","000000000000000000000000000000000000000011110000","000000000000010011111111111111111111101011111000","000000000000010011111111111111111111111011110000","000011000000110011111111111111111111111111111100","000011000000110011111111111111111111111111111100","001111111111111111111000000001111100000000011100","001111111111111111111000000001100100000000011100","001111111111111111111000000001100100000000011100","001001111111000000000000000000100100000000011100","001001111110000000000000000000110100000000011100","001001111110000000000000000000111111111111111100","001111111110000000000000000000111111111111111100","001111111111111111111111111111111111111111111100","001111111111111111111111111111111111100111111100","001111111111111111111111111111111111100111111100","001111111111111111111111111111111111100111111100","000111111110000000011111000000000001100111111100","000111110110000000010011000000000001111111111100","000111110110000000010011000000000001111111111100","000111110110000000110011000000000001111111111100","000111110111111111111111111111111111111111111000","000111110111111111111111111111111111111110000000","000111110111111111111111111111111111111110000000","000111110111111111111111111111111111111110000000","000011111111111111111111111111111111111111110000","000000000000000000001000000101000000010000000000","000000000000000000000000000000000000000000000000"],"st":[3,27],"ex":[43,5]},"6":{"W":48,"H":32,"g":["000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000","000000000011110011111111111111110011110000000000","000000000111110011111111111111110011111000000000","000111111111110011111111111111110011111111111000","001111111111111111111111111111111111111111111100","001111111111111111111111111111111111111111111100","001111111111001111111111111111111100111111111100","001111111111001111111111111111111100111111111000","000011111111001111111111111111111100111111110000","000011111111001111111111111111111100111111110000","000011111111111111111111111111111111111111110000","000011111111111110000011110000011111111111110000","000011111111111110000011110000011111111111110000","000111111111111110000011110000011111111111111000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000","000000000000000000000011110000000000000000000000"],"st":[24,29],"ex":[24,16]}};
 const MARTP={1:['mcart','mbanana','mbag','mbox'],2:['mcart','mbox','mramen','mreg','mslime','mbag'],3:['mramen','mreg','mfreeze','mice','mrec','mscale','mslime']};
-function genFloor(){for(const m of S.roster)if(uq4(m))GIMG('assets/u/'+uqK(m)+'_full.png'+(FV[uqK(m)]||''));/* ★4 컷인 그림 미리 받기 (로그인 전에는 S가 없음) */if(D&&D.floor>1)SFX.play('portal');if(D){D.drops=[];D.hz=[];D.curse=null;D.bfx=null;D.pfx=null;D.bst=null;D.pyre=null;D.phx=null;D.drg=null;D.ufx=null;D.trees=[];D.harp=null;D.hfx=null;D.gfx=null}
+function genFloor(){if(D&&D.floor>1)SFX.play('portal');if(D){D.drops=[];D.hz=[];D.curse=null;D.bfx=null;D.pfx=null;D.bst=null;D.pyre=null;D.phx=null;D.drg=null;D.ufx=null;D.trees=[];D.harp=null;D.hfx=null;D.gfx=null}
  const MGD=D.mart?martGrid():null,g=MGD?MGD.g:openMap(),W=g[0].length,H=g.length,stx=MGD?MGD.st[0]:R(3,6),sty=MGD?MGD.st[1]:R(3,6);
  if(!MGD)for(let y=sty-2;y<=sty+2;y++)for(let x=stx-2;x<=stx+2;x++)g[y][x]=0;
  const carve=(tx,ty)=>{let x=stx,y=sty,k=0;while((x!==tx||y!==ty)&&k++<600){if(Math.random()<.7){if(Math.random()<.5&&x!==tx)x+=Math.sign(tx-x);else if(y!==ty)y+=Math.sign(ty-y);else x+=Math.sign(tx-x)}else{x=Math.max(2,Math.min(W-3,x+R(-1,1)));y=Math.max(2,Math.min(H-3,y+R(-1,1)))}g[y][x]=0;if(Math.random()<.5&&g[y+1]&&y+1<H-2)g[y+1][x]=g[y+1][x]===2?2:0}};
@@ -3304,7 +3313,7 @@ function hud(){
  if(L){const f=u2face(L.m),g=Math.floor(L.gauge||0),jb=JOBS[L.m.job],uq=L.m.uq&&UNIQ[L.m.uq],P=[L,...(D.party||[]).filter(u=>u!==L&&u.on&&u.hp>0)].slice(0,4);
   const slots=P.map((u,i)=>{const k=u.skills[0];if(!k)return'';const gg=Math.floor(u.gauge||0),full=gg>=100,pe=full?(u===L?plan(u,k).err:planAuto(u,k).p.err):'',sl=skLv(u.m,k),ff=u2face(u.m);
    return`<button data-act="ult" data-v="${u.id}" class="u2slot ultb us${i+1} ${full?(pe?'na':'rdy'):''}" style="--g:${gg}%" title="${esc(u.name)}의 궁극기 · ${esc(SK[k].n)}: ${esc(SK[k].d)} · Lv.${sl}${full?(pe?' — 지금은 쓸 수 없어요: '+esc(pe):' — 준비 완료!'):` — 게이지 ${gg}%`}">${full?'':'<span class="ring"></span>'}${ICI['sk_'+k]!=null?II('sk_'+k,'sk')+(u===L?'':`<span class="sf" style="background-image:url('${ff.u}')"></span>`):`<img class="ii sk skf" src="${ff.u}" alt="">`}${full?'':`<span class="pct">${gg}%</span>`}<span class="no">${i+1}</span></button>`}).join('');
-  const foods=`<button class="u2slot food" data-act="eat" data-v="p" ${S.food.p?'':'disabled'} title="감자 · 파티 HP 20% 회복">${II('potato')}<span class="cnt">×${S.food.p}</span></button><button class="u2slot food" data-act="eat" data-v="s" ${S.food.s?'':'disabled'} title="고구마 · 파티 HP 35% 회복">${II('sweet')}<span class="cnt">×${S.food.s}</span></button>${Object.keys(POT).filter(k=>S.pots[k]>0).slice(0,2).map(k=>`<button class="u2slot food" data-act="dpot" data-v="${k}" title="${POT[k].n} · ${POT[k].d}">${II('p_'+k)}<span class="cnt">×${S.pots[k]}</span></button>`).join('')}`;
+  const foods=`${Object.keys(POT).filter(k=>S.pots[k]>0).slice(0,2).map(k=>`<button class="u2slot food" data-act="dpot" data-v="${k}" title="${POT[k].n} · ${POT[k].d}">${II('p_'+k)}<span class="cnt">×${S.pots[k]}</span></button>`).join('')}`;
   lead=`<div class="u2 dlead u2fr gem ${S.opt&&S.opt.dlMin?'mini':''}"><button class="dmin" data-act="dleadmin" title="${S.opt&&S.opt.dlMin?'펼치기':'접기'}" aria-label="접기/펴기">${S.opt&&S.opt.dlMin?'▾':'▴'}</button><div class="lf ${f.c}" style="background-image:url('${f.u}')"></div><div class="li"><div class="ln">${esc(L.name)}<small>Lv.${L.m.lv}</small></div><div class="lj">${uq?esc(uq.title):jb?esc(jb.n):''}</div>${u2bar(L.hp,L.maxhp,'',`${Math.max(0,Math.ceil(L.hp))} / ${L.maxhp}`)}${u2bar(g,100,'ult',`궁극기 ${g}%`)}</div>
   <div class="lrow">${foods}<button class="u2btn pk ${D.px===D.stx&&D.py===D.sty?'on':''}" data-act="ret" title="시작 지점의 푸른 포탈 위에서만"><img src="assets/ui2/ic_portal.png" alt="">귀환</button></div></div>
   <div class="u2 u2act"><button class="abig" data-act="dat" title="공격 (Z)" aria-label="공격"></button>${slots}<button class="asm aw" data-act="dwait" title="${aRng(L)>1?'공격·대기':'대기'} (Space)" aria-label="대기"></button><button class="asm as" data-act="dtab" title="교체 (Tab)" aria-label="교체"></button></div>`}
@@ -3509,7 +3518,7 @@ Object.assign(SK,{
  encorest:{n:'앵콜 스테이지',cd:4,tg:'aa',k:'heal',d:'무대를 열어 아군 전체를 공격력 220%만큼 회복하고 3턴간 공격력 20%·속도 증가',f:u=>{mates(u).forEach(t=>{heal(t,u.atk*2.2);t.st.atkUp=Math.max(t.st.atkUp||0,3);t.st.cheer=Math.max(t.st.cheer||0,3);if(D)dpop(t.id,'앵콜!','heal')});if(D)ufxStart('encorest',u);try{SFX.play('song')}catch(e){}}},
  lotusfan:{n:'백화난무',cd:3,tg:'ae',k:'atk',d:'꽃잎을 흩뿌리며 부채를 휘둘러 주변 1칸 적 모두를 4번 베어요(40%씩). 마지막 일격은 치명타 확률 +30%',f:u=>{const ts=foes(u).filter(t=>!D||cheb(t,u)<=1);if(D)ufxStart('lotusfan',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.4);if(t.hp>0)hit(u,t,.4,{crit:.3})});try{SFX.play('slash');setTimeout(()=>SFX.play('slash'),300)}catch(e){}}},
  tideguard:{n:'물결의 수호',cd:4,tg:'ae',k:'buff',d:'물의 장벽을 펼쳐요. 반경 4칸 적 2턴 도발, 아군 전체에 네리오 최대 체력 15% 보호막(3턴) + 2턴간 받는 피해 감소',f:u=>{u.st.taunt=2;u.defending=true;const ts=foes(u);if(D)ufxStart('tideguard',u,ts[0]||null,{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{t.aware=true;if(D)dpop(t.id,'도발','crit')});const sv=Math.round(u.maxhp*.15);(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{a.st.shield={v:Math.max(sv,(a.st.shield&&a.st.shield.v)||0),t:4};a.st.wall=Math.max(a.st.wall||0,2);if(D)dpop(a.id,'보호막 '+sv,'heal')});try{SFX.play('shield')}catch(e){}}},
- rinacut:{n:'가르기',cd:3,tg:'e',k:'atk',d:'전방을 넓게 베어요. 대상에게 170% 피해, 대상 주변 적에게 90% 피해',f:(u,t)=>{if(D)ufxStart('rinacut',u,t);const near=(D?onMap('e'):foes(u)).filter(e=>e!==t&&e.hp>0&&cheb(e,t)<=1);hit(u,t,1.7);near.forEach(e=>{hit(u,e,.9);e.aware=true});try{SFX.play('slash')}catch(e){}}},
+ rinacut:{n:'가르기',cd:3,tg:'e',k:'atk',d:'전방을 넓게 베어요. 대상에게 230% 피해, 대상 주변 적에게 110% 피해',f:(u,t)=>{if(D)ufxStart('rinacut',u,t);const near=(D?onMap('e'):foes(u)).filter(e=>e!==t&&e.hp>0&&cheb(e,t)<=1);hit(u,t,2.3);near.forEach(e=>{hit(u,e,1.1);e.aware=true});try{SFX.play('slash')}catch(e){}}},
  gentleward:{n:'신사의 방호',cd:4,tg:'ae',k:'buff',d:'정중히 방패를 세워 반경 4칸 적을 3턴 도발하고, 자신은 3턴간 받는 피해 40% 감소. 아군 전체에 집사 최대 체력 14% 보호막(3턴)',f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,3);u.defending=true;const ts=foes(u).filter(t=>t.hp>0&&(!D||cheb(t,u)<=4));if(D)ufxStart('gentleward',u,null,{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{t.aware=true;if(D)dpop(t.id,'도발','crit')});const sv=Math.round(u.maxhp*.14);(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{a.st.shield={v:Math.max(sv,(a.st.shield&&a.st.shield.v)||0),t:4,src:'butler',at:performance.now()+UCUT};if(D)dpop(a.id,'보호막 '+sv,'heal')});try{SFX.play('shield')}catch(e){}}},
  bearward:{n:'곰돌이 수호막',cd:4,tg:'ae',k:'buff',d:'곰돌이 수호막을 펼쳐 아군 전체에 곰돌이 최대 체력 16% 보호막과 2턴간 받는 피해 25% 감소. 자신은 2턴 도발',f:u=>{u.st.taunt=2;u.defending=true;if(D)ufxStart('bearward',u,null,{});const sv=Math.round(u.maxhp*.16);(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{a.st.shield={v:Math.max(sv,(a.st.shield&&a.st.shield.v)||0),t:4,src:'bear',at:performance.now()+UCUT};a.st.wall=Math.max(a.st.wall||0,2);if(D)dpop(a.id,'보호막 '+sv,'heal')});try{SFX.play('shield')}catch(e){}}},
  allbless:{n:'만능의 축복',cd:4,tg:'aa',k:'heal',d:'아군 전체를 공격력 150%만큼 회복하고 공격력 증가(2턴). 아군 전체에 만능대머리 최대 체력 10% 보호막(2턴)',f:u=>{if(D)ufxStart('allbless',u,null,{});const sv=Math.round(u.maxhp*.1);(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{heal(a,u.atk*1.5);a.st.atkUp=Math.max(a.st.atkUp||0,2);a.st.shield={v:Math.max(sv,(a.st.shield&&a.st.shield.v)||0),t:3,src:'allr',at:performance.now()+UCUT};if(D)dpop(a.id,'축복!','heal')});try{SFX.play('harp');setTimeout(()=>SFX.play('shield'),400)}catch(e){}}},
@@ -3530,20 +3539,20 @@ Object.assign(SK,{
  foxwind:{n:'여우풍신의 진',cd:4,tg:'ae',k:'atk',d:'바람 여우를 불러 주변 2칸 적 전체에 창 연격 4회(각 70%), 자신 공격력↑ 2턴',f:u=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=2));if(D)ufxStart('foxwind',u,fs[0],{foes:fs.map(z=>[z.x,z.y])});fs.forEach(t=>{for(let i=0;i<4&&t.hp>0;i++)hit(u,t,.7,{crit:.08});t.aware=true});u.st.atkUp=Math.max(u.st.atkUp||0,2);try{SFX.play('slash');setTimeout(()=>SFX.play('arrow'),400)}catch(e){}}},
  sakurablessing:{n:'벚꽃 신령의 가호',cd:4,tg:'aa',k:'buff',d:'벚꽃 도리이를 세워 아군 전체 공격력 30% 증가(3턴) + 치명타 확률 15% 증가(3턴)',f:u=>{if(D)ufxStart('sakurablessing',u,null,{});(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{a.st.atkUp=Math.max(a.st.atkUp||0,3);a.st.cheer=Math.max(a.st.cheer||0,3);if(D)dpop(a.id,'공격력↑','heal')});try{SFX.play('buff');setTimeout(()=>SFX.play('harp'),300)}catch(e){}}},
  lilyoath:{n:'백합 검의 맹세',cd:4,tg:'ae',k:'atk',d:'백합 깃발을 세우고 주변 2칸 적 전체에 연속 베기 3회(각 90%), 이후 2턴간 자신의 공격력↑',f:u=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=2));if(D)ufxStart('lilyoath',u,fs[0],{foes:fs.map(z=>[z.x,z.y])});fs.forEach(t=>{for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.9,{crit:.1});t.aware=true});u.st.atkUp=Math.max(u.st.atkUp||0,2);try{SFX.play('slash');setTimeout(()=>SFX.play('heavy'),500)}catch(e){}}},
- foxfan:{n:'청월 · 여우불 부채',cd:4,tg:'ae',k:'atk',d:'아홉 꼬리 여우를 불러내 주변 적 전체(6칸)에 240% 피해, 30% 확률로 매혹(1턴 행동 불가). 아군 전체 공격력↑ 2턴',f:u=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=6));if(D)ufxStart('foxfan',u,fs[0],{foes:fs.map(z=>[z.x,z.y])});fs.forEach(t=>{hit(u,t,2.4,{});if(t.hp>0&&!t.boss&&Math.random()<.3)t.st.stun=1});mates(u).forEach(t=>{t.st.atkUp=Math.max(t.st.atkUp||0,2)});try{SFX.play('harp')}catch(e){}}},
- rapidshot:{n:'연속 사격',cd:4,tg:'e',k:'atk',d:'바람을 실은 화살을 연달아 쏴요. 체력이 가장 낮은 적 1명에게 75% 피해 5연타(치명타 +15%), 맞은 적 1턴 둔화',f:(u,t)=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=8));if(!fs.length)return;t=fs.sort((p,q)=>p.hp-q.hp)[0];if(D)ufxStart('rapidshot',u,t);for(let i=0;i<5&&t.hp>0;i++)hit(u,t,.75,{crit:.15});if(t.hp>0)t.st.slow=Math.max(t.st.slow||0,1)}},
- shadowmark:{n:'암살의 표식',cd:4,tg:'e',k:'atk',d:'그림자 속으로 순간 이동해 체력이 가장 낮은 적의 뒤를 X자로 벤다. 320% 피해(치명타 +25%), 대상에 표식을 남겨 2턴간 받는 피해 25% 증가',f:(u,t)=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=5));if(!fs.length)return;t=fs.sort((p,q)=>p.hp-q.hp)[0];if(D)ufxStart('shadowmark',u,t);t.st.mark=2;hit(u,t,3.2,{crit:.25});if(D&&t.hp>0)dpop(t.id,'표식','crit')}},
- heartshot:{n:'하트 에이스 저격',cd:4,tg:'e',k:'atk',d:'하트 카드를 실은 화살로 대상을 꿰뚫는다. 대상에게 360% 피해(치명타 확률 +30%), 처치하면 게이지 50% 회복',f:(u,t)=>{if(!t||!t.hp){const fs=foes(u).filter(z=>z.hp>0);if(!fs.length)return;t=fs.sort((p,q)=>(D?cheb(p,u)-cheb(q,u):0))[0]}if(D&&SCREEN==='dungeon'&&u.side==='a'){heartLock(u,t);return}hit(u,t,3.6,{crit:.3});if(t.hp<=0)u.gauge=Math.min(100,(u.gauge||0)+50);try{SFX.play('arrow')}catch(e){}}},
+ foxfan:{n:'청월 · 여우불 부채',cd:4,tg:'ae',k:'atk',d:'아홉 꼬리 여우를 불러내 주변 적 전체(6칸)에 180% 피해, 30% 확률로 매혹(1턴 행동 불가). 아군 전체 공격력↑ 2턴',f:u=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=6));if(D)ufxStart('foxfan',u,fs[0],{foes:fs.map(z=>[z.x,z.y])});fs.forEach(t=>{hit(u,t,1.8,{});if(t.hp>0&&!t.boss&&Math.random()<.3)t.st.stun=1});mates(u).forEach(t=>{t.st.atkUp=Math.max(t.st.atkUp||0,2)});try{SFX.play('harp')}catch(e){}}},
+ rapidshot:{n:'연속 사격',cd:4,tg:'e',k:'atk',d:'바람을 실은 화살을 연달아 쏴요. 체력이 가장 낮은 적 1명에게 55% 피해 5연타(치명타 +15%), 맞은 적 1턴 둔화',f:(u,t)=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=8));if(!fs.length)return;t=fs.sort((p,q)=>p.hp-q.hp)[0];if(D)ufxStart('rapidshot',u,t);for(let i=0;i<5&&t.hp>0;i++)hit(u,t,.55,{crit:.15});if(t.hp>0)t.st.slow=Math.max(t.st.slow||0,1)}},
+ shadowmark:{n:'암살의 표식',cd:4,tg:'e',k:'atk',d:'그림자 속으로 순간 이동해 체력이 가장 낮은 적의 뒤를 X자로 벤다. 230% 피해(치명타 +25%), 대상에 표식을 남겨 2턴간 받는 피해 25% 증가',f:(u,t)=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=5));if(!fs.length)return;t=fs.sort((p,q)=>p.hp-q.hp)[0];if(D)ufxStart('shadowmark',u,t);t.st.mark=2;hit(u,t,2.3,{crit:.25});if(D&&t.hp>0)dpop(t.id,'표식','crit')}},
+ heartshot:{n:'하트 에이스 저격',cd:4,tg:'e',k:'atk',d:'하트 카드를 실은 화살로 대상을 꿰뚫는다. 대상에게 280% 피해(치명타 확률 +30%), 처치하면 게이지 50% 회복',f:(u,t)=>{if(!t||!t.hp){const fs=foes(u).filter(z=>z.hp>0);if(!fs.length)return;t=fs.sort((p,q)=>(D?cheb(p,u)-cheb(q,u):0))[0]}if(D&&SCREEN==='dungeon'&&u.side==='a'){heartLock(u,t);return}hit(u,t,2.8,{crit:.3});if(t.hp<=0)u.gauge=Math.min(100,(u.gauge||0)+50);try{SFX.play('arrow')}catch(e){}}},
  angelbless:{n:'천사의 축복',cd:4,tg:'aa',k:'heal',d:'아군 전체를 공격력 180%만큼 회복하고 최대 체력 12% 보호막(2턴). 3턴간 받는 회복량 증가',f:u=>{mates(u).forEach(t=>{heal(t,u.atk*1.8);const sv=Math.round((t.maxhp||100)*.12);t.st.shield={v:Math.max(sv,(t.st.shield&&t.st.shield.v)||0),t:2};t.st.regen={t:3,v:Math.round(u.atk*.35)};if(D)dpop(t.id,'축복','heal')});if(D)ufxStart('angelbless',u);try{SFX.play('harp')}catch(e){}}},
- spadeace:{n:'스페이드 에이스',cd:4,tg:'ae',k:'atk',d:'스페이드 마법진 위로 카드를 흩뿌려 반경 4칸 안 적 최대 4명에게 카드 세례. 적마다 300% 피해(치명타 +25%), 체력이 가장 낮은 적은 1회 추가 타격',f:u=>{const ts=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=4)).sort((a,b)=>a.hp-b.hp).slice(0,4);if(!ts.length)return;if(D)ufxStart('spadeace',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,3,{crit:.25});t.aware=true});if(ts[0].hp>0)hit(u,ts[0],1.2,{crit:.25})}},
- goldmelody:{n:'황금 선율 협주곡',cd:4,tg:'ae',k:'atk',d:'황금 악보 마법진을 펼쳐 반경 4칸 안 모든 적에게 선율을 쏟아부어요. 적마다 260% 피해(치명타 +15%), 맞은 적 2턴 둔화',f:u=>{const ts=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=4));if(!ts.length)return;if(D)ufxStart('goldmelody',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,2.6,{crit:.15});if(t.hp>0)t.st.slow=2;t.aware=true});try{SFX.play('harp')}catch(e){}}},
+ spadeace:{n:'스페이드 에이스',cd:4,tg:'ae',k:'atk',d:'스페이드 마법진 위로 카드를 흩뿌려 반경 4칸 안 적 최대 3명에게 카드 세례. 적마다 200% 피해(치명타 +25%), 체력이 가장 낮은 적은 1회 추가 타격',f:u=>{const ts=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=4)).sort((a,b)=>a.hp-b.hp).slice(0,3);if(!ts.length)return;if(D)ufxStart('spadeace',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,2,{crit:.25});t.aware=true});if(ts[0].hp>0)hit(u,ts[0],1.2,{crit:.25})}},
+ goldmelody:{n:'황금 선율 협주곡',cd:4,tg:'ae',k:'atk',d:'황금 악보 마법진을 펼쳐 반경 4칸 안 모든 적에게 선율을 쏟아부어요. 적마다 190% 피해(치명타 +15%), 맞은 적 2턴 둔화',f:u=>{const ts=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=4));if(!ts.length)return;if(D)ufxStart('goldmelody',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,1.9,{crit:.15});if(t.hp>0)t.st.slow=2;t.aware=true});try{SFX.play('harp')}catch(e){}}},
  doccure:{n:'전체 치료',cd:4,tg:'aa',k:'heal',d:'아군 전체를 공격력 220%만큼 회복하고 약한 상태이상(독·화상·둔화)을 하나씩 해제. 2턴간 지속 회복',f:u=>{mates(u).forEach(t=>{for(const k of ['poison','burn','slow','bleed'])if(t.st[k]){delete t.st[k];break}heal(t,u.atk*2.2);t.st.regen={t:2,v:Math.round(u.atk*.4)};if(D)dpop(t.id,'치료','heal')});if(D)ufxStart('doccure',u);try{SFX.play('harp')}catch(e){}}},
- kailcut:{n:'참격',cd:3,tg:'e',k:'atk',d:'전방의 적을 강하게 베어 230% 피해. 이후 2턴간 받는 피해 감소·공격력 증가',f:(u,t)=>{if(D)ufxStart('kailcut',u,t);hit(u,t,2.3);u.st.atkUp=Math.max(u.st.atkUp||0,2);u.st.wall=Math.max(u.st.wall||0,2);try{SFX.play('heavy')}catch(e){}}},
+ kailcut:{n:'참격',cd:3,tg:'e',k:'atk',d:'전방의 적을 강하게 베어 300% 피해. 이후 2턴간 받는 피해 감소·공격력 증가',f:(u,t)=>{if(D)ufxStart('kailcut',u,t);hit(u,t,3);u.st.atkUp=Math.max(u.st.atkUp||0,2);u.st.wall=Math.max(u.st.wall||0,2);try{SFX.play('heavy')}catch(e){}}},
  dragonfist:{n:'용의 기세',cd:3,tg:'e',k:'atk',d:'연타권 3번(50%씩)에 비상각 일격 180%. 이후 3턴간 자신 공격력 증가',f:(u,t)=>{if(D)ufxStart('dragonfist',u,t);for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.5);if(t.hp>0)hit(u,t,1.8);u.st.atkUp=Math.max(u.st.atkUp||0,3);try{SFX.play('heavy')}catch(e){}}},
- raindrops:{n:'빗방울 세례',cd:3,tg:'ae',k:'atk',d:'물방울 화살을 비처럼 쏟아 범위 안 모든 적에게 45% 피해 3회, 맞은 적 2턴 둔화. 이후 2턴간 자신 회피 상승(우비 파워!)',f:u=>{const ts=foes(u);if(D)ufxStart('raindrops',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.45);if(t.hp>0)t.st.slow=2});u.st.wall=Math.max(u.st.wall||0,2);try{SFX.play('arrow');setTimeout(()=>SFX.play('ice'),400)}catch(e){}}},
+ raindrops:{n:'빗방울 세례',cd:3,tg:'ae',k:'atk',d:'물방울 화살을 비처럼 쏟아 범위 안 모든 적에게 65% 피해 3회, 맞은 적 2턴 둔화. 이후 2턴간 자신 회피 상승(우비 파워!)',f:u=>{const ts=foes(u);if(D)ufxStart('raindrops',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.65);if(t.hp>0)t.st.slow=2});u.st.wall=Math.max(u.st.wall||0,2);try{SFX.play('arrow');setTimeout(()=>SFX.play('ice'),400)}catch(e){}}},
  pollyheal:{n:'위로의 꽃밭',cd:4,tg:'aa',k:'heal',d:'아군 전체를 공격력 200%만큼 회복하고, 3턴간 받는 피해 15% 감소 + 매 턴 지속 회복',f:u=>{mates(u).forEach(t=>{heal(t,u.atk*2);t.st.wall=Math.max(t.st.wall||0,3);t.st.regen={t:3,v:Math.round(u.atk*.5)};if(D)dpop(t.id,'회복','heal')});if(D)ufxStart('pollyheal',u);try{SFX.play('harp')}catch(e){}}},
- rosebloom:{n:'만개하는 장미 정원',cd:3,tg:'ae',k:'atk',d:'전장에 장미를 피워 범위 안 모든 적에게 110% 피해 + 2턴 화상',f:u=>{const ts=foes(u);if(D)ufxStart('rosebloom',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,1.1);if(t.hp>0)t.st.burn={t:2,d:Math.round(u.atk*.35)}});try{SFX.play('fire')}catch(e){}}},
- groundpound:{n:'바닥 내려찍기',cd:3,tg:'ae',k:'atk',d:'몽둥이로 바닥을 내려쳐 주변 1칸 적 모두에게 150% 피해, 30% 확률로 1턴 기절 (수호자 제외). 이후 2턴간 자신 공격력 증가 (힘! 힘!)',f:u=>{const ts=foes(u).filter(t=>!D||cheb(t,u)<=1);if(D)ufxStart('groundpound',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,1.5);if(t.hp>0&&!t.boss&&Math.random()<.3)t.st.stun=1});u.st.atkUp=Math.max(u.st.atkUp||0,2);try{SFX.play('heavy')}catch(e){}}},
+ rosebloom:{n:'만개하는 장미 정원',cd:3,tg:'ae',k:'atk',d:'전장에 장미를 피워 범위 안 모든 적에게 160% 피해 + 2턴 화상',f:u=>{const ts=foes(u);if(D)ufxStart('rosebloom',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,1.6);if(t.hp>0)t.st.burn={t:2,d:Math.round(u.atk*.35)}});try{SFX.play('fire')}catch(e){}}},
+ groundpound:{n:'바닥 내려찍기',cd:3,tg:'ae',k:'atk',d:'몽둥이로 바닥을 내려쳐 주변 1칸 적 모두에게 210% 피해, 30% 확률로 1턴 기절 (수호자 제외). 이후 2턴간 자신 공격력 증가 (힘! 힘!)',f:u=>{const ts=foes(u).filter(t=>!D||cheb(t,u)<=1);if(D)ufxStart('groundpound',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,2.1);if(t.hp>0&&!t.boss&&Math.random()<.3)t.st.stun=1});u.st.atkUp=Math.max(u.st.atkUp||0,2);try{SFX.play('heavy')}catch(e){}}},
  chainx:{n:'사슬 처형진',cd:4,tg:'ae',k:'atk',d:'사슬을 뻗어 범위 안 모든 적을 묶고 베어요. 170% 피해 + 수호자가 아닌 적은 1턴 기절, 모두 2턴 둔화',f:u=>{const ts=foes(u);if(D)ufxStart('chainx',u,ts[0],{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{hit(u,t,1.7);if(t.hp>0){if(!t.boss)t.st.stun=1;t.st.slow=2}});try{SFX.play('slash');setTimeout(()=>SFX.play('heavy'),700)}catch(e){}}},
  icefort:{n:'빙정 요새',cd:4,tg:'ae',k:'buff',d:'얼음 수정 요새를 세워요. 반경 4칸 모든 적 3턴 도발, 수호자가 아닌 적은 1턴 빙결. 자신은 3턴간 받는 피해 40% 감소·피해 반사, 아군 전체에 코쿄 최대 체력 15% 보호막(3턴)',f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,3);u.st.thorns=3;u.defending=true;const ts=foes(u);if(D)ufxStart('icefort',u,null,{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{t.aware=true;if(!t.boss)t.st.freeze=1;if(D)dpop(t.id,t.boss?'도발':'빙결','crit')});const sv=Math.round(u.maxhp*.15);(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{a.st.shield={v:Math.max(sv,(a.st.shield&&a.st.shield.v)||0),t:4,src:'kokyo',at:performance.now()+UCUT};if(D)dpop(a.id,'보호막 '+sv,'heal')});try{SFX.play('ice');setTimeout(()=>SFX.play('shield'),500)}catch(e){}}},
  crystalw:{n:'수정 방벽',cd:4,tg:'ae',k:'buff',d:'파티 둘레에 수정 방벽을 세워요. 반경 4칸 적 2턴 도발, 아군 전체 3턴간 받는 피해 30% 감소 + 최대 체력 10% 보호막',f:u=>{u.st.taunt=2;const ts=foes(u);if(D)ufxStart('crystalw',u,null,{foes:ts.map(t=>[t.x,t.y])});ts.forEach(t=>{t.aware=true});(D?onMap('a'):mates(u)).filter(a=>a.hp>0).forEach(a=>{a.st.wall=Math.max(a.st.wall||0,3);const sv=Math.round(a.maxhp*.1);a.st.shield={v:Math.max(sv,(a.st.shield&&a.st.shield.v)||0),t:4};if(D)dpop(a.id,'방벽','heal')});try{SFX.play('ice');setTimeout(()=>SFX.play('shield'),600)}catch(e){}}},
@@ -3558,7 +3567,7 @@ const DOYA_PW=1.85; // 도야: 길드마스터의 화력 (모든 피해 배율)
 function hit(u,t,m,o={}){
  if(!t||t.hp<=0)return 0;
  let a=u.atk*(u.st.weak?.75:1)*(u.st.atkUp?1.3:1)*(u.st.shu?2:1)*(u.st.rage?2-u.hp/u.maxhp:1)*(u.m&&hasQ(u.m,'coward')&&u.hp/u.maxhp<=.3?.7:1),d=o.pierce?0:t.def*(t.st.armBreak?.5:1);
- let v=Math.max(1,a*m-d*.6)*(.9+Math.random()*.2);if(t.boss&&u.m&&u.m.uq==='ber')v*=1.4;if(D&&D.skillHit&&u.m&&u.m.tr>=3)v*=1.25;if(u.m&&u.m.uq==='doya')v*=DOYA_PW;const cr=Math.random()<u.crit+(o.crit||0)+(u.st.cheer?.15:0);if(cr)v*=1.6;
+ let v=Math.max(1,a*m-d*.6*Math.min(1,m))*(.9+Math.random()*.2);if(t.boss&&u.m&&u.m.uq==='ber')v*=1.4;if(D&&D.skillHit&&u.m&&u.m.tr>=3)v*=1.25;if(u.m&&u.m.uq==='doya')v*=DOYA_PW;const cr=Math.random()<u.crit+(o.crit||0)+(u.st.cheer?.15:0);if(cr)v*=1.6;
  if(t.defending)v*=.5;if(t.st.mark)v*=1.25;if(t.st.wall)v*=.6;if(t.tr==='armor'){if(!(D&&D.skillHit))v*=.5;else if(o.pierce)v*=1.2}if(D&&SCREEN==='dungeon'&&t.boss)v=bossDmg(u,t,v,cr);if(D&&t.tele&&D.skillHit&&u.side==='a'){t.tele=null;t.tcd=2;dpop(t.id,'저지!','crit')}v=Math.round(v);if(t.st.thorns&&u.side!==t.side&&u.hp>0&&v>0&&D){const rf=Math.max(1,Math.round(v*.3));u.hp=Math.max(0,u.hp-rf);dpop(u.id,'반사 '+rf,'dmg')}if(t.st.shield&&t.st.shield.v>0){const ab=Math.min(t.st.shield.v,v);t.st.shield.v-=ab;v-=ab;if(t.st.shield.v<=0){delete t.st.shield;log(`${t.name}의 보호막이 깨졌어요`)}}if(window.TESTGOD&&t.side==='a')v=0;t.hp=Math.max(0,t.hp-v);fx(t,(cr?'치명! ':'')+(v||'막힘'),cr?'crit':'dmg');if(D&&SCREEN==='dungeon'){fxHit(t,cr,u);if(u.side==='a'&&!D.skillHit)gGain(u,cr?30:22);if(t.side==='a')gGain(t,8)}
  if(t.hp<=0){t.st={};t.defending=false;log(`${t.name} 쓰러짐`)}return v;
 }
@@ -3711,7 +3720,8 @@ function mkAlly(r){const s=stats(r);return{id:'a'+r.id,side:'a',m:r,name:r.name,
 // 맵 전투에서는 파티 4명이 한 마리를 둘러싸므로 적을 더 튼튼하고 세게 (보스는 조금 덜)
 const FOE_HP=2.15,FOE_ATK=1.7,FOE_DEF=1.3,BOSS_HP=1.45,BOSS_ATK=1.3;
 function mkFoe(t,x,y,boss){return foeTrait(mkFoe0(t,x,y,boss))}
-function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length+(S.guest&&S.guest.on?1:0))]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),hp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
+/* 적 체력에도 m(층·마트·초보·파티 인원·이상 현상)과 hm(체력 배율·난이도·오늘의 던전/길의 fhp)을 붙인다 (2026-12-18 QA #2) */
+function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length+(S.guest&&S.guest.on?1:0))]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*m*hm),hp:Math.round(d.hp*m*hm),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
 function freeNear(x,y,r=3){if(dWalk(x,y)&&!occAt(x,y))return[x,y];for(let k=1;k<=r;k++)for(let a=-k;a<=k;a++)for(let b=-k;b<=k;b++){if(Math.max(Math.abs(a),Math.abs(b))!==k)continue;const X=x+a,Y=y+b;if(dWalk(X,Y)&&!occAt(X,Y)&&!(X===D.sx&&Y===D.sy))return[X,Y]}return null}
 function place(u,x,y){u.x=x;u.y=y;u.ax=null;u.on=true}
 function syncLead(anim){const L=D.lead;if(!L)return;if(anim){D.pax=L.ax;D.pay=L.ay;D.pat=L.at}else{D.pax=null;D.pat=0}D.px=L.x;D.py=L.y;reveal()}
@@ -3738,7 +3748,7 @@ function frontFoe(u){const [dx,dy]=D4[u.face]||D4[2],o=occAt(u.x+dx,u.y+dy);retu
 function lineFoe(u,r=5){const [dx,dy]=D4[u.face]||D4[2];let x=u.x,y=u.y;for(let i=0;i<r;i++){x+=dx;y+=dy;if(!dWalk(x,y))return null;const o=occAt(x,y);if(o)return o.side!==u.side&&o.hp>0?o:null}return null}
 function aligned4(u,t){return(u.x===t.x||u.y===t.y)&&man(u,t)<=5}
 /** 스킬을 지금 쓸 수 있는가 → 실행 계획 (대상·범위). 못 쓰면 null + 이유 */
-function snipeT(u){const fs=onMap(u.side==='a'?'e':'a').filter(z=>z.hp>0&&cheb(z,u)<=12);if(!fs.length)return null;return fs.sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp||cheb(b,u)-cheb(a,u))[0]}
+function snipeT(u){const fs=onMap(u.side==='a'?'e':'a').filter(z=>z.hp>0&&cheb(z,u)<=12);if(!fs.length)return null;return fs.sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp||(b.aware?1:0)-(a.aware?1:0)||cheb(a,u)-cheb(b,u))[0]} /* QA #9: 체력 비율이 같으면 이미 알아챈 적 → 가까운 적 순 */
 function plan(u,k){
  const s=SK[k];if(u.cd[k]>0)return{err:`${s.n}은(는) ${u.cd[k]}턴 뒤에 쓸 수 있어요`};
  if(u.side==='a'&&D&&(u.gauge||0)<100)return{err:`궁극기 게이지가 부족해요 (${Math.floor(u.gauge||0)}%) · 때리거나 맞으면 차요`};
@@ -3755,7 +3765,7 @@ function doSkill(u,k,p){
  if(t&&t.side!==u.side){faceTo(u,t);lunge(u,u.face)}
  if(u.face===3)u.atkL=true;else if(u.face===1)u.atkL=false;
  if(k==='revive'){const dn=revivable()[0];if(dn){const q=freeNear(u.x,u.y,2);if(q){place(dn,...q);dn.hp=Math.round(dn.maxhp*.5);dn.st={};dn.m.hp=dn.hp;dlog(`${u.name}: 부활! ${dn.name}이(가) 다시 일어났어요`,'gold');dpop(dn.id,'부활','heal');u.cd[k]=s.cd;return}}}
- const sl=u.side==='a'?skLv(u.m,k):1,a0=u.atk;u.atk=Math.round(a0*(1+.12*(sl-1))*(u.side==='a'&&!ULT_DESIGNED.has(k)?ULT_BOOST:1));
+ const sl=u.side==='a'?skLv(u.m,k):1,a0=u.atk;u.atk=Math.round(a0*(1+.12*(sl-1))*(u.side==='a'&&!ULT_DESIGNED.has(k)&&SK[k].k!=='heal'?ULT_BOOST:1));
  const wb=D.warn&&D.units.find(z=>z.id===D.warn.u),wbh=wb?wb.hp:0,ek=onMap('e').length;D.pv=null;
  let q;try{D.skillHit=u.side==='a';q=withB(u,p.er,p.ar,t&&!t.aware?1:2,()=>{
   if(s.tg==='a'||s.tg==='da')t=k==='encore'?mates(u).filter(x=>x!==u).sort((a,b)=>b.atk-a.atk)[0]:lowest(mates(u));
@@ -3912,7 +3922,7 @@ function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D
 function pWait(){const L=D&&D.lead;const t=L&&rngTarget(L);if(t)return pAct(()=>{basicHit(L,t)});pAct(()=>{dlog(`${D.lead.name}은(는) 제자리에서 기다렸어요.`)})}
 function pSkill(i){const L=D&&D.lead;if(!L)return;const k=L.skills[i];if(!k)return;const p=plan(L,k);if(p.err){dlog(p.err+' (턴 소비 없음)','bad');hud();return}pAct(()=>doSkill(L,k,p))}
 function pSwitch(){if(!D||D.busy)return;if(D.tq)return dlog('전투 라운드 중에는 차례대로 움직여요. 라운드가 끝나면 대장을 바꿀 수 있어요.','bad'),hud();const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();D.lead=P[(P.indexOf(D.lead)+1)%P.length];syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
-function pEat(v){if(!D||S.food[v]<=0)return;pAct(()=>{S.food[v]--;const pc=v==='p'?.2:.35;for(const u of onMap('a'))withB(u,0,0,2,()=>heal(u,u.maxhp*pc*(hasQ(u.m,'glutton')?2:1)));dlog(v==='p'?'감자를 나눠 먹었어요':'고구마를 나눠 먹었어요','ok');rTop()})}
+/* 던전에서 감자·고구마 먹기(회복)는 삭제 (사용자 요청 2026-12-18) */
 /** 맵 위 유닛 그리기 (숲·동굴 공통) */
 /* ===== 대형 보스 (2×2칸) ===== */
 function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,by=(vy+2)*T,q=EN[u.type],im=GIMG(q.ws);
@@ -4070,7 +4080,7 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  tp:v=>{const id=+v,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length>=4)return toast('출전은 최대 4명이에요');else S.party.push(id);save();P.inn();render()},
  adv:v=>advModal(byId(+v)),
  doadv:v=>{const [id,j]=v.split('|'),m=byId(+id);if(!m||!canAdv(m)||JOBS[j].from!==m.job)return;const r=advReq(m);S.gold-=r.gold;S.marks-=r.mark;m.job=j;m.hp=stats(m).hp;save();render();P.mdet(m.id);if(JOBS[j].aw)awakenModal(m,j);else toast(`${m.name}이(가) ${JOBS[j].n}(으)로 전직했어요!`)},
- rest:()=>{if(S.gold<20)return toast('야식값 20골드가 부족해요');const sl=$('#slpov');if(sl)sl.remove();S.gold-=20;S.roster.forEach(m=>{m.fat=0;m.inj=0;m.rest=0;const mx=stats(m).hp;m.hp=m.hp<=0?Math.round(mx*.3):mx});endDay('rest');render();nightModal('rest',0)},
+ rest:()=>{const sc=snackCost();if(S.gold<sc)return toast(`야식값 ${sc}골드가 부족해요`);const sl=$('#slpov');if(sl)sl.remove();S.gold-=sc;S.roster.forEach(m=>{m.fat=0;m.inj=0;m.rest=0;const mx=stats(m).hp;m.hp=m.hp<=0?Math.round(mx*.3):mx});endDay('rest');render();nightModal('rest',0)},
  dpot:v=>pPot(v),
  brew:v=>{const o=POT[v];if(!o||!canPay(o))return;pay(o);S.pots[v]=(S.pots[v]||0)+1;save();render();P.alchemy();toast(`${o.n}을(를) 만들었어요!`)},
  elix:v=>{const m=byId(+v);if(!m||!canPay(ELIX)||(m.elix||0)>=5)return;pay(ELIX);const old=stats(m).hp;m.elix=(m.elix||0)+1;m.hp=Math.min(stats(m).hp,m.hp+(stats(m).hp-old));save();render();P.alchemy();toast(`${m.name}이(가) 단련의 비약을 마셨어요! (${m.elix}/5)`)},
@@ -4105,7 +4115,6 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  mv:()=>{},
  ret:()=>{if(D&&!B){dSync();retreat()}},
  t2out:()=>t2Leave(),tomine:()=>{closeModal();t2Enter('mine');toast('🚇 덜컹덜컹… 탄광역에 도착했어요')},dat:()=>pAttack(),dwait:()=>pWait(),dtab:()=>pSwitch(),dsk:v=>pSkill(+v),
- eat:v=>{SFX.play('eat');if(D&&D.lead)return pEat(v);if(!D||B||S.food[v]<=0)return;S.food[v]--;const pc=v==='p'?.2:.35;partyM().forEach(m=>{if(m.hp>0){const mx=stats(m).hp;m.hp=Math.min(mx,m.hp+Math.round(mx*pc))}});hud();rTop();toast(v==='p'?'감자를 나눠 먹었어요':'고구마를 나눠 먹었어요')},
  cmd:v=>{const u=B&&B.waiting;if(!u)return;if(v==='def'){u.defending=true;log(`${u.name} 방어 태세`);return endAct()}
   if(v==='atk'||SK[v].tg==='e'){if(v!=='atk'&&u.cd[v]>0)return;B.sel=v;return rBattle()}
   if(u.cd[v]>0)return;useSkill(u,v,null)},
@@ -4114,7 +4123,10 @@ const ACT={dleadmin:()=>{S.opt=S.opt||{};S.opt.dlMin=!S.opt.dlMin;save();render(
  fast:()=>{SET.fast=!SET.fast;rBattle()},
  bdone:()=>{const cb=B.cb,w=B.res.win;B=null;rBattle();rTop();cb(w)},
  reset:()=>modal(`<div class="mhead"><h2>처음부터 시작할까요?</h2><button data-act="close">닫기</button></div><p>모든 용병과 진행 상황이 사라져요.</p><button class="pri" data-act="reset2">네, 새로 시작</button>`),
- reset2:()=>{newGame();S=migrate(S);syncBLD();D=null;B=null;F&&clearInterval(F.iv);F=null;SCREEN='village';save();closeModal();rBattle();render()}};
+ reset2:()=>{newGame();S=migrate(S);syncBLD();D=null;B=null;F&&clearInterval(F.iv);F=null;SCREEN='village';save();closeModal();
+  /* 새로 시작하면 EP.0이 바로 시작되게: 지난 판의 튜토리얼 상태를 비우고(EP0.gen으로 이전 튜토리얼 흐름은 멈춤) 장면·화살표·워치 말풍선도 정리 */
+  EP0.gen=(EP0.gen||0)+1;EP0.run=0;EP0.tut=0;EP0.ev={};CUT.arrow=null;try{cutEnd();epClear()}catch(e){}document.body.classList.remove('tut-joy');['cutdlg','cutwatch','cutsys','cutstart','cutcg','cutfade'].forEach(i=>{const d=$('#'+i);d&&d.remove()});
+  rBattle();render()}};
 /* ===== 확장 ② 시간대 · 길드 명성/기록/업적 · 저장 · 용병단 · 가방 ===== */
 const PHN={morning:'아침',forenoon:'오전',afternoon:'오후',evening:'저녁',night:'밤'};
 const isDusk=()=>['afternoon','evening','night'].includes(S.phase);
@@ -4157,9 +4169,12 @@ function migrate(s){
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.trim())));
 /* 하루 진행 */
 function afterRun(alive){const gb=guestLeave();partyM().filter(m=>m.id!==gb).forEach(m=>{m.ran=1;if(!(m.ps==='cheer'&&Math.random()<.5))m.fat=(m.fat||0)+1;if(alive&&m.hp>0&&m.hp<stats(m).hp*.35)m.inj=Math.max(m.inj||0,1)})}
+/* 그냥 잠들기 회복 배율: 기본 25% × (1 + 숙소 보너스 + 하루 마치기 +10%) → 숙소 Lv.1이면 27.5% */
+const snackCost=()=>S.roster.some(m=>hasQ(m,'thrifty'))?10:20; /* 절약가가 길드에 있으면 야식값 반값 */
+const sleepB=()=>1+.05*(fl('inn')-1)+.1,sleepPct=()=>Math.round(25*sleepB()*10)/10;
 function endDay(mode){
  const log=[];const fed=true; /* 밤마다 감자·고구마를 자동으로 먹던 것은 삭제(사용자 요청). 그때 받던 회복 +10%는 그대로 */
- const innB=1+.05*(fl('inn')-1)+(fed?.1:0);let rec=0;
+ const innB=fed?sleepB():sleepB()-.1;let rec=0;
  S.roster.forEach(m=>{const mx=stats(m).hp;
   if(m.hp>0&&m.hp<mx&&mode!=='rest'){const k=.25*innB*(m.ps==='kind'?1.1:1)*(m.ps==='lazy'?1.2:1);m.hp=Math.min(mx,m.hp+Math.round(mx*k));rec++}
   if(mode==='rest'){m.fat=0;m.inj=0}else{if(!m.ran)m.fat=Math.max(0,(m.fat||0)-1-(fl('inn')>=4?1:0));if(m.inj>0)m.inj--}
@@ -4169,7 +4184,7 @@ function endDay(mode){
  S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.evt=null;S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
 function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
- <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 회복했어요 (기본 25%, 숙소 Lv.${fl('inn')} 보너스 +${(fl('inn')-1)*5}%). 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
+ <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 ${sleepPct()}% 회복했어요${fl('inn')>1?` (숙소 Lv.${fl('inn')} 보너스 포함)`:''}. 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
  <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`세금 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
@@ -4201,7 +4216,7 @@ Object.assign(P,{
   <h2>업적 ${S.ach.length}/${ACH.length}</h2><div class="cards">${ACH.map(a=>{const ok=S.ach.includes(a.id);return`<div class="mc ${ok?'on':''}"><b>${ok?'✓ ':''}${a.n}</b><small>${a.d}</small><small class="dim">보상: 명성 ${a.fame}${a.gold?` · ${a.gold}골드`:''}</small></div>`}).join('')}</div>`,'wide')},
  record(){let bak=null,man=null;try{bak=JSON.parse(localStorage.getItem(KEY+'_bak'))}catch(e){}try{man=JSON.parse(localStorage.getItem(KEY+'_manual'))}catch(e){}
   modal(`<div class="mhead"><h2>저장 · 설정</h2><button data-act="close">닫기</button></div>
-  <p class="dim">행동할 때마다 이 기기와 클라우드(계정)에 자동 저장돼요. 다른 기기에서 같은 계정으로 로그인하면 이어서 할 수 있어요.</p>
+  <p class="dim">${window.__TEST?'행동할 때마다 이 기기에만 자동 저장돼요. 테스트 서버는 클라우드 저장이 꺼져 있어 본 서버 세이브와 섞이지 않아요.':'행동할 때마다 이 기기와 클라우드(계정)에 자동 저장돼요. 다른 기기에서 같은 계정으로 로그인하면 이어서 할 수 있어요.'}</p>
   <div class="mc"><b>배경음악 · ${S.opt.bgm===false?'꺼짐':'켜짐'}</b><small>장면마다 다른 곡이 흘러요 (마을·농장·숲·동굴·보스전). N 키로도 켜고 꺼요.</small><label class="vol">음량 <input type="range" min="0" max="100" data-vol="bgmv" value="${Math.round((S.opt.bgmv??1)*100)}"></label><button data-act="bgm">${S.opt.bgm===false?'배경음악 켜기':'배경음악 끄기'}</button></div><div class="mc"><b>효과음 · ${S.opt.mute?'꺼짐':'켜짐'}</b><small>M 키로도 켜고 끌 수 있어요.</small><label class="vol">음량 <input type="range" min="0" max="100" data-vol="sfxv" value="${Math.round((S.opt.sfxv??1)*100)}"></label><button data-act="mute">${S.opt.mute?'효과음 켜기':'효과음 끄기'}</button></div>
   <button data-act="reset">처음부터 다시 시작</button>`)},
  bag(tab){BAGT=tab||BAGT;const T=[['wpn','무기'],['arm','방어구'],['acc','장신구'],['use','소비'],['mat','제작 재료'],['farm','농장 자원'],['relic','던전 유물'],['quest','퀘스트']];
@@ -4213,7 +4228,7 @@ Object.assign(P,{
   if(BAGT==='mat')body=Object.keys(S.mats).filter(k=>S.mats[k]>0).sort().map(k=>{const l=+k.split(':')[1],p=l*4;return card({i:k.split(':')[0],n:matName(k),q:S.mats[k],d:'몬스터 부산물. 레벨이 높을수록 좋은 장비가 나와요.',use:'대장간 장비 제작',src:'던전 몬스터',price:p,btn:`<button data-act="sellm" data-v="${k}">1개 판매 · ${p}골드</button>`})}).join('')
    +Object.keys(HERB).map(k=>card({i:'h_'+k,n:HERB[k],q:S.herbs[k]||0,d:'던전에서 주운 약초',use:'연금술사의 집에서 물약·비약',src:'던전 몬스터·보물상자'})).join('')
    +card({i:'ironore',n:'철광석',q:S.ore,d:'단단한 철광석',use:'대장간 길드 강화',src:'던전',price:15,btn:S.ore>0?`<button data-act="sello">1개 판매 · 15골드</button>`:''})+Object.keys(RES).filter(k=>!['wheat','carrot'].includes(k)).map(k=>card({i:k,n:RES[k],q:S.res[k]||0,d:RESD[k].split('. ')[1]||'',use:RESD[k].split('. ')[1]||'',src:RESD[k].split('. ')[0]})).join('');
-  if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'던전에서 파티 체력 20% 회복 · 주점 스카우트 비용',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'던전에서 파티 체력 35% 회복',src:'농장 수확'});
+  if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'요리 · 연금술사 소환 · 의뢰 납품',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'요리 · 의뢰 납품',src:'농장 수확'});
   if(BAGT==='relic')body=card({i:'key',n:'보물상자 열쇠',q:S.keys||0,d:'던전 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'던전 보물상자 열기',src:'몬스터(드물게)·정예(30%)·수호자(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'2차 전직 조건',src:'수호자 처치'});
   if(BAGT==='quest'){const L=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);body=L.map(q=>card({n:'의뢰서 · '+QOf(q).n(q),q:1,d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}`,use:q.done?'완료!':'게시판에서 보고',src:'의뢰 게시판'})).join('')+(S.chain&&S.chain<CHAIN.length?card({n:'탐험가의 부탁',q:1,d:CHAIN[S.chain].n,use:'게시판의 연속 의뢰',src:'의뢰 게시판'}):'')||'<p class="dim">받은 의뢰가 없어요. 광장 의뢰 게시판에서 수주하세요.</p>'}
   modal(`<div class="mhead"><h2>가방 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><div class="row">${T.map(([k,n])=>`<button data-act="bagt" data-v="${k}" ${BAGT===k?'class="pri"':''}>${n}</button>`).join('')}</div><div class="cards">${body||'<p class="dim">비어 있어요.</p>'}</div>`,'wide')}
@@ -4243,7 +4258,7 @@ const fl=id=>(S.fac&&S.fac[id])||0;
 /* 건물 기본 모양 · 위치 (core: 철거 불가) */
 const BDEF={
  inn:{n:'숙소(여관)',core:1,...BLD.find(b=>b.id==='inn')},tavern:{n:'주점',core:1,...BLD.find(b=>b.id==='tavern')},forge:{n:'대장간',core:1,...BLD.find(b=>b.id==='forge')},
- clinic:{n:'의료실',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
+ clinic:{n:'편의점 24',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
  alchemy:{n:'연금술사의 집',core:1,...BLD.find(b=>b.id==='alchemy')},
  train:{n:'훈련장',id:'train',x:23,y:4,w:3,d:3,H:10,rh:7,wall:'#a8885a',wallD:'#7e6440',roof:'#8a3a2a',roofD:'#5e2618',mat:'wood',need:2},
  shop:{n:'상점',id:'shop',x:2,y:13,w:3,d:3,H:16,rh:10,wall:'#f0e0c0',wallD:'#c8b490',roof:'#2a8a6a',roofD:'#1c5e48',mat:'frame',need:1},
@@ -4253,7 +4268,7 @@ const FAC={
  inn:{d:'밤 회복 · 농장 수확 시간 단축',eff:l=>`밤 회복 +${(l-1)*5}% · 수확 시간 -${(l-1)*6}%`},
  tavern:{d:'용병 스카우트',eff:l=>`희귀 확률 +${(l-1)*4}% · 영웅 확률 +${(l-1)*2}% · 스카우트 레벨 +${l-1}${l>=3?' · 후보 다시 찾기':''}`},
  forge:{d:'장비 제작',eff:l=>`제작 부위 ${[0,3,5,7,7,7][l]}종${l>=2?' · 상위 등급 확률 +'+(l-1)+'%':''}${l>=4?' · 전설 등급 제작 가능':''}`},
- clinic:{d:'부상 치료',eff:l=>`치료비 -${(l-1)*10}%${l>=3?' · 치료하면 피로도 해소':''}${l>=5?' · 회복 중 패널티 없음':''}`},
+ clinic:{d:'물약 · 생활용품',eff:l=>'물약 · 생활용품 판매'},
  alchemy:{d:'약초 가공 · 물약 제작',eff:l=>`제작 대기열 ${l}칸 · 건조대 ${Math.ceil(l/2)+1}칸${l>=3?' · 제작 시간 1단계 단축':''}`},
  guild:{d:'길드 홀 · 시설 상한 · 부지',eff:l=>`다른 시설 최대 Lv.${Math.min(5,l+1)} · 부지 ${l}단계 · 경험치 +${(l-1)*3}%${l>=3?' · 특별 의뢰':''}`},
  farm:{d:'작물 재배',eff:l=>`작물 ${l>=2?'감자·고구마·밀·당근·약초':'감자·고구마·밀·당근'} · 수확량 +${(l-1)*10}%`},
@@ -4351,7 +4366,7 @@ const QOf=q=>QT.find(x=>x.t===q.t);
 const CHAIN=[{n:'숲에서 붉은 약초 4개 모으기',ok:()=>S.herbs.r>=4,pay:()=>S.herbs.r-=4,d:'숲 던전에서 약초를 모아 오세요. 납품하면 다음 단계로 넘어가요.'},
  {n:'회복 물약 2개 만들어 납품하기',ok:()=>S.pots.heal>=2,pay:()=>S.pots.heal-=2,d:'연금술사의 집에서 회복 물약을 달여 오세요.'},
  {n:'지하 4층 이상에서 부상당한 탐험가 찾기',ok:()=>S.chainFound,pay:()=>{},d:'지하 4층 이상 어딘가에 쓰러진 탐험가가 있다는 소문이에요. 그 칸으로 가 보세요.'},
- {n:'탐험가를 마을로 데려와 치료하기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'의료실 치료비를 대신 내 주세요.'},
+ {n:'탐험가를 마을로 데려와 돌보기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'탐험가가 쉬어 갈 숙소비와 약값을 대신 내 주세요.'},
  {n:'감사의 선물 받기',ok:()=>true,pay:()=>{},d:'회복한 탐험가가 귀한 장비를 건네줘요.'}];
 /* 일일 이벤트 (데이터 기반) */
 const EVT=[
@@ -4376,7 +4391,7 @@ Object.assign(P,{
   modal(`<div class="mhead"><h2>본거지 건설 <small class="dim">${st}단계 · ${STAGE[st]}</small></h2><button data-act="close">닫기</button></div>
   <div class="row">${Object.keys(RES).filter(k=>!['wheat','carrot','dried'].includes(k)).map(k=>`<span class="tag" title="${RESD[k]}">${RES[k]} ${S.res[k]||0}</span>`).join('')}<span class="tag">골드 ${S.gold}</span></div>
   <p class="dim">길드 본부 레벨이 곧 본거지 단계예요. 단계가 오르면 부지가 넓어지고, 다른 시설을 더 높이 올릴 수 있고, 새 시설을 지을 수 있어요. 시설 레벨이 오르면 건물이 커지고 2층·깃발·금빛 장식이 생겨요.</p>
-  <h2>시설</h2><div class="cards">${['guild','forge','clinic','alchemy','farm'].map(rowB).join('')}</div><h2>새 시설</h2><div class="cards">${['train','shop','kitchen','store'].map(rowB).join('')}</div>`,'wide')},
+  <h2>시설</h2><div class="cards">${['guild','forge','alchemy','farm'].map(rowB).join('')}</div><h2>새 시설</h2><div class="cards">${['train','shop','kitchen','store'].map(rowB).join('')}</div>`,'wide')},
  shop(){const sh=shopStock(),dc=1-.05*(Math.max(1,fl('shop'))-1),pr=o=>Math.round(o.p*dc);
   modal(`<div class="mhead"><h2>상점 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><p class="dim">재고는 3일마다 바뀌어요 (다음 갱신: ${sh.until}일차). 상점 레벨이 오르면 진열이 늘고 값이 싸져요. 파는 건 가방에서 할 수 있어요.</p>
   <div class="cards">${sh.items.map((o,i)=>`<div class="mc"><b>${esc(o.n)}</b>${o.it?`<small>${itStat(o.it)}</small>`:''}<small>남은 수량 ${o.left}</small><button class="pri" data-act="shopbuy" data-v="${i}" ${o.left<1||S.gold<pr(o)||(o.it&&S.items.length>=storeCap())?'disabled':''}>${pr(o)}골드</button></div>`).join('')}</div>`)},
@@ -4880,7 +4895,7 @@ const DMOD=[
  {id:'fog',n:'안개 낀 날',ic:'🌫',d:'시야가 좁아지지만 숨은 보물상자와 이벤트가 하나씩 늘어요',vis:18,chest:1,ev:1,w:1},
  {id:'rich',n:'풍요로운 날',ic:'🌿',d:'채집·탐험 이벤트가 3개 더 생겨요 (경험치 -10%)',ev:3,xp:.9,w:1},
  {id:'gold',n:'황금빛 날',ic:'✦',d:'골드 +40% · 적 공격 +10%',gold:1.4,fatk:1.1,w:1},
- {id:'blood',n:'붉은 달',ic:'☾',d:'적 공격 +25% · 대신 경험치 +50%',fatk:1.25,fhp:1.1,xp:1.5,w:1},
+ {id:'blood',n:'붉은 달',ic:'☾',d:'적 공격 +25% · 체력 +10% · 대신 경험치 +50%',fatk:1.25,fhp:1.1,xp:1.5,w:1},
  {id:'elite',n:'정예들의 날',ic:'⚔',d:'정예 몬스터 3배 · 골드 +20% · 열쇠 드롭 2배',elite:3,gold:1.2,key:2,w:1},
  {id:'quiet',n:'고요한 날',ic:'☁',d:'몬스터 무리가 1마리씩 줄어요 (경험치 -15%, 골드 -10%)',grp:-1,xp:.85,gold:.9,w:1},
  {id:'hunt',n:'보물 사냥의 날',ic:'🗝',d:'보물상자 +1 · 열쇠 드롭 2.5배',chest:1,key:2.5,w:1}];
@@ -5599,7 +5614,7 @@ const HITFX={teddy:[261,144,6,0.95,0.9,'dash',1400,80],crus:[263,154,7,0.95,0.85
 /* 하트 에이스 저격: 스코프로 락온한 대상에게 화살이 날아가 맞는 순간 피해 (11-combat-core heartshot → heartLock) */
 function heartLock(u,t){const atk=u.atk,u5=D.u5on||0;ufxStart('heartshot',u,t,{tgt:t.id});let done=0;
  const go=()=>{if(done||!D)return;done=1;let tg=D.units.find(z=>z.id===t.id&&z.on&&z.hp>0);if(!tg)tg=onMap('e').filter(z=>z.hp>0&&cheb(z,u)<=12).sort((a,b)=>cheb(a,u)-cheb(b,u))[0];if(!tg||!u.on||u.hp<=0)return;
-  const a0=u.atk;u.atk=atk;D.skillHit=u.side==='a';D.u5on=u5;try{withB(u,12,0,2,()=>{hit(u,tg,3.6,{crit:.3});if(tg.hp<=0){u.gauge=Math.min(100,(u.gauge||0)+50);log('하트 에이스 저격 처치! 게이지 50% 회복')}})}finally{u.atk=a0;D.skillHit=false;D.u5on=0}
+  const a0=u.atk;u.atk=atk;D.skillHit=u.side==='a';D.u5on=u5;try{withB(u,12,0,2,()=>{hit(u,tg,2.8,{crit:.3});if(tg.hp<=0){u.gauge=Math.min(100,(u.gauge||0)+50);log('하트 에이스 저격 처치! 게이지 50% 회복')}})}finally{u.atk=a0;D.skillHit=false;D.u5on=0}
   try{SFX.play('hit')}catch(e){}reap();hud();draw()};
  if(D.ufx)D.ufx.hitFn=go;setTimeout(go,(window.__noCut?0:UCUT)+2300)}
 function jeoArrow(x,u,g,t,dur,e,T){if(!(u&&u.m&&u.m.uq==='jeogyeok'))return;
@@ -5814,7 +5829,7 @@ function safeStep(u,s){if(!s||!inTele(s[0],s[1]))return s;const alt=D4.map(([dx,
 /* ===== 층 갈림길 ===== */
 const PATHS={
  normal:{n:'평범한 길',ic:'🚪',d:'특별한 일 없이 내려가요'},
- danger:{n:'험한 길',ic:'⚔',d:'적 공격 +20% · 무리 +1 / 골드·경험치 +50% · 열쇠 2배',fhp:1.2,fatk:1.2,grp:1,gold:1.5,xp:1.5,key:2},
+ danger:{n:'험한 길',ic:'⚔',d:'적 체력·공격 +20% · 무리 +1 / 골드·경험치 +50% · 열쇠 2배',fhp:1.2,fatk:1.2,grp:1,gold:1.5,xp:1.5,key:2},
  treasure:{n:'보물의 길',ic:'🗝',d:'보물상자 +2 · 대신 정예 몬스터 2배',chest:2,elite:2},
  herb:{n:'풀숲 길',ic:'🌿',d:'채집·탐험 이벤트 +3 · 적 무리 -1 / 경험치 -10%',ev:3,grp:-1,xp:.9},
  dark:{n:'어두운 길',ic:'🌑',d:'시야가 좁아져요 / 경험치 +30% · 보물상자 +1',vis:18,xp:1.3,chest:1},
@@ -6192,7 +6207,7 @@ async function ep0s13(){epSave('13');if(!CUT.acts.suit){epClear();cutStart();awa
  cutEnd();epClear();window.__bgmForce=undefined;S.ep0.tut=S.ep0.tut||1;epSave('T');return ep0Tut()}
 
 /* ===================== 춘식이워치 튜토리얼 ===================== */
-function epWaitFor(fn,iv=250){return new Promise(res=>{const w=setInterval(()=>{let ok=false;try{ok=fn()}catch(e){}if(ok){clearInterval(w);res()}},iv)})}
+function epWaitFor(fn,iv=250){const g=EP0.gen||0;return new Promise(res=>{const w=setInterval(()=>{if((EP0.gen||0)!==g){clearInterval(w);return}/* 처음부터 다시 시작하면 이전 판의 기다림은 멈춤 */let ok=false;try{ok=fn()}catch(e){}if(ok){clearInterval(w);res()}},iv)})}
 function campArw(){const F=S.roster.filter(m=>m.fav).slice(0,CAMPSP.length);let i=F.findIndex(m=>m.uq==='kail');if(i<0)i=F.length?0:-1;if(i<0)return [.30,.50];const [x,y]=CAMPSP[i];return [x,y-.065]}
 function epObj(t,arrows){S.ep0=S.ep0||{};S.ep0.obj=t||null;CUT.arrow=arrows||null;S.ep0.arw=arrows||null;epHudUpd()}
 const epCur=()=>S.ep0&&!S.ep0.done?S.ep0:S.ep1&&!S.ep1.done?S.ep1:null;
@@ -6200,26 +6215,34 @@ const epObjT=()=>{const E=epCur();if(E&&E.obj)return E.obj;if(S.g0&&S.g0.obj&&!S
 function epHud(){if(!S.ep0||!S.ep0.watch&&!S.ep0.done)return'';const o=epObjT();return`<button class="ep0w ${typeof mtaxDue==='function'&&mtaxDue()?'due':''}" data-act="ep0w" title="춘식이워치" aria-label="춘식이워치"><img src="assets/ep0/watch_face.png?v=2" alt=""><span class="ep0o" ${o?'':'hidden'}>${esc(o)}</span></button>`}
 function epHudUpd(){const b=$('.ep0w .ep0o'),o=epObjT();if(b){b.hidden=!o;b.textContent=o;b.parentNode.classList.toggle('due',typeof mtaxDue==='function'&&mtaxDue())}else if(SCREEN==='village'&&$('#town2')&&S.ep0&&(S.ep0.watch||S.ep0.done)){const sec=$('.townw');if(sec&&!$('.ep0w'))sec.insertAdjacentHTML('beforeend',epHud())}}
 (()=>{for(let i=0;i<=11;i++){const im=new Image();im.src='assets/ep0/watch_e'+i+'.png?v=1'}})();
-async function epW(...t){const snd=!document.querySelector('#cutwatch.shake');const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map((x,i)=>{const o=WA(x);if(i===0&&snd)o.snd='ep0ping';return o}))}
+/* 워치 말풍선이 다른 창을 가리지 않게 (QA #4): 장면 밖에서는 다른 대사·획득 연출이 끝난 뒤에 말하고,
+   설정 같은 창(#modal)이나 그림 창(.uiov)이 열려 있으면 화면 가운데 대신 왼쪽 아래 작은 말풍선(side)으로 말해요.
+   편성창(#ptov)은 원래대로 위쪽에 나와요. */
+async function epW(...t){if(!CUT.on){if($('#dlg')||$('#acq'))await epWaitFor(()=>!$('#dlg')&&!$('#acq'),150);
+  const win=!EP0.dlgSide&&!CUT.on&&!$('#ptov')&&(($('#modal')&&!$('#modal').hidden)||$('.uiov'));if(win){EP0.dlgSide=1;try{return await epW0(...t)}finally{EP0.dlgSide=0}}}
+ return epW0(...t)}
+async function epW0(...t){const snd=!document.querySelector('#cutwatch.shake');const b=$('.ep0w');if(b){b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz')}await epSay(t.map((x,i)=>{const o=WA(x);if(i===0&&snd)o.snd='ep0ping';return o}))}
+/* 튜토리얼 단계 시작 안내: 창이 열려 있으면 닫힌 뒤에 말해요 */
+async function epWq(...t){if(modalOpen())await epWaitFor(()=>!modalOpen());return epW(...t)}
 function epHook(){if(EP0.hooked)return;EP0.hooked=1;
  for(const k of ['quests','roster','mdet','bag','ginfo','eq']){if(typeof P[k]==='function'){const f=P[k];P[k]=(...a)=>{EP0.ev['p:'+k]=1;return f(...a)}}}
  {const f=openParty;openParty=(...a)=>{EP0.ev.party=1;return f(...a)}}
  {const f=t2Open;t2Open=o=>{if(o)EP0.ev['o:'+o.id]=1;return f(o)}}}
 const modalOpen=()=>($('#modal')&&!$('#modal').hidden)||$('.uiov')||$('#dlg')||$('#acq');
-async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const st=()=>S.ep0.tut;
- const step=n=>{S.ep0.tut=n;save()};
+async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,st=()=>S.ep0.tut;
+ const step=n=>{if((EP0.gen||0)!==g)return;/* 지난 판의 튜토리얼이면 새 세이브에 손대지 않음 */S.ep0.tut=n;save()};
  if(SCREEN!=='village')await epWaitFor(()=>SCREEN==='village');
  if(st()<=1){epObj('조이스틱·방향키로 걸어보기',null);document.body.classList.add('tut-joy');const x0=T2.x,y0=T2.y;
   await epW('님앙!! 일단 걸어보셈!','방향키 누르거나 왼쪽 아래 조이스틱 밀면 됨!');
   await epWaitFor(()=>T2.pan!=='ghq1'||Math.hypot((T2.x-x0)*1.33,T2.y-y0)>.1);document.body.classList.remove('tut-joy');
   await epW('님 잘함!!','이제 다음거 ㄱㄱ');step(2)}
  if(st()<=2){epObj('길드 게시판 확인하기',{ghq1:[.25,.48]});EP0.ev={};
-  await epW('게시판 앞에 가서 Z 누르셈!','아니면 게시판 그냥 눌러도 됨! 의뢰 보는 곳임!');
+  await epWq('게시판 앞에 가서 Z 누르셈!','아니면 게시판 그냥 눌러도 됨! 의뢰 보는 곳임!');
   await epWaitFor(()=>EP0.ev['p:quests']);await epWaitFor(()=>!modalOpen());
   await epW('님 잘함!!','의뢰는 나중에 받으면 됨 ㅎㅎ 깨면 돈 줌!');step(3)}
  const doc=()=>S.roster.find(z=>z.uq==='doctor');
  if(st()<=3){if(!(doc()&&S.party.includes(doc().id))){epObj('수용소 「편성」에서 의사맨 파티에 넣기',{ghq1:[.5,.95],plaza:[.76,.40],camp:[.23,.74]});
-  await epW('이제 수용소 가서 의사맨 파티에 넣으셈!','수용소 들어가서 「편성」 누르면 됨!','길드 아래쪽 문으로 나가셈 ㄱㄱ');
+  await epWq('이제 수용소 가서 의사맨 파티에 넣으셈!','수용소 들어가서 「편성」 누르면 됨!','길드 아래쪽 문으로 나가셈 ㄱㄱ');
   await epWaitFor(()=>doc()&&S.party.includes(doc().id));await wait(400);
   if($('#ptov')){EP0.ev={};await epW('님 잘함!! 이제 둘이 같이 싸움!','파티는 최대 4명까지 넣을 수 있음!','오른쪽 아래 작은 칸들이 장비칸임!! 눌러서 장비 확인해보셈!');
    epObj('편성 창 아래 장비칸 눌러서 장비 확인하기',null);await epWaitFor(()=>EP0.ev['p:eq']||!$('#ptov')&&!$('.modal:not([hidden])')&&!modalOpen());
@@ -6227,12 +6250,12 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const st=()=>S.ep0.
   await epWaitFor(()=>!modalOpen());
   if(!EP0.ev['p:eq'])await epW('님 잘함!! 이제 둘이 같이 싸움!','편성 창 아래 장비칸 누르면 장비도 바꿀 수 있음!')}step(4)}
  if(st()<=4){epObj('「공용 숙소」에서 동료 정보 보기',{camp:campArw(),plaza:[.76,.40],ghq1:[.5,.95]});EP0.ev={};
-  await epW('공용 숙소 누르면 용병 목록 볼 수 있음!','들어가서 아무 캐릭터나 눌러보셈!');
+  await epWq('공용 숙소 누르면 용병 목록 볼 수 있음!','들어가서 아무 캐릭터나 눌러보셈!');
   await epWaitFor(()=>EP0.ev['p:mdet']);await wait(600);
   await epW('여기서 레벨업이랑 장비 끼는거 함!','던전에서 주운 장비도 여기서 끼면 됨! 쎄질수록 오래 버팀 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(5)}
  if(st()<=5){epObj('수용소 밖 광장으로 나가기',{camp:[.5,.88]});
-  await epW('님앙 이제 마을 구경 ㄱㄱ','밖으로 나가셈!');
+  await epWq('님앙 이제 마을 구경 ㄱㄱ','밖으로 나가셈!');
   await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza'&&!modalOpen());epObj(null);
   cutStart();EP0.dlgTop=1;await wait(300);
   CUT.ptr={plaza:[.17,.80]};await cutCam(.20,.74,900);await epW('여기 편의점임! 물약이랑 먹을거 사는 곳임!','던전 가기 전에 들르셈!');
@@ -6243,29 +6266,29 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const st=()=>S.ep0.
   CUT.ptr=null;EP0.dlgTop=0;await cutCamBack(800);cutEnd();step(6)}
  const W2={plaza:[.03,.52],west:[.25,.76],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5]};
  if(st()<=6){await wait(800);epObj('서쪽 비밀통로 → 연금술사에게 가기',Object.assign({},W2,{lab:[.5,.53]}));EP0.ev={};
-  await epW('님앙 동료 더 필요하지 않음?','서쪽 상점가 「비밀통로」 들어가면 연금술사 있음!','거기서 동료 소환함! 가보셈 ㄱㄱ');
+  await epWq('님앙 동료 더 필요하지 않음?','서쪽 상점가 「비밀통로」 들어가면 연금술사 있음!','거기서 동료 소환함! 가보셈 ㄱㄱ');
   await epWaitFor(()=>EP0.ev['o:alc']);await wait(700);
   await epW('여기가 연금 소환임!!','감자랑 골드 넣고 돌리면 새 동료 나옴!','많이 넣을수록 쎈 애 나올 확률 올라감 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(7)}
  if(st()<=7){epObj('서쪽 상점가 대장간 가보기',Object.assign({},W2,{west:[.43,.26],lab:[.5,.9]}));EP0.ev={};
-  await epW('다음은 대장간임!','서쪽 상점가 언덕 위에 있음! 가보셈!');
+  await epWq('다음은 대장간임!','서쪽 상점가 언덕 위에 있음! 가보셈!');
   await epWaitFor(()=>EP0.ev['o:forge']||T2.pan==='smithy');await wait(900);
   await epW('여기가 대장간임!!','던전에서 캔 광석 가져오면 장비 만들어줌!','장비 강화도 여기서 함! 쎄지려면 자주 오셈 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(8)}
  if(st()<=8){epObj('서울 감자농장에서 감자 캐기 (하루 1번!)',{plaza:[.5,.97],west:[.93,.5],smithy:[.5,.92],wshop:[.5,.92],lab:[.5,.9],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]});
-  await epW('님앙!! 제일 중요한거 알려줌!!','남쪽 「서울 감자농장」 가서 감자 캐셈!','감자는 하루에 딱 1번만 캘 수 있음!!');
+  await epWq('님앙!! 제일 중요한거 알려줌!!','남쪽 「서울 감자농장」 가서 감자 캐셈!','감자는 하루에 딱 1번만 캘 수 있음!!');
   await epWaitFor(()=>!!$('#fmov'));await wait(600);
-  await epW('씨감자 심고 물이랑 비료 주면 자람!','다 자란거 누르면 뽑을 수 있음 ㅎㅎ','감자는 밥, 요리, 회복, 납품, 연금 소환까지 다 씀!!','매일 꼭 캐셈!! 안 캐면 손해임!!');
+  await epW('씨감자 심고 물이랑 비료 주면 자람!','다 자란거 누르면 뽑을 수 있음 ㅎㅎ','감자는 밥, 요리, 납품, 연금 소환까지 다 씀!!','매일 꼭 캐셈!! 안 캐면 손해임!!');
   await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(9)}
  if(st()<=9){epObj('지하철 · 던전 입구로 가기',{plaza:[.72,.89],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],smithy:[.5,.92],lab:[.5,.9],ghq1:[.5,.95],camp:[.5,.88]});
-  await epW('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 층 고르는거 나옴! 1층 ㄱㄱ');
+  await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 층 고르는거 나옴! 1층 ㄱㄱ');
   await epWaitFor(()=>SCREEN==='dungeon'&&D);epObj(null);const k0=(S.rec&&S.rec.kills)||0;await wait(1500);
   await epW('님앙 던전임!!','몹한테 가까이 가서 공격 버튼 누르셈!','게이지 꽉 차면 궁극기 쓸 수 있음! 의사맨은 힐해줌 ㅎㅎ','아래 용병 정보창이 화면 가리면 위에 ✥ 잡고 끌어서 옮기셈!','▾ 누르면 작게 접힘! ✥ 두 번 누르면 원래 자리로 돌아감 ㅎㅎ');
   await epWaitFor(()=>((S.rec&&S.rec.kills)||0)>k0||SCREEN!=='dungeon');
   if(SCREEN==='dungeon'){await wait(800);await epW('님 잘함!! 첫 처치 ㅊㅋㅊㅋ','오늘은 1층까지만 하셈!','화면에 「귀환」 누르면 마을로 돌아감!')}
   await epWaitFor(()=>SCREEN==='village'&&!modalOpen());step(10)}
  if(st()<=10){const d0=S.day;epObj('수용소 「벽난로 라운지」에서 하루 마치기',{plaza:[.76,.40],camp:[.5,.43],south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],ghq1:[.5,.95]});
-  await epW('오늘 일 끝!! 수고하셈 ㅎㅎ','하루 끝내려면 수용소 「벽난로 라운지」 가서 「하루 마치기」 누르면 됨!','자고 나면 다음 날 아침임! 감자도 다시 캘 수 있음!');
+  await epWq('오늘 일 끝!! 수고하셈 ㅎㅎ','하루 끝내려면 수용소 「벽난로 라운지」 가서 「하루 마치기」 누르면 됨!','자고 나면 다음 날 아침임! 감자도 다시 캘 수 있음!');
   await epWaitFor(()=>S.day>d0&&SCREEN==='village'&&!modalOpen());await wait(800);step(11)}
  if(st()<=11){await wait(400);return ep0End()}}
 async function ep0End(){epObj(null);cutStart();await epW('님앙!! 신입사원 교육 끝남!!','이제 정식 직원임!!','앞으로 열심히 일하셈 ㅎㅎ');cutEmo('me','sigh',1600);await wait(900);await epSay(IN('…나 정말 괜찮은 회사에 들어온 거 맞겠지?'));

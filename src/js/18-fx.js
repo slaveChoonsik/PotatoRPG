@@ -222,7 +222,7 @@ const HITFX={teddy:[261,144,6,0.95,0.9,'dash',1400,80],crus:[263,154,7,0.95,0.85
 /* 하트 에이스 저격: 스코프로 락온한 대상에게 화살이 날아가 맞는 순간 피해 (11-combat-core heartshot → heartLock) */
 function heartLock(u,t){const atk=u.atk,u5=D.u5on||0;ufxStart('heartshot',u,t,{tgt:t.id});let done=0;
  const go=()=>{if(done||!D)return;done=1;let tg=D.units.find(z=>z.id===t.id&&z.on&&z.hp>0);if(!tg)tg=onMap('e').filter(z=>z.hp>0&&cheb(z,u)<=12).sort((a,b)=>cheb(a,u)-cheb(b,u))[0];if(!tg||!u.on||u.hp<=0)return;
-  const a0=u.atk;u.atk=atk;D.skillHit=u.side==='a';D.u5on=u5;try{withB(u,12,0,2,()=>{hit(u,tg,3.6,{crit:.3});if(tg.hp<=0){u.gauge=Math.min(100,(u.gauge||0)+50);log('하트 에이스 저격 처치! 게이지 50% 회복')}})}finally{u.atk=a0;D.skillHit=false;D.u5on=0}
+  const a0=u.atk;u.atk=atk;D.skillHit=u.side==='a';D.u5on=u5;try{withB(u,12,0,2,()=>{hit(u,tg,2.8,{crit:.3});if(tg.hp<=0){u.gauge=Math.min(100,(u.gauge||0)+50);log('하트 에이스 저격 처치! 게이지 50% 회복')}})}finally{u.atk=a0;D.skillHit=false;D.u5on=0}
   try{SFX.play('hit')}catch(e){}reap();hud();draw()};
  if(D.ufx)D.ufx.hitFn=go;setTimeout(go,(window.__noCut?0:UCUT)+2300)}
 function jeoArrow(x,u,g,t,dur,e,T){if(!(u&&u.m&&u.m.uq==='jeogyeok'))return;

@@ -31,7 +31,7 @@ function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.
   h+=`<div class="qbbd ${q.done?'done':''}" style="${X(x+22,y+90,214,120)}"><b>${T.n(q)}</b><small>보상 ${q.rw}골드 · 명성 ${5*q.stars}</small>${q.acc&&!q.done?`<div class="qbpr"><i style="width:${Math.min(100,pr/nd*100)}%"></i></div><small>${T.deliver?'보유':'진행'} ${Math.min(pr,nd)}/${nd}</small>`:''}</div>`;
   const bt=q.done?['완료','',1]:q.acc?[T.deliver?'납품하기':'보상 받기','qdone',!ok]:['수주하기','qacc',0];
   h+=`<button class="qbbtn ${bt[2]?'off':''}" style="${X(x+42,y+225,174,52)}" data-qb="${bt[1]}" data-v="${i}">${bt[0]}</button>`});
- for(let i=L.length;i<6;i++){const x=CX[i%3],y=RY[Math.floor(i/3)];h+=`<div class="qbbd done" style="${X(x+22,y+90,214,120)}"><small>내일 새 의뢰가 붙어요</small></div>`}
+ for(let i=L.length;i<6;i++){const x=CX[i%3],y=RY[Math.floor(i/3)];h+=`<div class="qbbd done" style="${X(x+22,y+90,214,120)}"><small>내일 새 의뢰가 붙어요</small></div><button class="qbbtn off" style="${X(x+42,y+225,174,52)}" data-qb="" disabled>빈 자리</button>`} /* QA #7: 그림에 그려진 분홍 버튼이 글자 없이 비어 보이지 않게 */
  h+=`<div class="qbch" style="${X(140,915,1170,104)}">${c>=CHAIN.length?'<b>연속 의뢰 · 길 잃은 탐험가 — 완료!</b><small>탐험가는 무사히 고향으로 돌아갔어요.</small>':`<div><b>연속 의뢰 · 길 잃은 탐험가 ${c+1}/${CHAIN.length}단계 · ${CHAIN[c].n}</b><small>${CHAIN[c].d}</small></div><button class="qbcb ${CHAIN[c].ok()?'':'off'}" data-qb="chainnext">${c===CHAIN.length-1?'선물 받기':'다음 단계로'}</button>`}</div>`;
  st.innerHTML=h;
  st.onclick=e=>{const t=e.target.closest('[data-qb]');if(!t)return;const a=t.dataset.qb;
@@ -183,7 +183,7 @@ function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
  st.onclick=e=>{const t=e.target.closest('[data-fm]');if(!t)return;const a=t.dataset.fm,v=t.dataset.v;
   if(a==='close'){$('#fmov').remove();return}
   if(a==='tool'){FM.tool=v;return fmR()}
-  if(a==='go'){if(f.on===0){f.on=1;save();return fmR()}if(f.on===1)return fmEnd();return}
+  if(a==='go'){if(f.on===0){f.on=1;save();return fmR()}if(f.on===1)return fmEndAsk();return}
   if(a==='plot'&&f.on===1){const i=+v,c=f.g[i];
    if(c===4){if(FQ)return;return fmQte(i)}
    else if(FM.tool==='seed'){if(c!==0)return toast('이미 심은 칸이에요');if(f.seed<=0)return toast('씨감자가 없어요');f.seed--;f.g[i]=1}
@@ -191,6 +191,11 @@ function fmR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
    else{if(c<1||c>3)return toast('씨감자를 심은 칸에 비료를 줘요');if(f.fert<=0)return toast('비료가 없어요');f.fert--;f.g[i]=Math.min(4,c+2)}
    f.turn--;f.tick++;if(f.tick%3===0)f.g=f.g.map(x=>x>=1&&x<=3?x+1:x);
    save();if(f.turn<=0)return fmEnd();fmR()}};}
+/* 농사 끝내기: 턴이나 씨감자·밭의 감자가 남아 있으면 한 번 더 물어봐요 (QA #3) */
+function fmEndAsk(){const f=fmS();if(f.on!==1)return;const gr=f.g.filter(v=>v>=1&&v<=3).length,rd=f.g.filter(v=>v===4).length;
+ if(f.turn<=0||(f.seed<=0&&!gr&&!rd))return fmEnd();
+ const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>농사를 끝낼까요?</b><p>아직 <em>${f.turn}턴</em>이 남았어요.<br><small>${[f.seed>0?`씨감자 ${f.seed}개`:'',gr?`자라는 감자 ${gr}칸`:'',rd?`수확 가능 ${rd}칸`:''].filter(Boolean).join(' · ')}</small></p><p class="rw">${gr||rd?'밭에 남은 감자는 수확되지 않고 사라져요. ':''}오늘은 다시 할 수 없어요.</p><div class="row"><button data-c="0">계속하기</button><button class="pri" data-c="1">끝내기</button></div></div>`;
+ d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.c==='1')fmEnd()}}
 function fmEnd(){const f=fmS();if(f.on!==1)return;f.on=2;const mul=S.bonus&&S.bonus.day===S.day&&S.bonus.farm?2:1,n=f.got*mul;S.food.p+=n;let g=0;if(f.got>=f.goal){g=80+fl('farm')*30;S.gold+=g}S.farmed=true;S.rec.harvest=(S.rec.harvest||0)+n;save();render();fmR();
  toast(`🥔 감자 ${n}개 수확!${mul>1?' (풍작 2배)':''}${g?` · 목표 달성 골드 +${g}`:''}`)}
 

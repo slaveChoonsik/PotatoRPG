@@ -164,7 +164,7 @@ function safeStep(u,s){if(!s||!inTele(s[0],s[1]))return s;const alt=D4.map(([dx,
 /* ===== 층 갈림길 ===== */
 const PATHS={
  normal:{n:'평범한 길',ic:'🚪',d:'특별한 일 없이 내려가요'},
- danger:{n:'험한 길',ic:'⚔',d:'적 공격 +20% · 무리 +1 / 골드·경험치 +50% · 열쇠 2배',fhp:1.2,fatk:1.2,grp:1,gold:1.5,xp:1.5,key:2},
+ danger:{n:'험한 길',ic:'⚔',d:'적 체력·공격 +20% · 무리 +1 / 골드·경험치 +50% · 열쇠 2배',fhp:1.2,fatk:1.2,grp:1,gold:1.5,xp:1.5,key:2},
  treasure:{n:'보물의 길',ic:'🗝',d:'보물상자 +2 · 대신 정예 몬스터 2배',chest:2,elite:2},
  herb:{n:'풀숲 길',ic:'🌿',d:'채집·탐험 이벤트 +3 · 적 무리 -1 / 경험치 -10%',ev:3,grp:-1,xp:.9},
  dark:{n:'어두운 길',ic:'🌑',d:'시야가 좁아져요 / 경험치 +30% · 보물상자 +1',vis:18,xp:1.3,chest:1},

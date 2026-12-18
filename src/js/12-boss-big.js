@@ -20,7 +20,8 @@ function mkAlly(r){const s=stats(r);return{id:'a'+r.id,side:'a',m:r,name:r.name,
 // 맵 전투에서는 파티 4명이 한 마리를 둘러싸므로 적을 더 튼튼하고 세게 (보스는 조금 덜)
 const FOE_HP=2.15,FOE_ATK=1.7,FOE_DEF=1.3,BOSS_HP=1.45,BOSS_ATK=1.3;
 function mkFoe(t,x,y,boss){return foeTrait(mkFoe0(t,x,y,boss))}
-function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length+(S.guest&&S.guest.on?1:0))]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),hp:Math.round(d.hp*fmul(D.floor)*(d.boss?BOSS_HP:FOE_HP)),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
+/* 적 체력에도 m(층·마트·초보·파티 인원·이상 현상)과 hm(체력 배율·난이도·오늘의 던전/길의 fhp)을 붙인다 (2026-12-18 QA #2) */
+function mkFoe0(t,x,y,boss){const d=EN[t],ps=D.mart?[.7,.7,.82,.92,1][Math.min(4,partyM().filter(z=>z.hp>0).length+(S.guest&&S.guest.on?1:0))]:1,m=fmul(D.floor)*(D.novice?.8:D.mart?.9:1)*ps*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.2:1),hm=(d.boss?BOSS_HP:FOE_HP)*dif().hp*(DM().fhp||1),am=(d.boss?BOSS_ATK:FOE_ATK)*dif().atk*(DM().fatk||1);return{id:'e'+(++D.uid),side:'e',type:t,boss:!!d.boss,name:d.n,maxhp:Math.round(d.hp*m*hm),hp:Math.round(d.hp*m*hm),atk:Math.round(d.atk*m*am),def:Math.round(d.def*m*FOE_DEF),spd:d.spd+Math.floor(D.floor/4),crit:.05,cd:{},st:{},x,y,face:2,on:true,aware:false,home:[x,y],still:!!boss}}
 function freeNear(x,y,r=3){if(dWalk(x,y)&&!occAt(x,y))return[x,y];for(let k=1;k<=r;k++)for(let a=-k;a<=k;a++)for(let b=-k;b<=k;b++){if(Math.max(Math.abs(a),Math.abs(b))!==k)continue;const X=x+a,Y=y+b;if(dWalk(X,Y)&&!occAt(X,Y)&&!(X===D.sx&&Y===D.sy))return[X,Y]}return null}
 function place(u,x,y){u.x=x;u.y=y;u.ax=null;u.on=true}
 function syncLead(anim){const L=D.lead;if(!L)return;if(anim){D.pax=L.ax;D.pay=L.ay;D.pat=L.at}else{D.pax=null;D.pat=0}D.px=L.x;D.py=L.y;reveal()}
@@ -47,7 +48,7 @@ function frontFoe(u){const [dx,dy]=D4[u.face]||D4[2],o=occAt(u.x+dx,u.y+dy);retu
 function lineFoe(u,r=5){const [dx,dy]=D4[u.face]||D4[2];let x=u.x,y=u.y;for(let i=0;i<r;i++){x+=dx;y+=dy;if(!dWalk(x,y))return null;const o=occAt(x,y);if(o)return o.side!==u.side&&o.hp>0?o:null}return null}
 function aligned4(u,t){return(u.x===t.x||u.y===t.y)&&man(u,t)<=5}
 /** 스킬을 지금 쓸 수 있는가 → 실행 계획 (대상·범위). 못 쓰면 null + 이유 */
-function snipeT(u){const fs=onMap(u.side==='a'?'e':'a').filter(z=>z.hp>0&&cheb(z,u)<=12);if(!fs.length)return null;return fs.sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp||cheb(b,u)-cheb(a,u))[0]}
+function snipeT(u){const fs=onMap(u.side==='a'?'e':'a').filter(z=>z.hp>0&&cheb(z,u)<=12);if(!fs.length)return null;return fs.sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp||(b.aware?1:0)-(a.aware?1:0)||cheb(a,u)-cheb(b,u))[0]} /* QA #9: 체력 비율이 같으면 이미 알아챈 적 → 가까운 적 순 */
 function plan(u,k){
  const s=SK[k];if(u.cd[k]>0)return{err:`${s.n}은(는) ${u.cd[k]}턴 뒤에 쓸 수 있어요`};
  if(u.side==='a'&&D&&(u.gauge||0)<100)return{err:`궁극기 게이지가 부족해요 (${Math.floor(u.gauge||0)}%) · 때리거나 맞으면 차요`};
@@ -64,7 +65,7 @@ function doSkill(u,k,p){
  if(t&&t.side!==u.side){faceTo(u,t);lunge(u,u.face)}
  if(u.face===3)u.atkL=true;else if(u.face===1)u.atkL=false;
  if(k==='revive'){const dn=revivable()[0];if(dn){const q=freeNear(u.x,u.y,2);if(q){place(dn,...q);dn.hp=Math.round(dn.maxhp*.5);dn.st={};dn.m.hp=dn.hp;dlog(`${u.name}: 부활! ${dn.name}이(가) 다시 일어났어요`,'gold');dpop(dn.id,'부활','heal');u.cd[k]=s.cd;return}}}
- const sl=u.side==='a'?skLv(u.m,k):1,a0=u.atk;u.atk=Math.round(a0*(1+.12*(sl-1))*(u.side==='a'&&!ULT_DESIGNED.has(k)?ULT_BOOST:1));
+ const sl=u.side==='a'?skLv(u.m,k):1,a0=u.atk;u.atk=Math.round(a0*(1+.12*(sl-1))*(u.side==='a'&&!ULT_DESIGNED.has(k)&&SK[k].k!=='heal'?ULT_BOOST:1));
  const wb=D.warn&&D.units.find(z=>z.id===D.warn.u),wbh=wb?wb.hp:0,ek=onMap('e').length;D.pv=null;
  let q;try{D.skillHit=u.side==='a';q=withB(u,p.er,p.ar,t&&!t.aware?1:2,()=>{
   if(s.tg==='a'||s.tg==='da')t=k==='encore'?mates(u).filter(x=>x!==u).sort((a,b)=>b.atk-a.atk)[0]:lowest(mates(u));
@@ -221,7 +222,7 @@ function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D
 function pWait(){const L=D&&D.lead;const t=L&&rngTarget(L);if(t)return pAct(()=>{basicHit(L,t)});pAct(()=>{dlog(`${D.lead.name}은(는) 제자리에서 기다렸어요.`)})}
 function pSkill(i){const L=D&&D.lead;if(!L)return;const k=L.skills[i];if(!k)return;const p=plan(L,k);if(p.err){dlog(p.err+' (턴 소비 없음)','bad');hud();return}pAct(()=>doSkill(L,k,p))}
 function pSwitch(){if(!D||D.busy)return;if(D.tq)return dlog('전투 라운드 중에는 차례대로 움직여요. 라운드가 끝나면 대장을 바꿀 수 있어요.','bad'),hud();const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();D.lead=P[(P.indexOf(D.lead)+1)%P.length];syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
-function pEat(v){if(!D||S.food[v]<=0)return;pAct(()=>{S.food[v]--;const pc=v==='p'?.2:.35;for(const u of onMap('a'))withB(u,0,0,2,()=>heal(u,u.maxhp*pc*(hasQ(u.m,'glutton')?2:1)));dlog(v==='p'?'감자를 나눠 먹었어요':'고구마를 나눠 먹었어요','ok');rTop()})}
+/* 던전에서 감자·고구마 먹기(회복)는 삭제 (사용자 요청 2026-12-18) */
 /** 맵 위 유닛 그리기 (숲·동굴 공통) */
 /* ===== 대형 보스 (2×2칸) ===== */
 function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,by=(vy+2)*T,q=EN[u.type],im=GIMG(q.ws);

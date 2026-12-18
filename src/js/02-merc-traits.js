@@ -8,7 +8,7 @@ Object.assign(QK,{
  porter:{n:'짐꾼',g:1,d:'출전하면 모든 채집 이벤트(약초·벌목·광맥)에서 자원 +1'},
  lockpick:{n:'자물쇠따기',g:1,sp:1,d:'열쇠 없이 보물상자 자물쇠를 딸 수 있어요 (등급이 높을수록 잘 따요: 일반 35% · 희귀 50% · 영웅 65% · 전설 80%)'},
  explorer:{n:'탐험가',g:1,d:'출전하면 보물상자 골드 +30%'},
- thrifty:{n:'절약가',g:1,d:'자기 치료비 -40%'},
+ thrifty:{n:'절약가',g:1,d:'길드에 있으면 야식값 반값'},
  smith:{n:'대장장이 기질',g:1,d:'길드에 있으면 대장간 제작비 -20%'},
  veteran:{n:'노련한 전사',g:1,d:'전투 경험치 +15%'},
  focus:{n:'집중력',g:1,d:'치명타 +4%'}});
@@ -17,7 +17,7 @@ const PERS={brave:{n:'용감함',d:'공격 +3%'},calm:{n:'침착함',d:'방어 +
 const GTYPE={bal:{n:'균형형',d:'고르게 성장',g:[1,1,1,1]},hp:{n:'체력형',d:'체력이 잘 오름',g:[1.25,.95,1,.95]},atk:{n:'공격형',d:'공격이 잘 오름',g:[.95,1.2,.95,1]},
  def:{n:'수비형',d:'방어가 잘 오름',g:[1.1,.95,1.2,.9]},spd:{n:'속도형',d:'속도가 잘 오름',g:[.95,1.05,.9,1.25]}};
 const rollPers=()=>pick(Object.keys(PERS)),rollGT=()=>pick(['bal','bal','hp','atk','def','spd']);
-const COND={ok:{n:'정상',c:'#7ad67a',d:'문제없어요'},tired:{n:'피로',c:'#e8c25a',d:'공격·속도 -8% · 하루 쉬면 풀려요'},hurt:{n:'경미한 부상',c:'#ff9a5a',d:'공격·방어·속도 -10% · 하루 지나거나 치료하면 나아요'},
+const COND={ok:{n:'정상',c:'#7ad67a',d:'문제없어요'},tired:{n:'피로',c:'#e8c25a',d:'공격·속도 -8% · 하루 쉬면 풀려요'},hurt:{n:'경미한 부상',c:'#ff9a5a',d:'공격·방어·속도 -10% · 하루 지나면 나아요'},
  severe:{n:'중상',c:'#ff5a5a',d:'출정 불가 · 하루 마치기에서 야식 먹고 자면 나아요'},rest:{n:'회복 중',c:'#7ab8ff',d:'치료 직후라 오늘은 공격·방어 -10%'}};
 function condOf(m){if(m.hp<=0)return'severe';if(m.rest)return'rest';if((m.inj||0)>0)return'hurt';if((m.fat||0)>=2)return'tired';return'ok'}
 const condHtml=m=>{const k=condOf(m),c=COND[k];return`<span class="cnd" data-tip="컨디션 ${c.n} — ${c.d}" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`};
@@ -44,7 +44,7 @@ function stats(m){if(m.gst)return{...m.gst}; /* 빌린 용병: 빌린 순간의 
  if(hasQ(m,'focus'))crit+=.04;
  if(m.tb){hp*=1+(m.tb.hp||0)/100;atk*=1+(m.tb.atk||0)/100;def*=1+(m.tb.def||0)/100}
  {const pb=S&&S.petOn&&typeof PETB!=='undefined'&&PETB[S.petOn];if(pb&&S.party&&S.party.includes(m.id)){const [k,v]=pb;if(k==='all'){hp*=1+v;atk*=1+v;def*=1+v;spd*=1+v}else if(k==='crit')crit+=v;else if(k==='hp')hp*=1+v;else if(k==='atk')atk*=1+v;else if(k==='def')def*=1+v;else if(k==='spd')spd*=1+v}}
- {const bf=typeof BUFF==='function'&&S&&BUFF();if(bf){hp*=1+(bf.b.hp||0);atk*=1+(bf.b.atk||0);def*=1+(bf.b.def||0);spd*=1+(bf.b.spd||0)}}
+ {const bf=typeof BUFF==='function'&&S&&BUFF();if(bf){const gm=m.qk&&hasQ(m,'glutton')?1.5:1;hp*=1+(bf.b.hp||0)*gm;atk*=1+(bf.b.atk||0)*gm;def*=1+(bf.b.def||0)*gm;spd*=1+(bf.b.spd||0)*gm}}
  if(m.ps==='brave')atk*=1.03;if(m.ps==='calm')def*=1.03;if(m.ps==='quiet')crit+=.02;if(m.ps==='lazy')spd*=.97;
  {const k=condOf(m);if(k==='tired'){atk*=.92;spd*=.92}if(k==='hurt'){atk*=.9;def*=.9;spd*=.9}if(k==='rest'){atk*=.9;def*=.9}}
  crit=Math.max(0,crit);
@@ -91,7 +91,7 @@ function mk(base,lv){
 /* 주점 스카우트: 감자 + 골드를 내고 용병을 데려온다 */
 const SCOUT={
  basic:{n:'동네 수소문',pot:1,gold:60,d:'아무 직업 · 낮은 레벨이 많아요 · 희귀 22% · 영웅 4%'},
- elite:{n:'정예 수소문',pot:3,gold:220,d:'직업을 고를 수 있어요 · 길드 최고 레벨 근처 · 25% 확률로 1차 전직자 · 희귀 45% · 영웅 18% · 전설 용병(뮤디·도야·휴대용티슈·블화)이 1% 확률로 찾아와요'}};
+ elite:{n:'정예 수소문',pot:3,gold:220,d:'직업을 고를 수 있어요 · 길드 최고 레벨 근처 · 희귀 45% · 영웅 18% · 전설 용병(뮤디·도야·휴대용티슈·블화)이 1% 확률로 찾아와요'}};
 const UQ_CHANCE=.01;
 function doScout(kind,base){
  const o=SCOUT[kind];if(!o||S.scout||S.roster.length>=capOf()||S.food.p<o.pot||S.gold<o.gold)return null;
@@ -102,7 +102,7 @@ function doScout(kind,base){
  if(!uq){const rg=rollGrade(kind);if(Math.random()<({E:.35,R:.15,N:.08}[rg]||0))uq=pick(free(rg))||null} // 영웅 등급이 뜨면 가끔 이름 있는 영웅(라파·티티)
  if(uq){const u=UNIQ[uq];m=mk(u.base,Math.max(u.lv,kind==='elite'?top:1));Object.assign(m,{name:u.name,job:u.job,uq,qk:UQQK[uq]||[],gr:u.gr||'L'})}
  else if(kind==='basic'){m=mk(pick(Object.keys(CL)),R(1,Math.max(1,Math.min(top-2,S.ckpt+2))))}
- else{const b=CL[base]?base:pick(Object.keys(CL));m=mk(b,R(Math.max(1,top-2),top+1));m.gr=rollGrade('elite');if(Math.random()<.25){const opts=Object.entries(JOBS).filter(([,j])=>j.from===b&&!j.uq);if(opts.length){m.job=pick(opts)[0];m.lv=Math.max(m.lv,10)}}}
+ else{const b=CL[base]?base:pick(Object.keys(CL));m=mk(b,R(Math.max(1,top-2),top+1));m.gr=rollGrade('elite')}
  m.hp=stats(m).hp;S.scout=m;save();return m}
 function genTavern(){return[]}
 function newGame(){
@@ -241,7 +241,7 @@ const ic=(n,alt)=>`<img class="px ic" src="${icon(n)}" alt="${alt||''}">`;
 const II=(k,c='')=>{const i=ICI[k];return i==null?`<img class="ii ${c}" src="${ICB}" alt="">`:`<img class="ii ${c}" src="${ICB}" alt="" style="background:url(assets/i/atlas_v15.png?v=1) ${(i%16)/15*100}% ${Math.floor(i/16)/10*100}%/1600% 1100%">`};
 
 const BUILD=[
- {id:'inn',n:'여관',d:'파티 편성 · 전직 · 휴식'},{id:'tavern',n:'주점',d:'용병 고용'},{id:'clinic',n:'의료시설',d:'부상 치료'},
+ {id:'inn',n:'여관',d:'파티 편성 · 휴식'},{id:'tavern',n:'주점',d:'용병 고용'},{id:'clinic',n:'편의점 24',d:'물약 · 생활용품'},
  {id:'forge',n:'대장간',d:'장비 강화'},{id:'farm',n:'농장',d:'아침 수확'},{id:'guild',n:'길드 본부',d:'길드마스터 도야 · 주간 세금'},{id:'alchemy',n:'연금술사의 집',d:'약초로 물약 달이기'},{id:'cave',n:'던전 입구',d:'지하 미궁'}];
 let TW=400,TH=256,OX=200,OY=48,TS=1;
 function sizeTown(){TS=Math.min(6,Math.max(1,Math.ceil(innerWidth*(window.devicePixelRatio||1)/400)));const W=innerWidth,H=Math.max(240,innerHeight),ar=W/H;if(ar>=400/256){TH=256;TW=Math.round(256*ar);OX=Math.round(TW/2);OY=48}else{TW=400;TH=Math.round(400/ar);OX=200;OY=48+Math.round((TH-256)/2)}return[W,H]}
@@ -256,7 +256,7 @@ const BLD=[
  {id:'guild',x:18,y:9,w:4,d:4,H:24,rh:12,wall:'#c8c0b0',wallD:'#9a9284',roof:'#2a4a8a',roofD:'#1a3060',mat:'stone',two:1,flag:1},
  {id:'alchemy',x:8,y:22,w:3,d:3,H:16,rh:11,wall:'#cfc0dc',wallD:'#a898b8',roof:'#5a3a8a',roofD:'#3a2460',mat:'frame',chim:1}];
 let ST=null,HULL={},DYN={},WALK=[],HOV=null,TA=0,TT=0,PH=[],DH=[];
-const TNAME={inn:'여관',tavern:'주점',clinic:'의료시설',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'연금술사의 집'};
+const TNAME={inn:'여관',tavern:'주점',clinic:'편의점 24',forge:'대장간',farm:'농장',cave:'던전 입구',guild:'길드 본부',house1:'주민의 집',alchemy:'연금술사의 집'};
 function pr(id,n,x,y,w,h){const [sx,sy]=iso(x,y);PH.push({id,n,r:[sx-w/2,sy-h,w,h+2]})}
 function tileAt(x,y){
  if(x<0||y<0||x>27||y>27)return'forest';

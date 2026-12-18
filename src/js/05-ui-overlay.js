@@ -215,7 +215,7 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
   if(S.res.iore)L.push({ic:II('ironore'),n:'철광석',q:S.res.iore,l2:`보유 ${S.res.iore}개`,d:'탄광에서 캔 철광석<br>사용: 대장간 제련소에서 철괴로'});
   if(S.ore)L.push({ic:II('ironore'),n:'철괴',q:S.ore,l2:`보유 ${S.ore}개`,d:'제련한 철괴<br>사용: 대장간 제작·강화',b2:{t:'1개 판매 · 15골드',a:'sello'}});
   Object.keys(RES).filter(k=>!['wheat','carrot','iore'].includes(k)&&S.res[k]>0).forEach(k=>L.push({ic:II(k),n:RES[k],q:S.res[k],l2:`보유 ${S.res[k]}개`,d:(RESD[k]||'').replace('. ','<br>')}))}
- if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 던전에서 파티 체력 20% 회복 · 요리 · 연금소환'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 던전에서 파티 체력 35% 회복'})}
+ if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 의뢰 납품'})}
  if(t==='etc'){if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
   if(S.ep1&&S.ep1.mochi)L.push({ic:'<img src="assets/ep1/mochi.png?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'초코크림찹쌀떡',q:1,l2:'퀘스트 아이템 · 판매·사용·버리기 불가',d:'광진마트에서만 판매하는 초코크림찹쌀떡. 의사맨이 언제 챙겼는지는 아무도 모른다. 길드마스터가 몹시 먹고 싶어 한다.'});
   const Q=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);Q.forEach(q=>L.push({ic:'📜',n:'의뢰서',q:1,l2:QOf(q).n(q),d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}<br>${q.done?'완료! 게시판에서 보고':'진행 중'}`}))}
@@ -325,11 +325,11 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
   if(a==='pg'){if(t.classList.contains('off'))return;DS.pg+=+t.dataset.v;return openDsel()}
   if(a==='go'){const k=t.dataset.a;$('#dsov').remove();if(k==='cave')return caveModalOld();ACT[k]&&ACT[k]()}}}
 /* ===== 하루 마치기 UI (assets/ui/sleep.jpg 1670x941) ===== */
-function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=20,down=S.roster.filter(m=>m.hp<=0).length;
+function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=snackCost(),down=S.roster.filter(m=>m.hp<=0).length;
  st.innerHTML=`<button class="uix slx" style="${X(1536,40,74,70)}" data-sl="close">✕</button>
  
- <button class="slop a ${ok?'':'off'}" style="${X(272,532,526,236)}" data-sl="rest"><span>🍜</span><b>야식 먹고 자기</b><em>💰 20골드 <i>(보유 ${numF(S.gold)})</i></em><small>따끈한 감자 야식을 먹고 푹 자요.<br>모두 완전 회복 · 피로·부상 회복${down?`<br>쓰러진 용병 ${down}명도 30%로 깨어나요`:''}</small></button>
- <button class="slop b" style="${X(872,532,526,236)}" data-sl="sleep2"><span>💤</span><b>그냥 잠들기</b><em>무료</em><small>쓰러지지 않은 용병만 체력 25% 회복.<br>출전하지 않은 용병은 피로가 풀려요.</small></button>`;
+ <button class="slop a ${ok?'':'off'}" style="${X(272,532,526,236)}" data-sl="rest"><span>🍜</span><b>야식 먹고 자기</b><em>💰 ${snackCost()}골드${snackCost()<20?' (절약가 할인)':''} <i>(보유 ${numF(S.gold)})</i></em><small>따끈한 감자 야식을 먹고 푹 자요.<br>모두 완전 회복 · 피로·부상 회복${down?`<br>쓰러진 용병 ${down}명도 30%로 깨어나요`:''}</small></button>
+ <button class="slop b" style="${X(872,532,526,236)}" data-sl="sleep2"><span>💤</span><b>그냥 잠들기</b><em>무료</em><small>쓰러지지 않은 용병만 체력 ${sleepPct()}% 회복.<br>출전하지 않은 용병은 피로가 풀려요.</small></button>`;
  st.onclick=e=>{const t=e.target.closest('[data-sl]');if(!t)return;const a=t.dataset.sl;if(a==='close')return $('#slpov').remove();
-  if(a==='rest'){if(!ok)return toast('야식값 20골드가 부족해요');try{SFX.play('eat')}catch(e){}return ACT.rest()}
+  if(a==='rest'){if(!ok)return toast(`야식값 ${snackCost()}골드가 부족해요`);try{SFX.play('eat')}catch(e){}return ACT.rest()}
   if(a==='sleep2'){try{SFX.play('ui')}catch(e){}return ACT.sleep2()}}}
