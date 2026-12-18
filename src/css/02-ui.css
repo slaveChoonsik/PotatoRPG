@@ -63,6 +63,8 @@
 #slpov .slrb{position:absolute;display:flex;align-items:center;justify-content:center;font-size:1.7cqw;font-weight:900;color:#fff;text-shadow:0 .2cqw 0 #6a1a5a}
 #rwov .uist>div,#rwov .rwok{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
 #rwov .uist{animation:sqPop .45s cubic-bezier(.2,1.4,.4,1)}
+/* 완주 화면 위 업적 알림이 제목·설명 글을 가리지 않게 맨 위(왕관 자리)에 작게 */
+body:has(#rwov) #toast{top:1.5%!important;gap:4px}body:has(#rwov) #toast>*{font-size:14px;padding:6px 16px}
 #rwov .rwt{font-size:2.6cqw;font-weight:900;color:#fff5d0;text-shadow:0 .2cqw 0 #4a0a5a}
 #rwov .rwf{flex-direction:column;gap:.3cqw;font-size:1.45cqw;font-weight:800;color:#6a3a50;line-height:1.45;word-break:keep-all;padding:0 3cqw}
 #rwov .rwf small{font-size:1.1cqw;color:#9a5a70;font-weight:700}
