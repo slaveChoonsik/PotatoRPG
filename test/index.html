@@ -6684,7 +6684,7 @@ async function ep0s05(){epSave('05');if(T2.pan!=='ghq2'||!CUT.acts.suit){epClear
 async function ep0s06(){epSave('06');epClear();cutStart();window.__bgmForce='ep0silly';await cutFade(1,500);await cutGo('plaza',.50,.37,2);cutAct('suit','suit',.53,.37,'idle');cutFade(0,700);await wait(300);
  const p=cutWalk('suit',.66,.345,{spd:.2,end:'stand'});await wait(500);await cutWalk('me',.61,.355,{spd:.2,face:1});await p;
  await cutCam(.72,.20,900);await epSay(IN('설마 여기는 아니겠지.'));
- cutAct('suit','suit',.66,.345,'point',{once:1,ms:240});await wait(800);await epSay(IN('……진짜 여기네.'));await cutCamBack(600);
+ cutAct('suit','suit',CUT.acts.suit.x,CUT.acts.suit.y,'point',{once:1,ms:240})/* 걸어서 멈춘 자리 그대로 (화단 칸으로 튀지 않게) */;await wait(800);await epSay(IN('……진짜 여기네.'));await cutCamBack(600);
  cutAnim('suit','idle');await epSay(SU('님앙 이제 여기 머물면 됨! 숙소도 주고 좋은 직장임!',3));cutEmo('suit','shine',1500);await wait(600);
  await epSay(ME('저기… 숙소 이름이 왜 수용소인가요?'));await wait(300);
  await cutWalk('suit',.694,.325,{spd:.22});CUT.acts.suit.vis=0;try{SFX.play('door')}catch(e){}await wait(300);await cutWalk('me',.694,.33,{spd:.2});await cutFade(1,500);return ep0s07()}
