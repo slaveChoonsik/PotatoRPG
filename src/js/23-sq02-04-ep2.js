@@ -146,11 +146,11 @@ const SQ4AFTER=['저번에 말씀드렸던 이야기요? 저도 자세한 건 �
 function sq4Visit(){const V=S.cvsVisit||(S.cvsVisit={last:null,streak:0});if(V.last===S.day)return;V.streak=V.last===S.day-1?(V.streak||0)+1:1;V.last=S.day;S.sq=S.sq||{};if(!S.sq.SQ_004)S.sq.SQ_004={st:'VISIT_RECORDED'};const Q=S.sq.SQ_004;if(Q.st!=='COMPLETED'&&V.streak>=2&&(Q.st==='VISIT_RECORDED'||Q.st==='LOCKED'))Q.st='AVAILABLE';save()}
 /* 전설 컷씬: 오래된 기록 · 거대한 빛 · 실루엣 · 저주 (신의 얼굴·이름은 그리지 않아요) */
 function sq4Legend(step){const d=$('#sqleg')||cutOv('sqleg');if(step===0){d.innerHTML=`<div class="pg"><i class="lt"></i><div class="sil">${'<b></b>'.repeat(7)}</div><i class="cu"></i></div>`;void d.offsetWidth;d.classList.add('on')}d.dataset.s=step;if(step<0){d.classList.remove('on');return wait(700).then(()=>d.remove())}return wait(600)}
-function sq4Flash(){const L=[['assets/town/plaza.jpg?v=3','어딜 가나 마주치는 대머리들.']];
+function sq4Flash(){const L=[['assets/town/plaza3.webp?v=2','어딜 가나 마주치는 대머리들.']];
  if(S.pets&&(S.pets.includes('mong1')||S.pets.includes('mong')))L.push([S.pets.includes('mong1')?'assets/pet/mong1_ic.png?v=1':'assets/pet/mong_ic.png?v=2',null,'pet']);
  L.push(['assets/ep0/cg_subway.jpg?v=1','서울 한복판에 존재하는 던전들.']);
  if(S.ep1&&S.ep1.done)L.push(['assets/ep1/cg_guildmaster.jpg?v=1',null]);
- L.push(['assets/town/north.jpg?v=3',null]);return L}
+ L.push(['assets/town/plaza3.webp?v=2',null,'g3']);return L}
 async function sq4Start(){const Q=sq4();epClear();cutStart();if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);
  sqSet('SQ_004',{st:'STARTED'});await wait(400);
  await epSay(SCLK('저기요. 손님.'),ME('네?'));cutFace('me',3);sqSet('SQ_004',{st:'STRANGE_TOWN'});

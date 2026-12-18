@@ -670,7 +670,8 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #cutfloor.out{opacity:0;transition:opacity .6s}
 #cutfb{position:fixed;inset:0;z-index:8665;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(20,10,0,.55);animation:fbIn .4s both}
 #cutfb .fbi{width:min(70vw,640px);aspect-ratio:4/3;background-size:cover;background-position:center;border:6px solid #f4e8d0;box-shadow:0 10px 40px #000c;filter:sepia(.75) contrast(.95) brightness(.95);transform:rotate(-2deg);margin-bottom:18vh}
-#cutfb.camp .fbi{background-size:780%;background-position:76% 22%}
+#cutfb.camp .fbi{background-size:340%;background-position:82% 8%}
+#cutcg.g3>img{transform:scale(2);transform-origin:50% 16%}
 #cutfb.watch .fbi{transform:rotate(1.5deg)}
 #cutfb.out{opacity:0;transition:opacity .5s}
 @keyframes fbIn{from{opacity:0}}
@@ -6644,7 +6645,7 @@ function epQuestCard(){return new Promise(res=>{try{SFX.play('open')}catch(e){}c
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1500)},600)})}
 function epFloor(t){const d=cutOv('cutfloor');d.innerHTML=`<b>${esc(t)}</b>`;try{SFX.play('portal')}catch(e){}return wait(2300).then(()=>{d.classList.add('out');setTimeout(()=>d.remove(),600)})}
 function epFlashback(kind){const d=cutOv('cutfb');d.className=kind;
- d.innerHTML=kind==='camp'?'<div class="fbi" style="background-image:url(assets/town/plaza.jpg?v=5)"></div>':`<div class="fbi" style="background-image:url(assets/ep0/${kind==='watch'?'cg_watch':'cg_contract'}.jpg?v=1)"></div>`;
+ d.innerHTML=kind==='camp'?'<div class="fbi" style="background-image:url(assets/town/plaza3.webp?v=2)"></div>':`<div class="fbi" style="background-image:url(assets/ep0/${kind==='watch'?'cg_watch':'cg_contract'}.jpg?v=1)"></div>`;
  try{SFX.play('ui')}catch(e){}}
 function epFlashbackOff(){const d=$('#cutfb');if(d){d.classList.add('out');setTimeout(()=>d.remove(),500)}}
 
@@ -7529,11 +7530,11 @@ const SQ4AFTER=['저번에 말씀드렸던 이야기요? 저도 자세한 건 �
 function sq4Visit(){const V=S.cvsVisit||(S.cvsVisit={last:null,streak:0});if(V.last===S.day)return;V.streak=V.last===S.day-1?(V.streak||0)+1:1;V.last=S.day;S.sq=S.sq||{};if(!S.sq.SQ_004)S.sq.SQ_004={st:'VISIT_RECORDED'};const Q=S.sq.SQ_004;if(Q.st!=='COMPLETED'&&V.streak>=2&&(Q.st==='VISIT_RECORDED'||Q.st==='LOCKED'))Q.st='AVAILABLE';save()}
 /* 전설 컷씬: 오래된 기록 · 거대한 빛 · 실루엣 · 저주 (신의 얼굴·이름은 그리지 않아요) */
 function sq4Legend(step){const d=$('#sqleg')||cutOv('sqleg');if(step===0){d.innerHTML=`<div class="pg"><i class="lt"></i><div class="sil">${'<b></b>'.repeat(7)}</div><i class="cu"></i></div>`;void d.offsetWidth;d.classList.add('on')}d.dataset.s=step;if(step<0){d.classList.remove('on');return wait(700).then(()=>d.remove())}return wait(600)}
-function sq4Flash(){const L=[['assets/town/plaza.jpg?v=3','어딜 가나 마주치는 대머리들.']];
+function sq4Flash(){const L=[['assets/town/plaza3.webp?v=2','어딜 가나 마주치는 대머리들.']];
  if(S.pets&&(S.pets.includes('mong1')||S.pets.includes('mong')))L.push([S.pets.includes('mong1')?'assets/pet/mong1_ic.png?v=1':'assets/pet/mong_ic.png?v=2',null,'pet']);
  L.push(['assets/ep0/cg_subway.jpg?v=1','서울 한복판에 존재하는 던전들.']);
  if(S.ep1&&S.ep1.done)L.push(['assets/ep1/cg_guildmaster.jpg?v=1',null]);
- L.push(['assets/town/north.jpg?v=3',null]);return L}
+ L.push(['assets/town/plaza3.webp?v=2',null,'g3']);return L}
 async function sq4Start(){const Q=sq4();epClear();cutStart();if(T2.pan!=='cvs')await cutGo('cvs',.52,.9,0);
  sqSet('SQ_004',{st:'STARTED'});await wait(400);
  await epSay(SCLK('저기요. 손님.'),ME('네?'));cutFace('me',3);sqSet('SQ_004',{st:'STRANGE_TOWN'});

@@ -78,7 +78,7 @@ function epQuestCard(){return new Promise(res=>{try{SFX.play('open')}catch(e){}c
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1500)},600)})}
 function epFloor(t){const d=cutOv('cutfloor');d.innerHTML=`<b>${esc(t)}</b>`;try{SFX.play('portal')}catch(e){}return wait(2300).then(()=>{d.classList.add('out');setTimeout(()=>d.remove(),600)})}
 function epFlashback(kind){const d=cutOv('cutfb');d.className=kind;
- d.innerHTML=kind==='camp'?'<div class="fbi" style="background-image:url(assets/town/plaza.jpg?v=5)"></div>':`<div class="fbi" style="background-image:url(assets/ep0/${kind==='watch'?'cg_watch':'cg_contract'}.jpg?v=1)"></div>`;
+ d.innerHTML=kind==='camp'?'<div class="fbi" style="background-image:url(assets/town/plaza3.webp?v=2)"></div>':`<div class="fbi" style="background-image:url(assets/ep0/${kind==='watch'?'cg_watch':'cg_contract'}.jpg?v=1)"></div>`;
  try{SFX.play('ui')}catch(e){}}
 function epFlashbackOff(){const d=$('#cutfb');if(d){d.classList.add('out');setTimeout(()=>d.remove(),500)}}
 

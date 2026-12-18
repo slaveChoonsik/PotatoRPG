@@ -151,7 +151,8 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 #cutfloor.out{opacity:0;transition:opacity .6s}
 #cutfb{position:fixed;inset:0;z-index:8665;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(20,10,0,.55);animation:fbIn .4s both}
 #cutfb .fbi{width:min(70vw,640px);aspect-ratio:4/3;background-size:cover;background-position:center;border:6px solid #f4e8d0;box-shadow:0 10px 40px #000c;filter:sepia(.75) contrast(.95) brightness(.95);transform:rotate(-2deg);margin-bottom:18vh}
-#cutfb.camp .fbi{background-size:780%;background-position:76% 22%}
+#cutfb.camp .fbi{background-size:340%;background-position:82% 8%}
+#cutcg.g3>img{transform:scale(2);transform-origin:50% 16%}
 #cutfb.watch .fbi{transform:rotate(1.5deg)}
 #cutfb.out{opacity:0;transition:opacity .5s}
 @keyframes fbIn{from{opacity:0}}
