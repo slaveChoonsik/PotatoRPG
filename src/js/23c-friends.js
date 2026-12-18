@@ -27,7 +27,7 @@ function frDemoRpc(n,a){const d=FR.demo||(FR.demo=frDemo()),c=a&&a.p_code,rm=k=>
  if(nickErr(v)||v==='없는사람')return{ok:false,reason:'notfound'};d.out.unshift({nick:v,code:'PD'+String(d.out.length+1).padStart(7,'0')});return{ok:true,friend:false,nick:v}}
 const frRpc=(n,a)=>window.__TEST?Promise.resolve(frDemoRpc(n,a)):rkRpc(n,a);
 
-async function frPoll(){if(FR.off||FR.busy||!S||(S.ep0&&!S.ep0.done)||!(window.__TEST||rkOn()))return;FR.busy=true;try{frBadge(await frRpc('friend_inbox'))}catch(e){if(rkNoFn(e))FR.off=true}finally{FR.busy=false}}
+async function frPoll(){if(FR.off||FR.busy||!S||(S.ep0&&!S.ep0.done)||!(window.__TEST||rkOn()))return;FR.busy=true;try{/* 근로계약서 닉네임이 이 기기에만 있고 서버에 안 올라간 계정(로그인 전 서명 등)은 친구 검색에 안 잡혀요: 접속 중이면 한 번 서버에 등록 */if(!window.__TEST&&!PRK.nickTry)await rkNick().catch(()=>{});frBadge(await frRpc('friend_inbox'))}catch(e){if(rkNoFn(e))FR.off=true}finally{FR.busy=false}}
 setTimeout(frPoll,8000);setInterval(()=>{if(!document.hidden)frPoll()},180000);
 
 /* ---------- 화면 ---------- */
