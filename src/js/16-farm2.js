@@ -113,7 +113,7 @@ const DMOD=[
 DMOD.forEach(m=>m.ic=II('dm_'+m.id));
 function rollDmod(){const tot=DMOD.reduce((a,m)=>a+m.w,0);let r=Math.random()*tot;for(const m of DMOD){r-=m.w;if(r<=0)return m.id}return'calm'}
 function DM(){if(typeof S==='undefined'||!S)return DMOD[0];if(!S.dmod||S.dmod.day!==S.day)S.dmod={day:S.day,id:S.day===1?'calm':rollDmod()};return mergeMod(DMOD.find(m=>m.id===S.dmod.id)||DMOD[0])}
-const visR=()=>(D&&DM().vis)||42;
+const visR=()=>(D&&D.visOv)||(D&&DM().vis)||42;
 const dmodHtml=()=>{const m=DM();return`<span class="dmod" data-tip="오늘의 던전 · ${m.n} — ${m.d}">${m.ic} ${m.n}</span>`};
 /* ===== 배경음악: Web Audio로 즉석 연주 (장면마다 다른 곡) ===== */
 const BGM=(()=>{let cur=null,step=0,nextT=0,timer=0,bus=null;
@@ -268,7 +268,7 @@ function bossTick(){if(!D)return;
   if(!a||!b){D.curse=null}else if(c.t<=0){D.curse=null;const tl=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)tl.push([a.x+i,a.y+j]);let n=0;withB(b,9,0,2,()=>{log(`저주가 폭발해요!`);for(const z of onMap('a'))if(cheb(z,a)<=1){hit(b,z,1.1);n++}});dflash(tl,'#b06aff');SFX.play('boom');D.shake={at:performance.now(),amp:6};if(n<=1)dlog('잘 떨어져 있었어요! 피해가 한 명에게만 들어갔어요','ok')}else dpop(a.id,`저주 ${c.t}`,'crit')}
  const b=bossNow();if(b){if(b.guard>0)b.guard--;if(b.bz==='raid')return raidTick(b);
   // 페이즈 전환
-  const r=b.hp/b.maxhp;
+  const r=b.act?1:b.hp/b.maxhp;/* 막(幕) 보스는 17c의 막 규칙이 대신 처리 */
   if(b.phase===1&&r<=.7&&b.type==='octo'){b.phase=2;b.atk=Math.round(b.atk*1.1);phaseFx(b,'2페이즈 · 파도타기');if(D.warn&&D.warn.u===b.id)D.warn=null;waveStart(b);b.lastW=D.turn}
   else if(b.phase===1&&r<=.7){b.phase=2;b.atk=Math.round(b.atk*1.1);phaseFx(b,'2페이즈 · 부하 소환');const mt=BINFO[b.bz].min;let k=0;for(const t of mt){const q=freeNear(b.x+(k?2:-2),b.y,3);if(!q)continue;const f=mkFoe(t,q[0],q[1],false);place(f,q[0],q[1]);f.aware=true;D.units.push(f);k++}dlog(`${b.name}이(가) 부하를 불러냈어요!`,'red')}
   else if(b.phase===2&&r<=.35){b.phase=3;b.atk=Math.round(b.atk*1.15);phaseFx(b,'3페이즈 · 무너지는 전장');if(b.bz==='novice'){let k=0;for(const dx of [-2,3]){const q=freeNear(b.x+dx,b.y+1,3);if(!q)continue;const f=mkFoe('slime',q[0],q[1],false);place(f,q[0],q[1]);f.aware=true;D.units.push(f);k++}if(k)dlog(`${b.name}이(가) 분노하며 슬라임을 뱉어냈어요!`,'red')}D.hz=(D.hz||[]).filter(z=>z.k!=='pit');for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++){const d=Math.max(Math.abs(i),Math.abs(j));if((d===4||d===5)&&dWalk(b.x+i,b.y+j)&&Math.random()<.75)D.hz.push({x:b.x+i,y:b.y+j,k:'pit',t:99})}dlog(`전장 가장자리가 무너져요! 붉게 갈라진 바닥에 서 있으면 매 턴 피해를 받아요`,'red')}}
