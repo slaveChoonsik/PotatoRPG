@@ -296,11 +296,8 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
    if(EP0.ev['p:eq']){await wait(500);await epW('여기가 장비칸임!','칸 누르면 장비 끼고 벗을 수 있음! 쎈거 끼셈 ㅎㅎ')}}
   await epWaitFor(()=>!modalOpen());
   if(!EP0.ev['p:eq'])await epW('님 잘함!! 이제 둘이 같이 싸움!','편성 창 아래 장비칸 누르면 장비도 바꿀 수 있음!')}step(4)}
- if(st()<=4){epObj('「공용 숙소」에서 동료 정보 보기',tutA('tavern',{camp:campArw(),ghq1:[.5,.95]}));EP0.ev={};
-  await epWq('공용 숙소 누르면 용병 목록 볼 수 있음!','들어가서 아무 캐릭터나 눌러보셈!');
-  await epWaitFor(()=>EP0.ev['p:mdet']);await wait(600);
-  await epW('여기서 레벨업이랑 장비 끼는거 함!','던전에서 주운 장비도 여기서 끼면 됨! 쎄질수록 오래 버팀 ㅎㅎ');
-  await epWaitFor(()=>!modalOpen());step(5)}
+ /* 4단계(공용 숙소에서 용병 목록 보기)는 사용자 요청으로 뺌(2026-12-19). 그 단계에 멈춰 있던 세이브는 바로 5단계로 넘어감 */
+ if(st()<=4)step(5);
  if(st()<=5){epObj('수용소 밖 광장으로 나가기',{camp:[.5,.88]});
   await epWq('님앙 이제 마을 구경 ㄱㄱ','밖으로 나가셈!');
   await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza'&&!modalOpen());epObj(null);
