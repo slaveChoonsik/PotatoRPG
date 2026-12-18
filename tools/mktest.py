@@ -18,7 +18,7 @@ m=re.search(r'<script src="config\.js[^"]*"></script>',s);assert m
 s=s[:m.end()]+'\n<script>window.SUPA&&(window.SUPA.enabled=false);window.__TEST=1</script>'+s[m.end():]
 TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge" style="position:fixed;left:6px;bottom:6px;z-index:99999;font:bold 12px sans-serif">
 <button id="tbB" style="background:#d0302a;color:#fff;border:0;border-radius:6px;padding:4px 9px;font:inherit;cursor:pointer;opacity:.9">TEST 서버 ▾</button>
-<div id="tbM" hidden style="margin-bottom:4px;background:#1c1418;border:1px solid #d0302a;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:210px;position:absolute;bottom:28px;left:0;color:#fff">
+<div id="tbM" hidden style="margin-bottom:4px;background:#1c1418;border:1px solid #d0302a;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:210px;position:absolute;bottom:28px;left:0;color:#fff;max-height:calc(100vh - 44px);overflow-y:auto">
 <small style="color:#f0b0a0;font-weight:normal">세이브는 본 서버와 분리돼 있고 클라우드 저장은 꺼져 있어요.</small>
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
