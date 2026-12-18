@@ -144,7 +144,7 @@ function cutWatchGet(){return new Promise(async res=>{try{SFX.play('drop5');setT
 
 /* ---------- 마을 장면 전환 ---------- */
 async function cutGo(pan,x,y,face=2){T2.pan=pan;T2.x=x;T2.y=y;T2.face=face;T2.goal=null;T2.camX=T2.camY=null;CUT.trail=[];for(const k in TKEY)delete TKEY[k];if(SCREEN!=='village'){SCREEN='village'}render();await wait(60)}
-function cutStart(){CUT.on=1;cutBars(1);closeModal&&$('#modal')&&!$('#modal').hidden&&closeModal()}
+function cutStart(){CUT.on=1;if(typeof T2!=='undefined')T2.goal=null;cutBars(1);closeModal&&$('#modal')&&!$('#modal').hidden&&closeModal()}
 function cutEnd(){CUT.on=0;cutBars(0);CUT.mv=[];T2.mv=0;T2.camX=T2.camY=null}
 function epClear(){CUT.acts={};CUT.emo=[];CUT.follow=null;CUT.hideMe=0}
 
