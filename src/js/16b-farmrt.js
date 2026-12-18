@@ -62,7 +62,7 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
   else if(s==='empty')in_=`<em class="frhint">＋ 씨앗 심기</em>`;
   else if(s==='dry')in_=`${frImg(p.k,0)}<span class="frnm">${C.n}</span><em class="frhint frw">💧 물 주기</em>`;
   else if(s==='grow'){const pr=1-frLeft(p)/frDur(p);in_=`${frImg(p.k,pr<.4?1:2)}<span class="frnm">${C.n}</span><span class="frbar"><i data-frb="${i}" style="width:${Math.min(100,pr*100)}%"></i></span><small class="frtm" data-frt="${i}">${fmtT(frLeft(p))}</small>`}
-  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
+  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm frnb">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
   if(p&&p.f&&s!=='lock')in_+=`<img class="frft" src="assets/farm/fert.png?v=1" alt="비료" title="비료를 줬어요">`;
   h+=`<button class="frpl s-${s}" style="${X(x,y,pw,ph)}" data-fr="plot" data-v="${i}">${in_}</button>`});
  if(FRU.pick!=null){h+=`<div class="frpk" style="${X(586,330,506,430)}"><b class="frpkt">어떤 씨앗을 심을까요?</b><div class="frpkl">${FRK.map(k=>{const C=FRC[k],n=f.sd[k];return`<button class="frpki ${n?'':'off'}" data-fr="plant" data-v="${k}">${frSeedIc(k)}<b>${C.n}</b><small>${frTm(C.m)} · ${C.y}개</small><em>${n?`씨앗 ${n}개`:'편의점에서 사요'}</em></button>`}).join('')}</div><button class="frpkx" data-fr="unpick">취소</button></div>`}

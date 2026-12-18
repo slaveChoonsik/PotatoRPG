@@ -32,7 +32,12 @@
 .cvsl .cvim{display:block;width:78%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.cvic .cvim{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 
 #fmov .frpl:has(.frst){justify-content:flex-end;padding-bottom:.55cqw!important}
-#fmov .frpl .frst{position:absolute;left:50%;top:2%;width:6.4cqw;height:6.4cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
+#fmov .frpl .frst{position:absolute;left:50%;top:.1cqw;width:5.9cqw;height:5.9cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
 #fmov .frpl .frnm,#fmov .frpl .frbar,#fmov .frpl .frtm,#fmov .frpl .frhint{position:relative}
 #fmov .fmgot{white-space:nowrap}
 #fmov .fmgot.frgoff{font-size:1.9cqw}
+#fmov .frpl:has(.frst) .frnm:not(.frnb){position:absolute;top:.35cqw;right:.4cqw;font-size:.85cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .45cqw;text-shadow:none}
+#fmov .frpl:has(.frst) .frhint{font-size:.9cqw;padding:.05cqw .5cqw}
+#fmov .frpl:has(.frst) .frtm{font-size:.85cqw;line-height:1}
+#fmov .frpl:has(.frst) .frbar{height:.45cqw}
+#fmov .frpl .frnm.frnb{font-size:.95cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .5cqw;text-shadow:none}

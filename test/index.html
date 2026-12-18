@@ -943,10 +943,15 @@ body:has(:is(#frov,#qlov)) .ep0w{visibility:hidden}body:has(:is(#frov,#qlov)) #t
 .cvsl .cvim{display:block;width:78%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.cvic .cvim{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 
 #fmov .frpl:has(.frst){justify-content:flex-end;padding-bottom:.55cqw!important}
-#fmov .frpl .frst{position:absolute;left:50%;top:2%;width:6.4cqw;height:6.4cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
+#fmov .frpl .frst{position:absolute;left:50%;top:.1cqw;width:5.9cqw;height:5.9cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
 #fmov .frpl .frnm,#fmov .frpl .frbar,#fmov .frpl .frtm,#fmov .frpl .frhint{position:relative}
 #fmov .fmgot{white-space:nowrap}
 #fmov .fmgot.frgoff{font-size:1.9cqw}
+#fmov .frpl:has(.frst) .frnm:not(.frnb){position:absolute;top:.35cqw;right:.4cqw;font-size:.85cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .45cqw;text-shadow:none}
+#fmov .frpl:has(.frst) .frhint{font-size:.9cqw;padding:.05cqw .5cqw}
+#fmov .frpl:has(.frst) .frtm{font-size:.85cqw;line-height:1}
+#fmov .frpl:has(.frst) .frbar{height:.45cqw}
+#fmov .frpl .frnm.frnb{font-size:.95cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .5cqw;text-shadow:none}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:contain;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -5263,7 +5268,7 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
   else if(s==='empty')in_=`<em class="frhint">＋ 씨앗 심기</em>`;
   else if(s==='dry')in_=`${frImg(p.k,0)}<span class="frnm">${C.n}</span><em class="frhint frw">💧 물 주기</em>`;
   else if(s==='grow'){const pr=1-frLeft(p)/frDur(p);in_=`${frImg(p.k,pr<.4?1:2)}<span class="frnm">${C.n}</span><span class="frbar"><i data-frb="${i}" style="width:${Math.min(100,pr*100)}%"></i></span><small class="frtm" data-frt="${i}">${fmtT(frLeft(p))}</small>`}
-  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
+  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm frnb">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
   if(p&&p.f&&s!=='lock')in_+=`<img class="frft" src="assets/farm/fert.png?v=1" alt="비료" title="비료를 줬어요">`;
   h+=`<button class="frpl s-${s}" style="${X(x,y,pw,ph)}" data-fr="plot" data-v="${i}">${in_}</button>`});
  if(FRU.pick!=null){h+=`<div class="frpk" style="${X(586,330,506,430)}"><b class="frpkt">어떤 씨앗을 심을까요?</b><div class="frpkl">${FRK.map(k=>{const C=FRC[k],n=f.sd[k];return`<button class="frpki ${n?'':'off'}" data-fr="plant" data-v="${k}">${frSeedIc(k)}<b>${C.n}</b><small>${frTm(C.m)} · ${C.y}개</small><em>${n?`씨앗 ${n}개`:'편의점에서 사요'}</em></button>`}).join('')}</div><button class="frpkx" data-fr="unpick">취소</button></div>`}
