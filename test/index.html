@@ -8715,11 +8715,12 @@ const QLOG=[
  {id:'SQ_012',no:'12',t:'구걸 시즌2',ic:'assets/sq/rolex/f1.png?v=1',im:'assets/sq/rolex/big.png?v=1',fit:1,d:'롤렉스 대머리가 다시 나타나 이번에는 이유도 말하지 않고 3천 골드를 달라고 했다. 몇 번을 물어도 돌아오는 대답은 「주셈.」뿐이었다.',r:Q=>Q.choice==='give'?['후원금 -3,000 골드']:Q.choice?['후원하지 않음']:[]},
  {id:'SQ_013',no:'13',t:'감자스프 먹고싶어.',ic:'assets/sq/sq1314/soup.png?v=1',im:'assets/sq/sq1314/beret.png?v=1',fit:1,d:'도야에게서 「감자스프 먹고싶어.」라는 문자가 왔다. 못 본 척하려 했지만 춘식이워치가 멋대로 퀘스트를 등록했고, 직접 만들어 가져가자 도야는 그냥 먹고 싶다고 한 거였다고 했다.',r:()=>['★4 '+SQ13HAT]},
  {id:'SQ_014',no:'14',t:'미아를 찾습니다',ic:'assets/u/tissue_face.png?v=12',im:'assets/sq/sq1314/staff.png?v=1',fit:1,d:'도야가 20년 전에 잃어버린 아들을 찾아 달라고 했다. 아들의 이름은 휴대용티슈였다. 20년 만에 만난 아들에게 도야가 건넨 말은 「오랜만이네.」가 전부였다.',r:()=>['★4 '+SQ14STAFF]},
- {id:'SQ_015',no:'15',t:'패면 안됩니다',ic:'assets/u/chunsik_face.png?v=12',im:'assets/sq/sq1314/dagger.png?v=1',fit:1,d:'식당의 대머리들이 삼도천춘식을 보자마자 비명을 질렀다. 비 오는 날 무언가를 봤다고 했지만 본인은 무엇이 문제인지 몰랐고, 대머리들이 떨어뜨리고 도망간 단검은 어제 잃어버린 것이라고 했다.',r:()=>['★4 '+SQ15DAGGER]}];
+ {id:'SQ_015',no:'15',t:'패면 안됩니다',ic:'assets/u/chunsik_face.png?v=12',im:'assets/sq/sq1314/dagger.png?v=1',fit:1,d:'식당의 대머리들이 삼도천춘식을 보자마자 비명을 질렀다. 비 오는 날 무언가를 봤다고 했지만 본인은 무엇이 문제인지 몰랐고, 대머리들이 떨어뜨리고 도망간 단검은 어제 잃어버린 것이라고 했다.',r:()=>['★4 '+SQ15DAGGER]},
+ {id:'SQ_016',no:'16',t:'여동생이 있었던 것 같아',ic:'assets/u/monk_face.png?v=12',im:'assets/sq/sq16/mace.png?v=1',fit:1,d:'블화가 여동생이 있었던 것 같다며 찾아 달라고 했다. 이름도 생김새도 알려 주지 않았다. 슈슈를 데려가자 블화는 동생이 맞는 것 같다고 했지만, 끝까지 확신은 없어 보였다.',r:()=>['★4 '+SQ16MACE,'★4 '+SQ16BRUSH]}];
 const QL={tab:'on',id:'',y:0},qlMain=q=>q.id[0]==='e';
 /* ??? 탭 힌트: [먼저 끝내야 하는 퀘스트들, 힌트]. 실제 시작 조건과 같아야 하고, 이야기 내용은 적지 않아요 (서브퀘는 sqFree()라 EP.01이 끝나야 시작돼요) */
 const QLH={ep0:[[],'길드에 첫발을 들이면 시작돼요'],ep1:[['ep0'],'교육을 마친 다음 날 아침을 맞이해 보세요'],ep2:[['ep1'],'며칠 지낸 뒤 중앙 광장을 걸어 보세요'],ep3:[['ep2','SQ_003'],'광장 분수대 앞의 낯선 사람에게 말을 걸어 보세요'],ep4:[['ep3'],'곧 이야기가 이어질 거예요'],
- SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[['ep1'],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[['ep1'],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[['ep1'],'춘식이 식당에 들러 보세요'],SQ_008:[['ep1'],'사흘 연속으로 비밀창고에 들러 보세요'],SQ_009:[['ep4','SQ_002'],'수용소 안 주인공 숙소를 둘러보세요'],SQ_010:[['SQ_009'],'편의점에 들러 보세요'],SQ_011:[['ep1'],'던전을 다섯 번 완주한 뒤 모험가 길드에 들러 보세요'],SQ_012:[['ep5'],'메인 에피소드 05를 마친 다음 날 중앙 광장에 들러 보세요'],SQ_013:[['ep5'],'메인 에피소드 05를 마치고 이틀 뒤 아침을 맞이해 보세요'],SQ_014:[[],'책속세계를 세 번 완주해 보세요'],SQ_015:[[],'어떤 전설 용병과 함께 춘식이 식당에 들러 보세요']};
+ SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[['ep1'],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[['ep1'],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[['ep1'],'춘식이 식당에 들러 보세요'],SQ_008:[['ep1'],'사흘 연속으로 비밀창고에 들러 보세요'],SQ_009:[['ep4','SQ_002'],'수용소 안 주인공 숙소를 둘러보세요'],SQ_010:[['SQ_009'],'편의점에 들러 보세요'],SQ_011:[['ep1'],'던전을 다섯 번 완주한 뒤 모험가 길드에 들러 보세요'],SQ_012:[['ep5'],'메인 에피소드 05를 마친 다음 날 중앙 광장에 들러 보세요'],SQ_013:[['ep5'],'메인 에피소드 05를 마치고 이틀 뒤 아침을 맞이해 보세요'],SQ_014:[[],'책속세계를 세 번 완주해 보세요'],SQ_015:[[],'어떤 전설 용병과 함께 춘식이 식당에 들러 보세요'],SQ_016:[[],'어떤 전설 용병을 길드에 들인 다음 날, 마을 광장에 가 보세요']};
 function qlHint(q){const H=QLH[q.id];if(!H)return'아직 만나지 못한 이야기예요';const w=H[0].map(id=>QLOG.find(x=>x.id===id)).find(x=>x&&qlSt(x)!=='done');return w?`먼저 ${qlTag(w)}${/[136780]$/.test(w.no)?'을':'를'} 마쳐 주세요`:H[1]}
 /* 이 상태들은 아직 퀘스트를 만나기 전 (날짜 세는 중·발동 대기) */
 const QLPRE=['LOCKED','WAITING','COUNTING','AVAILABLE','VISIT_RECORDED','UNLOCKED'];
@@ -9314,7 +9315,7 @@ const B15=[['b1','suit',.44,.62],['b2','baldB',.50,.60],['b3','baldC',.56,.62]];
 function sq15Grant(){const Q=sq15();if(Q.got)return;const rc=RECIPE.find(r=>r.id==='w_dagger'),it=mkWpn(rc,4);Object.assign(it,{name:SQ15DAGGER,pic:Q1A+'dagger_ic.png?v=1',sq15:1});S.items.push(it);Object.assign(Q,{got:1,itemId:it.id,st:'DAGGER_ACQUIRED'});save()}
 async function sq15a(){const Q=sq15();sq15St('STARTED');e4Cut();T2.goal=null;await imgReady(UNIQ.chunsik.ws,3000);if(T2.pan!=='rest')await cutGo('rest',.5,.89,0);else{T2.x=.5;T2.y=.89;T2.face=0}
  cutAct('cs',uqActor('chunsik'),.455,.93,'back',{free:1,ms:200});B15.forEach(([id,k,x,y],i)=>cutAct(id,k,x,y,i===1?'idle':'stand',{shine:1,ph:i*.4,flip:i===0?1:0}));
- await Promise.all([cutWalk('me',.5,.80,{spd:.15}),(async()=>{await wait(250);await cutWalk('cs',.455,.84,{spd:.15,direct:true});cutAnim('cs','back',{ms:200})})()]);cutFace('me',0);await cutCam(.5,.68,700);
+ await Promise.all([cutWalk('me',.5,.74,{spd:.15}),(async()=>{await wait(250);await cutWalk('cs',.455,.775,{spd:.15,direct:true});cutAnim('cs','back',{ms:200})})()]);cutFace('me',0);await cutCam(.5,.64,700);
  /* SCENE 01 : 덜덜번쩍 */
  await epSay(B15A('님앙.. 무서움..'),B15B('덜덜번쩍'),B15C('덜번덜번'),B15B('뭐임 님 mz임'));await epSay(I4('대체 뭘 줄인 거야.'));
  await sqCard('SUB QUEST #15','패면 안됩니다','서브퀘스트 발생!');
@@ -9326,7 +9327,7 @@ async function sq15a(){const Q=sq15();sq15St('STARTED');e4Cut();T2.goal=null;awa
  cutFace('me',2);await wait(900);await epSay(CS15('그게 왜..?'));await wait(500);await epSay(CS15('니네 그리고 성비 100:0이잖아.'));
  sqBgm('');await wait(2200);cutFace('me',0);await wait(1200);
  /* SCENE 03 : 분실물 */
- sq15St('ESCAPE');await cutWalk('cs',.47,.76,{spd:.08,direct:true});cutAnim('cs','back',{ms:200});for(const [id] of B15)cutEmo(id,'ex',1500);try{SFX.play('event')}catch(e){}await wait(900);
+ sq15St('ESCAPE');await cutWalk('cs',.47,.70,{spd:.08,direct:true});cutAnim('cs','back',{ms:200});for(const [id] of B15)cutEmo(id,'ex',1500);try{SFX.play('event')}catch(e){}await wait(900);
  cutShake(400);await epSay(Object.assign(B15S('대끼야아악!!!!!!!!!!'),{shk:1}));try{SFX.play('brk')}catch(e){}
  const ex=T2P.rest.exit,drop=[CUT.acts.b2.x,CUT.acts.b2.y+.02],runs=B15.map(([id],i)=>(async()=>{await wait(i*120);await cutWalk(id,ex[0]+(i-1)*.03,ex[1]+.02,{spd:.55});delete CUT.acts[id]})());
  (async()=>{for(let i=0;i<8;i++){try{SFX.play('step')}catch(e){}await wait(140)}})();await wait(350);cutAct('dg','dg15',drop[0],drop[1],'idle',{free:1});try{SFX.play('drop')}catch(e){}
@@ -9371,6 +9372,65 @@ function sq1215Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'
  if(E&&!E.done){if(E.got)return sqRun(sq15b);if(['STARTED','REVEALED','ESCAPE'].includes(E.st)){E.st='AVAILABLE';save()}if(E.st==='AVAILABLE'&&entered&&pan==='rest'&&csIn())return sqRun(sq15a)}
  }catch(e){console.error('sq1215Poll',e)}}
 setInterval(sq1215Poll,300);
+/* ===================== SUB QUEST #16 「여동생이 있었던 것 같아」(가제) · 마을 광장 =====================
+   개방: 5성 블화 획득 → 다음 날부터 광장에 NPC 블화(퀘스트 표시) → 말 걸면 SCENE 01
+   진행: 5성 슈슈 획득(이미 있으면 바로 충족) → 광장에 블화가 다시 나타남 → 말 걸면 SCENE 02 → 4성 무기 2개 → 완료
+   파티 편성·다른 서브퀘 완료 여부는 조건에 넣지 않는다. 완료 뒤 광장의 블화는 사라지고, 보유한 블화·슈슈는 그대로 */
+SQIDS.push('SQ_016');
+const SQ16A='assets/sq/sq16/',SQ16T='여동생이 있었던 것 같아',SQ16MACE='신분증을제시해주세요',SQ16BRUSH='아마겟돈';
+const sq16=()=>sqQ('SQ_016'),sq16St=st=>sqSet('SQ_016',{st});
+const bhM=()=>S.roster.find(m=>m.uq==='noel'),ssM=()=>S.roster.find(m=>m.uq==='shushu');
+const BH16=t=>({n:UNIQ.noel.name,f:UNIQ.noel.face,t}),SS16=t=>({n:UNIQ.shushu.name,f:UNIQ.shushu.face,t});
+const sq16P=()=>cutSnap(T2P.plaza,.40,.66);
+const sq16Arw=()=>{const M=SQARW.master;return{camp:M.camp,north:M.north,west:M.west,east:M.east,south:M.south,ghq1:[.5,.95],plaza:sq16P()}};
+function sq16Obj(){const Q=sq16();if(!Q||Q.done)return;let m=null;
+ if(Q.st==='SEARCH')m=ssM()?['블화의 여동생 찾기 (1/1) · 마을 광장의 블화에게 말 걸기',sq16Arw()]:['블화의 여동생 찾기 (0/1) · 이름도 생김새도 모름. 전설 용병 중 누군가일지도?',null];
+ sqObjOf('SQ_016',m&&m[0],m&&m[1])}
+/* 광장의 NPC 블화 (퀘스트 표시 포함) */
+function sq16Npc(){const p=sq16P();return cutAct('bh16',uqActor('noel'),p[0],p[1],'idle',{ms:220,free:1,mark:1})}
+const sq16Here=Q=>!!Q&&!Q.done&&(Q.st==='AVAILABLE'||Q.st==='SEARCH'&&!!ssM()&&!Q.away);
+async function sq16Go(){const a=CUT.acts.bh16,q=cutSnap(T2P.plaza,a.x,a.y+.085);if(Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.04)await cutWalk('me',q[0],q[1],{spd:.2});cutFace('me',0);await cutCam(a.x,a.y,700)}
+/* ---------- SCENE 01 : 불확실한 기억 ---------- */
+async function sq16a(){const Q=sq16();e4Cut();T2.goal=null;await imgReady(UNIQ.noel.ws,3000);sq16Npc().mark=0;sq16St('TALK');await sq16Go();
+ await epSay(BH16('그게.. 내가말이야.. 여동생이 있었던거같아..'));cutEmo('me','e:q',1400);await epSay(M4('있었던 것 같다는 게 무슨 소리야?'));
+ cutEmo('bh16','ex',1100);await epSay(BH16('아무튼 찾아줘 부탁!'));
+ const a=CUT.acts.bh16;try{SFX.play('portal')}catch(e){}for(let i=1;i<=10;i++){a.alpha=1-i/10;await wait(55)}delete CUT.acts.bh16;await wait(700);
+ cutEmo('me','sweat',1500);await wait(500);await epSay(I4('이름도 생김새도 안 알려주고 어떻게 찾으라는 거야?'));
+ Object.assign(Q,{st:'SEARCH',away:1,regDay:S.day});await sqCommit(sv=>sv.sq&&sv.sq.SQ_016&&sv.sq.SQ_016.st==='SEARCH');
+ await sqCard('SUB QUEST #16',SQ16T,'서브퀘스트 발생! · 블화의 여동생 찾기');T2.camX=T2.camY=null;cutEnd();sq16Obj();try{render()}catch(e){}}
+/* ---------- SCENE 02 : 자매 상봉 ---------- */
+function sq16Grant(){const Q=sq16();if(Q.got)return;const mk=(rid,name,pic,tag)=>{const it=mkWpn(RECIPE.find(r=>r.id===rid),4);Object.assign(it,{name,pic,sq16:tag});S.items.push(it);return it.id};
+ Object.assign(Q,{got:1,maceId:mk('w_gs',SQ16MACE,SQ16A+'mace_ic.png?v=1','mace'),brushId:mk('w_wand',SQ16BRUSH,SQ16A+'brush_ic.png?v=1','brush'),st:'REWARD_ACQUIRED'});save()}
+async function sq16b(){const Q=sq16();if(!ssM()){sq16Obj();return}e4Cut();T2.goal=null;await Promise.all([imgReady(UNIQ.noel.ws,3000),imgReady(UNIQ.shushu.ws,3000)]);sq16Npc().mark=0;sq16St('REUNION');await sq16Go();
+ const a=CUT.acts.bh16,sk=uqActor('shushu');await epSay(M4('혹시 이 사람 아니야?'));
+ cutAct('ss16',sk,a.x+.22,a.y+.02,'idle',{ms:200,free:1});await cutWalk('ss16',a.x+.075,a.y+.01,{spd:.12,direct:true});cutAnim('ss16','idle',{ms:200});cutFace('ss16',3);cutFace('bh16',1);
+ await wait(500);cutEmo('bh16','e:q',1600);await cutWalk('bh16',a.x+.03,a.y+.005,{spd:.05,direct:true});cutAnim('bh16','idle',{ms:220});await wait(1200);cutEmo('bh16','dots',1600);await wait(1500);
+ cutEmo('bh16','ex',1100);await epSay(BH16('맞아! 내 동생이 맞는거같아!'));cutEmo('ss16','e:heart',1500);await epSay(SS16('언니가 저를 찾았다니 믿기지않네요..'));
+ await wait(600);cutEmo('me','sweat',1500);await epSay(I4('아직도 확신이 없는 것 같은데.'));
+ cutFace('bh16',0);cutFace('ss16',0);await wait(300);await epSay(BH16('동생을 찾아준 보답이야!'),SS16('저도 드릴게요. 받아 주세요!'));
+ sq16Grant();await sqCommit(sv=>sv.sq&&sv.sq.SQ_016&&sv.sq.SQ_016.got);await sq16c()}
+async function sq16c(){const Q=sq16(),A=S.items.find(x=>x.id===Q.maceId),B=S.items.find(x=>x.id===Q.brushId);if(!CUT.on)e4Cut();await cutFade(.85,500);
+ await acq4(SQ16A+'mace.png?v=1','★★★★ '+SQ16MACE+' × 1','블화가 건넨 동생 찾기의 답례. 무기(메이스 · 대검 계열)'+itTxt(A));
+ await acq4(SQ16A+'brush.png?v=1','★★★★ '+SQ16BRUSH+' × 1','슈슈가 건넨 언니 찾기의 답례. 무기(붓 · 완드 계열)'+itTxt(B));
+ await cutFade(1,600);Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null,away:0});CUT.arrow=null;await sqCommit(sv=>sv.sq&&sv.sq.SQ_016&&sv.sq.SQ_016.done);epClear();T2.camX=T2.camY=null;sqBgm(undefined);cutEnd();try{render()}catch(e){}
+ await sqDone('16',SQ16T,`<span>획득 보상</span><p><img src="${SQ16A}mace_ic.png?v=1" alt="">${SQ16MACE} ×1</p><p><img src="${SQ16A}brush_ic.png?v=1" alt="">${SQ16BRUSH} ×1</p>`);toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,600)}
+/* ---------- 말 걸기 ---------- */
+{const _h=t2H;t2H=P=>{const L=_h(P);const a=CUT.acts.bh16;if(a&&P===T2P[T2.pan]&&a.pan===T2.pan&&sq16Here(sq16()))return L.concat([{id:'sq16bh',n:'블화 · 대화',r:[a.x-.03,a.y-.1,a.x+.03,a.y],door:[a.x,a.y+.03]}]);return L}}
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='sq16bh'&&sqFree()&&!SQ.busy){const Q=sq16();if(sq16Here(Q)){sqRun(Q.st==='AVAILABLE'?sq16a:sq16b);return true}}return _i(o)}}
+/* ---------- 개방 · 이어하기 · NPC 배치 ---------- */
+let SQ16PAN=null;
+function sq16Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;S.sq=S.sq||{};const pan=SCREEN==='village'?T2.pan:null;let Q=S.sq.SQ_016;
+ if(!Q&&bhM()){Q=S.sq.SQ_016={st:'WAITING',d0:S.day};save()}if(!Q)return;
+ if(Q.st==='WAITING'&&S.day>Q.d0){Q.st='AVAILABLE';save()}
+ if(Q.st==='TALK'){Q.st='AVAILABLE';save()}if(Q.st==='REUNION'&&!Q.got){Q.st='SEARCH';save()}
+ if(Q.away&&pan&&pan!=='plaza'){Q.away=0;save()}
+ if(!Q.done&&Q.st==='SEARCH'){const k=(ssM()?1:0)+''+(Q.away?1:0);if(sq16Poll.k!==k){sq16Poll.k=k;sq16Obj()}}
+ {const O=sqActObj();if(O===Q&&O.arw&&!epCur()&&!CUT.on&&!CUT.arrow)CUT.arrow=O.arw}
+ /* 광장의 블화 */
+ if(!CUT.on){const show=pan==='plaza'&&sq16Here(Q)&&sqFree();if(show&&!CUT.acts.bh16)sq16Npc();else if(!show&&CUT.acts.bh16)delete CUT.acts.bh16}
+ if(Q.got&&!Q.done&&pan&&sqFree()&&sqVil())return sqRun(sq16c);
+ }catch(e){console.error('sq16Poll',e)}}
+setInterval(sq16Poll,300);
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
@@ -9546,7 +9606,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="bossgo">던전 보스 앞으로 이동 (잡몹 치우고 파티 회복)</button><button data-t="bossact">던전 보스 다음 막으로 (체력 깎기)</button><button data-t="bosshp1">던전 보스 체력 1로 (한 대에 쓰러짐)</button><button data-t="bosskill">던전 보스 바로 쓰러뜨리기</button>
+<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="bossgo">던전 보스 앞으로 이동 (잡몹 치우고 파티 회복)</button><button data-t="bossact">던전 보스 다음 막으로 (체력 깎기)</button><button data-t="bosshp1">던전 보스 체력 1로 (한 대에 쓰러짐)</button><button data-t="bosskill">던전 보스 바로 쓰러뜨리기</button>
 <button data-t="dgo">던전 바로 가기 (던전·층 고르기, 파티 회복)</button>
 <button data-t="forge">대장간 바로 열기 (나무·철괴·가루·증표 받기)</button>
 <button data-t="smelt">제련소 바로 열기 (철광석 101개 맞춤)</button>
@@ -9581,6 +9641,8 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq14'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};delete S.sq.SQ_014;S.bookClear=Math.max(3,S.bookClear|0);save();render();toast('책속세계 3회 완주로 서브퀘 #14가 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='tissue'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();const g=k=>{let m=S.roster.find(x=>x.uq===k);if(!m){if(S.roster.length>=capOf()){toast('용병 자리가 가득 찼어요');return null}const u=UNIQ[k];m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m)}return m};const m=g('tissue');if(m){save();render();toast('휴대용티슈가 들어왔어요 (파티 편성은 직접)')}}")}catch(e){alert(e)}}
  else if(t==='sq15'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();const g=k=>{let m=S.roster.find(x=>x.uq===k);if(!m){if(S.roster.length>=capOf()){toast('용병 자리가 가득 찼어요');return null}const u=UNIQ[k];m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m)}return m};const m=g('chunsik');if(m){if(!S.party.includes(m.id)){if(S.party.length>=4)S.party.pop();S.party.push(m.id)}S.sq=S.sq||{};delete S.sq.SQ_015;if(!S.sq.SQ_007||S.sq.SQ_007.st!=='COMPLETED')S.sq.SQ_007={st:'COMPLETED',done:1,seen:1,polGot:1,rewarded:1};save();SQ1215PAN='plaza';const d=t3Door('kitchen');T2.pan='plaza';T2.x=d[0];T2.y=d[1]+.03;render();toast('삼도천춘식을 파티에 넣었어요(서브퀘 #07은 완료 처리). 춘식이 식당에 들어가면 시작돼요')}}")}catch(e){alert(e)}}
+ else if(t==='sq16'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();const g=k=>{let m=S.roster.find(x=>x.uq===k);if(!m){if(S.roster.length>=capOf()){toast('용병 자리가 가득 찼어요');return null}const u=UNIQ[k];m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m)}return m};const m=g('noel');if(m){S.sq=S.sq||{};S.sq.SQ_016={st:'AVAILABLE',d0:S.day-1};save();const d=t3Door('kitchen');T2.pan='plaza';T2.x=d[0];T2.y=d[1]+.03;render();toast('블화를 받았어요. 광장의 블화(! 표시)에게 말을 걸면 시작돼요')}}")}catch(e){alert(e)}}
+ else if(t==='shushu'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();const g=k=>{let m=S.roster.find(x=>x.uq===k);if(!m){if(S.roster.length>=capOf()){toast('용병 자리가 가득 찼어요');return null}const u=UNIQ[k];m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m)}return m};const m=g('shushu');if(m){save();render();toast('슈슈를 받았어요')}}")}catch(e){alert(e)}}
  else if(t==='tisp'){try{M.hidden=true;__ev("const m=S.roster.find(x=>x.uq==='tissue');if(!m)toast('휴대용티슈가 없어요');else if(S.party.includes(m.id)){S.party=S.party.filter(i=>i!==m.id);save();render();toast('휴대용티슈를 파티에서 뺐어요')}else{if(S.party.length>=4)S.party.pop();S.party.push(m.id);save();render();toast('휴대용티슈를 파티에 넣었어요')}")}catch(e){alert(e)}}
  else if(t==='gomaster'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D||CUT.on)toast('마을에서 눌러 주세요');else{closeModal();T2.pan='ghq3';T2.x=.5;T2.y=.52;T2.goal=null;render();toast('마스터실이에요. 도야에게 말을 걸어 보세요')}")}catch(e){alert(e)}}
  else if(t==='gorest'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D||CUT.on)toast('마을에서 눌러 주세요');else{closeModal();const d=t3Door('kitchen');T2.pan='plaza';T2.x=d[0];T2.y=d[1]+.03;T2.goal=null;render();toast('식당 문 앞이에요')}")}catch(e){alert(e)}}

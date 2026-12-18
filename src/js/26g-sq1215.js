@@ -162,7 +162,7 @@ const B15=[['b1','suit',.44,.62],['b2','baldB',.50,.60],['b3','baldC',.56,.62]];
 function sq15Grant(){const Q=sq15();if(Q.got)return;const rc=RECIPE.find(r=>r.id==='w_dagger'),it=mkWpn(rc,4);Object.assign(it,{name:SQ15DAGGER,pic:Q1A+'dagger_ic.png?v=1',sq15:1});S.items.push(it);Object.assign(Q,{got:1,itemId:it.id,st:'DAGGER_ACQUIRED'});save()}
 async function sq15a(){const Q=sq15();sq15St('STARTED');e4Cut();T2.goal=null;await imgReady(UNIQ.chunsik.ws,3000);if(T2.pan!=='rest')await cutGo('rest',.5,.89,0);else{T2.x=.5;T2.y=.89;T2.face=0}
  cutAct('cs',uqActor('chunsik'),.455,.93,'back',{free:1,ms:200});B15.forEach(([id,k,x,y],i)=>cutAct(id,k,x,y,i===1?'idle':'stand',{shine:1,ph:i*.4,flip:i===0?1:0}));
- await Promise.all([cutWalk('me',.5,.80,{spd:.15}),(async()=>{await wait(250);await cutWalk('cs',.455,.84,{spd:.15,direct:true});cutAnim('cs','back',{ms:200})})()]);cutFace('me',0);await cutCam(.5,.68,700);
+ await Promise.all([cutWalk('me',.5,.74,{spd:.15}),(async()=>{await wait(250);await cutWalk('cs',.455,.775,{spd:.15,direct:true});cutAnim('cs','back',{ms:200})})()]);cutFace('me',0);await cutCam(.5,.64,700);
  /* SCENE 01 : 덜덜번쩍 */
  await epSay(B15A('님앙.. 무서움..'),B15B('덜덜번쩍'),B15C('덜번덜번'),B15B('뭐임 님 mz임'));await epSay(I4('대체 뭘 줄인 거야.'));
  await sqCard('SUB QUEST #15','패면 안됩니다','서브퀘스트 발생!');
@@ -174,7 +174,7 @@ async function sq15a(){const Q=sq15();sq15St('STARTED');e4Cut();T2.goal=null;awa
  cutFace('me',2);await wait(900);await epSay(CS15('그게 왜..?'));await wait(500);await epSay(CS15('니네 그리고 성비 100:0이잖아.'));
  sqBgm('');await wait(2200);cutFace('me',0);await wait(1200);
  /* SCENE 03 : 분실물 */
- sq15St('ESCAPE');await cutWalk('cs',.47,.76,{spd:.08,direct:true});cutAnim('cs','back',{ms:200});for(const [id] of B15)cutEmo(id,'ex',1500);try{SFX.play('event')}catch(e){}await wait(900);
+ sq15St('ESCAPE');await cutWalk('cs',.47,.70,{spd:.08,direct:true});cutAnim('cs','back',{ms:200});for(const [id] of B15)cutEmo(id,'ex',1500);try{SFX.play('event')}catch(e){}await wait(900);
  cutShake(400);await epSay(Object.assign(B15S('대끼야아악!!!!!!!!!!'),{shk:1}));try{SFX.play('brk')}catch(e){}
  const ex=T2P.rest.exit,drop=[CUT.acts.b2.x,CUT.acts.b2.y+.02],runs=B15.map(([id],i)=>(async()=>{await wait(i*120);await cutWalk(id,ex[0]+(i-1)*.03,ex[1]+.02,{spd:.55});delete CUT.acts[id]})());
  (async()=>{for(let i=0;i<8;i++){try{SFX.play('step')}catch(e){}await wait(140)}})();await wait(350);cutAct('dg','dg15',drop[0],drop[1],'idle',{free:1});try{SFX.play('drop')}catch(e){}
