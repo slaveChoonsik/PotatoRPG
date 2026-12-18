@@ -31,7 +31,7 @@ function bHitList(u,tiles){return onMap('a').filter(a=>a.hp>0&&tiles.some(([x,y]
  if((D.warn&&D.warn.u===u.id)||u.down>0||(D.wave&&D.wave.u===u.id))return _t.apply(this,arguments);
  if(u.binv&&D.turn<=u.binv){dpop(u.id,'막 전환','skill');return true}
  if(BEARLY[u.type]&&!u.restUsed&&D.bst&&D.bst.falls>0){u.restUsed=1;dpop(u.id,'숨 고르기','skill');dlog(`${u.name}이(가) 잠깐 숨을 골라요 · 쓰러진 동료가 있어 한 번 쉬어 줘요`,'ok');return true}
- const cd=P.cd[Math.min(P.cd.length,u.act||1)-1];
+ const cd=P.cdf?P.cdf(u):P.cd[Math.min(P.cd.length,u.act||1)-1];
  if(u.aware&&D.turn-(u.lastW||0)>=cd&&onMap('a').some(a=>cheb(a,u)<=6)){u.lastW=D.turn;if(P.start(u))return true}
  return false}}
 {const _r=bossResolve;bossResolve=function(u){const W=D.warn;if(W&&W.res){D.warn=null;try{W.res(u,W)}catch(e){console.error(e)}return}return _r.apply(this,arguments)}}
