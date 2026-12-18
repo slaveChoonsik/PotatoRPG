@@ -1,6 +1,6 @@
 /* ===================== 서울 감자농장 · 현실 시간 밭 (2026-12-18) =====================
    편의점에서 산 씨앗을 심고 → 물 한 번(물뿌리개 무제한) → 현실 시간으로 자람(게임을 꺼도 흐름).
-   다 자란 작물은 시들지 않음. 비료는 선택(수확량 +1). 하루 1회 제한 없음.
+   다 자란 작물은 시들지 않음. 비료는 선택(수확량 +2). 하루 1회 제한 없음.
    수확할 때 「방향키 액션」을 켜 두면 옛 미니게임의 방향키 뽑기를 보너스로 함(성공 +1 · 쌍둥이 ×2 · 황금 ×2+골드, 실패해도 기본 수확).
    세이브: S.fr = {pl:[칸 9개: null | {k,t0,w,f,b}], sd:{c,w,p,s} 씨앗, ft 비료, qte 방향키 켜짐, g0 처음 선물 받음}
    시각은 모두 Date.now() (밀리초). 자라는 시간·가격은 FRC 한 줄씩만 고치면 된다. 옛 7×7 미니게임 코드(06)는 지우지 않고 남겨 둠. */
@@ -23,7 +23,7 @@ function frAdd(k,n){if(k==='p')S.food.p=(S.food.p||0)+n;else if(k==='s')S.food.s
 function frHave(k){return k==='p'?S.food.p||0:k==='s'?S.food.s||0:(S.res&&S.res[k==='c'?'carrot':'wheat'])||0}
 /* 한 칸 수확. qte: 0 그냥 / 1 방향키 성공 / -1 방향키 실패(기본만). 거둔 개수를 돌려줌 */
 function frTake(i,qte,fast){const f=frS(),p=f.pl[i];if(!p||frSt(p,i)!=='ripe')return 0;const C=FRC[p.k],kd=frBonus(p);
- let n=C.y+(p.f?1:0);for(let j=0;j<C.y;j++)if(Math.random()<.1*((fl('farm')||1)-1))n++;// 농장 레벨: 작물마다 10%씩 +1
+ let n=C.y+(p.f?2:0);for(let j=0;j<C.y;j++)if(Math.random()<.1*((fl('farm')||1)-1))n++;// 농장 레벨: 작물마다 10%씩 +1
  if(S.bonus&&S.bonus.day===S.day&&S.bonus.farm)n*=2;// 풍작
  let g=0;if(qte>0){if(kd===0)n+=1;else n*=2;if(kd===2){g=FR_GOLD;S.gold+=g}if(fast)n+=1}
  frAdd(p.k,n);f.pl[i]=null;S.farmed=true;return{n,g,kd,nm:C.n}}
@@ -49,7 +49,7 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
  const cnt={pl:ST.filter(s=>s==='dry'||s==='grow'||s==='ripe').length,gr:ST.filter(s=>s==='grow'||s==='dry').length,rd:FRU.rp},seeds=FRK.reduce((a,k)=>a+f.sd[k],0);
  let h=`<button class="uix" style="${X(1585,150,52,52)}" data-fr="close" aria-label="닫기">✕</button>`;
  h+=T(672,48,348,64,'감자 농장','fmtitle')+T(730,118,210,34,'내 밭','fmsub')+T(303,180,130,58,'감자<br>농장','fmbadge');
- h+=T(500,168,690,94,FRU.pick!=null?'심을 씨앗을 골라요 · 씨앗은 <b>편의점</b>에서 팔아요':FRU.tool==='fert'?'자라는 작물을 눌러 <b>비료</b>를 줘요 · 수확할 때 <b>+1개</b>':'씨앗 심고 <b>물 한 번</b>이면 게임을 꺼도 자라요 · 시들지 않아요<br>당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간','fmwel');
+ h+=T(500,168,690,94,FRU.pick!=null?'심을 씨앗을 골라요 · 씨앗은 <b>편의점</b>에서 팔아요':FRU.tool==='fert'?'자라는 작물을 눌러 <b>비료</b>를 줘요 · 수확할 때 <b>+2개</b>':'씨앗 심고 <b>물 한 번</b>이면 게임을 꺼도 자라요 · 시들지 않아요<br>당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간','fmwel');
  h+=T(292,308,136,36,'밭 정보','fmhd')+T(272,366,175,60,`밭 크기<br><small>${cap}칸 (농장 Lv.${Math.max(1,fl('farm')||1)})</small>`,'fmrow')+T(272,441,175,54,`씨앗 보유<br><small>${seeds}개</small>`,'fmrow')+T(272,514,190,54,`다음 수확<br><small data-frt="n">${frNextTx()}</small>`,'fmrow');
  h+=T(250,606,200,38,'수확 보너스','fmhd')+`<button class="frqt ${f.qte?'on':''}" style="${X(284,650,206,84)}" data-fr="qte"><b>방향키 액션 ${f.qte?'켜짐':'꺼짐'}</b><small>성공 +1 · 쌍둥이 ×2<br>실패해도 기본 수확</small></button>`;
  h+=T(1262,304,158,38,'농사 도구','fmhd');
@@ -79,9 +79,9 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
    if(s==='lock')return toast(`농장을 Lv.${frNeedLv(i)}로 올리면 열리는 밭이에요`);
    if(s==='empty'){if(FRU.tool==='fert')toast('비료는 씨앗을 심은 뒤에 줄 수 있어요');FRU.pick=i;return frR()}
    if(s==='ripe'){if(f.qte)return frQte(i);return frHarvestOne(i,0)}
-   if(FRU.tool==='fert'){if(p.f)return toast('이 칸에는 이미 비료를 줬어요');if(!(f.ft>0))return toast('비료가 없어요 · 편의점 「기타」에서 살 수 있어요');f.ft--;p.f=1;save();try{SFX.play('heal')}catch(e){}toast(`비료를 줬어요 · ${FRC[p.k].n} 수확량 +1`);return frR()}
+   if(FRU.tool==='fert'){if(p.f)return toast('이 칸에는 이미 비료를 줬어요');if(!(f.ft>0))return toast('비료가 없어요 · 편의점 「기타」에서 살 수 있어요');f.ft--;p.f=1;save();try{SFX.play('heal')}catch(e){}toast(`비료를 줬어요 · ${FRC[p.k].n} 수확량 +2`);return frR()}
    if(s==='dry'){p.w=Date.now();save();try{SFX.play('pop')}catch(e){}toast(`물을 줬어요 · ${frTm(FRC[p.k].m)} 뒤에 다 자라요 (게임을 꺼도 자라요)`);return frR()}
-   if(s==='grow')return toast(`${FRC[p.k].n} · ${fmtT(frLeft(p))} 뒤에 다 자라요${p.f?'':' · 비료를 주면 수확량 +1'}`)}};}
+   if(s==='grow')return toast(`${FRC[p.k].n} · ${fmtT(frLeft(p))} 뒤에 다 자라요${p.f?'':' · 비료를 주면 수확량 +2'}`)}};}
 /* 방향키 액션(옛 미니게임의 뽑기)을 수확 보너스로 */
 function frQte(i){const f=frS(),p=f.pl[i];if(!p||FQ)return;const kd=frBonus(p),n=3+(kd?1:0),seq=Array.from({length:n},()=>pick(['u','d','l','r'])),lim=2600+n*600;
  FQ={i,seq,k:0,t0:performance.now(),lim,rt:1};const st=$('#fmov .uist');const q=document.createElement('div');q.id='fmq';st.appendChild(q);fmQdraw();
@@ -93,7 +93,7 @@ function frRipeAll(){const f=frS();let n=0;f.pl.forEach(p=>{if(p){if(!p.w)p.w=Da
 /* 편의점: 씨앗·비료 (「기타」 칸, 유형 특수) */
 CVS.push(...FRK.map(k=>({id:'seed_'+k,n:FRC[k].n+' 씨앗',cat:'etc2',t:'sp',g:FRC[k].g,gr:'일반',img:`assets/farm/seed_${k}.png?v=1`,have:()=>frS().sd[k],buy:n=>{frS().sd[k]+=n},
   d:`서울 감자농장 밭에 심어요. 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 ${FRC[k].n} ${FRC[k].y}개 (게임을 꺼도 자라요)`})),
- {id:'fert',n:'비료',cat:'etc2',t:'sp',g:FR_FERT_G,gr:'일반',img:'assets/farm/fert.png?v=1',have:()=>frS().ft||0,buy:n=>{const f=frS();f.ft=(f.ft||0)+n},d:'자라는 작물에 한 번 주면 수확량이 1개 늘어요. 심은 뒤 수확 전까지 언제든 줄 수 있어요'});
+ {id:'fert',n:'비료',cat:'etc2',t:'sp',g:FR_FERT_G,gr:'일반',img:'assets/farm/fert.png?v=1',have:()=>frS().ft||0,buy:n=>{const f=frS();f.ft=(f.ft||0)+n},d:'자라는 작물에 한 번 주면 수확량이 2개 늘어요. 심은 뒤 수확 전까지 언제든 줄 수 있어요'});
 /* 말 걸기·입장 버튼, 이동 패드: 눌러도 키보드 포커스를 가져가지 않게 (눌린 뒤 Z·방향키가 안 먹던 문제) */
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('#joyt,[data-pad],button[data-act="vz"]'))e.preventDefault()},true);
 /* 마우스로 누른 버튼은 포커스를 놓아 줌 → 마을·실내에서 방향키·Z가 바로 먹힘 (키보드로 누른 건 그대로) */
