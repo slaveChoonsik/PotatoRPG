@@ -140,7 +140,7 @@ async function sq10Home(args){if(!CUT.on)e4Cut();{const d=cutOv('cutfade');d.sty
  const f=$('#cutfade');if(f)f.remove();cutEnd();
  if(args){clearRw(...args);await wait(300);for(let i=0;i<600&&modalOpen();i++)await wait(200)}
  const Q=sq10();Q.st='DUNGEON_CLEARED';Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});await sqCommit(sv=>sv.sq&&sv.sq.SQ_010&&sv.sq.SQ_010.done);try{epHudUpd()}catch(e){}
- await sqDone('10','여우신의 숲',`<span>완료 보상</span><p>🗺️ 여우신의 숲 영구 해금</p><p>✔ 최초 완주</p><p>📜 리선족의 역사 공개</p><p><img src="${F10}staff_ic.png?v=1" alt="">★4 여우신의 스태프</p>`)}
+ await sqDone('10','여우신의 숲',`<span>완료 보상</span><p>🗺️ 여우신의 숲 영구 해금</p><p>✔ 최초 완주</p><p>📜 리선족의 역사 공개</p><p><img src="${F10}staff_ic.png?v=1" alt="">여우신의 스태프</p>`)}
 
 /* 던전 안에서 여우신을 이긴 직후 */
 async function sq10Fox(W){W._sq10p=0;const Q=sq10();if(!s10at(Q,'FOX_DEFEATED'))sq10St('FOX_DEFEATED');
