@@ -199,7 +199,7 @@ function ep1Party(){let m=docM();if(!m){const u=UNIQ.doctor;m=mk(u.base,1);Objec
  if(!S.party.includes(m.id)){if(S.party.length>=4){const out=S.party[S.party.length-1];S.party=S.party.filter(x=>x!==out);S.ep1.benched=out}S.party.push(m.id)}
  S.ep1.party=1;save();try{rTop()}catch(e){}}
 async function ep1s10(){ep1Save('10');
- if(!CUT.on){epClear();cutStart();await cutGo('plaza',.29,.45,2)}
+ if(!CUT.on){epClear();cutStart();await cutGo('plaza',.50,.345,2)}
  if(!CUT.acts.doc)cutAct('doc','doc',T2.x+.05,T2.y+.03,'idle');window.__bgmForce='ep0silly';
  const pd=cutWalk('doc',.74,.86,{spd:.17,end:'idle'});await wait(700);
  const pm=cutWalk('me',.70,.86,{spd:.16});
@@ -316,12 +316,12 @@ function mtaxPay(i){const T=MTAX_T[i],M=S.mtax;if(!T||!M||!M.on||!mtaxDue())retu
  while(M.total>=MTAX_MS(M.ms)){M.ms++;mtaxGive(MTAX_MSR);got.push(`누적 납부 보상 상자 (${mtRw(MTAX_MSR).join(' · ')})`)}
  S.mongs=(S.mongs||0)+1;mmSync(1);save();return got}
 /* 마을 메타몽 배치 */
-const MM_PANS=['plaza','north','south','east','west'];
+const MM_PANS=['plaza'];
 function mmSpot(pan){const P=T2P[pan];if(!P||!P.mask)return null;if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length;
  const ex=t2ExPts(P).map(q=>[q.x,q.y]),doors=t2H(P).map(o=>o.door);
  for(let k=0;k<300;k++){const gx=(Math.random()*W)|0,gy=(Math.random()*H)|0;if(M[gy][gx]!=='1')continue;const x=(gx+.5)/W,y=(gy+.5)/H;
-  if(y<.12||y>.93||x<.05||x>.95)continue;if([...doors,...ex].some(d=>Math.hypot((d[0]-x)*1.33,d[1]-y)<.13))continue;
-  if(pan==='plaza'&&((x-.5)/.13)**2+((y-.5)/.13)**2<1)continue;
+  if(y<.12||y>.93||x<.05||x>.95)continue;if([...doors,...ex].some(d=>Math.hypot((d[0]-x)*1.33,d[1]-y)<(P.v3?.06:.13)))continue;
+  if(pan==='plaza'&&((x-.5)/.12)**2+((y-.47)/.14)**2<1)continue;
   if((S.mtax.mons||[]).some(m=>m.p===pan&&Math.hypot((m.x-x)*1.33,m.y-y)<.05))continue;return[x,y]}return null}
 function mmSync(fresh){if(!S.mtax)return;const L=S.mtax.mons=S.mtax.mons||[];let guard=0;while(L.length<(S.mongs||0)&&guard++<200){const cnt=MM_PANS.map(p=>L.filter(m=>m.p===p).length),p=MM_PANS[cnt.indexOf(Math.min(...cnt))],s=mmSpot(p);if(!s)continue;L.push({p,x:+s[0].toFixed(4),y:+s[1].toFixed(4),v:Math.random()<.2?1+((Math.random()*4)|0):0,fr:fresh?1:0})}}
 const MMA={idle:{r:0,n:5,ms:200},wr:{r:2,n:5,ms:130},wl:{r:3,n:5,ms:130},wu:{r:4,n:5,ms:130},wd:{r:5,n:5,ms:130},sleep:{r:6,n:4,ms:420},stretch:{r:7,n:6,ms:170},happy:{r:8,n:6,ms:160}};

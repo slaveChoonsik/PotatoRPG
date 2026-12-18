@@ -88,7 +88,7 @@ function cutDraw(x,r,t,layer){const P=T2P[T2.pan],sz=r.h*(P.cs||.07),w=sz*1.6,ch
   if(!a.noShadow){x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(px,py,sz*.3,sz*.09,0,0,7);x.fill()}
   cutDrawX(x,a,E,im,fi,k,px,py,sz,chH,now)}
  if(layer!==1)return;
- {const A_=CUT.ptr&&CUT.ptr[T2.pan]?CUT.ptr:(CUT.arrow&&!CUT.on?CUT.arrow:null);if(A_&&A_[T2.pan]){const [ax,ay]=A_[T2.pan],im=GIMG('assets/ep0/mpoint.png?v=1');if(im.complete&&im.naturalWidth){const px=r.ox+ax*r.w,py=r.oy+ay*r.h,s=chH*.85,hh=s*im.naturalHeight/im.naturalWidth,b=Math.abs(Math.sin(now/280))*chH*.16;x.save();const g=x.createRadialGradient(px,py,0,px,py,s*.7);g.addColorStop(0,`rgba(255,230,120,${.3+.15*Math.sin(now/200)})`);g.addColorStop(1,'rgba(255,230,120,0)');x.fillStyle=g;x.beginPath();x.ellipse(px,py,s*.7,s*.25,0,0,7);x.fill();x.drawImage(im,px-s/2,py-hh*.92-b,s,hh);x.restore()}}}
+ {const A_=CUT.ptr&&CUT.ptr[T2.pan]?CUT.ptr:(CUT.arrow&&!CUT.on?CUT.arrow:null);const AP_=A_&&arwAt(A_);if(AP_){const [ax,ay]=AP_,im=GIMG('assets/ep0/mpoint.png?v=1');if(im.complete&&im.naturalWidth){const px=r.ox+ax*r.w,py=r.oy+ay*r.h,s=chH*.85,hh=s*im.naturalHeight/im.naturalWidth,b=Math.abs(Math.sin(now/280))*chH*.16;x.save();const g=x.createRadialGradient(px,py,0,px,py,s*.7);g.addColorStop(0,`rgba(255,230,120,${.3+.15*Math.sin(now/200)})`);g.addColorStop(1,'rgba(255,230,120,0)');x.fillStyle=g;x.beginPath();x.ellipse(px,py,s*.7,s*.25,0,0,7);x.fill();x.drawImage(im,px-s/2,py-hh*.92-b,s,hh);x.restore()}}}
  for(const e of CUT.emo.slice()){const age=(now-e.t0)*(EP0.sp||1);if(age>e.ms){CUT.emo.splice(CUT.emo.indexOf(e),1);continue}const p=pos(e.who);if(!p)continue;const ea=CUT.acts[e.who],eE=ea&&EPA[ea.k],hf=eE?Math.min(1,eE.ch/eE.ref):1,ex=hf<1?-chH*.34:0,ey=hf<1?chH*1.08*(1-hf)+chH*.12:0; /* 작은 캐릭터(메타몽 등)는 머리 옆에 */const ema=EMA[e.n],im=GIMG(e.n.startsWith('e:')?'assets/emo/'+e.n.slice(2)+'.png?v=2':'assets/ep0/'+(ema?'ema_':'em_')+e.n+'.png?v=2');if(!im.complete||!im.naturalWidth)continue;const nf=e.n==='sigh'?8:ema||1;
   const pop=age<160?age/160*1.25:age<260?1.25-(age-160)/100*.25:1,s=chH*.46*pop,fade=age>e.ms-200?(e.ms-age)/200:1;x.save();x.globalAlpha=nf>1?1:fade;if(ema){const fi=Math.min(nf-1,Math.floor(age/130)),fw=im.naturalWidth/nf;x.globalAlpha=fade;x.drawImage(im,fi*fw,0,fw,im.naturalHeight,p[0]-s/2+chH*.12+ex,p[1]-chH*1.08-s+ey,s,s)}else if(nf>1){const fi=Math.min(nf-1,Math.floor(age/e.ms*nf)),fw=im.naturalWidth/nf;x.drawImage(im,fi*fw,0,fw,im.naturalHeight,p[0]+chH*.12+ex,p[1]-chH*.95-s+ey,s*1.1,s*1.1)}else x.drawImage(im,p[0]-s/2+chH*.12+ex,p[1]-chH*1.08-s+ey,s,s);x.restore()}}
 
@@ -155,14 +155,14 @@ async function ep0s01(){epSave('01');window.__bgmForce='ep0calm';const d=cutOv('
  await cutMono(['나는 서울특별시 서대문구에 거주하는 평범한 취업준비생이다.','취업을 위해 이력서를 스무 군데에 넣었다.','그리고 면접을 보러 오라는 연락이 온 곳은 단 한 곳.','(주) 모험가길드.','회사 이름이 조금 이상하긴 했지만, 지금은 그런 걸 따질 처지가 아니다.','심지어 지하철역에서 도보 3분 거리라고 한다.','역세권은 못 참지.']);
  if(S.pickHero){heroPick();{const hp=$('#heropick');if(hp)hp.style.zIndex=9500}await new Promise(res=>{const w=setInterval(()=>{if(!$('#acq')&&!$('#heropick')){clearInterval(w);res()}},300)})}
  await cutBanner('신입사원 교육');return ep0s02()}
-async function ep0s02(){epSave('02');epClear();cutStart();window.__bgmForce='village';await cutGo('plaza',.5,.93,0);const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(200);cutFade(0,1500);
- await cutWalk('me',.30,.47,{spd:.16});cutFace('me',0);await wait(500);
- await cutCam(.45,.28,900);await wait(300);await cutCam(.76,.24,1100);await wait(400);cutEmo('me','q',1600);await wait(400);
+async function ep0s02(){epSave('02');epClear();cutStart();window.__bgmForce='village';await cutGo('plaza',.50,.90,0);const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(200);cutFade(0,1500);
+ await cutWalk('me',.50,.37,{spd:.16});cutFace('me',0);await wait(500);
+ await cutCam(.50,.18,900);await wait(300);await cutCam(.73,.20,1100);await wait(400);cutEmo('me','q',1600);await wait(400);
  await epSay(ME('여기가 맞나?'),IN('…근데 옆 건물 이름이 왜 춘식이 수용소야?'),IN('수용소…?'),IN('뭔가 심상치 않은데.'));
  window.__bgmForce=null;await wait(1100);
  await cutCamBack(800);window.__bgmForce='village';
  await epSay(IN('그래도 면접은 보고 가야지.'),IN('여기가 아니면 나를 불러주는 곳도 없으니까.'));
- await cutWalk('me',.29,.42,{spd:.16});try{SFX.play('door')}catch(e){}await cutFade(1,500);return ep0s03()}
+ await cutWalk('me',.50,.335,{spd:.16});try{SFX.play('door')}catch(e){}await cutFade(1,500);return ep0s03()}
 async function ep0s03(){epSave('03');epClear();cutStart();window.__bgmForce='ep0silly';await cutGo('ghq1',.5,.92,0);cutAct('suit','suit',.5,.34,'idle');const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1;await wait(100);cutFade(0,700);
  await cutWalk('me',.5,.70,{spd:.16});await wait(300);cutEmo('suit','ex',1300);try{SFX.play('shout')}catch(e){}await wait(700);
  await cutWalk('suit',.5,.61,{spd:.42,end:'idle'});cutFace('me',0);
@@ -178,13 +178,13 @@ async function ep0s04(){
  return ep0s05()}
 async function ep0s05(){epSave('05');if(T2.pan!=='ghq2'||!CUT.acts.suit){epClear();cutStart();await cutGo('ghq2',.785,.70,0);cutAct('suit','suit',.785,.592,'doc',{hold:2})}
  await cutContract();S.ep0.contract=1;epSave('06');await wait(400);return ep0s06()}
-async function ep0s06(){epSave('06');epClear();cutStart();window.__bgmForce='ep0silly';await cutFade(1,500);await cutGo('plaza',.30,.47,2);cutAct('suit','suit',.33,.47,'idle');cutFade(0,700);await wait(300);
- const p=cutWalk('suit',.72,.45,{spd:.2,end:'stand'});await wait(500);await cutWalk('me',.66,.47,{spd:.2,face:1});await p;
- await cutCam(.76,.25,900);await epSay(IN('설마 여기는 아니겠지.'));
- cutAct('suit','suit',.72,.45,'point',{once:1,ms:240});await wait(800);await epSay(IN('……진짜 여기네.'));await cutCamBack(600);
+async function ep0s06(){epSave('06');epClear();cutStart();window.__bgmForce='ep0silly';await cutFade(1,500);await cutGo('plaza',.50,.37,2);cutAct('suit','suit',.53,.37,'idle');cutFade(0,700);await wait(300);
+ const p=cutWalk('suit',.66,.345,{spd:.2,end:'stand'});await wait(500);await cutWalk('me',.61,.355,{spd:.2,face:1});await p;
+ await cutCam(.72,.20,900);await epSay(IN('설마 여기는 아니겠지.'));
+ cutAct('suit','suit',.66,.345,'point',{once:1,ms:240});await wait(800);await epSay(IN('……진짜 여기네.'));await cutCamBack(600);
  cutAnim('suit','idle');await epSay(SU('님앙 이제 여기 머물면 됨! 숙소도 주고 좋은 직장임!',3));cutEmo('suit','shine',1500);await wait(600);
  await epSay(ME('저기… 숙소 이름이 왜 수용소인가요?'));await wait(300);
- await cutWalk('suit',.76,.40,{spd:.22});CUT.acts.suit.vis=0;try{SFX.play('door')}catch(e){}await wait(300);await cutWalk('me',.76,.41,{spd:.2});await cutFade(1,500);return ep0s07()}
+ await cutWalk('suit',.694,.325,{spd:.22});CUT.acts.suit.vis=0;try{SFX.play('door')}catch(e){}await wait(300);await cutWalk('me',.694,.33,{spd:.2});await cutFade(1,500);return ep0s07()}
 async function ep0s07(){epSave('07');epClear();cutStart();window.__bgmForce='ep0silly';await cutGo('camp',.5,.62,0);cutAct('suit','suit',.5,.48,'idle');cutFade(0,600);await wait(400);
  cutEmo('suit','ex',1200);await wait(500);await epSay(SU('아 맞다! 님앙 신입 복지도 있음!',3));
  await cutAnim('suit','take',{once:1,ms:300});await wait(300);await epSay(SU('춘식이워치임!!',3));
@@ -206,8 +206,8 @@ async function ep0s08(){if(!S.ep0.d2){S.ep0.d2=1;S.day++;S.phase='morning'}/* �
  EP0.dlgTop=0;window.__bgmForce='village';return ep0s08b()}
 async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.775,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
  await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza');return ep0s09()}
-async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__bgmForce='village';if(T2.pan!=='plaza'||Math.abs(T2.x-.76)>.08)await cutGo('plaza',.76,.45,2);T2.y=Math.max(T2.y,.45);cutFace('me',2);await wait(400);
- cutAct('doc','doc',.08,.54,'run');await cutCam((.08+T2.x)/2,.5,700);
+async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__bgmForce='village';if(T2.pan!=='plaza'||Math.abs(T2.x-.694)>.08)await cutGo('plaza',.694,.345,2);T2.y=Math.max(T2.y,.345);cutFace('me',2);await wait(400);
+ cutAct('doc','doc',.56,.35,'run');await cutCam((.56+T2.x)/2,.34,700);
  const tx=T2.x-.045,ty=T2.y;await cutWalk('doc',tx,ty,{spd:.42,direct:0});
  try{SFX.play('ep0bonk')}catch(e){}cutShake(380);cutEmo('me','exq',1300);cutAnim('doc','hit',{once:1,ms:110});setTimeout(()=>cutEmo('doc','dizzy',1400),500);await Promise.all([cutPush('doc',-.035,300),cutPush('me',.02,300)]);await wait(700);await cutCamBack(300);
  cutLove(1);window.__bgmForce='ep0love';try{SFX.play('ep0love')}catch(e){}await cutCG('assets/ep0/cg_toast.jpg?v=1',{cls:'love',ms:700});
@@ -218,9 +218,9 @@ async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__b
  await cutWalk('doc',T2.x-.035,T2.y+.03,{spd:.12,end:'idle'});CUT.acts.doc.flip=1;
  await epSay(IN('뭐지. 나 동의한 적 없는데.'));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙 동료 생김!! 축하함!!'),WA('이제 출근 ㄱㄱ'));return ep0s10()}
-async function ep0s10(){epSave('10');if(!CUT.acts.doc){epClear();cutStart();await cutGo('plaza',.76,.46,3);cutAct('doc','doc',.72,.49,'idle',{flip:1})}
+async function ep0s10(){epSave('10');if(!CUT.acts.doc){epClear();cutStart();await cutGo('plaza',.694,.345,3);cutAct('doc','doc',.655,.36,'idle',{flip:1})}
  CUT.trail=[[CUT.acts.doc.x,CUT.acts.doc.y],[T2.x,T2.y]];CUT.follow={who:'doc',gap:.06};
- await cutWalk('me',.29,.44,{spd:.17});CUT.follow=null;await wait(150);try{SFX.play('door')}catch(e){}await cutFade(1,500);return ep0s11()}
+ await cutWalk('me',.50,.335,{spd:.17});CUT.follow=null;await wait(150);try{SFX.play('door')}catch(e){}await cutFade(1,500);return ep0s11()}
 async function ep0s11(){epSave('11');epClear();cutStart();window.__bgmForce='ep0silly';await cutGo('ghq1',.5,.92,0);cutAct('doc','doc',.46,.96,'idle',{flip:1});cutAct('suit','suit',.5,.34,'idle');cutFade(0,600);
  CUT.trail=[[.46,.96],[.5,.92]];CUT.follow={who:'doc',gap:.06};await cutWalk('me',.5,.69,{spd:.16});await wait(400);CUT.follow=null;
  cutEmo('suit','ex',1100);await cutWalk('suit',.5,.60,{spd:.42,end:'idle'});

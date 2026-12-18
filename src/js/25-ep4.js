@@ -154,7 +154,7 @@ async function ep4s10(W){const E=S.ep4,ok=()=>D===W;e4Cine(1);sqBgm('');for(let 
 
 /* ---------- SCENE 12 : 돌아온 길드마스터 ---------- */
 async function ep4s12(){const E=S.ep4;e4Cut();E.st='14';E.home=1;save();{const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1}
- const P=T2P.plaza,q=cutSnap(P,.5,.665);await cutGo('plaza',q[0],.86,0);const dk=uqActor('doya');cutAct('dy4',dk,q[0],q[1],'idle',{ms:240});await cutFade(0,800);await cutWalk('me',q[0],q[1]+.085,{spd:.11});cutFace('me',0);cutEmo('me','sigh',1400);await wait(700);
+ const P=T2P.plaza,q=cutSnap(P,.5,.62);await cutGo('plaza',q[0],.80,0);const dk=uqActor('doya');cutAct('dy4',dk,q[0],q[1],'idle',{ms:240});await cutFade(0,800);await cutWalk('me',q[0],q[1]+.085,{spd:.11});cutFace('me',0);cutEmo('me','sigh',1400);await wait(700);
  await cutCG('assets/ep4/cg_doya_plaza.jpg?v=1');await wait(900);await epSay(DY('춘식아, 오늘 나 찾아오지 않았어?'),M4('찾아가긴 했죠…….'),I4('누구 때문에 오늘 지하철만 다섯 시간을 탔는데.'));await cutCGHide(400);
  await epSay(DY('무슨 일로 찾아왔는데?'),M4('트럼프카드 궁전에 가려고 했거든요.'),M4('마스터님한테 순간이동 좀 부탁드리려고 했는데 안 계시더라고요.'),DY('아, 메타몽 팝업 갔다 왔어.'),M4('……네. 쪽지 봤어요.'));cutEmo('me','sigh',1500);await wait(1100);
  await epSay(M4('그래서 그냥 지하철 타고 갔다 왔는데, 거기서 그 여자를 또 만났어요.'));cutEmo('dy4','e:q',1400);await epSay(DY('그 여자?'),M4('저번에 정상화 경고장 전달했던 사람이요. 머쉬라고 했던.'));
@@ -163,7 +163,7 @@ async function ep4s12(){const E=S.ep4;e4Cut();E.st='14';E.home=1;save();{const d
  await cutCG('assets/ep4/cg_mush.jpg?v=1',{cls:'fb',ms:450});await epSay(M4('경고장은 잘 전달했냐고 물어보길래 마스터님이 하셨던 말씀 그대로 전해 드렸어요.'),M4('그러더니 저희가 대머리들을 지켜줄 만한 힘이 있는지 확인하겠다면서 공격했어요.'));await cutCGHide(450);
  await epSay(M4('어떻게든 쓰러뜨리긴 했는데, 그것도 본인이 아니라 마법으로 만든 분신이었대요.'),M4('다음에 만날 때까지 현명한 선택을 하라는 말도 남겼고요.'));await wait(700);E.told=1;E.st='15';save();await ep4s13()}
 /* 장면 중간에 다시 들어온 경우: 광장에 두 사람을 세워 둔다 */
-async function ep4Set(){e4Cut();const q=cutSnap(T2P.plaza,.5,.665);await cutGo('plaza',q[0],q[1]+.085,0);cutAct('dy4',uqActor('doya'),q[0],q[1],'idle',{ms:240});await wait(300)}
+async function ep4Set(){e4Cut();const q=cutSnap(T2P.plaza,.5,.62);await cutGo('plaza',q[0],q[1]+.085,0);cutAct('dy4',uqActor('doya'),q[0],q[1],'idle',{ms:240});await wait(300)}
 /* ---------- SCENE 13 : 길드마스터의 마법 (실제 4성 상승) ---------- */
 function ep4Up(){const E=S.ep4,m=heroM();if(!E||E.up)return m;if(m&&(m.gr||'R')==='R'){const h0=stats(m).hp;m.gup='E';m.gr='E';if(m.hp>0)m.hp=Math.min(stats(m).hp,m.hp+Math.max(0,stats(m).hp-h0))}E.up=1;E.st='16';save();return m}
 async function ep4s13(){const E=S.ep4;sqBgm('');await epSay(DY('그렇구나..'));await wait(500);cutAnim('dy4','point',{once:true,ms:220});await cutCG('assets/ep4/cg_doya_magic.jpg?v=1',{ms:600});try{SFX.play('buff')}catch(e){}await wait(700);await epSay(M4('……?'));await cutCGHide(450);

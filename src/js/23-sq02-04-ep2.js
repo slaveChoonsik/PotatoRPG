@@ -313,8 +313,8 @@ async function ep2End(){const E=S.ep2;epClear();cutStart();sqBgm('ep0calm');
  E.open=1;E.st='09';E.obj=null;E.arw=null;CUT.arrow=null;await sqCommit(sv=>sv.ep2&&sv.ep2.open);
  await sqItemAcq({top:'DUNGEON UNLOCKED',title:'정식 해금 완료',img:'assets/clinic/f1.jpg?v=1',name:'연세탈모의원',desc:'의사맨을 포함한 모든 동료가 함께 갈 수 있어요',saved:1});
  /* SCENE 09 : 처음 보는 얼굴 */
- if(T2.pan!=='plaza'){await cutFade(1,400);await cutGo('plaza',.5,.82,0);await cutFade(0,400)}
- const q=cutSnap(T2P.plaza,.52,.67);cutAct('mush','mush',q[0],q[1],'idle',{ms:220});E.st='10';E.mush=1;save();
+ if(T2.pan!=='plaza'){await cutFade(1,400);await cutGo('plaza',.50,.72,0);await cutFade(0,400)}
+ const q=cutSnap(T2P.plaza,.53,.63);cutAct('mush','mush',q[0],q[1],'idle',{ms:220});E.st='10';E.mush=1;save();
  await cutCam(q[0],q[1]-.03,1600);await wait(1000);cutEmo('me','q',1600);await wait(500);await epSay(IN('저런 사람도 길드에 있었나?'));await wait(1800);
  await cutFade(1,1200);await cutCamBack(10);
  E.done=1;E.st='COMPLETE';E.doneDay=S.day;await sqCommit(sv=>sv.ep2&&sv.ep2.done);sqBgm(undefined);
@@ -323,7 +323,7 @@ async function ep2End(){const E=S.ep2;epClear();cutStart();sqBgm('ep0calm');
 function ep2Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const pan=SCREEN==='village'?T2.pan:null;
  /* 머쉬: EP.02 마지막 장면 이후 분수대 앞에 계속 서 있어요 (EP.03에서 사라지기 전까지) */
  const E=S.ep2;const mushHere=E&&E.mush&&!(S.ep3&&S.ep3.mushGone);
- if(pan==='plaza'&&mushHere&&!CUT.on){if(!CUT.acts.mush){const q=cutSnap(T2P.plaza,.52,.67);cutAct('mush','mush',q[0],q[1],'idle',{ms:220})}CUT.acts.mush.mark=typeof ep3Ready==='function'&&ep3Ready()?1:0}else if(CUT.acts.mush&&!CUT.on&&(pan!=='plaza'||!mushHere))delete CUT.acts.mush;
+ if(pan==='plaza'&&mushHere&&!CUT.on){if(!CUT.acts.mush){const q=cutSnap(T2P.plaza,.53,.63);cutAct('mush','mush',q[0],q[1],'idle',{ms:220})}CUT.acts.mush.mark=typeof ep3Ready==='function'&&ep3Ready()?1:0}else if(CUT.acts.mush&&!CUT.on&&(pan!=='plaza'||!mushHere))delete CUT.acts.mush;
  if(!sqFreeB())return;const vil=sqVil();
  if(E&&E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(!E){if(S.ep1&&S.ep1.done&&S.ep1.endDay!=null&&S.day>=S.ep1.endDay+5&&pan==='plaza'&&vil)return sqRun(ep2Start);return}
@@ -331,7 +331,7 @@ function ep2Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(['01','02','03'].includes(E.st)&&!E.temp&&pan==='plaza'&&vil){delete S.ep2;return sqRun(ep2Start)}
  if(E.temp&&!E.open&&!E.cleared&&!E.obj&&pan)ep2Obj(E.entered?'연세탈모의원을 탐사하여 병원 원장 만나기':'지하철을 타고 연세탈모의원 방문하기 (의사맨은 파티에서 빼기)',E.entered?null:EP2ARW);
  if(E.cleared&&!E.open&&pan&&vil)return sqRun(ep2End);
- if(E.open&&!E.done&&pan&&vil)return sqRun(async()=>{epClear();cutStart();const q=cutSnap(T2P.plaza,.52,.67);if(T2.pan!=='plaza')await cutGo('plaza',.5,.82,0);cutAct('mush','mush',q[0],q[1],'idle');E.mush=1;await cutCam(q[0],q[1]-.03,1200);await epSay(IN('저런 사람도 길드에 있었나?'));await cutFade(1,900);await cutCamBack(10);E.done=1;E.st='COMPLETE';E.doneDay=S.day;await sqCommit();await cutBanner('동료임.',true,'02');cutEnd();await cutFade(0,600)})
+ if(E.open&&!E.done&&pan&&vil)return sqRun(async()=>{epClear();cutStart();const q=cutSnap(T2P.plaza,.53,.63);if(T2.pan!=='plaza')await cutGo('plaza',.50,.72,0);cutAct('mush','mush',q[0],q[1],'idle');E.mush=1;await cutCam(q[0],q[1]-.03,1200);await epSay(IN('저런 사람도 길드에 있었나?'));await cutFade(1,900);await cutCamBack(10);E.done=1;E.st='COMPLETE';E.doneDay=S.day;await sqCommit();await cutBanner('동료임.',true,'02');cutEnd();await cutFade(0,600)})
  }catch(e){console.error('ep2Poll',e)}}
 setInterval(ep2Poll,600);
 

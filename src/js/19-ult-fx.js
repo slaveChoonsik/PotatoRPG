@@ -288,7 +288,7 @@ document.addEventListener('keydown',e=>{
  if(SCREEN==='village'&&$('#modal').hidden&&!B&&!CUT.on&&!e.target.matches('input,select,textarea')){if(k){e.preventDefault();TKEY[k]=1;TP.path=[];tKeyStep()}else if(!e.repeat&&(e.key==='z'||e.key==='Z'||e.key===' '||e.key==='Enter')&&!e.target.matches('button')){e.preventDefault();tTalk()}}
 });
 let RZ=0;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if(SCREEN==='village'&&!B)rVillage();if(SCREEN==='guild')rGuild();if(SCREEN==='room')rRoom();if(SCREEN==='dungeon'&&D){$('#main').innerHTML='';rDungeon()}},200)});
-const SUBOUT=[.72,.905,2]; // 던전 귀환 시 지하철 바로 앞
+const SUBOUT=[.158,.915,2]; // 던전 귀환 시 지하철 바로 앞
 function subwayFx(){const d=cutOv('cutsub');d.innerHTML='<img src="assets/ep0/cg_subway.jpg?v=1" alt=""><b>2호선 · 던전 방면</b>';try{SFX.play('portal');SFX.play('ep0train')}catch(e){}setTimeout(()=>d.classList.add('out'),1500);setTimeout(()=>d.remove(),2300)}
 function render(){const _ps=render._ps;render._ps=SCREEN;if(_ps==='village'&&SCREEN==='dungeon')setTimeout(subwayFx,0);if(_ps==='village'&&SCREEN==='dungeon'&&typeof T2!=='undefined')render._from={pan:T2.pan,x:T2.x,y:T2.y,face:T2.face};
  if(_ps==='dungeon'&&SCREEN==='village'&&typeof T2!=='undefined'){const f=render._from;render._from=null;/* 들어간 곳으로 돌아와요 (지하철로 간 던전만 지하철 앞) */
