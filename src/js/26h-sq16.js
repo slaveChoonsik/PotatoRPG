@@ -7,7 +7,7 @@ const SQ16A='assets/sq/sq16/',SQ16T='여동생이 있었던 것 같아',SQ16MACE
 const sq16=()=>sqQ('SQ_016'),sq16St=st=>sqSet('SQ_016',{st});
 const bhM=()=>S.roster.find(m=>m.uq==='noel'),ssM=()=>S.roster.find(m=>m.uq==='shushu');
 const BH16=t=>({n:UNIQ.noel.name,f:UNIQ.noel.face,t}),SS16=t=>({n:UNIQ.shushu.name,f:UNIQ.shushu.face,t});
-const sq16P=()=>cutSnap(T2P.plaza,.40,.66);
+const sq16P=()=>cutSnap(T2P.plaza,.415,.69);
 const sq16Arw=()=>{const M=SQARW.master;return{camp:M.camp,north:M.north,west:M.west,east:M.east,south:M.south,ghq1:[.5,.95],plaza:sq16P()}};
 function sq16Obj(){const Q=sq16();if(!Q||Q.done)return;let m=null;
  if(Q.st==='SEARCH')m=ssM()?['블화의 여동생 찾기 (1/1) · 마을 광장의 블화에게 말 걸기',sq16Arw()]:['블화의 여동생 찾기 (0/1) · 이름도 생김새도 모름. 전설 용병 중 누군가일지도?',null];
@@ -22,7 +22,7 @@ async function sq16a(){const Q=sq16();e4Cut();T2.goal=null;await imgReady(UNIQ.n
  cutEmo('bh16','ex',1100);await epSay(BH16('아무튼 찾아줘 부탁!'));
  const a=CUT.acts.bh16;try{SFX.play('portal')}catch(e){}for(let i=1;i<=10;i++){a.alpha=1-i/10;await wait(55)}delete CUT.acts.bh16;await wait(700);
  cutEmo('me','sweat',1500);await wait(500);await epSay(I4('이름도 생김새도 안 알려주고 어떻게 찾으라는 거야?'));
- Object.assign(Q,{st:'SEARCH',away:1,regDay:S.day});await sqCommit(sv=>sv.sq&&sv.sq.SQ_016&&sv.sq.SQ_016.st==='SEARCH');
+ Object.assign(Q,{st:'SEARCH',away:ssM()?1:0,regDay:S.day}); /* 슈슈가 이미 있으면 광장을 한 번 나갔다 오면 다시 나타남 */await sqCommit(sv=>sv.sq&&sv.sq.SQ_016&&sv.sq.SQ_016.st==='SEARCH');
  await sqCard('SUB QUEST #16',SQ16T,'서브퀘스트 발생! · 블화의 여동생 찾기');T2.camX=T2.camY=null;cutEnd();sq16Obj();try{render()}catch(e){}}
 /* ---------- SCENE 02 : 자매 상봉 ---------- */
 function sq16Grant(){const Q=sq16();if(Q.got)return;const mk=(rid,name,pic,tag)=>{const it=mkWpn(RECIPE.find(r=>r.id===rid),4);Object.assign(it,{name,pic,sq16:tag});S.items.push(it);return it.id};
