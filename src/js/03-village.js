@@ -145,7 +145,7 @@ const T2P={
 const T2EX={u:[.5,.06],d:[.5,.95],l:[.04,.52],r:[.96,.52]};
 function t2Rect(){const cv=$('#town2');if(!cv)return null;const Pp=T2P[T2.pan]||{},IW=Pp.iw||1448,IH=Pp.ih||1086,W=cv.width,H=cv.height,s=Math.max(W/IW,H/IH)*(Pp.zoom||1),w=IW*s,h=IH*s,cl=(v,lo)=>Math.max(lo,Math.min(0,v));const tx=T2.camX!=null?T2.camX:T2.x==null?.5:T2.x,ty=(T2.camY!=null?T2.camY:T2.y==null?.5:T2.y)+(CUT.on?.11:0);
  /* 캐릭터 크기를 바깥(필드) 맵 기준으로 고정: 어느 건물 안에서도 화면상 크기가 같게 */
- if(Pp.mask){const FH=1086*Math.max(W/1448,H/1086);Pp.cs=.07*FH/h}
+ if(Pp.mask){const FH=1086*Math.max(W/1448,H/1086);Pp.cs=.07*FH/h*(Pp.csk||1)}
  const o=OW&&OW.pans[T2.pan];if(o){/* 오픈월드: 이어 붙인 큰 마을 기준으로 카메라 제한 */const ax=(OW.x0-o.ox)*w,bx=(OW.x1-o.ox)*w,ay=(OW.y0-o.oy)*h,by=(OW.y1-o.oy)*h,cx=v=>Math.max(W-bx,Math.min(-ax,v)),cy=v=>Math.max(H-by,Math.min(-ay,v));return{ox:cx(W/2-tx*w),oy:cy(H/2-ty*h),w,h}}
  return{ox:cl(W/2-tx*w,W-w),oy:cl(H/2-ty*h,H-h),w,h}}
 function t2DoorOff(P,o){if(!P.mask)return 0;P._do=P._do||{};const k=o.id+o.door.join();if(P._do[k]!=null)return P._do[k];if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length;let m=9;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(M[y][x]==='1'){const d=Math.hypot(((x+.5)/W-o.door[0])*1.33,(y+.5)/H-o.door[1]);if(d<m)m=d}return P._do[k]=Math.max(0,m-.02)}
