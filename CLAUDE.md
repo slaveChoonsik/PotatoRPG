@@ -77,10 +77,10 @@
 - 던전 영웅 드랍: `dropFx(x,y,등급,1)`이면 오라가 그 층 바닥에 남고, 획득 연출은 `S.acqQ`에 쌓였다가 마을에서 `acqPoll`이 보상창 뒤에 보여 준다. 던전 안에서 `showAcquire`를 바로 부르지 않는다.
 - 마을 메타몽 말 걸기는 `mmTalk`, 목소리는 `MONGA.play()`(`assets/sfx/mong.mp3`).
 - 위층 포탈 범위는 `PZONE`(08-rooms.js)에 층별 마법진 타원으로 적혀 있고 `onPortal(x,y)`로 판정한다. 던전 층 그림을 바꾸거나 새 던전을 만들면 여기도 추가.
-- 전투력 랭킹은 `23b-ranking.js`(화면·전송) + `supabase/004_ranking.sql`(서버). 가장 강한 용병 4명의 합이고 요리·펫 버프, 피로·부상은 뺀다(`rkPow`). 만렙·장비 한계를 올리면 SQL의 `rank_merc_cap()`(용병 1명 상한 20000)도 올린다. 테스트서버는 예시 순위(`rkDemo`)만 나온다. 화면은 가로면 그림 화면 `#rkov`(`assets/ui/rank.jpg` 1672×941, `rkShow`), 세로면 기존 창(`rkFrame`). 순위 줄·메달·얼굴 액자는 `assets/ui/rank/*.webp`(`tools/rankcut.py`로 시트에서 땀).
+- 전투력 랭킹은 `23b-ranking.js`(화면·전송) + `supabase/004_ranking.sql`(서버) + `supabase/006_ranking_server.sql`(서버가 세이브로 전투력 계산, `submit_power_srv`). **`stats()`·직업·클래스·등급·장비 공식·`MAX_LV`를 바꾸면 `node tools/rankgen.js --sql`로 006 상수를 다시 만들고 SQL Editor에서 006을 다시 실행**한다(배율 식을 바꾸면 006의 `rank_merc_power`도 같이 고치고 `tools/ranktest.js`로 확인). 가장 강한 용병 4명의 합이고 요리·펫 버프, 피로·부상은 뺀다(`rkPow`). 만렙·장비 한계를 올리면 SQL의 `rank_merc_cap()`(용병 1명 상한 20000)도 올린다. 테스트서버는 예시 순위(`rkDemo`)만 나온다. 화면은 가로면 그림 화면 `#rkov`(`assets/ui/rank.jpg` 1672×941, `rkShow`), 세로면 기존 창(`rkFrame`). 순위 줄·메달·얼굴 액자는 `assets/ui/rank/*.webp`(`tools/rankcut.py`로 시트에서 땀).
 - 친구·용병 대여는 `23c-friends.js` + `supabase/005_friends.sql`. 친구는 닉네임으로만 찾고, 대여는 한국 시간 자정 기준 하루 1번(친구 전체 통틀어)·던전 1회 동행. 빌린 용병은 `S.guest`(얼린 능력치 `gst`)이며 **`S.roster`/`S.party`에 넣지 않는다**(장비 복사·랭킹 부풀리기 방지). 던전 안의 용병인지 볼 때는 `S.roster.includes` 대신 `inRun(m)`을 쓴다. 합류 `guestJoin`, 반납 `guestLeave`(afterRun). 테스트서버는 예시 친구(`frDemo`)만 나온다.
 - 친구 창 그림은 `assets/ui/friend/`(`tools/friendui.py`로 시트에서 만듦), 자리는 `05-friends.css`에 그림 픽셀 단위 `--u`로 적는다. 세로 화면(가로≤세로)은 `win_p`·`card_p`·`tab_p`를 따로 쓴다. 긴 글자는 `frFit`이 줄인다.
-- SQL 003·004·005(닉네임·랭킹·친구)는 실서버에 적용 완료(2026-12-17 확인).
+- SQL 003·004·005(닉네임·랭킹·친구)는 실서버에 적용 완료(2026-12-17 확인). 006(서버 계산 랭킹)은 2026-12-18 적용(사용자 확인). 옛 `submit_power`는 본서버 배포 확인 뒤 006 맨 끝 revoke 줄로 막을 예정.
 - 펫 추가: `assets/pet/키.png`(64px 칸 10개: 대기 4 + 오른쪽 걷기 6, 바닥 그림자 제외) + `키_ic.png`(256) → `PETS`·`PETG`·`PETB`에 등록하면 보스 드랍에 자동 포함.
 - 머쉬 그림은 `tools/mushcut.py`로 시트에서 딴다(`mush.png` 50칸, `face0~3`). 전투·표정 시트의 공격·피격·이펙트는 아직 안 씀.
 - EP.04 등급 상승은 용병에 `m.gup='E'`로 저장(불러올 때 `UNIQ` 등급보다 우선). 진행은 `S.ep4`. EP.05는 자리만 있음: `ep5Ready/ep5Line/ep5Start`(25-ep4.js)를 채우면 된다.

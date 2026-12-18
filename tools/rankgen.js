@@ -1,0 +1,46 @@
+/* 서버 전투력 계산(supabase/006_ranking_server.sql)에 넣을 게임 상수를 게임 코드에서 뽑아요.
+   사용: node tools/rankgen.js            → 상수 JSON을 화면에 출력
+         node tools/rankgen.js --sql      → supabase/006_ranking_server.sql 의 rank_consts() 안을 새 값으로 바꿔 씀
+   직업·클래스·성장형·등급·장비 공식·최고 레벨을 바꾸면 이걸 다시 돌리고 006을 SQL Editor에서 다시 실행하세요. */
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'..');
+const rd=f=>fs.readFileSync(path.join(root,'src/js',f),'utf8');
+const core=rd('01-core.js'),tr=rd('02-merc-traits.js'),vil=rd('03-village.js');
+const sl=(s,a,b)=>{const i=s.indexOf(a);if(i<0)throw Error('게임 코드에서 못 찾음: '+a);const j=s.indexOf(b,i);if(j<0)throw Error('끝을 못 찾음: '+a);return s.slice(i,j)};
+function load(){
+ const code=[sl(core,'const R=(a,b)','\n'),sl(core,'const pick=','\n'),sl(core,'const CL={','const chain='),sl(core,'const GRADE=','\n'),
+  sl(vil,'const GSTAR=','\n'),sl(tr,'const MAX_LV=','\n'),sl(tr,'const GTYPE=','const rollPers'),sl(tr,'const OPT=','const optTxt'),
+  sl(tr,'const TIER=','const itemById'),sl(tr,'const OUTN=','\n'),sl(tr,'const ofiRoll=','\n'),sl(tr,'const ASL=','\n')].join('\n');
+ const S={fac:{forge:4}};
+ return new Function('S',code+'\n;return{CL,JOBS,GTYPE,GRADE,GSTAR,MAX_LV,OPT,RAR,RECIPE,rollItem,wpnAtk}')(S);
+}
+function build(){
+ const G=load(),K=['hp','atk','def','spd'];
+ const cl={},jobs={},gt={},grade={};
+ for(const [k,c] of Object.entries(G.CL))cl[k]={hp:c.hp,atk:c.atk,def:c.def,spd:c.spd,g:c.g};
+ for(const [k,j] of Object.entries(G.JOBS)){const b={};for(const s of K)if(j.b&&j.b[s]!=null)b[s]=j.b[s];jobs[k]={base:j.base,from:j.from,b}}
+ for(const [k,g] of Object.entries(G.GTYPE))gt[k]=g.g;
+ for(const [k,g] of Object.entries(G.GRADE))grade[k]=g.m;
+ /* 장비 칸·스탯·장비Lv(1~10)·희귀도(0~4)별 최대값: 게임의 rollItem을 그대로 돌려서 구해요 */
+ const real=Math.random,cap={},am={};let seq=[];
+ Math.random=()=>seq.length?seq.shift():.999;
+ const qFor=ri=>{let c=0;for(let i=G.RAR.length-1;i>=ri;i--)c+=G.RAR[i].p;return c-1e-9}; // q<cum 이 되는 가장 작은 쪽
+ try{
+  for(const rc of G.RECIPE){if(rc.wt!=null)am[rc.wt]=rc.am;
+   for(let lv=1;lv<=10;lv++)for(let ri=0;ri<G.RAR.length;ri++){
+    seq=[.5,qFor(ri)+.01*(4-1)];const it=G.rollItem(rc,lv);
+    if(it.lv!==lv||it.rar!==ri)throw Error(`rollItem 흉내 실패 ${rc.id} lv${lv} r${ri} → lv${it.lv} r${it.rar}`);
+    const s=cap[rc.slot]=cap[rc.slot]||{};for(const k of K){s[k]=s[k]||[];s[k][lv-1]=s[k][lv-1]||[0,0,0,0,0];s[k][lv-1][ri]=Math.max(s[k][lv-1][ri],it[k]||0)}}}
+ }finally{Math.random=real}
+ const opt={};Math.random=()=>.999999;try{for(const k of K){opt[k]=[];for(let lv=1;lv<=10;lv++)opt[k].push(G.OPT[k].v(lv))}}finally{Math.random=real}
+ return{v:1,maxlv:G.MAX_LV,cl,jobs,gt,grade,gstar:G.GSTAR,cap,opt,am,enmax:10,forgemax:10,elixmax:5,tbmax:15,
+  mpow:{hp:.5,atk:3,def:2,spd:2}};
+}
+const C=build();
+if(process.argv.includes('--sql')){
+ const f=path.join(root,'supabase/006_ranking_server.sql');let s=fs.readFileSync(f,'utf8');
+ const a='-- @@CONSTS@@ 시작',b='-- @@CONSTS@@ 끝',i=s.indexOf(a),j=s.indexOf(b);if(i<0||j<0)throw Error('006 안의 표시를 못 찾음');
+ const body=`${a}\ncreate or replace function public.rank_consts() returns jsonb language sql immutable as $c$ select $j$${JSON.stringify(C)}$j$::jsonb $c$;\n`;
+ if(JSON.stringify(C).includes('$j$'))throw Error('상수에 $j$ 가 들어 있음');
+ fs.writeFileSync(f,s.slice(0,i)+body+s.slice(j));console.log('006_ranking_server.sql 상수 갱신 ('+JSON.stringify(C).length+'자)');
+}else console.log(JSON.stringify(C));

@@ -7394,10 +7394,11 @@ setInterval(ep2Poll,600);
 
 
 /* ===================== 전투력 랭킹 (가장 강한 용병 4명의 합) =====================
-   - 서버: supabase/004_ranking.sql 의 submit_power / get_ranking. 설치 전이면 화면에 "준비 중"만 나오고 게임은 그대로 돌아가요.
+   - 서버: supabase/004_ranking.sql 의 get_ranking, 올리기는 006_ranking_server.sql 의 submit_power_srv(서버가 세이브로 계산)
+     · 006 이 아직 없으면 004 의 submit_power(용병별 숫자를 보냄)로 올려요. 설치 전이면 화면에 "준비 중"만 나오고 게임은 그대로 돌아가요.
    - 요리 버프·펫 버프·피로·부상은 빼고 계산해요 (파티를 바꾸거나 쉬어도 순위가 흔들리지 않게).
    - 클라우드 저장이 끝난 상태에서만 올려요 (서버가 세이브에 그 용병이 있는지 확인하기 때문). */
-const PRK={sent:'',busy:false,off:false,seq:0,nickTry:false};
+const PRK={sent:'',busy:false,off:false,old:false,seq:0,nickTry:false};
 function rkPow(m){const b=S.buff,p=S.petOn;S.buff=null;S.petOn=null;try{return mPow(Object.assign({},m,{hp:1,fat:0,inj:0,rest:null}))}finally{S.buff=b;S.petOn=p}}
 const rkTop=()=>S.roster.map(m=>({m,p:rkPow(m)})).sort((a,b)=>b.p-a.p||a.m.id-b.m.id).slice(0,4);
 const rkSum=t=>t.reduce((a,x)=>a+x.p,0);
@@ -7410,7 +7411,12 @@ async function rkSend(){ // 바뀐 게 있을 때만 올려요
  if(!rkOn()||PRK.off||PRK.busy||!S||!S.roster||!S.roster.length||(S.ep0&&!S.ep0.done))return;
  const i=CLOUD.info();if(i.dirty||!i.rev)return;
  const t=rkTop(),body=t.map(x=>({id:x.m.id,p:x.p})),key=ACCT.user.id+JSON.stringify(t.map(x=>[x.m.id,x.p,x.m.lv,x.m.job,x.m.gr]))+S.guild.lv;if(key===PRK.sent)return;
- PRK.busy=true;try{const r=await rkRpc('submit_power',{p_top:body});if(r&&(r.ok||r.reason!=='save_first'))PRK.sent=key;if(r&&!r.ok)console.warn('ranking',r.reason)}
+ PRK.busy=true;try{let r;
+  /* 서버 계산판(006_ranking_server.sql)이 있으면 그걸 써요: 숫자를 보내지 않고 서버가 세이브로 계산해요. 없으면 예전 방식 */
+  if(!PRK.old){try{r=await rkRpc('submit_power_srv')}catch(e){if(!rkNoFn(e))throw e;PRK.old=true}}
+  if(PRK.old)r=await rkRpc('submit_power',{p_top:body});
+  if(r&&(r.ok||r.reason!=='save_first'))PRK.sent=key;if(r&&!r.ok)console.warn('ranking',r.reason);
+  if(r&&r.ok&&!PRK.old&&Math.abs(r.power-rkSum(t))>12)console.warn('ranking: 서버 계산과 화면 전투력이 달라요',r.power,rkSum(t))}
  catch(e){if(rkNoFn(e))PRK.off=true;console.warn('ranking',e)}finally{PRK.busy=false}}
 setInterval(()=>{try{rkSend()}catch(e){}},60000);
 
