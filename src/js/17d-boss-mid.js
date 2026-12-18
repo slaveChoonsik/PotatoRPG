@@ -1,5 +1,6 @@
 /* ===== 보스 전용 패턴 3: 중간 보스 조커(궁성 3층) · 홍련 여우무녀(여우 신사 5층) ===== */
 // 막 없이 원래 페이즈(70%·35%)를 그대로 쓰고, 전용 기술 2개 + 공용 기술 1개를 번갈아 씀
+const BMIDT={joker:'궁성의 광대',fmid:'여우 신사의 무녀'};            // 중간 보스 등장 문구 (원래는 층 최종 보스 이름이 나왔음)
 const BGRG={joker:'이건 반칙이야! 내 카드였는데!',fmid:'꼬리… 꼬리 밟았잖아…!'};
 Object.assign(BNAME,{joker:'조커',fmid:'홍련 여우무녀'});
 Object.assign(BFACE,{joker:'assets/castle/joker_face.png?v=1'});
