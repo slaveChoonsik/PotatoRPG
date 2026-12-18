@@ -40,14 +40,18 @@ function bossWorld(x,T){if(!D)return;const now=performance.now();waveDraw(x,T,no
  if(b&&b.down>0){const [vx,vy]=vpos(b);x.font='bold 12px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.textAlign='center';for(let i=0;i<3;i++){const a=now/300+i*2.1;x.fillStyle='#ffe07a';x.fillText('★',vx*T+16+Math.cos(a)*14,vy*T-4+Math.sin(a)*4)}}
  x.textAlign='start'}
 // 화면 좌표: 등장 연출 · 페이즈 연출 · 보스 체력바
-function bossScreen(x,cv){if(!D)return;const now=performance.now(),W=cv.width,H=cv.height,s=Math.min(W,H)/700;x.save();x.setTransform(1,0,0,1,0,0);
+function bossScreen(x,cv){if(!D)return;const now=performance.now(),W=cv.width,H=cv.height,s=Math.min(W,H)/700,M0=x.getTransform();x.save();x.setTransform(1,0,0,1,0,0);
  const b=bossNow();
  if(b&&!(D.bfx&&now-D.bfx.at<2200)){const bw=Math.min(W*.6,520*s*1.4),bx=(W-bw)/2,bh=14*s,r=b.hp/b.maxhp;let by=14*s;{/* 가운데 위 대장 카드(.dlead)가 체력바·보스 이름을 가리면 카드 바로 아래로 내림 */const el=document.querySelector('.dlead'),cr=cv.getBoundingClientRect();if(el&&cr.height){const q=el.getBoundingClientRect(),k=H/cr.height,kx=W/cr.width;let bot=q.bottom;for(const c of el.querySelectorAll('*')){const z=c.getBoundingClientRect();if(z.height&&z.bottom>bot)bot=z.bottom}if(q.height&&(q.left-cr.left)*kx<bx+bw&&(q.right-cr.left)*kx>bx)by=Math.max(by,(bot-cr.top)*k+10*s)}}
+   /* 체력바가 보스(와 그 둘레 오븐·믹서 같은 자리)를 가리면 아래쪽(전투 기록 위)으로 옮김. 깜빡이지 않게 한 칸 여유 두고 돌아옴 */
+   {const cr=cv.getBoundingClientRect(),k=cr.height?H/cr.height:1,[vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-3)*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B+3)*32)).y,ty=M0.d*32,b0=by-6*s,b1=by+bh+32*s,hit=m=>T1>b0-m&&T0<b1+m;
+    if(hit(0))D.bbLow=1;else if(D.bbLow&&!hit(ty))D.bbLow=0;
+    if(D.bbLow&&cr.height){let top=H-(bh+60*s);for(const c of document.querySelectorAll('.dgn .dlogw,.dgn .tsum')){const z=c.getBoundingClientRect();if(z.height&&getComputedStyle(c).display!=='none')top=Math.min(top,(z.top-cr.top)*k)}by=Math.max(by,top-(bh+32*s)-10*s)}}
   x.fillStyle='rgba(0,0,0,.65)';x.fillRect(bx-8*s,by-6*s,bw+16*s,bh+38*s);
   x.font=`bold ${Math.round(13*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.fillStyle='#ffe0d0';x.fillText(`${b.name}${b.down?' · 그로기!':b.guard>0?' · 방어 태세':''}`,W/2,by+bh+16*s);
   x.fillStyle='#3a0a0a';x.fillRect(bx,by,bw,bh);const g=x.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#ff4a3a');g.addColorStop(1,'#ff9a5a');x.fillStyle=g;x.fillRect(bx,by,bw*r,bh);
   x.fillStyle='#fff';if(!b.one)for(const p of (b.marks||[.7,.35])){x.fillRect(bx+bw*p-1,by-3*s,2,bh+6*s)}
-  x.fillStyle='#ffffffcc';x.font=`${Math.round(10*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.fillText(`${b.hp} / ${b.maxhp}${b.one?'':b.act?` · ${b.act}막`:` · ${b.phase}페이즈`}`,W/2,by+bh*.78);
+  {const ht=`${b.hp} / ${b.maxhp}${b.one?'':b.act?` · ${b.act}막`:` · ${b.phase}페이즈`}`;x.font=`bold ${Math.round(10.5*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.lineJoin='round';x.lineWidth=3*s;x.strokeStyle='#2a0806';x.strokeText(ht,W/2,by+bh*.78);x.fillStyle='#fff';x.fillText(ht,W/2,by+bh*.78)}
   const kb=b.down?1:b.brk/b.brkMax;x.fillStyle='#2a2410';x.fillRect(bx,by+bh+22*s,bw,5*s);x.fillStyle=b.down?(Math.floor(now/150)%2?'#fff':'#ffd84a'):'#e8c25a';x.fillRect(bx,by+bh+22*s,bw*kb,5*s)}
  if(D.bfx){const e=now-D.bfx.at,u=D.units.find(z=>z.id===D.bfx.uid);if(e>2200||!u)D.bfx=null;else{const k=e<300?e/300:e>1800?(2200-e)/400:1,inf=BINFO[u.bz];
   x.globalAlpha=k*.7;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=k;const bh=90*s,y0=H*.42;const gr=x.createLinearGradient(0,y0-bh/2,0,y0+bh/2);gr.addColorStop(0,'rgba(80,0,0,0)');gr.addColorStop(.5,'rgba(120,10,10,.9)');gr.addColorStop(1,'rgba(80,0,0,0)');x.fillStyle=gr;x.fillRect(0,y0-bh/2,W,bh);

@@ -13,7 +13,7 @@ function turnEnd(){if(!D||!D.snap||D.snap.fl!==D.floor){if(D)D.snap=null;return}
  D.tsum=ch;D.newFrom=sn.mark;D.snap=null;ultTurn();
  if(hurt||na>0){for(const k in HELD)delete HELD[k];if(hurt)D.hurtAt=performance.now()}  // 무슨 일이 생기면 연속 이동을 멈춘다
  hud()}
-function dlog(t,c){(D.log=D.log||[]).push({t,c});if(D.log.length>40)D.log.shift()}
+function dlog(t,c){(D.log=D.log||[]).push({t:jfix(t),c});if(D.log.length>40)D.log.shift()}
 function dpop(id,t,c){const u=D.units.find(x=>x.id===id),now=performance.now();if(u)(D.pops=D.pops||[]).push({x:u.x,y:u.y,t,c,sd:u.side,at:D.drg&&now-D.drg.at<80&&c!=='skill'?D.drg.at+DRG_IMP:D.ufx&&now-D.ufx.at<80&&c!=='skill'?D.ufx.at+UFX[D.ufx.k].d0+(D.ufx.n++)*UFX[D.ufx.k].dt:now})}
 function dflash(tiles,col){const at=performance.now();for(const [x,y] of tiles)(D.fl=D.fl||[]).push({x,y,col,at})}
 function mkAlly(r){const s=stats(r);return{id:'a'+r.id,side:'a',m:r,name:r.name,maxhp:s.hp,hp:Math.min(Math.max(0,r.hp),s.hp),atk:s.atk,def:s.def,spd:s.spd,crit:s.crit,skills:[ultOf(r)],gauge:(r.tr>=2?20:0),cd:{},st:{},x:0,y:0,face:2,on:false,lv:r.lv}}

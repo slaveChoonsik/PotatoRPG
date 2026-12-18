@@ -126,7 +126,9 @@ function load(){let got=null,src='';for(const k of [KEY,KEY+'_bak']){try{const v
 const byId=id=>S.roster.find(r=>r.id===id);
 const partyM=()=>S.party.map(byId).filter(Boolean);
 const inRun=m=>!!m&&(S.roster.includes(m)||!!m.gst); /* 던전에 함께 있는 용병(빌린 용병 포함) */
-function toast(t){const box=$('#toast');if(!box)return;const same=[...box.children].find(c=>c.dataset.t===t);if(same){same.dataset.n=(+same.dataset.n||1)+1;same.textContent=t+' ×'+same.dataset.n;clearTimeout(same._tm);same._tm=setTimeout(()=>same.remove(),2700);return}
+/* 조사 맞추기: 「카드이(가)」→「카드가」. 앞 글자가 한글일 때만 받침을 보고 고름 (전투 기록·알림) */
+function jfix(t){return typeof t!=='string'?t:t.replace(/([가-힣])(이\(가\)|을\(를\)|은\(는\)|와\(과\)|\(으\)로|\(이\)라)/g,(m,c,j)=>{const b=(c.charCodeAt(0)-0xAC00)%28;return c+({'이(가)':b?'이':'가','을(를)':b?'을':'를','은(는)':b?'은':'는','와(과)':b?'과':'와','(으)로':b&&b!==8?'으로':'로','(이)라':b?'이라':'라'})[j]})}
+function toast(t){t=jfix(t);const box=$('#toast');if(!box)return;const same=[...box.children].find(c=>c.dataset.t===t);if(same){same.dataset.n=(+same.dataset.n||1)+1;same.textContent=t+' ×'+same.dataset.n;clearTimeout(same._tm);same._tm=setTimeout(()=>same.remove(),2700);return}
  const d=document.createElement('div');d.dataset.t=t;d.textContent=t;box.appendChild(d);d._tm=setTimeout(()=>d.remove(),2700);while(box.children.length>3)box.firstChild.remove()}
 function modal(html,cls=''){const m=$('#modal');if(m.hidden)try{SFX.play('open')}catch(e){}m.innerHTML=`<div class="modal ${cls}" role="dialog">${html}</div>`;m.hidden=false}
 function closeModal(){if(!$('#modal').hidden)try{SFX.play('close')}catch(e){}$('#modal').hidden=true;$('#modal').innerHTML=''}
