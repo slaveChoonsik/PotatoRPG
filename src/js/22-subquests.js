@@ -151,7 +151,9 @@ function cutDrawX(x,a,E,im,fi,k,px,py,sz,chH,now){
 /* 서브퀘스트 목표: 활성 퀘스트 아무거나 */
 const SQIDS=['SQ_001','SQ_005','SQ_006','SQ_007'];
 function sqActObj(){if(!S||!S.sq)return null;for(const id of SQIDS){const Q=S.sq[id];if(Q&&Q.obj&&Q.st!=='COMPLETED')return Q}return null}
-function sqObjOf(id,t,arw){const Q=sqQ(id);if(!Q)return;Q.obj=t||null;Q.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
+function sqObjOf(id,t,arw){const Q=sqQ(id);if(!Q)return;Q.obj=t||null;Q.arw=arw||null;if(!epCur())CUT.arrow=objArw();save();try{epHudUpd()}catch(e){}}
+/* 화면 위 「지금 할 일」(epObjT)과 같은 퀘스트의 화살표: 진행 중 메인 EP → 앞 순서 서브퀘. 서브퀘 여러 개가 겹쳐도 글과 화살표가 다른 곳을 가리키지 않게 */
+function objArw(){const M=(S.ep4&&!S.ep4.done&&!S.ep4.wait&&S.ep4.obj&&S.ep4)||(S.ep3&&!S.ep3.done&&S.ep3.obj&&S.ep3)||(S.ep2&&!S.ep2.done&&S.ep2.obj&&S.ep2)||sqActObj();return M&&M.arw||null}
 /* 공통 연출 */
 function sqFlash(ms=500,col='#fff'){const d=cutOv('sqflash');d.style.cssText=`position:fixed;inset:0;z-index:9200;pointer-events:none;background:${col};opacity:1;transition:opacity ${ms}ms`;void d.offsetWidth;d.style.opacity=0;setTimeout(()=>d.remove(),ms+50)}
 function sqDark(o,ms=1200){const d=cutOv('sqdark');d.style.cssText=`position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(30,0,50,.25),rgba(8,0,20,.82));transition:opacity ${ms}ms;opacity:${d.style.opacity||0}`;void d.offsetWidth;d.style.opacity=o;if(!o)setTimeout(()=>{if(d.style.opacity==='0')d.remove()},ms+50);return wait(ms)}

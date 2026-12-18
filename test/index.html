@@ -7379,7 +7379,9 @@ function cutDrawX(x,a,E,im,fi,k,px,py,sz,chH,now){
 /* 서브퀘스트 목표: 활성 퀘스트 아무거나 */
 const SQIDS=['SQ_001','SQ_005','SQ_006','SQ_007'];
 function sqActObj(){if(!S||!S.sq)return null;for(const id of SQIDS){const Q=S.sq[id];if(Q&&Q.obj&&Q.st!=='COMPLETED')return Q}return null}
-function sqObjOf(id,t,arw){const Q=sqQ(id);if(!Q)return;Q.obj=t||null;Q.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
+function sqObjOf(id,t,arw){const Q=sqQ(id);if(!Q)return;Q.obj=t||null;Q.arw=arw||null;if(!epCur())CUT.arrow=objArw();save();try{epHudUpd()}catch(e){}}
+/* 화면 위 「지금 할 일」(epObjT)과 같은 퀘스트의 화살표: 진행 중 메인 EP → 앞 순서 서브퀘. 서브퀘 여러 개가 겹쳐도 글과 화살표가 다른 곳을 가리키지 않게 */
+function objArw(){const M=(S.ep4&&!S.ep4.done&&!S.ep4.wait&&S.ep4.obj&&S.ep4)||(S.ep3&&!S.ep3.done&&S.ep3.obj&&S.ep3)||(S.ep2&&!S.ep2.done&&S.ep2.obj&&S.ep2)||sqActObj();return M&&M.arw||null}
 /* 공통 연출 */
 function sqFlash(ms=500,col='#fff'){const d=cutOv('sqflash');d.style.cssText=`position:fixed;inset:0;z-index:9200;pointer-events:none;background:${col};opacity:1;transition:opacity ${ms}ms`;void d.offsetWidth;d.style.opacity=0;setTimeout(()=>d.remove(),ms+50)}
 function sqDark(o,ms=1200){const d=cutOv('sqdark');d.style.cssText=`position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(30,0,50,.25),rgba(8,0,20,.82));transition:opacity ${ms}ms;opacity:${d.style.opacity||0}`;void d.offsetWidth;d.style.opacity=o;if(!o)setTimeout(()=>{if(d.style.opacity==='0')d.remove()},ms+50);return wait(ms)}
@@ -8194,6 +8196,8 @@ const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3P
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};
 function ep3Ready(){return !!(S.ep2&&S.ep2.done&&S.sq&&S.sq.SQ_003&&S.sq.SQ_003.st==='COMPLETED'&&!S.ep3)}
 const ep3=()=>S.ep3;
+/* 마법·잡화점 가는 화살표 (옛 표 → arwAt가 새 지도 문으로 바꿔 그림). 이어하기에도 같은 표를 씀 */
+const EP3SHOPT='마법상점 주인과 대화하기 (마법·잡화점)',EP3SHOP={plaza:[.03,.52],west:[.17,.42],mshop:[.5,.47],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5],cvs:[.52,.92],rest:[.5,.92]};
 const EP3ROOK={ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.35,.715]}; // 2층 화살표는 신입 바로 오른쪽 (신입을 가리지 않게)
 function ep3Obj(t,arw){const E=S.ep3;if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 /* 던전 잠금: 동화 속 세계(책속세계) · 트럼프카드 궁전(궁성마녀의 성) — 예전에 완주한 세이브는 그대로 열려 있어요 */
@@ -8275,7 +8279,7 @@ async function ep3Town(){const E=S.ep3;epClear();cutStart();E.st='11';save();
  await epSay(ME('혹시 이 마을에서 제일 많이 배운 대머리가 누구야?'));await epW('…','…');
  await epW('음.. 마법상점 주인 대머리 아니겠음?','그 대머리 300살 넘었음!!');await epSay(ME('……300살?'));await epW('ㅇㅇ 엄청 오래산 대머리임!','아는거 많을거임!!');
  await epSay(IN('대머리들은 수명도 이상하구나.'),IN('하긴, 300년이나 살았으면 뭔가 알고 있겠지.'),ME('일단 그 사람한테 가 봐야겠다.'));await epW('님앙 마법상점 ㄱㄱ');
- E.st='12';cutEnd();ep3Obj('마법상점 주인과 대화하기 (서쪽 상점가 · 마법·잡화점)',{plaza:[.03,.52],west:[.17,.42],mshop:[.5,.47],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5],cvs:[.52,.92],rest:[.5,.92]})}
+ E.st='12';cutEnd();ep3Obj(EP3SHOPT,EP3SHOP)}
 /* SCENE 11~14 */
 async function ep3Shop(){const E=S.ep3;epClear();cutStart();E.st='13';save();
  await cutCG('assets/ep3/cg_mshop.jpg?v=1');await epSay(E3MS('뭐냐. 필요한 물건이라도 있느냐?'),ME('……어?'),E3MS('왜 그렇게 쳐다보는 거지?'),ME('아니, 대머리인데 말투가 정상적이시네요.'));
@@ -8316,12 +8320,13 @@ function ep3Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(!sqFreeB())return;const vil=sqVil();if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(['01','02'].includes(E.st)&&pan==='plaza'&&vil){const g=E.got;delete S.ep3;if(g){S.ep3={st:'03',got:1,mushGone:1,d0:S.day};save();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);return}return}
  if(E.st==='06'&&E.obj&&(!E.arw||!E.arw.ghq2||E.arw.ghq2[0]!==EP3ROOK.ghq2[0]))ep3Obj(E.obj,EP3ROOK); // 예전 세이브의 화살표 위치 갱신
+ if(E.st==='12'&&pan&&(E.obj!==EP3SHOPT||!E.arw))ep3Obj(EP3SHOPT,EP3SHOP); // 예전 세이브: 옛 문구·화살표 없음 → 새 지도
  if(E.st==='03'&&!E.obj&&pan)ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);
  if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',EP3ROOK)}
  if(['07','08'].includes(E.st)&&pan){E.st='09';E.bookOpen=1;ep3Obj('동화 속 세계 방문 및 클리어 (지하철 → 던전 선택)',EP2ARW)}
  if(E.st==='10'&&pan&&vil){if(!E.bookDone){E.st='09';E.prince=0;save();return}return sqRun(ep3Town)}
  if(E.st==='11'&&pan&&vil)return sqRun(ep3Town);
- if(['13','14','15'].includes(E.st)&&pan){E.st='12';ep3Obj('마법상점 주인과 대화하기 (서쪽 상점가 · 마법·잡화점)',null)}
+ if(['13','14','15'].includes(E.st)&&pan){E.st='12';ep3Obj(EP3SHOPT,EP3SHOP)}
  if(E.st==='16'&&pan&&vil){E.done=1;E.st='COMPLETE';E.doneDay=S.day;save()}
  }catch(e){console.error('ep3Poll',e)}}
 setInterval(ep3Poll,600);
@@ -8704,9 +8709,9 @@ const QLOG=[
  {id:'SQ_014',no:'14',t:'미아를 찾습니다',ic:'assets/u/tissue_face.png?v=12',im:'assets/sq/sq1314/staff.png?v=1',fit:1,d:'도야가 20년 전에 잃어버린 아들을 찾아 달라고 했다. 아들의 이름은 휴대용티슈였다. 20년 만에 만난 아들에게 도야가 건넨 말은 「오랜만이네.」가 전부였다.',r:()=>['★4 '+SQ14STAFF]},
  {id:'SQ_015',no:'15',t:'패면 안됩니다',ic:'assets/u/chunsik_face.png?v=12',im:'assets/sq/sq1314/dagger.png?v=1',fit:1,d:'식당의 대머리들이 삼도천춘식을 보자마자 비명을 질렀다. 비 오는 날 무언가를 봤다고 했지만 본인은 무엇이 문제인지 몰랐고, 대머리들이 떨어뜨리고 도망간 단검은 어제 잃어버린 것이라고 했다.',r:()=>['★4 '+SQ15DAGGER]}];
 const QL={tab:'on',id:'',y:0},qlMain=q=>q.id[0]==='e';
-/* ??? 탭 힌트: [먼저 끝내야 하는 퀘스트들, 힌트]. 실제 시작 조건과 같아야 하고, 이야기 내용은 적지 않아요 */
+/* ??? 탭 힌트: [먼저 끝내야 하는 퀘스트들, 힌트]. 실제 시작 조건과 같아야 하고, 이야기 내용은 적지 않아요 (서브퀘는 sqFree()라 EP.01이 끝나야 시작돼요) */
 const QLH={ep0:[[],'길드에 첫발을 들이면 시작돼요'],ep1:[['ep0'],'교육을 마친 다음 날 아침을 맞이해 보세요'],ep2:[['ep1'],'며칠 지낸 뒤 중앙 광장을 걸어 보세요'],ep3:[['ep2','SQ_003'],'광장 분수대 앞의 낯선 사람에게 말을 걸어 보세요'],ep4:[['ep3'],'곧 이야기가 이어질 거예요'],
- SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[[],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[[],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[[],'춘식이 식당에 들러 보세요'],SQ_008:[[],'사흘 연속으로 비밀창고에 들러 보세요'],SQ_009:[['ep4','SQ_002'],'수용소 안 주인공 숙소를 둘러보세요'],SQ_010:[['SQ_009'],'편의점에 들러 보세요'],SQ_011:[[],'던전을 다섯 번 완주한 뒤 모험가 길드에 들러 보세요'],SQ_012:[['ep5'],'메인 에피소드 05를 마친 다음 날 중앙 광장에 들러 보세요'],SQ_013:[['ep5'],'메인 에피소드 05를 마치고 이틀 뒤 아침을 맞이해 보세요'],SQ_014:[[],'책속세계를 세 번 완주해 보세요'],SQ_015:[[],'어떤 전설 용병과 함께 춘식이 식당에 들러 보세요']};
+ SQ_001:[['ep1'],'하룻밤 자고 나면 누군가 찾아올지도 몰라요'],SQ_002:[['ep1'],'며칠 뒤 수용소에서 의사맨에게 말을 걸어 보세요'],SQ_003:[['SQ_002'],'다음 날 아침을 맞이해 보세요'],SQ_004:[['ep1'],'이틀 연속으로 편의점에 들러 보세요'],SQ_005:[['ep1'],'수상한 비밀창고의 가마솥에 다가가 보세요'],SQ_006:[['ep1'],'의사맨과 던전을 세 번 완주하고, 다음 날 수용소를 나서 보세요'],SQ_007:[['ep1'],'춘식이 식당에 들러 보세요'],SQ_008:[['ep1'],'사흘 연속으로 비밀창고에 들러 보세요'],SQ_009:[['ep4','SQ_002'],'수용소 안 주인공 숙소를 둘러보세요'],SQ_010:[['SQ_009'],'편의점에 들러 보세요'],SQ_011:[['ep1'],'던전을 다섯 번 완주한 뒤 모험가 길드에 들러 보세요'],SQ_012:[['ep5'],'메인 에피소드 05를 마친 다음 날 중앙 광장에 들러 보세요'],SQ_013:[['ep5'],'메인 에피소드 05를 마치고 이틀 뒤 아침을 맞이해 보세요'],SQ_014:[[],'책속세계를 세 번 완주해 보세요'],SQ_015:[[],'어떤 전설 용병과 함께 춘식이 식당에 들러 보세요']};
 function qlHint(q){const H=QLH[q.id];if(!H)return'아직 만나지 못한 이야기예요';const w=H[0].map(id=>QLOG.find(x=>x.id===id)).find(x=>x&&qlSt(x)!=='done');return w?`먼저 ${qlTag(w)}${/[136780]$/.test(w.no)?'을':'를'} 마쳐 주세요`:H[1]}
 /* 이 상태들은 아직 퀘스트를 만나기 전 (날짜 세는 중·발동 대기) */
 const QLPRE=['LOCKED','WAITING','COUNTING','AVAILABLE','VISIT_RECORDED','UNLOCKED'];
@@ -9542,6 +9547,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="farm">농장 작물 바로 다 자라게</button>
 <button data-t="farmo">농장 밭 바로 열기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
+<button data-t="ev">코드 실행 (QA용 · 세이브 고치기)</button>
 <button data-t="reset">테스트 세이브 초기화</button>
 </div></div>
 <script>(function(){const B=document.getElementById('tbB'),M=document.getElementById('tbM');M.querySelectorAll('button').forEach(b=>b.style.cssText='background:#3a2a30;color:#fff;border:1px solid #6a4a50;border-radius:5px;padding:5px;cursor:pointer;font:inherit');
@@ -9575,6 +9581,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='farmo'){try{M.hidden=true;__ev('frOpen()')}catch(e){alert(e)}}
  else if(t==='farm'){try{M.hidden=true;__ev('frRipeAll()')}catch(e){alert(e)}}
  else if(t==='tut'){M.hidden=true;const n=parseInt(prompt('튜토리얼 단계 (1 걷기 · 2 게시판 · 3 편성 · 4 숙소 · 5 마을 구경 · 6 비밀창고 · 7 대장간 · 8 감자농장 · 9 지하철 · 10 하루 마치기 · 11 끝)','5'),10);if(!(n>=1&&n<=11))return;try{__ev("(function(n){closeModal();S.mapLk=1;S.ep0=Object.assign(S.ep0||{},{st:'T',tut:n,watch:1,contract:1,doc:1,done:0,obj:null,arw:null});if(!S.roster.some(m=>m.uq==='doctor')){const u=UNIQ.doctor,m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq:'doctor',qk:(UQQK.doctor||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.roster.push(m);S.docGot=1}T2.pan=n>=5?'plaza':'ghq1';T2.x=.5;T2.y=n>=5?.62:.7;save();location.reload()})("+n+")")}catch(e){alert(e)}}
+ else if(t==='ev'){const c=prompt('실행할 코드 (게임 안에서 실행 · 테스트 세이브만)','');if(!c)return;M.hidden=true;try{const r=__ev(c);if(r!==undefined)alert(typeof r==='string'?r.slice(0,3000):JSON.stringify(r).slice(0,3000))}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>

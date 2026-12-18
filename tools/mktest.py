@@ -32,6 +32,7 @@ TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge"
 <button data-t="farm">농장 작물 바로 다 자라게</button>
 <button data-t="farmo">농장 밭 바로 열기</button>
 <button data-t="sq7">서브퀘 #07 대머리 모임 다시 보기</button>
+<button data-t="ev">코드 실행 (QA용 · 세이브 고치기)</button>
 <button data-t="reset">테스트 세이브 초기화</button>
 </div></div>
 <script>(function(){const B=document.getElementById('tbB'),M=document.getElementById('tbM');M.querySelectorAll('button').forEach(b=>b.style.cssText='background:#3a2a30;color:#fff;border:1px solid #6a4a50;border-radius:5px;padding:5px;cursor:pointer;font:inherit');
@@ -65,6 +66,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='farmo'){try{M.hidden=true;__ev('frOpen()')}catch(e){alert(e)}}
  else if(t==='farm'){try{M.hidden=true;__ev('frRipeAll()')}catch(e){alert(e)}}
  else if(t==='tut'){M.hidden=true;const n=parseInt(prompt('튜토리얼 단계 (1 걷기 · 2 게시판 · 3 편성 · 4 숙소 · 5 마을 구경 · 6 비밀창고 · 7 대장간 · 8 감자농장 · 9 지하철 · 10 하루 마치기 · 11 끝)','5'),10);if(!(n>=1&&n<=11))return;try{__ev("(function(n){closeModal();S.mapLk=1;S.ep0=Object.assign(S.ep0||{},{st:'T',tut:n,watch:1,contract:1,doc:1,done:0,obj:null,arw:null});if(!S.roster.some(m=>m.uq==='doctor')){const u=UNIQ.doctor,m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq:'doctor',qk:(UQQK.doctor||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.roster.push(m);S.docGot=1}T2.pan=n>=5?'plaza':'ghq1';T2.x=.5;T2.y=n>=5?.62:.7;save();location.reload()})("+n+")")}catch(e){alert(e)}}
+ else if(t==='ev'){const c=prompt('실행할 코드 (게임 안에서 실행 · 테스트 세이브만)','');if(!c)return;M.hidden=true;try{const r=__ev(c);if(r!==undefined)alert(typeof r==='string'?r.slice(0,3000):JSON.stringify(r).slice(0,3000))}catch(e){alert(e)}}
  else if(t==='day'){try{__ev('closeModal();endDay()')}catch(e){alert(e)}}
  else if(t==='sq7'){try{M.hidden=true;__ev("closeModal();if(SCREEN!=='village')toast('마을에서 눌러 주세요');else if(mainOn()||!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{delete S.sq.SQ_007;sqRun(sq7Start)}")}catch(e){alert(e)}}
  else if(t==='reset'){if(confirm('테스트 세이브를 지우고 처음부터 시작할까요?')){['guild-rpg-test','guild-rpg-test_bak','guild-rpg-test_manual'].forEach(k=>localStorage.removeItem(k));location.reload()}}}})()</script>"""

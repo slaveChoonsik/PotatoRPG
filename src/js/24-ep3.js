@@ -3,6 +3,8 @@ const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3P
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};
 function ep3Ready(){return !!(S.ep2&&S.ep2.done&&S.sq&&S.sq.SQ_003&&S.sq.SQ_003.st==='COMPLETED'&&!S.ep3)}
 const ep3=()=>S.ep3;
+/* 마법·잡화점 가는 화살표 (옛 표 → arwAt가 새 지도 문으로 바꿔 그림). 이어하기에도 같은 표를 씀 */
+const EP3SHOPT='마법상점 주인과 대화하기 (마법·잡화점)',EP3SHOP={plaza:[.03,.52],west:[.17,.42],mshop:[.5,.47],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5],cvs:[.52,.92],rest:[.5,.92]};
 const EP3ROOK={ghq3:[.91,.31],ghq1:[.79,.30],ghq2:[.35,.715]}; // 2층 화살표는 신입 바로 오른쪽 (신입을 가리지 않게)
 function ep3Obj(t,arw){const E=S.ep3;if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 /* 던전 잠금: 동화 속 세계(책속세계) · 트럼프카드 궁전(궁성마녀의 성) — 예전에 완주한 세이브는 그대로 열려 있어요 */
@@ -84,7 +86,7 @@ async function ep3Town(){const E=S.ep3;epClear();cutStart();E.st='11';save();
  await epSay(ME('혹시 이 마을에서 제일 많이 배운 대머리가 누구야?'));await epW('…','…');
  await epW('음.. 마법상점 주인 대머리 아니겠음?','그 대머리 300살 넘었음!!');await epSay(ME('……300살?'));await epW('ㅇㅇ 엄청 오래산 대머리임!','아는거 많을거임!!');
  await epSay(IN('대머리들은 수명도 이상하구나.'),IN('하긴, 300년이나 살았으면 뭔가 알고 있겠지.'),ME('일단 그 사람한테 가 봐야겠다.'));await epW('님앙 마법상점 ㄱㄱ');
- E.st='12';cutEnd();ep3Obj('마법상점 주인과 대화하기 (서쪽 상점가 · 마법·잡화점)',{plaza:[.03,.52],west:[.17,.42],mshop:[.5,.47],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5],cvs:[.52,.92],rest:[.5,.92]})}
+ E.st='12';cutEnd();ep3Obj(EP3SHOPT,EP3SHOP)}
 /* SCENE 11~14 */
 async function ep3Shop(){const E=S.ep3;epClear();cutStart();E.st='13';save();
  await cutCG('assets/ep3/cg_mshop.jpg?v=1');await epSay(E3MS('뭐냐. 필요한 물건이라도 있느냐?'),ME('……어?'),E3MS('왜 그렇게 쳐다보는 거지?'),ME('아니, 대머리인데 말투가 정상적이시네요.'));
@@ -125,12 +127,13 @@ function ep3Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(!sqFreeB())return;const vil=sqVil();if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(['01','02'].includes(E.st)&&pan==='plaza'&&vil){const g=E.got;delete S.ep3;if(g){S.ep3={st:'03',got:1,mushGone:1,d0:S.day};save();ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);return}return}
  if(E.st==='06'&&E.obj&&(!E.arw||!E.arw.ghq2||E.arw.ghq2[0]!==EP3ROOK.ghq2[0]))ep3Obj(E.obj,EP3ROOK); // 예전 세이브의 화살표 위치 갱신
+ if(E.st==='12'&&pan&&(E.obj!==EP3SHOPT||!E.arw))ep3Obj(EP3SHOPT,EP3SHOP); // 예전 세이브: 옛 문구·화살표 없음 → 새 지도
  if(E.st==='03'&&!E.obj&&pan)ep3Obj('길드마스터 도야에게 정상화 경고장 전달하기',SQARW.master);
  if(['04','05'].includes(E.st)&&pan){E.st='06';ep3Obj('길드 2층 신입사원 대머리와 대화하기',EP3ROOK)}
  if(['07','08'].includes(E.st)&&pan){E.st='09';E.bookOpen=1;ep3Obj('동화 속 세계 방문 및 클리어 (지하철 → 던전 선택)',EP2ARW)}
  if(E.st==='10'&&pan&&vil){if(!E.bookDone){E.st='09';E.prince=0;save();return}return sqRun(ep3Town)}
  if(E.st==='11'&&pan&&vil)return sqRun(ep3Town);
- if(['13','14','15'].includes(E.st)&&pan){E.st='12';ep3Obj('마법상점 주인과 대화하기 (서쪽 상점가 · 마법·잡화점)',null)}
+ if(['13','14','15'].includes(E.st)&&pan){E.st='12';ep3Obj(EP3SHOPT,EP3SHOP)}
  if(E.st==='16'&&pan&&vil){E.done=1;E.st='COMPLETE';E.doneDay=S.day;save()}
  }catch(e){console.error('ep3Poll',e)}}
 setInterval(ep3Poll,600);
