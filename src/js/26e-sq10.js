@@ -5,7 +5,7 @@
    - 여우신의 숲은 이 퀘스트로 영구 해금. 해금 전부터 여우 신사를 완주했던 저장은 S.foxLegacy=1로 계속 들어갈 수 있음
    - 여우신의 스태프는 ★4 지팡이(능력치는 일반 ★4 지팡이와 같음, 임시). 보관함이 가득 차도 넣는다 */
 const sq10=()=>sqQ('SQ_010'),F10='assets/sq/fox10/';
-SQIDS.push('SQ_010');
+SQIDS.push('SQ_010');if(typeof DTH!=='undefined'&&DTH.fox)DTH.fox.n='여우신의 숲';if(typeof EN!=='undefined'&&EN.kboss)EN.kboss.n='여우신';
 const SQ10S=['AVAILABLE','STARTED','FOX_RUMOR','FOREST_UNLOCKED','FOREST_ENTERED','MID_BOSS_DIALOGUE','MID_BOSS_DEFEATED','FOX_ENCOUNTER','FOX_DEFEATED','HUMAN_TRANSFORMATION','CURSE_HISTORY','NORMALIZATION_REVEALED','FOX_ADVICE','STAFF_ACQUIRED','FORCED_RETURN','DUNGEON_CLEARED','COMPLETED'];
 const s10at=(Q,s)=>!!Q&&SQ10S.indexOf(Q.st)>=SQ10S.indexOf(s);
 const sq10St=st=>sqSet('SQ_010',{st});
@@ -173,8 +173,8 @@ function sq10Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')r
   if(D._sq10p&&!modalOpen())return sqRun(()=>sq10Fox(D));
   if(D._sq10m&&!modalOpen()&&!$('#dlg'))return sqRun(()=>sq10Mid(D));
   if(D.busy||D.tq||D.dlgLock||$('#dlg')||modalOpen())return;const T=DT();if(!T||!D.lead)return;
-  if(D.floor===T.mid&&!Q.miko){const b=D.units.find(u=>u.type===T.midBoss&&u.hp>0);if(b&&cheb(D.lead,b)<=6)return sqRun(()=>sq10Miko(D,b))}
-  if(D.floor===T.F&&!Q.met){const b=D.units.find(u=>u.type===T.boss&&u.hp>0);if(b)return sqRun(()=>sq10Meet(D,b))}
+  if(D.floor===T.mid&&!Q.miko){const b=D.units.find(u=>u.type===T.midBoss&&u.hp>0);if(b&&cheb(D.lead,b)<=4)return sqRun(()=>sq10Miko(D,b))}
+  if(D.floor===T.F&&!Q.met){const b=D.units.find(u=>u.type===T.boss&&u.hp>0);if(b&&cheb(D.lead,b)<=5)return sqRun(()=>sq10Meet(D,b))}
   return}
  if(!sqFree())return;const vil=sqVil();
  if(Q.pend&&!s10at(Q,'FOREST_UNLOCKED')&&pan==='cvs'&&vil)return sqRun(sq10a);

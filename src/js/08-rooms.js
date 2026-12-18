@@ -246,11 +246,11 @@ function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D
  const q=S.acqQ.shift(),m=S.roster.find(x=>x.id===q.id)||S.roster.find(x=>x.uq===q.uq);save();if(!m)return;if(m.id!==q.id){SFX.play('drop4');toast(`${UNIQ[q.uq].name} 중복 획득! 초월석 +1 (용병 상세에서 초월할 수 있어요)`);return}showAcquire(m)}catch(e){console.error('acqPoll',e)}}
 setInterval(acqPoll,350);
 function startFox(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
- S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'fox',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('등나무 꽃잎이 흩날리는 여우 신사에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
+ S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'fox',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('등나무 꽃잎이 흩날리는 여우신의 숲에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function foxClear(u){const first=!S.foxClear;S.foxClear=(S.foxClear||0)+1;const lines=[];
  if(first){D.runGold+=900;lines.push('첫 완주 보상: 골드 +900');S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+3;lines.push('회복약 3개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=220;lines.push('완주 보상: 골드 +220')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('여우 신사 완주!','신사의 방울 소리가 잔잔히 울려 퍼졌어요.',lines)},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('여우신의 숲 완주!','숲의 방울 소리가 잔잔히 울려 퍼졌어요.',lines)},1300)}
 function bookClear(u){const first=!S.bookClear;S.bookClear=(S.bookClear||0)+1;const lines=[];
  if(first){D.runGold+=1300;lines.push('첫 완주 보상: 골드 +1300');S.titles=S.titles||[];if(!S.titles.includes('이야기의 끝을 본 자')){S.titles.push('이야기의 끝을 본 자');addFame(45);lines.push('칭호 「이야기의 끝을 본 자」 · 명성 +45')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');

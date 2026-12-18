@@ -306,7 +306,7 @@ function dselList(){const L=[];
  if(SCREEN==='village'&&!S.oldTown&&T2.pan!=='mine')L.push({n:'탄광 (지하철)',img:'assets/town/mine.jpg?v=5',d:'지하철을 타고 보랏빛 수정이 빛나는 탄광으로 가요. 광석을 캘 수 있어요.',b:'출발',a:'tomine'});
  L.push({hl:S.ep1&&(S.ep1.st==='11'||S.ep1.st==='12'),n:'광진마트 · 3층',img:'assets/mart/f1.png?v=5',d:`폭주 카트와 컵라면이 날뛰는 동네 마트. 3층에 「문어」${S.martClear?` · 완주 ${S.martClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'mart'});
  L.push({n:'디저트카페 · 6층',img:'assets/cafe/f1.png?v=1',d:`케이크·마카롱 몬스터의 달콤한 미궁. 6층에 「슈가」${S.cafeClear?` · 완주 ${S.cafeClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'cafe'});
- L.push({n:'여우 신사 · 9층',drops:1,img:'assets/fox/icon.jpg?v=1',d:`등나무와 여우 석상이 지키는 신비한 신사. 5층 중간보스 · 9층 「아홉 꼬리 신령」 · 전용 영웅 드랍${S.foxClear?` · 완주 ${S.foxClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'fox'});
+ L.push({n:'여우신의 숲 · 9층',drops:1,img:'assets/fox/icon.jpg?v=1',d:`등나무와 여우 석상이 지키는 신비한 숲. 5층 중간보스 · 9층 「여우신」 · 전용 영웅 드랍${S.foxClear?` · 완주 ${S.foxClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'fox'});
  L.push({n:'얼음 궁전 · 6층',img:'assets/ice/icon.jpg?v=1',d:`눈꽃이 흩날리는 수정 궁전. 6층 왕좌에 「얼음 궁전의 마녀」${S.iceClear?` · 완주 ${S.iceClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'ice'});
  L.push({n:'책속세계 · 6층',img:'assets/book/f1.png?v=1',d:`마법서 속 동화 미궁. 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'book'});
  L.push({n:'궁성마녀의 성 · 6층',drops:1,img:'assets/castle/f1.png?v=1',d:`트럼프 병사의 성. 3층 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'castle'});
