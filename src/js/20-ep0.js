@@ -24,14 +24,26 @@ function epSave(st){S.ep0=S.ep0||{};if(st)S.ep0.st=st;save()}
 function epSay(...lines){return dlgShow(lines.flat())}
 
 /* ---------- 경로 찾기 (걸을 수 있는 칸만) ---------- */
-function cutPath(P,x0,y0,x1,y1){if(!P||!P.mask)return[[x1,y1]];if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length,ok=(gx,gy)=>gy>=0&&gy<H&&gx>=0&&gx<W&&M[gy][gx]==='1';
+/* 장면(컷신) 인물만 피해 가는 장애물: 걸을 수 있는 칸 표시(mask)에는 길로 칠해져 있지만 그림으로는 분수·화단·가로등·정자인 곳.
+   플레이어가 직접 걷는 곳은 바꾸지 않고, 장면에서 걷는 인물(정장대머리 등)이 이걸 뚫고 지나가지 않게 길로 돌아가요.
+   r:[x0,y0,x1,y1] 사각형, e:[cx,cy,rx,ry] 타원 (지도 비율 좌표) */
+const CUTBLK={
+ ghq1:[{e:[.5,.50,.102,.115]}/* 1층 로비 가운데 분수 */,{r:[.355,.40,.645,.59]}/* 분수 양옆 화단 4개 */],
+ ghq2:[{r:[.94,.25,1,.8]}/* 2층 오른쪽 바깥벽 기둥 줄 */],
+ plaza:[{r:[.531,.341,.587,.378]}/* 길드 오른쪽 버스정류장 화단 */,{r:[.553,.37,.565,.386]}/* 그 앞 가로등 */,{r:[.557,.305,.606,.339]}/* 큰 벚꽃 화단 */,{r:[.592,.335,.599,.354]}/* 그 옆 가로등 */,
+  {r:[.615,.34,.622,.403]}/* 나무 화단 왼쪽 가로등 */,{r:[.622,.344,.665,.403]}/* 가로등 있는 나무 화단 */,{r:[.64,.35,.703,.412]}/* 정자 */,{r:[.634,.29,.64,.326]}/* 수용소 앞 가로등 */,{r:[.640,.296,.68,.333]}/* 수용소 앞 화단 */]};
+/* 2층 면접 자리: 회의실 안(벽 너머)이 아니라 회의실 앞 복도에 의자를 놓고 앉고, 주인공은 그 왼쪽에 서요 */
+const EP0SIT=[.84,.712],EP0SITME=[.775,.72];
+function cutBlkOf(P){if(P._cbk===undefined){const k=Object.keys(T2P).find(k=>T2P[k]===P);P._cbk=(k&&CUTBLK[k])||null}return P._cbk}
+function cutBlkAt(L,x,y){if(!L)return false;for(const b of L){if(b.r&&x>=b.r[0]&&x<=b.r[2]&&y>=b.r[1]&&y<=b.r[3])return true;if(b.e&&((x-b.e[0])/b.e[2])**2+((y-b.e[1])/b.e[3])**2<=1)return true}return false}
+function cutPath(P,x0,y0,x1,y1,noBlk){if(!P||!P.mask)return[[x1,y1]];if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length,BL=noBlk?null:cutBlkOf(P),ok=(gx,gy)=>gy>=0&&gy<H&&gx>=0&&gx<W&&M[gy][gx]==='1'&&!(BL&&cutBlkAt(BL,(gx+.5)/W,(gy+.5)/H));
  const snap=(x,y)=>{let gx=Math.floor(x*W),gy=Math.floor(y*H);if(ok(gx,gy))return[gx,gy];for(let r=1;r<10;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(Math.max(Math.abs(a),Math.abs(b))===r&&ok(gx+a,gy+b))return[gx+a,gy+b];return[gx,gy]};
  const [sx,sy]=snap(x0,y0),[ex,ey]=snap(x1,y1);const prev=new Int32Array(W*H).fill(-1),q=[sy*W+sx];prev[sy*W+sx]=sy*W+sx;let found=false;
  const N8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
  for(let h=0;h<q.length;h++){const c=q[h],cx=c%W,cy=(c/W)|0;if(cx===ex&&cy===ey){found=true;break}for(const [a,b] of N8){const nx=cx+a,ny=cy+b;if(!ok(nx,ny))continue;if(a&&b&&(!ok(cx+a,cy)||!ok(cx,cy+b)))continue;const k=ny*W+nx;if(prev[k]>=0)continue;prev[k]=c;q.push(k)}}
- if(!found)return[[x1,y1]];const cells=[];for(let c=ey*W+ex;;c=prev[c]){cells.push(c);if(c===sy*W+sx)break}cells.reverse();
+ if(!found)return BL?cutPath(P,x0,y0,x1,y1,1):[[x1,y1]];/* 장애물 때문에 길이 막히면 예전처럼 걸을 수 있는 칸만 보고 다시 */const cells=[];for(let c=ey*W+ex;;c=prev[c]){cells.push(c);if(c===sy*W+sx)break}cells.reverse();
  const pts=cells.map(c=>[(c%W+.5)/W,(((c/W)|0)+.5)/H]);pts[pts.length-1]=ok(Math.floor(x1*W),Math.floor(y1*H))?[x1,y1]:pts[pts.length-1];
- const los=(a,b)=>{const n=Math.ceil(Math.hypot((b[0]-a[0])*W,(b[1]-a[1])*H)*3)+1;for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;if(!t2Walk(P,x,y))return false}return true};
+ const los=(a,b)=>{const n=Math.ceil(Math.hypot((b[0]-a[0])*W,(b[1]-a[1])*H)*(BL?6:3))+1;for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;if(!t2Walk(P,x,y)||(BL&&cutBlkAt(BL,x,y)))return false}return true};
  const out=[];let cur=[x0,y0],i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!los(cur,pts[j]))j--;out.push(pts[j]);cur=pts[j];i=j+1}return out}
 
 /* ---------- 배우(정장대머리·의사맨) ---------- */
@@ -169,14 +181,14 @@ async function ep0s03(){epSave('03');epClear();cutStart();window.__bgmForce='ep0
  await epSay(SU('님앙!! 면접보러옴? 오셈!',3),ME('아… 네. 안녕하세요.'));
  CUT.follow=null;const p1=cutWalk('suit',.79,.31,{spd:.2,end:'back'});await wait(500);await cutWalk('me',.77,.36,{spd:.2});await p1;try{SFX.play('stairs')}catch(e){}await cutFade(1,500);
  await cutGo('ghq2',.79,.30,2);cutAct('suit','suit',.79,.33,'idle');cutFade(0,600);
- const sp2=cutPath(T2P.ghq2,CUT.acts.suit.x,CUT.acts.suit.y,.785,.592);const p2=cutWalk('suit',.785,.592,{spd:.2,end:'sit'});await wait(650);await cutWalkVia('me',sp2.slice(0,-1),.785,.70,{spd:.2,face:0});await p2;await wait(400);return ep0s04()}
+ const sp2=cutPath(T2P.ghq2,CUT.acts.suit.x,CUT.acts.suit.y,EP0SIT[0],EP0SIT[1]);const p2=cutWalk('suit',EP0SIT[0],EP0SIT[1],{spd:.2,end:'sit'});await wait(650);await cutWalkVia('me',sp2.slice(0,-1),EP0SITME[0],EP0SITME[1],{spd:.2,face:1});await p2;await wait(400);return ep0s04()}
 async function ep0s04(){
  await epSay(ME('혹시 사장님이신가요?'));cutEmo('suit','sweat',1800);await wait(500);
  await epSay(SU('님앙.. 우리 대장.. 아니지 사장님 메타몽송 듣느라 바쁨.. 저는 면접관임',1),IN('…메타몽송?'));
- cutAct('suit','suit',.785,.592,'doc',{once:1,ms:260});await wait(900);
+ cutAct('suit','suit',EP0SIT[0],EP0SIT[1],'doc',{once:1,ms:260});await wait(900);
  await epSay(SU('이거 작성 고고. 다 쓰면 숙소 안내해줌',4),ME('…벌써 합격인가요?'),IN('아니, 아직 면접 질문도 하나 안 했는데?'));
  return ep0s05()}
-async function ep0s05(){epSave('05');if(T2.pan!=='ghq2'||!CUT.acts.suit){epClear();cutStart();await cutGo('ghq2',.785,.70,0);cutAct('suit','suit',.785,.592,'doc',{hold:2})}
+async function ep0s05(){epSave('05');if(T2.pan!=='ghq2'||!CUT.acts.suit){epClear();cutStart();await cutGo('ghq2',EP0SITME[0],EP0SITME[1],1);cutAct('suit','suit',EP0SIT[0],EP0SIT[1],'doc',{hold:2})}
  await cutContract();S.ep0.contract=1;epSave('06');await wait(400);return ep0s06()}
 async function ep0s06(){epSave('06');epClear();cutStart();window.__bgmForce='ep0silly';await cutFade(1,500);await cutGo('plaza',.50,.37,2);cutAct('suit','suit',.53,.37,'idle');cutFade(0,700);await wait(300);
  const p=cutWalk('suit',.66,.345,{spd:.2,end:'stand'});await wait(500);await cutWalk('me',.61,.355,{spd:.2,face:1});await p;
@@ -207,7 +219,7 @@ async function ep0s08(){if(!S.ep0.d2){S.ep0.d2=1;S.day++;S.phase='morning'}/* �
 async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.775,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
  await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza');return ep0s09()}
 async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__bgmForce='village';if(T2.pan!=='plaza'||Math.abs(T2.x-.694)>.08)await cutGo('plaza',.694,.345,2);T2.y=Math.max(T2.y,.345);cutFace('me',2);await wait(400);
- cutAct('doc','doc',.56,.35,'run');await cutCam((.56+T2.x)/2,.34,700);
+ cutAct('doc','doc',.605,.36,'run');/* 화단 위가 아니라 화단 옆 길에서 달려 나와요 */await cutCam((.605+T2.x)/2,.34,700);
  const tx=T2.x-.045,ty=T2.y;await cutWalk('doc',tx,ty,{spd:.42,direct:0});
  try{SFX.play('ep0bonk')}catch(e){}cutShake(380);cutEmo('me','exq',1300);cutAnim('doc','hit',{once:1,ms:110});setTimeout(()=>cutEmo('doc','dizzy',1400),500);await Promise.all([cutPush('doc',-.035,300),cutPush('me',.02,300)]);await wait(700);await cutCamBack(300);
  cutLove(1);window.__bgmForce='ep0love';try{SFX.play('ep0love')}catch(e){}await cutCG('assets/ep0/cg_toast.jpg?v=1',{cls:'love',ms:700});
@@ -342,7 +354,7 @@ async function ep0End(){epObj(null);cutStart();await epW('님앙!! 신입사원 
 async function ep0Resume(){if(EP0.run||!S.ep0||S.ep0.done)return;EP0.run=1;epHook();try{const st=S.ep0.st||'01';
  if(st==='T'||S.ep0.tut){if(S.ep0.arw&&S.ep0.arw.camp&&S.ep0.arw.camp[0]===.30&&S.ep0.arw.camp[1]===.50)S.ep0.arw.camp=campArw();CUT.arrow=S.ep0.arw||null;cutEnd();return await ep0Tut()}
  const F={'01':ep0s01,'02':ep0s02,'03':ep0s03,'05':ep0s05,'06':ep0s06,'07':ep0s07,'08':ep0s08,'08b':ep0s08b,'09':ep0s09,'10':ep0s09,'11':ep0s11,'12':ep0s12,'13':ep0s13}[st]||ep0s01;
- if(st==='05'){epClear();cutStart();await cutGo('ghq2',.785,.70,0);cutAct('suit','suit',.785,.592,'doc',{hold:2})}
+ if(st==='05'){epClear();cutStart();await cutGo('ghq2',EP0SITME[0],EP0SITME[1],1);cutAct('suit','suit',EP0SIT[0],EP0SIT[1],'doc',{hold:2})}
  if(st==='12'||st==='13'){epClear();cutStart();await cutGo('ghq1',.5,.69,0);cutAct('suit','suit',.5,.60,'idle');cutAct('doc','doc',.55,.66,'idle')}
  await F()}catch(e){console.error('EP0',e);cutEnd()}finally{EP0.run=0}}
 ACT.ep0w=()=>{if(typeof mtaxDue==='function'&&mtaxDue()&&!(S.ep0&&!S.ep0.done))return openTax();const E=epCur(),o=E&&E.obj;epW(o?'지금 할일: '+o:'지금은 따로 할일 없음 ㅎㅎ',o?'화살표 따라가면 됨!':'마을 구경 ㄱㄱ')};
