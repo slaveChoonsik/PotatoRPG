@@ -7131,7 +7131,7 @@ queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;
 
 /* =============== SUB QUEST #05 「감자인간」 (수상한 비밀창고 = 지하 연구실) =============== */
 /* 동쪽 창고 거리의 「수상한 비밀창고」 셔터도 같은 연구실로 이어져요 */
-T2IN.secret={east:'lab'};
+T2IN.secret={east:'lab',plaza:'lab'};
 const DMG=t=>({n:'흑마법사 대머리',f:'assets/sq/dmage_fp.png?v=1',t});
 const sq5=()=>sqQ('SQ_005');
 function sq5Free(){const Q=sq5();return !!(Q&&Q.st==='MATERIAL_RECEIVED'&&!(alS().sl||[]).some(x=>x&&x.sq===5))}
