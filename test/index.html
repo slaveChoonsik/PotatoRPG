@@ -941,6 +941,12 @@ body:has(:is(#frov,#qlov)) .ep0w{visibility:hidden}body:has(:is(#frov,#qlov)) #t
 .frsd{display:block;object-fit:contain;image-rendering:pixelated}
 .bgsl .frsd.bgsd,.bgic .frsd.bgsd{width:78%;height:78%;margin:auto}
 .cvsl .cvim{display:block;width:78%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.cvic .cvim{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+
+#fmov .frpl:has(.frst){justify-content:flex-end;padding-bottom:.55cqw!important}
+#fmov .frpl .frst{position:absolute;left:50%;top:2%;width:6.4cqw;height:6.4cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
+#fmov .frpl .frnm,#fmov .frpl .frbar,#fmov .frpl .frtm,#fmov .frpl .frhint{position:relative}
+#fmov .fmgot{white-space:nowrap}
+#fmov .fmgot.frgoff{font-size:1.9cqw}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -5215,6 +5221,8 @@ function frTake(i,qte,fast){const f=frS(),p=f.pl[i];if(!p||frSt(p,i)!=='ripe')re
 function frHarvestOne(i,qte,fast){const r=frTake(i,qte,fast);if(!r)return;save();render2();
  try{SFX.play(qte>0&&r.kd===2?'lvup':'coin')}catch(e){}
  toast(qte>0?`${r.kd===2?'🌟 황금 '+r.nm+'! ':r.kd===1?'쌍둥이 '+r.nm+'! ':''}${fast?'퍼펙트! ':''}${r.nm} ${r.n}개 수확!${r.g?` · 골드 +${r.g}`:''}`:`${r.nm} ${r.n}개 수확!`)}
+/* 작물 성장 그림: 0 씨앗 · 1 새싹 · 2 자라는 중 · 3 다 자람 (사용자 그림, tools/cropcut.py) */
+function frImg(k,st){return`<img class="frst" src="assets/farm/crop_${k}${st}.png?v=1" alt="">`}
 function frJo(w){const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'}
 function frHud(){try{document.querySelectorAll('.hudv').forEach(h=>{const t=document.createElement('div');t.innerHTML=hudHtml();const n=t.querySelector('.hudv');if(n)h.replaceWith(n)})}catch(e){}}
 function render2(){frHud();if($('#fmov')&&FRU.on)frR()}
@@ -5243,13 +5251,13 @@ function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X
  f.pl.forEach((p,i)=>{const s=ST[i],x=556+gx+(i%3)*(pw+gx),y=296+gy+Math.floor(i/3)*(ph+gy),C=p&&FRC[p.k];let in_='';
   if(s==='lock')in_=`<span class="frlk"><b>🔒</b><small>농장 Lv.${frNeedLv(i)}</small></span>`;
   else if(s==='empty')in_=`<em class="frhint">＋ 씨앗 심기</em>`;
-  else if(s==='dry')in_=`<i class="frdots"></i><span class="frnm">${C.n}</span><em class="frhint frw">💧 물 주기</em>`;
-  else if(s==='grow'){const pr=1-frLeft(p)/frDur(p);in_=`<i class="fmsp ${pr<.5?'sm':''}"></i><span class="frnm">${C.n}</span><span class="frbar"><i data-frb="${i}" style="width:${Math.min(100,pr*100)}%"></i></span><small class="frtm" data-frt="${i}">${fmtT(frLeft(p))}</small>`}
-  else{const kd=frBonus(p);in_=`<img class="frcrop" src="assets/i/${C.ic}.png" alt=""><span class="frnm">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
+  else if(s==='dry')in_=`${frImg(p.k,0)}<span class="frnm">${C.n}</span><em class="frhint frw">💧 물 주기</em>`;
+  else if(s==='grow'){const pr=1-frLeft(p)/frDur(p);in_=`${frImg(p.k,pr<.4?1:2)}<span class="frnm">${C.n}</span><span class="frbar"><i data-frb="${i}" style="width:${Math.min(100,pr*100)}%"></i></span><small class="frtm" data-frt="${i}">${fmtT(frLeft(p))}</small>`}
+  else{const kd=frBonus(p);in_=`${frImg(p.k,3)}<span class="frnm">${C.n} 수확!</span>${kd&&f.qte?`<b class="fmx">${kd===2?'🌟':'×2'}</b>`:''}`}
   if(p&&p.f&&s!=='lock')in_+=`<img class="frft" src="assets/farm/fert.png?v=1" alt="비료" title="비료를 줬어요">`;
   h+=`<button class="frpl s-${s}" style="${X(x,y,pw,ph)}" data-fr="plot" data-v="${i}">${in_}</button>`});
  if(FRU.pick!=null){h+=`<div class="frpk" style="${X(586,330,506,430)}"><b class="frpkt">어떤 씨앗을 심을까요?</b><div class="frpkl">${FRK.map(k=>{const C=FRC[k],n=f.sd[k];return`<button class="frpki ${n?'':'off'}" data-fr="plant" data-v="${k}">${frSeedIc(k)}<b>${C.n}</b><small>${frTm(C.m)} · ${C.y}개</small><em>${n?`씨앗 ${n}개`:'편의점에서 사요'}</em></button>`}).join('')}</div><button class="frpkx" data-fr="unpick">취소</button></div>`}
- h+=`<button class="fmgo ${FRU.rp?'':'off'}" style="${X(640,830,425,78)}" data-fr="all"></button>`+T(745,838,260,60,FRU.rp?`모두 수확 (${FRU.rp})`:'다 자라면 수확','fmgot');
+ h+=`<button class="fmgo ${FRU.rp?'':'off'}" style="${X(640,830,425,78)}" data-fr="all"></button>`+T(745,838,260,60,FRU.rp?`모두 수확 (${FRU.rp})`:'다 자라면 수확',FRU.rp?'fmgot':'fmgot frgoff');
  st.innerHTML=h;
  st.onclick=e=>{const t=e.target.closest('[data-fr]');if(!t)return;e.stopPropagation();const a=t.dataset.fr,v=t.dataset.v;
   if(a==='close')return frClose();

@@ -30,3 +30,9 @@
 .frsd{display:block;object-fit:contain;image-rendering:pixelated}
 .bgsl .frsd.bgsd,.bgic .frsd.bgsd{width:78%;height:78%;margin:auto}
 .cvsl .cvim{display:block;width:78%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.cvic .cvim{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+
+#fmov .frpl:has(.frst){justify-content:flex-end;padding-bottom:.55cqw!important}
+#fmov .frpl .frst{position:absolute;left:50%;top:2%;width:6.4cqw;height:6.4cqw;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 .15cqw .15cqw #0007)}
+#fmov .frpl .frnm,#fmov .frpl .frbar,#fmov .frpl .frtm,#fmov .frpl .frhint{position:relative}
+#fmov .fmgot{white-space:nowrap}
+#fmov .fmgot.frgoff{font-size:1.9cqw}
