@@ -6409,7 +6409,7 @@ function cutSys(text,icon=''){return new Promise(res=>{const d=cutOv('cutsys');d
 function cutBanner(sub,done,num='0'){return new Promise(res=>{const d=cutOv('cutban',done?'done':'start');d.innerHTML=`<div class="cb"><img src="assets/ep0/epbanner.png?v=2" alt=""><span class="n">${esc(num)}</span><span class="s">${esc(sub)}</span>${done?`<div class="epst"><img src="assets/ui/ep_stamp.png?v=1" alt="참 잘했어요!"><b>EP.${esc(num)} CLEAR</b><i class="ink"></i></div>`:''}</div>${done?'<span class="c">COMPLETE</span>':'<button class="bstart c" type="button">START</button>'}`;try{SFX.play(done?'fanfare':'portal')}catch(e){}
  const close=()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},700)};
  if(done){imgReady('assets/ui/ep_stamp.png?v=1',800);setTimeout(()=>{try{SFX.play('brk');setTimeout(()=>SFX.play('chest'),140)}catch(e){}const cb=d.querySelector('.cb');if(cb){cb.classList.add('thud')}},1150/(EP0.sp||1));setTimeout(close,4800/(EP0.sp||1));return}
- const b=d.querySelector('.bstart');let ok=false;const go=()=>{if(ok)return;ok=true;try{SFX.play('ui')}catch(e){}b.classList.add('pressed');setTimeout(close,250)};b.onclick=go;const kd=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.removeEventListener('keydown',kd);go()}};document.addEventListener('keydown',kd);if(window.EP0AUTO)setTimeout(go,1600)})}
+ const b=d.querySelector('.bstart');let ok=false;const go=()=>{if(ok)return;ok=true;try{SFX.play('ui')}catch(e){}b.classList.add('pressed');setTimeout(close,250)};b.onclick=go;const kd=e=>{if(e.repeat)return;if(e.key==='Enter'||e.key===' '||e.key==='z'||e.key==='Z'||e.code==='KeyZ'){e.preventDefault();e.stopPropagation();document.removeEventListener('keydown',kd);go()}};document.addEventListener('keydown',kd);if(window.EP0AUTO)setTimeout(go,1600)})}
 /* 근로계약서: 서명 칸에 닉네임을 직접 입력 (친구·길드 기능에서 쓰는 고유 닉네임 · 서버에서 중복 확인) */
 const NICKRE=/^[가-힣A-Za-z0-9]{2,12}$/;
 function nickErr(v){if(!v)return'닉네임을 입력해 주세요.';if(/[ㄱ-ㅎㅏ-ㅣ]/.test(v))return'완성된 글자로 입력해 주세요.';if(v.length<2||v.length>12)return'닉네임은 2~12자로 정해 주세요.';if(!NICKRE.test(v))return'한글·영문·숫자만 쓸 수 있어요. (띄어쓰기·기호 불가)';return''}
@@ -8822,6 +8822,8 @@ async function sq10Story(W){const Q=sq10(),V=!W,now=()=>performance.now(),hu=()=
  /* SCENE 06 : 변신 */
  if(!s10at(Q,'CURSE_HISTORY')){
   if(!V&&!s10at(Q,'HUMAN_TRANSFORMATION')){const u=SQ10U||{},L=W.lead;let fx=u.x!=null?u.x+((u.big||1)-1)/2:L.x+2,fy=u.y!=null?u.y+(u.big||1)-1:L.y;
+   /* 보스가 쓰러진 자리가 파티에서 멀면(원거리로 잡았을 때) 리더 앞 2칸 쪽 빈 칸에 나타나게 */
+   if(L&&Math.max(Math.abs(Math.round(fx)-L.x),Math.abs(Math.round(fy)-L.y))>2){const dx=Math.sign(Math.round(fx)-L.x),dy=Math.sign(Math.round(fy)-L.y);let p0=null;for(const [a,b] of [[dx*2,dy*2],[dx*2,0],[0,dy*2],[dx*2,dy],[dx,dy*2],[dx,dy]]){const X=L.x+a,Y=L.y+b;if((a||b)&&dWalk(X,Y)&&!occAt(X,Y)){p0=[X,Y];break}}p0=p0||freeNear(L.x+dx*2,L.y+dy*2,2);if(p0){fx=p0[0];fy=p0[1]}}
    await cutCG('assets/fox/kboss_full.jpg?v=1',{ms:500});await wait(900);
    for(let i=0;i<3;i++){sqFlash(260,'#eef4ff');try{SFX.play('harp')}catch(e){}await wait(340)}await cutCGHide(200);
    const cx=fx*32+16,cy=fy*32+26;mfxAdd({t:'circ',x:cx,y:cy,r:32*2,dur:4600});for(let i=0;i<26;i++){const a=i*.62;mfxAdd({t:'petal',x0:cx+Math.cos(a)*100,y0:cy-30+Math.sin(a)*70,x1:cx,y1:cy-28,p:a,c:i%2?'#ffffff':'#d8e4ff',dur:700+i*36})}

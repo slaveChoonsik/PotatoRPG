@@ -95,6 +95,8 @@ async function sq10Story(W){const Q=sq10(),V=!W,now=()=>performance.now(),hu=()=
  /* SCENE 06 : 변신 */
  if(!s10at(Q,'CURSE_HISTORY')){
   if(!V&&!s10at(Q,'HUMAN_TRANSFORMATION')){const u=SQ10U||{},L=W.lead;let fx=u.x!=null?u.x+((u.big||1)-1)/2:L.x+2,fy=u.y!=null?u.y+(u.big||1)-1:L.y;
+   /* 보스가 쓰러진 자리가 파티에서 멀면(원거리로 잡았을 때) 리더 앞 2칸 쪽 빈 칸에 나타나게 */
+   if(L&&Math.max(Math.abs(Math.round(fx)-L.x),Math.abs(Math.round(fy)-L.y))>2){const dx=Math.sign(Math.round(fx)-L.x),dy=Math.sign(Math.round(fy)-L.y);let p0=null;for(const [a,b] of [[dx*2,dy*2],[dx*2,0],[0,dy*2],[dx*2,dy],[dx,dy*2],[dx,dy]]){const X=L.x+a,Y=L.y+b;if((a||b)&&dWalk(X,Y)&&!occAt(X,Y)){p0=[X,Y];break}}p0=p0||freeNear(L.x+dx*2,L.y+dy*2,2);if(p0){fx=p0[0];fy=p0[1]}}
    await cutCG('assets/fox/kboss_full.jpg?v=1',{ms:500});await wait(900);
    for(let i=0;i<3;i++){sqFlash(260,'#eef4ff');try{SFX.play('harp')}catch(e){}await wait(340)}await cutCGHide(200);
    const cx=fx*32+16,cy=fy*32+26;mfxAdd({t:'circ',x:cx,y:cy,r:32*2,dur:4600});for(let i=0;i<26;i++){const a=i*.62;mfxAdd({t:'petal',x0:cx+Math.cos(a)*100,y0:cy-30+Math.sin(a)*70,x1:cx,y1:cy-28,p:a,c:i%2?'#ffffff':'#d8e4ff',dur:700+i*36})}
