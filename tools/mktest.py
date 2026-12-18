@@ -20,6 +20,7 @@ TOOLS=r"""<style>#tbM[hidden]{display:none!important}</style><div id="testbadge"
 <div id="tbM" hidden style="margin-bottom:4px;background:#1c1418;border:1px solid #d0302a;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;min-width:210px;position:absolute;bottom:28px;left:0;color:#fff">
 <small style="color:#f0b0a0;font-weight:normal">세이브는 본 서버와 분리돼 있고 클라우드 저장은 꺼져 있어요.</small>
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
+<button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
 <button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button>
 <button data-t="forge">대장간 바로 열기 (나무·철괴·가루·증표 받기)</button>
@@ -33,6 +34,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  if(t==='copy'){const c=Object.keys(localStorage).filter(k=>/^guild-rpg-v1(:[^_]*)?$/.test(k)&&!k.endsWith(':meta')&&!k.endsWith(':claimed'));let best=null,bd=-1;for(const k of c){try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.day!=null&&(v.day>bd)){best=v;bd=v.day}}catch(e){}}
   if(!best)return alert('이 브라우저에 본 서버 세이브가 없어요. 본 서버에서 한 번 플레이(로그인)한 뒤 다시 눌러 주세요.');
   if(!confirm(bd+'일차 세이브를 테스트 서버로 복사할까요? (본 서버 세이브는 그대로예요)'))return;localStorage.setItem('guild-rpg-test',JSON.stringify(best));localStorage.removeItem('guild-rpg-test_bak');location.reload()}
+ else if(t==='skip0'){try{M.hidden=true;__ev("if(S.ep0&&S.ep0.done)toast('이미 프롤로그가 끝났어요');else if(confirm('프롤로그(EP.0)를 끝낸 것으로 할까요? 테스트 세이브에만 적용돼요')){S.ep0=Object.assign(S.ep0||{},{done:1,endDay:S.day,st:'END',watch:1,contract:1,obj:null,arw:null});if(!S.roster.some(m=>m.uq==='doctor')){S.docGot=0;docGrant()}save();location.reload()}")}catch(e){alert(e)}}
  else if(t==='gold'){if(G&&G.S){G.S.gold+=10000;try{__ev('save();render()')}catch(e){}}}
  else if(t==='hero4'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 쓸 수 있어요');else{const L=S.roster.filter(m=>UQ4[m.uq]);if(!L.length)toast('카일이나 리나가 없어요');else{closeModal();const on=!uq4(L[0]);for(const m of L){if(on){m.gup='E';m.gr='E'}else{delete m.gup;m.gr=UNIQ[m.uq].gr}m.hp=Math.min(m.hp,stats(m).hp)}save();render();if(on)ep4UpFx();else toast('★3으로 되돌렸어요')}}")}catch(e){alert(e)}}
  else if(t==='sq9'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else if(!docM())toast('의사맨이 없어요');else{closeModal();sqfOff();const m=docM();delete m.gup;m.gr='R';m.hp=Math.min(m.hp,stats(m).hp);S.sq=S.sq||{};S.sq.SQ_009={st:'AVAILABLE',openDay:S.day};save();T2.pan='camp';T2.x=.745;T2.y=.775;render();toast('주인공 숙소 구석의 의사맨에게 말을 걸어 보세요')}")}catch(e){alert(e)}}
