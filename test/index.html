@@ -5758,7 +5758,7 @@ function bHitList(u,tiles){return onMap('a').filter(a=>a.hp>0&&tiles.some(([x,y]
  if(u.binv&&D.turn<=u.binv){dpop(u.id,'막 전환','skill');return true}
  if(BEARLY[u.type]&&!u.restUsed&&D.bst&&D.bst.falls>0){u.restUsed=1;dpop(u.id,'숨 고르기','skill');dlog(`${u.name}이(가) 잠깐 숨을 골라요 · 쓰러진 동료가 있어 한 번 쉬어 줘요`,'ok');return true}
  const cd=P.cdf?P.cdf(u):P.cd[Math.min(P.cd.length,u.act||1)-1];
- if(u.aware&&D.turn-(u.lastW||0)>=cd&&onMap('a').some(a=>cheb(a,u)<=6)){u.lastW=D.turn;if(P.start(u))return true}
+ if(u.aware&&D.turn-(u.lastW||0)>=cd&&onMap('a').some(a=>cheb(a,u)<=6)){u.lastW=D.turn;let ok=false;try{ok=P.start(u)}catch(e){console.error(e);if(D.warn&&D.warn.u===u.id)D.warn=null}if(ok)return true}
  return false}}
 {const _r=bossResolve;bossResolve=function(u){const W=D.warn;if(W&&W.res){D.warn=null;try{W.res(u,W)}catch(e){console.error(e)}return}return _r.apply(this,arguments)}}
 {const _k=bossTick;bossTick=function(){_k.apply(this,arguments);if(!D)return;try{const b=D.units.find(u=>u.boss&&u.on&&u.hp>0&&u.intro&&BPAT[u.type]);if(!b){if(D.bk)bClear();return}bActInit(b);D.bk={u:b.id};if(b.binv&&D.turn>b.binv){b.inv=0;b.binv=0}const P=BPAT[b.type];if(P.tick)P.tick(b);bBombTick(b)}catch(e){console.error(e)}}}
