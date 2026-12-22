@@ -10768,7 +10768,7 @@ BINFO.school={t:'건대부고의 빨간펜',c:'#ff7a7a',min:['sc_desk','sc_bag']
 WCAP_TH.school=4;
 function startSchool(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'school',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('하교 종이 울린 건대부고에 들어섰어요… 교실 물건들이 움직여요!');setTimeout(()=>tut('gauge'),600)}
-function schoolClear(u){const first=!S.schoolClear;S.schoolClear=(S.schoolClear||0)+1;const lines=[];
+function schoolClear(u){if(D){D.warn=null;D.scox=null;D.sclet=null;D.sccirc=null;D.scpap=null}const first=!S.schoolClear;S.schoolClear=(S.schoolClear||0)+1;const lines=[];
  if(first){D.runGold+=1600;lines.push('첫 완주 보상: 골드 +1600');S.titles=S.titles||[];if(!S.titles.includes('빨간펜을 이긴 자')){S.titles.push('빨간펜을 이긴 자');addFame(55);lines.push('칭호 「빨간펜을 이긴 자」 · 명성 +55')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=320;lines.push('완주 보상: 골드 +320')}
@@ -10786,7 +10786,7 @@ const SCLET=['g1','g2','g3','g4','g5'];
 function scNear(a,r){const c=[];for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const X=a.x+i,Y=a.y+j;if((i||j)&&dWalk(X,Y))c.push([X,Y])}return c}
 const scHas=(L,x,y)=>L.some(([a,b])=>a===x&&b===y);
 BPAT.sc_teach={cd:[5,4],
- init(u){u.mi=0;bSay(u,'자리에 앉아. 지금부터 쪽지시험 본다.',900)},
+ init(u){u.mi=0;u.marks=[.5];bSay(u,'자리에 앉아. 지금부터 쪽지시험 본다.',900)},
  tick(b){if(b.act===1&&b.hp/b.maxhp<=.5){bActGo(b,2,'기말고사','지금부터 기말고사다. 떠든 사람은 책상 들고 복도로 나가.');let k=0;for(const dx of [-2,3]){if(bSpawn('sc_desk',b.x+dx,b.y+1))k++}if(k)dlog(`${b.name}이(가) 책상 ${k}개를 불러냈어요!`,'red');setTimeout(()=>{if(D&&D.bk)bHint('2교시: 바닥 마법진은 선생님 바로 옆이나 멀리 떨어진 곳이 안전해요')},1200)}},
  start(u){const L=u.act>=2?['circle','ox','paper','letter','desk']:['ox','paper','letter'],k=L[u.mi++%L.length];
   if(k==='desk'){let n=0;for(const dx of [-2,3]){if(bSpawn(Math.random()<.5?'sc_desk':'sc_bag',u.x+dx,u.y+2))n++}if(n){dpop(u.id,'책상 소환','skill');dlog(`${u.name}: "거기 둘, 앞으로 나와." 교실 물건 ${n}개가 나타났어요`,'red');return true}return bossStart(u,'slam')}
