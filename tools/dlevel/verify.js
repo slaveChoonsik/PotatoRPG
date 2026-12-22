@@ -1,6 +1,6 @@
 const load=require('./load.js'),PF=require('./party.js');
 const ORD=[['clinic',12],['cafe',15],['book',20],['castle',25],['mir',28],['fox',33],['ice',40],['mushw',40],['school',40]];
-load().then(w=>{const E=s=>w.__ev(s);E('window.__pf='+PF);
+load().then(w=>{const E=s=>w.__ev(s);E('window.__pf='+PF);E("for(let i=0;i<3;i++){const m=mk('war',10);S.roster.push(m);S.party.push(m.id)}");
 const rows=[];for(const [k,L] of ORD){const F=E(`DTH.${k}.F`),mid=E(`DTH.${k}.mid||0`),f1=k==='mushw'?2:1;
  const mob=f=>JSON.parse(E(`(()=>{D={floor:${f},mart:true,th:'${k}',runMats:{}};const pl=DTH.${k}.P()[${f}]||[];const a=pl.map(t=>mkFoe0(t,0,0));D=null;return JSON.stringify([0,1,2].map(i=>a.reduce((x,y)=>x+[y.maxhp,y.atk,y.def][i],0)/a.length))})()`));
  const bos=(f,t)=>JSON.parse(E(`(()=>{D={floor:${f},mart:true,th:'${k}',runMats:{}};const e=mkFoe0('${t}',0,0,1);D=null;return JSON.stringify([e.maxhp,e.atk,e.def])})()`));
