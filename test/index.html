@@ -932,6 +932,30 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 .mlform>.mlbtn.sub{align-self:flex-start}
 .mlerr{color:#ff9a9a;font-size:13px;min-height:1em;margin:0}
 .mlchip.merc img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#2a1444;border:1px solid #e8b65a}
+/* 노예소환권 소환 연출 (26m-summon.js) */
+#sumov{position:fixed;inset:0;z-index:8800;background:radial-gradient(circle at 50% 50%,#2a1040ee,#06020cf5 70%);overflow:hidden;cursor:pointer;animation:sumIn .25s ease-out}
+@keyframes sumIn{from{opacity:0}}
+#sumov>*{position:absolute;left:50%;top:50%}
+.sumrays{width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c1) 30%,transparent) 0 6deg,transparent 6deg 18deg);opacity:0;animation:sumRot 6s linear infinite;transition:opacity .4s}
+#sumov.pop .sumrays{opacity:.9}
+@keyframes sumRot{to{transform:rotate(360deg)}}
+.sumtk{--w:min(34vmin,260px);width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);animation:sumUp .9s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes sumUp{0%{transform:translateY(40vh) rotate(-30deg) scale(.6);filter:drop-shadow(0 0 0 #fff0)}70%{transform:translateY(0) rotate(8deg) scale(1.05)}100%{transform:translateY(0) rotate(0) scale(1);filter:drop-shadow(0 0 28px var(--c1))}}
+#sumov.pop .sumtk{animation:sumGone .45s ease-in forwards}
+@keyframes sumGone{from{filter:drop-shadow(0 0 28px var(--c1))}to{transform:scale(1.8);opacity:0;filter:drop-shadow(0 0 60px var(--c2)) brightness(3)}}
+.sumburst{width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;background:radial-gradient(circle,#fff,var(--c2) 30%,var(--c1) 55%,transparent 72%);opacity:0;transform:scale(.2)}
+#sumov.pop .sumburst{animation:sumBoom .9s ease-out forwards}
+@keyframes sumBoom{0%{opacity:1;transform:scale(.2)}60%{opacity:.95}100%{opacity:0;transform:scale(9)}}
+.sumstars{left:0!important;right:0;top:calc(50% - .6em)!important;display:flex;justify-content:center;gap:1.2vmin;font-size:min(13vmin,96px);line-height:1.2;color:var(--c2);text-shadow:0 0 12px var(--c1),0 0 30px var(--c1),0 3px 0 #0008;opacity:0}
+.sumstars i{font-style:normal;opacity:0;transform:scale(2.4)}
+#sumov.pop .sumstars{opacity:1}
+#sumov.pop .sumstars i{animation:sumStar .35s .15s cubic-bezier(.3,1.6,.5,1) forwards}
+#sumov.pop .sumstars i:nth-child(2){animation-delay:.23s}#sumov.pop .sumstars i:nth-child(3){animation-delay:.31s}#sumov.pop .sumstars i:nth-child(4){animation-delay:.39s}#sumov.pop .sumstars i:nth-child(5){animation-delay:.47s}
+@keyframes sumStar{to{opacity:1;transform:scale(1)}}
+#sumov.g5.pop{animation:sumFlash .5s ease-out}
+@keyframes sumFlash{0%{background:#fff}100%{}}
+.sumhint{top:auto!important;bottom:5vh;left:0!important;right:0;text-align:center;color:#ffffff88;font-size:14px}
+.sumsec{margin-bottom:12px}.sumsec h3{margin:0 0 6px;font-size:16px}.sumsec h3 small{color:#d9c2e8;font-size:12px;font-weight:600}
 /* 서브퀘 #11 롤렉스 확대 · 후원 선택창 */
 #sqzoom.rolex .bg{background:radial-gradient(circle,#fff3c0 0,#c98a1c 42%,#241004 100%)}#sqzoom.rolex img{width:min(52vh,58vw);height:min(60vh,66vw);object-fit:contain}
 #sqzoom.rolexb .bg{background:radial-gradient(circle,#ffe9b0 0,#8a5a2a 45%,#1c0c08 100%)}#sqzoom.rolexb img{width:auto;height:150vh;top:88%;left:42%;image-rendering:auto}
@@ -10171,12 +10195,12 @@ setInterval(ep5Poll,600);
  - 보낼 수 있는 아이템은 MAILK. 서버 mail_item_ok() 와 같은 키·최대치로 맞출 것.
  - 테스트서버(window.__TEST)는 예시 우편과 운영자 탭으로 동작(서버 안 씀). */
 const MAILK={gold:['골드','coin',1e7],potato:['감자','potato',1e5],sweet:['고구마','sweet',1e5],ore:['광석','ore',1e5],marks:['수호자의 증표','crystal',1e4],mongs:['메타몽','',1e3],
- wood:['목재','',1e5],stone:['석재','',1e5],iore:['철광석','',1e5],wheat:['밀','',1e5],carrot:['당근','',1e5]};
+ ticket:['노예소환권','',1e3],wood:['목재','',1e5],stone:['석재','',1e5],iore:['철광석','',1e5],wheat:['밀','',1e5],carrot:['당근','',1e5]};
 const ML={d:null,n:0,adm:null,tab:'in',busy:false,sent:null,demo:null};
 const mailOn=()=>window.__TEST||rkOn();
 function mlDemo(){const now=Date.now(),D=86400000;return{adm:true,mails:[
  {id:3,title:'이벤트 당첨 선물',body:'이벤트에 당첨되셨어요! 축하드려요.',items:[{k:'gold',n:5000},{k:'potato',n:30}],created_at:new Date(now-3600e3).toISOString(),expires_at:new Date(now+14*D).toISOString(),claimed_at:null},
- {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),claimed_at:null},
+ {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20},{k:'ticket',n:10}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),claimed_at:null},
  {id:4,title:'용병 선물',body:'새 동료를 보내드려요.',items:[{k:'merc',u:'ber',lv:20,n:1}],created_at:new Date(now-600e3).toISOString(),expires_at:new Date(now+7*D).toISOString(),claimed_at:null},
  {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:5}}
 function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.demo=mlDemo());
@@ -10194,11 +10218,11 @@ const mlMercOk=it=>it&&it.k==='merc'&&typeof it.u==='string'&&Object.prototype.h
 const mlOk=it=>it&&(it.k==='merc'?mlMercOk(it):MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2]);
 const mlStar=k=>GSTAR[UNIQ[k].gr||'L']||3;
 const mlName=it=>it.k==='merc'?`★${mlStar(it.u)} ${UNIQ[it.u].name} Lv.${it.lv}`:`${MAILK[it.k][0]} ${numF(it.n)}`;
-function mlIco(k){const c=MAILK[k];if(!c)return'';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
+function mlIco(k){const c=MAILK[k];if(!c)return'';if(k==='ticket')return'<img src="assets/ui/ticket.png?v=1" alt="">';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
 const mlChip=it=>!mlOk(it)?'':it.k==='merc'?`<span class="mlchip merc">${UNIQ[it.u].face||UNIQ[it.u].img?`<img src="${UNIQ[it.u].face||UNIQ[it.u].img}" alt="">`:''}★${mlStar(it.u)} ${esc(UNIQ[it.u].name)} <b>Lv.${it.lv}</b></span>`:`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`;
 function mailGrant(items){const got=[];for(const it of items||[]){if(!mlOk(it))continue;const n=it.n;
  if(it.k==='merc'){const q=UNIQ[it.u],m=mk(q.base,it.lv);Object.assign(m,{name:q.name,job:q.job,uq:it.u,qk:(UQQK[it.u]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);(S.acqQ=S.acqQ||[]).push({id:m.id,uq:it.u});got.push(it);continue}
- if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
+ if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else if(it.k==='ticket')S.tix=(S.tix||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
  save();return got}
 /* 안 읽은 수 */
 const mlLive=m=>!m.claimed_at&&new Date(m.expires_at)>new Date();
@@ -10580,6 +10604,38 @@ function mirClear(u){const first=!S.mirClear;S.mirClear=(S.mirClear||0)+1;const 
 {const _dl=dselList;dselList=()=>{const L=_dl();const o=mirOpen()?{n:'미르스타디움 · 6층',img:'assets/mir/cover.jpg?v=1',d:`함성이 사라진 거대한 축구 경기장. 6층 축구장에 「잔디 골렘」${S.mirClear?` · 완주 ${S.mirClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'mir'}:{n:'🔒 ???',img:'assets/mir/cover.jpg?v=1',dark:1,d:'아직 알려지지 않은 던전이에요. 누군가 위치를 알고 있을지도 몰라요.',b:'잠김',a:'mirlock'};
  const i=L.findIndex(x=>x.a==='cave');L.splice(i<0?L.length:i,0,o);return L}}
 queueMicrotask(()=>{ACT.mir=()=>startMir();ACT.mirlock=()=>toast('🔒 아직 가는 길을 모르는 던전이에요')});
+/* ===== 노예소환권 =====
+ - 보유 수 S.tix. 얻는 곳: 우편함(운영자, MAILK.ticket / 서버 010_mail_ticket.sql). 쓰는 곳: 가방 → 소비 → 「소환하기」.
+ - 확률 SUMR: ★3 93% · ★4 6% · ★5 1%. 같은 등급 안에서는 영웅마다 똑같은 확률. 도야(길드마스터, 이야기로만 얻음)는 제외 SUMX.
+ - 결과는 던전 드랍과 같이 mk → (소환 연출이 끝난 뒤) S.acqQ → acqPoll 의 획득 연출. 이미 있으면 기존 중복 규칙(초월석 +1).
+ - 등급은 UNIQ 기본 등급(gr, 없으면 ★5). 새 영웅을 UNIQ 에 넣으면 자동으로 대상에 들어감. */
+const SUMR=[['R',.93],['E',.06],['L',.01]],SUMX=['doya'];
+function sumPool(g){return Object.keys(UNIQ).filter(k=>!SUMX.includes(k)&&(UNIQ[k].gr||'L')===g&&UNIQ[k].base)}
+function sumRoll(){let r=Math.random(),g='R';for(const [k,p] of SUMR){if(r<p){g=k;break}r-=p}let P=sumPool(g);if(!P.length)P=sumPool('R');return pick(P)}
+const SUMC={R:['#6ab8ff','#d8f0ff'],E:['#b67cff','#f0dcff'],L:['#ffc23a','#fff4c0']};
+function tixUse(){if(SUM.on)return;if(!(S.tix>0))return toast('노예소환권이 없어요');if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
+ const k=sumRoll(),q=UNIQ[k];S.tix--;const m=mk(q.base,q.lv||1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
+ (S.tixLog=S.tixLog||[]).push([S.day||0,k]);if(S.tixLog.length>50)S.tixLog.shift();save();
+ const bg=$('#bgov');if(bg)bg.remove();sumFx(q.gr||'L',{id:m.id,uq:k})}
+/* 소환 연출 1.8초: 어두운 화면 → 소환권이 떠올라 빛남 → 등급 색 폭발 → 별 개수. 누르거나 Z로 건너뛰기. 끝나면 획득 연출(acqPoll). */
+const SUM={on:false};
+function sumFx(g,acq){SUM.on=true;const st=GSTAR[g]||3,[c1,c2]=SUMC[g]||SUMC.R,o=document.createElement('div');o.id='sumov';o.style.setProperty('--c1',c1);o.style.setProperty('--c2',c2);
+ o.innerHTML=`<div class="sumrays"></div><img class="sumtk" src="assets/ui/ticket.png?v=1" alt=""><div class="sumburst"></div><div class="sumstars">${'<i>★</i>'.repeat(st)}</div><div class="sumhint">눌러서 건너뛰기</div>`;
+ o.classList.add('g'+st);document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
+ const t1=setTimeout(()=>{o.classList.add('pop');try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}},900),end=()=>{if(!SUM.on)return;clearTimeout(t1);clearTimeout(t2);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);if(acq){(S.acqQ=S.acqQ||[]).push(acq);save()}},t2=setTimeout(end,1900+(st>=5?500:0)),
+ kd=e=>{if(['z','Z','ㅋ','Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();end()}};
+ o.addEventListener('pointerdown',end);document.addEventListener('keydown',kd,true)}
+ACT.tixUse=()=>tixUse();
+{const _b=bgItems;bgItems=function(t){const L=_b(t);if(t==='use'&&S.tix>0){
+ L.unshift({ic:`<img class="ii" src="assets/ui/ticket.png?v=1" alt="" style="object-fit:contain">`,n:'노예소환권',q:S.tix,l2:`보유 ${S.tix}장`,
+  d:`전체 용병 중 한 명을 무작위로 소환해요.<br><b style="color:#ffd77a">★3 93% · ★4 6% · ★5 1%</b><br>같은 등급 안에서는 모두 같은 확률이고, 이미 있는 용병이면 초월석 +1이에요.`,
+  b1:{t:'소환하기',a:'tixUse',v:''},b2:{t:'확률 자세히 보기',a:'tixRates',v:''}})}return L}}
+/* 확률 자세히: 등급별 확률과 영웅 한 명당 확률 */
+function tixRates(){const o=document.createElement('div');o.id='mlov';
+ const sec=([g,p])=>{const P=sumPool(g).sort((a,b)=>UNIQ[a].name.localeCompare(UNIQ[b].name,'ko')),each=P.length?p*100/P.length:0;return`<div class="sumsec"><h3 style="color:${SUMC[g][0]}">★${GSTAR[g]} · ${(p*100).toFixed(0)}% <small>(${P.length}명, 한 명당 ${each.toFixed(each<.1?3:2)}%)</small></h3><div class="mlitems">${P.map(k=>`<span class="mlchip merc">${UNIQ[k].face||UNIQ[k].img?`<img src="${UNIQ[k].face||UNIQ[k].img}" alt="">`:''}${esc(UNIQ[k].name)}</span>`).join('')}</div></div>`};
+ o.innerHTML=`<div class="mlwin" role="dialog" aria-label="노예소환권 확률"><div class="mlhead"><h2>노예소환권 확률</h2><button class="mlx" aria-label="닫기">✕</button></div><div class="mlbody">${[...SUMR].reverse().map(sec).join('')}<p class="mlmsg" style="padding:10px 0 0;text-align:left;font-size:13px">이미 있는 용병이 나오면 초월석 +1이 돼요. 길드마스터 도야는 나오지 않아요.</p></div></div>`;
+ document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('.mlx').onclick=cl;o.addEventListener('pointerdown',e=>{if(e.target===o)cl()})}
+ACT.tixRates=()=>tixRates();
 /* ===================== 메인 EP.06 「신의 사도」 =====================
    - 시작 조건: EP.05 완료 + 완료한 날로부터 3게임일 + 지금 파티장 LV.50 이상 → 마스터실 도야에게 말 걸기 (26j ep6Ready)
      · 3일 전: "아직 수색 중이야…" / 3일 지났지만 LV 부족: "본거지는 찾았어…" (ep6Wait)
@@ -10880,6 +10936,19 @@ const DLV0={mart:{f:[[1.15,1.5],[1.3,1.9],[1.4,2]],b:[2.2,2.2]},cave:null};
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{if(!D||D.th||D.cafe||D.novice||D.raid||D.ep4||D.octoRaid)return e;const d=EN[t];if(!d)return e;
  let k=null;if(D.mart){const T=DLV0.mart;k=d.boss?T.b:T.f[Math.max(0,Math.min(T.f.length,D.floor|0)-1)]}else if(DLV0.cave)k=d.boss&&DLV0.cave.b?DLV0.cave.b:DLV0.cave.f;
  if(!k)return e;e.maxhp=e.hp=Math.max(1,Math.round(e.maxhp*k[0]));e.atk=Math.max(1,Math.round(e.atk*k[1]))}catch(_){}return e}}
+/* ===== 속도 → 추가 행동 (2026-12-23 사용자: 속도에 추가 턴 행동 확률) =====
+   아군(용병)만. 전투 중(inCombat)일 때, 한 유닛당 한 턴에 한 번까지.
+   확률 = (속도 - 8) × 0.6%, 최대 30%  (Lv1 ≈ 0~1%, Lv40 ≈ 9~11%, Lv100 ≈ 21~27%) */
+const SPDX={b:8,k:.006,max:.3};
+function spdxP(u){return Math.max(0,Math.min(SPDX.max,(((u&&u.spd)||0)-SPDX.b)*SPDX.k))}
+function spdxRoll(u){if(!D||!u||u.side!=='a'||!u.on||u.hp<=0||u._xT===D.turn||!inCombat())return false;
+ if(Math.random()>=spdxP(u))return false;u._xT=D.turn;try{dpop(u.id,'추가 행동!','skill')}catch(e){}dlog(`${u.name}의 빠른 몸놀림! 한 번 더 움직여요`);return true}
+/* 리더(직접 조종하는 용병): 행동 직후 굴려서 성공하면 다른 유닛 차례 없이 한 번 더 조종 */
+{const _a=afterAct;afterAct=L=>{if(D&&L&&D.lead===L&&L.hp>0&&!(L.st&&(L.st.stun||L.st.freeze))&&onMap('e').length&&spdxRoll(L)){reap();if(!D)return;if(!onMap('a').length){dSync();return wipe()}hud();draw();return}return _a(L)}}
+/* 자동으로 움직이는 동료: 한 턴이 끝난 뒤 굴려서 성공하면 한 번 더 행동 */
+{const _w=worldTurn;worldTurn=eo=>{const r=_w(eo);if(eo||!D||!onMap('a').length)return r;
+ for(const u of (D.party||[]).slice()){if(!D||!onMap('e').length)break;if(u===D.lead||!u.on||u.hp<=0||u.skipT||u.st&&(u.st.stun||u.st.freeze))continue;if(D.chained&&D.chained.has(u))continue;if(spdxRoll(u)){aAI(u);reap()}}
+ if(D){if(!onMap('a').length){dSync();return wipe()}dSync();hud()}return r}}
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
