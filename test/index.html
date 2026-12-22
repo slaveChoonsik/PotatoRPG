@@ -896,6 +896,41 @@ body:has(:is(#frov,#qlov)) .ep0w{visibility:hidden}body:has(:is(#frov,#qlov)) #t
 .qlc .frtx,.qlc:has(.frbt) .frtx{width:46%;top:34%;height:46%;align-items:flex-start;gap:calc(14*var(--u))}.qlc:has(.frbt) .frtx{height:31%}.qlc .frtx p{flex-direction:column;gap:calc(6*var(--u))}.qlc .frtx b{font-size:calc(40*var(--u))}.qlc .frtx b,.qlc .frtx>span{white-space:normal;word-break:keep-all}.qlc .frtx>span{line-height:1.3}
 .qlc .frbt button{font-size:calc(36*var(--u))}.qlq{font-size:calc(84*var(--u))}
 .qlv{grid-template-columns:1fr;align-content:start;gap:calc(34*var(--u));padding:calc(30*var(--u)) calc(44*var(--u))}.qltx{gap:calc(22*var(--u))}.qltx small{font-size:calc(34*var(--u))}.qltx h3{font-size:calc(52*var(--u))}.qltx p{font-size:calc(38*var(--u))}.qltx li{font-size:calc(33*var(--u))}}
+.mailb{right:170px;overflow:visible}
+@media(max-aspect-ratio:5/4){.mailb{right:8px;top:calc(96px/var(--tz,1) + 104px)}}
+body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
+#mlov{position:fixed;inset:0;z-index:7600;display:grid;place-items:center;background:#0a0414b8;padding:12px}
+.mlwin{width:min(640px,100%);max-height:min(88vh,760px);display:flex;flex-direction:column;background:linear-gradient(#3a1d5c,#26113f);border:3px solid #e8b65a;border-radius:16px;box-shadow:0 0 0 2px #5a2d10,0 12px 40px #000a;color:#fff1dc;font-family:inherit;overflow:hidden}
+.mlhead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid #e8b65a55;background:#1c0b30aa}
+.mlhead h2{margin:0;font-size:20px;color:#ffd98a;text-shadow:0 2px 0 #4a1e08;white-space:nowrap}
+.mltabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto}
+.mltabs button{padding:6px 12px;border-radius:99px;border:2px solid #e8b65a88;background:#2a1444;color:#f3dcc0;font-weight:700;font-size:14px;white-space:nowrap;min-height:0}
+.mltabs button.on{background:#e8b65a;color:#3a1a08;border-color:#ffe0a0}
+.mlx{margin-left:auto;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:2px solid #e8b65a;background:#4a2068;color:#ffe8c0;font-size:18px;font-weight:800;flex:none}
+.mlbody{overflow-y:auto;padding:12px 14px 14px;flex:1}
+.mlmsg{text-align:center;color:#e8d4f0;padding:28px 0;margin:0}
+.mllist{display:flex;flex-direction:column;gap:8px}
+.mlrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#ffffff12;border:1px solid #e8b65a44}
+.mlrow.off{opacity:.55}
+.mlt{flex:1;min-width:0}.mlt b{display:block;font-size:16px;color:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.mlt small{display:block;color:#d9c2e8;font-size:12px;margin-top:2px}
+.mlt p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#f3e6f8;white-space:pre-wrap;overflow-wrap:anywhere}
+.mlitems{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.mlchip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 5px;border-radius:99px;background:#1a0b2c;border:1px solid #e8b65a77;font-size:13px;color:#ffe8c4;white-space:nowrap}
+.mlchip img{width:20px;height:20px;object-fit:contain}.mlchip b{color:#ffd36a}
+.mlbtn{flex:none;padding:8px 16px;min-height:0;border-radius:10px;border:2px solid #ffe0a0;background:linear-gradient(#f6c45a,#d98a22);color:#3a1a06;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer}
+.mlbtn.sub{background:#3a1d5c;color:#ffe0b0;border-color:#e8b65a99}
+.mlbtn:disabled{opacity:.5;cursor:default}
+.mldone{flex:none;color:#cbb6d8;font-size:13px;font-weight:700}
+.mlfoot{display:flex;justify-content:flex-end;margin-top:10px}
+.mlform{display:flex;flex-direction:column;gap:9px}
+.mlform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#ffd98a;font-weight:700}
+.mlform input,.mlform textarea,.mlform select{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:2px solid #e8b65a66;background:#1a0b2c;color:#fff;min-width:0}
+.mlform textarea{resize:vertical}
+.mlilab{font-size:13px;color:#ffd98a;font-weight:700}
+.mlirow{display:flex;gap:6px;margin-bottom:6px}.mlirow select{flex:1.3}.mlirow input{flex:1;width:0}
+.mlform>.mlbtn.sub{align-self:flex-start}
+.mlerr{color:#ff9a9a;font-size:13px;min-height:1em;margin:0}
 /* 서브퀘 #11 롤렉스 확대 · 후원 선택창 */
 #sqzoom.rolex .bg{background:radial-gradient(circle,#fff3c0 0,#c98a1c 42%,#241004 100%)}#sqzoom.rolex img{width:min(52vh,58vw);height:min(60vh,66vw);object-fit:contain}
 #sqzoom.rolexb .bg{background:radial-gradient(circle,#ffe9b0 0,#8a5a2a 45%,#1c0c08 100%)}#sqzoom.rolexb img{width:auto;height:150vh;top:88%;left:42%;image-rendering:auto}
@@ -2838,7 +2873,7 @@ let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(O
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui/btn_set.png?v=2" alt=""></button>${rankBtn()}${friendBtn()}${epHud()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px;background:#120c1c"><canvas id="town2" width="${Math.round(VW*(devicePixelRatio||1))}" height="${Math.round(VH*(devicePixelRatio||1))}" style="width:100%;height:100%"></canvas><div class="t2nm">${P.n}</div>${ex}<div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p><button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui/btn_set.png?v=2" alt=""></button>${rankBtn()}${friendBtn()}${mailBtn()}${epHud()}</section></div>`;
  const cv=$('#town2');
  const hit=e=>{const r=t2Rect(),b=cv.getBoundingClientRect(),dp=cv.width/b.width,x=((e.clientX-b.left)*dp-r.ox)/r.w,y=((e.clientY-b.top)*dp-r.oy)/r.h;return[x,y,t2H(T2P[T2.pan]).find(o=>x>=o.r[0]&&x<=o.r[2]&&y>=o.r[1]&&y<=o.r[3])||mmHit(x,y)]};
  cv.addEventListener('click',e=>{if(typeof CUT!=='undefined'&&CUT.on)return;/* 장면(컷신) 중 화면을 누르면 캐릭터가 누른 곳(접견실 문 등)으로 순간이동하던 것 막기 */const [x,y,o]=hit(e);{const q=t2ExPts(P).find(q=>Math.hypot((x-q.x)*1.33,y-q.y)<.06);if(q){if(Math.hypot((T2.x-q.x)*1.33,T2.y-q.y)<.13)return t2Go(q.d);T2.goal={x:q.x,y:q.y};return}}if(o){if(!$('#modal').hidden||$('#dlg')||$('.uiov'))return;if(o.id==='mmong')return void mmTalk(o.i);T2.goal=null;T2.x=o.door[0];T2.y=o.door[1];t2Snap();T2.face=0;t2Open(o)}else if(T2P[T2.pan]._ow||x>=0&&x<=1&&y>=0&&y<=1)T2.goal={x,y}});
@@ -2895,7 +2930,7 @@ function rVillage(){
  const tip=PH_TIP[S.phase];
  const [VW,VH]=sizeTown();buildTown();
  const lab=b=>{const B2=BLD.find(x=>x.id===b.id);let p;if(b.id==='cave')p=iso(4.6,4.6,62);else if(b.id==='farm')p=iso(21,21,26);else p=iso(B2.x+B2.w/2,B2.y+B2.d/2,B2.H+B2.rh+6);return`<button class="tl" data-act="place" data-v="${b.id}" aria-label="${b.n}" title="${b.n}${B2&&B2.lv?' Lv.'+B2.lv:''}" style="left:${p[0]/TW*100}%;top:${p[1]/TH*100}%">${ic(b.id)}${B2&&B2.lv>1?`<i class="tlv">${B2.lv}</i>`:''}</button>`};
- $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui/btn_set.png?v=2" alt=""></button>${rankBtn()}${friendBtn()}</section></div>`;
+ $('#main').innerHTML=`<div class="vl"><section class="townw" style="width:${VW}px;height:${VH}px"><canvas id="town" width="${TW*TS}" height="${TH*TS}" role="img" aria-label="잿빛언덕 마을 지도"></canvas>${BUILD.map(lab).join('')}<div id="ttip" hidden></div><div id="tprompt" hidden></div>${hudHtml()}${padHtml()}<p class="ghint">방향키나 화면 패드로 걷고, 건물 앞에서 Z를 누르거나 건물·NPC를 클릭하면 바로 열려요</p>${qmenuHtml()}<button class="gearb gimg" data-act="record" title="저장 · 설정" aria-label="저장 · 설정"><img src="assets/ui/btn_set.png?v=2" alt=""></button>${rankBtn()}${friendBtn()}${mailBtn()}</section></div>`;
  const cv=$('#town');
  cv.addEventListener('mousemove',e=>{const id=townHit(e);if(id!==HOV)setHov(id);const tt=$('#ttip'),n=hovName(id);tt.hidden=!n;if(n){const r=cv.getBoundingClientRect();tt.textContent=n;tt.style.left=(e.clientX-r.left+14)+'px';tt.style.top=(e.clientY-r.top+10)+'px'}});
  cv.addEventListener('mouseleave',()=>{setHov(null);$('#ttip').hidden=true});
@@ -9808,6 +9843,81 @@ function ep5Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  if(E.st==='14'&&E.rwd&&vil)return sqRun(ep5s11);
  }catch(e){console.error('ep5Poll',e)}}
 setInterval(ep5Poll,600);
+/* ===== 우편함 (supabase/008_mail.sql) =====
+ - 유저: 마을 오른쪽 위 편지 단추 → 받은 우편, 받기·모두 받기. 받기는 서버(claim_mail)가 한 번만 허락한 뒤에 지급.
+ - 운영자(mail_admins 에 등록된 계정만): 같은 창의 「보내기」 탭에서 닉네임(비우면 전체)·제목·내용·아이템·기간.
+ - 보낼 수 있는 아이템은 MAILK. 서버 mail_item_ok() 와 같은 키·최대치로 맞출 것.
+ - 테스트서버(window.__TEST)는 예시 우편과 운영자 탭으로 동작(서버 안 씀). */
+const MAILK={gold:['골드','coin',1e7],potato:['감자','potato',1e5],sweet:['고구마','sweet',1e5],ore:['광석','ore',1e5],marks:['수호자의 증표','crystal',1e4],mongs:['메타몽','',1e3],
+ wood:['목재','',1e5],stone:['석재','',1e5],iore:['철광석','',1e5],wheat:['밀','',1e5],carrot:['당근','',1e5]};
+const ML={d:null,n:0,adm:null,tab:'in',busy:false,sent:null,demo:null};
+const mailOn=()=>window.__TEST||rkOn();
+function mlDemo(){const now=Date.now(),D=86400000;return{adm:true,mails:[
+ {id:3,title:'정식 오픈 기념 선물',body:'춘식 마을에 오신 걸 환영해요! 작은 선물을 보내드려요.',items:[{k:'gold',n:5000},{k:'potato',n:30}],created_at:new Date(now-3600e3).toISOString(),expires_at:new Date(now+14*D).toISOString(),everyone:true,claimed_at:null},
+ {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),everyone:true,claimed_at:null},
+ {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),everyone:false,claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:4}}
+function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.demo=mlDemo());
+ if(n==='get_mail')return Promise.resolve(JSON.parse(JSON.stringify(d.mails)));
+ if(n==='mail_is_admin')return Promise.resolve(d.adm);
+ if(n==='claim_mail'){const m=d.mails.find(x=>x.id===a.p_id);if(!m)return Promise.resolve({ok:false,err:'none'});if(m.claimed_at)return Promise.resolve({ok:false,err:'claimed'});m.claimed_at=new Date().toISOString();return Promise.resolve({ok:true,id:m.id,items:m.items})}
+ if(n==='mail_send'){const m={id:d.nid++,title:a.p_title,body:a.p_body,items:a.p_items,created_at:new Date().toISOString(),expires_at:new Date(Date.now()+a.p_days*864e5).toISOString(),everyone:!a.p_nick,claimed_at:null};
+  if(a.p_nick&&a.p_nick!==(S.nick||'')&&a.p_nick!=='테스트')return Promise.resolve({ok:false,err:'nick'});d.mails.unshift(m);d.sent.unshift({id:m.id,title:m.title,items:m.items,created_at:m.created_at,expires_at:m.expires_at,deleted:false,to_nick:a.p_nick||null,claims:0});return Promise.resolve({ok:true,id:m.id,everyone:!a.p_nick})}
+ if(n==='mail_sent'){for(const s of d.sent){const m=d.mails.find(x=>x.id===s.id);s.claims=m&&m.claimed_at?1:0}return Promise.resolve(JSON.parse(JSON.stringify(d.sent)))}
+ if(n==='mail_delete'){const s=d.sent.find(x=>x.id===a.p_id);if(s)s.deleted=true;d.mails=d.mails.filter(x=>x.id!==a.p_id||x.claimed_at);return Promise.resolve({ok:!!s})}
+ return Promise.resolve(null)}
+/* 아이템 */
+const mlOk=it=>it&&MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2];
+function mlIco(k){const c=MAILK[k];if(!c)return'';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
+const mlChip=it=>mlOk(it)?`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`:'';
+function mailGrant(items){const got=[];for(const it of items||[]){if(!mlOk(it))continue;const n=it.n;
+ if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
+ save();return got}
+/* 안 읽은 수 */
+const mlLive=m=>!m.claimed_at&&new Date(m.expires_at)>new Date();
+function mlCount(){ML.n=(ML.d||[]).filter(mlLive).length;document.querySelectorAll('.mailb .frbad').forEach(b=>{b.hidden=!ML.n;b.textContent=ML.n>99?'99+':ML.n})}
+async function mailPoll(){if(ML.busy||!S||(S.ep0&&!S.ep0.done)||!mailOn())return;ML.busy=true;try{ML.d=await mlRpc('get_mail')||[];mlCount()}catch(e){}finally{ML.busy=false}}
+setTimeout(mailPoll,9000);setInterval(()=>{if(!document.hidden)mailPoll()},300000);
+const mailBtn=()=>S.ep0&&!S.ep0.done?'':`<button class="rankb mailb gimg" data-act="mail" title="우편함" aria-label="우편함"><img src="assets/ui/btn_mail.png?v=1" alt=""><i class="frbad" ${ML.n?'':'hidden'}>${ML.n>99?'99+':ML.n}</i></button>`;
+/* 창 */
+const mlDate=s=>{const d=new Date(s);return`${d.getMonth()+1}/${d.getDate()}`};
+const mlLeft=s=>{const h=(new Date(s)-Date.now())/36e5;return h<=0?'기간 끝':h<24?`${Math.max(1,Math.floor(h))}시간 남음`:`${Math.floor(h/24)}일 남음`};
+function mlClose(){const o=$('#mlov');if(o)o.remove()}
+async function openMail(){mlClose();const o=document.createElement('div');o.id='mlov';o.innerHTML=`<div class="mlwin" role="dialog" aria-label="우편함"><div class="mlhead"><h2>우편함</h2><div class="mltabs"></div><button class="mlx" data-ml="close" aria-label="닫기">✕</button></div><div class="mlbody"><p class="mlmsg">불러오는 중…</p></div></div>`;document.body.appendChild(o);
+ o.addEventListener('click',mlClick);o.addEventListener('pointerdown',e=>{if(e.target===o)mlClose()});
+ if(!mailOn()){o.querySelector('.mlbody').innerHTML='<p class="mlmsg">로그인하면 우편을 받을 수 있어요.</p>';return}
+ try{const [d,a]=await Promise.all([mlRpc('get_mail'),ML.adm==null?mlRpc('mail_is_admin').catch(()=>false):ML.adm]);ML.d=d||[];ML.adm=!!a;mlCount()}catch(e){o.querySelector('.mlbody').innerHTML='<p class="mlmsg">우편을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';return}
+ ML.tab='in';mlDraw()}
+function mlDraw(){const o=$('#mlov');if(!o)return;o.querySelector('.mltabs').innerHTML=ML.adm?`<button data-ml="tab" data-t="in" class="${ML.tab==='in'?'on':''}">받은 우편</button><button data-ml="tab" data-t="send" class="${ML.tab==='send'?'on':''}">보내기</button><button data-ml="tab" data-t="sent" class="${ML.tab==='sent'?'on':''}">보낸 우편</button>`:'';
+ const B=o.querySelector('.mlbody');
+ if(ML.tab==='send'){B.innerHTML=mlForm();return}
+ if(ML.tab==='sent'){B.innerHTML='<p class="mlmsg">불러오는 중…</p>';mlRpc('mail_sent').then(L=>{if(ML.tab!=='sent')return;B.innerHTML=(L&&L.length)?`<div class="mllist">${L.map(s=>`<div class="mlrow${s.deleted?' off':''}"><div class="mlt"><b>${esc(s.title)}</b><small>${s.to_nick?esc(s.to_nick):'전체'} · ${mlDate(s.created_at)} 보냄 · 받은 사람 ${s.claims}명${s.deleted?' · 회수함':' · '+mlLeft(s.expires_at)}</small><div class="mlitems">${(s.items||[]).map(mlChip).join('')}</div></div>${s.deleted?'':`<button class="mlbtn sub" data-ml="del" data-id="${s.id}">회수</button>`}</div>`).join('')}</div>`:'<p class="mlmsg">보낸 우편이 없어요.</p>'}).catch(()=>{B.innerHTML='<p class="mlmsg">불러오지 못했어요.</p>'});return}
+ const L=ML.d||[],live=L.filter(mlLive);
+ B.innerHTML=L.length?`<div class="mllist">${L.map(m=>{const ok=mlLive(m);return`<div class="mlrow${ok?'':' off'}"><div class="mlt"><b>${esc(m.title)}</b><small>${m.everyone?'전체 우편':'개인 우편'} · ${mlDate(m.created_at)} · ${m.claimed_at?'받음':mlLeft(m.expires_at)}</small>${m.body?`<p>${esc(m.body)}</p>`:''}<div class="mlitems">${(m.items||[]).map(mlChip).join('')}</div></div>${ok?`<button class="mlbtn" data-ml="get" data-id="${m.id}">받기</button>`:'<span class="mldone">받음</span>'}</div>`}).join('')}</div>${live.length>1?`<div class="mlfoot"><button class="mlbtn" data-ml="all">모두 받기 (${live.length})</button></div>`:''}`:'<p class="mlmsg">받은 우편이 없어요.</p>'}
+function mlForm(){const opt=Object.entries(MAILK).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');const row=`<div class="mlirow"><select>${opt}</select><input type="number" min="1" step="1" inputmode="numeric" placeholder="개수"><button data-ml="rmrow" class="mlbtn sub" aria-label="줄 빼기">−</button></div>`;
+ return`<div class="mlform"><label>받는 사람<input id="mlTo" maxlength="20" placeholder="닉네임 (비우면 전체 유저)"></label><label>제목<input id="mlTitle" maxlength="40" placeholder="예: 점검 보상"></label><label>내용<textarea id="mlBody" maxlength="500" rows="3" placeholder="선택"></textarea></label>
+ <div class="mlilab">아이템 (최대 8줄)</div><div id="mlItems">${row}</div><button class="mlbtn sub" data-ml="addrow">+ 아이템 줄</button>
+ <label>받을 수 있는 기간<select id="mlDays"><option value="3">3일</option><option value="7" selected>7일</option><option value="14">14일</option><option value="30">30일</option></select></label>
+ <p class="mlerr" id="mlErr"></p><div class="mlfoot"><button class="mlbtn" data-ml="send">보내기</button></div></div>`}
+const MLERR={title:'제목을 1~40자로 적어 주세요.',body:'내용은 500자까지예요.',days:'기간이 올바르지 않아요.',items:'아이템은 8줄까지예요.',item:'아이템 개수가 올바르지 않아요.',nick:'그 닉네임의 유저를 찾지 못했어요.',none:'없는 우편이에요.',expired:'받을 수 있는 기간이 끝났어요.',claimed:'이미 받은 우편이에요.'};
+async function mlClaim(ids){const got=[];let err=null;for(const id of ids){try{const r=await mlRpc('claim_mail',{p_id:id});if(r&&r.ok){got.push(...mailGrant(r.items));const m=(ML.d||[]).find(x=>x.id===id);if(m)m.claimed_at=new Date().toISOString()}else err=r&&r.err}catch(e){err='net'}}
+ mlCount();mlDraw();try{if(SCREEN==='village')render()}catch(e){}
+ const sum={};for(const it of got)sum[it.k]=(sum[it.k]||0)+it.n;const txt=Object.entries(sum).map(([k,n])=>`${MAILK[k][0]} ${numF(n)}`).join(' · ');
+ toast(got.length?`받았어요: ${txt}`:err==='net'?'연결이 끊겼어요. 잠시 뒤 다시 받아 주세요.':(MLERR[err]||'받지 못했어요.'))}
+async function mlSend(){const e=$('#mlErr'),items=[...document.querySelectorAll('#mlItems .mlirow')].map(r=>({k:r.querySelector('select').value,n:+r.querySelector('input').value})).filter(x=>x.n);
+ const bad=items.find(x=>!mlOk(x));if(bad){e.textContent=`${MAILK[bad.k][0]}은(는) 1~${numF(MAILK[bad.k][2])}개, 정수로 적어 주세요.`;return}
+ const to=$('#mlTo').value.trim(),title=$('#mlTitle').value.trim(),body=$('#mlBody').value,days=+$('#mlDays').value;if(!title){e.textContent=MLERR.title;return}
+ const who=to?`「${to}」에게`:'전체 유저에게';if(!confirm(`${who} 우편을 보낼까요?\n\n제목: ${title}\n아이템: ${items.length?items.map(x=>MAILK[x.k][0]+' '+x.n).join(', '):'없음'}\n기간: ${days}일`))return;
+ e.textContent='';try{const r=await mlRpc('mail_send',{p_nick:to||null,p_title:title,p_body:body,p_items:items,p_days:days});if(r&&r.ok){toast(r.everyone?'전체 유저에게 보냈어요.':`${to}에게 보냈어요.`);ML.tab='sent';mailPoll();mlDraw()}else e.textContent=MLERR[r&&r.err]||'보내지 못했어요.'}catch(x){e.textContent='보내지 못했어요. 운영자 계정인지, 연결이 되어 있는지 확인해 주세요.'}}
+function mlClick(ev){const b=ev.target.closest('[data-ml]');if(!b)return;const a=b.dataset.ml;
+ if(a==='close')return mlClose();if(a==='tab'){ML.tab=b.dataset.t;return mlDraw()}
+ if(a==='get'){b.disabled=true;return mlClaim([+b.dataset.id])}
+ if(a==='all'){b.disabled=true;return mlClaim((ML.d||[]).filter(mlLive).map(m=>m.id))}
+ if(a==='addrow'){const w=$('#mlItems');if(w.children.length>=8)return;w.insertAdjacentHTML('beforeend',mlForm().match(/<div class="mlirow">[\s\S]*?<\/button><\/div>/)[0]);return}
+ if(a==='rmrow'){const r=b.closest('.mlirow');if($('#mlItems').children.length>1)r.remove();else{r.querySelector('input').value=''}return}
+ if(a==='send'){b.disabled=true;return mlSend().finally(()=>b.disabled=false)}
+ if(a==='del'){if(!confirm('이 우편을 회수할까요? 아직 안 받은 사람은 더 이상 받을 수 없어요. 이미 받은 아이템은 그대로예요.'))return;b.disabled=true;mlRpc('mail_delete',{p_id:+b.dataset.id}).then(()=>{mailPoll();mlDraw()}).catch(()=>{toast('회수하지 못했어요.');b.disabled=false})}}
+ACT.mail=()=>openMail();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mlov')){e.stopPropagation();mlClose()}},true);
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
