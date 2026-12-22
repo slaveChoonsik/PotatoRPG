@@ -11,13 +11,13 @@ const mushwOpen=()=>!!(S.ep6&&(S.ep6.unlock||S.ep6.done));
 function startMushw(){if(!mushwOpen())return toast('🔒 아직 가는 길을 모르는 던전이에요');if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'mushw',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('보랏빛 마력이 감도는 뒤틀린 버섯숲에 들어섰어요…')}
 /* 완주 보상 (다른 테마 던전과 같은 방식). 마을 이어하기용 mushwRw는 같은 보상을 바로 지급 */
-function mushwLines(first){const L=[];let g;if(first){g=2000;L.push('첫 완주 보상: 골드 +2000');S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;L.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);L.push(`전리품: ${it.name}`)}}else{g=400;L.push('완주 보상: 골드 +400')}return[g,L]}
+function mushwLines(first){/* EP.06 보상은 도야 보고 때 5,000골드뿐 → 첫 완주 특별 보상 없음, 매번 같은 완주 보상 */const L=['완주 보상: 골드 +400'];return[400,L]}
 function mushwClear(u,quiet){const first=!S.mushwClear;S.mushwClear=(S.mushwClear||0)+1;const [g,L]=mushwLines(first);D.runGold+=g;
  const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('뒤틀린 버섯숲 완주!','숲을 뒤덮던 보랏빛 마력이 잠시 옅어졌어요.',L)},quiet?300:1300)}
 function mushwRw(){const first=!S.mushwClear;S.mushwClear=(S.mushwClear||0)+1;const [g,L]=mushwLines(first);S.gold+=g;window.LASTRUN={gold:g,pets:[],floor:16};save();return['뒤틀린 버섯숲 완주!','숲을 뒤덮던 보랏빛 마력이 잠시 옅어졌어요.',L]}
 /* 던전 선택 목록 (지하철) */
 {const _dl=dselList;dselList=()=>{const L=_dl(),lk=!mushwOpen(),E=S.ep6,o=lk?{n:'🔒 ???',img:'assets/mushw/f2.webp?v=1',d:'아직 알려지지 않은 던전이에요. 길드에서 이야기를 들을 수 있을지도 몰라요.',b:'잠김',a:'mushwlock'}
- :{n:'뒤틀린 버섯숲 · 16층',img:'assets/mushw/f2.webp?v=1',d:`보라색 마력에 잠식된 버섯숲. 16층에 「신의 사도 머쉬」${S.mushwClear?` · 완주 ${S.mushwClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'mushw',hl:!!(E&&!E.done&&!E.kill)};
+ :{n:'뒤틀린 버섯숲 · 16층',img:'assets/mushw/f2.webp?v=1',d:`보라색 마력에 잠식된 버섯숲. 16층에 「신의 사도 머쉬」${S.mushwClear?` · 완주 ${S.mushwClear}회`:''}`,b:'입장',a:'mushw',hl:!!(E&&!E.done&&!E.kill)};
  const i=L.findIndex(x=>x.a==='ice'||x.a==='icelock');L.splice(i<0?L.length:i+1,0,o);return L}}
 ACT.mushwlock=()=>toast('🔒 아직 가는 길을 모르는 던전이에요');
 ACT.mushw=()=>startMushw();
