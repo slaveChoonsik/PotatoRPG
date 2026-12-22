@@ -7,15 +7,15 @@
          15 마을 복귀(보고하러 가기) · 16 보고 끝 · COMPLETE
    - 겨울궁전 = 기존 「얼음 궁전」 던전(6층, 6층 왕좌의 보스가 겨울마녀). EP.05로 영구 해금, 예전에 완주한 세이브는 S.iceLegacy=1로 계속 열림
    - 겨울마녀는 스토리 런(D.ep5)에서만 전투 전·후 대화. 체력이 0이 되면 쓰러지는 연출 없이 장면 → 끝나면 원래 얼음 궁전 완주 보상(iceClear)
-   - EP.06: 완료한 날(doneDay)로부터 3게임일 뒤 도야에게 말 걸기 (스토리는 아직 없음 → 준비중 안내)
+   - EP.06: 완료한 날(doneDay)로부터 3게임일 + 파티장 LV.50 → 도야에게 말 걸기 (26q-ep6.js)
    - 그림: assets/ep5/ (tools/witchcut.py로 겨울마녀 도트·얼굴을 땀, CG는 사용자 그림) */
 const E5='assets/ep5/',ep5=()=>S.ep5;
 const WM=(t,i=0)=>({n:'겨울마녀',f:E5+'wf'+i+'.png?v=1',t});   // 얼굴: 0 기본 · 1 눈웃음 · 2 놀람 · 3 생각 · 4 무표정
 if(typeof DTH!=='undefined'&&DTH.ice)DTH.ice.n='겨울궁전';if(typeof EN!=='undefined'&&EN.iboss)EN.iboss.n='겨울마녀';if(typeof BINFO!=='undefined'&&BINFO.ice)BINFO.ice.t='겨울궁전의 마녀';
 function ep5Obj(t,arw){const E=ep5();if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 const ep6Left=()=>{const d=ep5Day();return d==null?null:Math.max(0,3-(S.day-d))};
-const ep6Ready=()=>!!(S.ep5&&S.ep5.done&&ep6Left()===0);
-function ep5Idle(){const E=ep5();if(!E)return'';if(!E.done)return E.obj||'';const n=ep6Left();return n>0?`다음 면담까지 ${n}일 남음 · 길드마스터 도야`:'길드 3층 마스터실에서 도야에게 말 걸기'}
+const E6LV=50,ep6Ready=()=>!!(S.ep5&&S.ep5.done&&!S.ep6&&ep6Left()===0&&ep5Lead()&&ep5Lead().lv>=E6LV);
+function ep5Idle(){const E=ep5();if(!E)return'';if(!E.done)return E.obj||'';if(S.ep6)return typeof ep6Idle==='function'?ep6Idle():'';const n=ep6Left();return n>0?`다음 면담까지 ${n}일 남음 · 길드마스터 도야`:ep5Lead()&&ep5Lead().lv>=E6LV?'길드 3층 마스터실에서 도야에게 말 걸기':`파티장 LV.${E6LV} 이상으로 키운 뒤 마스터실 도야 찾아가기`}
 
 /* ---------- 겨울궁전 잠금 · 이름 ---------- */
 function iceLocked(){const E=ep5();return !S.iceLegacy&&!(E&&(E.unlock||E.done))}
@@ -199,13 +199,11 @@ async function ep5Report(){const E=ep5();await e5Set();
  await ep5Fin()}
 async function ep5Fin(){const E=ep5();await cutFade(1,1400);E.done=1;E.st='COMPLETE';E.doneDay=S.day;E.obj=null;E.arw=null;CUT.arrow=null;await sqCommit(sv=>sv.ep5&&sv.ep5.done);sqBgm(undefined);
  await cutBanner('마녀의 호기심',true,'05');e5End();try{epHudUpd();render()}catch(e){}await cutFade(0,700);const f=$('#cutfade');if(f)f.remove()}
-/* ---------- EP.06 (스토리는 아직 없음) ---------- */
-async function ep6Start(){await epW('님앙!! 마스터님 수색 끝난듯!!','근데 EP.06은 아직 준비중임.. 조금만 기다리셈!')}
+/* EP.06 은 26q-ep6.js (ep6Start · 대기 대사 ep6Wait) */
 
 /* ---------- 마스터실 도야에게 말 걸기 (25-ep4.js 에서 부름) ---------- */
 function ep5Door(){const E=S.ep5;
  if(E&&!E.done){if(['01','02','03','04','05'].includes(E.st))return ep5Talk;if(E.st==='15'||E.st==='16')return ep5Report;return null}
- if(ep6Ready())return ep6Start;
  if(ep5Ready())return ep5Start;
  if(S.ep4&&S.ep4.done&&!E&&ep5Lead()&&ep5Lead().lv>=E5LV&&!ep5Sq10())return ep5Hint;
  return null}

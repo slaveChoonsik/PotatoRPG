@@ -2,7 +2,7 @@
 #  친구 그림만 지운 빈 틀 + 같은 색의 금색 아이콘.  새 단추는 ICON 에 함수만 추가.   python3 tools/topbtn.py
 import numpy as np,cv2,math
 K=16;CX,CY=75.4,77.8   # 테두리 원의 중심 (재서 구한 값)
-SCALE={'trophy':.93,'gear':.9}
+SCALE={'trophy':.93,'gear':.9,'mail':.9}
 SRC=cv2.imread('assets/ui/friend/btn.png',-1);H,W=SRC.shape[:2]
 def blank():
     a=SRC.astype(np.float32);b,g,r=a[...,0],a[...,1],a[...,2];yy,xx=np.mgrid[:H,:W].astype(np.float32);c=(W/2,H/2-.5)
@@ -35,6 +35,9 @@ def gear():
     for i in range(8):
         t=i*math.pi/4;u=np.array([math.cos(t),math.sin(t)]);v=np.array([-u[1],u[0]]);o=np.array(c);poly(m,[o+u*18+v*8,o+u*32.5+v*5.8,o+u*32.5-v*5.8,o+u*18-v*8])
     circ(m,*c,10.2,0);return m,[],(64.5,56.5,3.4,6.5)
+def mail():
+    m=cv();cv2.rectangle(m,(round(48*K),round(50*K)),(round(104*K),round(88*K)),255,-1)
+    return m,[((49.5,51.5),(76,72)),((76,72),(102.5,51.5)),((49.5,86.5),(68,66)),((102.5,86.5),(84,66))],(58,57,3.2,5)
 def icon(fn):
     m,lines,(hx,hy,ha,hb)=fn();yy,xx=np.where(m>0);s=SCALE[fn.__name__]   # 크기를 맞춘 뒤 테두리 원의 중심(CX,CY)에 정확히 놓는다
     ox,oy=(xx.min()+xx.max())/2/K,(yy.min()+yy.max())/2/K;mv=lambda x,y:((x-ox)*s+CX,(y-oy)*s+CY)
@@ -51,9 +54,11 @@ def icon(fn):
     rgb=np.where(sm[...,None]>0,fill,np.array((24,44,104),np.float32));al=(out>0).astype(np.float32)
     d=lambda z:cv2.resize(z,(W,H),interpolation=cv2.INTER_AREA);A=d(al);C=d(rgb*al[...,None])/np.maximum(A,1e-4)[...,None]
     A=np.clip((A-.5)*2.2+.5,0,1);return C,A           # 도트처럼 또렷한 가장자리
-ICON={'btn_rank':trophy,'btn_set':gear}
+ICON={'btn_rank':trophy,'btn_set':gear,'btn_mail':mail}
 if __name__=='__main__':
     B=blank()
+    import sys
     for n,fn in ICON.items():
+        if len(sys.argv)>1 and n not in sys.argv[1:]:continue
         C,A=icon(fn);o=B.copy();o[...,:3]=o[...,:3]*(1-A[...,None])+C*A[...,None];cv2.imwrite(f'assets/ui/{n}.png',np.clip(o+.5,0,255).astype(np.uint8))
     cv2.imwrite('/tmp/blank.png',np.clip(B,0,255).astype(np.uint8))

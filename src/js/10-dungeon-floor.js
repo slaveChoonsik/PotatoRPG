@@ -188,6 +188,7 @@ function drawForest(x,T,cx,cy,bob){
  if(D.mush)L.push([D.mush.y+.3,()=>mushDraw(x,D.mush,T)]);
  if(D.foxh)L.push([D.foxh.y+.3,()=>foxhDraw(x,D.foxh,T)]);
  if(D.wtch)L.push([D.wtch.y+1.3,()=>wtchDraw(x,D.wtch,T)]);
+ if(D.mbx)L.push([D.mbx.y+1.3,()=>mbDraw(x,D.mbx,T)]);
  L.push([-1,()=>dOverlay(x,T,performance.now())]);L.push([9999,()=>dBadges(x,T)]);
  for(const u of (D.units||[]))if(u.on&&(u.side==='a'||near(u.x,u.y))){const vy=vpos(u)[1];L.push([vy+.3,()=>{drawUnit(x,u,T);x.imageSmoothingEnabled=true}])}
  L.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());

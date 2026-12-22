@@ -86,6 +86,7 @@
 - 전투력 랭킹은 `23b-ranking.js`(화면·전송) + `supabase/004_ranking.sql`(서버) + `supabase/006_ranking_server.sql`(서버가 세이브로 전투력 계산, `submit_power_srv`). **`stats()`·직업·클래스·등급·장비 공식·`MAX_LV`를 바꾸면 `node tools/rankgen.js --sql`로 006 상수를 다시 만들고 SQL Editor에서 006을 다시 실행**한다(배율 식을 바꾸면 006의 `rank_merc_power`도 같이 고치고 `tools/ranktest.js`로 확인). 가장 강한 용병 4명의 합이고 요리·펫 버프, 피로·부상은 뺀다(`rkPow`). 만렙·장비 한계를 올리면 SQL의 `rank_merc_cap()`(용병 1명 상한 20000)도 올린다. 테스트서버는 예시 순위(`rkDemo`)만 나온다. 화면은 가로면 그림 화면 `#rkov`(`assets/ui/rank.jpg` 1672×941, `rkShow`), 세로면 기존 창(`rkFrame`). 순위 줄·메달·얼굴 액자는 `assets/ui/rank/*.webp`(`tools/rankcut.py`로 시트에서 땀).
 - 친구·용병 대여는 `23c-friends.js` + `supabase/005_friends.sql`. 친구는 닉네임으로만 찾고, 대여는 한국 시간 자정 기준 하루 1번(친구 전체 통틀어)·던전 1회 동행. 빌린 용병은 `S.guest`(얼린 능력치 `gst`)이며 **`S.roster`/`S.party`에 넣지 않는다**(장비 복사·랭킹 부풀리기 방지). 던전 안의 용병인지 볼 때는 `S.roster.includes` 대신 `inRun(m)`을 쓴다. 합류 `guestJoin`, 반납 `guestLeave`(afterRun). 테스트서버는 예시 친구(`frDemo`)만 나온다.
 - 친구 창 그림은 `assets/ui/friend/`(`tools/friendui.py`로 시트에서 만듦), 자리는 `05-friends.css`에 그림 픽셀 단위 `--u`로 적는다. 세로 화면(가로≤세로)은 `win_p`·`card_p`·`tab_p`를 따로 쓴다. 긴 글자는 `frFit`이 줄인다.
+- **우편함**은 `26k-mail.js` + `08-mail.css` + `supabase/008_mail.sql`(아직 실서버 미적용 → 사용자가 SQL Editor에서 실행하고, 맨 끝 주석 줄로 자기 계정을 `mail_admins`에 등록해야 보내기 탭이 보임). 받기는 서버 `claim_mail`이 기록을 남긴 뒤에만 지급(`mailGrant`). 보낼 수 있는 아이템은 게임 `MAILK`와 서버 `mail_item_ok()`를 같이 고친다. 단추 그림 `btn_mail.png`(`tools/topbtn.py btn_mail`). 테스트서버는 예시 우편(`mlDemo`)과 운영자 탭.
 - SQL 003·004·005(닉네임·랭킹·친구)는 실서버에 적용 완료(2026-12-17 확인). 006(서버 계산 랭킹)은 2026-12-18 적용(사용자 확인). 옛 `submit_power`는 본서버 배포 확인 뒤 006 맨 끝 revoke 줄로 막을 예정.
 - 펫 추가: `assets/pet/키.png`(64px 칸 10개: 대기 4 + 오른쪽 걷기 6, 바닥 그림자 제외) + `키_ic.png`(256) → `PETS`·`PETG`·`PETB`에 등록하면 보스 드랍에 자동 포함.
 - 머쉬 그림은 `tools/mushcut.py`로 시트에서 딴다(`mush.png` 50칸, `face0~3`). 전투·표정 시트의 공격·피격·이펙트는 아직 안 씀.
@@ -117,6 +118,7 @@
   - 고해상도 화면용 4배 조각 `assets/town/plaza3/tRC.webp`(4×4, 가장자리 4px 겹침)을 `t3Tiles()`가 화면에 보이는 것만 불러 바탕 위에 그린다. 그림을 바꾸면 바탕 webp와 조각을 같이 다시 만들고 `tiles.v`를 올린다.
   - 푸드트럭은 장식(누를 수 없음). 나중에 따로 만들면 `T2P.plaza.h`에 항목 추가.
 - **머쉬 던전(가제, 작업 중)** `26g-mushw.js`, 테마 키 `mushw`, 그림 `assets/mushw/f1~16.webp`. 층 번호 1 = 버섯 마을(몹 없음), 2~15 = 1~14층(15 = 집 앞, 집 문이 다음 층), 16 = 방(마지막). 화면 층 이름은 `DTH.mushw.fl`. 걷는 칸은 사용자 초록 이동 구역 그림에서 땀(13·14번은 그림이 없어 길 색으로 만듦). 입구 없음·테스트 서버(`window.__TEST`)에서만 `startMushw`. 몹·보스는 임시(책속세계 몹, 홍련 여우무녀), 완주 보상·횟수 없음 → 사용자 설명이 오면 채운다.
+- **건대부고(8층 테마 던전, 2026-12-22)** `26s-school.js`, 테마 키 `school`, 그림 `assets/school/`(맵 f1~8.webp, 몹 12종 `sc_*`, 보스 `sc_teach` 「빨간펜 선생님」(임시 이름), 스킬 이펙트 fx_*). 자르기 도구 `tools/school/`(원본 시트는 저장소에 없음: /mnt/project-files/건대부고-맵/). 지하철 던전 선택에 바로 열림(해금 조건 기획서 대기). 보스 패턴 `BPAT.sc_teach`: 1교시 OX 채점·시험지 날리기·ㄱㄴㄷㅁㅅ 글자탄, 50% 아래 2교시 바닥 마법진·책상 소환. 이야기·보상·능력치는 임시(얼음 궁전 수준).
 - 마을 건물에 문 말고 눌리는 자리를 더하려면 `T2P` 항목에 `alt:[[x,y],…]`.
 - 퀘스트 창은 `26c-questlog.js`(춘식이워치 → 퀘스트, 예전 「지금 할 일」 자리). **새 메인·서브퀘를 만들면 `QLOG`(내용)와 `QLH`(??? 힌트, 실제 시작 조건과 같게)에 한 줄씩 추가**해야 창에 나온다. 시작 전 상태 이름을 새로 만들면 `QLPRE`에도 추가. 시작 전 퀘스트는 「???」로만 보이고 제목·내용을 노출하지 않는다.
 - 마을 오른쪽 위 단추(친구·랭킹·설정)는 모두 친구 단추 틀로 통일했다. 새 단추가 필요하면 `tools/topbtn.py`의 `ICON`에 아이콘만 추가한다(틀을 새로 그리거나 다른 그림체를 섞지 않는다).
