@@ -9452,7 +9452,7 @@ const sq17=()=>sqQ('SQ_017'),sq17St=st=>sqSet('SQ_017',{st});
 const brM=()=>S.roster.find(m=>m.uq==='ber'),uqIn=k=>S.party.some(id=>{const m=byId(id);return m&&m.uq===k});
 const sq17Own=()=>!!(tisM()&&brM()),sq17Pt=()=>uqIn('tissue')&&uqIn('ber');
 const TS17=t=>({n:UNIQ.tissue.name,f:UNIQ.tissue.face,t}),BR17=t=>({n:UNIQ.ber.name,f:UNIQ.ber.face,t});
-EPA.sw17={im:SQ17A+'sword_fall.png?v=1',cw:215,ch:852,ref:930,foot:70,F:{idle:[0]}};
+EPA.sw17={im:SQ17A+'sword_fall.png?v=1',cw:215,ch:852,ref:720,foot:70,F:{idle:[0]}};
 function sq17Obj(){const Q=sq17();if(!Q||Q.done)return;let m=null;
  if(Q.st==='VISIT_MASTER')m=sq17Pt()?['휴대용티슈와 베르를 동시에 파티에 편성한 상태로 길드마스터 도야에게 대화하기 (길드 3층 마스터실)',SQARW.master]:['휴대용티슈와 베르를 동시에 파티에 편성하기 (0/1) · 길드마스터 도야에게 대화하기',null];
  sqObjOf('SQ_017',m&&m[0],m&&m[1])}
@@ -9470,7 +9470,7 @@ function sq17FxOn(cx,cy){const R=Math.random,n=performance.now();Object.assign(S
 const sq17Ember=()=>{if(SQ17FX.es)return SQ17FX.es;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,240,180,1)');g.addColorStop(.4,'rgba(255,140,40,.7)');g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return SQ17FX.es=c};
 function sq17FxOff(){SQ17FX.on=0;const cv=$('#sq17cv');if(cv)cv.remove()}
 function sq17FxDraw(){if(!SQ17FX.on)return;const cv=$('#sq17cv');if(!cv)return;requestAnimationFrame(sq17FxDraw);
- const F=SQ17FX,now=performance.now(),sp=EP0.sp||1,e=(now-F.at)*sp,dpr=1,W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const F=SQ17FX,now=performance.now(),sp=EP0.sp||1,e=(now-F.at)*sp,dpr=.75,W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const x=cv.getContext('2d'),M=Math.hypot(W,H)/2,cx=F.cx*W,cy=F.cy*H,ease=k=>1-Math.pow(1-Math.max(0,Math.min(1,k)),3);
  /* 세기: 0~1로 커졌다가, 수축(col) 때 한 점으로 빨려 들어감 */
  const grow=ease(e/2600),ce=F.col?Math.min(1,(now-F.colAt)*sp/650):0,shrink=F.col?1-ease(ce):1,I=Math.min(1,e/900)*(F.col?Math.max(0,1-ce*.6):1);
@@ -9492,7 +9492,7 @@ function sq17FxDraw(){if(!SQ17FX.on)return;const cv=$('#sq17cv');if(!cv)return;r
   for(const g of arr){const a=(g.a+e/(6000+j*2500)*dir)*Math.PI*2;x.save();x.globalAlpha=I*(.6+.4*Math.sin(now/150+g.a*30));x.rotate(a);x.translate(rr,0);x.rotate(Math.PI/2);pyreGlyph(x,g.k,g.s*rr/70);x.restore()}});x.restore();
  /* 하늘로 솟는 빛기둥 + 방사형 빛줄기 */
  x.globalCompositeOperation='lighter';{const k=Math.min(1,e/1600)*I,pw=R*.32*(1+.08*Math.sin(now/70));const pg=x.createLinearGradient(0,0,0,cy);pg.addColorStop(0,`rgba(255,90,20,${.15*k})`);pg.addColorStop(.7,`rgba(255,170,60,${.5*k})`);pg.addColorStop(1,`rgba(255,250,220,${.9*k})`);x.fillStyle=pg;x.beginPath();x.ellipse(cx,cy/2,pw/2,cy/2+20,0,0,7);x.fill();
-  x.save();x.translate(cx,cy);x.rotate(e/2400);for(let i=0;i<18;i++){x.rotate(Math.PI*2/18);const g=x.createLinearGradient(0,0,M*1.4,0);g.addColorStop(0,`rgba(255,220,140,${.32*k})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(M*1.4,-M*.05);x.lineTo(M*1.4,M*.05);x.fill()}x.restore();
+  x.save();x.translate(cx,cy);x.rotate(e/2400);{const g=x.createLinearGradient(0,0,M*1.4,0);g.addColorStop(0,`rgba(255,220,140,${.32*k})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();for(let i=0;i<18;i++){const a=i/18*Math.PI*2,c=Math.cos(a),s=Math.sin(a),w=.05;x.moveTo(0,0);x.lineTo(M*1.4*(c+s*w),M*1.4*(s-c*w));x.lineTo(M*1.4*(c-s*w),M*1.4*(s+c*w));x.closePath()}x.fill()}x.restore();
   const cg=x.createRadialGradient(cx,cy,0,cx,cy,R*.4+30*dpr);cg.addColorStop(0,`rgba(255,255,240,${k})`);cg.addColorStop(.35,`rgba(255,190,80,${.8*k})`);cg.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=cg;x.beginPath();x.arc(cx,cy,R*.4+30*dpr,0,7);x.fill()}
  /* 불티: 가장자리에서 가운데로 */
  const es=sq17Ember();for(const f of F.em){const t=((now/1000)*.35*f.s*sp+f.p)%1,d=(1-t)*M*1.1*shrink,a=f.a+t*1.2;const px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d*.75,r=f.w*dpr*(1+t*1.5)*3;x.globalAlpha=I*t;x.drawImage(es,px-r,py-r,r*2,r*2)}x.globalAlpha=1;
