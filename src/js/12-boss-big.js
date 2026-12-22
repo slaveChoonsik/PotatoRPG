@@ -244,7 +244,7 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  if(u.type==='hboss2'&&!u.rgShown&&u.hp>0&&u.hp/u.maxhp<.35){u.rgShown=1;hRage(u)}
  if(u.hitAt&&now-u.hitAt<200&&Math.floor(now/50)%2)x.globalAlpha=.6;
  {let im2=im,S2=q.S||120,fr2=fr,fl=u.face===1;if(u.type==='octo'){const hb=GIMG('assets/mart/octo_hb.png?v=1'),W_=D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt',e2=u.hbAt?now-u.hbAt:9e9;if(hb.complete&&hb.naturalWidth&&(W_||e2<1300)){im2=hb;S2=200;fl=u.face===3;fr2=e2<1300?[5,6,7,7,8,9,10,11,12][Math.min(8,Math.floor(e2/145))]:4;if(e2>=1300){sx=1;sy=1}}}
- if(im2.complete&&im2.naturalWidth){const w=T*2.7*(D&&D.mart?1.15:1)*S2/(q.S||120),h=w;x.save();x.imageSmoothingEnabled=true;x.translate(cx,by+yOff);if(fl)x.scale(-1,1);x.scale(sx,sy);x.drawImage(im2,fr2*S2,0,S2,S2,-w/2,-h+4,w,h);x.restore()}}
+ if(im2.complete&&im2.naturalWidth){const w=T*2.7*(D&&D.mart?1.15:1)*bossScale(u)*S2/(q.S||120),h=w;x.save();x.imageSmoothingEnabled=true;x.translate(cx,by+yOff);if(fl)x.scale(-1,1);x.scale(sx,sy);x.drawImage(im2,fr2*S2,0,S2,S2,-w/2,-h+4,w,h);x.restore()}}
  x.globalAlpha=1;
  if(u.st.shield){x.save();x.globalAlpha=.3;x.strokeStyle='#9ad0ff';x.lineWidth=2;x.beginPath();x.ellipse(cx,by-T*.9,T*1.2,T*1.1,0,0,7);x.stroke();x.restore()}
  const sts=Object.keys(u.st).filter(k=>STN[k]);if(sts.length)stIcons(x,sts,cx,vy*T-T*.5)}

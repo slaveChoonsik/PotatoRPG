@@ -1,0 +1,3 @@
+/* 보스 패턴 4: 던전 선택 화면 탱커 경고 */
+.dswarn{display:block;margin-top:2px;font-style:normal;font-weight:800;color:#ffe14a;text-shadow:0 1px 2px #000,0 0 2px #000;font-size:.92em;line-height:1.25}
+.dswarn.soft{color:#ffeaa0;font-weight:700}
