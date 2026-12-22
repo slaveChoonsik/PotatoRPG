@@ -148,7 +148,7 @@ function aAI(u){
 /** 쓰러진 유닛 정리: 적 → 보상, 아군 → 25% 확률로 영영 떠남 */
 function reap(){
  for(const u of D.units){if(!u.on||u.hp>0)continue;(D.dead=D.dead||[]).push({u:{...u,ax:null,on:true,hp:u.maxhp,lt:0,hitAt:0},at:performance.now(),dir:Math.random()<.5?-1:1});SFX.play('die');u.on=false;if(u.side==='a'&&D.bst)D.bst.falls++;
-  if(u.side==='e'){const d=EN[u.type],em=(u.elite?2:1)*(u.golden?5:1)*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.5:1),m=fmul(D.floor)*em,xp=Math.round(d.xp*m*(u.boss?1.5:2)*(DM().xp||1)),gm=onMap('a').reduce((a,x)=>a+(x.m.ps==='greedy'?.04:0)+eqOpt(x.m,'gold'),1),gold=Math.round(R(d.gd[0],d.gd[1])*m*(u.boss?1:1.7)*gm*(DM().gold||1));D.runGold+=gold;S.rec.kills++;if(D&&D.th)foxUqDrop(u);if(u.boss){S.rec.bossKills++;addFame(25)}
+  if(u.side==='e'){const d=EN[u.type],em=(u.elite?2:1)*(u.golden?5:1)*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.5:1),m=fmul(D.floor)*em,xp=Math.round(d.xp*m*(u.boss?1.5:2)*(DM().xp||1)*dlvXp()),gm=onMap('a').reduce((a,x)=>a+(x.m.ps==='greedy'?.04:0)+eqOpt(x.m,'gold'),1),gold=Math.round(R(d.gd[0],d.gd[1])*m*(u.boss?1:1.7)*gm*(DM().gold||1));D.runGold+=gold;S.rec.kills++;if(D&&D.th)foxUqDrop(u);if(u.boss){S.rec.bossKills++;addFame(25)}
    let txt=`${u.name} 처치! 골드 +${gold}`;const ml=matLv(D.floor);
    if(u.boss){for(const k of ['metal','hide','ess']){const kk=mkey(k,Math.min(10,ml+1));D.runMats[kk]=(D.runMats[kk]||0)+2}D.runOre+=3;D.bossDead=true;S.ckpt=Math.max(S.ckpt,D.floor+1);D.runMark++;txt+=' · 수호자의 증표 +1';bossWin(u);petDrop(u.name);if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),1);itMinR(it,1);S.items.push(it);txt+=` · 수호자의 보물: ${it.name}`;{const [bx,by]=C32(u);dropFx(bx,by+14,Math.max(3,itGrade(it)))}}toast('수호자를 쓰러뜨렸어요! 계단이 열렸어요')}
    else if(Math.random()<.55){const kk=mkey(enMat(u.type),ml);D.runMats[kk]=(D.runMats[kk]||0)+1;txt+=` · ${matName(kk)}`}
@@ -221,7 +221,14 @@ function move(dx,dy){
 function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D.lead,D.lead.face);dlog('앞에 적이 없어요 (턴 소비 없음)','bad');hud();draw();return}pAct(()=>basicHit(D.lead,t))}
 function pWait(){const L=D&&D.lead;const t=L&&rngTarget(L);if(t)return pAct(()=>{basicHit(L,t)});pAct(()=>{dlog(`${D.lead.name}은(는) 제자리에서 기다렸어요.`)})}
 function pSkill(i){const L=D&&D.lead;if(!L)return;const k=L.skills[i];if(!k)return;const p=plan(L,k);if(p.err){dlog(p.err+' (턴 소비 없음)','bad');hud();return}pAct(()=>doSkill(L,k,p))}
-function pSwitch(){if(!D||D.busy)return;if(D.tq)return dlog('전투 라운드 중에는 차례대로 움직여요. 라운드가 끝나면 대장을 바꿀 수 있어요.','bad'),hud();const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();D.lead=P[(P.indexOf(D.lead)+1)%P.length];syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
+function pSwitch(){if(!D||D.busy||D.dlgLock)return;const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();const L=D.lead;
+ // 전투 라운드 중: 아직 안 움직인 다음 동료와 차례를 바꿈 (지금 리더는 줄 맨 뒤로, 상태이상은 다시 세지 않음)
+ if(D.tq){const Q=D.tq.filter(u=>u&&u.on&&u.hp>0&&u!==L);if(!Q.length)return dlog('이번 라운드에 남은 동료가 없어요.','bad'),hud();const n=Q[0];D.tq=D.tq.filter(u=>u!==n);if(L&&L.on&&L.hp>0){if(L._pre){L._pre=false;L._held=true}D.tq.push(L)}D.lead=n;if(n._held){n._held=false;n._pre=true}syncLead(false);D.chief=n;dlog(`${n.name}이(가) 먼저 움직여요.`);hud();draw();return}
+ const n=P[(P.indexOf(L)+1)%P.length];
+ // 새 리더가 맨 앞(지금 리더 자리)으로 나옴 · 전투 중엔 바로 옆 동료일 때만 (멀리 순간이동 방지)
+ if(L&&n!==L&&(!inCombat()||cheb(L,n)<=1)&&!L.big&&!n.big){const lx=L.x,ly=L.y;L.ax=L.x;L.ay=L.y;n.ax=n.x;n.ay=n.y;L.at=n.at=performance.now();L.x=n.x;L.y=n.y;n.x=lx;n.y=ly;n.face=L.face}
+ D.lead=n;syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
+{const _s=startAct;startAct=function(u){if(u&&u._held){u._held=false;return false}return _s.apply(this,arguments)}}
 /* 던전에서 감자·고구마 먹기(회복)는 삭제 (사용자 요청 2026-12-18) */
 /** 맵 위 유닛 그리기 (숲·동굴 공통) */
 /* ===== 대형 보스 (2×2칸) ===== */

@@ -5,7 +5,7 @@ const BMUL={cboss:[1,.9],hboss:[1.05,.95]};            // 체력·공격 배율 
 const BCAP={cboss:.4,hboss:.4,hboss2:.4};              // 한 번에 깎는 최대 체력 비율 상한 (11-combat-core hit)
 const BEARLY={cboss:1,hboss:1,hboss2:1};               // 초반 보스: 쓰러진 아군이 있으면 한 번 쉬어 줌
 const BNAME={cboss:'슈가',hboss:'원장',hboss2:'원장'};
-const BFACE={cboss:'assets/cafe/cboss_face.png?v=1',hboss:'assets/clinic/hboss_face.png?v=1',hboss2:'assets/clinic/hboss2_face.png?v=1'};
+const BFACE={cboss:'assets/cafe/cboss_face.png?v=2',hboss:'assets/clinic/hboss_face.png?v=1',hboss2:'assets/clinic/hboss2_face.png?v=1'};
 const bCen=u=>{const B=u.big||1;return[u.x+(B-1)/2,u.y+(B-1)/2]};
 function bSay(u,t,ms=600){if(!D)return;const W0=D;D.busy=true;D.dlgLock=true;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:BNAME[u.type]||u.name,f:BFACE[u.type]||'',t}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},ms)}
 function bHint(t){if(!D)return;D.bhint={t,at:performance.now()};dlog(t,'gold')}

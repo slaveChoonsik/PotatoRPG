@@ -8,7 +8,7 @@ const LMAIN={bboss:{tier:1,need:4,cd:[5,5,4]},pboss:{tier:2,need:5,cd:[5,4,3],be
 LMAIN.bboss2=LMAIN.pboss;
 Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[1.3,1.15],bboss2:[1.3,1.15],iboss:[1.35,1.2],kboss:[1.4,1.2]});
 Object.assign(BCAP,{bboss:.6,pboss:.6,bboss2:.6,iboss:.6,kboss:.6});
-Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=1',pboss:'assets/castle/pboss_face.png?v=1',bboss2:'assets/castle/bboss2_face.png?v=1',iboss:'assets/ice/iboss_face.png?v=1',kboss:'assets/fox/kboss_face.png?v=1'});
+Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=2',pboss:'assets/castle/pboss_face.png?v=2',bboss2:'assets/castle/bboss2_face.png?v=2',iboss:'assets/ice/iboss_face.png?v=2',kboss:'assets/fox/kboss_face.png?v=1'});
 Object.assign(BGRG,{bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
 const BTANK={bboss:'soft',pboss:1,iboss:1,kboss:1};
 /* 보스 그림 크기 (칸은 2×2 그대로, 그림만 크게) · 12-boss-big.js bigDraw 에서 씀 */
@@ -99,7 +99,7 @@ function lTankHit(b,t,mul,soft){let r;const ta=tankU(t),tn=!!t.st.taunt;
 {const _h=heal;heal=function(t,amt){if(D&&D.curActor&&D.curActor.side==='a'){D.healBy=D.healBy||{};D.healBy[D.curActor.id]=(D.healBy[D.curActor.id]||0)+amt}return _h.apply(this,arguments)}}
 // 새 상태: expo 무방비 · pump 호박(행동 불가) · dizzy 어지러움 · charm 매혹 · bthorn 가시
 Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'매혹',bthorn:'가시'});
-{const _s=startAct;startAct=function(u){let skip=_s(u);if(!D||u.hp<=0)return skip;const s=u.st;
+{const _s=startAct;startAct=function(u){if(u&&u._held){u._held=false;return false}let skip=_s(u);if(!D||u.hp<=0)return skip;const s=u.st;
  if(s.bthorn&&u.hp>0){lRaw(u,.02,'가시');if(--s.bthorn<=0)delete s.bthorn}
  if(u.breathe>0)u.breathe--;for(const k of['expo','pump','dizzy'])if(s[k]&&--s[k]<=0)delete s[k];if(s.pump)skip=true;
  if(s.charm>0&&u.hp>0){if(--s.charm<=0)delete s.charm;dpop(u.id,'매혹','crit');if(u.side==='a'&&u!==D.lead){const v=onMap('a').find(a=>a!==u&&man(a,u)===1);if(v)withB(u,1,0,2,()=>{log(`${u.name}이(가) 매혹되어 ${v.name}을(를) 공격해요!`);hit(u,v,.8)})}skip=true}
