@@ -34,3 +34,27 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 .mlform>.mlbtn.sub{align-self:flex-start}
 .mlerr{color:#ff9a9a;font-size:13px;min-height:1em;margin:0}
 .mlchip.merc img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#2a1444;border:1px solid #e8b65a}
+/* 노예소환권 소환 연출 (26m-summon.js) */
+#sumov{position:fixed;inset:0;z-index:8800;background:radial-gradient(circle at 50% 50%,#2a1040ee,#06020cf5 70%);overflow:hidden;cursor:pointer;animation:sumIn .25s ease-out}
+@keyframes sumIn{from{opacity:0}}
+#sumov>*{position:absolute;left:50%;top:50%}
+.sumrays{width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c1) 30%,transparent) 0 6deg,transparent 6deg 18deg);opacity:0;animation:sumRot 6s linear infinite;transition:opacity .4s}
+#sumov.pop .sumrays{opacity:.9}
+@keyframes sumRot{to{transform:rotate(360deg)}}
+.sumtk{--w:min(34vmin,260px);width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);animation:sumUp .9s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes sumUp{0%{transform:translateY(40vh) rotate(-30deg) scale(.6);filter:drop-shadow(0 0 0 #fff0)}70%{transform:translateY(0) rotate(8deg) scale(1.05)}100%{transform:translateY(0) rotate(0) scale(1);filter:drop-shadow(0 0 28px var(--c1))}}
+#sumov.pop .sumtk{animation:sumGone .45s ease-in forwards}
+@keyframes sumGone{from{filter:drop-shadow(0 0 28px var(--c1))}to{transform:scale(1.8);opacity:0;filter:drop-shadow(0 0 60px var(--c2)) brightness(3)}}
+.sumburst{width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;background:radial-gradient(circle,#fff,var(--c2) 30%,var(--c1) 55%,transparent 72%);opacity:0;transform:scale(.2)}
+#sumov.pop .sumburst{animation:sumBoom .9s ease-out forwards}
+@keyframes sumBoom{0%{opacity:1;transform:scale(.2)}60%{opacity:.95}100%{opacity:0;transform:scale(9)}}
+.sumstars{left:0!important;right:0;top:calc(50% - .6em)!important;display:flex;justify-content:center;gap:1.2vmin;font-size:min(13vmin,96px);line-height:1.2;color:var(--c2);text-shadow:0 0 12px var(--c1),0 0 30px var(--c1),0 3px 0 #0008;opacity:0}
+.sumstars i{font-style:normal;opacity:0;transform:scale(2.4)}
+#sumov.pop .sumstars{opacity:1}
+#sumov.pop .sumstars i{animation:sumStar .35s .15s cubic-bezier(.3,1.6,.5,1) forwards}
+#sumov.pop .sumstars i:nth-child(2){animation-delay:.23s}#sumov.pop .sumstars i:nth-child(3){animation-delay:.31s}#sumov.pop .sumstars i:nth-child(4){animation-delay:.39s}#sumov.pop .sumstars i:nth-child(5){animation-delay:.47s}
+@keyframes sumStar{to{opacity:1;transform:scale(1)}}
+#sumov.g5.pop{animation:sumFlash .5s ease-out}
+@keyframes sumFlash{0%{background:#fff}100%{}}
+.sumhint{top:auto!important;bottom:5vh;left:0!important;right:0;text-align:center;color:#ffffff88;font-size:14px}
+.sumsec{margin-bottom:12px}.sumsec h3{margin:0 0 6px;font-size:16px}.sumsec h3 small{color:#d9c2e8;font-size:12px;font-weight:600}
