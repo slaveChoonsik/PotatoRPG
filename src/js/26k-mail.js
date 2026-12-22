@@ -4,12 +4,12 @@
  - 보낼 수 있는 아이템은 MAILK. 서버 mail_item_ok() 와 같은 키·최대치로 맞출 것.
  - 테스트서버(window.__TEST)는 예시 우편과 운영자 탭으로 동작(서버 안 씀). */
 const MAILK={gold:['골드','coin',1e7],potato:['감자','potato',1e5],sweet:['고구마','sweet',1e5],ore:['광석','ore',1e5],marks:['수호자의 증표','crystal',1e4],mongs:['메타몽','',1e3],
- wood:['목재','',1e5],stone:['석재','',1e5],iore:['철광석','',1e5],wheat:['밀','',1e5],carrot:['당근','',1e5]};
+ ticket:['노예소환권','',1e3],wood:['목재','',1e5],stone:['석재','',1e5],iore:['철광석','',1e5],wheat:['밀','',1e5],carrot:['당근','',1e5]};
 const ML={d:null,n:0,adm:null,tab:'in',busy:false,sent:null,demo:null};
 const mailOn=()=>window.__TEST||rkOn();
 function mlDemo(){const now=Date.now(),D=86400000;return{adm:true,mails:[
  {id:3,title:'이벤트 당첨 선물',body:'이벤트에 당첨되셨어요! 축하드려요.',items:[{k:'gold',n:5000},{k:'potato',n:30}],created_at:new Date(now-3600e3).toISOString(),expires_at:new Date(now+14*D).toISOString(),claimed_at:null},
- {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),claimed_at:null},
+ {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20},{k:'ticket',n:10}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),claimed_at:null},
  {id:4,title:'용병 선물',body:'새 동료를 보내드려요.',items:[{k:'merc',u:'ber',lv:20,n:1}],created_at:new Date(now-600e3).toISOString(),expires_at:new Date(now+7*D).toISOString(),claimed_at:null},
  {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:5}}
 function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.demo=mlDemo());
@@ -27,11 +27,11 @@ const mlMercOk=it=>it&&it.k==='merc'&&typeof it.u==='string'&&Object.prototype.h
 const mlOk=it=>it&&(it.k==='merc'?mlMercOk(it):MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2]);
 const mlStar=k=>GSTAR[UNIQ[k].gr||'L']||3;
 const mlName=it=>it.k==='merc'?`★${mlStar(it.u)} ${UNIQ[it.u].name} Lv.${it.lv}`:`${MAILK[it.k][0]} ${numF(it.n)}`;
-function mlIco(k){const c=MAILK[k];if(!c)return'';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
+function mlIco(k){const c=MAILK[k];if(!c)return'';if(k==='ticket')return'<img src="assets/ui/ticket.png?v=1" alt="">';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
 const mlChip=it=>!mlOk(it)?'':it.k==='merc'?`<span class="mlchip merc">${UNIQ[it.u].face||UNIQ[it.u].img?`<img src="${UNIQ[it.u].face||UNIQ[it.u].img}" alt="">`:''}★${mlStar(it.u)} ${esc(UNIQ[it.u].name)} <b>Lv.${it.lv}</b></span>`:`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`;
 function mailGrant(items){const got=[];for(const it of items||[]){if(!mlOk(it))continue;const n=it.n;
  if(it.k==='merc'){const q=UNIQ[it.u],m=mk(q.base,it.lv);Object.assign(m,{name:q.name,job:q.job,uq:it.u,qk:(UQQK[it.u]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);(S.acqQ=S.acqQ||[]).push({id:m.id,uq:it.u});got.push(it);continue}
- if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
+ if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else if(it.k==='ticket')S.tix=(S.tix||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
  save();return got}
 /* 안 읽은 수 */
 const mlLive=m=>!m.claimed_at&&new Date(m.expires_at)>new Date();

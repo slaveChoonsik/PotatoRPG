@@ -75,7 +75,7 @@ function bDeliv(u){const b=D.units.find(z=>z.id===u.deliv&&z.on&&z.hp>0);if(!b){
 /* ----- 연세탈모의원 5층 「원장」 (1막 hboss → 2막 hboss2) ----- */
 BPAT.hboss={cd:[6,5],
  init(u){u.marks=[];const B=u.big||1,hp=Math.max(1,Math.round(u.maxhp*.03));let k=0;for(const dx of [-3,B+2]){const f=bSpawn('hdrip',u.x+dx,u.y+(k?0:1),{bobj:u.id,still:1});if(f){f.hp=f.maxhp=hp;f.atk=0;f.name='링거대';k++}}if(k)setTimeout(()=>{if(D)bHint('초록 선으로 이어진 링거대를 부수면 원장이 받는 피해가 늘고 회복이 멈춰요')},2800)},
- tick(b){if(b.type==='hboss2'){if(b.act!==2){b.act=2;b.lastW=D.turn;for(const z of D.units)if(z.bobj===b.id)z.on=false;D.visOv=9;D.bst2={babyT:D.turn+4,glare:0};dlog('2막 「수술실 소등」 · 불이 꺼져 가까운 곳만 보여요. 원장의 머리만 빛나요','red')}
+ tick(b){if(b.type==='hboss2'){if(b.act!==2){b.act=2;b.lastW=D.turn;for(const z of D.units)if(z.bobj===b.id)z.on=false;D.visOv=9;D.bhint={t:'💡 불이 꺼졌어요 · 원장 머리의 빛을 보고 위치를 찾으세요',at:performance.now()};/* 1막 링거 힌트가 남지 않게 */D.bst2={babyT:D.turn+4,glare:0};dlog('2막 「수술실 소등」 · 불이 꺼져 가까운 곳만 보여요. 원장의 머리만 빛나요','red')}
    const s=D.bst2||(D.bst2={babyT:D.turn+4});if(D.turn>=s.babyT){s.babyT=D.turn+4;const f=bSpawn('hbaby',b.x+(Math.random()<.5?-2:(b.big||1)+1),b.y+1);if(f)dlog('어둠 속에서 졸개가 기어 나왔어요','red')}return}
   if(D.units.some(z=>z.on&&z.hp>0&&z.bobj===b.id)&&b.hp<b.maxhp){const v=Math.max(1,Math.round(b.maxhp*.01));b.hp=Math.min(b.maxhp,b.hp+v);dpop(b.id,'+'+v,'heal')}},
  start(u){const a=bNearA(u);if(!a)return false;
@@ -100,8 +100,9 @@ function bEarlyFloor(x,T,now){if(!D||!D.bk)return;const b=D.units.find(z=>z.id==
 {const _w=bossWorld;bossWorld=function(x,T){_w.apply(this,arguments);try{bEarlyTop(x,T)}catch(e){}}}
 function bEarlyTop(x,T){if(!D||!D.bk)return;const now=performance.now(),b=D.units.find(z=>z.id===D.bk.u&&z.on);if(!b)return;x.save();x.textAlign='center';x.textBaseline='middle';
  for(const z of D.bomb||[]){x.font=`900 18px ${BFONT}`;x.lineWidth=4;x.strokeStyle='#000';x.strokeText('💥'+z.t,z.x*T+T/2,z.y*T-6);x.fillStyle='#ffd0e8';x.fillText('💥'+z.t,z.x*T+T/2,z.y*T-6)}
+ if(D.visOv&&D.lead){/* 수술실 소등: 리더 주변(반지름 √visOv칸)만 남기고 어둡게. 테마 던전은 안개를 안 그려서 여기서 직접 덮어요 */const L=D.lead,[lx,ly]=vpos(L),cx=lx*T+T/2,cy=ly*T+T/2,rr=Math.sqrt(D.visOv)*T+T*.5,m=x.getTransform().inverse(),c0=m.transformPoint(new DOMPoint(0,0)),c1=m.transformPoint(new DOMPoint(x.canvas.width,x.canvas.height)),dg=x.createRadialGradient(cx,cy,rr*.55,cx,cy,rr);dg.addColorStop(0,'rgba(6,2,14,0)');dg.addColorStop(1,'rgba(6,2,14,.8)');x.fillStyle=dg;x.beginPath();x.rect(c0.x,c0.y,c1.x-c0.x,c1.y-c0.y);x.fill()}
  if(D.visOv){const [vx,vy]=vpos(b),B=b.big||1,g=x.createRadialGradient((vx+B/2)*T,vy*T+T*.3,2,(vx+B/2)*T,vy*T+T*.3,T*1.4);g.addColorStop(0,`rgba(255,255,220,${.75+.2*Math.sin(now/200)})`);g.addColorStop(1,'rgba(255,255,200,0)');x.fillStyle=g;x.beginPath();x.arc((vx+B/2)*T,vy*T+T*.3,T*1.4,0,7);x.fill();
-  for(const e of onMap('e'))if(e!==b&&!near(e.x,e.y)){x.fillStyle='rgba(255,70,70,.85)';x.beginPath();x.arc(e.x*T+T/2,e.y*T+T/2,4,0,7);x.fill()}}
+  for(const e of onMap('e'))if(e!==b&&e.hp>0&&D.lead&&(e.x-D.lead.x)**2+(e.y-D.lead.y)**2>D.visOv){/* 시야 밖 졸개는 작은 점 */x.fillStyle='rgba(255,70,70,.85)';x.beginPath();x.arc(e.x*T+T/2,e.y*T+T/2,4,0,7);x.fill()}}
  x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
 {const _s=bossScreen;bossScreen=function(x,cv){_s.apply(this,arguments);try{if(!D)return;const now=performance.now(),s=Math.min(cv.width,cv.height)/700;x.save();x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='middle';let y=cv.height*.2;
   for(const [o,dur,bg,fg] of [[D.bhint,5000,'rgba(30,20,0,.82)','#ffe07a'],[D.bnote,3500,'rgba(255,245,230,.95)','#6a3a1a']]){if(!o||now-o.at>dur)continue;const al=Math.min(1,(dur-(now-o.at))/400);x.globalAlpha=al;x.font=`bold ${Math.round(14*s)}px ${BFONT}`;const w=x.measureText(o.t).width+24*s,h=28*s;x.fillStyle=bg;x.fillRect(cv.width/2-w/2,y-h/2,w,h);x.fillStyle=fg;x.fillText(o.t,cv.width/2,y+1);y+=h+6*s}x.restore()}catch(e){}}}
