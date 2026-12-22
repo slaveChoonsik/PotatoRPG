@@ -5868,7 +5868,7 @@ function bDeliv(u){const b=D.units.find(z=>z.id===u.deliv&&z.on&&z.hp>0);if(!b){
 /* ----- 연세탈모의원 5층 「원장」 (1막 hboss → 2막 hboss2) ----- */
 BPAT.hboss={cd:[6,5],
  init(u){u.marks=[];const B=u.big||1,hp=Math.max(1,Math.round(u.maxhp*.03));let k=0;for(const dx of [-3,B+2]){const f=bSpawn('hdrip',u.x+dx,u.y+(k?0:1),{bobj:u.id,still:1});if(f){f.hp=f.maxhp=hp;f.atk=0;f.name='링거대';k++}}if(k)setTimeout(()=>{if(D)bHint('초록 선으로 이어진 링거대를 부수면 원장이 받는 피해가 늘고 회복이 멈춰요')},2800)},
- tick(b){if(b.type==='hboss2'){if(b.act!==2){b.act=2;b.lastW=D.turn;for(const z of D.units)if(z.bobj===b.id)z.on=false;D.visOv=9;D.bst2={babyT:D.turn+4,glare:0};dlog('2막 「수술실 소등」 · 불이 꺼져 가까운 곳만 보여요. 원장의 머리만 빛나요','red')}
+ tick(b){if(b.type==='hboss2'){if(b.act!==2){b.act=2;b.lastW=D.turn;for(const z of D.units)if(z.bobj===b.id)z.on=false;D.visOv=9;D.bhint={t:'💡 불이 꺼졌어요 · 원장 머리의 빛을 보고 위치를 찾으세요',at:performance.now()};/* 1막 링거 힌트가 남지 않게 */D.bst2={babyT:D.turn+4,glare:0};dlog('2막 「수술실 소등」 · 불이 꺼져 가까운 곳만 보여요. 원장의 머리만 빛나요','red')}
    const s=D.bst2||(D.bst2={babyT:D.turn+4});if(D.turn>=s.babyT){s.babyT=D.turn+4;const f=bSpawn('hbaby',b.x+(Math.random()<.5?-2:(b.big||1)+1),b.y+1);if(f)dlog('어둠 속에서 졸개가 기어 나왔어요','red')}return}
   if(D.units.some(z=>z.on&&z.hp>0&&z.bobj===b.id)&&b.hp<b.maxhp){const v=Math.max(1,Math.round(b.maxhp*.01));b.hp=Math.min(b.maxhp,b.hp+v);dpop(b.id,'+'+v,'heal')}},
  start(u){const a=bNearA(u);if(!a)return false;
@@ -5893,8 +5893,9 @@ function bEarlyFloor(x,T,now){if(!D||!D.bk)return;const b=D.units.find(z=>z.id==
 {const _w=bossWorld;bossWorld=function(x,T){_w.apply(this,arguments);try{bEarlyTop(x,T)}catch(e){}}}
 function bEarlyTop(x,T){if(!D||!D.bk)return;const now=performance.now(),b=D.units.find(z=>z.id===D.bk.u&&z.on);if(!b)return;x.save();x.textAlign='center';x.textBaseline='middle';
  for(const z of D.bomb||[]){x.font=`900 18px ${BFONT}`;x.lineWidth=4;x.strokeStyle='#000';x.strokeText('💥'+z.t,z.x*T+T/2,z.y*T-6);x.fillStyle='#ffd0e8';x.fillText('💥'+z.t,z.x*T+T/2,z.y*T-6)}
+ if(D.visOv&&D.lead){/* 수술실 소등: 리더 주변(반지름 √visOv칸)만 남기고 어둡게. 테마 던전은 안개를 안 그려서 여기서 직접 덮어요 */const L=D.lead,[lx,ly]=vpos(L),cx=lx*T+T/2,cy=ly*T+T/2,rr=Math.sqrt(D.visOv)*T+T*.5,m=x.getTransform().inverse(),c0=m.transformPoint(new DOMPoint(0,0)),c1=m.transformPoint(new DOMPoint(x.canvas.width,x.canvas.height)),dg=x.createRadialGradient(cx,cy,rr*.55,cx,cy,rr);dg.addColorStop(0,'rgba(6,2,14,0)');dg.addColorStop(1,'rgba(6,2,14,.8)');x.fillStyle=dg;x.beginPath();x.rect(c0.x,c0.y,c1.x-c0.x,c1.y-c0.y);x.fill()}
  if(D.visOv){const [vx,vy]=vpos(b),B=b.big||1,g=x.createRadialGradient((vx+B/2)*T,vy*T+T*.3,2,(vx+B/2)*T,vy*T+T*.3,T*1.4);g.addColorStop(0,`rgba(255,255,220,${.75+.2*Math.sin(now/200)})`);g.addColorStop(1,'rgba(255,255,200,0)');x.fillStyle=g;x.beginPath();x.arc((vx+B/2)*T,vy*T+T*.3,T*1.4,0,7);x.fill();
-  for(const e of onMap('e'))if(e!==b&&!near(e.x,e.y)){x.fillStyle='rgba(255,70,70,.85)';x.beginPath();x.arc(e.x*T+T/2,e.y*T+T/2,4,0,7);x.fill()}}
+  for(const e of onMap('e'))if(e!==b&&e.hp>0&&D.lead&&(e.x-D.lead.x)**2+(e.y-D.lead.y)**2>D.visOv){/* 시야 밖 졸개는 작은 점 */x.fillStyle='rgba(255,70,70,.85)';x.beginPath();x.arc(e.x*T+T/2,e.y*T+T/2,4,0,7);x.fill()}}
  x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
 {const _s=bossScreen;bossScreen=function(x,cv){_s.apply(this,arguments);try{if(!D)return;const now=performance.now(),s=Math.min(cv.width,cv.height)/700;x.save();x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='middle';let y=cv.height*.2;
   for(const [o,dur,bg,fg] of [[D.bhint,5000,'rgba(30,20,0,.82)','#ffe07a'],[D.bnote,3500,'rgba(255,245,230,.95)','#6a3a1a']]){if(!o||now-o.at>dur)continue;const al=Math.min(1,(dur-(now-o.at))/400);x.globalAlpha=al;x.font=`bold ${Math.round(14*s)}px ${BFONT}`;const w=x.measureText(o.t).width+24*s,h=28*s;x.fillStyle=bg;x.fillRect(cv.width/2-w/2,y-h/2,w,h);x.fillStyle=fg;x.fillText(o.t,cv.width/2,y+1);y+=h+6*s}x.restore()}catch(e){}}}
@@ -5979,7 +5980,7 @@ LMAIN.bboss2=LMAIN.pboss;
 Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[1.3,1.15],bboss2:[1.3,1.15],iboss:[1.35,1.2],kboss:[1.4,1.2]});
 Object.assign(BCAP,{bboss:.6,pboss:.6,bboss2:.6,iboss:.6,kboss:.6});
 Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=2',pboss:'assets/castle/pboss_face.png?v=2',bboss2:'assets/castle/bboss2_face.png?v=2',iboss:'assets/ice/iboss_face.png?v=2',kboss:'assets/fox/kboss_face.png?v=1'});
-Object.assign(BGRG,{bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
+Object.assign(BGRG,{cboss:'칼로리 계산… 안 했어…',hboss:'가발… 가발 어디 감…',hboss2:'가발… 가발 어디 감…',bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
 const BTANK={bboss:'soft',pboss:1,iboss:1,kboss:1};
 /* 보스 그림 크기 (칸은 2×2 그대로, 그림만 크게) · 12-boss-big.js bigDraw 에서 씀 */
 function bossScale(u){if(!u)return 1;if(LMAIN[u.type]||u.type==='cboss'||u.type==='hboss'||u.type==='hboss2')return 1.75;if(u.type==='joker'||u.type==='fmid')return 1.5;return 1.4}
@@ -6078,7 +6079,7 @@ Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'�
 {const _i=inTele;inTele=function(x,y){if(_i.apply(this,arguments))return true;if(!D||!D.lb)return false;const W=D.warn;if(W&&W.lb&&!W.tb&&W.t&&W.t.some(([a,b])=>a===x&&b===y))return true;const b=lMainU(),P=b&&BPAT[b.type];return!!(P&&P.danger&&P.danger(x,y))}}
 // 동료 AI: 탱커는 탱버·회전 예고 때 도발 궁극기 먼저, 탱버 대상이 된 비탱커는 탱커 쪽으로
 {const _a=aAI;aAI=function(u){try{if(D&&D.lb&&u.hp>0){const W=D.warn,b=W&&D.units.find(z=>z.id===W.u);
- if(W&&(W.tb||bStop(W)==='taunt')&&tankU(u)){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k!=='atk'){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}const tg=D.units.find(z=>z.id===W.tid);if(tg&&tg!==u&&cheb(u,tg)>1){const s=stepToward(u,tg.x,tg.y,400,true);if(s){stepUnit(u,...s);return}}}
+ if(W&&(W.tb||bStop(W)==='taunt')&&W.k!=='gpdW'&&tankU(u)){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k!=='atk'){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}const tg=D.units.find(z=>z.id===W.tid);if(tg&&tg!==u&&cheb(u,tg)>1){const s=stepToward(u,tg.x,tg.y,400,true);if(s){stepUnit(u,...s);return}}}
  if(W&&W.tb&&W.tid===u.id&&!tankU(u)){const tk=bAl().find(tankU);if(tk&&cheb(u,tk)>1){const s=safeStep(u,stepToward(u,tk.x,tk.y,400,true));if(s){stepUnit(u,...s);return}}}
  if(W&&b&&['groggy','obj'].includes(bStop(W))){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k==='atk'){const tg=bStop(W)==='obj'?D.units.find(z=>z.on&&z.hp>0&&z.bobj===W.u&&man(z,u)===1):man(b,u)===1?b:null;if(tg){faceTo(u,tg);const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}}}}}catch(e){console.error('l aAI',e)}return _a(u)}}
 // 보스가 쓰러지면 맵·규칙 원래대로, 층을 옮기면 초기화
@@ -6174,7 +6175,8 @@ function duoSpin(){const P=duoP(),B=duoB();if(!P||!B)return false;const [m1,m2]=
     dflash(C,'#ff9ad0');bBoom(4);G.ang=a1;G.n++;if(G.rev&&G.n===2){G.dir*=-1;G.flip=performance.now();dlog('회전 방향이 바뀌었어요!','red')}duoPlace(G);W.t=duoSector(G,G.ang,G.ang+G.dir*Math.PI/2)},
    res(b2){const G=D.lb.gpd;D.lb.gpd=null;if(!G)return;const ring=lCells((x,y)=>Math.abs(Math.hypot(x-G.ax,y-G.ay)-3)<.7);for(const a of bAl())if(inCells(ring,a))lHit(b2,a,1.4);dflash(ring,'#ffd0f0');bBoom(8);D.lb.inStripe={t:2,ax:G.ax,ay:G.ay};lSay([LBL('pboss','브라보~!'),LBL('bboss2','브라보~!')],300);duoLand()}})}})}
 function duoSwap(){const P=duoP(),B=duoB();if(!P||!B)return false;const out=P.duoBack?B:P,inn=P.duoBack?P:B,t=bTarget(inn,'near');if(!t)return false;
- return lWarn(out,{lb:1,k:'swap',nm:'교대 공연',stop:'no',cd:1,t:lSq(t.x,t.y,1),duo:1,res(b,W){const q=bigNear(t.x-1,t.y-1,2,inn,4);inn.duoBack=0;inn.inv=0;if(q){inn.x=q[0];inn.y=q[1];inn.ax=null}for(const a of bAl())if(inCells(W.t,a))lHit(inn,a,1);dflash(W.t,'#ffb0e0');bBoom(6);
+ const [ox,oy]=bCen(out),cx=(ox+t.x)/2,cy=(oy+t.y)/2,rr=Math.max(2,Math.hypot(t.x-ox,t.y-oy)/2),ARC=lCells((x,y)=>Math.abs(Math.hypot(x-cx,y-cy)-rr)<.75&&((t.x-ox)*(y-oy)-(t.y-oy)*(x-ox))>0),Z=lSq(t.x,t.y,1);for(const c of ARC)if(!Z.some(q=>q[0]===c[0]&&q[1]===c[1]))Z.push(c);
+ return lWarn(out,{lb:1,k:'swap',nm:'회전 교대',stop:'no',cd:1,t:Z,duo:1,res(b,W){const q=bigNear(t.x-1,t.y-1,2,inn,4);inn.duoBack=0;inn.inv=0;if(q){inn.x=q[0];inn.y=q[1];inn.ax=null}for(const a of bAl())if(inCells(W.t,a))lHit(inn,a,1);dflash(W.t,'#ffb0e0');bBoom(6);
   out.duoBack=1;out.inv=1;const top=lCells((x,y)=>bigFree(x,y,2,out)).sort((p,q)=>p[1]-q[1]||Math.abs(p[0]-D.W/2)-Math.abs(q[0]-D.W/2))[0];if(top){out.x=top[0];out.y=top[1];out.ax=null}dlog(`${out.name}이(가) 백스테이지로, ${inn.name}이(가) 무대로!`,'red')}})}
 BPAT.pboss={cd:[1],cdf:()=>1,
  acts:[{t:'스포트라이트'},{t:'교대 공연'},{t:'피날레'}],
@@ -6185,12 +6187,12 @@ BPAT.pboss={cd:[1],cdf:()=>1,
  start:lStart,
  pats:[
   bTank({k:'jete',n:'그랑 주떼',who:'bboss2',per:4,first:2,mul:2.6,say:'무대 위에선 한 명만 받쳐 주면 돼. 거기 방패!',after(b,t,r){if(r==='raw'||r==='tank'){const q=bigNear(t.x+1,t.y-1,2,b,3);if(q){b.x=q[0];b.y=q[1];b.ax=null}}if(r==='taunt')dlog('탱커가 그랑 주떼를 받아냈어요!','gold')}}),
-  {k:'gpd',who:'pboss',act:[1,3],per:(u,a)=>a===3?5:6,first:3,ok:u=>!!duoB()&&!duoB().duoBack&&!u.duoBack,go:()=>duoSpin()},
+  {k:'gpd',who:'pboss',act:[1,3],per:(u,a)=>(a===3?5:6)+7,first:3,/* 예고 3턴 + 회전 4턴이 끝난 뒤 6턴(3막 5턴) 쉬고 다시: 그 사이에 피루엣이 나와요 */ok:u=>!!duoB()&&!duoB().duoBack&&!u.duoBack,go:()=>duoSpin()},
   {k:'swap',who:'pboss',act:[2],per:3,first:1,go:()=>duoSwap()},
   {k:'piro',who:'pboss',act:[1,3],ok:u=>!u.duoBack,go(u){const C=lCells((x,y)=>{const d=cheb({x,y},u);return d>=1&&d<=2});return lWarn(u,{lb:1,k:'piro',nm:'피루엣 회오리',cd:2,t:C,say:'주인공은 조명 아래에 서는 거야♪',res(b,W){for(const a of bAl())if(inCells(W.t,a))lHit(b,a,1.5);dflash(W.t,'#ff9ad0');bBoom(6);const t=bTarget(b,'near');if(t)for(let i=0;i<3;i++){const [cx,cy]=bCen(b),dx=Math.sign(t.x-cx),dy=Math.sign(t.y-cy);if(bigFree(b.x+dx,b.y+dy,2,b)){b.ax=b.x;b.ay=b.y;b.at=performance.now();b.x+=dx;b.y+=dy}}}})}},
   {k:'seat',who:'bboss2',act:[2],ok:u=>!u.duoBack,go(u){const t=bTarget(u,'far');if(!t)return false;const C=lSq(t.x,t.y,1);return lWarn(u,{lb:1,k:'seat',nm:'객석 정리',stop:'no',cd:2,t:C,say:'관객은 객석에 앉아 있어야지. 우리가 앉혀 주마!',res(b,W){for(const a of bAl())if(inCells(W.t,a)){lHit(b,a,1.6);a.st.stun=Math.max(a.st.stun||0,1);dpop(a.id,'기절!','crit')}const q=bigNear(t.x-1,t.y-1,2,b,3);if(q){b.x=q[0];b.y=q[1];b.ax=null}dflash(W.t,'#7ab8ff');bBoom(8)}})}}],
  pre(u){if(D.lb&&D.lb.gpd&&u.type==='bboss2')return true;if(u.duoBack)return true;return null},
- inter(u){if(u.type!=='pboss'||u.duoBack)return false;return lInter(u)},
+ inter(u){if(u.type!=='pboss'||u.duoBack)return false;const r=lInter(u);if(r&&!D.lb.interSaid){D.lb.interSaid=1;lSay([LBL('pboss','뒷줄 관객도 춤춰야지~')],200)}return r},
  onAct(b,n){const P=duoP(),B=duoB();if(n===2){D.lb.spots=null;if(P&&B){B.duoBack=1;B.inv=1;const top=lCells((x,y)=>bigFree(x,y,2,B)).sort((p,q)=>p[1]-q[1])[0];if(top){B.x=top[0];B.y=top[1]}}}
   if(n===3){for(const u of [P,B])if(u){u.duoBack=0;u.inv=0}D.lb.spots=duoSpots(4);D.lb.stripeP=0;lHint('바닥 줄무늬가 박자마다 번갈아 붉어져요 · 붉은 줄을 피하세요','stripe')}},
  tick(b){lActTick(b);const B=D.lb;if(B.over)return;const P=duoP(),Bl=duoB(),src=P||Bl||b;
