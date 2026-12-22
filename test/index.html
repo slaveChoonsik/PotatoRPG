@@ -8246,7 +8246,7 @@ function sqNpcs(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'||!s
  const put=(id,k,on,x,y,anim,o)=>{if(!on){delete CUT.acts[id];return}if(!CUT.acts[id]||CUT.acts[id].pan!==pan){const q=cutSnap(T2P[pan],x,y);cutAct(id,k,q[0],q[1],anim,o)}};
  const doc=pan==='camp'&&Q2&&['AVAILABLE','COMPLETED'].includes(Q2.st)&&!SQC.on&&!sq9Has(); // 서브퀘 #09가 데리고 있으면 숨김
  put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=(Q2.st==='AVAILABLE'||(Q2.st==='COMPLETED'&&S.sq.SQ_025&&S.sq.SQ_025.st==='AVAILABLE'))&&!mainOn()?1:0;
- put('rookN','rookie',pan==='ghq2'&&S.rookieNPC,.30,.64,'doc',{ms:420});
+ put('rookN','rookie',pan==='ghq2'&&(S.rookieNPC||!!(S.ep3&&(S.ep3.done||+S.ep3.st>=6))),/* 서브퀘 #04를 안 했어도 EP.03 「신입사원 대머리와 대화」부터는 2층에 있어야 진행됨 */.30,.64,'doc',{ms:420});
  }catch(e){console.error('sqNpcs',e)}}
 setInterval(sqNpcs,600);
 
@@ -8297,7 +8297,7 @@ async function ep2Phase(){const story=S.ep2&&S.ep2.temp&&!S.ep2.open;sqBgm('');t
 /* 층 이동 훅: 5층 최초 입장 (EP.02 진행 중) */
 {const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D&&D.th==='clinic'&&D.floor===5&&S.ep2&&S.ep2.temp&&!S.ep2.open&&!S.ep2.met)setTimeout(()=>sqRun(ep2Boss),900)}catch(e){}return r}}
 /* ---- 스토리 ---- */
-const EP2ARW={plaza:[.72,.89],north:[.70,.46],south:[.71,.36],east:[.18,.89],camp:[.5,.88],ghq1:[.5,.95],cvs:[.52,.92],rest:[.5,.92]};
+const EP2ARW={plaza:[.72,.89],ghq3:[.91,.31],ghq2:[.79,.31],north:[.70,.46],south:[.71,.36],east:[.18,.89],camp:[.5,.88],ghq1:[.5,.95],cvs:[.52,.92],rest:[.5,.92]};
 function ep2Obj(t,arw){const E=S.ep2;if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 async function ep2Start(){S.ep2={st:'01',d0:S.day};save();epClear();cutStart();sqBgm('village');
  await cutBanner('동료임.',false,'02');
