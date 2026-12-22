@@ -2056,7 +2056,7 @@ function dlgShow(lines,o={}){return new Promise(res=>{let i=0;const d=document.c
   const t=d.querySelector('.dt'),HL=typeof L==='object'&&L.hl,fm=v=>HL?esc(v).split(HL).join(`<em class="hl">${HL}</em>`):esc(v),SEG=dlgSeg(tx),put=v=>{const n=v.length;t.innerHTML=SEG.map(([a,b])=>{const ty=tx.slice(a,Math.min(b,Math.max(a,n))),gh=tx.slice(Math.max(a,Math.min(b,n)),b);return`<span class="ds">${ty?fm(ty):''}${gh?`<span class="ghost">${fm(gh)}</span>`:''}</span>`}).join(' ');if(n>=tx.length)d._done=1};d._done=0;
   /* 얼굴·틀 그림이 다 불러와진 뒤에 글자를 쓰기 시작 (그림보다 글자가 먼저 나오지 않게, 최대 1.5초 대기) */
   const pend=[...d.querySelectorAll('img')].filter(im=>!(im.complete&&im.naturalWidth));d._full=()=>{};
-  const start=()=>{if(d._gone)return;d.style.visibility='';/* 소리는 대화창이 화면에 뜨는 순간 같이 */if(K==='w'){try{SFX.play('nu')}catch(e){}}if(typeof L==='object'&&L.snd){try{SFX.play(L.snd)}catch(e){}}let c=0;TYPEW.play();const iv=setInterval(()=>{c++;put(tx.slice(0,c));if(c>=tx.length){clearInterval(iv);TYPEW.stop();if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}},28);d._iv=iv;d._full=()=>{clearInterval(iv);TYPEW.stop();put(tx);if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}};
+  const start=()=>{if(d._gone)return;d.style.visibility='';if(typeof dlgAuto==='function')dlgAuto(d);/* 소리는 대화창이 화면에 뜨는 순간 같이 */if(K==='w'){try{SFX.play('nu')}catch(e){}}if(typeof L==='object'&&L.snd){try{SFX.play(L.snd)}catch(e){}}let c=0;TYPEW.play();const iv=setInterval(()=>{c++;put(tx.slice(0,c));if(c>=tx.length){clearInterval(iv);TYPEW.stop();if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}},28);d._iv=iv;d._full=()=>{clearInterval(iv);TYPEW.stop();put(tx);if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}};
   if(!pend.length)start();else{d.style.visibility='hidden';Promise.race([Promise.all(pend.map(im=>new Promise(r=>{if(im.complete)return r();im.addEventListener('load',r,{once:1});im.addEventListener('error',r,{once:1})}))),new Promise(r=>setTimeout(r,1500))]).then(start)}};
  const nx=()=>{if(d.style.visibility==='hidden')return;if(!d._done){d._full();return}clearTimeout(at);i++;if(i>=lines.length){TYPEW.stop();d._gone=1;d.remove();removeEventListener('keydown',kd,true);res()}else set()};
  const kd=e=>{if(['z','Z','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();nx()}};
@@ -7894,8 +7894,8 @@ setInterval(sqPoll3,600);
 function sqNpcs(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'||!sqFreeB())return;const pan=SCREEN==='village'?T2.pan:null,Q2=S.sq&&S.sq.SQ_002;
  const put=(id,k,on,x,y,anim,o)=>{if(!on){delete CUT.acts[id];return}if(!CUT.acts[id]||CUT.acts[id].pan!==pan){const q=cutSnap(T2P[pan],x,y);cutAct(id,k,q[0],q[1],anim,o)}};
  const doc=pan==='camp'&&Q2&&['AVAILABLE','COMPLETED'].includes(Q2.st)&&!SQC.on&&!sq9Has(); // 서브퀘 #09가 데리고 있으면 숨김
- put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=Q2.st==='AVAILABLE'&&!mainOn()?1:0;
- put('rookN','rookie',pan==='ghq2'&&S.rookieNPC,.30,.64,'doc',{ms:420});
+ put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=(Q2.st==='AVAILABLE'||(Q2.st==='COMPLETED'&&S.sq.SQ_025&&S.sq.SQ_025.st==='AVAILABLE'))&&!mainOn()?1:0;
+ put('rookN','rookie',pan==='ghq2'&&(S.rookieNPC||!!(S.ep3&&(S.ep3.done||+S.ep3.st>=6))),/* 서브퀘 #04를 안 했어도 EP.03 「신입사원 대머리와 대화」부터는 2층에 있어야 진행됨 */.30,.64,'doc',{ms:420});
  }catch(e){console.error('sqNpcs',e)}}
 setInterval(sqNpcs,600);
 
@@ -7946,7 +7946,7 @@ async function ep2Phase(){const story=S.ep2&&S.ep2.temp&&!S.ep2.open;sqBgm('');t
 /* 층 이동 훅: 5층 최초 입장 (EP.02 진행 중) */
 {const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D&&D.th==='clinic'&&D.floor===5&&S.ep2&&S.ep2.temp&&!S.ep2.open&&!S.ep2.met)setTimeout(()=>sqRun(ep2Boss),900)}catch(e){}return r}}
 /* ---- 스토리 ---- */
-const EP2ARW={plaza:[.72,.89],north:[.70,.46],south:[.71,.36],east:[.18,.89],camp:[.5,.88],ghq1:[.5,.95],cvs:[.52,.92],rest:[.5,.92]};
+const EP2ARW={plaza:[.72,.89],ghq3:[.91,.31],ghq2:[.79,.31],north:[.70,.46],south:[.71,.36],east:[.18,.89],camp:[.5,.88],ghq1:[.5,.95],cvs:[.52,.92],rest:[.5,.92]};
 function ep2Obj(t,arw){const E=S.ep2;if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
 async function ep2Start(){S.ep2={st:'01',d0:S.day};save();epClear();cutStart();sqBgm('village');
  await cutBanner('동료임.',false,'02');
@@ -8852,7 +8852,8 @@ async function sq9Fin(){await cutFade(1,900);const Q=sq9();sq9Up();Object.assign
 /* ---------- 배치 · 발동 · 이어하기 ---------- */
 function sq9Follow(x,y){sqfOn([['doc9',d9K(),x,y]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}
 /* 지금 의사맨을 이 퀘스트가 데리고 있는지 (수용소의 평소 의사맨은 잠시 숨김) */
-function sq9Has(){const Q=S&&S.sq&&S.sq.SQ_009;return !!Q&&!mainOn()&&!SQC.on&&!SQF.ids.includes('docF')&&(['AVAILABLE','STARTED','POWERUP_REQUEST','MASTER_CONDITION'].includes(Q.st)||D9GO.includes(Q.st))}
+function sq9Has(){const Q=S&&S.sq&&S.sq.SQ_009,Q5=S&&S.sq&&S.sq.SQ_025;if(Q5&&!Q5.mir&&!Q5.done&&Q&&Q.st==='AVAILABLE')return false; // 서브퀘 #25가 수용소 의사맨과 먼저 이야기해야 하면 양보
+ return !!Q&&!mainOn()&&!SQC.on&&!SQF.ids.includes('docF')&&(['AVAILABLE','STARTED','POWERUP_REQUEST','MASTER_CONDITION'].includes(Q.st)||D9GO.includes(Q.st))}
 {const _h=t2H;t2H=P=>{const L=_h(P),a=CUT.acts.doc9N;return a&&!CUT.on&&P===T2P.camp&&T2.pan==='camp'?[{id:'sq9doc',n:'의사맨 · 대화',r:[a.x-.035,a.y-.13,a.x+.035,a.y+.01],door:[a.x+.05,a.y+.01]}].concat(L):L}}
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='sq9doc'){if(sq9()&&sq9().st==='AVAILABLE'&&sqFree()){delete CUT.acts.doc9N;sqRun(sq9a)}return true}return _i(o)}}
 function sq9Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;S.sq=S.sq||{};const pan=SCREEN==='village'?T2.pan:null;let Q=S.sq.SQ_009;
@@ -10442,6 +10443,36 @@ const DLV0={mart:{f:[[1.15,1.5],[1.3,1.9],[1.4,2]],b:[2.2,2.2]},cave:null};
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{if(!D||D.th||D.cafe||D.novice||D.raid||D.ep4||D.octoRaid)return e;const d=EN[t];if(!d)return e;
  let k=null;if(D.mart){const T=DLV0.mart;k=d.boss?T.b:T.f[Math.max(0,Math.min(T.f.length,D.floor|0)-1)]}else if(DLV0.cave)k=d.boss&&DLV0.cave.b?DLV0.cave.b:DLV0.cave.f;
  if(!k)return e;e.maxhp=e.hp=Math.max(1,Math.round(e.maxhp*k[0]));e.atk=Math.max(1,Math.round(e.atk*k[1]))}catch(_){}return e}}
+/* ===== 속도 → 추가 행동 (2026-12-23 사용자: 속도에 추가 턴 행동 확률) =====
+   아군(용병)만. 전투 중(inCombat)일 때, 한 유닛당 한 턴에 한 번까지.
+   확률 = (속도 - 8) × 0.6%, 최대 30%  (Lv1 ≈ 0~1%, Lv40 ≈ 9~11%, Lv100 ≈ 21~27%) */
+const SPDX={b:8,k:.006,max:.3};
+function spdxP(u){return Math.max(0,Math.min(SPDX.max,(((u&&u.spd)||0)-SPDX.b)*SPDX.k))}
+function spdxRoll(u){if(!D||!u||u.side!=='a'||!u.on||u.hp<=0||u._xT===D.turn||!inCombat())return false;
+ if(Math.random()>=spdxP(u))return false;u._xT=D.turn;try{dpop(u.id,'추가 행동!','skill')}catch(e){}dlog(`${u.name}의 빠른 몸놀림! 한 번 더 움직여요`);return true}
+/* 리더(직접 조종하는 용병): 행동 직후 굴려서 성공하면 다른 유닛 차례 없이 한 번 더 조종 */
+{const _a=afterAct;afterAct=L=>{if(D&&L&&D.lead===L&&L.hp>0&&!(L.st&&(L.st.stun||L.st.freeze))&&onMap('e').length&&spdxRoll(L)){reap();if(!D)return;if(!onMap('a').length){dSync();return wipe()}hud();draw();return}return _a(L)}}
+/* 자동으로 움직이는 동료: 한 턴이 끝난 뒤 굴려서 성공하면 한 번 더 행동 */
+{const _w=worldTurn;worldTurn=eo=>{const r=_w(eo);if(eo||!D||!onMap('a').length)return r;
+ for(const u of (D.party||[]).slice()){if(!D||!onMap('e').length)break;if(u===D.lead||!u.on||u.hp<=0||u.skipT||u.st&&(u.st.stun||u.st.freeze))continue;if(D.chained&&D.chained.has(u))continue;if(spdxRoll(u)){aAI(u);reap()}}
+ if(D){if(!onMap('a').length){dSync();return wipe()}dSync();hud()}return r}}
+/* ===== 대사창이 캐릭터를 가리면 위로 (2026-12-23 점검) =====
+   컷신 대사가 뜰 때, 화면 아래쪽에 선 주인공·배우가 대사창 뒤로 통째로 숨으면 그 줄만 대사창을 위(.top)로 올린다.
+   위로 올렸을 때 다른 캐릭터를 가리게 되면 그대로 둔다. 장면이 직접 EP0.dlgTop을 정한 곳은 건드리지 않는다. */
+function dlgAuto(d){try{
+ if(d&&!d.isConnected){if(!d._dla){d._dla=1;requestAnimationFrame(()=>{d._dla=0;if(d.isConnected)dlgAuto(d)})}return}
+ if(!d||!CUT.on||SCREEN!=='village'||d.classList.contains('top')||d.classList.contains('side'))return;
+ const cv=$('#town2'),r=typeof t2Rect==='function'&&t2Rect(),P=T2P[T2.pan];if(!cv||!r||!P||!cv.width)return;
+ const cr=cv.getBoundingClientRect(),sx=cr.width/cv.width,dr={left:d.offsetLeft,top:d.offsetTop,right:d.offsetLeft+d.offsetWidth,bottom:d.offsetTop+d.offsetHeight,height:d.offsetHeight};if(!dr.height)return; // 나타나는 애니메이션(transform) 중이라 offset 값으로 최종 자리 계산
+ const chH=r.h*(P.cs||.07)*1.6*102/120*sx,L=[];
+ if(!CUT.hideMe)L.push([T2.x,T2.y]);
+ for(const a of Object.values(CUT.acts||{}))if(a&&a.x!=null&&(a.pan==null||a.pan===T2.pan)&&a.vis!==0&&!a.hide&&(a.alpha==null||a.alpha>.3)&&!a.down)L.push([a.x,a.y]);
+ const tT=innerHeight*.08,tB=tT+dr.height;let bot=0,top=0;
+ for(const [x,y] of L){const px=cr.left+(r.ox+x*r.w)*sx,py=cr.top+(r.oy+y*r.h)*sx,hd=py-chH*.9;
+  if(px<dr.left-10||px>dr.right+10)continue;
+  if(hd>dr.top-chH*.35&&py>dr.top)bot++;      // 머리까지 거의 다 대사창 안
+  if(hd<tB&&py>tT)top++}                       // 위로 올리면 가릴 캐릭터
+ if(bot&&!top)d.classList.add("top")}catch(e){}}
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
