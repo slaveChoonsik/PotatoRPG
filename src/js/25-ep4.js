@@ -195,16 +195,16 @@ async function ep4Fin(){const E=S.ep4;await cutFade(1,1400);E.done=1;E.st='COMPL
 
 /* ---------- EP.05 해금 조건: EP.04 완료 + 지금 파티장 LV.40 이상 (스토리는 아직 없음) ---------- */
 const E5LV=40,ep5Lead=()=>byId(S.party[0]);
-const ep5Ready=()=>!!(S.ep4&&S.ep4.done&&!S.ep5&&ep5Lead()&&ep5Lead().lv>=E5LV);
-function ep5Line(){if(!(S.ep4&&S.ep4.done)||S.ep5||ep5Ready())return'';return'좀 더 강해지고 와.'}
-function ep4Idle(){const E=S.ep4;if(!E)return'';if(E.wait)return E.obj||'';if(!E.done||S.ep5)return'';return ep5Ready()?'길드 3층 마스터실에서 도야에게 말 걸기':`다음 에피소드 해금 조건 · 파티장 캐릭터 LV.${E5LV} 이상 달성`}
-/* EP.05 스토리를 받으면 이 함수 안을 채운다 (시작할 때 S.ep5를 만들고 MAINEPS에 'ep5' 추가) */
-async function ep5Start(){await epW('님앙!! EP.05 조건 달성함!!','근데 EP.05는 아직 준비중임.. 조금만 기다리셈!')}
-{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()&&sqFreeB()&&ep5Ready()&&!(S.sq&&(S.sq.SQ_001&&['VISIT_MASTER','MASTER_DIALOGUE'].includes(S.sq.SQ_001.st)||S.sq.SQ_003&&!['COMPLETED','LOCKED','AVAILABLE'].includes(S.sq.SQ_003.st)))){ep5Start().then(()=>P.guild());return true}return _i(o)}}
+function ep5Sq10(){const Q=S.sq&&S.sq.SQ_010;return !!(Q&&(Q.done||Q.st==='COMPLETED'))}
+const ep5Ready=()=>!!(S.ep4&&S.ep4.done&&!S.ep5&&ep5Lead()&&ep5Lead().lv>=E5LV&&ep5Sq10());
+function ep5Line(){if(!(S.ep4&&S.ep4.done))return'';if(S.ep5)return S.ep5.done&&!ep6Ready()?'아직 수색이 끝나지 않았어.':'';if(ep5Lead()&&ep5Lead().lv>=E5LV)return'';return'아직은 너무 약해. 좀 더 강해지고 와.'}
+function ep4Idle(){const E=S.ep4;if(!E)return'';if(E.wait)return E.obj||'';if(!E.done)return'';if(S.ep5)return ep5Idle();if(ep5Ready())return'길드 3층 마스터실에서 도야에게 말 걸기';if(ep5Lead()&&ep5Lead().lv>=E5LV)return E.hint5?'다음 에피소드 해금 조건 · 마을 사람들 이야기 들어 보기':'길드 3층 마스터실에서 도야에게 말 걸기';return`다음 에피소드 해금 조건 · 파티장 캐릭터 LV.${E5LV} 이상 달성`}
+/* EP.05 스토리는 26j-ep5.js. 마스터실 도야에게 말 걸면 ep5Door()가 고른 장면(시작·이어하기·보고·힌트·EP.06 안내)을 튼다 */
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()&&sqFreeB()&&!(S.sq&&(S.sq.SQ_001&&['VISIT_MASTER','MASTER_DIALOGUE'].includes(S.sq.SQ_001.st)||S.sq.SQ_003&&!['COMPLETED','LOCKED','AVAILABLE'].includes(S.sq.SQ_003.st)))){const f=ep5Door();if(f){sqRun(f);return true}}return _i(o)}}
 
 /* ---------- 발동 · 이어하기 ---------- */
 function ep4Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const pan=SCREEN==='village'?T2.pan:null;
- if(!CUT.on&&pan&&S.ep4)ep3Mark('m5doya','ghq3',.5,.345,ep5Ready()&&!doyaOut());
+ if(!CUT.on&&pan&&S.ep4)ep3Mark('m5doya','ghq3',.5,.345,(ep5Ready()||ep6Ready()||!!(S.ep5&&!S.ep5.done&&S.ep5.st==='15'))&&!doyaOut());
  if(pan&&S.ep4&&(S.ep4.done||S.ep4.wait)){const o=ep4Idle();if(ep4Poll.o!==o){ep4Poll.o=o;try{epHudUpd()}catch(e){}}}
  if(!sqFreeB()||!pan)return;const vil=sqVil(),E=S.ep4;
  if(!E){if(S.ep3&&S.ep3.done&&!$('#cutban')&&vil)return sqRun(ep4s01);return}
