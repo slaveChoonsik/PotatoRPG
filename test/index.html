@@ -11004,7 +11004,7 @@ function spdxRoll(u){if(!D||!u||u.side!=='a'||!u.on||u.hp<=0||u._xT===D.turn||!i
    위로 올렸을 때 다른 캐릭터를 가리게 되면 그대로 둔다. 장면이 직접 EP0.dlgTop을 정한 곳은 건드리지 않는다. */
 function dlgAuto(d){try{
  if(d&&!d.isConnected){if(!d._dla){d._dla=1;requestAnimationFrame(()=>{d._dla=0;if(d.isConnected)dlgAuto(d)})}return}
- if(!d||!CUT.on||SCREEN!=='village'||d.classList.contains('top')||d.classList.contains('kw')||d.classList.contains('side'))return;
+ if(!d||!CUT.on||SCREEN!=='village'||d.classList.contains('top')||d.classList.contains('side'))return;
  const cv=$('#town2'),r=typeof t2Rect==='function'&&t2Rect(),P=T2P[T2.pan];if(!cv||!r||!P||!cv.width)return;
  const cr=cv.getBoundingClientRect(),sx=cr.width/cv.width,dr={left:d.offsetLeft,top:d.offsetTop,right:d.offsetLeft+d.offsetWidth,bottom:d.offsetTop+d.offsetHeight,height:d.offsetHeight};if(!dr.height)return; // 나타나는 애니메이션(transform) 중이라 offset 값으로 최종 자리 계산
  const chH=r.h*(P.cs||.07)*1.6*102/120*sx,L=[];
