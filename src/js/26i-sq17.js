@@ -25,9 +25,10 @@ function sq17FxOn(cx,cy){const R=Math.random,n=performance.now();Object.assign(S
  gl:Array.from({length:3},(_,j)=>Array.from({length:40+j*16},()=>({a:R(),k:Math.floor(R()*6),s:.7+R()*.5})))});
  let cv=$('#sq17cv');if(!cv){cv=document.createElement('canvas');cv.id='sq17cv';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:8670;pointer-events:none';document.body.appendChild(cv)}
  GIMG('assets/fx/fire_circle.png');requestAnimationFrame(sq17FxDraw)}
+const sq17Ember=()=>{if(SQ17FX.es)return SQ17FX.es;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,240,180,1)');g.addColorStop(.4,'rgba(255,140,40,.7)');g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return SQ17FX.es=c};
 function sq17FxOff(){SQ17FX.on=0;const cv=$('#sq17cv');if(cv)cv.remove()}
 function sq17FxDraw(){if(!SQ17FX.on)return;const cv=$('#sq17cv');if(!cv)return;requestAnimationFrame(sq17FxDraw);
- const F=SQ17FX,now=performance.now(),sp=EP0.sp||1,e=(now-F.at)*sp,dpr=Math.min(2,devicePixelRatio||1),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const F=SQ17FX,now=performance.now(),sp=EP0.sp||1,e=(now-F.at)*sp,dpr=1,W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const x=cv.getContext('2d'),M=Math.hypot(W,H)/2,cx=F.cx*W,cy=F.cy*H,ease=k=>1-Math.pow(1-Math.max(0,Math.min(1,k)),3);
  /* 세기: 0~1로 커졌다가, 수축(col) 때 한 점으로 빨려 들어감 */
  const grow=ease(e/2600),ce=F.col?Math.min(1,(now-F.colAt)*sp/650):0,shrink=F.col?1-ease(ce):1,I=Math.min(1,e/900)*(F.col?Math.max(0,1-ce*.6):1);
@@ -44,15 +45,15 @@ function sq17FxDraw(){if(!SQ17FX.on)return;const cv=$('#sq17cv');if(!cv)return;r
  const im=GIMG('assets/fx/fire_circle.png'),R=M*(.12+1.55*grow)*shrink,fr=e<700?Math.min(9,Math.floor(e/70)):10+Math.floor(now/120)%2;
  if(im.complete&&im.naturalWidth){for(const [k,rot,al,sq] of [[1.65,-e/7000,.45,.62],[1,e/3800,1,.62],[.58,-e/1900,1,.62],[.3,e/900,1,1]]){const D2=R*2*k;x.save();x.translate(cx,cy);x.scale(1,sq);x.rotate(rot);x.globalCompositeOperation='source-over';x.globalAlpha=al*I;x.drawImage(im,fr*256,0,256,256,-D2/2,-D2/2,D2,D2);x.globalCompositeOperation='lighter';x.globalAlpha=al*I*.5;x.drawImage(im,fr*256,0,256,256,-D2/2,-D2/2,D2,D2);x.restore()}}
  /* 룬 고리 세 겹 */
- x.save();x.translate(cx,cy);x.scale(1,.62);x.globalCompositeOperation='lighter';x.shadowColor='#ff9a00';x.shadowBlur=14*dpr;x.strokeStyle='#ffe2a0';x.lineWidth=2*dpr;
- F.gl.forEach((arr,j)=>{const rr=R*[1.42,.82,.47][j],dir=j%2?-1:1;x.globalAlpha=I*.9;x.beginPath();x.arc(0,0,rr*1.04,0,7);x.stroke();x.beginPath();x.arc(0,0,rr*.96,0,7);x.stroke();
+ x.save();x.translate(cx,cy);x.scale(1,.62);x.globalCompositeOperation='lighter';x.strokeStyle='#ffe2a0';x.lineWidth=2*dpr;
+ F.gl.forEach((arr,j)=>{const rr=R*[1.42,.82,.47][j],dir=j%2?-1:1;x.globalAlpha=I*.35;x.strokeStyle='#ff7a20';x.lineWidth=10*dpr;x.beginPath();x.arc(0,0,rr,0,7);x.stroke();x.strokeStyle='#ffe2a0';x.lineWidth=2*dpr;x.globalAlpha=I*.9;x.beginPath();x.arc(0,0,rr*1.04,0,7);x.stroke();x.beginPath();x.arc(0,0,rr*.96,0,7);x.stroke();
   for(const g of arr){const a=(g.a+e/(6000+j*2500)*dir)*Math.PI*2;x.save();x.globalAlpha=I*(.6+.4*Math.sin(now/150+g.a*30));x.rotate(a);x.translate(rr,0);x.rotate(Math.PI/2);pyreGlyph(x,g.k,g.s*rr/70);x.restore()}});x.restore();
  /* 하늘로 솟는 빛기둥 + 방사형 빛줄기 */
  x.globalCompositeOperation='lighter';{const k=Math.min(1,e/1600)*I,pw=R*.32*(1+.08*Math.sin(now/70));const pg=x.createLinearGradient(0,0,0,cy);pg.addColorStop(0,`rgba(255,90,20,${.15*k})`);pg.addColorStop(.7,`rgba(255,170,60,${.5*k})`);pg.addColorStop(1,`rgba(255,250,220,${.9*k})`);x.fillStyle=pg;x.beginPath();x.ellipse(cx,cy/2,pw/2,cy/2+20,0,0,7);x.fill();
   x.save();x.translate(cx,cy);x.rotate(e/2400);for(let i=0;i<18;i++){x.rotate(Math.PI*2/18);const g=x.createLinearGradient(0,0,M*1.4,0);g.addColorStop(0,`rgba(255,220,140,${.32*k})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(M*1.4,-M*.05);x.lineTo(M*1.4,M*.05);x.fill()}x.restore();
   const cg=x.createRadialGradient(cx,cy,0,cx,cy,R*.4+30*dpr);cg.addColorStop(0,`rgba(255,255,240,${k})`);cg.addColorStop(.35,`rgba(255,190,80,${.8*k})`);cg.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=cg;x.beginPath();x.arc(cx,cy,R*.4+30*dpr,0,7);x.fill()}
  /* 불티: 가장자리에서 가운데로 */
- for(const f of F.em){const t=((now/1000)*.35*f.s*sp+f.p)%1,d=(1-t)*M*1.1*shrink,a=f.a+t*1.2;const px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d*.75,r=f.w*dpr*(1+t*1.5);const g=x.createRadialGradient(px,py,0,px,py,r*3);g.addColorStop(0,`rgba(255,240,180,${I*t})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*3,0,7);x.fill()}
+ const es=sq17Ember();for(const f of F.em){const t=((now/1000)*.35*f.s*sp+f.p)%1,d=(1-t)*M*1.1*shrink,a=f.a+t*1.2;const px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d*.75,r=f.w*dpr*(1+t*1.5)*3;x.globalAlpha=I*t;x.drawImage(es,px-r,py-r,r*2,r*2)}x.globalAlpha=1;
  /* 수축 끝 → 하얀 폭발 */
  if(F.boom){const b=(now-F.boom)*sp;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.fillStyle=`rgba(255,250,235,${Math.max(0,1-b/900)})`;x.fillRect(0,0,W,H)}
  x.globalCompositeOperation='source-over';x.globalAlpha=1}
@@ -104,17 +105,17 @@ async function sq17b(){const Q=sq17();if(!sq17Pt()){sq17Obj();return}sqObjOf('SQ
  sqBgm('ep0silly');cutAnim('dy17','idle',{ms:240});await epSay(DY('결혼 선물.'));cutEmo('dy17','e:shine',1500);await wait(1200);
  /* 휴대용티슈가 검을 주워 베르에게 */
  await cutWalk('tis17',.47,sy+.02,{spd:.09,direct:true});cutAnim('tis17','idle',{ms:200});await wait(300);delete CUT.acts.sw17;try{SFX.play('open')}catch(e){}await wait(500);
- await cutWalk('tis17',.53,.6,{spd:.09,direct:true});cutAnim('tis17','idle',{ms:200});cutFace('tis17',1);await wait(300);cutEmo('ber17','e:heart',1500);try{SFX.play('buff')}catch(e){}await wait(1200);
+ await cutWalk('tis17',.655,.62,{spd:.09,direct:true});cutAnim('tis17','idle',{ms:200});cutFace('tis17',3);cutFace('ber17',1);await wait(300);cutEmo('ber17','e:heart',1500);try{SFX.play('buff')}catch(e){}await wait(1200);
  if(!sq17Pt()&&!Q.got){/* 장면 도중 파티가 바뀌는 일은 없지만, 혹시라도 */}
  sq17Grant();await sqCommit(sv=>sv.sq&&sv.sq.SQ_017&&sv.sq.SQ_017.got);toast('자동 저장 완료 ✔');await sq17c(true)}
 /* ---------- 획득 창 · SCENE 04 : 알 수 없는 집안 (보상 뒤 끊겼으면 여기부터 다시) ---------- */
 async function sq17c(live){const Q=sq17(),it=S.items.find(x=>x.id===Q.swordId);
- if(!live){await sq17Set();cutAct('tis17',uqActor('tissue'),.53,.6,'idle',{free:1,ms:200,flip:1});cutAct('ber17',uqActor('ber'),.58,.62,'idle',{free:1,ms:200});T2.x=.5;T2.y=.6;cutFace('me',0);sqBgm('ep0silly')}
+ if(!live){await sq17Set();cutAct('tis17',uqActor('tissue'),.655,.62,'idle',{free:1,ms:200});cutAct('ber17',uqActor('ber'),.58,.62,'idle',{free:1,ms:200,flip:1});T2.x=.5;T2.y=.6;cutFace('me',0);sqBgm('ep0silly')}
  await cutFade(.85,500);await acq4(SQ17A+'sword.png?v=1','★★★★ '+SQ17SW+' × 1','도야가 결혼 선물로 건넨 검. 무기(대검)'+itTxt(it));await cutFade(0,400);
  sqBgm('ep0calm');await wait(400);await epSay(DY('자녀계획은?'));await epSay(TS17('만들었던거같긴 한데 기억이 안나요..'));await epSay(DY('그렇구나.'));cutAnim('dy17','nod',{ms:240});
  sqBgm('');await wait(2200);cutEmo('me','sweat',1600);await epSay(I4('이건 대체 어찌 된 집안인가….'));await sq17Fin()}
 async function sq17Fin(){await cutFade(1,1200);const Q=sq17();Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});CUT.arrow=null;await sqCommit(sv=>sv.sq&&sv.sq.SQ_017&&sv.sq.SQ_017.done);epClear();dyEnd();
- await sqDone('17',SQ17T,`<span>획득 보상</span><p><img src="${SQ17A}sword_ic.png?v=1" alt="">${SQ17SW} ×1</p>`);toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,600)}
+ await sqDone('17',SQ17T,`<span>획득 보상</span><p><img src="${SQ17A}sword.png?v=1" alt="">${SQ17SW} ×1</p>`);toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,600)}
 
 /* ---------- 마스터실 도야에게 말 걸기 (#14 재회가 남아 있으면 그쪽 먼저) ---------- */
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='gmaster'&&!doyaOut()&&sqFree()&&!SQ.busy){const Q=sq17(),A=sq14();
