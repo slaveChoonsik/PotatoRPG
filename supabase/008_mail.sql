@@ -5,7 +5,7 @@
 -- 서버가 하는 일
 --   · 내가 누구인지는 로그인 세션(auth.uid())으로만 정해요. 화면에서 보낸 사용자 ID는 믿지 않아요.
 --   · 우편 보내기·삭제는 mail_admins 에 있는 계정만 할 수 있어요. 관리자 등록은 SQL Editor 에서만 해요(아래 맨 끝).
---   · 받는 사람은 닉네임(확정한 것)으로 찾거나, 비워 두면 전체 우편이에요.
+--   · 받는 사람은 닉네임(확정한 것)으로 찾은 한 명뿐이에요. 전체 유저에게 보내기는 없어요.
 --   · 받기는 한 사람이 한 우편을 한 번만. 서버가 받은 기록을 먼저 남기고 나서 아이템 목록을 돌려줘요.
 --   · 보낼 수 있는 아이템 종류와 한 번에 보낼 수 있는 최대 개수는 mail_item_ok() 에서 정해요.
 
@@ -21,7 +21,7 @@ create table if not exists public.mail_admins (
 
 create table if not exists public.mails (
   id bigserial primary key,
-  to_id uuid references auth.users(id) on delete cascade,   -- null 이면 전체 우편
+  to_id uuid not null references auth.users(id) on delete cascade,   -- 받는 사람 한 명 (전체 우편 없음)
   title text not null check (char_length(title) between 1 and 40),
   body  text not null default '' check (char_length(body) <= 500),
   items jsonb not null default '[]'::jsonb,                  -- [{"k":"gold","n":1000}, ...]
@@ -30,6 +30,10 @@ create table if not exists public.mails (
   expires_at timestamptz not null,
   deleted boolean not null default false
 );
+-- 예전 판(전체 우편 허용)을 이미 실행했어도 받는 사람이 꼭 있게 (데이터는 지우지 않음)
+do $$ begin
+  if not exists(select 1 from public.mails where to_id is null) then alter table public.mails alter column to_id set not null; end if;
+end $$;
 create index if not exists mails_to_idx on public.mails (to_id, created_at desc);
 
 create table if not exists public.mail_claims (
@@ -77,13 +81,12 @@ begin
   if me is null then raise exception 'login required'; end if;
   return coalesce((
     select json_agg(x order by x.created_at desc) from (
-      select m.id, m.title, m.body, m.items, m.created_at, m.expires_at, (m.to_id is null) as everyone,
+      select m.id, m.title, m.body, m.items, m.created_at, m.expires_at,
              c.claimed_at
         from public.mails m
         left join public.mail_claims c on c.mail_id = m.id and c.user_id = me
-       where not m.deleted and (m.to_id = me or m.to_id is null)
+       where not m.deleted and m.to_id = me
          and (c.claimed_at is not null or m.expires_at > now())
-         and (m.to_id is not null or m.created_at > (select created_at from auth.users where id = me) - interval '30 days')
        order by m.created_at desc limit 50) x), '[]'::json);
 end $$;
 revoke all on function public.get_mail() from public, anon;
@@ -94,7 +97,7 @@ create or replace function public.claim_mail(p_id bigint) returns json language 
 declare me uuid := auth.uid(); m public.mails; got int;
 begin
   if me is null then raise exception 'login required'; end if;
-  select * into m from public.mails where id = p_id and not deleted and (to_id = me or to_id is null);
+  select * into m from public.mails where id = p_id and not deleted and to_id = me;
   if not found then return json_build_object('ok', false, 'err', 'none'); end if;
   if m.expires_at <= now() then return json_build_object('ok', false, 'err', 'expired'); end if;
   insert into public.mail_claims (mail_id, user_id) values (p_id, me) on conflict do nothing;
@@ -111,7 +114,7 @@ create or replace function public.mail_is_admin() returns boolean language sql s
 revoke all on function public.mail_is_admin() from public, anon;
 grant execute on function public.mail_is_admin() to authenticated;
 
--- 보내기: p_nick 이 비어 있으면 전체 우편
+-- 보내기: 닉네임으로 찾은 한 명에게만 (비우면 거절)
 create or replace function public.mail_send(p_nick text, p_title text, p_body text, p_items jsonb, p_days int) returns json
 language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); tgt uuid; it jsonb; n int := 0; nid bigint;
@@ -128,16 +131,15 @@ begin
       return json_build_object('ok', false, 'err', 'item', 'k', it->>'k'); end if;
     n := n + 1;
   end loop;
-  if coalesce(btrim(p_nick), '') <> '' then
-    select id into tgt from public.profiles where nickname_set and lower(nickname) = lower(btrim(p_nick));
-    if tgt is null then return json_build_object('ok', false, 'err', 'nick'); end if;
-  end if;
+  if coalesce(btrim(p_nick), '') = '' then return json_build_object('ok', false, 'err', 'nick'); end if;
+  select id into tgt from public.profiles where nickname_set and lower(nickname) = lower(btrim(p_nick));
+  if tgt is null then return json_build_object('ok', false, 'err', 'nick'); end if;
   insert into public.mails (to_id, title, body, items, sender, expires_at)
     values (tgt, p_title, p_body,
             coalesce((select jsonb_agg(jsonb_build_object('k', e->>'k', 'n', (e->>'n')::int)) from jsonb_array_elements(coalesce(p_items, '[]'::jsonb)) e), '[]'::jsonb),
             me, now() + make_interval(days => p_days))
     returning id into nid;
-  return json_build_object('ok', true, 'id', nid, 'everyone', tgt is null);
+  return json_build_object('ok', true, 'id', nid);
 end $$;
 revoke all on function public.mail_send(text, text, text, jsonb, int) from public, anon;
 grant execute on function public.mail_send(text, text, text, jsonb, int) to authenticated;
@@ -148,7 +150,7 @@ begin
   if not public.mail_is_admin_of(auth.uid()) then raise exception 'not admin'; end if;
   return coalesce((select json_agg(x order by x.created_at desc) from (
     select m.id, m.title, m.items, m.created_at, m.expires_at, m.deleted,
-           case when m.to_id is null then null else (select nickname from public.profiles where id = m.to_id) end as to_nick,
+           (select nickname from public.profiles where id = m.to_id) as to_nick,
            (select count(*) from public.mail_claims c where c.mail_id = m.id)::int as claims
       from public.mails m order by m.created_at desc limit 30) x), '[]'::json);
 end $$;
