@@ -133,6 +133,8 @@ Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'�
 // 리더가 가시 벽에 부딪히면 벽을 때림 (3번이면 부서짐)
 {const _m=move;move=function(dx,dy){try{if(D&&D.lead&&D.lb&&D.lb.thorn&&!D.busy&&!D.dlgLock){const L=D.lead,X=L.x+dx,Y=L.y+dy,k=bKey(X,Y);if(D.lb.thorn[k]!=null){L.face=D4.findIndex(o=>o[0]===dx&&o[1]===dy);return pAct(()=>{lunge(L,L.face);D.lb.thorn[k]++;dpop(L.id,`가시 벽 ${D.lb.thorn[k]}/3`,'skill');try{SFX.play('slash')}catch(e){}if(D.lb.thorn[k]>=3){lSetG(X,Y,0);if(D.bmap)delete D.bmap[k];delete D.lb.thorn[k];dlog('가시 벽을 부쉈어요!','ok')}})}}}catch(e){console.error(e)}return _m.apply(this,arguments)}}
 {const _p=pAttack;pAttack=function(){try{if(D&&D.lead&&D.lb&&D.lb.thorn&&!D.busy&&!D.dlgLock){const L=D.lead,[dx,dy]=D4[L.face]||[0,0];if(D.lb.thorn[bKey(L.x+dx,L.y+dy)]!=null&&!frontFoe(L))return move(dx,dy)}}catch(e){console.error(e)}return _p.apply(this,arguments)}}
+// 전투 기록 상자(B) 밖에서 회복·피해 숫자를 띄우면 멈추던 문제 방지 (슈가 배달 회복·하트 카드·모발 이식 회복)
+{const _f=fx;fx=function(u,t,c){if(!B){try{if(D&&u&&u.id!=null)dpop(u.id,t,c)}catch(e){}return}return _f.apply(this,arguments)}}
 // 그리기 연결
 {const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{const b=lMainU();if(b&&D.lb&&!D.lb.over&&BPAT[b.type].under)BPAT[b.type].under(x,T,now||performance.now(),b)}catch(e){console.error('l under',e)}return r}}
 {const _w=bossWorld;bossWorld=function(x,T){const r=_w.apply(this,arguments);try{if(!D)return r;const now=performance.now(),b=lMainU();if(b&&D.lb&&!D.lb.over){const P=BPAT[b.type];if(P.over)P.over(x,T,now,b);lInfo(x,T,b)}lTauntDraw(x,T,now);lTbDraw(x,T,now)}catch(e){console.error('l over',e)}return r}}

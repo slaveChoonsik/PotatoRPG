@@ -69,7 +69,7 @@ BPAT.cboss={cd:[6,5],
 
 // 배달 졸개: 2턴에 1칸씩 슈가에게
 function bDeliv(u){const b=D.units.find(z=>z.id===u.deliv&&z.on&&z.hp>0);if(!b){u.on=false;return}if(u.dfrz)return;
- if(cheb(u,b)<=1){u.on=false;heal(b,b.maxhp*.04);dpop(b.id,'냠!','skill');dlog(`${b.name}이(가) 배달된 디저트를 먹고 체력을 회복했어요`,'bad');return}
+ if(cheb(u,b)<=1){u.on=false;withB(b,9,0,2,()=>heal(b,b.maxhp*.04));dpop(b.id,'냠!','skill');dlog(`${b.name}이(가) 배달된 디저트를 먹고 체력을 회복했어요`,'bad');return}
  u.dt=(u.dt||0)+1;if(u.dt%2)return;const s=bStep(u,(x,y)=>cheb({x,y},b)<=1);if(s)stepUnit(u,s[0],s[1])}
 
 /* ----- 연세탈모의원 5층 「원장」 (1막 hboss → 2막 hboss2) ----- */
