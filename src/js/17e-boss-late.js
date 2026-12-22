@@ -9,7 +9,7 @@ LMAIN.bboss2=LMAIN.pboss;
 Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[1.3,1.15],bboss2:[1.3,1.15],iboss:[1.35,1.2],kboss:[1.4,1.2]});
 Object.assign(BCAP,{bboss:.6,pboss:.6,bboss2:.6,iboss:.6,kboss:.6});
 Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=2',pboss:'assets/castle/pboss_face.png?v=2',bboss2:'assets/castle/bboss2_face.png?v=2',iboss:'assets/ice/iboss_face.png?v=2',kboss:'assets/fox/kboss_face.png?v=1'});
-Object.assign(BGRG,{bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
+Object.assign(BGRG,{cboss:'칼로리 계산… 안 했어…',hboss:'가발… 가발 어디 감…',hboss2:'가발… 가발 어디 감…',bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
 const BTANK={bboss:'soft',pboss:1,iboss:1,kboss:1};
 /* 보스 그림 크기 (칸은 2×2 그대로, 그림만 크게) · 12-boss-big.js bigDraw 에서 씀 */
 function bossScale(u){if(!u)return 1;if(LMAIN[u.type]||u.type==='cboss'||u.type==='hboss'||u.type==='hboss2')return 1.75;if(u.type==='joker'||u.type==='fmid')return 1.5;return 1.4}
@@ -58,7 +58,7 @@ function lWarn(u,o){const M=lmOf(u)||{};const W=Object.assign({u:u.id,t:[],cd:1,
 function lPick(u,P){const act=u.act||1,M=lmOf(u);const L=P.pats.filter(p=>(!p.act||p.act.includes(act))&&(!p.who||p.who===u.type)&&(!p.ok||p.ok(u)));
  for(const p of L.filter(p=>p.per)){const per=typeof p.per==='function'?p.per(u,act):p.per;u.pt=u.pt||{};if(u.pt[p.k]==null)u.pt[p.k]=p.first!=null?D.turn-per+p.first:D.turn;if(D.turn-u.pt[p.k]>=per){u.pt[p.k]=D.turn;return p}}
  const cd=M.cd[Math.min(act,M.cd.length)-1];if(u.lastR==null)u.lastR=D.turn-Math.max(0,cd-3);if(D.turn-u.lastR<cd)return null;
- const R=L.filter(p=>!p.per);if(!R.length)return null;u.lastR=D.turn;u.pi=u.pi||0;return R[u.pi++%R.length]}
+ const R=L.filter(p=>!p.per);if(!R.length)return null;u.lastR=D.turn;const pr=R.find(p=>p.prio);if(pr&&u.lastK!==pr.k){u.lastK=pr.k;return pr}u.pi=u.pi||0;const q=R.filter(p=>!p.prio||R.length===1);const r=q.length?q[u.pi++%q.length]:R[0];u.lastK=r.k;return r}
 /* 공용 start: 주기 패턴 → 순환 패턴 → (후반) 막간 연타 */
 function lStart(u){const P=BPAT[u.type];if(P.pre){const r=P.pre(u);if(r!=null)return r}if(!bAl().some(a=>cheb(a,u)<=12))return false;
  const p=lPick(u,P);if(p){try{if(p.go(u)!==false)return true}catch(e){console.error('lStart',e)}}
@@ -95,6 +95,7 @@ function lTankHit(b,t,mul,soft){let r;const ta=tankU(t),tn=!!t.st.taunt;
 {const _c=bCut;bCut=function(u,W){if(W&&W._cut)return;if(W)W._cut=1;return _c.apply(this,arguments)}}
 // 아군이 받는 피해: 무방비·호박 +50%, 보스별 보정(스포트라이트 등)
 {const _h=hit;hit=function(u,t,m,o){if(D&&D.lb&&t&&u&&t.side==='a'&&u.side==='e'){let k=1;if(t.st.expo)k*=1.5;if(t.st.pump)k*=1.5;const b=lMainU(),P=b&&BPAT[b.type];if(P&&P.ally)k*=P.ally(t,u);m*=k}return _h.call(this,u,t,m,o)}}
+{const _h=hit;hit=function(u,t,m,o){if(D&&t&&t.lk==='tail'&&u&&u.side==='a'){const b=D.units.find(z=>z.type==='kboss'&&z.on);if(b){const [cx,cy]=bCen(b),tx=t.x-cx,ty=t.y-cy,ax=u.x-cx,ay=u.y-cy;if(ax*tx+ay*ty<0){if(!D.lb||!D.lb.tailMsg||performance.now()-D.lb.tailMsg>1500){if(D.lb)D.lb.tailMsg=performance.now();dlog('꼬리는 정면에선 못 베요 · 보스 옆이나 뒤로 돌아가세요','bad')}dpop(t.id,'막힘','skill');return 0}}}return _h.apply(this,arguments)}}
 {const _d=doSkill;doSkill=function(u,k,p){const t0=u.st&&u.st.taunt||0;if(D)D.curActor=u;try{return _d.apply(this,arguments)}finally{if(D){D.curActor=null;if(u.side==='a'&&(u.st.taunt||0)>t0){const b=lMainU(),P=b&&BPAT[b.type];if(P&&P.onTaunt)try{P.onTaunt(u)}catch(e){console.error(e)}}}}}}
 {const _h=heal;heal=function(t,amt){if(D&&D.curActor&&D.curActor.side==='a'){D.healBy=D.healBy||{};D.healBy[D.curActor.id]=(D.healBy[D.curActor.id]||0)+amt}return _h.apply(this,arguments)}}
 // 새 상태: expo 무방비 · pump 호박(행동 불가) · dizzy 어지러움 · charm 매혹 · bthorn 가시
@@ -108,7 +109,7 @@ Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'�
 {const _i=inTele;inTele=function(x,y){if(_i.apply(this,arguments))return true;if(!D||!D.lb)return false;const W=D.warn;if(W&&W.lb&&!W.tb&&W.t&&W.t.some(([a,b])=>a===x&&b===y))return true;const b=lMainU(),P=b&&BPAT[b.type];return!!(P&&P.danger&&P.danger(x,y))}}
 // 동료 AI: 탱커는 탱버·회전 예고 때 도발 궁극기 먼저, 탱버 대상이 된 비탱커는 탱커 쪽으로
 {const _a=aAI;aAI=function(u){try{if(D&&D.lb&&u.hp>0){const W=D.warn,b=W&&D.units.find(z=>z.id===W.u);
- if(W&&(W.tb||bStop(W)==='taunt')&&tankU(u)){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k!=='atk'){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}const tg=D.units.find(z=>z.id===W.tid);if(tg&&tg!==u&&cheb(u,tg)>1){const s=stepToward(u,tg.x,tg.y,400,true);if(s){stepUnit(u,...s);return}}}
+ if(W&&(W.tb||bStop(W)==='taunt')&&W.k!=='gpdW'&&tankU(u)){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k!=='atk'){const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}const tg=D.units.find(z=>z.id===W.tid);if(tg&&tg!==u&&cheb(u,tg)>1){const s=stepToward(u,tg.x,tg.y,400,true);if(s){stepUnit(u,...s);return}}}
  if(W&&W.tb&&W.tid===u.id&&!tankU(u)){const tk=bAl().find(tankU);if(tk&&cheb(u,tk)>1){const s=safeStep(u,stepToward(u,tk.x,tk.y,400,true));if(s){stepUnit(u,...s);return}}}
  if(W&&b&&['groggy','obj'].includes(bStop(W))){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k==='atk'){const tg=bStop(W)==='obj'?D.units.find(z=>z.on&&z.hp>0&&z.bobj===W.u&&man(z,u)===1):man(b,u)===1?b:null;if(tg){faceTo(u,tg);const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}}}}}catch(e){console.error('l aAI',e)}return _a(u)}}
 // 보스가 쓰러지면 맵·규칙 원래대로, 층을 옮기면 초기화
@@ -129,6 +130,7 @@ Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'�
 {const _g=gGain;gGain=function(u,n){if(D&&D.lb&&D.lb.spots&&u&&u.side==='a'&&lInSpot(u.x,u.y))n*=2;return _g(u,n)}}
 // 리더가 가시 벽에 부딪히면 벽을 때림 (3번이면 부서짐)
 {const _m=move;move=function(dx,dy){try{if(D&&D.lead&&D.lb&&D.lb.thorn&&!D.busy&&!D.dlgLock){const L=D.lead,X=L.x+dx,Y=L.y+dy,k=bKey(X,Y);if(D.lb.thorn[k]!=null){L.face=D4.findIndex(o=>o[0]===dx&&o[1]===dy);return pAct(()=>{lunge(L,L.face);D.lb.thorn[k]++;dpop(L.id,`가시 벽 ${D.lb.thorn[k]}/3`,'skill');try{SFX.play('slash')}catch(e){}if(D.lb.thorn[k]>=3){lSetG(X,Y,0);if(D.bmap)delete D.bmap[k];delete D.lb.thorn[k];dlog('가시 벽을 부쉈어요!','ok')}})}}}catch(e){console.error(e)}return _m.apply(this,arguments)}}
+{const _p=pAttack;pAttack=function(){try{if(D&&D.lead&&D.lb&&D.lb.thorn&&!D.busy&&!D.dlgLock){const L=D.lead,[dx,dy]=D4[L.face]||[0,0];if(D.lb.thorn[bKey(L.x+dx,L.y+dy)]!=null&&!frontFoe(L))return move(dx,dy)}}catch(e){console.error(e)}return _p.apply(this,arguments)}}
 // 그리기 연결
 {const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{const b=lMainU();if(b&&D.lb&&!D.lb.over&&BPAT[b.type].under)BPAT[b.type].under(x,T,now||performance.now(),b)}catch(e){console.error('l under',e)}return r}}
 {const _w=bossWorld;bossWorld=function(x,T){const r=_w.apply(this,arguments);try{if(!D)return r;const now=performance.now(),b=lMainU();if(b&&D.lb&&!D.lb.over){const P=BPAT[b.type];if(P.over)P.over(x,T,now,b);lInfo(x,T,b)}lTauntDraw(x,T,now);lTbDraw(x,T,now)}catch(e){console.error('l over',e)}return r}}
@@ -198,13 +200,14 @@ function duoLand(){for(const u of [duoP(),duoB()]){if(!u)continue;const q=bigNea
 function duoBreak(){D.lb.gpd=null;if(D.warn&&['spin','gpdW'].includes(D.warn.k))D.warn=null;for(const u of [duoP(),duoB()]){if(!u)continue;u.st.stun=Math.max(u.st.stun||0,1);u.st.dizzy=2;u.brk=Math.max(0,(u.brk||0)-30);dpop(u.id,'어지러움','crit')}duoLand();lSay([LBL('pboss','어, 어지러워…'),LBL('bboss2','손을… 놓쳤다…')],200);dlog('두 프리마의 손이 풀렸어요! 1턴 동안 어지러움 · 받는 피해 +30%','gold')}
 function duoSpin(){const P=duoP(),B=duoB();if(!P||!B)return false;const [m1,m2]=[bCen(P),bCen(B)];let ax=Math.round(((m1[0]+m2[0])/2)*.6+D.W/2*.4),ay=Math.round(((m1[1]+m2[1])/2)*.6+D.H/2*.4);const q=freeNear(ax,ay,6)||[ax,ay];D.lb.gpd={ax:q[0],ay:q[1],ang:0,dir:1,n:0,rev:P.act===3};
  lHint('회전이 시작되면 탱커가 도발(보스 4칸 안)해서 손을 떼어 낼 수 있어요 · 축 바로 옆 칸은 안전해요','gpd');
- return lWarn(P,{lb:1,k:'gpdW',nm:'그랑 파 드 되',stop:'taunt',cd:3,duo:1,t:[],say:[LBL('pboss','손 잡아, 블루! 한 바퀴만 더~♪'),LBL('bboss2','박자 맞춰. 하나, 둘, 셋, 넷.')],onCut(){duoBreak()},
+ return lWarn(P,{lb:1,k:'gpdW',nm:'그랑 파 드 되',stop:'taunt',cd:3,duo:1,t:[],step(){const G=D.lb.gpd;if(!G)return;for(const [u,o] of [[duoP(),0],[duoB(),Math.PI]]){if(!u)continue;const gx=Math.round(G.ax+Math.cos(G.ang+o)*3-.5),gy=Math.round(G.ay+Math.sin(G.ang+o)*3-.5);for(let i=0;i<2;i++){const dx=Math.sign(gx-u.x),dy=Math.sign(gy-u.y);if(!dx&&!dy)break;const c=[[dx,dy],[dx,0],[0,dy]].find(([a,b])=>(a||b)&&bigFree(u.x+a,u.y+b,2,u));if(!c)break;u.ax=u.x;u.ay=u.y;u.at=performance.now();u.x+=c[0];u.y+=c[1]}}},say:[LBL('pboss','손 잡아, 블루! 한 바퀴만 더~♪'),LBL('bboss2','박자 맞춰. 하나, 둘, 셋, 넷.')],onCut(){duoBreak()},
   res(b){const G=D.lb.gpd;if(!G)return;duoPlace(G);lWarn(b,{lb:1,k:'spin',nm:'회전',stop:'taunt',cd:4,duo:1,t:duoSector(G,G.ang,G.ang+G.dir*Math.PI/2),onCut(){duoBreak()},
    step(b2,W){const G=D.lb.gpd;if(!G)return;const a0=G.ang,a1=a0+G.dir*Math.PI/2,C=duoSector(G,a0,a1);for(const a of bAl())if(inCells(C,a)){lHit(b2,a,1.2);const ta=Math.atan2(a.y-G.ay,a.x-G.ax)+G.dir*Math.PI/2,nx=a.x+Math.round(Math.cos(ta)),ny=a.y+Math.round(Math.sin(ta));if(dWalk(nx,ny)&&!occAt(nx,ny)){stepUnit(a,nx,ny);if(a===D.lead)syncLead(true)}}
-    dflash(C,'#ff9ad0');bBoom(4);G.ang=a1;G.n++;if(G.rev&&G.n===2){G.dir*=-1;G.flip=performance.now();dlog('회전 방향이 바뀌었어요!','red')}duoPlace(G);W.t=duoSector(G,G.ang,G.ang+G.dir*Math.PI/2)},
+    dflash(C,'#ff9ad0');bBoom(4);G.ang=a1;G.n++;if(G.rev&&G.n===1){G.flip=performance.now();dlog('다음 차례에 회전 방향이 바뀌어요!','red')}if(G.rev&&G.n===2){G.dir*=-1;G.flip=performance.now();dlog('회전 방향이 바뀌었어요!','red')}duoPlace(G);W.t=duoSector(G,G.ang,G.ang+G.dir*Math.PI/2)},
    res(b2){const G=D.lb.gpd;D.lb.gpd=null;if(!G)return;const ring=lCells((x,y)=>Math.abs(Math.hypot(x-G.ax,y-G.ay)-3)<.7);for(const a of bAl())if(inCells(ring,a))lHit(b2,a,1.4);dflash(ring,'#ffd0f0');bBoom(8);D.lb.inStripe={t:2,ax:G.ax,ay:G.ay};lSay([LBL('pboss','브라보~!'),LBL('bboss2','브라보~!')],300);duoLand()}})}})}
 function duoSwap(){const P=duoP(),B=duoB();if(!P||!B)return false;const out=P.duoBack?B:P,inn=P.duoBack?P:B,t=bTarget(inn,'near');if(!t)return false;
- return lWarn(out,{lb:1,k:'swap',nm:'교대 공연',stop:'no',cd:1,t:lSq(t.x,t.y,1),duo:1,res(b,W){const q=bigNear(t.x-1,t.y-1,2,inn,4);inn.duoBack=0;inn.inv=0;if(q){inn.x=q[0];inn.y=q[1];inn.ax=null}for(const a of bAl())if(inCells(W.t,a))lHit(inn,a,1);dflash(W.t,'#ffb0e0');bBoom(6);
+ const [o1,o2]=bCen(out),[i1,i2]=bCen(inn),mx=(o1+i1)/2,my=(o2+i2)/2,rr=Math.max(1.5,Math.hypot(o1-i1,o2-i2)/2),a0=Math.atan2(o2-my,o1-mx),arc=lCells((x,y)=>{const d=Math.hypot(x-mx,y-my);if(Math.abs(d-rr)>1)return false;let a=Math.atan2(y-my,x-mx)-a0;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);return a<=Math.PI+.05});
+ return lWarn(out,{lb:1,k:'swap',nm:'회전 교대',stop:'no',cd:1,t:lSq(t.x,t.y,1).concat(arc),duo:1,res(b,W){for(const a of bAl())if(inCells(arc,a))lHit(b,a,1);dflash(arc,'#ffd0f0');const q=bigNear(t.x-1,t.y-1,2,inn,4);inn.duoBack=0;inn.inv=0;if(q){inn.x=q[0];inn.y=q[1];inn.ax=null}const LZ=lSq(t.x,t.y,1);for(const a of bAl())if(inCells(LZ,a))lHit(inn,a,1);dflash(LZ,'#ffb0e0');bBoom(6);
   out.duoBack=1;out.inv=1;const top=lCells((x,y)=>bigFree(x,y,2,out)).sort((p,q)=>p[1]-q[1]||Math.abs(p[0]-D.W/2)-Math.abs(q[0]-D.W/2))[0];if(top){out.x=top[0];out.y=top[1];out.ax=null}dlog(`${out.name}이(가) 백스테이지로, ${inn.name}이(가) 무대로!`,'red')}})}
 BPAT.pboss={cd:[1],cdf:()=>1,
  acts:[{t:'스포트라이트'},{t:'교대 공연'},{t:'피날레'}],
@@ -257,7 +260,7 @@ BPAT.iboss={cd:[1],cdf:()=>1,
   bTank({k:'hammer',n:'빙하 망치',per:4,first:2,mul:3.0,say:'얼음은 단단한 것부터 깨는 거란다.',after(b,t,r){if(t.hp<=0)return;if(t.st.freeze){lHit(b,t,1.0);dpop(t.id,'산산조각!','crit')}t.st.freeze=Math.max(t.st.freeze||0,2);dpop(t.id,'빙결','crit');if(r==='taunt')lSay([LBL('iboss','어머, 안 깨지네?')],300)}}),
   {k:'icicle',act:[1,2],go(u){const I=[...(D.lb.ice||[])].map(k=>k.split(',').map(Number)),A=bAl(),C=[];for(let i=0;i<3;i++){const a=A[i%A.length];let c=[a.x+R(-1,1),a.y+R(-1,1)];if(I.length&&Math.random()<.6){I.sort((p,q)=>Math.hypot(p[0]-a.x,p[1]-a.y)-Math.hypot(q[0]-a.x,q[1]-a.y));c=I[R(0,Math.min(6,I.length-1))]}for(const z of lSq(c[0],c[1],1))if(!C.some(q=>q[0]===z[0]&&q[1]===z[1]))C.push(z)}
    return lWarn(u,{lb:1,k:'icicle',nm:'고드름 낙하',cd:2,t:C,res(b,W){for(const a of bAl())if(inCells(W.t,a))lHit(b,a,1.4);dflash(W.t,'#bfe8ff');bBoom(6)}})}},
-  {k:'laser',act:[2],per:5,first:2,go(u){const s=iceLaser(u).flat();if(!s.length)return false;lHint('얼음 거울을 부수면 그쪽 레이저가 사라져요','mirror');
+  {k:'laser',act:[2],per:3,first:1,go(u){const s=iceLaser(u).flat();if(!s.length)return false;lHint('얼음 거울을 부수면 그쪽 레이저가 사라져요','mirror');
    return lWarn(u,{lb:1,k:'laser',nm:'거울 레이저',stop:'obj',objN:'얼음 거울',cd:3,t:s,step(b,W){W.t=iceLaser(b).flat();if(!W.t.length){D.warn=null;dlog('거울을 모두 부숴서 레이저가 사라졌어요!','gold')}},res(b){const s=iceLaser(b).flat();for(const a of bAl())if(inCells(s,a))lHit(b,a,1.8);dflash(s,'#9ae8ff');bBoom(8)}})}},
   {k:'mark',act:[2,3],go(u){const t=bTarget(u,'heal');if(!t)return false;return lWarn(u,{lb:1,k:'mark',nm:'빙결 표식',cd:2,tid:t.id,t:lSq(t.x,t.y,1),step(b,W){const c=D.units.find(z=>z.id===W.tid);if(c)W.t=lSq(c.x,c.y,1)},res(b,W){for(const a of bAl())if(inCells(W.t,a)){lHit(b,a,1.4);a.st.freeze=Math.max(a.st.freeze||0,1)}dflash(W.t,'#bfe8ff');bBoom(6)}})}}],
  inter:u=>lInter(u),
@@ -286,7 +289,7 @@ BPAT.kboss={cd:[1],cdf:()=>1,
  pats:[
   bTank({k:'claw',n:'천호의 발톱',per:4,first:2,mul:2.4,hits:2,next(b,t){if(t.st.taunt&&tankU(t)&&t.hp>0)return t;return bAl().filter(a=>a!==t).sort((p,q)=>thrOf(q)-thrOf(p))[0]||t},
    after(b,t,r,i){if(r==='taunt'&&i===0)lSay([LBL('kboss','흐응, 제법 단단한 아이를 데려왔구나.')],300)},end(b){if(b.act===2){const t=bTarget(b,'tb');if(t){dlog('그림자 분신도 발톱을 휘둘러요!','red');lTankHit(b,t,.6)}}}}),
-  {k:'charm',ok:()=>!D.lb.seal.charm,go(u){const t0=lTaunter(u,null)||bTarget(u,'atk');if(!t0)return false;return lWarn(u,{lb:1,k:'charm',tk:'charm',nm:'구미호의 유혹',cd:2,tid:t0.id,t:[[t0.x,t0.y]],say:'이리 오렴. 내 편이 되면 덜 아플 거야.',step(b,W){const n=lTaunter(b,null);if(n)W.tid=n.id;const c=D.units.find(z=>z.id===W.tid);if(c)W.t=[[c.x,c.y]]},res(b,W){const t=D.units.find(z=>z.id===W.tid&&z.on&&z.hp>0);if(!t)return;t.st.charm=2;dpop(t.id,'매혹!','crit');dlog(`${t.name}이(가) 매혹됐어요! 2턴 동안 같은 편을 공격해요`,'red')}})}},
+  {k:'charm',prio:1,ok:()=>!D.lb.seal.charm,go(u){const t0=lTaunter(u,null)||bTarget(u,'atk');if(!t0)return false;return lWarn(u,{lb:1,k:'charm',tk:'charm',nm:'구미호의 유혹',cd:2,tid:t0.id,t:[[t0.x,t0.y]],say:'이리 오렴. 내 편이 되면 덜 아플 거야.',step(b,W){const n=lTaunter(b,null);if(n)W.tid=n.id;const c=D.units.find(z=>z.id===W.tid);if(c)W.t=[[c.x,c.y]]},res(b,W){const t=D.units.find(z=>z.id===W.tid&&z.on&&z.hp>0);if(!t)return;t.st.charm=2;dpop(t.id,'매혹!','crit');dlog(`${t.name}이(가) 매혹됐어요! 2턴 동안 같은 편을 공격해요`,'red')}})}},
   {k:'rain',ok:()=>!D.lb.seal.rain,go:u=>foxRain(u,3)},
   {k:'gate',ok:()=>!D.lb.seal.torii&&D.lb.gates&&D.lb.gates.length>0,go(u){const t=bTarget(u,'far');if(!t||cheb(u,t)<=2)return false;const q=bigNear(t.x+1,t.y,2,u,3);if(!q)return false;const Z=lSq(q[0],q[1],2).filter(([x,y])=>cheb({x,y},{x:q[0],y:q[1],big:2})===1);D.lb.gateGlow=performance.now();
    return lWarn(u,{lb:1,k:'gate',tk:'torii',nm:'도리이 이동',cd:1,t:Z,dest:q,res(b,W){if(!bigFree(W.dest[0],W.dest[1],2,b))return;b.x=W.dest[0];b.y=W.dest[1];b.ax=null;try{SFX.play('portal')}catch(e){}for(const a of bAl())if(inCells(W.t,a))lHit(b,a,1);dflash(W.t,'#ff5a4a');dlog(`${b.name}이(가) 도리이로 뒷줄 옆에 나타났어요!`,'red')}})}},
