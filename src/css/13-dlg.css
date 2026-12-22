@@ -1,0 +1,5 @@
+/* 대사창 글자 칸 배경 투명 (assets/ui/dlg_t.png, tools/dlgclear.py) — 글자는 흰색 + 테두리로 어디서나 읽히게 */
+#dlg:not(.kw) .dt{color:#fff;text-shadow:-1.5px -1.5px 0 #2a1430,1.5px -1.5px 0 #2a1430,-1.5px 1.5px 0 #2a1430,1.5px 1.5px 0 #2a1430,0 0 6px #000c,0 2px 4px #000a}
+#dlg.kin .dt{color:#e4dcff}
+#dlg:not(.kw) .dk{color:#fff;text-shadow:0 0 3px #2a1430,0 1px 2px #000}
+#dlg:not(.kw) .dt em.hl{color:#ff6a7a}
