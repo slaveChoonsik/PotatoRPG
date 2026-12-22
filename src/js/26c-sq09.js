@@ -90,7 +90,8 @@ async function sq9Fin(){await cutFade(1,900);const Q=sq9();sq9Up();Object.assign
 /* ---------- 배치 · 발동 · 이어하기 ---------- */
 function sq9Follow(x,y){sqfOn([['doc9',d9K(),x,y]]);if(CUT.acts.doc9)CUT.acts.doc9.wand=1}
 /* 지금 의사맨을 이 퀘스트가 데리고 있는지 (수용소의 평소 의사맨은 잠시 숨김) */
-function sq9Has(){const Q=S&&S.sq&&S.sq.SQ_009;return !!Q&&!mainOn()&&!SQC.on&&!SQF.ids.includes('docF')&&(['AVAILABLE','STARTED','POWERUP_REQUEST','MASTER_CONDITION'].includes(Q.st)||D9GO.includes(Q.st))}
+function sq9Has(){const Q=S&&S.sq&&S.sq.SQ_009,Q5=S&&S.sq&&S.sq.SQ_025;if(Q5&&!Q5.mir&&!Q5.done&&Q&&Q.st==='AVAILABLE')return false; // 서브퀘 #25가 수용소 의사맨과 먼저 이야기해야 하면 양보
+ return !!Q&&!mainOn()&&!SQC.on&&!SQF.ids.includes('docF')&&(['AVAILABLE','STARTED','POWERUP_REQUEST','MASTER_CONDITION'].includes(Q.st)||D9GO.includes(Q.st))}
 {const _h=t2H;t2H=P=>{const L=_h(P),a=CUT.acts.doc9N;return a&&!CUT.on&&P===T2P.camp&&T2.pan==='camp'?[{id:'sq9doc',n:'의사맨 · 대화',r:[a.x-.035,a.y-.13,a.x+.035,a.y+.01],door:[a.x+.05,a.y+.01]}].concat(L):L}}
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='sq9doc'){if(sq9()&&sq9().st==='AVAILABLE'&&sqFree()){delete CUT.acts.doc9N;sqRun(sq9a)}return true}return _i(o)}}
 function sq9Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;S.sq=S.sq||{};const pan=SCREEN==='village'?T2.pan:null;let Q=S.sq.SQ_009;

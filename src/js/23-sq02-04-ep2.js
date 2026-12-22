@@ -226,7 +226,7 @@ setInterval(sqPoll3,600);
 function sqNpcs(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined'||!sqFreeB())return;const pan=SCREEN==='village'?T2.pan:null,Q2=S.sq&&S.sq.SQ_002;
  const put=(id,k,on,x,y,anim,o)=>{if(!on){delete CUT.acts[id];return}if(!CUT.acts[id]||CUT.acts[id].pan!==pan){const q=cutSnap(T2P[pan],x,y);cutAct(id,k,q[0],q[1],anim,o)}};
  const doc=pan==='camp'&&Q2&&['AVAILABLE','COMPLETED'].includes(Q2.st)&&!SQC.on&&!sq9Has(); // 서브퀘 #09가 데리고 있으면 숨김
- put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=Q2.st==='AVAILABLE'&&!mainOn()?1:0;
+ put('docN','doc',doc,.66,.45,'idle');if(doc)CUT.acts.docN.mark=(Q2.st==='AVAILABLE'||(Q2.st==='COMPLETED'&&S.sq.SQ_025&&S.sq.SQ_025.st==='AVAILABLE'))&&!mainOn()?1:0;
  put('rookN','rookie',pan==='ghq2'&&S.rookieNPC,.30,.64,'doc',{ms:420});
  }catch(e){console.error('sqNpcs',e)}}
 setInterval(sqNpcs,600);
