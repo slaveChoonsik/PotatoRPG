@@ -25,3 +25,10 @@ function dlvFl(f){const t=D&&D.th&&DLV[D.th];return t?1+(fmul(f)-1)*t.s:fmul(f)}
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{const T=D&&D.th&&DLV[D.th],d=EN[t];if(!T||!d)return e;
  const dt=DT(),mid=d.boss&&dt&&dt.mid&&D.floor===dt.mid&&T.mh,k=d.boss?(mid?[T.mh,T.ma,T.md]:[T.bh,T.ba,T.bd]):[T.h,T.a,T.d],fa=dlvFl(D.floor),n=fa/fmul(D.floor),nd=(1+(fa-1)*.5)/fmul(D.floor);
  e.maxhp=e.hp=Math.max(1,Math.round(e.maxhp*n*k[0]));e.atk=Math.max(1,Math.round(e.atk*n*k[1]));e.def=Math.max(0,Math.round(e.def*nd*k[2]))}catch(_){}return e}}
+/* 초반 던전 (2026-12-22 사용자 "초반 던전 난이도라던가 다시 체크해줘"): 테마가 없는 광진마트·지하 미궁.
+   테스트 서버 실전: 마트 1층 Lv2(무기만) 2명 체력 97% 유지, 문어 Lv4 2명 14턴·최저 체력 88% → 거의 안 아픔(방어에 막혀 1~2 피해).
+   mart f: 층별 [체력, 공격] 배율(1층은 튜토리얼 첫 전투라 덜 올림), b: 문어 [체력, 공격] · cave: 지하 미궁 [체력, 공격] */
+const DLV0={mart:{f:[[1.15,1.5],[1.3,1.9],[1.4,2]],b:[2.2,2.2]},cave:null};
+{const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{if(!D||D.th||D.cafe||D.novice||D.raid||D.ep4||D.octoRaid)return e;const d=EN[t];if(!d)return e;
+ let k=null;if(D.mart){const T=DLV0.mart;k=d.boss?T.b:T.f[Math.max(0,Math.min(T.f.length,D.floor|0)-1)]}else if(DLV0.cave)k=d.boss&&DLV0.cave.b?DLV0.cave.b:DLV0.cave.f;
+ if(!k)return e;e.maxhp=e.hp=Math.max(1,Math.round(e.maxhp*k[0]));e.atk=Math.max(1,Math.round(e.atk*k[1]))}catch(_){}return e}}
