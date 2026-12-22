@@ -2121,7 +2121,7 @@ function dlgShow(lines,o={}){return new Promise(res=>{let i=0;const d=document.c
   const t=d.querySelector('.dt'),HL=typeof L==='object'&&L.hl,fm=v=>HL?esc(v).split(HL).join(`<em class="hl">${HL}</em>`):esc(v),SEG=dlgSeg(tx),put=v=>{const n=v.length;t.innerHTML=SEG.map(([a,b])=>{const ty=tx.slice(a,Math.min(b,Math.max(a,n))),gh=tx.slice(Math.max(a,Math.min(b,n)),b);return`<span class="ds">${ty?fm(ty):''}${gh?`<span class="ghost">${fm(gh)}</span>`:''}</span>`}).join(' ');if(n>=tx.length)d._done=1};d._done=0;
   /* 얼굴·틀 그림이 다 불러와진 뒤에 글자를 쓰기 시작 (그림보다 글자가 먼저 나오지 않게, 최대 1.5초 대기) */
   const pend=[...d.querySelectorAll('img')].filter(im=>!(im.complete&&im.naturalWidth));d._full=()=>{};
-  const start=()=>{if(d._gone)return;d.style.visibility='';/* 소리는 대화창이 화면에 뜨는 순간 같이 */if(K==='w'){try{SFX.play('nu')}catch(e){}}if(typeof L==='object'&&L.snd){try{SFX.play(L.snd)}catch(e){}}let c=0;TYPEW.play();const iv=setInterval(()=>{c++;put(tx.slice(0,c));if(c>=tx.length){clearInterval(iv);TYPEW.stop();if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}},28);d._iv=iv;d._full=()=>{clearInterval(iv);TYPEW.stop();put(tx);if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}};
+  const start=()=>{if(d._gone)return;d.style.visibility='';if(typeof dlgAuto==='function')dlgAuto(d);/* 소리는 대화창이 화면에 뜨는 순간 같이 */if(K==='w'){try{SFX.play('nu')}catch(e){}}if(typeof L==='object'&&L.snd){try{SFX.play(L.snd)}catch(e){}}let c=0;TYPEW.play();const iv=setInterval(()=>{c++;put(tx.slice(0,c));if(c>=tx.length){clearInterval(iv);TYPEW.stop();if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}},28);d._iv=iv;d._full=()=>{clearInterval(iv);TYPEW.stop();put(tx);if(window.EP0AUTO){clearTimeout(at);at=setTimeout(nx,Math.max(700,tx.length*45))}}};
   if(!pend.length)start();else{d.style.visibility='hidden';Promise.race([Promise.all(pend.map(im=>new Promise(r=>{if(im.complete)return r();im.addEventListener('load',r,{once:1});im.addEventListener('error',r,{once:1})}))),new Promise(r=>setTimeout(r,1500))]).then(start)}};
  const nx=()=>{if(d.style.visibility==='hidden')return;if(!d._done){d._full();return}clearTimeout(at);i++;if(i>=lines.length){TYPEW.stop();d._gone=1;d.remove();removeEventListener('keydown',kd,true);res()}else set()};
  const kd=e=>{if(['z','Z','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();nx()}};
@@ -10952,6 +10952,23 @@ function spdxRoll(u){if(!D||!u||u.side!=='a'||!u.on||u.hp<=0||u._xT===D.turn||!i
 {const _w=worldTurn;worldTurn=eo=>{const r=_w(eo);if(eo||!D||!onMap('a').length)return r;
  for(const u of (D.party||[]).slice()){if(!D||!onMap('e').length)break;if(u===D.lead||!u.on||u.hp<=0||u.skipT||u.st&&(u.st.stun||u.st.freeze))continue;if(D.chained&&D.chained.has(u))continue;if(spdxRoll(u)){aAI(u);reap()}}
  if(D){if(!onMap('a').length){dSync();return wipe()}dSync();hud()}return r}}
+/* ===== 대사창이 캐릭터를 가리면 위로 (2026-12-23 점검) =====
+   컷신 대사가 뜰 때, 화면 아래쪽에 선 주인공·배우가 대사창 뒤로 통째로 숨으면 그 줄만 대사창을 위(.top)로 올린다.
+   위로 올렸을 때 다른 캐릭터를 가리게 되면 그대로 둔다. 장면이 직접 EP0.dlgTop을 정한 곳은 건드리지 않는다. */
+function dlgAuto(d){try{
+ if(d&&!d.isConnected){if(!d._dla){d._dla=1;requestAnimationFrame(()=>{d._dla=0;if(d.isConnected)dlgAuto(d)})}return}
+ if(!d||!CUT.on||SCREEN!=='village'||d.classList.contains('top')||d.classList.contains('kw')||d.classList.contains('side'))return;
+ const cv=$('#town2'),r=typeof t2Rect==='function'&&t2Rect(),P=T2P[T2.pan];if(!cv||!r||!P||!cv.width)return;
+ const cr=cv.getBoundingClientRect(),sx=cr.width/cv.width,dr={left:d.offsetLeft,top:d.offsetTop,right:d.offsetLeft+d.offsetWidth,bottom:d.offsetTop+d.offsetHeight,height:d.offsetHeight};if(!dr.height)return; // 나타나는 애니메이션(transform) 중이라 offset 값으로 최종 자리 계산
+ const chH=r.h*(P.cs||.07)*1.6*102/120*sx,L=[];
+ if(!CUT.hideMe)L.push([T2.x,T2.y]);
+ for(const a of Object.values(CUT.acts||{}))if(a&&a.x!=null&&(a.pan==null||a.pan===T2.pan)&&a.vis!==0&&!a.hide&&(a.alpha==null||a.alpha>.3)&&!a.down)L.push([a.x,a.y]);
+ const tT=innerHeight*.08,tB=tT+dr.height;let bot=0,top=0;
+ for(const [x,y] of L){const px=cr.left+(r.ox+x*r.w)*sx,py=cr.top+(r.oy+y*r.h)*sx,hd=py-chH*.9;
+  if(px<dr.left-10||px>dr.right+10)continue;
+  if(hd>dr.top-chH*.35&&py>dr.top)bot++;      // 머리까지 거의 다 대사창 안
+  if(hd<tB&&py>tT)top++}                       // 위로 올리면 가릴 캐릭터
+ if(bot&&!top)d.classList.add("top")}catch(e){}}
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
