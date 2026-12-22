@@ -63,7 +63,7 @@ async function ep5s02(){const E=ep5();sqBgm('');await wait(900);
  await epSay(DY('알아.'));sqBgm('ep0calm');cutEmo('me','exq',1400);await wait(500);
  await epSay(M4('……알고 계셨어요?'),M4('그럼 왜 지금까지 아무 말씀도 안 해주신 건데요?'),DY('그 이야기는 함부로 입 밖에 내면 안 되거든.'),DY('발설하는 자도, 듣는 자도 그 저주를 견딜 만큼 강하지 않다면 함께 저주받게 돼.'),M4('……네?'));
  /* 회상 : EP.03 신입사원 대머리 */
- try{SFX.play('harp')}catch(e){}await cutCG('assets/sq/rookie_big.png?v=2',{cls:'fb e5rk',ms:600});await wait(500);
+ try{SFX.play('harp')}catch(e){}await cutCG('assets/town/ghq2.jpg?v='+((typeof T2V!=='undefined'&&T2V.ghq2)||6),{cls:'fb',ms:600});await wait(500);
  await epSay(Object.assign(SRK('근데 님앙 그런 위험한 얘기는 다른사람한테 안하는게 좋음..',3),{n:'신입사원 대머리 (회상)'}));await cutCGHide(450);
  await epSay(I4('그래서 그렇게 필사적으로 화제를 돌렸던 건가.'));
  /* 머리카락 확인 */

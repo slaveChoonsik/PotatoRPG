@@ -1053,9 +1053,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #sqmsg.sq14w .fr{font-size:17px;color:#6a2a72;margin:10px 0 8px}#sqmsg.sq14w .wt{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:#ffffffaa;border:2px solid #e9c48a;text-align:left}
 #sqmsg.sq14w .wt img{width:64px;height:64px;border-radius:12px;border:2px solid #e9b866;object-fit:cover;background:#fff;flex:none}#sqmsg.sq14w .wt em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#a06aa8}#sqmsg.sq14w .wt b{font-size:17px;color:#c47a10}
 #sqmsg.sq14w ul{margin:10px 0 14px;padding:0 0 0 20px;text-align:left;font-size:14px;font-weight:800;line-height:1.7}
-/* EP.05 회상: 작은 인물 그림(신입사원 대머리)은 잘리지 않게 가운데에 */
-#cutcg.e5rk{background:radial-gradient(ellipse at 50% 55%,#6a5440 0,#22170f 72%)}
-#cutcg.e5rk>img{inset:auto;left:0;top:12%;width:100%;height:76%;object-fit:contain}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -3339,7 +3336,7 @@ function castleClear(u,quiet){const first=!S.castleClear;S.castleClear=(S.castle
  else{D.runGold+=360;lines.push('완주 보상: 골드 +360')}
  const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
 function startIce(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
- S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'ice',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('차가운 숨결이 감도는 얼음 궁전에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
+ S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'ice',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('차가운 숨결이 감도는 겨울궁전에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function iceClear(u,quiet){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const lines=[];
  if(first){D.runGold+=1500;lines.push('첫 완주 보상: 골드 +1500');S.titles=S.titles||[];if(!S.titles.includes('얼어붙은 왕좌를 녹인 자')){S.titles.push('얼어붙은 왕좌를 녹인 자');addFame(50);lines.push('칭호 「얼어붙은 왕좌를 녹인 자」 · 명성 +50')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
@@ -3488,7 +3485,7 @@ const ease=t=>t<0?0:t>1?1:t;
 function vpos(o){const t=ease((performance.now()-(o.at||0))/STEP);return o.ax==null?[o.x,o.y]:[o.ax+(o.x-o.ax)*t,o.ay+(o.y-o.ay)*t]}
 function ppos(){return vpos({x:D.px,y:D.py,ax:D.pax,ay:D.pay,at:D.pat})}
 const pMoving=()=>D&&performance.now()-(D.pat||0)<STEP;
-const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,.42)]};
+const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}if(D.wtch)y0=Math.max(0,y0-2);const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,.42)]};
 function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||!D)return;DRAF=requestAnimationFrame(f);
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
  draw();{const n=performance.now();if(!window.__mt||n-window.__mt>90){window.__mt=n;try{mini()}catch(e){}}}};DRAF=requestAnimationFrame(f)}
@@ -9647,7 +9644,7 @@ async function ep5s02(){const E=ep5();sqBgm('');await wait(900);
  await epSay(DY('알아.'));sqBgm('ep0calm');cutEmo('me','exq',1400);await wait(500);
  await epSay(M4('……알고 계셨어요?'),M4('그럼 왜 지금까지 아무 말씀도 안 해주신 건데요?'),DY('그 이야기는 함부로 입 밖에 내면 안 되거든.'),DY('발설하는 자도, 듣는 자도 그 저주를 견딜 만큼 강하지 않다면 함께 저주받게 돼.'),M4('……네?'));
  /* 회상 : EP.03 신입사원 대머리 */
- try{SFX.play('harp')}catch(e){}await cutCG('assets/sq/rookie_big.png?v=2',{cls:'fb e5rk',ms:600});await wait(500);
+ try{SFX.play('harp')}catch(e){}await cutCG('assets/town/ghq2.jpg?v='+((typeof T2V!=='undefined'&&T2V.ghq2)||6),{cls:'fb',ms:600});await wait(500);
  await epSay(Object.assign(SRK('근데 님앙 그런 위험한 얘기는 다른사람한테 안하는게 좋음..',3),{n:'신입사원 대머리 (회상)'}));await cutCGHide(450);
  await epSay(I4('그래서 그렇게 필사적으로 화제를 돌렸던 건가.'));
  /* 머리카락 확인 */
