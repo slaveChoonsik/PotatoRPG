@@ -221,7 +221,14 @@ function move(dx,dy){
 function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D.lead,D.lead.face);dlog('앞에 적이 없어요 (턴 소비 없음)','bad');hud();draw();return}pAct(()=>basicHit(D.lead,t))}
 function pWait(){const L=D&&D.lead;const t=L&&rngTarget(L);if(t)return pAct(()=>{basicHit(L,t)});pAct(()=>{dlog(`${D.lead.name}은(는) 제자리에서 기다렸어요.`)})}
 function pSkill(i){const L=D&&D.lead;if(!L)return;const k=L.skills[i];if(!k)return;const p=plan(L,k);if(p.err){dlog(p.err+' (턴 소비 없음)','bad');hud();return}pAct(()=>doSkill(L,k,p))}
-function pSwitch(){if(!D||D.busy)return;if(D.tq)return dlog('전투 라운드 중에는 차례대로 움직여요. 라운드가 끝나면 대장을 바꿀 수 있어요.','bad'),hud();const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();D.lead=P[(P.indexOf(D.lead)+1)%P.length];syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
+function pSwitch(){if(!D||D.busy||D.dlgLock)return;const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();const L=D.lead;
+ // 전투 라운드 중: 아직 안 움직인 다음 동료와 차례를 바꿈 (지금 리더는 줄 맨 뒤로, 상태이상은 다시 세지 않음)
+ if(D.tq){const Q=D.tq.filter(u=>u&&u.on&&u.hp>0&&u!==L);if(!Q.length)return dlog('이번 라운드에 남은 동료가 없어요.','bad'),hud();const n=Q[0];D.tq=D.tq.filter(u=>u!==n);if(L&&L.on&&L.hp>0){if(L._pre){L._pre=false;L._held=true}D.tq.push(L)}D.lead=n;if(n._held){n._held=false;n._pre=true}syncLead(false);D.chief=n;dlog(`${n.name}이(가) 먼저 움직여요.`);hud();draw();return}
+ const n=P[(P.indexOf(L)+1)%P.length];
+ // 새 리더가 맨 앞(지금 리더 자리)으로 나옴 · 전투 중엔 바로 옆 동료일 때만 (멀리 순간이동 방지)
+ if(L&&n!==L&&(!inCombat()||cheb(L,n)<=1)&&!L.big&&!n.big){const lx=L.x,ly=L.y;L.ax=L.x;L.ay=L.y;n.ax=n.x;n.ay=n.y;L.at=n.at=performance.now();L.x=n.x;L.y=n.y;n.x=lx;n.y=ly;n.face=L.face}
+ D.lead=n;syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
+{const _s=startAct;startAct=function(u){if(u&&u._held){u._held=false;return false}return _s.apply(this,arguments)}}
 /* 던전에서 감자·고구마 먹기(회복)는 삭제 (사용자 요청 2026-12-18) */
 /** 맵 위 유닛 그리기 (숲·동굴 공통) */
 /* ===== 대형 보스 (2×2칸) ===== */

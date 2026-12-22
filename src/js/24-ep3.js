@@ -1,5 +1,5 @@
 /* ===================== 메인 EP.03 「신에게 버림받은 자들」 ===================== */
-const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3PR=t=>({n:'왕자',f:'assets/book/bboss_face.png?v=1',t});
+const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3PR=t=>({n:'왕자',f:'assets/book/bboss_face.png?v=2',t});
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};
 function ep3Ready(){return !!(S.ep2&&S.ep2.done&&S.sq&&S.sq.SQ_003&&S.sq.SQ_003.st==='COMPLETED'&&!S.ep3)}
 const ep3=()=>S.ep3;

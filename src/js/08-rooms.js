@@ -227,14 +227,14 @@ function castleClear(u,quiet){const first=!S.castleClear;S.castleClear=(S.castle
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+6;lines.push('회복약 6개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=360;lines.push('완주 보상: 골드 +360')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=2',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
 function startIce(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'ice',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('차가운 숨결이 감도는 겨울궁전에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function iceClear(u,quiet){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const lines=[];
  if(first){D.runGold+=1500;lines.push('첫 완주 보상: 골드 +1500');S.titles=S.titles||[];if(!S.titles.includes('얼어붙은 왕좌를 녹인 자')){S.titles.push('얼어붙은 왕좌를 녹인 자');addFame(50);lines.push('칭호 「얼어붙은 왕좌를 녹인 자」 · 명성 +50')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=300;lines.push('완주 보상: 골드 +300')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'겨울마녀',f:'assets/ice/iboss_face.png?v=1',t:'…봄이 오는 소리가, 이렇게 따뜻했던가.'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('겨울궁전 완주!','얼어붙었던 궁전에 따스한 햇살이 스며들었어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'겨울마녀',f:'assets/ice/iboss_face.png?v=2',t:'…봄이 오는 소리가, 이렇게 따뜻했던가.'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('겨울궁전 완주!','얼어붙었던 궁전에 따스한 햇살이 스며들었어요.',lines)})},1300)}
 /* 던전 전용 영웅 드랍 — 최종 보스를 쓰러뜨릴 때 한 번만 굴려요 (사용자 지정: ★5 0.5% 고정 · ★4 5%). 일반 몹·중간 보스에서는 나오지 않아요
    ★3 이하는 따로 정한 값이 없어 UQ3_DROP 10%로 둠 */
 const UQ5_DROP=.005,UQ4_DROP=.05,UQ3_DROP=.10;
@@ -256,13 +256,13 @@ function bookClear(u){const first=!S.bookClear;S.bookClear=(S.bookClear||0)+1;co
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=280;lines.push('완주 보상: 골드 +280')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=1',t:'…이런 결말은, 쓰여 있지 않았는데.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('책속세계 완주!','왕자는 장미 꽃잎이 되어 책장 사이로 흩어졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=2',t:'…이런 결말은, 쓰여 있지 않았는데.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('책속세계 완주!','왕자는 장미 꽃잎이 되어 책장 사이로 흩어졌어요.',lines)})},1300)}
 function cafeClear(u){const first=!S.cafeClear;S.cafeClear=(S.cafeClear||0)+1;const lines=[];
  if(first){D.runGold+=900;lines.push('첫 완주 보상: 골드 +900');S.titles=S.titles||[];if(!S.titles.includes('디저트 정복자')){S.titles.push('디저트 정복자');addFame(35);lines.push('칭호 「디저트 정복자」 · 명성 +35')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+4;lines.push('회복약 4개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=200;lines.push('완주 보상: 골드 +200')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'슈가',f:'assets/cafe/cboss_face.png?v=1',t:'흥… 오늘 케이크는 망했네. 다음엔 더 달콤하게 굴어줄게!'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('디저트카페 완주!','슈가는 거대한 포크를 휘두르며 주방 안쪽으로 사라졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'슈가',f:'assets/cafe/cboss_face.png?v=2',t:'흥… 오늘 케이크는 망했네. 다음엔 더 달콤하게 굴어줄게!'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('디저트카페 완주!','슈가는 거대한 포크를 휘두르며 주방 안쪽으로 사라졌어요.',lines)})},1300)}
 function martClear(u){const first=!S.martClear;S.martClear=(S.martClear||0)+1;const lines=[];
  if(first){D.runGold+=500;lines.push('첫 완주 보상: 골드 +500');S.titles=S.titles||[];if(!S.titles.includes('마트의 지배자')){S.titles.push('마트의 지배자');addFame(25);lines.push('칭호 「마트의 지배자」 · 명성 +25')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+3;lines.push('회복약 3개');

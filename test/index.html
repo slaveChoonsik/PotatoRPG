@@ -1091,11 +1091,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 보스 패턴 4: 던전 선택 화면 탱커 경고 */
 .dswarn{display:block;margin-top:2px;font-style:normal;font-weight:800;color:#ffe14a;text-shadow:0 1px 2px #000,0 0 2px #000;font-size:.92em;line-height:1.25}
 .dswarn.soft{color:#ffeaa0;font-weight:700}
-/* 대사창 글자 칸 배경 투명 (assets/ui/dlg_t.png, tools/dlgclear.py) — 글자는 흰색 + 테두리로 어디서나 읽히게 */
-#dlg:not(.kw) .dt{color:#fff;text-shadow:-1.5px -1.5px 0 #2a1430,1.5px -1.5px 0 #2a1430,-1.5px 1.5px 0 #2a1430,1.5px 1.5px 0 #2a1430,0 0 6px #000c,0 2px 4px #000a}
-#dlg.kin .dt{color:#e4dcff}
-#dlg:not(.kw) .dk{color:#fff;text-shadow:0 0 3px #2a1430,0 1px 2px #000}
-#dlg:not(.kw) .dt em.hl{color:#ff6a7a}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -2095,7 +2090,7 @@ function dlgBrk(t){return t;/* 문장마다 강제 줄바꿈 하지 않음(자�
 function dlgShow(lines,o={}){return new Promise(res=>{let i=0;const d=document.createElement('div');d.id='dlg';let at=0;
  const set=()=>{const L=lines[i],K=(typeof L==='object'&&L.k)||'',nm=(typeof L==='object'&&L.n)||o.name||'',fc=(typeof L==='object'&&L.f)||o.face||'',tx=dlgBrk(typeof L==='object'?L.t:L);d.className=(K?'k'+K:'')+(typeof EP0!=='undefined'&&EP0.dlgTop?' top':'')+(typeof L==='object'&&L.shk?' shk':'')+(typeof EP0!=='undefined'&&EP0.dlgSide?' side':'');
   if(K==='w')d.innerHTML=`<img class="dfr" src="assets/ep0/watch_e${L.e||0}.png?v=1" alt=""><div class="dt"></div><div class="dk">▼</div>`;
-  else d.innerHTML=`<div class="df">${fc?`<img src="${fc}" alt="">`:''}${typeof L==='object'&&L.emo?`<img class="demo" src="assets/emo/${L.emo}.png?v=1" alt="">`:''}</div><img class="dfr" src="assets/ui/dlg_t.png?v=1" alt=""><div class="dn">${esc(nm)}${K==='in'?'<small> · 속마음</small>':''}</div><div class="dt"></div><div class="dk">▼</div>`;
+  else d.innerHTML=`<div class="df">${fc?`<img src="${fc}" alt="">`:''}${typeof L==='object'&&L.emo?`<img class="demo" src="assets/emo/${L.emo}.png?v=1" alt="">`:''}</div><img class="dfr" src="assets/ui/dlg.png?v=1" alt=""><div class="dn">${esc(nm)}${K==='in'?'<small> · 속마음</small>':''}</div><div class="dt"></div><div class="dk">▼</div>`;
   /* 이름표: 별 장식 앞까지(.dn 너비)에 맞게 글자 크기를 줄이고, 9px로도 넘치면 가로로만 살짝 좁혀요 */
   {const dn=d.querySelector('.dn');if(dn){const fit=()=>{if(!dn.isConnected)return;dn.style.fontSize=dn.style.transform='';const W=dn.clientWidth,f0=parseFloat(getComputedStyle(dn).fontSize),w=()=>dn.scrollWidth;if(!W||w()<=W)return;let f=Math.max(9,Math.floor(f0*W/w()*2)/2);dn.style.fontSize=f+'px';while(w()>W&&f>9){f-=.5;dn.style.fontSize=f+'px'}if(w()>W)dn.style.transform=`scaleX(${W/w()})`};requestAnimationFrame(fit);try{document.fonts.ready.then(fit)}catch(e){}}}
   const t=d.querySelector('.dt'),HL=typeof L==='object'&&L.hl,fm=v=>HL?esc(v).split(HL).join(`<em class="hl">${HL}</em>`):esc(v),SEG=dlgSeg(tx),put=v=>{const n=v.length;t.innerHTML=SEG.map(([a,b])=>{const ty=tx.slice(a,Math.min(b,Math.max(a,n))),gh=tx.slice(Math.max(a,Math.min(b,n)),b);return`<span class="ds">${ty?fm(ty):''}${gh?`<span class="ghost">${fm(gh)}</span>`:''}</span>`}).join(' ');if(n>=tx.length)d._done=1};d._done=0;
@@ -2877,7 +2872,7 @@ queueMicrotask(()=>{ACT.smelt=v=>{const n=Math.min(+v,smeltMax());if(n<=0)return
 window.__ev=src=>eval(src);
 function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
 /* 마을·실내 그림 캐시 번호 (그림을 바꾸면 여기서 그 장소만 올림) */const T2V={cvs:7};
-let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=['assets/town/plaza3.webp?v=2',...['rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v='+(T2V[p]||6)),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=2','assets/ui/party.jpg?v=2','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg_t.png?v=1','assets/forge/smelt2.jpg?v=1','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=4','assets/farm/ui.jpg?v=3','assets/forge/enh.jpg?v=5','assets/mine/ore.png?v=1'];
+let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=['assets/town/plaza3.webp?v=2',...['rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v='+(T2V[p]||6)),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=2','assets/ui/party.jpg?v=2','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt2.jpg?v=1','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=4','assets/farm/ui.jpg?v=3','assets/forge/enh.jpg?v=5','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}
 function rTown2(){t2Preload();if(S.ep0&&!S.ep0.done){if(!EP0.run&&!EP0.tut)setTimeout(ep0Resume,60)}else if(S.pickHero)setTimeout(heroPick,50);const [VW,VH]=sizeTown();const P=T2P[T2.pan];
  const ex=Object.keys(P.ex).map(d=>`<button class="t2ex t2ex-${d} t2exh" data-act="t2go" data-v="${d}">${{u:'▲',d:'▼',l:'◀',r:'▶'}[d]} ${T2P[P.ex[d]].n}</button>`).join('')+(P.out?`<button class="t2ex t2ex-d" data-act="t2out">▼ ${P.outN||'밖으로 나가기'}</button>`:'');
@@ -3377,14 +3372,14 @@ function castleClear(u,quiet){const first=!S.castleClear;S.castleClear=(S.castle
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+6;lines.push('회복약 6개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=360;lines.push('완주 보상: 골드 +360')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=2',t:'이번 공연은… 우리가 졌어. 앵콜은 다음에!'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('궁성마녀의 성 완주!','발레 듀오는 꽃잎과 함께 무대 뒤로 사라졌어요.',lines)})},1300)}
 function startIce(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
  S.phase='afternoon';S.rec.runs++;closeModal();D={floor:1,mart:true,th:'ice',runGold:0,runOre:0,runMark:0,runMats:{}};genFloor();SCREEN='dungeon';render();toast('차가운 숨결이 감도는 겨울궁전에 들어섰어요…');setTimeout(()=>tut('gauge'),600)}
 function iceClear(u,quiet){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;const lines=[];
  if(first){D.runGold+=1500;lines.push('첫 완주 보상: 골드 +1500');S.titles=S.titles||[];if(!S.titles.includes('얼어붙은 왕좌를 녹인 자')){S.titles.push('얼어붙은 왕좌를 녹인 자');addFame(50);lines.push('칭호 「얼어붙은 왕좌를 녹인 자」 · 명성 +50')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=300;lines.push('완주 보상: 골드 +300')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'겨울마녀',f:'assets/ice/iboss_face.png?v=1',t:'…봄이 오는 소리가, 이렇게 따뜻했던가.'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('겨울궁전 완주!','얼어붙었던 궁전에 따스한 햇살이 스며들었어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;(quiet?Promise.resolve():dlgShow([{n:'겨울마녀',f:'assets/ice/iboss_face.png?v=2',t:'…봄이 오는 소리가, 이렇게 따뜻했던가.'}])).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('겨울궁전 완주!','얼어붙었던 궁전에 따스한 햇살이 스며들었어요.',lines)})},1300)}
 /* 던전 전용 영웅 드랍 — 최종 보스를 쓰러뜨릴 때 한 번만 굴려요 (사용자 지정: ★5 0.5% 고정 · ★4 5%). 일반 몹·중간 보스에서는 나오지 않아요
    ★3 이하는 따로 정한 값이 없어 UQ3_DROP 10%로 둠 */
 const UQ5_DROP=.005,UQ4_DROP=.05,UQ3_DROP=.10;
@@ -3406,13 +3401,13 @@ function bookClear(u){const first=!S.bookClear;S.bookClear=(S.bookClear||0)+1;co
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=280;lines.push('완주 보상: 골드 +280')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=1',t:'…이런 결말은, 쓰여 있지 않았는데.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('책속세계 완주!','왕자는 장미 꽃잎이 되어 책장 사이로 흩어졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=2',t:'…이런 결말은, 쓰여 있지 않았는데.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('책속세계 완주!','왕자는 장미 꽃잎이 되어 책장 사이로 흩어졌어요.',lines)})},1300)}
 function cafeClear(u){const first=!S.cafeClear;S.cafeClear=(S.cafeClear||0)+1;const lines=[];
  if(first){D.runGold+=900;lines.push('첫 완주 보상: 골드 +900');S.titles=S.titles||[];if(!S.titles.includes('디저트 정복자')){S.titles.push('디저트 정복자');addFame(35);lines.push('칭호 「디저트 정복자」 · 명성 +35')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+4;lines.push('회복약 4개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=200;lines.push('완주 보상: 골드 +200')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'슈가',f:'assets/cafe/cboss_face.png?v=1',t:'흥… 오늘 케이크는 망했네. 다음엔 더 달콤하게 굴어줄게!'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('디저트카페 완주!','슈가는 거대한 포크를 휘두르며 주방 안쪽으로 사라졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'슈가',f:'assets/cafe/cboss_face.png?v=2',t:'흥… 오늘 케이크는 망했네. 다음엔 더 달콤하게 굴어줄게!'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('디저트카페 완주!','슈가는 거대한 포크를 휘두르며 주방 안쪽으로 사라졌어요.',lines)})},1300)}
 function martClear(u){const first=!S.martClear;S.martClear=(S.martClear||0)+1;const lines=[];
  if(first){D.runGold+=500;lines.push('첫 완주 보상: 골드 +500');S.titles=S.titles||[];if(!S.titles.includes('마트의 지배자')){S.titles.push('마트의 지배자');addFame(25);lines.push('칭호 「마트의 지배자」 · 명성 +25')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+3;lines.push('회복약 3개');
@@ -4169,7 +4164,14 @@ function move(dx,dy){
 function pAttack(){if(!D||!D.lead)return;const t=frontFoe(D.lead);if(!t){lunge(D.lead,D.lead.face);dlog('앞에 적이 없어요 (턴 소비 없음)','bad');hud();draw();return}pAct(()=>basicHit(D.lead,t))}
 function pWait(){const L=D&&D.lead;const t=L&&rngTarget(L);if(t)return pAct(()=>{basicHit(L,t)});pAct(()=>{dlog(`${D.lead.name}은(는) 제자리에서 기다렸어요.`)})}
 function pSkill(i){const L=D&&D.lead;if(!L)return;const k=L.skills[i];if(!k)return;const p=plan(L,k);if(p.err){dlog(p.err+' (턴 소비 없음)','bad');hud();return}pAct(()=>doSkill(L,k,p))}
-function pSwitch(){if(!D||D.busy)return;if(D.tq)return dlog('전투 라운드 중에는 차례대로 움직여요. 라운드가 끝나면 대장을 바꿀 수 있어요.','bad'),hud();const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();D.lead=P[(P.indexOf(D.lead)+1)%P.length];syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
+function pSwitch(){if(!D||D.busy||D.dlgLock)return;const P=onMap('a');if(P.length<2)return dlog('교체할 수 있는 동료가 없어요.','bad'),hud();const L=D.lead;
+ // 전투 라운드 중: 아직 안 움직인 다음 동료와 차례를 바꿈 (지금 리더는 줄 맨 뒤로, 상태이상은 다시 세지 않음)
+ if(D.tq){const Q=D.tq.filter(u=>u&&u.on&&u.hp>0&&u!==L);if(!Q.length)return dlog('이번 라운드에 남은 동료가 없어요.','bad'),hud();const n=Q[0];D.tq=D.tq.filter(u=>u!==n);if(L&&L.on&&L.hp>0){if(L._pre){L._pre=false;L._held=true}D.tq.push(L)}D.lead=n;if(n._held){n._held=false;n._pre=true}syncLead(false);D.chief=n;dlog(`${n.name}이(가) 먼저 움직여요.`);hud();draw();return}
+ const n=P[(P.indexOf(L)+1)%P.length];
+ // 새 리더가 맨 앞(지금 리더 자리)으로 나옴 · 전투 중엔 바로 옆 동료일 때만 (멀리 순간이동 방지)
+ if(L&&n!==L&&(!inCombat()||cheb(L,n)<=1)&&!L.big&&!n.big){const lx=L.x,ly=L.y;L.ax=L.x;L.ay=L.y;n.ax=n.x;n.ay=n.y;L.at=n.at=performance.now();L.x=n.x;L.y=n.y;n.x=lx;n.y=ly;n.face=L.face}
+ D.lead=n;syncLead(false);D.chief=D.lead;dlog(`${D.lead.name}이(가) 앞장서요.`);hud();draw()}
+{const _s=startAct;startAct=function(u){if(u&&u._held){u._held=false;return false}return _s.apply(this,arguments)}}
 /* 던전에서 감자·고구마 먹기(회복)는 삭제 (사용자 요청 2026-12-18) */
 /** 맵 위 유닛 그리기 (숲·동굴 공통) */
 /* ===== 대형 보스 (2×2칸) ===== */
@@ -5298,7 +5300,7 @@ function bInit(u){if(u.bz)return;u.bz=BZONE(D.floor);u.brkMax=100;u.brk=100;u.do
 const bossNow=()=>D&&D.units.find(u=>u.boss&&u.on&&u.hp>0&&u.intro);
 // 매 턴 끝: 등장 체크 · 장판 · 저주 · 페이즈
 function bossTick(){if(!D)return;
- for(const u of D.units)if(u.boss&&u.on&&u.hp>0&&u.aware&&!u.intro){bInit(u);u.intro=1;if(u.type==='treant')u.lastW=D.turn-4;if(u.big)u.landAt=performance.now()+2300;D.bfx={at:performance.now(),uid:u.id};D.bst={t0:D.turn,falls:0};if(u.type==='joker'||u.type==='pboss'){D.busy=true;D.dlgLock=true;const W0=D,L=u.type==='joker'?[{n:'조커',f:'assets/castle/joker_face.png?v=1',t:'어서 와~ 여왕님의 성에 온 걸 환영해!'},{n:'조커',f:'assets/castle/joker_face.png?v=1',t:'카드를 뽑아 봐. 어느 쪽이든… 꽝이지만! 히히!'}]:[{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=1',t:'우리 듀오의 무대에 난입하다니… 용서 못 해!'},{n:'블루 프리마',f:'assets/castle/bboss2_face.png?v=1',t:'관객은 객석에 앉아 있어야지. 우리가 앉혀 주마!'}];setTimeout(()=>{if(D!==W0)return;dlgShow(L).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}if(u.type==='bboss'){D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=1',t:'이 이야기의 결말은 이미 정해져 있다.'},{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=1',t:'침입자는… 마지막 페이지에서 사라지는 법이지.'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}if(u.type==='cboss'){D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'슈가',f:'assets/cafe/cboss_face.png?v=1',t:'어머, 손님이네? 마침 새 케이크 재료가 필요했는데♪'},{n:'슈가',f:'assets/cafe/cboss_face.png?v=1',t:'오늘의 디저트는… 너희들이야!'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}if(u.type==='octo'){D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'문어',f:'assets/mart/octo_face.png?v=2',t:'님아 저 대머리라고 문어 생각함?'},{n:'문어',f:'assets/mart/octo_face.png?v=2',t:'그거 대머리 혐오임'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}SFX.play('roar');setTimeout(()=>tut('boss'),2300);dlog(`${u.name} — ${(typeof BMIDT!=='undefined'&&BMIDT[u.type])||BINFO[u.bz].t}이(가) 모습을 드러냈어요!`,'red')}
+ for(const u of D.units)if(u.boss&&u.on&&u.hp>0&&u.aware&&!u.intro){bInit(u);u.intro=1;if(u.type==='treant')u.lastW=D.turn-4;if(u.big)u.landAt=performance.now()+2300;D.bfx={at:performance.now(),uid:u.id};D.bst={t0:D.turn,falls:0};if(u.type==='joker'||u.type==='pboss'){D.busy=true;D.dlgLock=true;const W0=D,L=u.type==='joker'?[{n:'조커',f:'assets/castle/joker_face.png?v=1',t:'어서 와~ 여왕님의 성에 온 걸 환영해!'},{n:'조커',f:'assets/castle/joker_face.png?v=1',t:'카드를 뽑아 봐. 어느 쪽이든… 꽝이지만! 히히!'}]:[{n:'핑크 프리마',f:'assets/castle/pboss_face.png?v=2',t:'우리 듀오의 무대에 난입하다니… 용서 못 해!'},{n:'블루 프리마',f:'assets/castle/bboss2_face.png?v=2',t:'관객은 객석에 앉아 있어야지. 우리가 앉혀 주마!'}];setTimeout(()=>{if(D!==W0)return;dlgShow(L).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}if(u.type==='bboss'){D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=2',t:'이 이야기의 결말은 이미 정해져 있다.'},{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=2',t:'침입자는… 마지막 페이지에서 사라지는 법이지.'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}if(u.type==='cboss'){D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'슈가',f:'assets/cafe/cboss_face.png?v=2',t:'어머, 손님이네? 마침 새 케이크 재료가 필요했는데♪'},{n:'슈가',f:'assets/cafe/cboss_face.png?v=2',t:'오늘의 디저트는… 너희들이야!'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}if(u.type==='octo'){D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'문어',f:'assets/mart/octo_face.png?v=2',t:'님아 저 대머리라고 문어 생각함?'},{n:'문어',f:'assets/mart/octo_face.png?v=2',t:'그거 대머리 혐오임'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},2500)}SFX.play('roar');setTimeout(()=>tut('boss'),2300);dlog(`${u.name} — ${(typeof BMIDT!=='undefined'&&BMIDT[u.type])||BINFO[u.bz].t}이(가) 모습을 드러냈어요!`,'red')}
  // 장판
  if(D.hz&&D.hz.length){for(const z of D.hz){const a=onMap('a').find(a=>a.x===z.x&&a.y===z.y&&a.hp>0);if(a){if(z.k==='thorn'){a.st.slow=Math.max(a.st.slow||0,2);withB(a,0,0,2,()=>{log(`${a.name}이(가) 가시덩굴에 찔렸어요`);a.hp=Math.max(1,a.hp-Math.round(a.maxhp*.04))})}else if(z.k==='pit'){withB(a,0,0,2,()=>{log(`${a.name}이(가) 무너지는 바닥에 휩쓸렸어요`);a.hp=Math.max(1,a.hp-Math.round(a.maxhp*.07))});dpop(a.id,'-'+Math.round(a.maxhp*.07),'dmg')}}z.t--}D.hz=D.hz.filter(z=>z.t>0)}
  // 저주 표식
@@ -5795,7 +5797,7 @@ const BMUL={cboss:[1,.9],hboss:[1.05,.95]};            // 체력·공격 배율 
 const BCAP={cboss:.4,hboss:.4,hboss2:.4};              // 한 번에 깎는 최대 체력 비율 상한 (11-combat-core hit)
 const BEARLY={cboss:1,hboss:1,hboss2:1};               // 초반 보스: 쓰러진 아군이 있으면 한 번 쉬어 줌
 const BNAME={cboss:'슈가',hboss:'원장',hboss2:'원장'};
-const BFACE={cboss:'assets/cafe/cboss_face.png?v=1',hboss:'assets/clinic/hboss_face.png?v=1',hboss2:'assets/clinic/hboss2_face.png?v=1'};
+const BFACE={cboss:'assets/cafe/cboss_face.png?v=2',hboss:'assets/clinic/hboss_face.png?v=1',hboss2:'assets/clinic/hboss2_face.png?v=1'};
 const bCen=u=>{const B=u.big||1;return[u.x+(B-1)/2,u.y+(B-1)/2]};
 function bSay(u,t,ms=600){if(!D)return;const W0=D;D.busy=true;D.dlgLock=true;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:BNAME[u.type]||u.name,f:BFACE[u.type]||'',t}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},ms)}
 function bHint(t){if(!D)return;D.bhint={t,at:performance.now()};dlog(t,'gold')}
@@ -5975,7 +5977,7 @@ const LMAIN={bboss:{tier:1,need:4,cd:[5,5,4]},pboss:{tier:2,need:5,cd:[5,4,3],be
 LMAIN.bboss2=LMAIN.pboss;
 Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[1.3,1.15],bboss2:[1.3,1.15],iboss:[1.35,1.2],kboss:[1.4,1.2]});
 Object.assign(BCAP,{bboss:.6,pboss:.6,bboss2:.6,iboss:.6,kboss:.6});
-Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=1',pboss:'assets/castle/pboss_face.png?v=1',bboss2:'assets/castle/bboss2_face.png?v=1',iboss:'assets/ice/iboss_face.png?v=1',kboss:'assets/fox/kboss_face.png?v=1'});
+Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=2',pboss:'assets/castle/pboss_face.png?v=2',bboss2:'assets/castle/bboss2_face.png?v=2',iboss:'assets/ice/iboss_face.png?v=2',kboss:'assets/fox/kboss_face.png?v=1'});
 Object.assign(BGRG,{bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
 const BTANK={bboss:'soft',pboss:1,iboss:1,kboss:1};
 /* 보스 그림 크기 (칸은 2×2 그대로, 그림만 크게) · 12-boss-big.js bigDraw 에서 씀 */
@@ -6066,7 +6068,7 @@ function lTankHit(b,t,mul,soft){let r;const ta=tankU(t),tn=!!t.st.taunt;
 {const _h=heal;heal=function(t,amt){if(D&&D.curActor&&D.curActor.side==='a'){D.healBy=D.healBy||{};D.healBy[D.curActor.id]=(D.healBy[D.curActor.id]||0)+amt}return _h.apply(this,arguments)}}
 // 새 상태: expo 무방비 · pump 호박(행동 불가) · dizzy 어지러움 · charm 매혹 · bthorn 가시
 Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'매혹',bthorn:'가시'});
-{const _s=startAct;startAct=function(u){let skip=_s(u);if(!D||u.hp<=0)return skip;const s=u.st;
+{const _s=startAct;startAct=function(u){if(u&&u._held){u._held=false;return false}let skip=_s(u);if(!D||u.hp<=0)return skip;const s=u.st;
  if(s.bthorn&&u.hp>0){lRaw(u,.02,'가시');if(--s.bthorn<=0)delete s.bthorn}
  if(u.breathe>0)u.breathe--;for(const k of['expo','pump','dizzy'])if(s[k]&&--s[k]<=0)delete s[k];if(s.pump)skip=true;
  if(s.charm>0&&u.hp>0){if(--s.charm<=0)delete s.charm;dpop(u.id,'매혹','crit');if(u.side==='a'&&u!==D.lead){const v=onMap('a').find(a=>a!==u&&man(a,u)===1);if(v)withB(u,1,0,2,()=>{log(`${u.name}이(가) 매혹되어 ${v.name}을(를) 공격해요!`);hit(u,v,.8)})}skip=true}
@@ -8554,7 +8556,7 @@ ACT.frborrow=async code=>{if(FR.acting)return;if(D)return toast('던전에서는
  catch(e){toast(window.ACCT&&ACCT.korErr?(rkNoFn(e)?'친구 서버를 준비하고 있어요.':ACCT.korErr(e)):'서버에 연결할 수 없어요.')}
  finally{FR.acting=false;const z=$('.frst');if(z)z.classList.remove('busy');if($('#frbody'))await frLoad()}};
 /* ===================== 메인 EP.03 「신에게 버림받은 자들」 ===================== */
-const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3PR=t=>({n:'왕자',f:'assets/book/bboss_face.png?v=1',t});
+const E3MS=t=>({n:'마법상점 주인',f:'assets/ui/mshop_face.png?v=1',t}),E3PR=t=>({n:'왕자',f:'assets/book/bboss_face.png?v=2',t});
 QITEM.warn={n:'정상화 경고장',d:'머쉬라는 의문의 여자가 모험가길드에 전달한 경고장. 신에게 버림받은 종족을 보호하고 있다는 이유로 길드 전체에 유죄를 선고하고 있다.',img:'assets/ep3/cg_letter.jpg?v=1',view:1};
 function ep3Ready(){return !!(S.ep2&&S.ep2.done&&S.sq&&S.sq.SQ_003&&S.sq.SQ_003.st==='COMPLETED'&&!S.ep3)}
 const ep3=()=>S.ep3;
