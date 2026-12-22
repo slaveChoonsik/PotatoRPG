@@ -4814,7 +4814,7 @@ const MARTCH={3:[[4,5,1]]};
 /* 드랍·상점 무기: 종류는 지금 파티가 쓰는 것 중 무작위. 상점(마을)은 ★2 고정, 던전 상자·보스·첫 완주 보상은 ★2 80% / 그 던전 상한 별 20% */
 function mkWpn2(){const inD=typeof D!=='undefined'&&D,st=inD&&Math.random()<.2?wCap():2;return mkWpn(pick(wTypes()),st)}
 function dExtra(){if(D.mart)D.ch=((DT()?(DT().CH||{}):MARTCH)[D.floor]||[]).map(([x,y,gd])=>({x:x+3,y:y+3,gold:!!gd,mart:1}));D.chief=D.lead;D.tq=null;D.warn=null;
- const foes=onMap('e').filter(u=>!u.boss);if(D.floor>=3)for(const f of foes)if(Math.random()<(.08+D.floor*.005)*(DM().elite||1)){Object.assign(f,{elite:1,name:'정예 '+f.name,maxhp:Math.round(f.maxhp*1.8),hp:Math.round(f.hp*1.8),atk:Math.round(f.atk*1.3),def:Math.round(f.def*1.2)})}
+ const foes=onMap('e').filter(u=>!u.boss&&!((DT()&&DT().duo)||[]).includes(u.type));if(D.floor>=3)for(const f of foes)if(Math.random()<(.08+D.floor*.005)*(DM().elite||1)){Object.assign(f,{elite:1,name:'정예 '+f.name,maxhp:Math.round(f.maxhp*1.8),hp:Math.round(f.hp*1.8),atk:Math.round(f.atk*1.3),def:Math.round(f.def*1.2)})}
  if(S.bonus&&S.bonus.day===S.day&&S.bonus.gold&&!S.bonus.used&&foes.length){const f=pick(foes);S.bonus.used=1;Object.assign(f,{golden:1,name:'황금 '+f.name.replace('정예 ',''),maxhp:Math.round(f.maxhp*1.5),hp:Math.round(f.hp*1.5)});dlog('어딘가에서 황금빛이 반짝여요…','gold')}
  if(!NOMAPX)dEvents();else D.ev=[]}
 /* 보스 패턴: 힘을 모은 뒤 넓은 범위 공격(붉은 칸) · 체력 절반 이하에서 2단계 */
@@ -6001,7 +6001,9 @@ function bMidTop(x,T,now){if(!D||!D.ftal)return;for(const id of D.ftal.ids){cons
    - 그림 없이 캔버스 도형으로 그림 (사용자 그림이 오면 바꿈) */
 const LMAIN={bboss:{tier:1,need:4,cd:[5,5,4]},pboss:{tier:2,need:5,cd:[5,4,3],ber:45},iboss:{tier:2,need:7,cd:[4,4,3],ber:40},kboss:{tier:2,need:7,cd:[4,3,3],ber:40}};
 LMAIN.bboss2=LMAIN.pboss;
-Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[1.3,1.15],bboss2:[1.3,1.15],iboss:[1.35,1.2],kboss:[1.4,1.2]});
+/* 보스 QA(12-22, 해금 시점 파티 자동 전투 각 6판): 발레 듀오 Lv25는 광폭화(45턴) 전에 못 잡아 0/6 → 체력 ×.7,
+   겨울마녀 Lv40 3/6 → ×1.05/.9, 아홉 꼬리 Lv33 0/6(발톱 한 방에 후열 사망) → ×.8/.65. 물약 챙기면 듀오 3/6·마녀 5/6·여우 4/6 */
+Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[.7,1],bboss2:[.7,1],iboss:[1.05,.9],kboss:[.8,.65]});
 Object.assign(BCAP,{bboss:.6,pboss:.6,bboss2:.6,iboss:.6,kboss:.6});
 Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=2',pboss:'assets/castle/pboss_face.png?v=2',bboss2:'assets/castle/bboss2_face.png?v=2',iboss:'assets/ice/iboss_face.png?v=2',kboss:'assets/fox/kboss_face.png?v=1'});
 Object.assign(BGRG,{cboss:'칼로리 계산… 안 했어…',hboss:'가발… 가발 어디 감…',hboss2:'가발… 가발 어디 감…',bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});
@@ -10917,7 +10919,7 @@ function scTop(x,T,now){if(!D||D.th!=='school'||!D.sclet)return;for(const c of D
      그 앞 던전은 경험치 그대로(일찍 레벨이 너무 오르지 않게). 골드·재료는 그대로 (fmul 그대로 씀) */
 const DLV={
  clinic:{s:0.35,h:2.02,a:3.15,d:7.65,bh:2.37,ba:3.43,bd:2.33},
- cafe:{s:0.28,h:2.5,a:4.17,d:8.75,bh:5.47,ba:4.28,bd:2.62},
+ cafe:{s:0.28,h:2.5,a:4.17,d:8.75,bh:7.38,ba:6.63,bd:2.62},  // 보스 QA(12-22): 슈가가 Lv15 파티에 체력 75~81% 남기고 21~26턴 → 체력 ×1.35·공격 ×1.55
  book:{s:0.28,h:3.21,a:5.44,d:15.2,bh:8.93,ba:6.23,bd:4.55},
  castle:{s:0.28,h:3.42,a:6.01,d:17.4,bh:9.67,ba:7.24,bd:5.21,mh:8.73,ma:7.77,md:4.71},
  mir:{s:0.5,h:3.09,a:5.47,d:9.55,bh:7.13,ba:5.84,bd:4.55},
@@ -11167,7 +11169,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq10'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};if(!S.sq.SQ_009||!S.sq.SQ_009.done)S.sq.SQ_009=Object.assign(S.sq.SQ_009||{},{st:'COMPLETED',done:1,up:1});S.sq.SQ_010={st:'AVAILABLE',openDay:S.day,pend:1};save();T2.pan='cvs';T2.x=.52;T2.y=.9;render();toast('편의점에서 서브퀘 #10이 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq10f5'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{S.sq=S.sq||{};S.sq.SQ_010={st:'FOREST_ENTERED',openDay:S.day,unlockDay:S.day};save();ACT.tstgo('fox|5')}")}catch(e){alert(e)}}
  else if(t==='bosskill'){try{M.hidden=true;__ev("if(!D)toast('던전 안에서 눌러 주세요');else if(D.dlgLock)toast('장면이 끝난 뒤에 눌러 주세요');else{const b=D.units.find(u=>u.side==='e'&&u.boss&&u.hp>0&&u.on!==false);if(!b)toast('이 층에는 보스가 없어요');else{b.hp=0;reap();render()}}")}catch(e){alert(e)}}
- else if(t==='bossgo'){try{M.hidden=true;__ev("if(!D)toast('던전 안에서 눌러 주세요');else if(D.dlgLock)toast('장면이 끝난 뒤에 눌러 주세요');else{const b=D.units.find(u=>u.side==='e'&&u.boss&&u.on&&u.hp>0);if(!b)toast('이 층에는 보스가 없어요');else{for(const u of D.units)if(u.side==='e'&&!u.boss&&!u.bobj&&!u.deliv)u.on=false;const B=b.big||1,A=D.units.filter(u=>u.side==='a'&&u.on);for(const a of A){a.on=false}for(const a of A){const q=freeNear(b.x+Math.floor(B/2),b.y+B+2,5);a.on=true;if(q){a.x=q[0];a.y=q[1];a.ax=null}a.hp=a.maxhp}b.aware=true;syncLead(false);render();toast('보스 앞으로 왔어요 · 한 턴 지나면 보스가 나타나요')}}")}catch(e){alert(e)}}
+ else if(t==='bossgo'){try{M.hidden=true;__ev("if(!D)toast('던전 안에서 눌러 주세요');else if(D.dlgLock)toast('장면이 끝난 뒤에 눌러 주세요');else{const b=D.units.find(u=>u.side==='e'&&u.boss&&u.on&&u.hp>0);if(!b)toast('이 층에는 보스가 없어요');else{for(const u of D.units)if(u.side==='e'&&!u.boss&&!u.bobj&&!u.deliv&&!((DT()&&DT().duo)||[]).includes(u.type))u.on=false;const B=b.big||1,A=D.units.filter(u=>u.side==='a'&&u.on);for(const a of A){a.on=false}for(const a of A){const q=freeNear(b.x+Math.floor(B/2),b.y+B+2,5);a.on=true;if(q){a.x=q[0];a.y=q[1];a.ax=null}a.hp=a.maxhp}b.aware=true;syncLead(false);render();toast('보스 앞으로 왔어요 · 한 턴 지나면 보스가 나타나요')}}")}catch(e){alert(e)}}
  else if(t==='bossact'){try{M.hidden=true;__ev("if(!D)toast('던전 안에서 눌러 주세요');else{const b=D.units.find(u=>u.side==='e'&&u.boss&&u.on&&u.hp>0);if(!b)toast('이 층에는 보스가 없어요');else{const m=b.marks||[.7,.35],r=b.hp/b.maxhp,nx=m.find(p=>p<r-.001);if(nx==null)toast('마지막 막이에요');else{b.hp=Math.max(1,Math.floor(b.maxhp*nx)-1);render();toast('보스 체력을 '+Math.round(nx*100)+'% 아래로 맞췄어요 · 한 턴 지나면 막이 바뀌어요')}}}")}catch(e){alert(e)}}
  else if(t==='bosshp1'){try{M.hidden=true;__ev("if(!D)toast('던전 안에서 눌러 주세요');else{let n=0;for(const u of D.units)if(u.side==='e'&&(u.boss||u.big)&&u.hp>0){u.hp=1;n++}render();toast(n?'보스 체력을 1로 맞췄어요':'이 층에는 보스가 없어요')}")}catch(e){alert(e)}}
  else if(t==='sq10f9'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{S.sq=S.sq||{};S.sq.SQ_010={st:'MID_BOSS_DEFEATED',openDay:S.day,unlockDay:S.day,miko:1,midDone:1};save();ACT.tstgo('fox|9')}")}catch(e){alert(e)}}

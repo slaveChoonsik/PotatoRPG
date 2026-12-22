@@ -6,7 +6,9 @@
    - 그림 없이 캔버스 도형으로 그림 (사용자 그림이 오면 바꿈) */
 const LMAIN={bboss:{tier:1,need:4,cd:[5,5,4]},pboss:{tier:2,need:5,cd:[5,4,3],ber:45},iboss:{tier:2,need:7,cd:[4,4,3],ber:40},kboss:{tier:2,need:7,cd:[4,3,3],ber:40}};
 LMAIN.bboss2=LMAIN.pboss;
-Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[1.3,1.15],bboss2:[1.3,1.15],iboss:[1.35,1.2],kboss:[1.4,1.2]});
+/* 보스 QA(12-22, 해금 시점 파티 자동 전투 각 6판): 발레 듀오 Lv25는 광폭화(45턴) 전에 못 잡아 0/6 → 체력 ×.7,
+   겨울마녀 Lv40 3/6 → ×1.05/.9, 아홉 꼬리 Lv33 0/6(발톱 한 방에 후열 사망) → ×.8/.65. 물약 챙기면 듀오 3/6·마녀 5/6·여우 4/6 */
+Object.assign(BMUL,{bboss:[1.15,1.05],pboss:[.7,1],bboss2:[.7,1],iboss:[1.05,.9],kboss:[.8,.65]});
 Object.assign(BCAP,{bboss:.6,pboss:.6,bboss2:.6,iboss:.6,kboss:.6});
 Object.assign(BFACE,{bboss:'assets/book/bboss_face.png?v=2',pboss:'assets/castle/pboss_face.png?v=2',bboss2:'assets/castle/bboss2_face.png?v=2',iboss:'assets/ice/iboss_face.png?v=2',kboss:'assets/fox/kboss_face.png?v=1'});
 Object.assign(BGRG,{cboss:'칼로리 계산… 안 했어…',hboss:'가발… 가발 어디 감…',hboss2:'가발… 가발 어디 감…',bboss:'이런 전개는… 원작에 없었다…!',pboss:'발목… 발목 삐었어…',bboss2:'박자를… 놓쳤다…',iboss:'내 왕관이… 녹는다…?',kboss:'꼬리털… 다 빠지겠네…'});

@@ -287,7 +287,7 @@ const MARTCH={3:[[4,5,1]]};
 /* 드랍·상점 무기: 종류는 지금 파티가 쓰는 것 중 무작위. 상점(마을)은 ★2 고정, 던전 상자·보스·첫 완주 보상은 ★2 80% / 그 던전 상한 별 20% */
 function mkWpn2(){const inD=typeof D!=='undefined'&&D,st=inD&&Math.random()<.2?wCap():2;return mkWpn(pick(wTypes()),st)}
 function dExtra(){if(D.mart)D.ch=((DT()?(DT().CH||{}):MARTCH)[D.floor]||[]).map(([x,y,gd])=>({x:x+3,y:y+3,gold:!!gd,mart:1}));D.chief=D.lead;D.tq=null;D.warn=null;
- const foes=onMap('e').filter(u=>!u.boss);if(D.floor>=3)for(const f of foes)if(Math.random()<(.08+D.floor*.005)*(DM().elite||1)){Object.assign(f,{elite:1,name:'정예 '+f.name,maxhp:Math.round(f.maxhp*1.8),hp:Math.round(f.hp*1.8),atk:Math.round(f.atk*1.3),def:Math.round(f.def*1.2)})}
+ const foes=onMap('e').filter(u=>!u.boss&&!((DT()&&DT().duo)||[]).includes(u.type));if(D.floor>=3)for(const f of foes)if(Math.random()<(.08+D.floor*.005)*(DM().elite||1)){Object.assign(f,{elite:1,name:'정예 '+f.name,maxhp:Math.round(f.maxhp*1.8),hp:Math.round(f.hp*1.8),atk:Math.round(f.atk*1.3),def:Math.round(f.def*1.2)})}
  if(S.bonus&&S.bonus.day===S.day&&S.bonus.gold&&!S.bonus.used&&foes.length){const f=pick(foes);S.bonus.used=1;Object.assign(f,{golden:1,name:'황금 '+f.name.replace('정예 ',''),maxhp:Math.round(f.maxhp*1.5),hp:Math.round(f.hp*1.5)});dlog('어딘가에서 황금빛이 반짝여요…','gold')}
  if(!NOMAPX)dEvents();else D.ev=[]}
 /* 보스 패턴: 힘을 모은 뒤 넓은 범위 공격(붉은 칸) · 체력 절반 이하에서 2단계 */
