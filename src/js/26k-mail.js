@@ -10,7 +10,8 @@ const mailOn=()=>window.__TEST||rkOn();
 function mlDemo(){const now=Date.now(),D=86400000;return{adm:true,mails:[
  {id:3,title:'이벤트 당첨 선물',body:'이벤트에 당첨되셨어요! 축하드려요.',items:[{k:'gold',n:5000},{k:'potato',n:30}],created_at:new Date(now-3600e3).toISOString(),expires_at:new Date(now+14*D).toISOString(),claimed_at:null},
  {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),claimed_at:null},
- {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:4}}
+ {id:4,title:'용병 선물',body:'새 동료를 보내드려요.',items:[{k:'merc',u:'ber',lv:20,n:1}],created_at:new Date(now-600e3).toISOString(),expires_at:new Date(now+7*D).toISOString(),claimed_at:null},
+ {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:5}}
 function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.demo=mlDemo());
  if(n==='get_mail')return Promise.resolve(JSON.parse(JSON.stringify(d.mails)));
  if(n==='mail_is_admin')return Promise.resolve(d.adm);
@@ -21,10 +22,15 @@ function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.dem
  if(n==='mail_delete'){const s=d.sent.find(x=>x.id===a.p_id);if(s)s.deleted=true;d.mails=d.mails.filter(x=>x.id!==a.p_id||x.claimed_at);return Promise.resolve({ok:!!s})}
  return Promise.resolve(null)}
 /* 아이템 */
-const mlOk=it=>it&&MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2];
+/* 용병 한 줄: {k:'merc',u:영웅 키,lv:1~MAX_LV,n:1} (서버 009_mail_merc.sql) */
+const mlMercOk=it=>it&&it.k==='merc'&&typeof it.u==='string'&&Object.prototype.hasOwnProperty.call(UNIQ,it.u)&&Number.isInteger(it.lv)&&it.lv>=1&&it.lv<=MAX_LV&&it.n===1;
+const mlOk=it=>it&&(it.k==='merc'?mlMercOk(it):MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2]);
+const mlStar=k=>GSTAR[UNIQ[k].gr||'L']||3;
+const mlName=it=>it.k==='merc'?`★${mlStar(it.u)} ${UNIQ[it.u].name} Lv.${it.lv}`:`${MAILK[it.k][0]} ${numF(it.n)}`;
 function mlIco(k){const c=MAILK[k];if(!c)return'';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
-const mlChip=it=>mlOk(it)?`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`:'';
+const mlChip=it=>!mlOk(it)?'':it.k==='merc'?`<span class="mlchip merc">${UNIQ[it.u].face||UNIQ[it.u].img?`<img src="${UNIQ[it.u].face||UNIQ[it.u].img}" alt="">`:''}★${mlStar(it.u)} ${esc(UNIQ[it.u].name)} <b>Lv.${it.lv}</b></span>`:`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`;
 function mailGrant(items){const got=[];for(const it of items||[]){if(!mlOk(it))continue;const n=it.n;
+ if(it.k==='merc'){const q=UNIQ[it.u],m=mk(q.base,it.lv);Object.assign(m,{name:q.name,job:q.job,uq:it.u,qk:(UQQK[it.u]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);(S.acqQ=S.acqQ||[]).push({id:m.id,uq:it.u});got.push(it);continue}
  if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
  save();return got}
 /* 안 읽은 수 */
@@ -48,7 +54,7 @@ function mlDraw(){const o=$('#mlov');if(!o)return;o.querySelector('.mltabs').inn
  if(ML.tab==='sent'){B.innerHTML='<p class="mlmsg">불러오는 중…</p>';mlRpc('mail_sent').then(L=>{if(ML.tab!=='sent')return;B.innerHTML=(L&&L.length)?`<div class="mllist">${L.map(s=>`<div class="mlrow${s.deleted?' off':''}"><div class="mlt"><b>${esc(s.title)}</b><small>${esc(s.to_nick||'(탈퇴한 유저)')}에게 · ${mlDate(s.created_at)} 보냄 · ${s.claims?'받음':'안 받음'}${s.deleted?' · 회수함':' · '+mlLeft(s.expires_at)}</small><div class="mlitems">${(s.items||[]).map(mlChip).join('')}</div></div>${s.deleted?'':`<button class="mlbtn sub" data-ml="del" data-id="${s.id}">회수</button>`}</div>`).join('')}</div>`:'<p class="mlmsg">보낸 우편이 없어요.</p>'}).catch(()=>{B.innerHTML='<p class="mlmsg">불러오지 못했어요.</p>'});return}
  const L=ML.d||[],live=L.filter(mlLive);
  B.innerHTML=L.length?`<div class="mllist">${L.map(m=>{const ok=mlLive(m);return`<div class="mlrow${ok?'':' off'}"><div class="mlt"><b>${esc(m.title)}</b><small>${mlDate(m.created_at)} · ${m.claimed_at?'받음':mlLeft(m.expires_at)}</small>${m.body?`<p>${esc(m.body)}</p>`:''}<div class="mlitems">${(m.items||[]).map(mlChip).join('')}</div></div>${ok?`<button class="mlbtn" data-ml="get" data-id="${m.id}">받기</button>`:'<span class="mldone">받음</span>'}</div>`}).join('')}</div>${live.length>1?`<div class="mlfoot"><button class="mlbtn" data-ml="all">모두 받기 (${live.length})</button></div>`:''}`:'<p class="mlmsg">받은 우편이 없어요.</p>'}
-function mlForm(){const opt=Object.entries(MAILK).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');const row=`<div class="mlirow"><select>${opt}</select><input type="number" min="1" step="1" inputmode="numeric" placeholder="개수"><button data-ml="rmrow" class="mlbtn sub" aria-label="줄 빼기">−</button></div>`;
+function mlForm(){const hs=Object.keys(UNIQ).sort((a,b)=>mlStar(b)-mlStar(a)||UNIQ[a].name.localeCompare(UNIQ[b].name,'ko'));const opt=`<optgroup label="재화·자원">${Object.entries(MAILK).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</optgroup><optgroup label="용병 (숫자 칸 = 레벨 1~${MAX_LV})">${hs.map(k=>`<option value="merc:${k}">★${mlStar(k)} ${esc(UNIQ[k].name)}</option>`).join('')}</optgroup>`;const row=`<div class="mlirow"><select>${opt}</select><input type="number" min="1" step="1" inputmode="numeric" placeholder="개수"><button data-ml="rmrow" class="mlbtn sub" aria-label="줄 빼기">−</button></div>`;
  return`<div class="mlform"><label>받는 사람<input id="mlTo" maxlength="20" placeholder="받는 사람 닉네임"></label><label>제목<input id="mlTitle" maxlength="40" placeholder="예: 점검 보상"></label><label>내용<textarea id="mlBody" maxlength="500" rows="3" placeholder="선택"></textarea></label>
  <div class="mlilab">아이템 (최대 8줄)</div><div id="mlItems">${row}</div><button class="mlbtn sub" data-ml="addrow">+ 아이템 줄</button>
  <label>받을 수 있는 기간<select id="mlDays"><option value="3">3일</option><option value="7" selected>7일</option><option value="14">14일</option><option value="30">30일</option></select></label>
@@ -56,12 +62,13 @@ function mlForm(){const opt=Object.entries(MAILK).map(([k,v])=>`<option value="$
 const MLERR={title:'제목을 1~40자로 적어 주세요.',body:'내용은 500자까지예요.',days:'기간이 올바르지 않아요.',items:'아이템은 8줄까지예요.',item:'아이템 개수가 올바르지 않아요.',nick:'그 닉네임의 유저를 찾지 못했어요.',none:'없는 우편이에요.',expired:'받을 수 있는 기간이 끝났어요.',claimed:'이미 받은 우편이에요.'};
 async function mlClaim(ids){const got=[];let err=null;for(const id of ids){try{const r=await mlRpc('claim_mail',{p_id:id});if(r&&r.ok){got.push(...mailGrant(r.items));const m=(ML.d||[]).find(x=>x.id===id);if(m)m.claimed_at=new Date().toISOString()}else err=r&&r.err}catch(e){err='net'}}
  mlCount();mlDraw();try{if(SCREEN==='village')render()}catch(e){}
- const sum={};for(const it of got)sum[it.k]=(sum[it.k]||0)+it.n;const txt=Object.entries(sum).map(([k,n])=>`${MAILK[k][0]} ${numF(n)}`).join(' · ');
+ const sum={};for(const it of got)if(it.k!=='merc')sum[it.k]=(sum[it.k]||0)+it.n;const txt=[...got.filter(x=>x.k==='merc').map(mlName),...Object.entries(sum).map(([k,n])=>`${MAILK[k][0]} ${numF(n)}`)].join(' · ');
+ if(got.some(x=>x.k==='merc'))mlClose();
  toast(got.length?`받았어요: ${txt}`:err==='net'?'연결이 끊겼어요. 잠시 뒤 다시 받아 주세요.':(MLERR[err]||'받지 못했어요.'))}
-async function mlSend(){const e=$('#mlErr'),items=[...document.querySelectorAll('#mlItems .mlirow')].map(r=>({k:r.querySelector('select').value,n:+r.querySelector('input').value})).filter(x=>x.n);
- const bad=items.find(x=>!mlOk(x));if(bad){e.textContent=`${MAILK[bad.k][0]}은(는) 1~${numF(MAILK[bad.k][2])}개, 정수로 적어 주세요.`;return}
+async function mlSend(){const e=$('#mlErr'),items=[...document.querySelectorAll('#mlItems .mlirow')].map(r=>{const v=r.querySelector('select').value,n=+r.querySelector('input').value;return v.startsWith('merc:')?(n?{k:'merc',u:v.slice(5),lv:n,n:1}:null):(n?{k:v,n}:null)}).filter(Boolean);
+ const bad=items.find(x=>!mlOk(x));if(bad){e.textContent=bad.k==='merc'?`${UNIQ[bad.u]?UNIQ[bad.u].name:'용병'} 레벨은 1~${MAX_LV} 사이 정수로 적어 주세요.`:`${MAILK[bad.k][0]}은(는) 1~${numF(MAILK[bad.k][2])}개, 정수로 적어 주세요.`;return}
  const to=$('#mlTo').value.trim(),title=$('#mlTitle').value.trim(),body=$('#mlBody').value,days=+$('#mlDays').value;if(!to){e.textContent='받는 사람 닉네임을 적어 주세요.';return}if(!title){e.textContent=MLERR.title;return}
- if(!confirm(`「${to}」에게 우편을 보낼까요?\n\n제목: ${title}\n아이템: ${items.length?items.map(x=>MAILK[x.k][0]+' '+x.n).join(', '):'없음'}\n기간: ${days}일`))return;
+ if(!confirm(`「${to}」에게 우편을 보낼까요?\n\n제목: ${title}\n아이템: ${items.length?items.map(mlName).join(', '):'없음'}\n기간: ${days}일`))return;
  e.textContent='';try{const r=await mlRpc('mail_send',{p_nick:to,p_title:title,p_body:body,p_items:items,p_days:days});if(r&&r.ok){toast(`${to}에게 보냈어요.`);ML.tab='sent';mailPoll();mlDraw()}else e.textContent=MLERR[r&&r.err]||'보내지 못했어요.'}catch(x){e.textContent='보내지 못했어요. 운영자 계정인지, 연결이 되어 있는지 확인해 주세요.'}}
 function mlClick(ev){const b=ev.target.closest('[data-ml]');if(!b)return;const a=b.dataset.ml;
  if(a==='close')return mlClose();if(a==='tab'){ML.tab=b.dataset.t;return mlDraw()}
@@ -72,4 +79,5 @@ function mlClick(ev){const b=ev.target.closest('[data-ml]');if(!b)return;const a
  if(a==='send'){b.disabled=true;return mlSend().finally(()=>b.disabled=false)}
  if(a==='del'){if(!confirm('이 우편을 회수할까요? 아직 안 받았다면 더 이상 받을 수 없어요. 이미 받았다면 아이템은 그대로예요.'))return;b.disabled=true;mlRpc('mail_delete',{p_id:+b.dataset.id}).then(()=>{mailPoll();mlDraw()}).catch(()=>{toast('회수하지 못했어요.');b.disabled=false})}}
 ACT.mail=()=>openMail();
+document.addEventListener('change',e=>{const s=e.target;if(!s.matches||!s.matches('#mlItems select'))return;const i=s.parentNode.querySelector('input');i.placeholder=s.value.startsWith('merc:')?`레벨 1~${MAX_LV}`:'개수';if(s.value.startsWith('merc:')&&!i.value)i.value=1});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mlov')){e.stopPropagation();mlClose()}},true);

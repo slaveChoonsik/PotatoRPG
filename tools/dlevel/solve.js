@@ -2,7 +2,7 @@ const load=require('./load.js'),PF=require('./party.js');
 // [key, level, gear, hits1, pct1, bossHits, bossPct, midHits, midPct]
 const CFG=[['clinic',12,'low',2.5,.05,35,.13],['cafe',15,'low',2.6,.055,55,.14],['book',20,'mid',2.8,.06,60,.15],
  ['castle',25,'mid',3.0,.065,65,.15,35,.12],['mir',28,'mid',3.0,.065,65,.16],['fox',33,'mid',3.2,.07,70,.16,40,.13],
- ['ice',40,'mid',3.3,.075,70,.17],['mushw',40,'high',3.5,.08,80,.18],['school',40,'high',3.6,.085,80,.18]];
+ ['ice',40,'mid',3.3,.075,70,.17],['mushw',50,'high',3.5,.08,80,.18],['school',55,'high',3.6,.085,80,.18]];
 load().then(w=>{const E=s=>w.__ev(s);E('window.__pf='+PF);E("for(let i=0;i<3;i++){const m=mk('war',10);S.roster.push(m);S.party.push(m.id)}");const out={};let MX=[0,0,0,0,0,0];
 for(const [k,L,G,h1,p1,bh,bp,mh,mp] of CFG){
  const P=E(`__pf(${L},'${G}')`),dl=[P[1],P[2]],bl=[P[1],P[2],P[3]];

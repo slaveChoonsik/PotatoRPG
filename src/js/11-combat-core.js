@@ -174,7 +174,7 @@ function win(){
  xp=Math.round(xp);gold=Math.round(gold);const ore=(Math.random()<.4?1:0)+(B.boss?3:0),ups=[];
  for(const u of B.a){const r=u.m;r.hp=u.hp;if(u.hp<=0)continue;r.xp+=xp;let up=false;
   while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}
-  if(r.lv>=40)r.xp=0;if(up){r.hp=stats(r).hp;ups.push(`${r.name} Lv.${r.lv}`)}}
+  if(r.lv>=MAX_LV)r.xp=0;if(up){r.hp=stats(r).hp;ups.push(`${r.name} Lv.${r.lv}`)}}
  D.runGold+=gold;D.runOre+=ore;
  const ml=matLv(D.floor),got={};
  for(const e of B.e){if(EN[e.type].boss){for(const k of ['metal','hide','ess'])got[mkey(k,Math.min(10,ml+1))]=(got[mkey(k,Math.min(10,ml+1))]||0)+2}else if(Math.random()<.55){const k=mkey(enMat(e.type),ml);got[k]=(got[k]||0)+1}}

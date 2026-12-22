@@ -931,6 +931,7 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 .mlirow{display:flex;gap:6px;margin-bottom:6px}.mlirow select{flex:1.3}.mlirow input{flex:1;width:0}
 .mlform>.mlbtn.sub{align-self:flex-start}
 .mlerr{color:#ff9a9a;font-size:13px;min-height:1em;margin:0}
+.mlchip.merc img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#2a1444;border:1px solid #e8b65a}
 /* 서브퀘 #11 롤렉스 확대 · 후원 선택창 */
 #sqzoom.rolex .bg{background:radial-gradient(circle,#fff3c0 0,#c98a1c 42%,#241004 100%)}#sqzoom.rolex img{width:min(52vh,58vw);height:min(60vh,66vw);object-fit:contain}
 #sqzoom.rolexb .bg{background:radial-gradient(circle,#ffe9b0 0,#8a5a2a 45%,#1c0c08 100%)}#sqzoom.rolexb img{width:auto;height:150vh;top:88%;left:42%;image-rendering:auto}
@@ -1560,7 +1561,7 @@ function rollQuirks(){return [];const r=Math.random(),n=r<.05?0:r<.75?1:2,ks=Obj
  while(out.length<n){const good=Math.random()<.55,pool=ks.filter(k=>(good?QK[k].g!==0:QK[k].g!==1)&&!out.includes(k));out.push(pick(pool))}return out}
 const qkHtml=m=>(m.qk||[]).map(k=>`<span class="qk q${QK[k].g}" data-tip="${QK[k].n} — ${QK[k].d}${QK[k].g===0?' (나쁜 기벽 · 연금술사의 교정약으로 없앨 수 있어요)':QK[k].g===2?' (장단점이 함께 있는 기벽)':''}">${QK[k].n}</span>`).join('');
 /* ===== 확장 ① 공통 설정 · 용병 성격/성장 성향/컨디션 ===== */
-const MAX_LV=40,SAVE_VER=2;
+const MAX_LV=100,SAVE_VER=2;
 Object.assign(QK,{
  lumber:{n:'나무꾼',g:1,d:'출전하면 벌목·갱목 이벤트에서 목재 +2'},
  miner:{n:'광부',g:1,d:'출전하면 광맥에서 석재 +2, 구리·철광석이 더 잘 나오고 낙석을 피해요'},
@@ -3882,7 +3883,7 @@ function win(){
  xp=Math.round(xp);gold=Math.round(gold);const ore=(Math.random()<.4?1:0)+(B.boss?3:0),ups=[];
  for(const u of B.a){const r=u.m;r.hp=u.hp;if(u.hp<=0)continue;r.xp+=xp;let up=false;
   while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}
-  if(r.lv>=40)r.xp=0;if(up){r.hp=stats(r).hp;ups.push(`${r.name} Lv.${r.lv}`)}}
+  if(r.lv>=MAX_LV)r.xp=0;if(up){r.hp=stats(r).hp;ups.push(`${r.name} Lv.${r.lv}`)}}
  D.runGold+=gold;D.runOre+=ore;
  const ml=matLv(D.floor),got={};
  for(const e of B.e){if(EN[e.type].boss){for(const k of ['metal','hide','ess'])got[mkey(k,Math.min(10,ml+1))]=(got[mkey(k,Math.min(10,ml+1))]||0)+2}else if(Math.random()<.55){const k=mkey(enMat(e.type),ml);got[k]=(got[k]||0)+1}}
@@ -4091,7 +4092,7 @@ function aAI(u){
 /** 쓰러진 유닛 정리: 적 → 보상, 아군 → 25% 확률로 영영 떠남 */
 function reap(){
  for(const u of D.units){if(!u.on||u.hp>0)continue;(D.dead=D.dead||[]).push({u:{...u,ax:null,on:true,hp:u.maxhp,lt:0,hitAt:0},at:performance.now(),dir:Math.random()<.5?-1:1});SFX.play('die');u.on=false;if(u.side==='a'&&D.bst)D.bst.falls++;
-  if(u.side==='e'){const d=EN[u.type],em=(u.elite?2:1)*(u.golden?5:1)*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.5:1),m=fmul(D.floor)*em,xp=Math.round(d.xp*m*(u.boss?1.5:2)*(DM().xp||1)),gm=onMap('a').reduce((a,x)=>a+(x.m.ps==='greedy'?.04:0)+eqOpt(x.m,'gold'),1),gold=Math.round(R(d.gd[0],d.gd[1])*m*(u.boss?1:1.7)*gm*(DM().gold||1));D.runGold+=gold;S.rec.kills++;if(D&&D.th)foxUqDrop(u);if(u.boss){S.rec.bossKills++;addFame(25)}
+  if(u.side==='e'){const d=EN[u.type],em=(u.elite?2:1)*(u.golden?5:1)*(S.bonus&&S.bonus.day===S.day&&S.bonus.anom?1.5:1),m=fmul(D.floor)*em,xp=Math.round(d.xp*m*(u.boss?1.5:2)*(DM().xp||1)*dlvXp()),gm=onMap('a').reduce((a,x)=>a+(x.m.ps==='greedy'?.04:0)+eqOpt(x.m,'gold'),1),gold=Math.round(R(d.gd[0],d.gd[1])*m*(u.boss?1:1.7)*gm*(DM().gold||1));D.runGold+=gold;S.rec.kills++;if(D&&D.th)foxUqDrop(u);if(u.boss){S.rec.bossKills++;addFame(25)}
    let txt=`${u.name} 처치! 골드 +${gold}`;const ml=matLv(D.floor);
    if(u.boss){for(const k of ['metal','hide','ess']){const kk=mkey(k,Math.min(10,ml+1));D.runMats[kk]=(D.runMats[kk]||0)+2}D.runOre+=3;D.bossDead=true;S.ckpt=Math.max(S.ckpt,D.floor+1);D.runMark++;txt+=' · 수호자의 증표 +1';bossWin(u);petDrop(u.name);if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),1);itMinR(it,1);S.items.push(it);txt+=` · 수호자의 보물: ${it.name}`;{const [bx,by]=C32(u);dropFx(bx,by+14,Math.max(3,itGrade(it)))}}toast('수호자를 쓰러뜨렸어요! 계단이 열렸어요')}
    else if(Math.random()<.55){const kk=mkey(enMat(u.type),ml);D.runMats[kk]=(D.runMats[kk]||0)+1;txt+=` · ${matName(kk)}`}
@@ -10172,7 +10173,8 @@ const mailOn=()=>window.__TEST||rkOn();
 function mlDemo(){const now=Date.now(),D=86400000;return{adm:true,mails:[
  {id:3,title:'이벤트 당첨 선물',body:'이벤트에 당첨되셨어요! 축하드려요.',items:[{k:'gold',n:5000},{k:'potato',n:30}],created_at:new Date(now-3600e3).toISOString(),expires_at:new Date(now+14*D).toISOString(),claimed_at:null},
  {id:2,title:'점검 보상',body:'점검 시간 동안 기다려 주셔서 감사해요.',items:[{k:'marks',n:5},{k:'ore',n:20}],created_at:new Date(now-2*D).toISOString(),expires_at:new Date(now+5*D).toISOString(),claimed_at:null},
- {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:4}}
+ {id:4,title:'용병 선물',body:'새 동료를 보내드려요.',items:[{k:'merc',u:'ber',lv:20,n:1}],created_at:new Date(now-600e3).toISOString(),expires_at:new Date(now+7*D).toISOString(),claimed_at:null},
+ {id:1,title:'버그 제보 감사 선물',body:'제보해 주신 내용 덕분에 고쳤어요.',items:[{k:'mongs',n:2}],created_at:new Date(now-5*D).toISOString(),expires_at:new Date(now+2*D).toISOString(),claimed_at:new Date(now-4*D).toISOString()}],sent:[],nid:5}}
 function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.demo=mlDemo());
  if(n==='get_mail')return Promise.resolve(JSON.parse(JSON.stringify(d.mails)));
  if(n==='mail_is_admin')return Promise.resolve(d.adm);
@@ -10183,10 +10185,15 @@ function mlRpc(n,a){if(!window.__TEST)return rkRpc(n,a);const d=ML.demo||(ML.dem
  if(n==='mail_delete'){const s=d.sent.find(x=>x.id===a.p_id);if(s)s.deleted=true;d.mails=d.mails.filter(x=>x.id!==a.p_id||x.claimed_at);return Promise.resolve({ok:!!s})}
  return Promise.resolve(null)}
 /* 아이템 */
-const mlOk=it=>it&&MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2];
+/* 용병 한 줄: {k:'merc',u:영웅 키,lv:1~MAX_LV,n:1} (서버 009_mail_merc.sql) */
+const mlMercOk=it=>it&&it.k==='merc'&&typeof it.u==='string'&&Object.prototype.hasOwnProperty.call(UNIQ,it.u)&&Number.isInteger(it.lv)&&it.lv>=1&&it.lv<=MAX_LV&&it.n===1;
+const mlOk=it=>it&&(it.k==='merc'?mlMercOk(it):MAILK[it.k]&&Number.isInteger(it.n)&&it.n>=1&&it.n<=MAILK[it.k][2]);
+const mlStar=k=>GSTAR[UNIQ[k].gr||'L']||3;
+const mlName=it=>it.k==='merc'?`★${mlStar(it.u)} ${UNIQ[it.u].name} Lv.${it.lv}`:`${MAILK[it.k][0]} ${numF(it.n)}`;
 function mlIco(k){const c=MAILK[k];if(!c)return'';return c[1]?`<img src="assets/ui2/top/${c[1]}.png?v=1" alt="">`:k==='mongs'?ic('spirit',''):''}
-const mlChip=it=>mlOk(it)?`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`:'';
+const mlChip=it=>!mlOk(it)?'':it.k==='merc'?`<span class="mlchip merc">${UNIQ[it.u].face||UNIQ[it.u].img?`<img src="${UNIQ[it.u].face||UNIQ[it.u].img}" alt="">`:''}★${mlStar(it.u)} ${esc(UNIQ[it.u].name)} <b>Lv.${it.lv}</b></span>`:`<span class="mlchip">${mlIco(it.k)}${MAILK[it.k][0]} <b>×${numF(it.n)}</b></span>`;
 function mailGrant(items){const got=[];for(const it of items||[]){if(!mlOk(it))continue;const n=it.n;
+ if(it.k==='merc'){const q=UNIQ[it.u],m=mk(q.base,it.lv);Object.assign(m,{name:q.name,job:q.job,uq:it.u,qk:(UQQK[it.u]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);(S.acqQ=S.acqQ||[]).push({id:m.id,uq:it.u});got.push(it);continue}
  if(it.k==='gold')S.gold=(S.gold||0)+n;else if(it.k==='potato')S.food.p=(S.food.p||0)+n;else if(it.k==='sweet')S.food.s=(S.food.s||0)+n;else if(it.k==='ore')S.ore=(S.ore||0)+n;else if(it.k==='marks')S.marks=(S.marks||0)+n;else if(it.k==='mongs')S.mongs=(S.mongs||0)+n;else{S.res=S.res||{};S.res[it.k]=(S.res[it.k]||0)+n}got.push(it)}
  save();return got}
 /* 안 읽은 수 */
@@ -10210,7 +10217,7 @@ function mlDraw(){const o=$('#mlov');if(!o)return;o.querySelector('.mltabs').inn
  if(ML.tab==='sent'){B.innerHTML='<p class="mlmsg">불러오는 중…</p>';mlRpc('mail_sent').then(L=>{if(ML.tab!=='sent')return;B.innerHTML=(L&&L.length)?`<div class="mllist">${L.map(s=>`<div class="mlrow${s.deleted?' off':''}"><div class="mlt"><b>${esc(s.title)}</b><small>${esc(s.to_nick||'(탈퇴한 유저)')}에게 · ${mlDate(s.created_at)} 보냄 · ${s.claims?'받음':'안 받음'}${s.deleted?' · 회수함':' · '+mlLeft(s.expires_at)}</small><div class="mlitems">${(s.items||[]).map(mlChip).join('')}</div></div>${s.deleted?'':`<button class="mlbtn sub" data-ml="del" data-id="${s.id}">회수</button>`}</div>`).join('')}</div>`:'<p class="mlmsg">보낸 우편이 없어요.</p>'}).catch(()=>{B.innerHTML='<p class="mlmsg">불러오지 못했어요.</p>'});return}
  const L=ML.d||[],live=L.filter(mlLive);
  B.innerHTML=L.length?`<div class="mllist">${L.map(m=>{const ok=mlLive(m);return`<div class="mlrow${ok?'':' off'}"><div class="mlt"><b>${esc(m.title)}</b><small>${mlDate(m.created_at)} · ${m.claimed_at?'받음':mlLeft(m.expires_at)}</small>${m.body?`<p>${esc(m.body)}</p>`:''}<div class="mlitems">${(m.items||[]).map(mlChip).join('')}</div></div>${ok?`<button class="mlbtn" data-ml="get" data-id="${m.id}">받기</button>`:'<span class="mldone">받음</span>'}</div>`}).join('')}</div>${live.length>1?`<div class="mlfoot"><button class="mlbtn" data-ml="all">모두 받기 (${live.length})</button></div>`:''}`:'<p class="mlmsg">받은 우편이 없어요.</p>'}
-function mlForm(){const opt=Object.entries(MAILK).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');const row=`<div class="mlirow"><select>${opt}</select><input type="number" min="1" step="1" inputmode="numeric" placeholder="개수"><button data-ml="rmrow" class="mlbtn sub" aria-label="줄 빼기">−</button></div>`;
+function mlForm(){const hs=Object.keys(UNIQ).sort((a,b)=>mlStar(b)-mlStar(a)||UNIQ[a].name.localeCompare(UNIQ[b].name,'ko'));const opt=`<optgroup label="재화·자원">${Object.entries(MAILK).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</optgroup><optgroup label="용병 (숫자 칸 = 레벨 1~${MAX_LV})">${hs.map(k=>`<option value="merc:${k}">★${mlStar(k)} ${esc(UNIQ[k].name)}</option>`).join('')}</optgroup>`;const row=`<div class="mlirow"><select>${opt}</select><input type="number" min="1" step="1" inputmode="numeric" placeholder="개수"><button data-ml="rmrow" class="mlbtn sub" aria-label="줄 빼기">−</button></div>`;
  return`<div class="mlform"><label>받는 사람<input id="mlTo" maxlength="20" placeholder="받는 사람 닉네임"></label><label>제목<input id="mlTitle" maxlength="40" placeholder="예: 점검 보상"></label><label>내용<textarea id="mlBody" maxlength="500" rows="3" placeholder="선택"></textarea></label>
  <div class="mlilab">아이템 (최대 8줄)</div><div id="mlItems">${row}</div><button class="mlbtn sub" data-ml="addrow">+ 아이템 줄</button>
  <label>받을 수 있는 기간<select id="mlDays"><option value="3">3일</option><option value="7" selected>7일</option><option value="14">14일</option><option value="30">30일</option></select></label>
@@ -10218,12 +10225,13 @@ function mlForm(){const opt=Object.entries(MAILK).map(([k,v])=>`<option value="$
 const MLERR={title:'제목을 1~40자로 적어 주세요.',body:'내용은 500자까지예요.',days:'기간이 올바르지 않아요.',items:'아이템은 8줄까지예요.',item:'아이템 개수가 올바르지 않아요.',nick:'그 닉네임의 유저를 찾지 못했어요.',none:'없는 우편이에요.',expired:'받을 수 있는 기간이 끝났어요.',claimed:'이미 받은 우편이에요.'};
 async function mlClaim(ids){const got=[];let err=null;for(const id of ids){try{const r=await mlRpc('claim_mail',{p_id:id});if(r&&r.ok){got.push(...mailGrant(r.items));const m=(ML.d||[]).find(x=>x.id===id);if(m)m.claimed_at=new Date().toISOString()}else err=r&&r.err}catch(e){err='net'}}
  mlCount();mlDraw();try{if(SCREEN==='village')render()}catch(e){}
- const sum={};for(const it of got)sum[it.k]=(sum[it.k]||0)+it.n;const txt=Object.entries(sum).map(([k,n])=>`${MAILK[k][0]} ${numF(n)}`).join(' · ');
+ const sum={};for(const it of got)if(it.k!=='merc')sum[it.k]=(sum[it.k]||0)+it.n;const txt=[...got.filter(x=>x.k==='merc').map(mlName),...Object.entries(sum).map(([k,n])=>`${MAILK[k][0]} ${numF(n)}`)].join(' · ');
+ if(got.some(x=>x.k==='merc'))mlClose();
  toast(got.length?`받았어요: ${txt}`:err==='net'?'연결이 끊겼어요. 잠시 뒤 다시 받아 주세요.':(MLERR[err]||'받지 못했어요.'))}
-async function mlSend(){const e=$('#mlErr'),items=[...document.querySelectorAll('#mlItems .mlirow')].map(r=>({k:r.querySelector('select').value,n:+r.querySelector('input').value})).filter(x=>x.n);
- const bad=items.find(x=>!mlOk(x));if(bad){e.textContent=`${MAILK[bad.k][0]}은(는) 1~${numF(MAILK[bad.k][2])}개, 정수로 적어 주세요.`;return}
+async function mlSend(){const e=$('#mlErr'),items=[...document.querySelectorAll('#mlItems .mlirow')].map(r=>{const v=r.querySelector('select').value,n=+r.querySelector('input').value;return v.startsWith('merc:')?(n?{k:'merc',u:v.slice(5),lv:n,n:1}:null):(n?{k:v,n}:null)}).filter(Boolean);
+ const bad=items.find(x=>!mlOk(x));if(bad){e.textContent=bad.k==='merc'?`${UNIQ[bad.u]?UNIQ[bad.u].name:'용병'} 레벨은 1~${MAX_LV} 사이 정수로 적어 주세요.`:`${MAILK[bad.k][0]}은(는) 1~${numF(MAILK[bad.k][2])}개, 정수로 적어 주세요.`;return}
  const to=$('#mlTo').value.trim(),title=$('#mlTitle').value.trim(),body=$('#mlBody').value,days=+$('#mlDays').value;if(!to){e.textContent='받는 사람 닉네임을 적어 주세요.';return}if(!title){e.textContent=MLERR.title;return}
- if(!confirm(`「${to}」에게 우편을 보낼까요?\n\n제목: ${title}\n아이템: ${items.length?items.map(x=>MAILK[x.k][0]+' '+x.n).join(', '):'없음'}\n기간: ${days}일`))return;
+ if(!confirm(`「${to}」에게 우편을 보낼까요?\n\n제목: ${title}\n아이템: ${items.length?items.map(mlName).join(', '):'없음'}\n기간: ${days}일`))return;
  e.textContent='';try{const r=await mlRpc('mail_send',{p_nick:to,p_title:title,p_body:body,p_items:items,p_days:days});if(r&&r.ok){toast(`${to}에게 보냈어요.`);ML.tab='sent';mailPoll();mlDraw()}else e.textContent=MLERR[r&&r.err]||'보내지 못했어요.'}catch(x){e.textContent='보내지 못했어요. 운영자 계정인지, 연결이 되어 있는지 확인해 주세요.'}}
 function mlClick(ev){const b=ev.target.closest('[data-ml]');if(!b)return;const a=b.dataset.ml;
  if(a==='close')return mlClose();if(a==='tab'){ML.tab=b.dataset.t;return mlDraw()}
@@ -10234,6 +10242,7 @@ function mlClick(ev){const b=ev.target.closest('[data-ml]');if(!b)return;const a
  if(a==='send'){b.disabled=true;return mlSend().finally(()=>b.disabled=false)}
  if(a==='del'){if(!confirm('이 우편을 회수할까요? 아직 안 받았다면 더 이상 받을 수 없어요. 이미 받았다면 아이템은 그대로예요.'))return;b.disabled=true;mlRpc('mail_delete',{p_id:+b.dataset.id}).then(()=>{mailPoll();mlDraw()}).catch(()=>{toast('회수하지 못했어요.');b.disabled=false})}}
 ACT.mail=()=>openMail();
+document.addEventListener('change',e=>{const s=e.target;if(!s.matches||!s.matches('#mlItems select'))return;const i=s.parentNode.querySelector('input');i.placeholder=s.value.startsWith('merc:')?`레벨 1~${MAX_LV}`:'개수';if(s.value.startsWith('merc:')&&!i.value)i.value=1});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mlov')){e.stopPropagation();mlClose()}},true);
 /* ===================== SUB QUEST #21~#25 (2026-12-22) =====================
    #21 「음유시인은 의자왕을 꿈꾼다」 마을 광장 · ★5 석주 보유 → 광장 입장 시 → 석주 파티장 + 지정 여성 캐릭터 3명 편성 → 광장의 석주에게 말 걸기 → ★4 무기
@@ -10837,13 +10846,14 @@ function scTop(x,T,now){if(!D||D.th!=='school'||!D.sclet)return;for(const c of D
    - 테마 던전(D.th) 적의 체력·공격·방어에 던전마다 배율을 곱해요. 몹 종류 사이의 차이와 층이 오를수록 세지는 흐름은 그대로 둬요.
    - 열리는 순서 (그 시점 예상 파티 · tools/dlevel/ 계산 기준 · 광진마트·견습 숲길·지하 미궁은 그대로):
        연세탈모의원(EP.02 · Lv12) → 디저트카페(#03 · Lv15) → 책속세계(EP.03 · Lv20) → 궁성마녀의 성(EP.03 끝 · Lv25)
-       → 미르스타디움(#25 · Lv28) → 여우신의 숲(#10 · Lv33) → 얼음 궁전(EP.05 · Lv40) → 뒤틀린 버섯숲(EP.06 · Lv40 좋은 장비)
-       → 건대부고(해금 시점 미정 · EP.06 뒤로 가정)
+       → 미르스타디움(#25 · Lv28) → 여우신의 숲(#10 · Lv33) → 얼음 궁전(EP.05 · Lv40) → 뒤틀린 버섯숲(EP.06 · Lv50 좋은 장비)
+       → 건대부고(해금 시점 미정 · EP.06 뒤로 가정 · Lv55 좋은 장비)
    - 기준(평타 계산 뒤 테스트 서버 실전으로 보정): 1층 일반 몹 = 딜러 평타 약 3~4.5대, 한 대에 후열 체력 8~13% / 보스 = 파티 평타 50~140대, 한 대에 후열 18~25%
      (궁극기가 피해의 절반 가까이를 내서 평타 기준만으로는 보스가 28턴에 쓰러짐 → 보스 체력 ×1.8·공격 ×1.3, 일반 몹 체력 ×1.3·공격 ×1.35.
       책속세계 Lv20 파티 실전: 기사가 도발로 다 받아 파티 최저 체력 70% → 보스 공격 ×1.25 더, 중간 보스 ×1.15 더)
    - s: 층 배율 기울기 (층 수와 상관없이 마지막 층 배율이 1층의 약 1.35배, 방어는 그 절반만 오름) · h·a·d 일반 몹 · bh·ba·bd 보스 · mh·ma·md 중간 보스
-   - 경험치·골드·재료는 그대로 (fmul 그대로 씀) */
+   - 만렙 100(2026-12-22 사용자). x: 처치 경험치 배율 — Lv40 넘어서 가는 얼음 궁전 ×2.5·버섯숲·건대부고 ×3 (Lv40→50은 얼음 궁전 약 7판).
+     그 앞 던전은 경험치 그대로(일찍 레벨이 너무 오르지 않게). 골드·재료는 그대로 (fmul 그대로 씀) */
 const DLV={
  clinic:{s:0.35,h:2.02,a:3.15,d:7.65,bh:2.37,ba:3.43,bd:2.33},
  cafe:{s:0.28,h:2.5,a:4.17,d:8.75,bh:5.47,ba:4.28,bd:2.62},
@@ -10851,9 +10861,10 @@ const DLV={
  castle:{s:0.28,h:3.42,a:6.01,d:17.4,bh:9.67,ba:7.24,bd:5.21,mh:8.73,ma:7.77,md:4.71},
  mir:{s:0.5,h:3.09,a:5.47,d:9.55,bh:7.13,ba:5.84,bd:4.55},
  fox:{s:0.35,h:4.03,a:7.82,d:22,bh:7.72,ba:6.24,bd:5.15,mh:11.11,ma:8.13,md:6.64},
- ice:{s:0.28,h:5.42,a:8.09,d:12.58,bh:12.47,ba:9.91,bd:6.69},
- mushw:{s:0.2,h:5.54,a:10.31,d:27.13,bh:11.7,ba:8.99,bd:6.98},
- school:{s:0.21,h:7.15,a:9.6,d:17.32,bh:18.14,ba:12.66,bd:8.88}};
+ ice:{s:0.28,h:5.42,a:8.09,d:12.58,bh:12.47,ba:9.91,bd:6.69,x:2.5},
+ mushw:{s:0.2,h:6.07,a:10.69,d:29.72,bh:13.24,ba:9.37,bd:7.65,x:3},
+ school:{s:0.21,h:8.06,a:10.37,d:19.18,bh:19.85,ba:13.34,bd:9.83,x:3}};
+function dlvXp(){const t=typeof D!=='undefined'&&D&&D.th&&DLV[D.th];return t&&t.x||1}
 function dlvFl(f){const t=D&&D.th&&DLV[D.th];return t?1+(fmul(f)-1)*t.s:fmul(f)}
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{const T=D&&D.th&&DLV[D.th],d=EN[t];if(!T||!d)return e;
  const dt=DT(),mid=d.boss&&dt&&dt.mid&&D.floor===dt.mid&&T.mh,k=d.boss?(mid?[T.mh,T.ma,T.md]:[T.bh,T.ba,T.bd]):[T.h,T.a,T.d],fa=dlvFl(D.floor),n=fa/fmul(D.floor),nd=(1+(fa-1)*.5)/fmul(D.floor);
