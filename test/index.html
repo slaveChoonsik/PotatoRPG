@@ -3663,7 +3663,7 @@ function iceClear(u,quiet){const first=!S.iceClear;S.iceClear=(S.iceClear||0)+1;
    ★3 이하는 따로 정한 값이 없어 UQ3_DROP 10%로 둠 */
 const UQ5_DROP=.005,UQ4_DROP=.05,UQ3_DROP=.10;
 function foxUqDrop(u){const fin=u.boss&&D.floor>=DT().F,pool=Object.keys(UNIQ).filter(k=>UNIQ[k].drop===D.th&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&(UNIQ[k].gr!=='L'||fin));if(!pool.length||S.roster.length>=capOf())return;
- if(!fin)return;const G=g=>pool.filter(k=>(UNIQ[k].gr||'L')===g),L5=G('L'),L4=G('E'),L3=pool.filter(k=>!['L','E'].includes(UNIQ[k].gr||'L')),p5=L5.length?UQ5_DROP:0,p4=L4.length?UQ4_DROP:0,p3=L3.length?UQ3_DROP:0,rr=Math.random();if(rr>=p5+p4+p3)return;const k=pick(rr<p5?L5:rr<p5+p4?L4:L3),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
+ if(!fin)return;const G=g=>pool.filter(k=>(UNIQ[k].gr||'L')===g),L5=G('L'),L4=G('E'),L3=pool.filter(k=>!['L','E'].includes(UNIQ[k].gr||'L')),uk=1+.1*(typeof tavB==='function'?tavB():0),p5=L5.length?UQ5_DROP*uk:0,p4=L4.length?UQ4_DROP*uk:0,p3=L3.length?UQ3_DROP*uk:0,rr=Math.random();if(rr>=p5+p4+p3)return;const k=pick(rr<p5?L5:rr<p5+p4?L4:L3),q=UNIQ[k],m=mk(q.base,q.lv);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
  try{const [bx,by]=C32(u);dropFx(bx,by+14,GSTAR[q.gr]||3,1)}catch(e){}dlog(`✦ ★${GSTAR[q.gr]||3} 영웅의 기운이 바닥에 피어올랐어요! 던전이 끝나면 만날 수 있어요`,'gold');(S.acqQ=S.acqQ||[]).push({id:m.id,uq:k});save()}
 /* 던전에서 얻은 영웅: 마을로 돌아와 보상창까지 닫은 뒤 한 명씩 획득 연출 (도중에 새로고침해도 이어짐) */
 function acqPoll(){try{if(typeof S==='undefined'||!S||!S.acqQ||!S.acqQ.length||D||SCREEN!=='village'||modalOpen()||document.querySelector('#cutsub,#petacq,#sqdone,#heropick,#wmenu')||CUT.on||SQ.busy||EP0.run||(typeof EP1!=='undefined'&&EP1.busy))return;
@@ -4794,7 +4794,7 @@ const BDEF={
  store:{n:'창고',id:'store',x:12,y:22,w:3,d:3,H:14,rh:9,wall:'#8a6a4a',wallD:'#64482e',roof:'#5a6a3a',roofD:'#3e4a26',mat:'wood',need:4}};
 const FAC={
  inn:{d:'밤 회복 · 농장 수확 시간 단축',eff:l=>`밤 회복 +${(l-1)*5}% · 수확 시간 -${(l-1)*6}%`},
- tavern:{d:'용병 스카우트',eff:l=>`희귀 확률 +${(l-1)*4}% · 영웅 확률 +${(l-1)*2}% · 스카우트 레벨 +${l-1}${l>=3?' · 후보 다시 찾기':''}`},
+ tavern:{d:'영웅 모집 (노예소환권 · 보스 영웅 드랍)',eff:l=>l<=1?'노예소환권 ★4 6% · ★5 1% · 보스 영웅 드랍 기본':`노예소환권 ★4 ${(6+.5*(l-1)).toFixed(1)}% · ★5 ${(1+.1*(l-1)).toFixed(1)}% · 보스 영웅 드랍 ×${(1+.1*(l-1)).toFixed(1)}`},
  forge:{d:'장비 제작',eff:l=>`제작 부위 ${[0,3,5,7,7,7][l]}종${l>=2?' · 상위 등급 확률 +'+(l-1)+'%':''}${l>=4?' · 전설 등급 제작 가능':''}`},
  clinic:{d:'물약 · 생활용품',eff:l=>'물약 · 생활용품 판매'},
  alchemy:{d:'약초 가공 · 물약 제작',eff:l=>`제작 대기열 ${l}칸 · 건조대 ${Math.ceil(l/2)+1}칸${l>=3?' · 제작 시간 1단계 단축':''}`},
@@ -4802,7 +4802,7 @@ const FAC={
  farm:{d:'작물 재배',eff:l=>`작물 ${l>=2?'감자·고구마·밀·당근·약초':'감자·고구마·밀·당근'} · 수확량 +${(l-1)*10}%`},
  train:{d:'용병 훈련',eff:l=>`훈련 ${l}명 · 밤마다 다음 레벨 경험치의 ${12+4*l}%${l>=3?' · 집중 훈련(능력치 특화)':''}`},
  shop:{d:'물건 사고팔기',eff:l=>`진열 ${4+l}종 · 할인 ${(l-1)*5}% · 3일마다 재고 갱신`},
- kitchen:{d:'식사 · 하루 버프',eff:l=>`메뉴 ${Math.min(5,l+1)}종 · 버프 +${(l-1)*10}%`},
+ kitchen:{d:'요리 · 하루 버프 (춘식이 식당 요리실)',eff:l=>{const k=Math.max(1,l);return`요리 ${MEAL.filter(o=>o.lv<=k).length}종 · 요리 버프 +${(k-1)*10}%`}},
  store:{d:'장비 보관',eff:l=>`장비 보관 ${100+40*l}개 (기본 100)`}};
 const facMax=id=>id==='guild'?5:Math.min(5,fl('guild')+1);
 const guildNeed=t=>t*2-1; // 길드 본부 Lv.t 에 필요한 길드 레벨
@@ -10995,8 +10995,11 @@ queueMicrotask(()=>{ACT.mir=()=>startMir();ACT.mirlock=()=>toast('🔒 아직 �
  - 결과는 던전 드랍과 같이 mk → (소환 연출이 끝난 뒤) S.acqQ → acqPoll 의 획득 연출. 이미 있으면 기존 중복 규칙(초월석 +1).
  - 소환된 용병은 항상 Lv.1(사용자 지정). 등급은 UNIQ 기본 등급(gr, 없으면 ★5). 새 영웅을 UNIQ 에 넣으면 자동으로 대상에 들어감. */
 const SUMR=[['R',.93],['E',.06],['L',.01]],SUMX=['doya'];
+/* 수용소 용병 고용(tavern) 시설 레벨마다 ★4 +0.5%p · ★5 +0.1%p (2026-12-23 사용자: 스카우트가 없어져서 시설 능력을 바꿈) */
+const tavB=()=>{try{return Math.max(0,(fl('tavern')||1)-1)}catch(e){return 0}};
+function sumR(){const b=tavB(),E=.06+.005*b,L=.01+.001*b;return[['R',1-E-L],['E',E],['L',L]]}
 function sumPool(g){return Object.keys(UNIQ).filter(k=>!SUMX.includes(k)&&(UNIQ[k].gr||'L')===g&&UNIQ[k].base)}
-function sumRoll(){let r=Math.random(),g='R';for(const [k,p] of SUMR){if(r<p){g=k;break}r-=p}let P=sumPool(g);if(!P.length)P=sumPool('R');return pick(P)}
+function sumRoll(){let r=Math.random(),g='R';for(const [k,p] of sumR()){if(r<p){g=k;break}r-=p}let P=sumPool(g);if(!P.length)P=sumPool('R');return pick(P)}
 const SUMC={R:['#6ab8ff','#d8f0ff'],E:['#b67cff','#f0dcff'],L:['#ffc23a','#fff4c0']};
 function tixUse(){if(SUM.on)return;if(!(S.tix>0))return toast('노예소환권이 없어요');if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
  const k=sumRoll(),q=UNIQ[k];S.tix--;const m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
@@ -11013,12 +11016,12 @@ function sumFx(g,acq){SUM.on=true;const st=GSTAR[g]||3,[c1,c2]=SUMC[g]||SUMC.R,o
 ACT.tixUse=()=>tixUse();
 {const _b=bgItems;bgItems=function(t){const L=_b(t);if(t==='use'&&S.tix>0){
  L.unshift({ic:`<img class="ii" src="assets/ui/ticket.png?v=1" alt="" style="object-fit:contain">`,n:'노예소환권',q:S.tix,l2:`보유 ${S.tix}장`,
-  d:`전체 용병 중 한 명을 무작위로 소환해요.<br><b style="color:#ffd77a">★3 93% · ★4 6% · ★5 1%</b><br>같은 등급 안에서는 모두 같은 확률이고, 이미 있는 용병이면 초월석 +1이에요. 소환된 용병은 Lv.1로 와요. <button class="s10rate" data-bg="a" data-a="tixRates" data-v="">확률 자세히 보기</button>`,
+  d:`전체 용병 중 한 명을 무작위로 소환해요.<br><b style="color:#ffd77a">${sumR().map(([g,p])=>'★'+GSTAR[g]+' '+(p*100).toFixed(1).replace(/\.0$/,'')+'%').join(' · ')}</b><br>같은 등급 안에서는 모두 같은 확률이고, 이미 있는 용병이면 초월석 +1이에요. 소환된 용병은 Lv.1로 와요. <button class="s10rate" data-bg="a" data-a="tixRates" data-v="">확률 자세히 보기</button>`,
   b1:{t:'1회 소환 (1장)',a:'tixUse',v:''},b2:{t:'10연속 소환 (10장)',a:'tix10',v:'',off:S.tix<10}})}return L}}
 /* 확률 자세히: 등급별 확률과 영웅 한 명당 확률 */
 function tixRates(){const o=document.createElement('div');o.id='mlov';
- const sec=([g,p])=>{const P=sumPool(g).sort((a,b)=>UNIQ[a].name.localeCompare(UNIQ[b].name,'ko')),each=P.length?p*100/P.length:0;return`<div class="sumsec"><h3 style="color:${SUMC[g][0]}">★${GSTAR[g]} · ${(p*100).toFixed(0)}% <small>(${P.length}명, 한 명당 ${each.toFixed(each<.1?3:2)}%)</small></h3><div class="mlitems">${P.map(k=>`<span class="mlchip merc">${UNIQ[k].face||UNIQ[k].img?`<img src="${UNIQ[k].face||UNIQ[k].img}" alt="">`:''}${esc(UNIQ[k].name)}</span>`).join('')}</div></div>`};
- o.innerHTML=`<div class="mlwin" role="dialog" aria-label="노예소환권 확률"><div class="mlhead"><h2>노예소환권 확률</h2><button class="mlx" aria-label="닫기">✕</button></div><div class="mlbody">${[...SUMR].reverse().map(sec).join('')}<p class="mlmsg" style="padding:10px 0 0;text-align:left;font-size:13px">이미 있는 용병이 나오면 초월석 +1이 돼요. 길드마스터 도야는 나오지 않아요.</p></div></div>`;
+ const sec=([g,p])=>{const P=sumPool(g).sort((a,b)=>UNIQ[a].name.localeCompare(UNIQ[b].name,'ko')),each=P.length?p*100/P.length:0;return`<div class="sumsec"><h3 style="color:${SUMC[g][0]}">★${GSTAR[g]} · ${(p*100).toFixed(1).replace(/\.0$/,'')}% <small>(${P.length}명, 한 명당 ${each.toFixed(each<.1?3:2)}%)</small></h3><div class="mlitems">${P.map(k=>`<span class="mlchip merc">${UNIQ[k].face||UNIQ[k].img?`<img src="${UNIQ[k].face||UNIQ[k].img}" alt="">`:''}${esc(UNIQ[k].name)}</span>`).join('')}</div></div>`};
+ o.innerHTML=`<div class="mlwin" role="dialog" aria-label="노예소환권 확률"><div class="mlhead"><h2>노예소환권 확률</h2><button class="mlx" aria-label="닫기">✕</button></div><div class="mlbody">${[...sumR()].reverse().map(sec).join('')}<p class="mlmsg" style="padding:10px 0 0;text-align:left;font-size:13px">이미 있는 용병이 나오면 초월석 +1이 돼요. 길드마스터 도야는 나오지 않아요.</p></div></div>`;
  document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('.mlx').onclick=cl;o.addEventListener('pointerdown',e=>{if(e.target===o)cl()})}
 ACT.tixRates=()=>tixRates();
 /* ===== 10연속 소환 (노예소환권 10장) =====
