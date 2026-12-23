@@ -136,7 +136,7 @@ function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performan
  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*(g.k==='samdo'?.78:g.k==='heartshot'?.25:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
  if(g.k==='samdo'&&t>1080&&t<1240){x.globalAlpha=(1-(t-1080)/160)*.55;x.fillStyle='#ff2030';x.fillRect(0,0,W,H)}
  x.restore();
- x.save();x.setTransform(M);
+ x.save();x.setTransform(M);try{ufx5Sc(x,g,ux,uy,tx,ty)}catch(_){}
  const u=D.units.find(z=>z.id===g.uid&&z.on);
  const drawMe=a=>{if(u){x.globalAlpha=a;drawUnit(x,u,T);x.globalAlpha=1}};
  if(t>=0){ultCirc(x,u,t,e,F.dur,T,ux,uy,g.tx<g.ux);if(CIRK[g.k]);else
