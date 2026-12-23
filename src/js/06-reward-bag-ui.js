@@ -120,14 +120,14 @@ const FGX={c:25,s:10,a:5},FGB={c:'cbar',s:'sbar',a:'gbar'};
 const fgHave=k=>k==='g'?S.gold:k==='w'?(S.res.wood||0):k==='i'?(S.ore||0):FGB[k]?(S.res[FGB[k]]||0):(S.res.dust||0);
 const fgTake=(k,n)=>{if(k==='g')S.gold-=n;else if(k==='w')S.res.wood-=n;else if(k==='i')S.ore-=n;else if(FGB[k])S.res[FGB[k]]-=n;else S.res.dust-=n};
 /* 제작 확률 (무작위·지정 공통): V = 골드/500 + 나무/10 + 철괴/5 + 구리괴/5 + 은괴/2 + 금괴 (최소 투입이면 3)
-   ★4 = min(25%, 1% + 0.8%×V + 1.2%×가루) · ★3 = min(45%, 10% + 3%×V + 1.5%×가루) · ★2 = 나머지
-   대장간 상한(Lv1~2 ★3, Lv3 이상 ★4)을 넘는 별의 확률은 ★2에 합쳐요. 천장: ★4가 아닌 결과 29번 뒤 다음 제작은 ★4 확정 */
+   ★5 = min(3%, 0.3% + 0.1%×V + 0.15%×가루) · ★4 = min(25%, 1% + 0.8%×V + 1.2%×가루) · ★3 = min(45%, 10% + 3%×V + 1.5%×가루) · ★2 = 나머지
+   대장간 상한(Lv1 ★3, Lv2 ★4, Lv3 이상 ★5)을 넘는 별의 확률은 ★2에 합쳐요. 천장: ★4 이상이 아닌 결과 29번 뒤 다음 제작은 ★4 확정(★5는 천장 없음) */
 const FPITY=30;
-function fgOdds(I,eu){const V=I.g/500+I.w/10+I.i/5+(I.c||0)/5+(I.s||0)/2+(I.a||0),e=eu?I.e:0,cap=fgCap();let p4=Math.min(.25,.01+.008*V+.012*e),p3=Math.min(.45,.10+.03*V+.015*e);if(cap<4)p4=0;else if((S.fpity||0)>=FPITY-1){p4=1;p3=0}return{p4,p3,p2:Math.max(0,1-p4-p3)}}
+function fgOdds(I,eu){const V=I.g/500+I.w/10+I.i/5+(I.c||0)/5+(I.s||0)/2+(I.a||0),e=eu?I.e:0,cap=fgCap();let p5=cap>=5?Math.min(.03,.003+.001*V+.0015*e):0,p4=Math.min(.25,.01+.008*V+.012*e),p3=Math.min(.45,.10+.03*V+.015*e);if(cap<4)p4=0;else if((S.fpity||0)>=FPITY-1){p4=1-p5;p3=0}return{p5,p4,p3,p2:Math.max(0,1-p5-p4-p3)}}
 const fgDur=(I,eu)=>Math.round(120+I.g/50+I.w*2+I.i*4+(I.c||0)*4+(I.s||0)*6+(I.a||0)*10+(eu?I.e*15:0))*1000;
 /* 지정 제작 추가 비용: 넣은 골드만큼 한 번 더 (최소 500) + 수호자의 증표 1개 */
 const fgXG=I=>Math.max(500,I.g||0);
-function fgRoll(I,eu,wt){const o=fgOdds(I,eu),r=Math.random(),st=r<o.p4?4:r<o.p4+o.p3?3:2;if(fgCap()>=4)S.fpity=st===4?0:Math.min(FPITY-1,(S.fpity||0)+1);
+function fgRoll(I,eu,wt){const o=fgOdds(I,eu),r=Math.random(),st=r<o.p5?5:r<o.p5+o.p4?4:r<o.p5+o.p4+o.p3?3:2;if(fgCap()>=4)S.fpity=st>=4?0:Math.min(FPITY-1,(S.fpity||0)+1);
  const rc=wt!=null&&RECIPE.find(x=>x.wt===wt)||pick(wTypes());return mkWpn(rc,st)}
 const EN_MAX=10,ENB2=[.9,.85,.8,.7,.6,.5,.42,.35,.28,.2];
 function enOdds(it,I,eu){const en=it.en||0,need=(1+en)*(400+itLv(it)*80),v=(I.g/need)*.5+I.w/(20+en*10)*.25+I.i/(10+en*5)*.25;let s=Math.min(.98,ENB2[en]*Math.min(1.25,.55+v*.45));const d=en<3?0:Math.max(0,(en-2)*.025-(eu?I.e*.01:0));return{s,d,f:Math.max(0,1-s-d)}}
@@ -143,10 +143,10 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
   h+=inRow(I,'c',FG.eu,[614,680,746,812],478,538,692,146)+`<button class="fgchk ${FG.eu?'on':''}" style="${X(440,798,30,30)}" data-fg="eu"></button>`;
   {const pk=FG.mode==='pick',rcs=RECIPE.filter(r=>r.wt!=null),cap=fgCap(),left=FPITY-(S.fpity||0);
    h+=`<button class="fgmode ${pk?'':'on'}" style="${X(18,404,236,62)}" data-fg="mode" data-v="rand">🎲 무작위 제작<small>파티 무기 종류 중</small></button><button class="fgmode ${pk?'on':''}" style="${X(18,474,236,62)}" data-fg="mode" data-v="pick">🎯 지정 제작<small>종류를 골라요</small></button>`;
-   h+=`<div class="fgpity" style="${X(18,546,236,58)}">${cap<4?'<b>★4 천장</b><small>대장간 Lv3부터 ★4가 나와요</small>':left<=1?'<b>다음 제작 ★4 확정!</b><small>무작위·지정 공통</small>':`<b>★4 확정까지 ${left}회</b><small>무작위·지정 공통</small>`}</div>`;
+   h+=`<div class="fgpity" style="${X(18,546,236,58)}">${cap<4?'<b>★4 천장</b><small>대장간 Lv2부터 ★4가 나와요</small>':left<=1?'<b>다음 제작 ★4 확정!</b><small>무작위·지정 공통</small>':`<b>★4 확정까지 ${left}회</b><small>무작위·지정 공통</small>`}</div>`;
    if(!q2)h+=`<div class="fgmet" style="${X(18,614,236,262)}"><b>보조 금속 <small>(선택)</small></b>${[['c','구리괴'],['s','은괴'],['a','금괴']].map(([k,n])=>`<div class="fgmr ${fgHave(k)?'':'zero'}" title="${n} · 보유 ${numF(fgHave(k))}">${II(FGB[k])}<button class="fgmb" data-fg="c-" data-v="${k}">−</button><span>${numF(I[k]||0)}<small>/${numF(fgHave(k))}</small></span><button class="fgmb" data-fg="c+" data-v="${k}">＋</button></div>`).join('')}<p>넣을수록 ★3·★4 확률 ↑</p></div>`;
    if(pk){const xg=fgXG(I),mk=S.marks||0;h+=`<div class="fgpick" style="${X(400,140,420,350)}"><b>만들 무기 고르기</b><div>${rcs.map(r=>`<button data-fg="wt" data-v="${r.wt}" class="${FG.wt===r.wt?'on':''}">${wIcon({wt:r.wt,wst:3},'fgi')}<span>${r.n}<small>${r.cls.map(c=>CL[c].n).join('·')}</small></span></button>`).join('')}</div><p>추가 비용 · 골드 +${numF(xg)} · 수호자의 증표 1 <em class="${mk<1?'bad':''}">(보유 ${mk})</em></p></div><div class="fgpinfo" style="${X(798,578,436,78)}">${FG.wt!=null?`고른 무기 <b>${RECIPE.find(r=>r.wt===FG.wt).n}</b>이(가) 만들어져요`:'위에서 무기 종류를 골라 주세요'}</div>`}}
-  h+=`<div class="fgodd" style="${X(812,748,412,24)}"><span>★2 ${pc(o.p2)}</span><span>★3 ${pc(o.p3)}</span><span>★4 ${pc(o.p4)}</span></div><div class="alv fgtm" style="${X(1058,797,150,34)}">${fmtT(fgDur(I,FG.eu))}</div><button class="fggo ${ok?'':'off'}" style="${X(1265,615,278,170)}" data-fg="start"></button>`+(q2?`<div class="fgq2" style="${X(780,860,800,60)}">🪄 퀘스트 · 의사맨에게 줄 완드를 만들어요 (광산에서 캐 온 재료 사용)</div>`:'')}
+  h+=`<div class="fgodd" style="${X(812,748,412,24)}"><span>★2 ${pc(o.p2)}</span><span>★3 ${pc(o.p3)}</span><span>★4 ${pc(o.p4)}</span>${o.p5?`<span>★5 ${(o.p5*100).toFixed(1)}%</span>`:''}</div><div class="alv fgtm" style="${X(1058,797,150,34)}">${fmtT(fgDur(I,FG.eu))}</div><button class="fggo ${ok?'':'off'}" style="${X(1265,615,278,170)}" data-fg="start"></button>`+(q2?`<div class="fgq2" style="${X(780,860,800,60)}">🪄 퀘스트 · 의사맨에게 줄 완드를 만들어요 (광산에서 캐 온 재료 사용)</div>`:'')}
  else{const it=itemById(FG.sel),I=FG.ein,o=it&&enOdds(it,I,FG.eeu),pc=v=>Math.round(v*100)+'%',mx=it&&(it.en||0)>=EN_MAX;
   h+=`<button class="fgtab2" style="${X(590,150,300,70)}" data-fg="tab" data-v="craft"></button>`;
   h+=`<button class="fgw" style="${X(388,408,96,94)}" data-fg="pick">${it?fgIcon(it):'<i class="fgplus">＋</i>'}</button><button class="fgwn" style="${X(503,405,165,83)}" data-fg="pick">${it?`<b>${esc(it.name)}${it.en?' +'+it.en:''}</b><span>${'★'.repeat(it.wst||2)}<i>${'★'.repeat(5-(it.wst||2))}</i></span>`:'<b class="dim2">무기를 골라요</b>'}</button>`;

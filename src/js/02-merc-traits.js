@@ -177,7 +177,7 @@ const wSt=it=>Math.max(1,Math.min(5,(it&&it.wst)||2)),wSV=it=>WSV[wSt(it)],wRar=
 /* 무기 Lv를 쓰던 곳(강화 비용·판매가·분해)은 별 값으로 */
 const itLv=it=>it.wt!=null?wSV(it):(it.lv||1);
 const itSort=(x,y)=>x.wt!=null&&y.wt!=null?(wSt(y)-wSt(x)||(y.en||0)-(x.en||0)||x.wt-y.wt):(itLv(y)-itLv(x)||y.rar-x.rar);
-const WPRE=(st,set)=>st<=1?'낡은':st===2?'나무':st===3?'덩굴':({lily:'백합의',rose:'장미의',wing:'날개의'}[set]||'빛나는');
+const WPRE=(st,set)=>st<=1?'낡은':st===2?'나무':st===3?'덩굴':(st>=5?'찬란한 ':'')+({lily:'백합의',rose:'장미의',wing:'날개의'}[set]||'빛나는');
 function wpnAtk(am,st,en){const s=Math.max(1,Math.min(5,st||2));return Math.round((WB[s]+WE[s]*(en||0))*am)}
 /* 이미 가진 무기에도 같은 규칙 적용 (저장·불러오기 때마다): 레벨·착용 Lv 삭제, 희귀도는 별에 맞추고 공격력·부가 능력 다시 계산 */
 function wpnFix(it){if(it&&it.slot==='w'&&it.wt!=null){const rc=RECIPE.find(r=>r.wt===it.wt);if(rc){const st=wSt(it),b=WB[st];it.wst=st;it.rar=wRar(st);if(st>=4&&!it.wset)it.wset=['lily','rose','wing'][(it.id||0)%3];delete it.lv;delete it.req;it.cls=rc.cls;it.atk=wpnAtk(rc.am,st,it.en);
@@ -187,13 +187,14 @@ function wpnFix(it){if(it&&it.slot==='w'&&it.wt!=null){const rc=RECIPE.find(r=>r
   const l=WSV[st],OM={atk:2+l,def:1+l,hp:8+l*4,spd:1+Math.ceil(l/3)};if(Array.isArray(it.opt))it.opt=it.opt.filter(Array.isArray).map(o=>OM[o[0]]!=null?[o[0],Math.min(OM[o[0]],o[1])]:o)}}return it}
 /* 무기 별 상한: 던전 안에서는 그 던전, 마을에서는 대장간 시설 Lv (★1·★5 그림이 생기기 전까지 ★2~★4) */
 const WCAP_TH={cafe:3,clinic:3,book:4,castle:4,ice:4,fox:4};
-const fgCap=()=>((S.fac&&S.fac.forge)||1)>=3?4:3;
+/* 대장간 제작 상한 (2026-12-23 사용자): Lv1 ★3 · Lv2 ★4 · Lv3 이상 ★5. ★5 무기는 대장간 제작으로만 나와요(던전·상점은 그대로 ★4까지) */
+const fgCap=()=>{const l=(S.fac&&S.fac.forge)||1;return l>=3?5:l>=2?4:3};
 const wCap=()=>typeof D!=='undefined'&&D?(D.th?(WCAP_TH[D.th]||3):D.mart?2:3):fgCap();
 /* 지금 파티 용병이 쓸 수 있는 무기 종류 (파티가 비면 전부) */
 const wTypes=()=>{const W=RECIPE.filter(r=>r.wt!=null),pm=(S.party||[]).map(byId).filter(Boolean),L=W.filter(r=>pm.some(m=>r.cls.includes(m.base)));return L.length?L:W};
 /* 무기 만들기: 별을 먼저 정하고 희귀도는 별에 맞춤 */
-function mkWpn(rc,st){st=Math.max(2,Math.min(4,st||2));const set=st>=4?pick(['lily','rose','wing']):null,it={id:++S.uid,rc:rc.id,slot:'w',cls:rc.cls,rar:wRar(st),wt:rc.wt,wst:st,wset:set,name:`${WPRE(st,set)} ${rc.n}`,opt:[]};
- const ks=Object.keys(OPT);for(let i=0;i<[0,0,0,1,2,2][st];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(WSV[st])])}return wpnFix(it)}
+function mkWpn(rc,st){st=Math.max(2,Math.min(5,st||2));const set=st>=4?pick(['lily','rose','wing']):null,it={id:++S.uid,rc:rc.id,slot:'w',cls:rc.cls,rar:wRar(st),wt:rc.wt,wst:st,wset:set,name:`${WPRE(st,set)} ${rc.n}`,opt:[]};
+ const ks=Object.keys(OPT);for(let i=0;i<[0,0,0,1,2,3][st];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(WSV[st])])}return wpnFix(it)}
 /* 희귀도 하한: 무기는 희귀도 대신 별을 올려요 (희귀 1 → ★3, 2 이상 → ★4, 상한 안에서) */
 function itMinR(it,r){if(it.wt!=null){const st=Math.min(wCap(),r>=2?4:r>=1?3:2);if(st>wSt(it)){const rc=RECIPE.find(x=>x.wt===it.wt),n=mkWpn(rc,st);n.id=it.id;for(const k of Object.keys(it))delete it[k];Object.assign(it,n)}}else it.rar=Math.max(it.rar,r);return it}
 function rollItem(rc,ml,minR){
