@@ -50,21 +50,21 @@ function bCdLog(u){const W=D.warn;if(W.k==='headbutt'){dpop(u.id,`박치기 ${W.
 // 끊었을 때 보스별 반응 (뒤에서 채움)
 function bCut(u,W){if(W&&W.onCut)W.onCut(u)}
 /* ===== 예고 칸 그리기: 칸마다 빨간 네모 대신 한 덩어리 구역 + 패턴별 무늬 (돌진=화살표, 내려찍기=퍼지는 원, 낙하=그림자, 그 밖=움직이는 사선) ===== */
-const WST={_:['255,55,40','stripe'],charge:['255,105,40','arrow'],headbutt:['255,70,40','arrow'],slam:['255,55,40','ring'],rock:['190,130,80','drop'],icicle:['150,220,255','drop'],rain:['255,225,80','drop'],cream:['255,240,215','drop'],ffire:['255,140,50','stripe'],laser:['120,230,255','stripe'],glare:['255,248,180','stripe'],mark:['130,205,255','ring'],garden:['255,140,190','stripe'],piro:['255,120,220','ring'],sccirc:['255,80,120','ring']};
-function bWarnDraw(x,T,now,W){const t=W.t||[];if(!t.length)return;const [rgb,mo]=WST[W.k]||WST._,S=new Set(t.map(([a,b])=>a+','+b)),big=t.length>40,pul=.5+.5*Math.sin(now/140);
+const WST={_:['255,55,40','stripe'],charge:['255,105,40','arrow'],headbutt:['255,70,40','arrow'],slam:['255,55,40','ring'],rock:['190,130,80','drop'],icicle:['150,220,255','drop'],rain:['255,225,80','drop'],cream:['255,250,240','drop','235,70,120',.32],ffire:['255,140,50','stripe'],laser:['120,230,255','stripe'],glare:['255,248,180','stripe','255,160,40',.26],mark:['130,205,255','ring'],garden:['255,140,190','stripe'],piro:['255,120,220','ring'],sccirc:['255,80,120','ring'],sbomb:['255,120,180','ring','255,90,160',.12]};
+function bWarnDraw(x,T,now,W){const t=W.t||[];if(!t.length)return;const [rgb,mo,edge,fa]=WST[W.k]||WST._,ec=edge||rgb,S=new Set(t.map(([a,b])=>a+','+b)),big=t.length>40,pul=.5+.5*Math.sin(now/140);
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,mx=0,my=0;for(const [X,Y] of t){x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y);mx+=X;my+=Y}mx=mx/t.length*T+T/2;my=my/t.length*T+T/2;
- x.save();x.beginPath();for(const [X,Y] of t)x.rect(X*T,Y*T,T,T);x.fillStyle=`rgba(${rgb},${(big?.1:.17)+(big?.05:.1)*pul})`;x.fill();
+ x.save();x.beginPath();for(const [X,Y] of t)x.rect(X*T,Y*T,T,T);x.fillStyle=`rgba(${rgb},${(fa||(big?.1:.17))+(big?.05:.1)*pul})`;x.fill();
  x.save();x.clip();
  if(mo==='stripe'){const h=(y1-y0+1)*T,g=T*.75,o=(now/45)%g;x.strokeStyle=`rgba(${rgb},${big?.16:.3})`;x.lineWidth=T*.2;x.beginPath();for(let d=x0*T-h-g+o;d<(x1+1)*T;d+=g){x.moveTo(d,(y1+1)*T);x.lineTo(d+h,y0*T)}x.stroke()}
  else if(mo==='arrow'){let dx=0,dy=0;if(W.dir){[dx,dy]=W.dir}else{const b=D.units.find(z=>z.id===W.u);if(b){const B=b.big||1,ex=mx-(b.x+B/2)*T,ey=my-(b.y+B/2)*T;if(Math.abs(ex)>=Math.abs(ey))dx=Math.sign(ex)||1;else dy=Math.sign(ey)||1}else dx=1}
   const a=Math.atan2(dy,dx),ph=(now/9)%T;x.strokeStyle=`rgba(${rgb},.75)`;x.lineWidth=3;x.lineCap='round';x.lineJoin='round';for(const [X,Y] of t){x.save();x.translate(X*T+T/2,Y*T+T/2);x.rotate(a);const p=ph-T/2;x.beginPath();x.moveTo(p-5,-7);x.lineTo(p+2,0);x.lineTo(p-5,7);x.stroke();x.restore()}}
  else if(mo==='ring'){const R=Math.hypot((x1-x0+1)*T,(y1-y0+1)*T)/2+T;x.lineWidth=3;for(let i=0;i<3;i++){const r=(now/16+i*R/3)%R;x.strokeStyle=`rgba(${rgb},${.6*(1-r/R)})`;x.beginPath();x.arc(mx,my,r,0,7);x.stroke()}}
- else if(mo==='drop'){for(const [X,Y] of t){const k=(now/800+((X*7+Y*13)%10)/10)%1,cx=X*T+T/2,cy=Y*T+T*.6;x.fillStyle=`rgba(20,10,20,${.18+.22*k})`;x.beginPath();x.ellipse(cx,cy,T*(.12+.26*k),T*(.06+.12*k),0,0,7);x.fill();x.strokeStyle=`rgba(${rgb},${.85*(1-k)})`;x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,T*(.44-.3*k),T*(.22-.15*k),0,0,7);x.stroke()}}
+ else if(mo==='drop'){for(const [X,Y] of t){const k=(now/800+((X*7+Y*13)%10)/10)%1,cx=X*T+T/2,cy=Y*T+T*.6;x.fillStyle=`rgba(20,10,20,${.18+.22*k})`;x.beginPath();x.ellipse(cx,cy,T*(.12+.26*k),T*(.06+.12*k),0,0,7);x.fill();x.strokeStyle=`rgba(${ec},${.85*(1-k)})`;x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,T*(.44-.3*k),T*(.22-.15*k),0,0,7);x.stroke()}}
  x.restore();
  // 바깥 테두리만 (칸 사이 선 없이)
  x.beginPath();for(const [X,Y] of t){const L=X*T,Tp=Y*T;if(!S.has((X-1)+','+Y)){x.moveTo(L,Tp);x.lineTo(L,Tp+T)}if(!S.has((X+1)+','+Y)){x.moveTo(L+T,Tp);x.lineTo(L+T,Tp+T)}if(!S.has(X+','+(Y-1))){x.moveTo(L,Tp);x.lineTo(L+T,Tp)}if(!S.has(X+','+(Y+1))){x.moveTo(L,Tp+T);x.lineTo(L+T,Tp+T)}}
- x.lineCap='round';x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=4.5;x.stroke();x.strokeStyle=`rgba(${rgb},${.75+.25*pul})`;x.lineWidth=2.5;x.stroke();
- if(W.cd){x.fillStyle='rgba(20,8,12,.78)';x.beginPath();x.arc(mx,my,12,0,7);x.fill();x.strokeStyle=`rgb(${rgb})`;x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`900 16px ${BFONT}`;x.fillText(W.cd,mx,my+1)}
+ x.lineCap='round';x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=4.5;x.stroke();x.strokeStyle=`rgba(${ec},${.75+.25*pul})`;x.lineWidth=2.5;x.stroke();
+ if(W.cd){x.fillStyle='rgba(20,8,12,.78)';x.beginPath();x.arc(mx,my,12,0,7);x.fill();x.strokeStyle=`rgb(${ec})`;x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`900 16px ${BFONT}`;x.fillText(W.cd,mx,my+1)}
  x.restore()}
 /* ===== 이모지·글자 대신 쓰는 작은 그림 아이콘 (캔버스 도형) ===== */
 function bStar(x,cx,cy,r,fill){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle='rgba(40,20,0,.85)';x.lineWidth=1.2;x.stroke()}
