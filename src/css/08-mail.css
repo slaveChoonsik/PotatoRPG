@@ -94,3 +94,10 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 .mlform label.mlchk small{color:#cbb6e6;font-weight:400}
 .mlform input:disabled{opacity:.45}
 .mlall{font-style:normal;color:#1a0b2c;background:#ffd98a;border-radius:5px;padding:0 5px;font-weight:800}
+
+/* 카드가 열릴 때 빛 (2026-12-24) */
+.s10burst{position:absolute;z-index:3;width:34%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle,#fff 0,#fff 8%,var(--c1,#ffd6f6) 24%,transparent 62%),conic-gradient(from 0deg,transparent 0 4%,#fff8 5% 6%,transparent 7% 21%,#fff8 22% 23%,transparent 24% 46%,#fff8 47% 48%,transparent 49% 71%,#fff8 72% 73%,transparent 74%);
+ animation:s10burst .85s ease-out forwards}
+.s10burst.g4{width:42%;animation-duration:1.15s}.s10burst.g5{width:58%;animation-duration:1.25s}
+@keyframes s10burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}15%{opacity:1;transform:translate(-50%,-50%) scale(.55) rotate(8deg)}40%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15) rotate(40deg)}}

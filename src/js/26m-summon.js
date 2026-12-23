@@ -49,8 +49,10 @@ function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;
  document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
  const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];if(opt.sheet)fx.style.backgroundImage=`url(${opt.sheet})`;let f=0,flipT=[],done=false;
  const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
- const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/12);
- const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)};
+ const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/(opt.fps||12));
+ const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;
+  /* 카드가 열릴 때 빛(2026-12-24 사용자): 카드 자리에서 등급 색 빛이 퍼짐, ★4·★5는 더 크게 */
+  {const b=document.createElement('div'),c=cards[i];b.className='s10burst g'+st;b.style.left=c.style.left;b.style.top=c.style.top;b.style.setProperty('--c1',c.style.getPropertyValue('--c1'));c.after(b);setTimeout(()=>b.remove(),st>=4?1300:900)}try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)};
  const finish=()=>{if(done)return;done=true;flipT.forEach(clearTimeout);cards.forEach((c,i)=>flip(i));
   const r=o.querySelector('.s10res');r.innerHTML=[...res].sort((a,b)=>(GSTAR[b.g]||3)-(GSTAR[a.g]||3)).map(x=>`<span class="mlchip merc s${GSTAR[x.g]||3}">${UNIQ[x.k].face||UNIQ[x.k].img?`<img src="${UNIQ[x.k].face||UNIQ[x.k].img}" alt="">`:''}★${GSTAR[x.g]||3} ${esc(UNIQ[x.k].name)} <b>${x.nw?'NEW':'초월석 +1'}</b></span>`).join('');
   o.querySelector('[data-s10=skip]').hidden=true;o.querySelector('[data-s10=ok]').hidden=false};
