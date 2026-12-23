@@ -97,7 +97,9 @@ async function sq1Tut(){const Q=()=>sqQ('SQ_001'),st=n=>{Q().tut=n;save()};const
   epClear();cutStart();if(T2.pan==='ghq3')cutAct('doc','doc',.42,.5,'idle',{flip:1});T2.pet=null;await wait(700);
   await epW('ㅇㅇ 설정 끝났음.','이제 어디 가든 님 따라다님.','좋은 주인 되셈. 유기하면 안 됨.');
   if(CUT.acts.doc)await epSay(DO('님아 축하함.'),ME('…진짜 양심 없으시네요.'),DO('동료끼리 그러는 거 아님.'));await epSay(MGS('몽~!'));
-  st(6);await sqDoneCard();sqSet('SQ_001',{st:'COMPLETED',done:1,doneDay:S.day});sqObj(null,null);sqCompOff();cutEnd();render()}}
+  st(6)}
+ /* 완료 카드가 뜬 사이에 게임을 끄면 tut=6으로만 저장돼 영영 안 끝나던 것: 6단계면 카드부터 이어서 완료 */
+ if(Q().tut>=6&&Q().st!=='COMPLETED'){await sqDoneCard();sqSet('SQ_001',{st:'COMPLETED',done:1,doneDay:S.day});sqObj(null,null);sqCompOff();if(CUT.on)cutEnd();render()}}
 /* 펫 메뉴: 카드를 누르면 선택 → 「동행 설정」 버튼으로 데려가기 */
 const PETSEL={k:null};
 queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.');return}S.pets=S.pets||[];if(S.petNew){S.petNew=0;save()}const k=PETSEL.k&&S.pets.includes(PETSEL.k)?PETSEL.k:null;

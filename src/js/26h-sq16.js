@@ -8,7 +8,7 @@ const sq16=()=>sqQ('SQ_016'),sq16St=st=>sqSet('SQ_016',{st});
 const bhM=()=>S.roster.find(m=>m.uq==='noel'),ssM=()=>S.roster.find(m=>m.uq==='shushu');
 const BH16=t=>({n:UNIQ.noel.name,f:UNIQ.noel.face,t}),SS16=t=>({n:UNIQ.shushu.name,f:UNIQ.shushu.face,t});
 const sq16P=()=>cutSnap(T2P.plaza,.415,.69);
-const sq16Arw=()=>{const M=SQARW.master;return{camp:M.camp,north:M.north,west:M.west,east:M.east,south:M.south,ghq1:[.5,.95],plaza:sq16P()}};
+const sq16Arw=()=>{const M=SQARW.master;return{camp:M.camp,north:M.north,west:M.west,east:M.east,south:M.south,ghq1:[.5,.95],plaza:sq16P(),v3:1}}; /* v3: 광장 좌표가 새 지도 기준(블화 자리) — 없으면 길드 문을 가리켰음 */
 function sq16Obj(){const Q=sq16();if(!Q||Q.done)return;let m=null;
  if(Q.st==='SEARCH')m=ssM()?(Q.away?['블화의 여동생 찾기 (1/1) · 광장을 한 번 나갔다 오면 블화가 다시 나타나요',null]:['블화의 여동생 찾기 (1/1) · 마을 광장의 블화에게 말 걸기',sq16Arw()]):['블화의 여동생 찾기 (0/1) · 이름도 생김새도 모름. 전설 용병 중 누군가일지도?',null];
  sqObjOf('SQ_016',m&&m[0],m&&m[1])}

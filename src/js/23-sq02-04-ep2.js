@@ -17,7 +17,7 @@ async function sq2Flash(slot,idx){const o=$('#fgov');if(o)o.remove();epClear();c
  const sl=fgS();if(sl[idx]===slot){const it=slot.it;it.id=++S.uid;S.items.push(it);sl[idx]=null;sq2Crafted(it);save();render();
   await sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:'<img src="assets/sq/newwand.png?v=2" alt="">',name:'의사맨을 위한 완드',desc:'직접 캔 철광석으로 만든 완드. 의사맨에게 선물하자.'})}
  await sq2Give()}
-function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,null],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
+function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,SQ2MINE],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
 async function sq2Start(){const Q=sq2();if(!Q||Q.st!=='AVAILABLE')return;epClear();cutStart();
  const P=T2P.camp,q=cutSnap(P,.66,.45);cutAct('doc','doc',q[0],q[1],'idle');if(T2.pan!=='camp'||Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.15)await cutGo('camp',q[0]-.06,q[1]+.01,1);cutFace('me',T2.x<q[0]?1:3);
  await epSay(DO('님아.'),ME('네?'),DO('나 요즘 갖고 싶은 거 있음.'),ME('뭔데요?'),DO('새 완드.'));
@@ -302,7 +302,7 @@ async function ep2Intro(){if(!D||D.th!=='clinic')return;S.ep2.entered=1;S.ep2.st
  await epSay(ME('아니, 어떻게 된 게 이거마저 던전이야?'),ME('마트도 던전이고 병원도 던전이고…….'),ME('이 동네에는 정상적인 건물이 없나?'));
  await epW('님앙!! 연세탈모의원 도착함!!','던전 탐사 ㄱㄱ');await epSay(ME('누가 던전 탐사하러 왔냐고…….'));
  await cutCG('assets/clinic/cg_flyer.jpg?v=1',{ms:400});await epSay(IN('그래도 여기까지 왔는데.'),IN('저렇게 자신만만하게 광고하는 원장놈 얼굴은 봐야겠다.'),IN('의사맨을 데려오기 전에 제대로 확인해 두는 게 좋겠지.'));await cutCGHide(300);
- await sqCard('연세탈모의원','— 1F —','');if(D)D.dlgLock=false;ep2Obj('연세탈모의원을 탐사하여 병원 원장 만나기',null)}
+ await sqCard('연세탈모의원','— 1F —','');if(D)D.dlgLock=false;ep2Obj('연세탈모의원을 탐사하여 병원 원장 만나기',EP2ARW)}
 async function ep2Boss(){if(!D||D.th!=='clinic')return;S.ep2.met=1;S.ep2.st='06';save();D.dlgLock=true;
  await cutCG('assets/clinic/hboss_full.jpg?v=1',{ms:600});await epSay(IN('저 사람이 그 광고지에 있던 원장인가?'));await wait(1300);
  await epSay(HB('자네, 탈모 끼가 있음.'),ME('…뭐라고요?'));await cutCGHide(300);sqBgm('boss');await sqCard('BOSS — 탈모 전문 병원 원장','PHASE 1','');sqBgm(undefined);if(D)D.dlgLock=false}
@@ -325,11 +325,12 @@ function ep2Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  const E=S.ep2;const mushHere=E&&E.mush&&!(S.ep3&&S.ep3.mushGone);
  if(pan==='plaza'&&mushHere&&!CUT.on){if(!CUT.acts.mush){const q=cutSnap(T2P.plaza,.53,.63);cutAct('mush','mush',q[0],q[1],'idle',{ms:220})}CUT.acts.mush.mark=typeof ep3Ready==='function'&&ep3Ready()?1:0}else if(CUT.acts.mush&&!CUT.on&&(pan!=='plaza'||!mushHere))delete CUT.acts.mush;
  if(!sqFreeB())return;const vil=sqVil();
+ if(E&&E.temp&&E.entered&&!E.cleared&&!E.open&&E.obj&&!E.arw)E.arw=EP2ARW; /* 의원 탐사 중 마을로 돌아오면 지하철 화살표 (예전 세이브 포함) */
  if(E&&E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(!E){if(S.ep1&&S.ep1.done&&S.ep1.endDay!=null&&S.day>=S.ep1.endDay+5&&pan==='plaza'&&vil)return sqRun(ep2Start);return}
  if(E.done)return;
  if(['01','02','03'].includes(E.st)&&!E.temp&&pan==='plaza'&&vil){delete S.ep2;return sqRun(ep2Start)}
- if(E.temp&&!E.open&&!E.cleared&&!E.obj&&pan)ep2Obj(E.entered?'연세탈모의원을 탐사하여 병원 원장 만나기':'지하철을 타고 연세탈모의원 방문하기 (의사맨은 파티에서 빼기)',E.entered?null:EP2ARW);
+ if(E.temp&&!E.open&&!E.cleared&&!E.obj&&pan)ep2Obj(E.entered?'연세탈모의원을 탐사하여 병원 원장 만나기':'지하철을 타고 연세탈모의원 방문하기 (의사맨은 파티에서 빼기)',EP2ARW);
  if(E.cleared&&!E.open&&pan&&vil)return sqRun(ep2End);
  if(E.open&&!E.done&&pan&&vil)return sqRun(async()=>{epClear();cutStart();const q=cutSnap(T2P.plaza,.53,.63);if(T2.pan!=='plaza')await cutGo('plaza',.50,.72,0);cutAct('mush','mush',q[0],q[1],'idle');E.mush=1;await cutCam(q[0],q[1]-.03,1200);await epSay(IN('저런 사람도 길드에 있었나?'));await cutFade(1,900);await cutCamBack(10);E.done=1;E.st='COMPLETE';E.doneDay=S.day;await sqCommit();await cutBanner('동료임.',true,'02');cutEnd();await cutFade(0,600)})
  }catch(e){console.error('ep2Poll',e)}}

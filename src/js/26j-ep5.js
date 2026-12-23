@@ -101,7 +101,7 @@ async function ep5s05(){const E=ep5();E.unlock=1;E.unlockDay=S.day;E.st='06';awa
 async function ep5Arrive(W){W._e5a=0;const E=ep5(),ok=()=>D===W;cutBars(1);sqBgm('');{const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1}
  await wait(1200);sqBgm(undefined);await cutFade(0,900);await wait(500);
  await epSay(I4('머쉬와 같은 스승 밑에서 배운 마녀라…….'),I4('이번에는 싸우지 않고 이야기만 듣고 돌아올 수 있으면 좋겠는데.'));
- E.arrived=1;E.st='07';ep5Obj('겨울궁전 가장 깊은 곳(6층)에서 마녀 만나기',null);ep4Clean();if(ok()){W.dlgLock=false;hud()}}
+ E.arrived=1;E.st='07';ep5Obj('겨울궁전 가장 깊은 곳(6층)에서 마녀 만나기',EP2ARW);ep4Clean();if(ok()){W.dlgLock=false;hud()}}
 
 /* 장면 전에는 겨울마녀가 먼저 알아채지 않게 (장면이 끝나면 met) */
 {const _e=eAI;eAI=function(u){try{if(D&&D.ep5&&u.type==='iboss'&&S.ep5&&!S.ep5.met)return}catch(e){}return _e.apply(this,arguments)}}
@@ -220,6 +220,7 @@ function ep5Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
   if(D.floor===T.F&&!E.met){const b=D.units.find(u=>u.type===T.boss&&u.hp>0&&u.on);if(b&&cheb(D.lead,b)<=5)return sqRun(()=>ep5Meet(D,b))}
   return}
  const pan=SCREEN==='village'?T2.pan:null;if(!pan||!sqFreeB())return;const vil=sqVil();
+ if(E.st==='07'&&!E.win&&E.obj&&!E.arw)E.arw=EP2ARW; /* 겨울궁전 탐사 중 마을로 돌아오면 지하철 화살표 (예전 세이브 포함) */
  if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(E.win&&(!E.info||!E.rwd)&&vil)return sqRun(ep5Resume);
  if(E.st==='14'&&E.rwd&&vil)return sqRun(ep5s11);

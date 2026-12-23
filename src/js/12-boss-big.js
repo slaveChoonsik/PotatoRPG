@@ -347,3 +347,7 @@ const JOY={x:0,y:0,on:false};
  j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
  setInterval(()=>{const vis=(SCREEN==='dungeon'||SCREEN==='village')&&$('#modal').hidden&&!$('#acq')&&!$('#dlg')&&!$('.uiov')&&!(typeof B!=='undefined'&&B);document.body.classList.toggle('joyv',vis);document.body.classList.toggle('joyt',vis&&SCREEN==='village');if(!vis&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform=''}},150)})();
 
+/* 전멸 확인(2026-12-23): 보스 예고기처럼 턴이 끝난 뒤에 들어온 피해로 파티가 모두 쓰러지면, 아무 버튼을 누를 때까지 「파티 전멸」 창이 안 뜨던 것 → 잠깐 기다렸다가 바로 전멸 처리 */
+setInterval(()=>{try{if(SCREEN!=='dungeon'||!D||!D.units||D.busy||D.dlgLock||$('#dlg')||!$('#modal').hidden||(typeof CUT!=='undefined'&&CUT.on)){if(D)D._wipeW=0;return}
+ const A=D.units.filter(u=>u.side==='a'&&u.m);if(!A.length||A.some(u=>u.hp>0)||onMap('a').length){D._wipeW=0;return} /* 숨긴 동료(장면용)는 체력이 남아 있으니 건드리지 않음 */
+ if((D._wipeW=(D._wipeW||0)+1)<4)return;D._wipeW=0;reap();if(D&&!onMap('a').length){dSync();wipe()}}catch(e){}},400);
