@@ -7,7 +7,7 @@
    - 연금술 체험(서브퀘 #05) 진행 중엔 고르는 창 없이 원래 가마솥 창. */
 const AL10P=100,AL10LV=3,AL10S='assets/ui/alc10.webp?v=1';
 /* 연출 시트: 사용자 프레임 24장(tools/alc10cut.py) — 마지막 프레임의 카드 자리(1024px 그림의 가운데 ÷4 = 256 단위), 카드 크기 % */
-const AL10O={sheet:AL10S,pos:[44,86,128,170,212].map(x=>[x,92.6]).concat([44,86,128,170,212].map(x=>[x,156.4])),cw:13.7,ch:20.4,fps:8};
+const AL10O={sheet:AL10S,pos:[44,86,128,170,212].map(x=>[x,92.6]).concat([44,86,128,170,212].map(x=>[x,156.4])),cw:13.7,ch:20.4,fps:8,end:'assets/ui/alc10_end.webp?v=1',back:'assets/ui/cardback.webp?v=1'};
 let AL10IMG=null;const al10Pre=()=>{if(!AL10IMG){AL10IMG=new Image();AL10IMG.src=AL10S}return AL10IMG};
 const al10Lv=()=>{try{return fl('tavern')||0}catch(e){return 0}};
 function alc10(){if(typeof SUM!=='undefined'&&SUM.on)return;if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
