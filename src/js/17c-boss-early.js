@@ -110,6 +110,8 @@ function bEarlyTop(x,T){if(!D||!D.bk)return;const now=performance.now(),b=D.unit
    const ui=[];for(const el of document.querySelectorAll('.dlead,.dmmw,.dfl')){for(const z of [el,...el.children]){const q=z.getBoundingClientRect();if(q.height&&q.width)ui.push([(q.top-cr.top)/ky,(q.bottom-cr.top)/ky,(q.left-cr.left)/ky,(q.right-cr.left)/ky])}}
    const bad=c=>{const a=c-h/2,e=c-h/2+tot;if(a<4*s||e>H*.72)return true;if(b&&a<T1&&e>T0)return true;return ui.some(([t,bo,l,r])=>a<bo&&e>t&&l<cv.width*.7&&r>cv.width*.3)};
    const cand=[H*.2,T1+h*.7,T0-tot-h*.2,H*.62];y=cand.find(c=>!bad(c));if(y==null)y=H*.2}}
+  /* 보스 그림이 위쪽 대장 카드에 가리면 카드를 반투명하게 (마우스·터치는 그대로) */
+  {const el=document.querySelector('.dlead'),b=bossNow();if(el){let hit=false;if(b&&b.on&&b.hp>0){const cr=cv.getBoundingClientRect(),ky=cr.height?cr.height/cv.height:1,kx=cr.width?cr.width/cv.width:1,[vx,vy]=vpos(b),B=b.big||1,p0=M.transformPoint(new DOMPoint((vx-.3)*32,(vy-2.6)*32)),p1=M.transformPoint(new DOMPoint((vx+B+.3)*32,(vy+B)*32)),q=el.getBoundingClientRect(),L=cr.left+p0.x*kx,R=cr.left+p1.x*kx,Tp=cr.top+p0.y*ky,Bo=cr.top+p1.y*ky;hit=q.width>0&&q.left<R&&q.right>L&&q.top<Bo&&q.bottom>Tp}const v=hit?'.4':'';if(el.style.opacity!==v){el.style.transition='opacity .25s';el.style.opacity=v}}}
   for(const [o,dur,bg,fg] of [[D.bhint,5000,'rgba(30,20,0,.82)','#ffe07a'],[D.bnote,3500,'rgba(255,245,230,.95)','#6a3a1a']]){if(!o||now-o.at>dur)continue;const al=Math.min(1,(dur-(now-o.at))/400);x.globalAlpha=al;x.font=`bold ${Math.round(14*s)}px ${BFONT}`;const w=x.measureText(o.t).width+24*s,h=28*s;x.fillStyle=bg;x.fillRect(cv.width/2-w/2,y-h/2,w,h);x.fillStyle=fg;x.fillText(o.t,cv.width/2,y+1);y+=h+6*s}x.restore()}catch(e){}}}
 
 // 슈가 작업대 아이콘 (오븐·믹서) · 이름은 위에 작게 그대로
