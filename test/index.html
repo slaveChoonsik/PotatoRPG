@@ -6227,6 +6227,14 @@ function lSlipper(x,cx,cy,s,now){x.save();x.translate(cx,cy);x.globalAlpha=.9;x.
  const t=now/300;x.fillStyle='#fff';for(let i=0;i<3;i++){const a=t+i*2.1,r=s*(.9+.15*Math.sin(t*1.3+i));x.globalAlpha=.5+.5*Math.sin(t*2+i);x.beginPath();x.arc(Math.cos(a)*r,Math.sin(a)*r*.6-s*.1,1.4,0,7);x.fill()}x.restore()}
 function lFlame(x,cx,cy,s,now){x.save();x.translate(cx,cy);const w=Math.sin(now/90)*s*.08;for(const [c,k] of [['#d8431a',1],['#ff9a2a',.72],['#ffe27a',.42]]){x.fillStyle=c;x.beginPath();x.moveTo(-s*.55*k,s*.45);x.quadraticCurveTo(-s*.75*k,-s*.2*k,w,-s*1.05*k);x.quadraticCurveTo(s*.75*k,-s*.2*k,s*.55*k,s*.45);x.closePath();x.fill()}x.fillStyle='#5a3418';x.fillRect(-s*.6,s*.42,s*1.2,s*.16);x.restore()}
 function lSnow(x,cx,cy,s,col='#dff4ff'){x.save();x.translate(cx,cy);x.strokeStyle='#123050';x.lineWidth=3.5;x.lineCap='round';const arm=()=>{for(let i=0;i<6;i++){const a=i*1.047;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*s,Math.sin(a)*s);x.stroke()}};arm();x.strokeStyle=col;x.lineWidth=1.6;arm();x.restore()}
+/* 가시 덤불 칸 그림 (assets/boss/thorn_*.webp, tools/thorncut.py): 부서진 정도 1 → b1, 2 → b2,
+   가로로만 이어지면 가로 덤불, 세로로만 이어지면 세로 덤불(칸마다 다른 부분을 잘라 이어 보이게), 그 밖은 기본·장미 섞어서 */
+function thornTile(x,X,Y,px,py,T,TH){if(typeof bpI!=='function')return false;const n=TH[bKey(X,Y)]||0,L=TH[bKey(X-1,Y)]!=null,R=TH[bKey(X+1,Y)]!=null,U=TH[bKey(X,Y-1)]!=null,Dn=TH[bKey(X,Y+1)]!=null;
+ const k=n>=2?'thorn_b2':n===1?'thorn_b1':(L||R)&&!(U||Dn)?'thorn_h':(U||Dn)&&!(L||R)?'thorn_v':lHash(X,Y)<.35?'thorn_rose':'thorn_base',im=bpI(k);if(!im)return false;
+ const W=im.naturalWidth,H=im.naturalHeight,S2=T*1.18,ox=px-(S2-T)/2,oy=py-(S2-T)*.7;x.save();x.imageSmoothingEnabled=true;
+ if(k==='thorn_h'){const sw=Math.min(W,H),sx=(X%3)/2*(W-sw);x.drawImage(im,sx,0,sw,H,ox,oy+(S2-S2*H/sw)/2,S2,S2*H/sw)}
+ else if(k==='thorn_v'){const sh=Math.min(W,H),sy=(Y%3)/2*(H-sh);x.drawImage(im,0,sy,W,sh,ox+(S2-S2*W/sh)/2,oy,S2*W/sh,S2)}
+ else x.drawImage(im,ox,oy,S2,S2*H/W);x.restore();return true}
 /* =================== 책속세계 6층 백장미 왕자 (중반) =================== */
 function lReach(b){const d=bfs(D.g,D.lead.x,D.lead.y),B=b.big||1;for(let i=-1;i<=B;i++)for(let j=-1;j<=B;j++){const x=b.x+i,y=b.y+j;if(d[y]&&d[y][x]>=0)return true}return false}
 function thornGrow(b){const L=D.lead;if(!L)return null;const [cx,cy]=bCen(b),mx=Math.round((cx+L.x)/2),my=Math.round((cy+L.y)/2),vert=Math.random()<.5;
@@ -6264,13 +6272,13 @@ BPAT.bboss={cd:[1],cdf:()=>1,
  info(){const B=D.lb;return B.clock!=null?`자정까지 ${B.clock}턴`:''},
  under(x,T,now){const B=D.lb,TH=B.thorn||{};
   // 가시 정원: 흩날린 꽃잎과 가는 덩굴, 테두리만 붉게 깜빡
-  for(const [X,Y] of (B.garden&&B.garden.t)||[]){const px=X*T,py=Y*T;x.fillStyle=`rgba(190,30,60,${.10+.06*Math.sin(now/260)})`;x.fillRect(px,py,T,T);x.save();x.globalAlpha=.85;lVine(x,px+3,py+T-5,px+T-4,py+T-9,px+T*.5,py+T*.45,1.6,1);x.restore();for(let i=0;i<2;i++){const h=lHash(X,Y,i);x.save();x.translate(px+6+h*20,py+7+lHash(Y,X,i)*16);x.rotate(h*6);x.fillStyle=i?'#ffe2e8':'#fff6f2';x.strokeStyle='rgba(150,70,90,.5)';x.beginPath();x.ellipse(0,0,4,2.4,0,0,7);x.fill();x.stroke();x.restore()}}
+  for(const [X,Y] of (B.garden&&B.garden.t)||[]){const px=X*T,py=Y*T;x.fillStyle=`rgba(190,30,60,${.10+.06*Math.sin(now/260)})`;x.fillRect(px,py,T,T);{const im=typeof bpI==='function'&&bpI('thorn_b2');if(im){const h=lHash(X,Y),w=T*1.05;x.save();x.translate(px+T/2,py+T/2);x.rotate((h-.5)*1.2);if(h<.5)x.scale(-1,1);x.globalAlpha=.95;x.drawImage(im,-w/2,-w*im.naturalHeight/im.naturalWidth/2,w,w*im.naturalHeight/im.naturalWidth);x.restore();continue}}x.save();x.globalAlpha=.85;lVine(x,px+3,py+T-5,px+T-4,py+T-9,px+T*.5,py+T*.45,1.6,1);x.restore();for(let i=0;i<2;i++){const h=lHash(X,Y,i);x.save();x.translate(px+6+h*20,py+7+lHash(Y,X,i)*16);x.rotate(h*6);x.fillStyle=i?'#ffe2e8':'#fff6f2';x.strokeStyle='rgba(150,70,90,.5)';x.beginPath();x.ellipse(0,0,4,2.4,0,0,7);x.fill();x.stroke();x.restore()}}
   // 곧 자랄 덩굴: 흐린 덩굴 윤곽
   for(const [X,Y] of B.sprout||[]){const px=X*T,py=Y*T,a=.35+.25*Math.sin(now/160);x.save();x.globalAlpha=a;x.setLineDash([3,3]);x.strokeStyle='#d8ffd0';x.lineWidth=2;x.beginPath();x.moveTo(px+6,py+T-3);x.quadraticCurveTo(px+T*.2,py+T*.3,px+T*.55,py+5);x.moveTo(px+T-6,py+T-3);x.quadraticCurveTo(px+T*.8,py+T*.4,px+T*.4,py+8);x.stroke();x.setLineDash([]);x.restore()}
   // 가시 덤불 벽: 엉킨 가시 덩굴 + 하얀 장미, 이웃 칸과 이어 그림
   const ks=Object.keys(TH).map(k=>k.split(',').map(Number)).sort((a,b)=>a[1]-b[1]);
   for(const [X,Y] of ks){const px=X*T,py=Y*T;x.fillStyle='rgba(20,10,20,.28)';x.beginPath();x.ellipse(px+T/2,py+T-3,T*.5,T*.17,0,0,7);x.fill()}
-  for(const [X,Y] of ks){const px=X*T,py=Y*T,h=lHash(X,Y),R=TH[bKey(X+1,Y)]!=null,Dn=TH[bKey(X,Y+1)]!=null;if(bpD(x,TH[bKey(X,Y)]?'book_thorn_x':'book_thorn',px+T/2,py+T+2,T*1.12)){const n=TH[bKey(X,Y)];if(n)lText(x,`${n}/3`,px+16,py+T-6,9,'#fff');continue}
+  for(const [X,Y] of ks){const px=X*T,py=Y*T,h=lHash(X,Y),R=TH[bKey(X+1,Y)]!=null,Dn=TH[bKey(X,Y+1)]!=null;if(thornTile(x,X,Y,px,py,T,TH)){const n=TH[bKey(X,Y)];if(n)lText(x,`${n}/3`,px+16,py+T-6,9,'#fff');continue}if(bpD(x,TH[bKey(X,Y)]?'book_thorn_x':'book_thorn',px+T/2,py+T+2,T*1.12)){const n=TH[bKey(X,Y)];if(n)lText(x,`${n}/3`,px+16,py+T-6,9,'#fff');continue}
    lVine(x,px+2,py+T-4,px+T-3,py+5,px+T*(.2+h*.3),py+T*.2,3.2);lVine(x,px+T-3,py+T-3,px+4,py+7,px+T*(.7-h*.2),py+T*.3,2.8);
    if(R)lVine(x,px+T*.6,py+T*.55,px+T*1.4,py+T*.45,px+T,py+T*.2,2.6);if(Dn)lVine(x,px+T*.45,py+T*.6,px+T*.55,py+T*1.4,px+T*.8,py+T,2.6);
    lLeaf(x,px+T*.3,py+T*.55,h*3,4.5);lLeaf(x,px+T*.72,py+T*.35,-h*3,4);
@@ -6407,7 +6415,7 @@ BPAT.kboss={cd:[1],cdf:()=>1,
  - bpD(x,키,가운데x,바닥y,너비,{c:가운데기준,a:투명도,r:회전}) : 그림이 불러와졌으면 그리고 true, 아니면 false(원래 도형으로 그림).
  - 소환 오브젝트(링거대 hdrip·얼음 거울 icrys·여우신 꼬리)는 drawUnit 을 감싸 그림으로, 부서지면 부서진 그림(_x)이 잠깐 남음.
  - 예고(D.warn.k)마다 바닥·머리 위에 그림: BPWC(칸마다), BPWH(보스 머리 위), BPWT(탱버 대상 머리 위). */
-const BPV=1;
+const BPV=2;
 function bpI(k){const im=GIMG('assets/boss/'+k+'.webp?v='+BPV);return im.complete&&im.naturalWidth?im:null}
 function bpD(x,k,cx,cy,w,o={}){const im=bpI(k);if(!im)return false;const h=w*im.naturalHeight/im.naturalWidth;x.save();if(o.a!=null)x.globalAlpha*=Math.max(0,Math.min(1,o.a));x.imageSmoothingEnabled=true;x.translate(cx,cy);if(o.r)x.rotate(o.r);x.drawImage(im,-w/2,o.c?-h/2:-h,w,h);x.restore();return true}
 /* 소환 오브젝트 */

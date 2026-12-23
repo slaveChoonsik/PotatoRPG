@@ -2,7 +2,7 @@
  - bpD(x,키,가운데x,바닥y,너비,{c:가운데기준,a:투명도,r:회전}) : 그림이 불러와졌으면 그리고 true, 아니면 false(원래 도형으로 그림).
  - 소환 오브젝트(링거대 hdrip·얼음 거울 icrys·여우신 꼬리)는 drawUnit 을 감싸 그림으로, 부서지면 부서진 그림(_x)이 잠깐 남음.
  - 예고(D.warn.k)마다 바닥·머리 위에 그림: BPWC(칸마다), BPWH(보스 머리 위), BPWT(탱버 대상 머리 위). */
-const BPV=1;
+const BPV=2;
 function bpI(k){const im=GIMG('assets/boss/'+k+'.webp?v='+BPV);return im.complete&&im.naturalWidth?im:null}
 function bpD(x,k,cx,cy,w,o={}){const im=bpI(k);if(!im)return false;const h=w*im.naturalHeight/im.naturalWidth;x.save();if(o.a!=null)x.globalAlpha*=Math.max(0,Math.min(1,o.a));x.imageSmoothingEnabled=true;x.translate(cx,cy);if(o.r)x.rotate(o.r);x.drawImage(im,-w/2,o.c?-h/2:-h,w,h);x.restore();return true}
 /* 소환 오브젝트 */
