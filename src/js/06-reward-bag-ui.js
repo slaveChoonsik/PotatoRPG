@@ -112,17 +112,19 @@ function t2H(P){if(P._ow)return P._hv||(P._hv=P.h.filter(o=>owIn(P._ow,o.door[0]
 function mineDraw(x,r,t){const im=GIMG('assets/mine/ore.png?v=1');if(!im.complete||!im.naturalWidth)return;const w=r.w*.05;
  for(const o of mineNodes()){if(o.done)continue;const ci=ORE_K.indexOf(o.k),row=o.sh?1:0,col=o.sh?ci:ci,px=r.ox+o.x*r.w,py=r.oy+o.y*r.h;x.save();x.imageSmoothingEnabled=true;if(o.sh){x.globalAlpha=.75+.25*Math.sin(t/250+o.x*20)}x.drawImage(im,col*128,row*128,128,128,px-w/2,py-w*.9,w,w);x.restore()}}
 /* ===== 대장간 (UI) ===== */
-const FG={tab:'craft',in:{g:0,w:0,i:0,e:0},eu:false,ein:{g:0,w:0,i:0,e:0},eeu:false,sel:null};
+const FG={tab:'craft',in:{g:0,w:0,i:0,e:0,c:0,s:0,a:0},eu:false,ein:{g:0,w:0,i:0,e:0},eeu:false,sel:null};
 const fgS=()=>{S.fcraft=S.fcraft||[null,null];return S.fcraft};
-const FGR={g:['gold',500,500],w:['wood',10,10],i:['ore',5,5],e:['dust',1,1]};
-const fgHave=k=>k==='g'?S.gold:k==='w'?(S.res.wood||0):k==='i'?(S.ore||0):(S.res.dust||0);
-const fgTake=(k,n)=>{if(k==='g')S.gold-=n;else if(k==='w')S.res.wood-=n;else if(k==='i')S.ore-=n;else S.res.dust-=n};
-/* 제작 확률 (무작위·지정 공통): V = 골드/500 + 나무/10 + 철괴/5 (최소 투입이면 3)
+const FGR={g:['gold',500,500],w:['wood',10,10],i:['ore',5,5],e:['dust',1,1],c:['cbar',0,1],s:['sbar',0,1],a:['gbar',0,1]};
+/* 보조 금속 (제련소에서 구운 구리괴·은괴·금괴, 넣지 않아도 됨): 확률 점수 V에 구리괴 1 = 0.2(철괴와 같음) · 은괴 1 = 0.5 · 금괴 1 = 1, 한 번에 넣을 수 있는 최대치 FGX */
+const FGX={c:25,s:10,a:5},FGB={c:'cbar',s:'sbar',a:'gbar'};
+const fgHave=k=>k==='g'?S.gold:k==='w'?(S.res.wood||0):k==='i'?(S.ore||0):FGB[k]?(S.res[FGB[k]]||0):(S.res.dust||0);
+const fgTake=(k,n)=>{if(k==='g')S.gold-=n;else if(k==='w')S.res.wood-=n;else if(k==='i')S.ore-=n;else if(FGB[k])S.res[FGB[k]]-=n;else S.res.dust-=n};
+/* 제작 확률 (무작위·지정 공통): V = 골드/500 + 나무/10 + 철괴/5 + 구리괴/5 + 은괴/2 + 금괴 (최소 투입이면 3)
    ★4 = min(25%, 1% + 0.8%×V + 1.2%×가루) · ★3 = min(45%, 10% + 3%×V + 1.5%×가루) · ★2 = 나머지
    대장간 상한(Lv1~2 ★3, Lv3 이상 ★4)을 넘는 별의 확률은 ★2에 합쳐요. 천장: ★4가 아닌 결과 29번 뒤 다음 제작은 ★4 확정 */
 const FPITY=30;
-function fgOdds(I,eu){const V=I.g/500+I.w/10+I.i/5,e=eu?I.e:0,cap=fgCap();let p4=Math.min(.25,.01+.008*V+.012*e),p3=Math.min(.45,.10+.03*V+.015*e);if(cap<4)p4=0;else if((S.fpity||0)>=FPITY-1){p4=1;p3=0}return{p4,p3,p2:Math.max(0,1-p4-p3)}}
-const fgDur=(I,eu)=>Math.round(120+I.g/50+I.w*2+I.i*4+(eu?I.e*15:0))*1000;
+function fgOdds(I,eu){const V=I.g/500+I.w/10+I.i/5+(I.c||0)/5+(I.s||0)/2+(I.a||0),e=eu?I.e:0,cap=fgCap();let p4=Math.min(.25,.01+.008*V+.012*e),p3=Math.min(.45,.10+.03*V+.015*e);if(cap<4)p4=0;else if((S.fpity||0)>=FPITY-1){p4=1;p3=0}return{p4,p3,p2:Math.max(0,1-p4-p3)}}
+const fgDur=(I,eu)=>Math.round(120+I.g/50+I.w*2+I.i*4+(I.c||0)*4+(I.s||0)*6+(I.a||0)*10+(eu?I.e*15:0))*1000;
 /* 지정 제작 추가 비용: 넣은 골드만큼 한 번 더 (최소 500) + 수호자의 증표 1개 */
 const fgXG=I=>Math.max(500,I.g||0);
 function fgRoll(I,eu,wt){const o=fgOdds(I,eu),r=Math.random(),st=r<o.p4?4:r<o.p4+o.p3?3:2;if(fgCap()>=4)S.fpity=st===4?0:Math.min(FPITY-1,(S.fpity||0)+1);
@@ -136,12 +138,13 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
  const res=[[800,118],[1060,90],[1290,98],[1520,80]].map(([x,w],i)=>`<div class="uival fgv" style="${X(x+(isC?0:6),26,w,32)}">${numF(fgHave('gwie'[i]))}</div>`).join('');
  let h=`<button class="uix" style="${X(1600,80,56,56)}" data-fg="close">✕</button>${res}<button class="fgtab ${isC?'on':''}" style="${X(20,205,245,80)}" data-fg="tab" data-v="craft"></button><button class="fgtab ${isC?'':'on'}" style="${X(20,305,245,78)}" data-fg="tab" data-v="enh"></button>`;
  const inRow=(I,key,eu,ys,xm,xv,xp,w)=>['g','w','i','e'].map((k,i)=>{const y=ys[i];return`<button class="alpm" style="${X(xm,y-25,52,50)}" data-fg="${key}-" data-v="${k}"></button><div class="alv fgin ${k==='e'&&!eu?'off':''}" style="${X(xv,y-20,w,40)}">${numF(I[k])}</div><button class="alpm" style="${X(xp,y-25,52,50)}" data-fg="${key}+" data-v="${k}"></button>`}).join('');
- if(isC){const I=FG.in,o=fgOdds(I,FG.eu),sl=fgS(),q2=sq2Free(),ok=q2?sl.includes(null):sl.includes(null)&&['g','w','i'].every(k=>I[k]>=FGR[k][1]&&fgHave(k)>=I[k])&&(!FG.eu||fgHave('e')>=I.e)&&(FG.mode!=='pick'||FG.wt!=null&&fgHave('g')>=I.g+fgXG(I)&&(S.marks||0)>=1),pc=v=>Math.round(v*100)+'%';
+ if(isC){for(const k of['c','s','a'])FG.in[k]=Math.min(FG.in[k]||0,fgHave(k));const I=FG.in,o=fgOdds(I,FG.eu),sl=fgS(),q2=sq2Free(),ok=q2?sl.includes(null):sl.includes(null)&&['g','w','i'].every(k=>I[k]>=FGR[k][1]&&fgHave(k)>=I[k])&&['c','s','a'].every(k=>fgHave(k)>=(I[k]||0))&&(!FG.eu||fgHave('e')>=I.e)&&(FG.mode!=='pick'||FG.wt!=null&&fgHave('g')>=I.g+fgXG(I)&&(S.marks||0)>=1),pc=v=>Math.round(v*100)+'%';
   h+=sl.map((x,i)=>{const x0=[812,1055][i];if(!x)return`<div class="fgslot empty" style="${X(x0,244,200,212)}"></div>`;const done=Date.now()>=x.t0+x.dur;return`<button class="fgslot ${done?'done':'run'}" style="${X(x0,244,200,212)}" data-fg="claim" data-v="${i}">${done?`${fgIcon(x.it)}<b>완성! 받기</b>`:`<i class="fgq">?</i><b id="fgt${i}">${fmtT(x.t0+x.dur-Date.now())}</b>`}</button>`}).join('');
   h+=inRow(I,'c',FG.eu,[614,680,746,812],478,538,692,146)+`<button class="fgchk ${FG.eu?'on':''}" style="${X(440,798,30,30)}" data-fg="eu"></button>`;
   {const pk=FG.mode==='pick',rcs=RECIPE.filter(r=>r.wt!=null),cap=fgCap(),left=FPITY-(S.fpity||0);
    h+=`<button class="fgmode ${pk?'':'on'}" style="${X(18,404,236,62)}" data-fg="mode" data-v="rand">🎲 무작위 제작<small>파티 무기 종류 중</small></button><button class="fgmode ${pk?'on':''}" style="${X(18,474,236,62)}" data-fg="mode" data-v="pick">🎯 지정 제작<small>종류를 골라요</small></button>`;
    h+=`<div class="fgpity" style="${X(18,546,236,58)}">${cap<4?'<b>★4 천장</b><small>대장간 Lv3부터 ★4가 나와요</small>':left<=1?'<b>다음 제작 ★4 확정!</b><small>무작위·지정 공통</small>':`<b>★4 확정까지 ${left}회</b><small>무작위·지정 공통</small>`}</div>`;
+   if(!q2)h+=`<div class="fgmet" style="${X(18,614,236,262)}"><b>보조 금속 <small>(선택)</small></b>${[['c','구리괴'],['s','은괴'],['a','금괴']].map(([k,n])=>`<div class="fgmr ${fgHave(k)?'':'zero'}" title="${n} · 보유 ${numF(fgHave(k))}">${II(FGB[k])}<button class="fgmb" data-fg="c-" data-v="${k}">−</button><span>${numF(I[k]||0)}<small>/${numF(fgHave(k))}</small></span><button class="fgmb" data-fg="c+" data-v="${k}">＋</button></div>`).join('')}<p>넣을수록 ★3·★4 확률 ↑</p></div>`;
    if(pk){const xg=fgXG(I),mk=S.marks||0;h+=`<div class="fgpick" style="${X(400,140,420,350)}"><b>만들 무기 고르기</b><div>${rcs.map(r=>`<button data-fg="wt" data-v="${r.wt}" class="${FG.wt===r.wt?'on':''}">${wIcon({wt:r.wt,wst:3},'fgi')}<span>${r.n}<small>${r.cls.map(c=>CL[c].n).join('·')}</small></span></button>`).join('')}</div><p>추가 비용 · 골드 +${numF(xg)} · 수호자의 증표 1 <em class="${mk<1?'bad':''}">(보유 ${mk})</em></p></div><div class="fgpinfo" style="${X(798,578,436,78)}">${FG.wt!=null?`고른 무기 <b>${RECIPE.find(r=>r.wt===FG.wt).n}</b>이(가) 만들어져요`:'위에서 무기 종류를 골라 주세요'}</div>`}}
   h+=`<div class="fgodd" style="${X(812,748,412,24)}"><span>★2 ${pc(o.p2)}</span><span>★3 ${pc(o.p3)}</span><span>★4 ${pc(o.p4)}</span></div><div class="alv fgtm" style="${X(1058,797,150,34)}">${fmtT(fgDur(I,FG.eu))}</div><button class="fggo ${ok?'':'off'}" style="${X(1265,615,278,170)}" data-fg="start"></button>`+(q2?`<div class="fgq2" style="${X(780,860,800,60)}">🪄 퀘스트 · 의사맨에게 줄 완드를 만들어요 (광산에서 캐 온 재료 사용)</div>`:'')}
  else{const it=itemById(FG.sel),I=FG.ein,o=it&&enOdds(it,I,FG.eeu),pc=v=>Math.round(v*100)+'%',mx=it&&(it.en||0)>=EN_MAX;
@@ -155,11 +158,11 @@ function fgR(){const W=1672,H=941,isC=FG.tab==='craft',st=uiOv('fgov',isC?'asset
  const ly=st.querySelector('.fglist>div'),y0=ly?ly.scrollTop:0;st.innerHTML=h;{const l=st.querySelector('.fglist>div');if(l)l.scrollTop=y0}
  st.onclick=e=>{const t=e.target.closest('[data-fg]');if(!t)return;const a=t.dataset.fg,v=t.dataset.v,mul=e.shiftKey?10:1;
   if(a==='close')return $('#fgov').remove();if(a==='tab'){FG.tab=v;FG.list=false;$('#fgov').remove();return fgR()}
-  const adj=(I,sgn)=>{const [,mn,stp]=FGR[v];I[v]=Math.max(0,Math.min(fgHave(v),I[v]+sgn*stp*mul));if(v!=='e'&&I[v]<mn&&sgn<0)I[v]=0;if(v!=='e'&&sgn>0&&I[v]<mn&&fgHave(v)>=mn)I[v]=mn;fgR()};
+  const adj=(I,sgn)=>{const [,mn,stp]=FGR[v];I[v]=Math.max(0,Math.min(fgHave(v),FGX[v]||1e12,(I[v]||0)+sgn*stp*mul));if(v!=='e'&&I[v]<mn&&sgn<0)I[v]=0;if(v!=='e'&&sgn>0&&I[v]<mn&&fgHave(v)>=mn)I[v]=mn;fgR()};
   if(a==='c+')return adj(FG.in,1);if(a==='c-')return adj(FG.in,-1);if(a==='e+')return adj(FG.ein,1);if(a==='e-')return adj(FG.ein,-1);
   if(a==='eu'){FG.eu=!FG.eu;return fgR()}if(a==='mode'){FG.mode=v;return fgR()}if(a==='wt'){FG.wt=+v;return fgR()}if(a==='eeu'){FG.eeu=!FG.eeu;return fgR()}
-  if(a==='start'){const I=FG.in,sl=fgS(),i=sl.indexOf(null);if(i<0)return toast('제작대가 모두 사용 중이에요');if(sq2Free()){if((S.res.iore||0)<SQ2NEED)return toast(`철광석 ${SQ2NEED}개가 필요해요 (보유 ${S.res.iore||0}) · 광산에서 캐 오세요`);S.res.iore-=SQ2NEED;const slot={t0:Date.now(),dur:30000,it:sq2Wand(),sq:2};sl[i]=slot;save();render();fgR();try{SFX.play('heavy')}catch(e){}sq2Obj();sqRun(()=>sq2Flash(slot,i));return}for(const k of ['g','w','i'])if(I[k]<FGR[k][1])return toast(`최소 투입량을 채워 주세요 · 골드 500 · 나무 10 · 철괴 5 이상`);const pk=FG.mode==='pick',xg=pk?fgXG(I):0;if(pk&&FG.wt==null)return toast('만들 무기 종류를 먼저 골라 주세요');{const NM={g:'골드',w:'나무',i:'철괴',e:'정수'},need=k=>k==='g'?I.g+xg:I[k],lack=['g','w','i',FG.eu?'e':null].filter(k=>k&&fgHave(k)<need(k)).map(k=>`${NM[k]} ${numF(need(k)-fgHave(k))} 부족`);if(pk&&(S.marks||0)<1)lack.push('수호자의 증표 1개 부족');if(lack.length)return toast(`${pk?'지정 제작 ':''}재료가 부족해요 · ${lack.join(' · ')}`)}if(S.items.length>=storeCap())return toast('장비 보관함이 가득 찼어요');
-   for(const k of ['g','w','i'])fgTake(k,I[k]);if(FG.eu)fgTake('e',I.e);if(pk){fgTake('g',xg);S.marks-=1}sl[i]={t0:Date.now(),dur:fgDur(I,FG.eu),it:fgRoll(I,FG.eu,pk?FG.wt:null)};save();render();fgR();return toast(pk?'🔨 지정 제작을 시작했어요!':'🔨 제작을 시작했어요!')}
+  if(a==='start'){const I=FG.in,sl=fgS(),i=sl.indexOf(null);if(i<0)return toast('제작대가 모두 사용 중이에요');if(sq2Free()){if((S.res.iore||0)<SQ2NEED)return toast(`철광석 ${SQ2NEED}개가 필요해요 (보유 ${S.res.iore||0}) · 광산에서 캐 오세요`);S.res.iore-=SQ2NEED;const slot={t0:Date.now(),dur:30000,it:sq2Wand(),sq:2};sl[i]=slot;save();render();fgR();try{SFX.play('heavy')}catch(e){}sq2Obj();sqRun(()=>sq2Flash(slot,i));return}for(const k of ['g','w','i'])if(I[k]<FGR[k][1])return toast(`최소 투입량을 채워 주세요 · 골드 500 · 나무 10 · 철괴 5 이상`);const pk=FG.mode==='pick',xg=pk?fgXG(I):0;if(pk&&FG.wt==null)return toast('만들 무기 종류를 먼저 골라 주세요');{const NM={g:'골드',w:'나무',i:'철괴',e:'정수',c:'구리괴',s:'은괴',a:'금괴'},need=k=>k==='g'?I.g+xg:I[k],lack=['g','w','i',FG.eu?'e':null,'c','s','a'].filter(k=>k&&fgHave(k)<(need(k)||0)).map(k=>`${NM[k]} ${numF(need(k)-fgHave(k))} 부족`);if(pk&&(S.marks||0)<1)lack.push('수호자의 증표 1개 부족');if(lack.length)return toast(`${pk?'지정 제작 ':''}재료가 부족해요 · ${lack.join(' · ')}`)}if(S.items.length>=storeCap())return toast('장비 보관함이 가득 찼어요');
+   for(const k of ['g','w','i'])fgTake(k,I[k]);for(const k of ['c','s','a'])if(I[k])fgTake(k,I[k]);if(FG.eu)fgTake('e',I.e);if(pk){fgTake('g',xg);S.marks-=1}sl[i]={t0:Date.now(),dur:fgDur(I,FG.eu),it:fgRoll(I,FG.eu,pk?FG.wt:null)};save();render();fgR();return toast(pk?'🔨 지정 제작을 시작했어요!':'🔨 제작을 시작했어요!')}
   if(a==='claim'){const sl=fgS(),x=sl[+v];if(!x||Date.now()<x.t0+x.dur)return;if(S.items.length>=storeCap())return toast('장비 보관함이 가득 찼어요');const it=x.it;it.id=++S.uid;S.items.push(it);sl[+v]=null;if(x.sq===2)sq2Crafted(it);save();render();fgR();
    const strip=t=>String(t).replace(/<[^>]*>/g,'');return sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:it.sq2?'<img src="assets/sq/newwand.png?v=2" alt="">':`<div style="width:62%;aspect-ratio:1;margin:auto">${wIcon(it,'fgi big')}</div>`,name:strip(itName(it)),desc:`${SLOTN[it.slot]}${it.wt!=null?'':' · 장비 Lv'+it.lv}${reqTx(it)} · ${strip(itStat(it))}`}).then(()=>{if(x.sq===2){const o=$('#fgov');if(o)o.remove();SQ.busy=0;sqRun(sq2Give)}})}
   if(a==='pick'){FG.list=!FG.list;return fgR()}if(a==='sel'){FG.sel=+v;FG.list=false;return fgR()}
@@ -250,26 +253,35 @@ addEventListener('keydown',e=>{if(!MQ)return;if(e.key===' '||e.key==='z'||e.key=
 
 
 /* ===== 제련소 UI ===== */
-const SM={n:0},SM_T=15000;
+/* 광석 종류 (2026-12-23 사용자: 구리·금·은광석도 구워서 쓰게). r = 광석(S.res 키), o = 결과(철괴는 S.ore, 나머지는 S.res 키), c = oreing2.png 칸, t = 1개당 시간 */
+const SMO=[{r:'iore',o:'ore',n:'철광석',b:'철괴',c:0,t:15000},{r:'copper',o:'cbar',n:'구리광석',b:'구리괴',c:2,t:15000},{r:'g_silver',o:'sbar',n:'은광석',b:'은괴',c:6,t:20000},{r:'g_gold',o:'gbar',n:'금광석',b:'금괴',c:4,t:30000}];
+const SM={n:0,k:0},SM_T=15000;
 const smS=()=>{S.smelt=S.smelt||{job:null};return S.smelt};
-function openSmelt2(){SM.n=Math.min(SM.n,S.res.iore||0);smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0){if(t.textContent!=='완료!')smR();return}t.textContent=fmtT(l)}},250)}
-function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur,have=S.res.iore||0;
- const ic=(k,n,x,y)=>`<div class="smslot" style="${X(x,y,108,100)}"><i class="smi" style="background-position:${k*100}% 0"></i>${n!=null?`<b>${numF(n)}</b>`:''}</div>`;
+const smO=j=>SMO.find(o=>o.r===(j&&j.k||'iore'))||SMO[0];
+const smHave=o=>S.res[o.r]||0,smOut=o=>o.o==='ore'?(S.ore||0):(S.res[o.o]||0);
+const smI=(c,cl='')=>`<i class="smi ${cl}" style="background-position:${c/7*100}% 0"></i>`;
+function openSmelt2(){SM.n=Math.min(SM.n,smHave(SMO[SM.k]||SMO[0]));smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0){if(t.textContent!=='완료!')smR();return}t.textContent=fmtT(l)}},250)}
+function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur;
+ if(!SMO[SM.k])SM.k=0;const O=SMO[SM.k],have=smHave(O),jo=j&&smO(j);if(SM.n>have)SM.n=have;
  let h=`<button class="uix csx" style="${X(1405,132,58,54)}" data-sm="close"></button>`;
- h+=`<div class="uival smv" style="${X(1170,18,120,34)}">${numF(S.gold)}</div><div class="smlab" style="${X(1418,18,100,34)}">철괴</div><div class="uival smv" style="${X(1530,18,92,34)}">${numF(S.ore||0)}</div>`;
- if(have>0)h+=ic(0,have,255,345);
- if(j)h+=`<button class="smslot smout ${done?'done':''}" style="${X(1070,345,108,100)}" data-sm="claim"><i class="smi" style="background-position:100% 0"></i><b>${j.n}</b>${done?'<em>받기</em>':''}</button>`;
+ h+=`<div class="uival smv" style="${X(1170,18,120,34)}">${numF(S.gold)}</div><div class="smlab" style="${X(1418,18,100,34)}">${O.b}</div><div class="uival smv" style="${X(1530,18,92,34)}">${numF(smOut(O))}</div>`;
+ /* 왼쪽 칸 6개 중 앞 4칸 = 광석 종류. 눌러서 고른다 */
+ const CX=[252,380,505],CY=[342,465];
+ h+=SMO.map((o,i)=>{const n=smHave(o);return`<button class="smslot smpick ${i===SM.k?'on':''} ${n?'':'zero'}" style="${X(CX[i%3],CY[i/3|0],110,104)}" data-sm="ore" data-v="${i}" title="${o.n} → ${o.b}">${smI(o.c)}<b>${numF(n)}</b><span>${o.n}</span></button>`}).join('');
+ if(j)h+=`<button class="smslot smout ${done?'done':''}" style="${X(1070,345,108,100)}" data-sm="claim" title="${jo.b}">${smI(jo.c+1)}<b>${j.n}</b>${done?'<em>받기</em>':''}</button>`;
  h+=`<button class="alpm" style="${X(366,610,48,48)}" data-sm="-"></button><input class="alv smq smin" style="${X(415,612,93,42)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(511,610,48,48)}" data-sm="+"></button><div class="smmax" style="${X(562,612,70,42)}">/&nbsp;${numF(have)}</div>`;
- h+=`<div class="alv smtime" id="smtm" style="${X(770,634,155,40)}">${j?(done?'완료!':fmtT(j.t0+j.dur-Date.now())):fmtT(SM.n*SM_T)}</div>`;
+ h+=`<div class="alv smtime" id="smtm" style="${X(770,634,155,40)}">${j?(done?'완료!':fmtT(j.t0+j.dur-Date.now())):fmtT(SM.n*O.t)}</div>`;
+ if(O.o!=='ore')h+=`<img class="smbar" src="assets/forge/smbar_${O.o[0]}.webp?v=1" alt="" style="${X(548,820,84,64)}">`;
  h+=`<button class="alpm" style="${X(252,828,44,44)}" data-sm="-"></button><input class="alv smq2 smin" style="${X(318,832,80,38)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(410,828,44,44)}" data-sm="+"></button><div class="alv smq2" id="smout2" style="${X(645,832,64,38)}">${SM.n}</div>`;
- h+=`<div class="sminfo" style="${X(912,793,188,32)}">철광석 1개 → 철괴 1개</div><div class="sminfo" style="${X(1052,836,110,32)}">${fmtT(SM_T)}</div>`;
+ h+=`<div class="sminfo" style="${X(912,793,188,32)}">${O.n} 1개 → ${O.b} 1개</div><div class="sminfo" style="${X(1052,836,110,32)}">${fmtT(O.t)}</div>`;
  h+=`<button class="fggo ${!j&&SM.n>0?'':'off'}" style="${X(1190,752,322,128)}" data-sm="go"></button>`;
  st.innerHTML=h;
- /* 숫자 칸을 눌러 직접 입력: 0~보유량으로 맞추고, 두 입력 칸·예상 잉곳·시간을 함께 갱신 */
- const sync=(n,skip)=>{st.querySelectorAll('.smin').forEach(i=>{if(i!==skip)i.value=n});const o=st.querySelector('#smout2');if(o)o.textContent=n;if(!j){const tm=st.querySelector('#smtm');if(tm)tm.textContent=fmtT(n*SM_T);const g=st.querySelector('.fggo');if(g)g.classList.toggle('off',!(n>0))}};
+ /* 숫자 칸을 눌러 직접 입력: 0~보유량으로 맞추고, 두 입력 칸·예상 결과·시간을 함께 갱신 */
+ const sync=(n,skip)=>{st.querySelectorAll('.smin').forEach(i=>{if(i!==skip)i.value=n});const o=st.querySelector('#smout2');if(o)o.textContent=n;if(!j){const tm=st.querySelector('#smtm');if(tm)tm.textContent=fmtT(n*O.t);const g=st.querySelector('.fggo');if(g)g.classList.toggle('off',!(n>0))}};
  st.querySelectorAll('.smin').forEach(i=>{i.onfocus=()=>i.select();i.oninput=()=>{const v=i.value.replace(/[^0-9]/g,'');if(v!==i.value)i.value=v;if(v)sync(Math.min(have,+v),i)};const ok=()=>{const v=i.value.trim();if(/^[0-9]+$/.test(v))SM.n=Math.max(0,Math.min(have,+v));sync(SM.n,null)};i.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();i.blur()}else if(ev.key==='Escape'){ev.preventDefault();i.value=SM.n;i.blur()}};i.onblur=ok});
  st.onclick=e=>{const t=e.target.closest('[data-sm]');if(!t)return;const a=t.dataset.sm,mul=e.shiftKey?10:1;
   if(a==='close')return $('#smov').remove();
+  if(a==='ore'){const k=+t.dataset.v;if(k!==SM.k){SM.k=k;SM.n=0}return smR()}
   if(a==='+'){SM.n=Math.min(have,SM.n+mul);return smR()}if(a==='-'){SM.n=Math.max(0,SM.n-mul);return smR()}
-  if(a==='go'){if(j)return toast('제련 중이에요. 끝나면 결과를 받아 주세요');if(SM.n<=0)return toast(have?'투입할 광석 수량을 정해 주세요':'철광석이 없어요. 탄광이나 던전에서 모아 오세요');S.res.iore-=SM.n;sm.job={n:SM.n,t0:Date.now(),dur:SM.n*SM_T};SM.n=0;save();render();smR();return toast('🔥 제련을 시작했어요!')}
-  if(a==='claim'){if(!j)return;if(!done)return toast('아직 제련 중이에요');S.ore=(S.ore||0)+j.n;sm.job=null;save();render();smR();try{SFX.play('coin')}catch(e){}return toast(`철괴 ${j.n}개를 받았어요!`)}}}
+  if(a==='go'){if(j)return toast('제련 중이에요. 끝나면 결과를 받아 주세요');if(SM.n<=0)return toast(have?'투입할 광석 수량을 정해 주세요':`${O.n}이 없어요. 탄광이나 던전에서 모아 오세요`);if(SM.n>have)return smR();S.res[O.r]-=SM.n;sm.job={k:O.r,n:SM.n,t0:Date.now(),dur:SM.n*O.t};SM.n=0;save();render();smR();return toast('🔥 제련을 시작했어요!')}
+  if(a==='claim'){if(!j)return;if(!done)return toast('아직 제련 중이에요');const o=smO(j);if(o.o==='ore')S.ore=(S.ore||0)+j.n;else S.res[o.o]=(S.res[o.o]||0)+j.n;sm.job=null;save();render();smR();try{SFX.play('coin')}catch(e){}return toast(`${o.b} ${j.n}개를 받았어요!`)}}}

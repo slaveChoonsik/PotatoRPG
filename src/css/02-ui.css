@@ -266,6 +266,25 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 #ptov .cscell.ptc.inp{box-shadow:inset 0 0 0 .25cqw #ffd060!important}
 #ptov .cscell.ptc.sel{box-shadow:inset 0 0 0 .3cqw #fff,0 0 1cqw #ffd060!important}
 .ystar{color:#ffc61a;text-shadow:0 .12cqw 0 #a86a00,0 0 .4cqw #fff6}
-.ptv2{flex-direction:column;line-height:1.15;overflow:hidden;text-align:center}.ptv2 span{display:block;white-space:nowrap}.smv{justify-content:flex-end;padding-right:.5cqw;font-size:1.4cqw}.smlab{display:flex;align-items:center;font-size:1.35cqw;font-weight:800;color:#fff3e6}.smslot{display:flex;align-items:center;justify-content:center;border-radius:.8cqw}.smi{display:block;width:66%;height:66%;margin-bottom:12%;background:url(assets/forge/oreing.png?v=2) 0 0/200% 100% no-repeat}.smslot b{position:absolute;right:6%;bottom:5%;font-size:1.05cqw;line-height:1;padding:.15cqw .45cqw;border-radius:.6cqw;background:rgba(40,10,40,.75);color:#fff;text-shadow:0 .15cqw 0 #3a1030,0 0 .3cqw #000}.smout em{position:absolute;top:4%;left:0;right:0;text-align:center;font-style:normal;font-size:1.1cqw;font-weight:900;color:#ffe680;text-shadow:0 .1cqw .2cqw #000}.smout.done{animation:fgglow 1.2s ease-in-out infinite}.smq{font-size:2cqw}.smq2{font-size:1.6cqw}.smmax{display:flex;align-items:center;white-space:nowrap;font-size:1.3cqw;font-weight:800;color:#fff}
+.ptv2{flex-direction:column;line-height:1.15;overflow:hidden;text-align:center}.ptv2 span{display:block;white-space:nowrap}.smv{justify-content:flex-end;padding-right:.5cqw;font-size:1.4cqw}.smlab{display:flex;align-items:center;font-size:1.35cqw;font-weight:800;color:#fff3e6}.smslot{display:flex;align-items:center;justify-content:center;border-radius:.8cqw}.smi{display:block;width:66%;height:66%;margin-bottom:12%;background:url(assets/forge/oreing2.png?v=1) 0 0/800% 100% no-repeat}.smslot b{position:absolute;right:6%;bottom:5%;font-size:1.05cqw;line-height:1;padding:.15cqw .45cqw;border-radius:.6cqw;background:rgba(40,10,40,.75);color:#fff;text-shadow:0 .15cqw 0 #3a1030,0 0 .3cqw #000}.smout em{position:absolute;top:4%;left:0;right:0;text-align:center;font-style:normal;font-size:1.1cqw;font-weight:900;color:#ffe680;text-shadow:0 .1cqw .2cqw #000}.smout.done{animation:fgglow 1.2s ease-in-out infinite}.smq{font-size:2cqw}.smq2{font-size:1.6cqw}.smmax{display:flex;align-items:center;white-space:nowrap;font-size:1.3cqw;font-weight:800;color:#fff}
 .smin{box-sizing:border-box;margin:0;padding:0;border:0;outline:0;background:transparent;text-align:center;font-family:inherit;cursor:text;caret-color:#ffd86b;-webkit-appearance:none;appearance:none;border-radius:.4cqw}.smin:hover{background:rgba(255,255,255,.08)}.smin:focus{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 .12cqw #ffd86b}.smtime{font-size:2cqw;color:#fff}.sminfo{display:flex;align-items:center;white-space:nowrap;font-size:.95cqw;font-weight:800;color:#5a2a4a}#smov{z-index:61}
 .ultb.bcut{outline:2px solid #ffd84a;outline-offset:1px;animation:bcutb .6s steps(2) infinite}@keyframes bcutb{50%{outline-color:transparent}}
+
+/* 제련소 광석 고르기 · 대장간 보조 금속 (2026-12-23) */
+.smpick{position:absolute;flex-direction:column;border:0;padding:0;background:transparent;cursor:pointer;font-family:inherit;color:#fff3e6}
+.smpick .smi{width:58%;height:52%;margin:4% 0 0}
+.smpick b{top:6%;bottom:auto;right:6%;font-size:.95cqw}
+.smpick span{font-size:.92cqw;font-weight:800;line-height:1.2;text-shadow:0 .1cqw .15cqw #000;white-space:nowrap}
+.smpick:hover{background:rgba(255,255,255,.07)}
+.smpick.on{box-shadow:inset 0 0 0 .22cqw #ffd86b,0 0 1cqw rgba(255,210,110,.55);background:rgba(255,220,140,.12)}
+.smpick.zero .smi,.smpick.zero span{opacity:.45}
+.smbar{position:absolute;display:block;pointer-events:none}
+.fgmet{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;gap:.35cqw;padding:.55cqw .6cqw;border-radius:.9cqw;border:.14cqw solid #f0c85a;background:linear-gradient(180deg,rgba(74,32,82,.93),rgba(52,22,62,.93));color:#fff0f8;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.4)}
+.fgmet>b{font-size:1.02cqw;font-weight:900;text-align:center;color:#ffe9a8}.fgmet>b small{font-size:.75cqw;color:#e8cde8;font-weight:700}
+.fgmr{display:flex;align-items:center;gap:.3cqw;height:2.7cqw}
+.fgmr .ii{width:2.5cqw;height:2.5cqw;flex:none}
+.fgmr span{flex:1;text-align:center;font-size:1.15cqw;font-weight:900;line-height:1;white-space:nowrap}.fgmr span small{font-size:.72cqw;font-weight:700;color:#d9bfe0;margin-left:.1cqw}
+.uist .fgmb{flex:none;width:2.1cqw;height:2.1cqw;border-radius:50%;border:.12cqw solid #f6d9ff;background:linear-gradient(#c47ad6,#8a3fa3);color:#fff;font-size:1.2cqw;font-weight:900;line-height:1;padding:0;cursor:pointer;font-family:inherit;box-shadow:0 .1cqw .2cqw rgba(0,0,0,.4)}
+.uist .fgmb:hover{filter:brightness(1.15)}
+.fgmr.zero{opacity:.5}
+.fgmet p{margin:0;font-size:.78cqw;text-align:center;color:#ffd0ec}

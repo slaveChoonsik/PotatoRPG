@@ -1,6 +1,6 @@
 /* ===== 확장 ③ 시설 · 본거지 건설 · 자원 · 상점 · 농장/식량 · 훈련장 · 연금 대기열 · 의뢰 · 일일 이벤트 ===== */
-const RES={iore:'철광석',wood:'목재',stone:'석재',copper:'구리광석',cloth:'천',dust:'마법 가루',wheat:'밀',carrot:'당근',dried:'건조 약초',g_gold:'금광석',g_silver:'은광석',g_blue:'사파이어',g_purple:'자수정',g_red:'루비',g_green:'에메랄드'};
-const RESD={g_gold:'탄광 금광맥. 곧 대장간에서 쓰여요',g_silver:'탄광 은광맥. 곧 대장간에서 쓰여요',g_blue:'탄광 사파이어 광맥',g_purple:'탄광 자수정 광맥',g_red:'탄광 루비 광맥',g_green:'탄광 에메랄드 광맥',wood:'숲 층 몬스터·보물상자·벌목 지점, 상점. 시설 건설·업그레이드',stone:'동굴 층 몬스터·광맥, 상점. 시설 건설·업그레이드',copper:'동굴 광맥. 상위 시설 업그레이드',cloth:'몬스터 드롭, 상점. 숙소·식당·상점 업그레이드',
+const RES={iore:'철광석',wood:'목재',stone:'석재',copper:'구리광석',cloth:'천',dust:'마법 가루',wheat:'밀',carrot:'당근',dried:'건조 약초',g_gold:'금광석',g_silver:'은광석',cbar:'구리괴',sbar:'은괴',gbar:'금괴',g_blue:'사파이어',g_purple:'자수정',g_red:'루비',g_green:'에메랄드'};
+const RESD={g_gold:'탄광 금광맥. 대장간 제련소에서 금괴로',g_silver:'탄광 은광맥. 대장간 제련소에서 은괴로',cbar:'제련소에서 구리광석을 구운 것. 상위 시설 업그레이드 · 대장간 무기 제작(보조 금속)',sbar:'제련소에서 은광석을 구운 것. 대장간 무기 제작(보조 금속)',gbar:'제련소에서 금광석을 구운 것. 대장간 무기 제작(보조 금속)',g_blue:'탄광 사파이어 광맥',g_purple:'탄광 자수정 광맥',g_red:'탄광 루비 광맥',g_green:'탄광 에메랄드 광맥',wood:'숲 층 몬스터·보물상자·벌목 지점, 상점. 시설 건설·업그레이드',stone:'동굴 층 몬스터·광맥, 상점. 시설 건설·업그레이드',copper:'동굴 광맥. 대장간 제련소에서 구리괴로',cloth:'몬스터 드롭, 상점. 숙소·식당·상점 업그레이드',
  dust:'정수 부산물 분해·깊은 층. 마법·잡화점 가마솥 업그레이드',wheat:'농장. 식당 요리 재료',carrot:'농장. 식당 요리 재료',dried:'마법·잡화점 건조대. 정화제·강화 물약 재료'};
 const fl=id=>(S.fac&&S.fac[id])||0;
 /* 건물 기본 모양 · 위치 (core: 철거 불가) */
@@ -26,7 +26,7 @@ const FAC={
  store:{d:'장비 보관',eff:l=>`장비 보관 ${100+40*l}개 (기본 100)`}};
 const facMax=id=>id==='guild'?5:Math.min(5,fl('guild')+1);
 const guildNeed=t=>t*2-1; // 길드 본부 Lv.t 에 필요한 길드 레벨
-function facCost(id,t){const core=BDEF[id].core,g=Math.round((core?70:90)*t*t*(t>=5?2.2:t>=4?1.6:1)),c={gold:g,wood:2+t*2,stone:t>=2?t*3:0};if(t>=3)c.copper=(t-2)*2;if(t>=3&&['inn','kitchen','shop'].includes(id))c.cloth=(t-2)*3;if(t>=3&&id==='alchemy')c.dust=(t-2)*2;return c}
+function facCost(id,t){const core=BDEF[id].core,g=Math.round((core?70:90)*t*t*(t>=5?2.2:t>=4?1.6:1)),c={gold:g,wood:2+t*2,stone:t>=2?t*3:0};if(t>=3)c.cbar=(t-2)*2;if(t>=3&&['inn','kitchen','shop'].includes(id))c.cloth=(t-2)*3;if(t>=3&&id==='alchemy')c.dust=(t-2)*2;return c}
 const costTxt=c=>Object.entries(c).filter(([k,v])=>v).map(([k,v])=>k==='gold'?`${v}골드`:`${RES[k]} ${v}`).join(' · ');
 const haveRes=k=>k==='gold'?S.gold:(S.res[k]||0);
 const canCost=c=>Object.entries(c).every(([k,v])=>haveRes(k)>=v);
