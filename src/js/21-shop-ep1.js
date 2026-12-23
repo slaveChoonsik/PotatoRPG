@@ -201,10 +201,12 @@ function ep1Party(){let m=docM();if(!m){const u=UNIQ.doctor;m=mk(u.base,1);Objec
 async function ep1s10(){ep1Save('10');
  if(!CUT.on){epClear();cutStart();await cutGo('plaza',.50,.345,2)}
  if(!CUT.acts.doc)cutAct('doc','doc',T2.x+.05,T2.y+.03,'idle');window.__bgmForce='ep0silly';
- const pd=cutWalk('doc',.74,.86,{spd:.17,end:'idle'});await wait(700);
- const pm=cutWalk('me',.70,.86,{spd:.16});
+ /* 2026-12-24 사용자: 예전 지하철 자리(.74,.86)가 아니라 새 마을 왼쪽 아래 지하철 입구로 */
+ const SD=(typeof t3Door==='function'&&t3Door('cave'))||[.158,.905];
+ const pd=cutWalk('doc',SD[0]+.045,SD[1]+.01,{spd:.2,end:'idle'});await wait(700);
+ const pm=cutWalk('me',SD[0],SD[1]+.01,{spd:.19});
  await epSay(IN('그래. 혼자 가는 것보다는 낫겠지.'),IN('설마 마트 가는데 무슨 일이 생기겠어.'));
- await Promise.all([pd,pm]);cutFace('me',1);CUT.acts.doc.flip=0;await wait(400);
+ await Promise.all([pd,pm]);cutFace('me',2);CUT.acts.doc.flip=1;await wait(400);
  cutEnd();epClear();window.__bgmForce=undefined;ep1Save('11');ep1Obj('지하철에서 「광진마트」 선택하기',EP1ARW.sub);await wait(200);try{openDsel()}catch(e){}}
 
 async function ep1Mart(){/* 광진마트 첫 입장 (던전 화면) */S.ep1.mintro=1;ep1Save('12');const W=D;if(!W)return;W.busy=true;W.dlgLock=true;await wait(2600);if(D!==W)return;

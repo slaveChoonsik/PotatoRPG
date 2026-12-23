@@ -9,7 +9,7 @@ function openSmelt(){const mx=smeltMax(),opt=[1,5,10].filter(n=>n<=mx);
  ${mx?'':'<p class="dim">재료가 부족해요. 석재는 탄광 바위·던전, 목재는 던전·상점에서 얻어요.</p>'}`)}
 queueMicrotask(()=>{ACT.smelt=v=>{const n=Math.min(+v,smeltMax());if(n<=0)return;S.res.stone-=n*SMELT.stone;S.res.wood-=n*SMELT.wood;S.ore=(S.ore||0)+n;save();render();try{SFX.play('coin')}catch(e){}openSmelt();toast(`🔥 철괴 ${n}개를 제련했어요!`)}});
 window.__ev=src=>eval(src);
-function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o)t2Open(o)}
+function tTalk2(){if(!$('#modal').hidden)return;const o=t2Near();if(o){if(o.id==='gboard')T2.face=0;/* 게시판은 정면(위)을 보고 읽어요 */t2Open(o)}}
 /* 마을·실내 그림 캐시 번호 (그림을 바꾸면 여기서 그 장소만 올림) */const T2V={cvs:7};
 let T2PRE=null;function t2Preload(){if(T2PRE)return;T2PRE=[];try{if(OW.on)GIMG(OW.img)}catch(e){}setTimeout(epPreloadAll,1200);const U=['assets/town/plaza3.webp?v=2',...['rest','cvs','lab','camp','mine','smithy','wshop','pfarm','ghq1','ghq2','ghq3'].map(p=>'assets/town/'+p+'.jpg?v='+(T2V[p]||6)),'assets/j/archmage_w.png','assets/j/archmage.png','assets/ui/cook.jpg?v=1','assets/ui/chef.jpg?v=2','assets/ui/party.jpg?v=2','assets/alc/base.jpg?v=1',...['emp','run','done'].flatMap(k=>['L','R'].map(d=>`assets/alc/${k}${d}.png?v=1`)),DISHIMG,'assets/ui/dlg.png?v=1','assets/forge/smelt2.jpg?v=1','assets/forge/oreing.png?v=2','assets/mine/gauge.png?v=1','assets/forge/craft.jpg?v=4','assets/farm/ui.jpg?v=3','assets/forge/enh.jpg?v=5','assets/mine/ore.png?v=1'];
  let i=0;const nx=()=>{if(i>=U.length)return;const u=U[i++],im=u.startsWith('assets/town/')||u.startsWith('assets/j/')?GIMG(u):new Image();if(!im.src)im.src=u;T2PRE.push(im);const go=()=>setTimeout(nx,60);(im.decode?im.decode().then(go,go):(im.onload=go))};setTimeout(nx,800)}

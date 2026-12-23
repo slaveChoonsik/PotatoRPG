@@ -1,8 +1,8 @@
 /* ===== 문어 2페이즈: 파도타기 (5칸 높이 · 맵 가로 전체를 쓸고 지나감) ===== */
 function waveStart(u){const A=onMap('a').filter(a=>a.hp>0);const near=A.slice().sort((a,b)=>cheb(a,u)-cheb(b,u))[0]||D.lead,H=D.g.length,W=D.g[0].length;
  let y0=Math.max(0,Math.min(H-5,near.y-2));const dir=near.x>=u.x+(u.big||1)/2?1:-1;
- D.wave={u:u.id,y0,y1:y0+4,dir,x:dir>0?-2:W+1,ax:null,at:0,cd:6,hit:[]};SFX.play('warn');tut('warn');
- dlog(`${u.name}이(가) 서핑보드를 집어 들어요! 6턴 뒤 붉은 띠(5칸)를 따라 거대한 파도가 맵 끝까지 한 번에 밀려와요 — 띠 밖으로 피하세요!`,'red');
+ D.wave={u:u.id,y0,y1:y0+4,dir,x:dir>0?-2:W+1,ax:null,at:0,cd:10,hit:[]};SFX.play('warn');tut('warn');
+ dlog(`${u.name}이(가) 서핑보드를 집어 들어요! 10턴 뒤 붉은 띠(5칸)를 따라 거대한 파도가 맵 끝까지 한 번에 밀려와요 — 띠 밖으로 피하세요!`,'red');
  D.busy=true;D.dlgLock=true;const W0=D;setTimeout(()=>{if(D!==W0)return;dlgShow([{n:'문어',f:'assets/mart/octo_face.png?v=2',t:'대머리 힘을 보여줌.'}]).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;hud()}})},900)}
 function waveStep(u){const w=D.wave,W=D.g[0].length;
  if(w.cd>0){w.cd--;if(w.cd>0){dpop(u.id,`파도 ${w.cd}`,'crit');return}}

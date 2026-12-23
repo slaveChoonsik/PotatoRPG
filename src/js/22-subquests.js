@@ -4,7 +4,7 @@
 const SQ={busy:0};
 const sqQ=id=>{S.sq=S.sq||{};return S.sq[id]};
 const sqSet=(id,o)=>{S.sq=S.sq||{};S.sq[id]=Object.assign(S.sq[id]||{},o);save()};
-const MGS=t=>({n:'메타몽',f:'assets/pet/mong1_ic.png?v=1',t});
+const MGS=t=>({n:'메타몽',f:'assets/pet/mong1_body.png?v=1',t});
 EPA.mongp={im:'assets/pet/mong1.png?v=1',cw:64,ch:64,ref:118,foot:3,runR:0,F:{idle:[0,1,2,3],run:[4,5,6,7,8,9],happy:[0,1,2,3]}};
 /* 펫 시스템 해금 여부 (이미 펫을 가진 기존 세이브는 해금 상태로 유지) */
 function petOk(){if(S.petUnlock)return true;if(S.pets&&S.pets.length&&!(S.sq&&S.sq.SQ_001)){S.petUnlock=1;return true}return false}
@@ -38,9 +38,9 @@ async function sqGrantMong(){const Q=sqQ('SQ_001');if(Q&&Q.granted)return true;S
  return ok}
 function sqPetAcq(){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}const d=cutOv('petacq');
  let sp='';for(let i=0;i<18;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'♥'}</span>`;
- d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><h2>신규 펫 획득!</h2><div class="pic"><img src="assets/pet/mong1_ic.png?v=1" alt="유기몽"></div><b class="nm">유기몽 <small>× 1마리</small></b><div class="st">${'★'.repeat(PETG.mong1||1)}</div><p class="sv">✔ 자동 저장 완료</p><button>확인</button></div>`;
+ d.innerHTML=`<div class="pa"><div class="sp">${sp}</div><h2>신규 펫 획득!</h2><div class="pic"><img src="assets/pet/mong1_body.png?v=1" alt="유기몽"></div><b class="nm">유기몽 <small>× 1마리</small></b><div class="st">${'★'.repeat(PETG.mong1||1)}</div><p class="sv">✔ 자동 저장 완료</p><button>확인</button></div>`;
  let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};d.querySelector('button').onclick=go;setTimeout(()=>{d.onclick=go},500);if(window.EP0AUTO)setTimeout(go,1400)})}
-function sqDoneCard(){return sqDone('01','유기몽','<span>획득 보상</span><p><img src="assets/pet/mong1_ic.png?v=1" alt="">펫 유기몽 × 1</p><p>🐾 펫 시스템 영구 해금</p>','사기꾼 메타몽이 새 가족이 되었다.')}
+function sqDoneCard(){return sqDone('01','유기몽','<span>획득 보상</span><p><img src="assets/pet/mong1_body.png?v=1" alt="">펫 유기몽 × 1</p><p>🐾 펫 시스템 영구 해금</p>','사기꾼 메타몽이 새 가족이 되었다.')}
 function sqRun(fn){if(SQ.busy)return;SQ.busy=1;(async()=>{try{await fn()}catch(e){console.error('SQ',e);try{cutEnd()}catch(_){}}finally{SQ.busy=0}})()}
 /* SCENE 01~02 : 주인공 숙소 */
 async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();window.__bgmForce='ep0calm';
@@ -49,7 +49,7 @@ async function sq1Start(){sqSet('SQ_001',{st:'STARTED'});epClear();cutStart();wi
  cutAct('doc','doc',.66,.80,'idle',{flip:1});cutAct('mongc','mongp',.62,.81,'idle',{flip:0});cutFace('me',3);await wait(300);cutEmo('doc','e:angry',1600);
  await epSay(DO('님아 일어났음?'),ME('…아침부터 무슨 일이세요?'));try{MONGA.play()}catch(e){}cutEmo('mongc','e:heart',1200);await epSay(MGS('몽.'),ME('이건 뭐예요?'),DO('님아 나 어제 사기당했음.'),ME('무슨 사기요?'),DO('어제 퇴근하는데 개예쁜 여자 한 명이 있었음.'),DO('근데 나한테 먼저 다가오는 거임.'),DO('솔직히 좀 당황했음. 아무리 내가 잘생겼어도 이 정도일 줄은 몰랐음.'));
  await wait(700);await epSay(ME('…….'));await epSay(DO('아무튼 같이 밥 먹으러 갔음.'),DO('근데 밥 다 먹고 나니까 갑자기 이렇게 변하는 거임.'));
- await sqZoom('assets/pet/mong1_ic.png?v=1','mong');await epSay(MGS('몽!'),DO('이 새끼였음.'));await sqZoomHide();
+ await sqZoom('assets/pet/mong1_body.png?v=1','mong');await epSay(MGS('몽!'),DO('이 새끼였음.'));await sqZoomHide();
  await wait(600);await epSay(ME('…….'));await epSay(DO('밥값도 내가 냈음.'),DO('심지어 곱빼기 처먹었음.'));cutEmo('mongc','e:shine',1400);await wait(500);await epSay(DO('진짜 악질임.'));
  /* SCENE 02 */
  await epSay(IN('서대문구는 대머리가 메타몽에게 삥 뜯기는 동네구나….'));await wait(800);
@@ -199,7 +199,7 @@ queueMicrotask(()=>{const _b=P.bag;P.bag=tab=>{_b(tab);if(BAGT!=='quest')return;
 /* =============== SUB QUEST #05 「감자인간」 (수상한 비밀창고 = 지하 연구실) =============== */
 /* 동쪽 창고 거리의 「수상한 비밀창고」 셔터도 같은 연구실로 이어져요 */
 T2IN.secret={east:'lab',plaza:'lab'};
-const DMG=t=>({n:'흑마법사 대머리',f:'assets/sq/dmage_fp.png?v=1',t});
+const DMG=t=>({n:'흑마법사 대머리',f:'assets/sq/dmage_fp.png?v=2',t});
 const sq5=()=>sqQ('SQ_005');
 function sq5Free(){const Q=sq5();return !!(Q&&Q.st==='MATERIAL_RECEIVED'&&!(alS().sl||[]).some(x=>x&&x.sq===5))}
 function sq5Near(){return Math.hypot(T2.x-.5,(T2.y-.53)*.8)<.11}
@@ -211,8 +211,7 @@ async function sq5Start(){sqSet('SQ_005',{st:'STARTED',seen:1});epClear();cutSta
  /* SCENE 02 : 어두워지고 흑마법사 등장 */
  sqSet('SQ_005',{st:'DARK_MAGE_APPEAR'});sqBgm('');await sqDark(1,1600);
  for(let i=0;i<4;i++){try{SFX.play('step')}catch(e){}await wait(520)}await epSay(ME('…?'));
- cutAct('dm','dmage',.5,.9,'bw',{aura:1});cutCam(.47,.66,1400);sqBgm('cave');await cutWalk('dm',.47,.62,{spd:.07});cutFace('dm',2);
- await sqZoom('assets/sq/dmage_fp.png?v=1','dmage');await sqZoomHide();
+ cutAct('dm','dmage',.5,.9,'bw',{aura:1});cutCam(.47,.66,1400);sqBgm('cave');await cutWalk('dm',.47,.62,{spd:.07});cutFace('dm',2);await wait(400);/* 2026-12-24 사용자: 첫 등장 확대(빵빠레) 연출 삭제 */
  await epSay(DMG('님아.'),ME('…….'),DMG('여기서 뭐 함?'),IN('등장 연출은 최종 보스인데 말투는 역시 대머리다.'));cutFace('me',2);await cutCamBack(600);
  await sqCard('SUB QUEST #05','감자인간','서브퀘스트 발생!');
  /* SCENE 03 */
@@ -245,7 +244,7 @@ async function sq5Claimed(m){const Q=sq5();if(!Q||Q.acq)return;Q.acq=1;Q.st='PAY
 /* SCENE 05~06 : 감탄 → 「유료임.」 → 체험비 강제 차감 */
 async function sq5Pay(){const Q=sq5();if(!Q||Q.payDone)return;epClear();cutStart();sqBgm('cave');
  if(T2.pan!=='lab'||Math.hypot(T2.x-.44,T2.y-.47)>.12)await cutGo('lab',.44,.47,1);else cutFace('me',1);
- cutAct('dm','dmage',.5,.47,'idle',{aura:1,flip:1});CUT.fx=[{x:.5,y:.4,t0:performance.now()}];try{SFX.play('genesis')}catch(e){}cutShake(500);await wait(1400);CUT.fx=[];
+ cutAct('dm','dmage',.5,.47,'idle',{aura:1,flip:1});/* 연성 뒤 마법진 삭제(2026-12-24 사용자) */try{SFX.play('genesis')}catch(e){}cutShake(500);await wait(1400);
  await epSay(ME('와… 사람이다….'),ME('진짜 감자로 사람을 만들었어요….'));await epW('님아 감자가 사람이 됐음!');await epSay(ME('이게 진짜 되는구나….'),DMG('ㅇㅇ 잘 만들었음.'),ME('정말 대단하시네요.'));
  await wait(1100);cutAnim('dm','take',{once:true});await epSay(DMG('유료임.'),ME('…?'));
  /* 실제 차감 → 기록 → 저장 → 표시 */

@@ -14,7 +14,7 @@ const QLOG=[
  {id:'SQ_002',no:'02',t:'새 완드가 가지고싶어요.',ic:'assets/sq/newwand.png?v=2',im:'assets/sq/cg_wand_new.jpg?v=1',d:'의사맨의 낡은 완드를 바꿔 주려고 광산에서 직접 광석을 캐고 대장간에서 완드를 만들었다. 의사맨은 평생 쓰겠다며 기뻐했고, 답례로 검을 건넸다.',r:()=>['★3 덩굴 대검']},
  {id:'SQ_003',no:'03',t:'어디가는대머리',ic:'assets/sq/rookie_fc.png?v=3',im:'assets/sq/rookie_big.png?v=2',fit:1,d:'첫 출근 날 지하철을 반대로 탄 신입사원이 디저트가게 던전에서 실종됐다. 최종 보스를 쓰러뜨리고 생크림 범벅이 된 신입을 길드까지 데려왔다.',r:()=>['디저트가게 해금']},
  {id:'SQ_004',no:'04',t:'종족의 비밀',ic:'assets/sq/clerk_f.png?v=1',im:'assets/sq/clerk_f.png?v=1',fit:1,d:'편의점 직원이 이 동네 대머리들에 얽힌 옛이야기를 들려주었다. 신을 거역해 저주를 받았다는 종족, 리선족의 전설이었다.',r:()=>['세계관 정보 「리선족의 전설」']},
- {id:'SQ_005',no:'05',t:'감자인간',ic:'assets/sq/dmage_fp.png?v=1',im:'assets/sq/dmage_fp.png?v=1',fit:1,d:'비밀창고의 흑마법사가 감자로 사람을 만드는 연금술을 가르쳐 주었다. 정말로 사람이 태어났지만, 체험은 유료였다.',r:Q=>[Q.mName?`동료 ${Q.mName}`:'',Q.paid>0?`체험비 -${(+Q.paid).toLocaleString()} 골드`:'']},
+ {id:'SQ_005',no:'05',t:'감자인간',ic:'assets/sq/dmage_fp.png?v=2',im:'assets/sq/dmage_fp.png?v=2',fit:1,d:'비밀창고의 흑마법사가 감자로 사람을 만드는 연금술을 가르쳐 주었다. 정말로 사람이 태어났지만, 체험은 유료였다.',r:Q=>[Q.mName?`동료 ${Q.mName}`:'',Q.paid>0?`체험비 -${(+Q.paid).toLocaleString()} 골드`:'']},
  {id:'SQ_006',no:'06',t:'의사면허가 가지고싶어요.',ic:'assets/u/doctor_face.png?v=501',im:'assets/u/doctor_full.png?v=2',fit:1,d:'아침부터 기다리던 의사맨이 무면허 의료행위를 하면 어떻게 되는지 물었다. 설마 면허가 없냐고 되묻자, 그대로 순간이동해 사라졌다.'},
  {id:'SQ_007',no:'07',t:'너임마번쩍',ic:'assets/sq/polish.png?v=2',im:'assets/sq/polish.png?v=2',fit:1,d:'식당에서 대머리들이 광택제를 두고 다투더니 한꺼번에 도망쳤다. 떨어뜨리고 간 광택제는 의사맨에게 500골드를 받고 넘겼다.',r:()=>['500 골드']},
  {id:'SQ_008',no:'08',t:'메타몽 마피아',ic:'assets/sq/mf/doc_f1.png?v=1',im:'assets/sq/mf/doc_f1.png?v=1',fit:1,d:'비밀창고에서 대머리로 변신한 메타몽을 찾는 마피아 게임이 열렸다. 무고한 대머리가 처형되는 사이 진짜 메타몽들은 지루해하며 나가 버렸고, 나도 집에 갔다.'},

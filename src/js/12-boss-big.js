@@ -104,6 +104,9 @@ function stepToward(u,tx,ty,lim=400,pass=false){
 }
 function stepUnit(u,x,y){const dx=x-u.x,dy=y-u.y,fi=D4.findIndex(o=>o[0]===dx&&o[1]===dy);if(fi>=0)u.face=fi;else if(dx||dy)u.face=Math.abs(dx)>=Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);u.ax=u.x;u.ay=u.y;u.at=performance.now();u.x=x;u.y=y}
 /** 적 AI: 발견 → 추적 → 공격. 도발 중인 아군을 우선 노린다. 수호자는 계단 근처를 지킨다. */
+function bigChase(u,L){const B=u.big||2,cx=u.x+(B-1)/2,cy=u.y+(B-1)/2;let best=null,bd=Math.hypot(L.x-cx,L.y-cy)-.01;
+ for(const [dx,dy] of D4){const nx=u.x+dx,ny=u.y+dy;if(typeof bigFree==='function'?!bigFree(nx,ny,B,u):false)continue;const d=Math.hypot(L.x-(nx+(B-1)/2),L.y-(ny+(B-1)/2));if(d<bd){bd=d;best=[nx,ny]}}
+ if(best)stepUnit(u,best[0],best[1])}
 function eAI(u){
  const P=onMap('a');if(!P.length)return;let t=null,bd=99,bs=99;for(const p of P){const d=cheb(u,p);if(d<bd)bd=d;const sc=d-thrOf(p);if(sc<bs){bs=sc;t=p}}
  const tt=P.find(p=>p.st.taunt&&cheb(u,p)<=(u.st.armBreak?6:4));if(tt)t=tt;
@@ -111,7 +114,9 @@ function eAI(u){
  if(!u.aware){if(!u.still&&Math.random()<.3){const [dx,dy]=pick(D4);if(dWalk(u.x+dx,u.y+dy)&&!occAt(u.x+dx,u.y+dy))stepUnit(u,u.x+dx,u.y+dy)}return}
  if(u.boss&&bossTurn(u))return;
  if(!u.boss&&foeTele(u,t))return;
- if(u.big&&man(u,t)!==1)return;
+ /* 2026-12-24 사용자: 큰 보스는 붙어 있을 때만 때리고 제자리에 있었음 → 리더가 멀어지면(3칸 넘게) 한 칸씩 따라옴.
+    예고 중인 기술이 있거나(D.warn) 서핑·무적·그로기 중이면 안 움직임(예고 칸이 어긋나지 않게) */
+ if(u.big&&man(u,t)!==1){const L=D.lead&&D.lead.hp>0&&D.lead.on!==false?D.lead:t;if(L&&cheb(u,L)>3&&!(D.warn&&D.warn.u===u.id)&&!u.surf&&!u.inv&&!u.down&&!D.wave)bigChase(u,L);return}
  if(rangedShot(u,t))return;
  if(man(u,t)===1){faceTo(u,t);lunge(u,u.face);const d=EN[u.type];
   if(d.boss&&D.turn%3===0){withB(u,1,0,2,()=>{log(`${u.name}: 대지 강타!`);foes(u).forEach(x=>hit(u,x,.8))});dflash([[u.x-1,u.y],[u.x+1,u.y],[u.x,u.y-1],[u.x,u.y+1],[u.x-1,u.y-1],[u.x+1,u.y+1],[u.x-1,u.y+1],[u.x+1,u.y-1]],'#ff5a3a')}
