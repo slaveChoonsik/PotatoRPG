@@ -5905,7 +5905,7 @@ function bStep(u,g){const k=(x,y)=>x+','+y,prev=new Map([[k(u.x,u.y),null]]),q=[
  if(!end||(end[0]===u.x&&end[1]===u.y))return null;let c=end;for(;;){const p=prev.get(k(c[0],c[1]));if(!p||(p[0]===u.x&&p[1]===u.y))return c;c=p}}
 function bSpawn(t,x,y,o={}){const q=freeNear(x,y,3);if(!q||!EN[t])return null;const f=mkFoe(t,q[0],q[1],false);place(f,q[0],q[1]);f.aware=true;Object.assign(f,o);D.units.push(f);return f}
 function bActInit(u){if(u.bact)return;u.bact=1;u.act=1;const m=BMUL[u.type];if(m){u.maxhp=Math.round(u.maxhp*m[0]);u.hp=Math.round(u.hp*m[0]);u.atk=Math.round(u.atk*m[1])}const P=BPAT[u.type];if(P&&P.init)P.init(u)}
-function bActGo(b,n,title,line){b.act=n;if(D.warn&&D.warn.u===b.id)D.warn=null;phaseFx(b,`${n}막 · ${title}`);b.inv=1;b.binv=D.turn+1;b.lastW=D.turn;dlog(`${n}막 「${title}」이 시작됐어요`,'red');if(line)bSay(b,line,900)}
+function bActGo(b,n,title,line){b.act=n;if(D.warn&&D.warn.u===b.id)D.warn=null;phaseFx(b,`${n}막 · ${title}`);b.inv=1;b.binv=D.turn+1;b.lastW=D.turn;dlog(`${n}막 「${title}」${(c=>c>=0&&c<11172&&c%28?'이':'가')(title.charCodeAt(title.length-1)-0xAC00)} 시작됐어요`,'red');if(line)bSay(b,line,900)}
 function bClear(){D.visOv=0;D.bk=null;D.rail=null;D.bomb=null;D.bst2=null;for(const u of D.units)if(u.deliv||u.bobj)u.on=false}
 function bWarn(u,o){D.warn=Object.assign({u:u.id,t:[],cd:2,need:3,stop:'hit'},o);SFX.play('warn');try{tut('warn')}catch(e){}if(D.warn.cd>1)dpop(u.id,`${o.nm} ${D.warn.cd}`,'crit');return true}
 function bHitList(u,tiles){return onMap('a').filter(a=>a.hp>0&&tiles.some(([x,y])=>x===a.x&&y===a.y))}
@@ -6102,7 +6102,7 @@ function lHit(u,a,m){let v=0;withB(u,99,0,2,()=>{v=hit(u,a,m)});return v}
 function lRaw(a,frac,lb){const v=Math.max(1,Math.round(a.maxhp*frac));a.hp=Math.max(0,a.hp-v);dpop(a.id,'-'+v,'dmg');if(a.hp<=0){a.st={};dlog(`${a.name}이(가) ${lb}에 쓰러졌어요`,'bad')}return v}
 /* 여러 줄 대사 (다른 대사가 떠 있으면 끝난 뒤) */
 function lSay(lines,delay=700){lines=(lines||[]).filter(l=>l&&l.t);if(!D||!lines.length)return;const W0=D;const go=()=>{if(D!==W0)return;if($('#dlg')||(D.dlgLock&&!D.lSaying)){setTimeout(go,300);return}D.busy=true;D.dlgLock=true;D.lSaying=1;dlgShow(lines).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;D.lSaying=0;hud()}})};setTimeout(go,delay)}
-const LBL=(k,t)=>({n:BNAME[k]||EN[k].n,f:BFACE[k]||'',t});
+const LBL=(k,t)=>({get n(){return BNAME[k]||EN[k].n},f:BFACE[k]||'',t}); // 이름은 대사가 뜰 때 읽음 (EP 파일이 나중에 바꾸는 이름: 겨울마녀·여우신)
 function lHint(t,once){if(!D)return;D.lb=D.lb||{};D.lb.hinted=D.lb.hinted||{};if(once){if(D.lb.hinted[once])return;D.lb.hinted[once]=1}bHint('💡 '+t)}
 function lSetG(x,y,v){if(!D.g[y]||D.g[y][x]==null)return;D.bmap=D.bmap||{};const k=bKey(x,y);if(!(k in D.bmap))D.bmap[k]=D.g[y][x];D.g[y][x]=v}
 function lRestoreG(){if(!D||!D.bmap)return;for(const k in D.bmap){const [x,y]=k.split(',').map(Number);if(D.g[y])D.g[y][x]=D.bmap[k]}D.bmap=null}

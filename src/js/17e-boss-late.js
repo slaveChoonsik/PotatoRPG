@@ -26,7 +26,7 @@ function lHit(u,a,m){let v=0;withB(u,99,0,2,()=>{v=hit(u,a,m)});return v}
 function lRaw(a,frac,lb){const v=Math.max(1,Math.round(a.maxhp*frac));a.hp=Math.max(0,a.hp-v);dpop(a.id,'-'+v,'dmg');if(a.hp<=0){a.st={};dlog(`${a.name}이(가) ${lb}에 쓰러졌어요`,'bad')}return v}
 /* 여러 줄 대사 (다른 대사가 떠 있으면 끝난 뒤) */
 function lSay(lines,delay=700){lines=(lines||[]).filter(l=>l&&l.t);if(!D||!lines.length)return;const W0=D;const go=()=>{if(D!==W0)return;if($('#dlg')||(D.dlgLock&&!D.lSaying)){setTimeout(go,300);return}D.busy=true;D.dlgLock=true;D.lSaying=1;dlgShow(lines).then(()=>{if(D===W0){D.busy=false;D.dlgLock=false;D.lSaying=0;hud()}})};setTimeout(go,delay)}
-const LBL=(k,t)=>({n:BNAME[k]||EN[k].n,f:BFACE[k]||'',t});
+const LBL=(k,t)=>({get n(){return BNAME[k]||EN[k].n},f:BFACE[k]||'',t}); // 이름은 대사가 뜰 때 읽음 (EP 파일이 나중에 바꾸는 이름: 겨울마녀·여우신)
 function lHint(t,once){if(!D)return;D.lb=D.lb||{};D.lb.hinted=D.lb.hinted||{};if(once){if(D.lb.hinted[once])return;D.lb.hinted[once]=1}bHint('💡 '+t)}
 function lSetG(x,y,v){if(!D.g[y]||D.g[y][x]==null)return;D.bmap=D.bmap||{};const k=bKey(x,y);if(!(k in D.bmap))D.bmap[k]=D.g[y][x];D.g[y][x]=v}
 function lRestoreG(){if(!D||!D.bmap)return;for(const k in D.bmap){const [x,y]=k.split(',').map(Number);if(D.g[y])D.g[y][x]=D.bmap[k]}D.bmap=null}
