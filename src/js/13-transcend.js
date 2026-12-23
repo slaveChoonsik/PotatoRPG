@@ -146,21 +146,16 @@ function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
  <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`세금 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
  <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
-function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="roster">용병단</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
+function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
 const SLOTS=['w','h','a','g','b','k','n','c'];
 const itPrice=it=>Math.round((8+itLv(it)*12)*RAR[it.rar].m*(1+.15*(it.opt||[]).length));
 const ALLC=['war','arc','rog','mag','hea'];
 Object.assign(P,{
- roster(){EQBACK='roster';
-  const row=m=>{const j=JOBS[m.job],idx=S.party.indexOf(m.id),ok=canSortie(m);return`<div class="rr ${idx>=0?'on':''}" data-act="mdet" data-v="${m.id}" role="button" tabindex="0">
-   <img class="px" src="${mercSpr(m).url}" alt=""><span class="nm"><b>${esc(m.name)}</b><small>${j.n} · Lv.${m.lv}</small></span>${grHtml(m)}${condHtml(m)}
-   <small class="${ok?'':'bad'}">${idx>=0?`출전 ${idx+1}번`:ok?'출정 가능':'출정 불가'}</small></div>`};
-  modal(`<div class="mhead"><h2>용병단 <small class="dim">${S.roster.length}명 · 출전 ${S.party.length}/4</small></h2><button data-act="close">닫기</button></div>
-  <p class="dim">용병을 누르면 능력치·특성·스킬·장비를 볼 수 있어요. 출전 순서 1번이 앞장서요.</p><div class="rlist">${S.roster.map(row).join('')}</div>`,'wide')},
+ roster(){closeModal();openParty()}, /* 예전 「용병단」 목록 창은 삭제(2026-12-23 사용자): 남은 입구는 파티 편성 창으로 */
  mdet(id){const m=byId(id);if(!m)return P.roster();EQBACK='mdet:'+id;const idx=S.party.indexOf(m.id),G=GTYPE[m.gt||'bal'],Ps=PERS[m.ps];
   const eqs=SLOTS.map(sl=>{const it=m.eq&&itemById(m.eq[sl]);return`<div class="eqr"><b>${SLOTN[sl]}</b> ${it?`${itName(it)}<small>${itStat(it)}</small>`:'<small class="dim">비어 있음</small>'}</div>`}).join('');
-  modal(`<div class="mhead"><h2>${esc(m.name)}</h2><div class="row"><button data-act="tp2" data-v="${m.id}" ${idx>=0?'class="pri"':''} ${idx<0&&!canSortie(m)?'disabled':''}>${idx>=0?`출전 ${idx+1}번 · 빼기`:'출전시키기'}</button><button data-act="eqm" data-v="${m.id}">장비 바꾸기</button><button data-act="open" data-v="roster">목록</button></div></div>
+  modal(`<div class="mhead"><h2>${esc(m.name)}</h2><div class="row"><button data-act="tp2" data-v="${m.id}" ${idx>=0?'class="pri"':''} ${idx<0&&!canSortie(m)?'disabled':''}>${idx>=0?`출전 ${idx+1}번 · 빼기`:'출전시키기'}</button><button data-act="eqm" data-v="${m.id}">장비 바꾸기</button><button data-act="open" data-v="roster">파티 편성</button></div></div>
   <div class="cards">${mercCard(m)}<div class="mc"><b>성격 · ${Ps?Ps.n:'-'}</b><small>${Ps?Ps.d:''}</small><b>성장 성향 · ${G.n}</b><small>${G.d} (레벨업 때 체력 ×${G.g[0]} · 공격 ×${G.g[1]} · 방어 ×${G.g[2]} · 속도 ×${G.g[3]})</small>
   <b>컨디션</b><small>${condHtml(m)} ${COND[condOf(m)].d}</small><small>피로 ${m.fat||0} · 연속 출전하면 쌓이고, 쉬는 날 풀려요</small>
   <b>성장</b><small>Lv.${m.lv} / ${MAX_LV} · 다음 레벨까지 ${xpNeed(m.lv)-m.xp} · 경험치 배율 ×${xpMul(m).toFixed(2)}</small>${advOpts(m).length?`<small>${canAdv(m)?'지금 전직할 수 있어요 (여관)':`전직 조건: Lv.${advReq(m).lv}`}</small>`:''}

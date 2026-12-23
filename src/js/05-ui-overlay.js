@@ -32,7 +32,7 @@ function t2Inner(o){
  if(o.id==='gboard')return P.quests(),true;
  if(o.id==='ghonor')return P.ginfo(),true;
  if(o.id==='gbuild')return P.build(),true;
- if(o.id==='groster')return P.roster(),true;
+ if(o.id==='groster')return openParty(),true;
  if(o.id==='gstash')return (P.stash?P.stash():P.bag('wpn')),true;
  if(o.id==='gmeet')return toast('조용한 접견실이에요. 중요한 손님이 오면 이곳에서 만나요'),true;
  if(o.id==='fcraft'){FG.tab='craft';openForge();return true}

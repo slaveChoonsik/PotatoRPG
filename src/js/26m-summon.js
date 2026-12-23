@@ -31,7 +31,7 @@ function tixRates(){const o=document.createElement('div');o.id='mlov';
  document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('.mlx').onclick=cl;o.addEventListener('pointerdown',e=>{if(e.target===o)cl()})}
 ACT.tixRates=()=>tixRates();
 /* ===== 10연속 소환 (노예소환권 10장) =====
- - 연출 그림 assets/ui/sum10.webp: 256px 칸 6×4 = 24프레임(마법진 → 별 → 소용돌이 → 카드 부채 → 카드 10장 두 줄). 12프레임/초.
+ - 연출 그림 assets/ui/sum10.webp: 768px 칸 6×4(원본 256px 시트를 Real-ESRGAN 4배 → 3배 크기, tools/esr.py) = 24프레임(마법진 → 별 → 소용돌이 → 카드 부채 → 카드 10장 두 줄). 12프레임/초.
  - 마지막 프레임의 카드 10장 자리(SUM10P, 칸 기준 비율)에 결과 카드를 겹쳐 한 장씩 뒤집음. ★4 이상은 뒤집기 전에 카드 뒷면이 빛남(.s10g: ★4 보라, ★5 금빛+회전 광선).
  - 확률은 1회와 같음(SUMR). 결과를 다 넣은 뒤 dupFold()로 중복을 초월석으로 바꾸고, 새로 얻은 ★4·★5만 획득 연출(S.acqQ). */
 const SUM10P=[[59.5,110],[94.5,110],[129,110],[164,110],[199.5,110],[59.5,164.5],[94.5,164.5],[129,164.5],[164,164.5],[199.5,164.5]];
