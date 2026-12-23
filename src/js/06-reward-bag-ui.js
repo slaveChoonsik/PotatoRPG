@@ -40,7 +40,7 @@ function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.
 queueMicrotask(()=>{P.quests=()=>openQb();P.ptback=()=>{closeModal();ptR()}});
 /* 던전 아래 용병 정보창: 끌어서 옮기기(위치 저장) · 접기 */
 /* 리더 창은 상단 고정 (옮기기 기능 없음) */
-function openParty(){PT.off=0;PT.sel=S.party[0]||null;ptR()}
+function openParty(){ptDragInit();/* 드래그 순서 바꾸기는 openParty2에서만 켜져 있었음(2026-12-24) */PT.off=0;PT.sel=S.party[0]||null;ptR()}
 function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#ptov .ptslot,#ptov .ptc');if(!b||e.target.closest('.ptheart'))return;e.preventDefault();D0={i:b.dataset.slot!=null?+b.dataset.slot:-1,id:b.dataset.v,x:e.clientX,y:e.clientY,b,mv:false,gh:null}},true);
  document.addEventListener('pointermove',e=>{if(!D0)return;const dx=e.clientX-D0.x,dy=e.clientY-D0.y;if(!D0.mv&&Math.hypot(dx,dy)<8)return;
@@ -49,7 +49,7 @@ function ptDragInit(){if(window.__ptdg)return;window.__ptdg=1;let D0=null;
   document.querySelectorAll('#ptov .ptslot,#ptov .ptdrop').forEach(z=>z.classList.toggle('ptover',(()=>{const q=z.getBoundingClientRect();return e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom})()))},true);
  document.addEventListener('pointerup',e=>{if(!D0)return;const d=D0;D0=null;if(!d.mv)return;e.preventDefault();e.stopPropagation();d.gh.remove();d.b.style.opacity='';
   let to=-1;document.querySelectorAll('#ptov [data-slot]').forEach(z=>{const q=z.getBoundingClientRect();if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)to=+z.dataset.slot});
-  if(to>=0&&d.i<0){const m=byId(d.id);if(m&&canSortie(m)){const P=S.party.slice();while(P.length<4)P.push(null);const old=P.indexOf(m.id);if(old>=0){P[old]=P[to];P[to]=m.id}else P[to]=m.id;S.party=P.filter(Boolean);save();try{SFX.play('click')}catch(_){}}else toast('부상이 심해 출전할 수 없어요')}
+  if(to>=0&&d.i<0){const m=byId(d.id)||S.roster.find(z=>String(z.id)===String(d.id));/* data-v는 글자라 숫자 id와 안 맞았음 → 목록에서 끌어 넣기가 늘 「부상」으로 막혔음 */if(m&&canSortie(m)){const P=S.party.slice();while(P.length<4)P.push(null);const old=P.indexOf(m.id);if(old>=0){P[old]=P[to];P[to]=m.id}else P[to]=m.id;S.party=P.filter(Boolean);save();try{SFX.play('click')}catch(_){}}else toast('부상이 심해 출전할 수 없어요')}
   else if(to>=0&&to!==d.i){const P=S.party.slice();while(P.length<4)P.push(null);const t=P[to];P[to]=P[d.i];P[d.i]=t;S.party=P.filter(Boolean);save&&save();try{SFX.play('click')}catch(_){}}
   window.__ptSup=performance.now();ptR()},true);
  document.addEventListener('click',e=>{if(window.__ptSup&&performance.now()-window.__ptSup<300&&e.target.closest&&e.target.closest('#ptov')){e.stopPropagation();e.preventDefault()}},true)}

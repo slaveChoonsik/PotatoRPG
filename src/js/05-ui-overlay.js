@@ -56,7 +56,7 @@ function t2Inner(o){
  if(o.id==='sleep')return ACT.sleep(),true;
  if(o.id==='hsave'){save();return toast(`💾 ${S.day}일차 진행 상황을 저장했어요`),true}
  if(o.id==='drink')return toast('시원한 감자 라떼가 진열돼 있어요. 곧 판매 예정!'),true;
- if(o.id==='alc'){dlgShow([{n:'연금술사 대머리',f:'assets/sq/dmage_fp.png?v=1',t:'흐흐… 골드와 감자를 솥에 넣으면, 시간이 지나 용병이 빚어져 나오지.'},{n:'연금술사 대머리',f:'assets/sq/dmage_fp.png?v=1',t:'많이 넣을수록 귀한 녀석이 나올 확률이 올라가. 해 보겠나?'}]).then(()=>openAlc());return true}
+ if(o.id==='alc'){dlgShow([{n:'연금술사 대머리',f:'assets/sq/dmage_fp.png?v=2',t:'흐흐… 골드와 감자를 솥에 넣으면, 시간이 지나 용병이 빚어져 나오지.'},{n:'연금술사 대머리',f:'assets/sq/dmage_fp.png?v=2',t:'많이 넣을수록 귀한 녀석이 나올 확률이 올라가. 해 보겠나?'}]).then(()=>openAlc());return true}
  if(o.id==='raidst'){S.ckpt>=16||(S.best||0)>=15?ACT.raid():toast('계단 아래로 찬 바람이 불어요. 지하 15층에 도달하면 내려갈 수 있어요');return true}
  if(o.id==='tube')return toast('보랏빛 수조 안에서 무언가 꿈틀거려요…'),true;
  if(o.id==='cage')return toast('철창은 굳게 잠겨 있어요'),true;
@@ -159,8 +159,9 @@ function alRoll(g,p){const o=alOdds(g,p),r=Math.random(),gr=r<o.L?'L':r<o.L+o.E?
  /* 획득 연출(전용 그림)이 있는 고유 용병만 나와요 — 일반 용병은 더 이상 연성되지 않아요 */
  const fa=gg=>free(gg).filter(k=>ACQIMG[k]);const ord={L:['L','E','R'],E:['E','R','L'],R:['R','E','L'],N:['R','E','L'],C:['R','E','L']}[gr]||['R','E','L'];
  let uq=null;for(const g2 of ord){uq=pick(fa(g2))||null;if(uq)break}
- let m;if(uq){const u=UNIQ[uq];m=mk(u.base,Math.max(u.lv||1,top-1));Object.assign(m,{name:u.name,job:u.job,uq,qk:UQQK[uq]||[],gr:u.gr||gr})}
- else{m=mk(pick(Object.keys(CL)),R(Math.max(1,top-2),top));m.gr=gr==='L'?'E':gr}
+ /* 2026-12-24 사용자: 소환권·연성으로 나오는 용병은 항상 Lv.1 */
+ let m;if(uq){const u=UNIQ[uq];m=mk(u.base,1);Object.assign(m,{name:u.name,job:u.job,uq,qk:UQQK[uq]||[],gr:u.gr||gr})}
+ else{m=mk(pick(Object.keys(CL)),1);m.gr=gr==='L'?'E':gr}
  m.hp=stats(m).hp;return m}
 function alTick(){const a=S.alc;if(!a||!a.sl)return;let ch=false;a.sl.forEach(x=>{if(x&&!x.ok&&Date.now()>=x.t0+x.dur){x.ok=1;ch=true}});if(ch){save();toast('🔮 춘식이 제작이 끝났어요! 수상한 비밀창고에서 수령하세요 · 자동 저장됨')}}
 function openAlc(){AL.g=Math.min(S.gold,AL.g||0);AL.p=Math.min(S.food.p,AL.p||0);alR();clearInterval(openAlc.iv);openAlc.iv=setInterval(()=>{if(!$('#alc'))return clearInterval(openAlc.iv);alUpd()},250)}

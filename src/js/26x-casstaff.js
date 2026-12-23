@@ -63,7 +63,9 @@ const CGL={slot:['잭팟 가즈아~!','이번엔 진짜 터진다… 느낌이 �
  rou:['홀이다. 무조건 홀이야.','더블! 더블 나와라!','어제는 짝이었으니까 오늘은 홀이지.'],
  sofa:['여기 소파 진짜 편하다… 집에 안 갈래.','쉬는 김에 구경 중이야.','사장님이 음료는 공짜래!'],card:['카드 게임 언제 열려요?','딜러님 셔플 솜씨 구경 중~']};
 const CGS={list:[],key:''};
-function cgPick(){const own=[...new Set((S.roster||[]).filter(m=>m.uq&&SQ7UQ.includes(m.uq)&&UNIQ[m.uq]&&UNIQ[m.uq].ws).map(m=>m.uq))];
+function cgPick(){/* 2026-12-24 사용자: 파티에 편성된 대머리는 손님으로 안 나옴 */
+ const inP=new Set((S.party||[]).map(id=>{const m=(S.roster||[]).find(z=>z.id===id);return m&&m.uq}).filter(Boolean));
+ const own=[...new Set((S.roster||[]).filter(m=>m.uq&&SQ7UQ.includes(m.uq)&&UNIQ[m.uq]&&UNIQ[m.uq].ws&&!inP.has(m.uq)).map(m=>m.uq))];
  if(!own.length)return[];const n=Math.min(own.length,[0,1,1,2,2,3][Math.random()*6|0]);const sp=CGSP.slice().sort(()=>Math.random()-.5),k=own.slice().sort(()=>Math.random()-.5);
  const out=[],used=new Set();for(let i=0;i<n;i++){const s=sp.find(q=>!used.has(q[3]+q[0]));if(!s)break;used.add(s[3]+s[0]);out.push({uq:k[i],x:s[0],y:s[1],anim:s[2],kind:s[3]})}return out}
 function cgTick(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const here=cstOn()&&!CUT.on;

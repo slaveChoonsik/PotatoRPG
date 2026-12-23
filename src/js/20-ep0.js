@@ -219,7 +219,7 @@ async function ep0s08(){if(!S.ep0.d2){S.ep0.d2=1;S.day++;S.phase='morning'}/* �
 async function ep0s08b(){epSave('08b');if(T2.pan!=='camp'){await cutGo('camp',.745,.775,2)}cutEnd();epObj('수용소 밖으로 나가기',{camp:[.5,.88]});
  await epWaitFor(()=>SCREEN==='village'&&T2.pan==='plaza');return ep0s09()}
 async function ep0s09(){epSave('09');epObj(null);epClear();cutStart();window.__bgmForce='village';if(T2.pan!=='plaza'||Math.abs(T2.x-.694)>.08)await cutGo('plaza',.694,.345,2);T2.y=Math.max(T2.y,.345);cutFace('me',2);await wait(400);
- cutAct('doc','doc',.605,.36,'run');/* 화단 위가 아니라 화단 옆 길에서 달려 나와요 */await cutCam((.605+T2.x)/2,.34,700);
+ cutAct('doc','doc',.48,.345,'run');/* 화단 옆 길, 더 먼 곳(2026-12-24 사용자: 너무 가까이서 시작)에서 달려 나와요 */await cutCam((.48+T2.x)/2,.34,700);
  const tx=T2.x-.045,ty=T2.y;await cutWalk('doc',tx,ty,{spd:.42,direct:0});
  try{SFX.play('ep0bonk')}catch(e){}cutShake(380);cutEmo('me','exq',1300);cutAnim('doc','hit',{once:1,ms:110});setTimeout(()=>cutEmo('doc','dizzy',1400),500);await Promise.all([cutPush('doc',-.035,300),cutPush('me',.02,300)]);await wait(700);await cutCamBack(300);
  cutLove(1);window.__bgmForce='ep0love';try{SFX.play('ep0love')}catch(e){}await cutCG('assets/ep0/cg_toast.jpg?v=1',{cls:'love',ms:700});
@@ -255,7 +255,7 @@ async function ep0s13(){epSave('13');if(!CUT.acts.suit){epClear();cutStart();awa
  await epSay(SU('암튼 오늘은 ot임!',3),SU('기본적인건 춘식이워치가 알려줄거임!',4),SU('님앙 잘 따라하셈!',3));try{SFX.play('ep0ping')}catch(e){}
  await epSay(WA('님앙!! 신입사원 교육 시작함!!'),WA('시키는대로 하면 됨! 어렵지 않음 ㅎㅎ'));
  await cutWalk('suit',.5,.34,{spd:.2,end:'idle'});CUT.acts.doc&&cutWalk('doc',.44,.72,{spd:.15,end:'idle'});
- cutEnd();epClear();window.__bgmForce=undefined;S.ep0.tut=S.ep0.tut||1;epSave('T');return ep0Tut()}
+ cutFace('me',2);T2.face=2;/* 2026-12-24 사용자: 조작 시작할 때 왼쪽을 보고 있었음 → 정면 */cutEnd();T2.face=2;epClear();window.__bgmForce=undefined;S.ep0.tut=S.ep0.tut||1;epSave('T');return ep0Tut()}
 
 /* ===================== 춘식이워치 튜토리얼 ===================== */
 function epWaitFor(fn,iv=250){const g=EP0.gen||0;return new Promise(res=>{const w=setInterval(()=>{if((EP0.gen||0)!==g){clearInterval(w);return}/* 처음부터 다시 시작하면 이전 판의 기다림은 멈춤 */let ok=false;try{ok=fn()}catch(e){}if(ok){clearInterval(w);res()}},iv)})}
@@ -295,7 +295,7 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   await epW('님앙!! 일단 걸어보셈!','방향키 누르거나 왼쪽 아래 조이스틱 밀면 됨!');
   await epWaitFor(()=>T2.pan!=='ghq1'||Math.hypot((T2.x-x0)*1.33,T2.y-y0)>.1);document.body.classList.remove('tut-joy');
   await epW('님 잘함!!','이제 다음거 ㄱㄱ');step(2)}
- if(st()<=2){epObj('길드 게시판 확인하기',{ghq1:[.25,.48]});EP0.ev={};
+ if(st()<=2){epObj('길드 게시판 확인하기',{ghq1:[.155,.555]});EP0.ev={};
   await epWq('게시판 앞에 가서 Z 누르셈!','아니면 게시판 그냥 눌러도 됨! 의뢰 보는 곳임!');
   await epWaitFor(()=>EP0.ev['p:quests']);await epWaitFor(()=>!modalOpen());
   await epW('님 잘함!!','의뢰는 나중에 받으면 됨 ㅎㅎ 깨면 돈 줌!');step(3)}

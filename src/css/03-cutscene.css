@@ -206,7 +206,7 @@ body.cutmode #dlg.top~#cutwatch,#cutwatch.lo{bottom:12vh}
 /* 에피소드 완료 도장: 하늘에서 쾅! 찍히는 연출 */
 #cutban .epst{position:absolute;right:-3%;bottom:-38%;width:30%;aspect-ratio:640/637;transform:rotate(-12deg) scale(3);opacity:0;animation:epStamp .42s 1s cubic-bezier(.5,0,.75,0) forwards;filter:drop-shadow(0 .6cqw .8cqw #0009);pointer-events:none}
 #cutban .epst img{width:100%;height:100%;display:block}
-#cutban .epst b{position:absolute;left:50%;top:76.5%;transform:translate(-50%,-50%) rotate(-3deg);font-family:'GameKR',sans-serif;font-size:2.15cqw;font-weight:900;letter-spacing:.08em;color:#f6dcff;white-space:nowrap;text-shadow:0 .15cqw 0 #3a0a50}
+#cutban .epst b{position:absolute;left:50%;top:71.4%;transform:translate(-50%,-50%);font-family:'GameKR',sans-serif;font-size:1.4cqw;line-height:1;font-weight:900;letter-spacing:.03em;color:#f6dcff;white-space:nowrap;text-shadow:0 .15cqw 0 #3a0a50}
 #cutban .epst .ink{position:absolute;inset:8%;border-radius:50%;border:.5cqw solid #c070e8;opacity:0;animation:epInk .6s 1.4s ease-out forwards}
 #cutban .cb.thud{animation:epThud .35s both}
 @keyframes epStamp{0%{opacity:0;transform:rotate(-24deg) scale(3)}70%{opacity:1}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
