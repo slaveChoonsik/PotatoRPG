@@ -4,6 +4,8 @@
    규칙: 덱 무한(매번 52장 중 무작위) · 딜러는 17 이상이면 멈춤(소프트 17도 멈춤) · 이기면 ×2 · 블랙잭(처음 두 장 21) ×2.5 · 비기면 돌려받음
          · 더블다운(처음 두 장일 때 같은 금액 더 걸고 한 장만) · 스플릿·보험 없음.
    거는 코인은 딜 할 때 바로 빠지고 저장. 패 도중 창을 닫으면 자동으로 스탠드해서 결과를 냄. */
+/* 카드 뒤집는 소리(2026-12-24 사용자 파일 assets/sfx/card.mp3) — 카드를 나눠 주거나 뒤집을 때마다 */
+const CARDA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/card.mp3?v=1'));const a=this.pool[this.i++%4];a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const BJ={bet:10,ph:'bet',p:[],d:[],hole:1,msg:'',busy:0,dbl:0,last:null};
 const BJS=['♠','♥','♦','♣'],BJR=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const bjDraw=()=>({r:BJR[(Math.random()*13)|0],s:BJS[(Math.random()*4)|0]});
@@ -37,16 +39,16 @@ function bjClick(e){const t=e.target.closest('[data-bj]');if(!t||t.disabled)retu
 function bjSay(t){try{cstSay('cdl',t,2000)}catch(_){}}
 async function bjDeal(){const b=BJ.bet;if(S.coin<b)return toast(`코인이 모자라요 (필요 ${b}) · 카운터에서 감자를 코인으로 바꿔요`);
  S.coin-=b;save();render();BJ.ph='play';BJ.p=[];BJ.d=[];BJ.hole=1;BJ.dbl=0;BJ.busy=1;BJ.msg='카드를 나눠 줘요…';bjR();
- for(const [who,k] of [['p',0],['d',0],['p',1],['d',1]]){await bjWait(330);const c=bjDraw();c.n=1;BJ[who].push(c);try{SFX.play('ui')}catch(_){}bjR()}
+ for(const [who,k] of [['p',0],['d',0],['p',1],['d',1]]){await bjWait(330);const c=bjDraw();c.n=1;BJ[who].push(c);CARDA.play();bjR()}
  BJ.busy=0;
  if(bjBJ(BJ.p)||bjBJ(BJ.d))return bjEnd();
  BJ.msg='히트? 스탠드?';bjR()}
-async function bjHit(){if(BJ.ph!=='play')return;BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);try{SFX.play('ui')}catch(_){}bjR();await bjWait(300);BJ.busy=0;
+async function bjHit(){if(BJ.ph!=='play')return;BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);CARDA.play();bjR();await bjWait(300);BJ.busy=0;
  const v=bjVal(BJ.p);if(v>21)return bjEnd();if(v===21)return bjStand();BJ.msg='히트? 스탠드?';bjR()}
 async function bjDbl(){if(BJ.ph!=='play'||BJ.p.length!==2||BJ.dbl)return;if(S.coin<BJ.bet)return toast('코인이 모자라요');S.coin-=BJ.bet;BJ.dbl=1;save();render();
- BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);try{SFX.play('coin')}catch(_){}bjR();await bjWait(450);BJ.busy=0;if(bjVal(BJ.p)>21)return bjEnd();return bjStand()}
-async function bjStand(quick){if(BJ.ph!=='play')return;BJ.busy=1;BJ.hole=0;BJ.msg='딜러 차례…';if(!quick)bjR();
- while(bjVal(BJ.d)<17){if(!quick){await bjWait(520)}const c=bjDraw();c.n=1;BJ.d.push(c);if(!quick){try{SFX.play('ui')}catch(_){}bjR()}}
+ BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);CARDA.play();try{SFX.play('coin')}catch(_){}bjR();await bjWait(450);BJ.busy=0;if(bjVal(BJ.p)>21)return bjEnd();return bjStand()}
+async function bjStand(quick){if(BJ.ph!=='play')return;BJ.busy=1;BJ.hole=0;BJ.msg='딜러 차례…';if(!quick){CARDA.play();bjR()}
+ while(bjVal(BJ.d)<17){if(!quick){await bjWait(520)}const c=bjDraw();c.n=1;BJ.d.push(c);if(!quick){CARDA.play();bjR()}}
  if(!quick)await bjWait(300);BJ.busy=0;bjEnd(quick)}
 function bjEnd(quick){const b=BJ.bet*(BJ.dbl?2:1),pv=bjVal(BJ.p),dv=bjVal(BJ.d),pb=bjBJ(BJ.p),db=bjBJ(BJ.d);BJ.hole=0;BJ.ph='done';
  let pay=0,t;
@@ -101,9 +103,9 @@ function hlClick(e){const t=e.target.closest('[data-hl]');if(!t||t.disabled)retu
 function hlSay(t){try{cstSay('cdr',t,2000)}catch(_){}}
 async function hlStart(){const b=HL.bet;if(S.coin<b)return toast(`코인이 모자라요 (필요 ${b}) · 카운터에서 감자를 코인으로 바꿔요`);
  S.coin-=b;save();render();HL.ph='play';HL.hist=[];HL.mul=1;HL.step=0;HL.busy=1;HL.cur=null;HL.msg='카드를 펼쳐요…';hlR();await bjWait(300);
- HL.cur=bjDraw();HL.cur.n=1;HL.busy=0;try{SFX.play('ui')}catch(_){}HL.msg='다음 카드는 높을까요, 낮을까요?';hlR()}
+ HL.cur=bjDraw();HL.cur.n=1;HL.busy=0;CARDA.play();HL.msg='다음 카드는 높을까요, 낮을까요?';hlR()}
 async function hlGuess(up){if(HL.ph!=='play'||!HL.cur)return;const m=hlOdds(HL.cur,up);if(!m)return;HL.busy=1;hlR();await bjWait(250);
- const nx=bjDraw();nx.n=1;const a=hlRk(HL.cur),b=hlRk(nx),ok=up?b>a:b<a;HL.hist.push(HL.cur);HL.cur=nx;HL.busy=0;try{SFX.play(ok?'coin':'ui')}catch(_){}
+ const nx=bjDraw();nx.n=1;const a=hlRk(HL.cur),b=hlRk(nx),ok=up?b>a:b<a;HL.hist.push(HL.cur);HL.cur=nx;HL.busy=0;CARDA.play();if(ok)setTimeout(()=>{try{SFX.play('coin')}catch(_){}},220);
  if(!ok){HL.ph='done';const c=casS();c.lost+=HL.bet;casLog(`하이로우 ${numF(HL.bet)} → 꽝 (${HL.step}번 맞힘)`);save();render();HL.msg=a===b?`같은 숫자(${nx.r})! 코인 −${numF(HL.bet)}`:`${up?'하이':'로우'}… 틀렸어요! 코인 −${numF(HL.bet)}`;hlSay(pick(['아깝다~ 한 판 더?','이번엔 제가 이겼군요.','흠, 다음엔 맞히실 거예요.']));return hlR()}
  HL.mul=Math.min(HLMAX,Math.round(HL.mul*m*100)/100);HL.step++;
  if(HL.step>=HLSTEP||HL.mul>=HLMAX)return hlCash(false,'끝까지 맞혔어요! ');
