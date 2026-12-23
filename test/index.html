@@ -11894,10 +11894,14 @@ const BD29=(t,i=0)=>({n:'대머리',f:S29A+'f'+i+'.png?v=1',t});
  EPA.b29={im:S29A+'bald.webp?v=1',cw:150,ch:200,ref:172,foot:6,runR:1,F:{idle:[0],stand:[0],left:[1],right:[2],back:[3],fw:r(4,6),bw:r(10,6),run:r(16,6),wave:[22],bow:[23],cross:[24],shock:[25],joy:[26]}};
  /* 바탕 그림 1087px 높이 기준 1:1 크기가 되도록 ref = 1087 × cs(.1) × 1.6 × 102/120 */
  EPA.clk29={im:S29A+'clerk.png?v=1',cw:100,ch:125,ref:1087*.1*1.6*102/120,foot:0,F:{idle:[0]}};}
+/* 2026-12-23 사용자: 아르바이트생이 두 명 겹쳐 보임 → 장면 중에는 바탕에 그려진 아르바이트생을 지운 조각(clerk_bg.png, tools/sq29clean.py)을 덮고,
+   흔들리는 배우는 바탕 그림과 같은 1:1 크기로(편의점 cs 가 화면마다 다시 계산돼서 ref 를 고정값으로 두면 크기가 어긋났음) */
+Object.defineProperty(EPA.clk29,'ref',{get(){return 1087*((T2P.cvs&&T2P.cvs.cs)||.1)*1.6*102/120},configurable:true});
+{const _x=t2DrawEx;t2DrawEx=(x,r,t,P)=>{_x(x,r,t,P);if(T2.pan!=='cvs'||!CUT.acts||!CUT.acts.clk29)return;const im=GIMG(S29A+'clerk_bg.png?v=1');if(im.complete&&im.naturalWidth)x.drawImage(im,r.ox+300/1447*r.w,r.oy+690/1087*r.h,100/1447*r.w,125/1087*r.h)}}
 const SQ29CK=[(300+50)/1447,(690+125)/1087],SQ29ME=[.41,.68],SQ29IN=[.52,.95],SQ29B=[.56,.665];
 
 function sq29Clerk(sh){const a=CUT.acts.clk29||cutAct('clk29','clk29',SQ29CK[0],SQ29CK[1],'idle',{free:1,noShadow:1});a.shake=sh;return a}
-async function sq29Set(){e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',SQ29IN[0],SQ29IN[1]-.04,0);await imgReady(EPA.clk29.im,3000);await imgReady(EPA.b29.im,3000);sq29Clerk(1)}
+async function sq29Set(){e4Cut();T2.goal=null;if(T2.pan!=='cvs')await cutGo('cvs',SQ29IN[0],SQ29IN[1]-.04,0);await imgReady(EPA.clk29.im,3000);await imgReady(S29A+'clerk_bg.png?v=1',3000);await imgReady(EPA.b29.im,3000);sq29Clerk(1)}
 
 /* ---------- SCENE 01 : 수상한 단골손님 ---------- */
 async function sq29a(){sqSet('SQ_029',{st:'STARTED'});await sq29Set();sqBgm('ep0silly');
