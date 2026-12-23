@@ -1,0 +1,54 @@
+/* 시설 강화 창 (26x-facui.js) — 크기는 그림 너비 기준 cqw */
+#fuov .uist>*{position:absolute;box-sizing:border-box}
+#fuov .uist{animation:sqPop .35s cubic-bezier(.2,1.4,.4,1)}
+.futt{display:flex;align-items:center;justify-content:center;font-size:1.9cqw;font-weight:900;color:#ffe7a8;text-shadow:0 .15cqw 0 #4a0f3a,0 0 .6cqw #ff7ad966;letter-spacing:.1cqw;white-space:nowrap}
+.futt.r{font-size:1.25cqw;color:#ffd0f0}
+.fux{background:transparent;border:0;border-radius:50%;cursor:pointer}
+.fux:hover{background:#ffffff1a}
+.fulist{overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#e8b65a #2a0b28;display:flex;flex-direction:column;gap:.36cqw;padding-right:.2cqw}
+.fulist::-webkit-scrollbar{width:.5cqw}.fulist::-webkit-scrollbar-thumb{background:#e8b65a;border-radius:1cqw}
+.furow{position:relative;flex:none;height:6.94cqw;width:100%;scroll-snap-align:start;background:url(assets/ui/fac/slot.webp?v=1) 0 0/100% 100% no-repeat;border:0;padding:0;cursor:pointer;color:#fff3e6;text-align:left;font:inherit}
+.furow:hover{filter:brightness(1.12)}
+.furow.on::after{content:'';position:absolute;inset:.15cqw;border-radius:.7cqw;box-shadow:0 0 0 .2cqw #ffe07a,0 0 1.2cqw #ffd04a99,inset 0 0 1.2cqw #ffd04a55;pointer-events:none}
+.fuic{position:absolute;left:3.6%;top:14.5%;width:14.3%;height:72%;object-fit:contain;padding:.25cqw;box-sizing:border-box}
+.fun{position:absolute;left:21%;right:18%;top:10%;bottom:10%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:.5cqw;row-gap:.15cqw;overflow:hidden}
+.fun b{font-size:1.35cqw;color:#ffe7a8;white-space:nowrap}
+.fulv{font-size:1.05cqw;font-weight:800;color:#ffd0f0}
+.fun small{flex-basis:100%;font-size:.95cqw;color:#e8cfe8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fustars{display:inline-flex;gap:.1cqw;vertical-align:middle}
+.fustars img{width:1.05cqw;height:1.05cqw;object-fit:contain}
+.fustars.big img{width:2.1cqw;height:2.1cqw}
+.fut{position:absolute;right:3%;top:50%;transform:translateY(-50%);font-style:normal;font-size:.9cqw;font-weight:900;padding:.25cqw .6cqw;border-radius:1cqw;white-space:nowrap;display:flex;align-items:center;gap:.25cqw}
+.fut img{width:1.1cqw;height:1.1cqw;object-fit:contain}
+.fut.up{background:#3a1a10;color:#ffe07a;box-shadow:0 0 0 .12cqw #e8b65a}
+.fut.no{background:#2a2030;color:#cbb6e6;box-shadow:0 0 0 .12cqw #8a7aa0}
+.fut.mx{background:#4a2a0a;color:#ffd04a;box-shadow:0 0 0 .12cqw #ffd04a}
+.fubig{display:flex;align-items:center;justify-content:center;padding:1cqw}
+.fubig img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 .3cqw .4cqw #0008)}
+.fubig.pop img{animation:fuPop .6s ease-out}
+@keyframes fuPop{0%{transform:scale(1)}35%{transform:scale(1.18);filter:drop-shadow(0 0 1.4cqw #ffe07a) brightness(1.3)}100%{transform:scale(1)}}
+.funame{display:flex;align-items:center;justify-content:center;font-size:2cqw;font-weight:900;color:#ffe7a8;text-shadow:0 .15cqw 0 #4a0f3a;white-space:nowrap;overflow:hidden}
+.fulvl{display:flex;align-items:center;justify-content:center;font-size:1.35cqw;font-weight:800;color:#ffd0f0}
+.fulvl i{font-style:normal;color:#ffe07a;margin:0 .5cqw}
+.uist>div:has(>.fustars.big){display:flex;align-items:center;justify-content:center}
+.fudesc{display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05cqw;color:#e8cfe8;line-height:1.35;overflow:hidden}
+.fuside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw}
+.fugold{font-size:1.05cqw;color:#e8cfe8}.fugold b{color:#ffe07a;font-size:1.3cqw}.fugold b.bad{color:#ff8a8a}
+#fuov .fus{font:inherit;font-size:1cqw;font-weight:800;color:#ffe7a8;background:#3a1438;border:.15cqw solid #e8b65a;border-radius:.8cqw;padding:.45cqw 1.2cqw;cursor:pointer;min-width:9cqw}
+#fuov .fus:hover{background:#4e1c4a}
+.furl{display:flex;align-items:center;gap:1cqw;padding:0 1.2cqw;overflow:hidden}
+.furl em{flex:none;font-style:normal;font-size:1cqw;font-weight:900;color:#2a0b28;background:#e8b65a;border-radius:.6cqw;padding:.15cqw .6cqw;min-width:4.4cqw;text-align:center}
+.furl span{flex:1;min-width:0;font-size:1.15cqw;color:#fff3e6;white-space:nowrap;overflow:hidden}
+.furl.bad span{color:#ff9a9a}.furl.ok span{color:#a8f0a0}
+.fubox{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:.45cqw .2cqw .3cqw;text-align:center}
+.fubox img{width:3cqw;height:3cqw;object-fit:contain;image-rendering:pixelated}
+.fubox b{font-size:1.15cqw;color:#ffe7a8;line-height:1.1}
+.fubox small{width:100%;font-size:.78cqw;color:#e8cfe8;white-space:nowrap;overflow:hidden;line-height:1.3}
+.fubox.lack b,.fubox.lack small{color:#ff9a9a}
+.fubox.off{opacity:.35}
+.fuoff{pointer-events:none}
+.fugo{display:flex;flex-direction:column;align-items:center;justify-content:center;background:transparent;border:0;border-radius:1.4cqw;cursor:pointer;color:#fff3e6;font:inherit}
+.fugo b{font-size:1.6cqw;font-weight:900;text-shadow:0 .15cqw 0 #4a0f3a;white-space:nowrap}
+.fugo small{font-size:1cqw;color:#ffd0d0;font-weight:800}
+.fugo:hover:not(.off){filter:brightness(1.15);background:#ffffff14}
+.fugo.off{cursor:not-allowed}.fugo.off b{color:#e0e0e0;text-shadow:0 .15cqw 0 #222}
