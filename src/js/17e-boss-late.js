@@ -118,7 +118,7 @@ Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'�
 {const _w=bossWin;bossWin=function(u){try{if(LMAIN[u.type]){lRestoreG();D.visOv=0;if(D.lb)D.lb.over=1;for(const z of D.units)if(z.bobj&&z.on){z.on=false;z.hp=0}}}catch(e){console.error(e)}return _w.apply(this,arguments)}}
 {const _g=genFloor;genFloor=function(){if(D){D.bmap=null;D.lb=null}const r=_g.apply(this,arguments);try{const th=DT();if(th&&D.floor===th.F&&BTANK[th.boss]&&!partyM().some(m=>m.hp>0&&isTank(m)))dlog(BTANK[th.boss]==='soft'?'이 층의 보스는 탱커가 있으면 편해요.':'이 층 보스의 강한 공격은 탱커가 도발로 받아야 해요. 지금 파티엔 탱커가 없어요.','bad')}catch(e){}return r}}
 // 던전 선택: 탱커 없는 파티 경고 (막지는 않음)
-{const _l=dselList;dselList=function(){const L=_l.apply(this,arguments);try{const has=partyM().some(m=>isTank(m)),TH={book:'bboss',castle:'pboss',ice:'iboss',fox:'kboss'};for(const o of L){const k=TH[o.a];if(!k||has)continue;o.d+=BTANK[k]==='soft'?'<em class="dswarn soft">탱커가 있으면 편해요</em>':'<em class="dswarn">보스의 강한 공격은 탱커가 도발로 받아야 해요. 지금 파티엔 탱커가 없어요.</em>'}}catch(e){}return L}}
+/* 던전 선택 카드의 노란 탱커 경고는 뺌 (2026-12-23 사용자: 칸을 넘쳐서 전부 안 나오게) — 층 입장 로그·보스 패턴 안내는 그대로 */
 // 쓰러짐: 얼음 결정 → 모닥불, 거울·꼬리 부서짐, 듀오 한 명 → 커튼콜
 {const _r=reap;reap=function(){try{if(D&&D.units&&D.lb&&!D.lb.over){for(const u of D.units){if(!u.on||u.hp>0)continue;
  if(u.type==='icrys'&&D.lb.cold){(D.lb.fires=D.lb.fires||[]).push({x:u.x,y:u.y,t:3});dlog('얼음 결정이 깨진 자리에 모닥불이 피어났어요! 불가에서 턴을 마치면 냉기가 풀려요','ok')}

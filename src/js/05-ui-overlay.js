@@ -321,11 +321,13 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
   h+=`<div class="dsd" style="${X(x+10,532,240,108)}">${o.d}</div>`;
   h+=`<button class="dsbtn" style="${X(x+16,666,228,62)}" data-ds="go" data-a="${o.a}">${o.b}</button>`});
  for(let i=L.length-DS.pg*4;i<4;i++){if(i<0)continue;const x=CX[i];h+=`<div class="dsd" style="${X(x+10,532,240,108)};opacity:.5">새 던전 준비 중</div>`}
- st.innerHTML=h;
+ st.innerHTML=h;dsFitAll(st);
  st.onclick=e=>{const t=e.target.closest('[data-ds]');if(!t)return;const a=t.dataset.ds;
   if(a==='close')return $('#dsov').remove();
   if(a==='pg'){if(t.classList.contains('off'))return;DS.pg+=+t.dataset.v;return openDsel()}
   if(a==='go'){const k=t.dataset.a;$('#dsov').remove();if(k==='cave')return caveModalOld();ACT[k]&&ACT[k]()}}}
+/* 던전 카드 설명이 칸을 넘치면 글자를 줄여 칸 안에 맞춤 (설명 + 탱커 경고가 같이 들어가는 카드) */
+function dsFitAll(st){const go=()=>st.querySelectorAll('.dsd').forEach(el=>{if(!el.clientHeight)return;let f=1.05;el.style.fontSize='';el.style.lineHeight='';while((el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)&&f>.62){f-=.04;el.style.fontSize=f.toFixed(2)+'cqw';if(f<.9)el.style.lineHeight='1.3'}});go();requestAnimationFrame(go)}
 /* ===== 하루 마치기 UI (assets/ui/sleep.jpg 1670x941) ===== */
 function openSleep(){closeModal();const W=1670,H=941,st=uiOv('slpov','assets/ui/sleep.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),ok=S.gold>=snackCost(),down=S.roster.filter(m=>m.hp<=0).length;
  st.innerHTML=`<button class="uix slx" style="${X(1536,40,74,70)}" data-sl="close">✕</button>
