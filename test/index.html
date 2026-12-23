@@ -11300,6 +11300,65 @@ function fuClick(e){const b=e.target.closest('[data-fu]');if(!b)return;const a=b
 {const old=P.build;P.build=function(){if(fuPortrait()||!S)return old.apply(this,arguments);try{closeModal()}catch(e){}fuOpen()};P.build0=old}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fuov')){e.stopPropagation();fuClose()}},true);
 addEventListener('resize',()=>{if($('#fuov')&&fuPortrait()){fuClose();P.build0()}});
+/* ===================== SUB QUEST #28 「감자 좀 주셈」(가제) (서울 감자농장) =====================
+   - 개방: 감자 누적 수확 100개(S.rec.potH). 구매·보상·던전 드랍은 세지 않고 농장 수확만 센다.
+     예전 세이브는 감자만 따로 센 기록이 없어서, 처음 한 번 전체 작물 수확 기록(S.rec.harvest)으로 채운다.
+   - 시작: 개방된 뒤 농장(pfarm)에 새로 들어오면 자동 시작. 농장 안에서 100개를 넘기면 한 번 나갔다 들어와야 함. 최초 1회.
+   - S.sq.SQ_028 = {st, pick, taken, gold, done}. 고를 때는 감자를 빼지 않고, 「맞음.」 뒤에 보유 감자(S.food.p)만 전부 뺀다(taken 기록 → 한 번만).
+     위로금 1,000골드도 gold 기록으로 한 번만. 도중에 꺼지면 남은 장면부터 이어서(중복 차감·중복 지급 없음). */
+const sq28=()=>sqQ('SQ_028'),SQ28GOLD=1000,SQ28NEED=100,SQ28T='감자 좀 주셈';SQIDS.push('SQ_028');
+const sq28St=st=>sqSet('SQ_028',{st});
+/* ---- 감자 누적 수확 세기 ---- */
+function potH(){S.rec=S.rec||{};if(S.rec.potH==null)S.rec.potH=S.rec.harvest||0;return S.rec.potH}
+{const _a=frAdd;frAdd=function(k,n){const r=_a.apply(this,arguments);try{if(k==='p'&&n>0){potH();S.rec.potH+=n}}catch(e){}return r}}
+{const _e=fmEnd;fmEnd=function(){let p0=0;try{p0=S.food.p|0}catch(e){}const r=_e.apply(this,arguments);try{const d=(S.food.p|0)-p0;if(d>0){potH();S.rec.potH+=d}}catch(e){}return r}}
+
+const SQ28ME=[.44,.74],SQ28DO=[.52,.735];
+async function sq28Set(){e4Cut();T2.goal=null;if(T2.pan!=='pfarm')await cutGo('pfarm',SQ28ME[0],SQ28ME[1],3);T2.x=SQ28ME[0];T2.y=SQ28ME[1];cutFace('me',3);cutAct('do28','doc',SQ28DO[0],SQ28DO[1],'idle',{flip:1,free:1})}
+
+/* ---------- SCENE 01 : 감자 좀 주셈 ---------- */
+async function sq28a(){sq28St('STARTED');e4Cut();T2.goal=null;await cutWalk('me',SQ28ME[0],SQ28ME[1],{spd:.16});cutFace('me',3);
+ sq28St('DOCTOR_RUNNING');cutAct('do28','doc',.9,.7,'run',{flip:1,free:1});cutEmo('me','ex',1100);try{SFX.play('step')}catch(e){}
+ const st=setInterval(()=>{try{SFX.play('step')}catch(e){}},260);await cutWalk('do28',SQ28DO[0],SQ28DO[1],{spd:.24,direct:true});clearInterval(st);cutAnim('do28','idle',{flip:1});
+ await epSay(DO('반갑대머리!!!!!!'),DO('님아 저 감자 좀 주셈.'));await sqCard('SUB QUEST #28',SQ28T,'서브퀘스트 발생!');
+ await epSay(ME('몇 개 필요한데요?'));await sq28c()}
+/* 선택: 1·3·5개. 무엇을 골라도 결말은 같고, 고를 때는 감자를 빼지 않는다 */
+function sq28Ask(){return new Promise(res=>{const d=cutOv('sq11c'),t0=performance.now();try{SFX.play('open')}catch(e){}
+ d.innerHTML=`<div class="bx" role="dialog" aria-label="감자 주기"><p>의사맨에게 감자를 몇 개 줄까요?</p>${[1,3,5].map((n,i)=>`<button data-c="${n}"><b>${i+1}</b><span>감자 ${n}개 주기</span></button>`).join('')}<small style="display:block;margin-top:6px;color:#e8d6ff">보유 감자 ${numF(S.food.p|0)}개</small></div>`;
+ const go=v=>{if(d._gone||performance.now()-t0<350)return;d._gone=1;removeEventListener('keydown',kd,true);try{SFX.play('event')}catch(e){}const Q=sq28();if(Q&&!Q.pick){Q.pick=+v;Q.st='CHOICE_DONE';save()}d.classList.add('out');setTimeout(()=>{d.remove();res(+v)},220)};
+ const kd=e=>{if(['1','2','3'].includes(e.key))go([1,3,5][+e.key-1]);if(!['Tab','Enter',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',kd,true);
+ d.onclick=e=>{const b=e.target.closest('[data-c]');if(b)go(b.dataset.c)};if(window.SQ11AUTO)setTimeout(()=>go(3),700)})}
+async function sq28c(){sq28St('CHOICE_PENDING');await sq28Ask();await sq28b()}
+/* ---------- SCENE 02 : 마스터의 지시 ---------- */
+async function sq28b(){const Q=sq28();if(Q.taken==null){cutEmo('do28','e:angry',1500);await epSay(DO('님아.. 너무 적음..'),ME('그럼 처음부터 몇 개 달라고 하든가요.'),DO('더 주셈.'),ME('싫어요. 저도 써야 돼요.'),DO('마스터가 가져오랬음.'));
+  cutEmo('me','dots',1200);await epSay(ME('…전부요?'),DO('맞음.'));
+  sq28Take();await sqCommit(sv=>sv.sq&&sv.sq.SQ_028&&sv.sq.SQ_028.taken!=null);try{render()}catch(e){}
+  {const a=CUT.acts.do28;if(a){const x0=a.x;await cutTween(260,e=>{a.x=x0-.02*e});try{SFX.play('pop')}catch(e){}await cutTween(260,e=>{a.x=x0-.02+.02*e})}}
+  await sqPop('감자를 전부 빼앗겼다!',Q.taken?`감자 -${numF(Q.taken)}개`:'가진 감자가 없었다…','#ff9a5a');cutEmo('me','gloom',1800);await wait(1200)}
+ await sq28d()}
+/* 보유 감자만 전부 차감 (밭에 심은 감자·씨앗·다른 작물·음식은 그대로). 한 번만 */
+function sq28Take(){const Q=sq28();if(!Q||Q.taken!=null)return;const n=Math.max(0,S.food.p|0);S.food.p=0;Object.assign(Q,{taken:n,st:'POTATO_TAKEN'});save()}
+/* ---------- SCENE 03 : 위로금 ---------- */
+async function sq28d(){const Q=sq28();if(!Q.gold){cutEmo('do28','e:q',1200);await epSay(DO('님 너무 슬퍼보임..'),DO('위로금임.'));
+  sq28Pay();await sqCommit(sv=>sv.sq&&sv.sq.SQ_028&&sv.sq.SQ_028.gold);try{SFX.play('coin')}catch(e){}try{render()}catch(e){}await sqPop('+1,000 G','위로금 1,000골드를 획득했다!','#ffd84a')}
+ sq28St('DOCTOR_LEAVING');const a=CUT.acts.do28;if(a){cutAnim('do28','idle',{flip:0});const ex=T2P.pfarm.exit;await cutWalk('do28',ex[0],ex[1]+.04,{spd:.2,direct:true});delete CUT.acts.do28}
+ cutFace('me',0);await epSay(IN('그냥 처음부터 세금이라고 하지 그랬냐….'));await sq28Fin()}
+function sq28Pay(){const Q=sq28();if(!Q||Q.gold)return;S.gold=(S.gold|0)+SQ28GOLD;Object.assign(Q,{gold:SQ28GOLD,st:'CONSOLATION_PAID'});save()}
+async function sq28Fin(){await cutFade(1,800);const Q=sq28();Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});await sqCommit(sv=>sv.sq&&sv.sq.SQ_028&&sv.sq.SQ_028.done);epClear();CUT.mfx=[];T2.camX=T2.camY=null;cutEnd();try{render()}catch(e){}
+ await sqDone('28',SQ28T,`<span>획득 보상</span><p>💰 위로금 ${numF(SQ28GOLD)}골드</p><p>🥔 감자 ${numF(Q.taken||0)}개를 빼앗김</p>`);toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,600)}
+
+/* ---------- 개방 · 발동 · 이어하기 ---------- */
+let SQ28PAN=null,SQ28IN=0;
+function sq28Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const pan=SCREEN==='village'?T2.pan:null;if(pan!==SQ28PAN){SQ28IN=pan==='pfarm'&&SQ28PAN!=='pfarm'?1:0}SQ28PAN=pan;
+ S.sq=S.sq||{};let Q=S.sq.SQ_028;if(!Q){if(potH()<SQ28NEED)return;Q=S.sq.SQ_028={st:'AVAILABLE',openDay:S.day};save();SQ28IN=0}
+ if(Q.st==='COMPLETED'||pan!=='pfarm'||!sqFree()||!sqVil())return;
+ if(Q.taken!=null||Q.gold)return sqRun(async()=>{await sq28Set();await sq28d()});
+ if(Q.pick)return sqRun(async()=>{await sq28Set();await sq28b()});
+ if(SQ28IN)return sqRun(async()=>{if(Q.st==='CHOICE_PENDING'){await sq28Set();await sq28c()}else await sq28a()})
+ }catch(e){console.error('sq28Poll',e)}}
+setInterval(sq28Poll,300);
+QLOG.push({id:'SQ_028',no:'28',t:SQ28T,ic:'assets/u/doctor_face.png?v=1',im:'assets/i/potato.png?v=1',fit:1,d:'농장에 들어서자 의사맨이 허겁지겁 달려와 감자를 달라고 했다. 몇 개를 주겠다고 해도 너무 적다더니, 마스터의 지시라며 가진 감자를 전부 가져갔다. 대신 위로금이라며 골드를 건네고 떠났다.',r:()=>['위로금 1,000 골드']});
+Object.assign(QLH,{SQ_028:[['ep1'],'농장에서 감자를 많이 거둔 뒤 농장에 들러 보세요']});
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
@@ -11643,7 +11702,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
+<button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
 <button data-t="ep6pre">EP.06 조건 맞추기 (EP.05 완료 3일 뒤 · 파티장 LV.50)</button>
 <button data-t="ep6wait">EP.06 EP.05 막 끝난 상태로 (수색 중 대사)</button>
 <button data-t="ep6weak">EP.06 3일 지남 · 파티장 LV.49 (강해지고 와 대사)</button>
@@ -11709,6 +11768,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='gomaster'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D||CUT.on)toast('마을에서 눌러 주세요');else{closeModal();T2.pan='ghq3';T2.x=.5;T2.y=.52;T2.goal=null;render();toast('마스터실이에요. 도야에게 말을 걸어 보세요')}")}catch(e){alert(e)}}
  else if(t==='gorest'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D||CUT.on)toast('마을에서 눌러 주세요');else{closeModal();const d=t3Door('kitchen');T2.pan='plaza';T2.x=d[0];T2.y=d[1]+.03;T2.goal=null;render();toast('식당 문 앞이에요')}")}catch(e){alert(e)}}
  else if(t==='cookdone'){try{M.hidden=true;__ev("const c=S.cook;if(c&&c.q)c.q.forEach(q=>{if(q)q.dur=Math.max(0,Date.now()-q.t0)});ckTick();save();toast('조리 중인 요리를 완성했어요')")}catch(e){alert(e)}}
+ else if(t==='sq28'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.potH=Math.max(potH(),SQ28NEED);S.sq=S.sq||{};delete S.sq.SQ_028;S.food.p=Math.max(S.food.p|0,37);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='doya'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else if(S.roster.some(m=>m.uq==='doya'))toast('도야가 이미 있어요');else if(S.roster.length>=capOf())toast('용병 자리가 가득 찼어요');else{closeModal();const u=UNIQ.doya,m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:'doya',qk:(UQQK.doya||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();showAcquire(m)}")}catch(e){alert(e)}}
  else if(t==='dgo'){try{M.hidden=true;const th=(prompt('던전: castle(궁성) cafe(카페) ice(얼음) fox(여우) book(책) clinic(의원) mart(마트) mir(미르스타디움) school(건대부고) mushw(머쉬 던전·작업 중: 1=마을, 2~15=1~14층, 16=방)','castle')||'').trim();if(!th)return;const fl=parseInt(prompt('층 번호 (보스층: castle 3·6, cafe 6, ice 6, fox 5·9, book 6, clinic 5, mart 3, mir 6, school 8)','1'),10)||1;__ev("(function(th,fl){if(D){D=null}closeModal();partyM().forEach(m=>{m.hp=stats(m).hp});S.phase='afternoon';D={floor:fl,mart:true,runGold:0,runOre:0,runMark:0,runMats:{}};if(th!=='mart')D.th=th;if(th==='cafe')D.cafe=true;genFloor();SCREEN='dungeon';render();toast('TEST: '+th+' '+fl+'층')})("+JSON.stringify(th)+","+fl+")")}catch(e){alert(e)}}
