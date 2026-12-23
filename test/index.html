@@ -11434,7 +11434,7 @@ function fuR(){if(!S)return;const W=1672,H=941,X=(x,y,w,h)=>PX(x,y,w,h,W,H),st=s
  const have=k=>haveRes(k),cell=(i)=>{const m=mats[i];if(!m)return`<div class="fubox off" style="${X(808+198*i,652,124,122)}"></div>`;const [k,v]=m,h=have(k);
   return`<div class="fubox ${h<v?'lack':''}" style="${X(808+198*i,652,124,122)}" title="${esc(RES[k]||k)}"><img src="assets/i/${k}.png" alt=""><b>${numF(v)}</b><small>${esc(RES[k]||k)} · 보유 ${numF(h)}</small></div>`};
  const lbl=o.max?'최고 레벨이에요':`Lv.${o.t}로 강화${gold?` · ${numF(gold)}골드`:''}`;
- d.innerHTML=`<div class="futt" style="${X(420,62,360,72)}">길드 시설 강화</div><div class="futt r" style="${X(900,62,350,72)}">본거지 ${st}단계 · ${esc(STAGE[st]||'')}</div>
+ d.innerHTML=`<div class="futt" style="${X(420,62,360,72)}">길드 시설 강화</div><div class="futt r" style="${X(900,62,350,72)}">길드 본부 Lv.${st}</div>
   <button class="fux" data-fu="close" style="${X(1491,58,80,80)}" aria-label="닫기"></button>
   <div class="fulist" style="${X(56,180,616,716)}">${FUL.map(fuRow).join('')}</div>
   <div class="fubig" style="${X(1048,190,236,218)}"><img src="${FUA(o.id)}" alt=""></div>
