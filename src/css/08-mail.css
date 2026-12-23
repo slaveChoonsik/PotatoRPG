@@ -88,3 +88,9 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 @keyframes s10gU{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-120%)}}
 .s10card.g5 .s10g::before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c1) 55%,transparent) 0 8deg,transparent 8deg 30deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 75%);mask:radial-gradient(closest-side,#000 30%,transparent 75%);animation:sumRot 3s linear infinite}
 .s10card.g5 .s10g b{animation-duration:.6s}
+/* 우편 「모두에게」 */
+.mlform label.mlchk{flex-direction:row;align-items:center;gap:8px;cursor:pointer}
+.mlform label.mlchk input{width:20px;height:20px;padding:0;accent-color:#e8b65a;flex:none}
+.mlform label.mlchk small{color:#cbb6e6;font-weight:400}
+.mlform input:disabled{opacity:.45}
+.mlall{font-style:normal;color:#1a0b2c;background:#ffd98a;border-radius:5px;padding:0 5px;font-weight:800}
