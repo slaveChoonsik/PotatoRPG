@@ -1024,6 +1024,33 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 .mlform input:disabled{opacity:.45}
 .mlall{font-style:normal;color:#1a0b2c;background:#ffd98a;border-radius:5px;padding:0 5px;font-weight:800}
 
+
+/* 10연속·1회 소환 카드 진짜 뒤집기 (2026-12-24 사용자: 뒤집힐 때 어색) — #s10ov.own: 그림 속 카드 대신 뒷면 .s10b 를 올리고 .s10in 째로 돌림 */
+.s10in{position:absolute;inset:0;transform-style:preserve-3d}
+.s10b{display:none;position:absolute;inset:0;background:center/100% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#s10ov.own .s10card{perspective:900px}
+#s10ov.own .s10b{display:block}
+#s10ov.own .s10f,#s10ov.own .s10card.on .s10f{transform:rotateY(180deg);opacity:1;animation:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#s10ov.own .s10card.on .s10in{animation:s10turn .9s cubic-bezier(.45,0,.3,1) forwards}
+#s10ov.own .s10card.g4.on .s10in,#s10ov.own .s10card.g5.on .s10in{animation-duration:1.3s}
+@keyframes s10turn{0%{transform:translateY(0) rotateY(0) scale(1)}45%{transform:translateY(-6%) rotateY(90deg) scale(1.12)}100%{transform:translateY(0) rotateY(180deg) scale(1)}}
+#s10ov.own .s10card.on::after{animation-name:s10lt2}
+#s10ov.own .s10card.on::before{animation-name:s10ring2}
+@keyframes s10lt2{0%,25%{opacity:0;transform:scale(.9)}45%{opacity:.75;transform:scale(1.08)}60%{opacity:.2;transform:scale(1.15)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes s10ring2{0%,38%{opacity:0;transform:scale(.3)}50%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+#s10ov.own .s10card.g4.on::after,#s10ov.own .s10card.g5.on::after,#s10ov.own .s10card.g4.on::before,#s10ov.own .s10card.g5.on::before{animation-duration:1.3s}
+/* 1회 소환: 마법진(프레임 1~12) → 카드 한 장이 내려와 뒤집힘 → 이름·별·NEW/초월석 (2026-12-24 사용자) */
+#s10ov.one .s10fx{transition:opacity .5s}
+#s10ov.one.cardin .s10fx{opacity:.35}
+#s10ov.one .s10card{opacity:0}
+#s10ov.one.cardin .s10card{animation:s1drop .55s cubic-bezier(.2,1.3,.5,1) forwards}
+@keyframes s1drop{0%{opacity:0;transform:translate(-50%,-90%) scale(.6)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#s10ov.one .s10f i{font-size:min(3.4vmin,26px)}
+.s1name{position:relative;z-index:1;min-height:56px;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.s1name.on{opacity:1;transform:none}
+.s1name b{display:block;font-size:min(5vmin,30px);color:#fff;text-shadow:0 0 10px var(--c1),0 2px 0 #000}
+.s1name span{display:inline-block;margin-top:4px;font-size:min(3.2vmin,17px);color:var(--c2);font-weight:800;text-shadow:0 0 6px var(--c1)}
+.s1name em{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:6px;background:#ffd98a;color:#2a1444;font-size:.9em}
 /* 서브퀘 #11 롤렉스 확대 · 후원 선택창 */
 #sqzoom.rolex .bg{background:radial-gradient(circle,#fff3c0 0,#c98a1c 42%,#241004 100%)}#sqzoom.rolex img{width:min(52vh,58vw);height:min(60vh,66vw);object-fit:contain}
 #sqzoom.rolexb .bg{background:radial-gradient(circle,#ffe9b0 0,#8a5a2a 45%,#1c0c08 100%)}#sqzoom.rolexb img{width:auto;height:150vh;top:88%;left:42%;image-rendering:auto}
@@ -11077,7 +11104,8 @@ const SUMC={R:['#6ab8ff','#d8f0ff'],E:['#b67cff','#f0dcff'],L:['#ffc23a','#fff4c
 function tixUse(){if(SUM.on)return;if(!(S.tix>0))return toast('노예소환권이 없어요');if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
  const k=sumRoll(),q=UNIQ[k];S.tix--;const m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
  (S.tixLog=S.tixLog||[]).push([S.day||0,k]);if(S.tixLog.length>50)S.tixLog.shift();save();
- const bg=$('#bgov');if(bg)bg.remove();sumFx(q.gr||'L',{id:m.id,uq:k})}
+ const had=S.roster.some(x=>x!==m&&x.uq===k);try{dupFold();save()}catch(e){}
+ const bg=$('#bgov');if(bg)bg.remove();if(typeof sum1Fx==='function')sum1Fx({k,g:q.gr||'L',m,nw:!had});else sumFx(q.gr||'L',{id:m.id,uq:k})}
 /* 소환 연출 1.8초: 어두운 화면 → 소환권이 떠올라 빛남 → 등급 색 폭발 → 별 개수. 누르거나 Z로 건너뛰기. 끝나면 획득 연출(acqPoll). */
 const SUM={on:false};
 function sumFx(g,acq){SUM.on=true;const st=GSTAR[g]||3,[c1,c2]=SUMC[g]||SUMC.R,o=document.createElement('div');o.id='sumov';o.style.setProperty('--c1',c1);o.style.setProperty('--c2',c2);
@@ -11108,12 +11136,14 @@ function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소�
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.tixLog=S.tixLog||[]).push([S.day||0,k])}
  if(S.tixLog.length>50)S.tixLog.splice(0,S.tixLog.length-50);dupFold();save();const bg=$('#bgov');if(bg)bg.remove();sum10Fx(res)}
 function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;width:${opt.cw}%;height:${opt.ch}%`:'';const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
- o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${P10[i][0]/2.56}%;top:${P10[i][1]/2.56}%;--c1:${c1};--c2:${c2}${CSZ}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${P10[i][0]/2.56}%;top:${P10[i][1]/2.56}%;--c1:${c1};--c2:${c2}${CSZ}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10in">${opt.back?`<div class="s10b" style="background-image:url(${opt.back})"></div>`:''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div></div>`}).join('')}</div>
   <div class="s10res"></div><div class="s10btns"><button class="mlbtn sub" data-s10="skip">모두 뒤집기</button><button class="mlbtn" data-s10="ok" hidden>확인</button></div>`;
  document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
  const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];if(opt.sheet)fx.style.backgroundImage=`url(${opt.sheet})`;let f=0,flipT=[],done=false;
  const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
- const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/(opt.fps||12));
+ /* 진짜 뒤집기(2026-12-24 사용자: 뒤집힐 때 어색): 마지막 프레임에서 그림 속 카드를 지운 그림(opt.end)으로 바꾸고, 같은 자리에 카드 뒷면(opt.back)을 올려 앞뒤로 돌림 */
+ const endF=()=>{setF(23);if(opt.end&&opt.back){fx.style.backgroundImage=`url(${opt.end})`;fx.style.backgroundSize='100% 100%';fx.style.backgroundPosition='0 0';o.classList.add('own')}};
+ const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);endF();startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/(opt.fps||12));
  const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;
   setTimeout(()=>{try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)},st>=4?520:380)};
  const finish=()=>{if(done)return;done=true;flipT.forEach(clearTimeout);cards.forEach((c,i)=>flip(i));
@@ -11123,11 +11153,30 @@ function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;
  let t=900;cards.forEach((c,i)=>{const hi=(GSTAR[res[i].g]||3)>=4;t+=hi?500:0;flipT.push(setTimeout(()=>flip(i),t));t+=hi?1100:560});flipT.push(setTimeout(finish,t+700))}
  const close=()=>{clearInterval(anim);flipT.forEach(clearTimeout);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);
   for(const r of res)if(r.nw&&(GSTAR[r.g]||3)>=4&&S.roster.includes(r.m))(S.acqQ=S.acqQ||[]).push({id:r.m.id,uq:r.k});save();try{render()}catch(e){}};
- const skip=()=>{if(f<24){clearInterval(anim);f=24;setF(23);}finish()};
+ const skip=()=>{if(f<24){clearInterval(anim);f=24;endF();}finish()};
  const kd=e=>{if(['z','Z','ㅋ','Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();done?close():skip()}};
  o.addEventListener('click',e=>{const b=e.target.closest('[data-s10]');if(b)return b.dataset.s10==='ok'?close():skip();const c=e.target.closest('.s10card');if(c&&f>=24){flip(cards.indexOf(c));if(cards.every(x=>x.classList.contains('on')))finish()}});
  document.addEventListener('keydown',kd,true)}
 ACT.tix10=()=>tix10();
+/* 1회 소환 연출(2026-12-24 사용자 「1회차도 카드 한 장 나오고 누가 나왔는지 보여줘」): 10연속 시트의 마법진 프레임(1~12) → 가운데 카드 한 장 → 뒤집기(10연속과 같은 빛·회전) → 이름·별·NEW/초월석 → 확인.
+   새로 얻은 ★4·★5만 끝나고 획득 연출(10연속과 같은 규칙). 중복은 dupFold()로 초월석. */
+function sum1Fx(r){const O=typeof AL10O!=='undefined'?AL10O:{};SUM.on=true;const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R,o=document.createElement('div');o.id='s10ov';o.className='one'+(O.back?' own':'');
+ o.style.setProperty('--c1',c1);o.style.setProperty('--c2',c2);
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div><div class="s10card g${st}" style="left:50%;top:47%;width:27%;height:40.5%;--c1:${c1};--c2:${c2}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10in">${O.back?`<div class="s10b" style="background-image:url(${O.back})"></div>`:''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div></div></div>
+  <div class="s1name"><b>${esc(u.name)}</b><span>${'★'.repeat(st)}<em>${r.nw?'NEW':'초월석 +1'}</em></span></div><div class="s10btns"><button class="mlbtn sub" data-s1="skip">넘기기</button><button class="mlbtn" data-s1="ok" hidden>확인</button></div>`;
+ document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
+ const fx=o.querySelector('.s10fx'),card=o.querySelector('.s10card'),nm=o.querySelector('.s1name');if(O.sheet)fx.style.backgroundImage=`url(${O.sheet})`;let f=0,T=[],stage=0;
+ const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
+ const cardIn=()=>{if(stage>=1)return;stage=1;clearInterval(anim);setF(11);o.classList.add('cardin');if(st>=4)card.classList.add('pre');T.push(setTimeout(flip,st>=4?1500:900))};
+ const flip=()=>{if(stage>=2)return;cardIn();stage=2;card.classList.add('on');T.push(setTimeout(()=>{try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)},st>=4?560:400));T.push(setTimeout(done,st>=4?1400:1000))};
+ const done=()=>{if(stage>=3)return;stage=3;nm.classList.add('on');o.querySelector('[data-s1=skip]').hidden=true;o.querySelector('[data-s1=ok]').hidden=false};
+ const anim=setInterval(()=>{f++;if(f>=12)return cardIn();setF(f);if(f===8)try{SFX.play('boom')}catch(e){}},1000/12);
+ const next=()=>{if(stage<1)cardIn();else if(stage<2)flip();else if(stage<3){T.forEach(clearTimeout);card.classList.add('on');done()}else close()};
+ const close=()=>{clearInterval(anim);T.forEach(clearTimeout);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);
+  if(r.nw&&st>=4&&S.roster.includes(r.m))(S.acqQ=S.acqQ||[]).push({id:r.m.id,uq:r.k});save();try{render()}catch(e){}};
+ const kd=e=>{if(['z','Z','ㅋ','Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();next()}};
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-s1]');if(b)return b.dataset.s1==='ok'?close():next();next()});
+ document.addEventListener('keydown',kd,true)}
 /* ===== 비밀통로 지하 도박장 (2026-12-23 사용자 그림·지시) =====
    마을 「비밀통로」 문 → 걸어 다니는 방 T2P.casino(assets/casino/room.webp, 걷는 칸은 사용자 초록 마스크 → tools/casinocut.py).
    방 안에서 해당 자리로 가서 연다: 슬롯머신 줄(cslot) → 슬롯 그림 화면 #slov · 룰렛 테이블(cdice) → 홀짝 주사위 · 오른쪽 카운터(ccounter) → 환전소/오늘의 경품.
@@ -12906,7 +12955,7 @@ queueMicrotask(()=>{const _g=ACT.casgo;ACT.casgo=v=>{if(v==='hl'){closeModal();h
    - 연금술 체험(서브퀘 #05) 진행 중엔 고르는 창 없이 원래 가마솥 창. */
 const AL10P=100,AL10LV=3,AL10S='assets/ui/alc10.webp?v=1';
 /* 연출 시트: 사용자 프레임 24장(tools/alc10cut.py) — 마지막 프레임의 카드 자리(1024px 그림의 가운데 ÷4 = 256 단위), 카드 크기 % */
-const AL10O={sheet:AL10S,pos:[44,86,128,170,212].map(x=>[x,92.6]).concat([44,86,128,170,212].map(x=>[x,156.4])),cw:13.7,ch:20.4,fps:8};
+const AL10O={sheet:AL10S,pos:[44,86,128,170,212].map(x=>[x,92.6]).concat([44,86,128,170,212].map(x=>[x,156.4])),cw:13.7,ch:20.4,fps:8,end:'assets/ui/alc10_end.webp?v=1',back:'assets/ui/cardback.webp?v=1'};
 let AL10IMG=null;const al10Pre=()=>{if(!AL10IMG){AL10IMG=new Image();AL10IMG.src=AL10S}return AL10IMG};
 const al10Lv=()=>{try{return fl('tavern')||0}catch(e){return 0}};
 function alc10(){if(typeof SUM!=='undefined'&&SUM.on)return;if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');

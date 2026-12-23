@@ -13,7 +13,8 @@ const SUMC={R:['#6ab8ff','#d8f0ff'],E:['#b67cff','#f0dcff'],L:['#ffc23a','#fff4c
 function tixUse(){if(SUM.on)return;if(!(S.tix>0))return toast('노예소환권이 없어요');if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
  const k=sumRoll(),q=UNIQ[k];S.tix--;const m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);
  (S.tixLog=S.tixLog||[]).push([S.day||0,k]);if(S.tixLog.length>50)S.tixLog.shift();save();
- const bg=$('#bgov');if(bg)bg.remove();sumFx(q.gr||'L',{id:m.id,uq:k})}
+ const had=S.roster.some(x=>x!==m&&x.uq===k);try{dupFold();save()}catch(e){}
+ const bg=$('#bgov');if(bg)bg.remove();if(typeof sum1Fx==='function')sum1Fx({k,g:q.gr||'L',m,nw:!had});else sumFx(q.gr||'L',{id:m.id,uq:k})}
 /* 소환 연출 1.8초: 어두운 화면 → 소환권이 떠올라 빛남 → 등급 색 폭발 → 별 개수. 누르거나 Z로 건너뛰기. 끝나면 획득 연출(acqPoll). */
 const SUM={on:false};
 function sumFx(g,acq){SUM.on=true;const st=GSTAR[g]||3,[c1,c2]=SUMC[g]||SUMC.R,o=document.createElement('div');o.id='sumov';o.style.setProperty('--c1',c1);o.style.setProperty('--c2',c2);
@@ -44,12 +45,14 @@ function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소�
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.tixLog=S.tixLog||[]).push([S.day||0,k])}
  if(S.tixLog.length>50)S.tixLog.splice(0,S.tixLog.length-50);dupFold();save();const bg=$('#bgov');if(bg)bg.remove();sum10Fx(res)}
 function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;width:${opt.cw}%;height:${opt.ch}%`:'';const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
- o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${P10[i][0]/2.56}%;top:${P10[i][1]/2.56}%;--c1:${c1};--c2:${c2}${CSZ}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${P10[i][0]/2.56}%;top:${P10[i][1]/2.56}%;--c1:${c1};--c2:${c2}${CSZ}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10in">${opt.back?`<div class="s10b" style="background-image:url(${opt.back})"></div>`:''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div></div>`}).join('')}</div>
   <div class="s10res"></div><div class="s10btns"><button class="mlbtn sub" data-s10="skip">모두 뒤집기</button><button class="mlbtn" data-s10="ok" hidden>확인</button></div>`;
  document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
  const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];if(opt.sheet)fx.style.backgroundImage=`url(${opt.sheet})`;let f=0,flipT=[],done=false;
  const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
- const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/(opt.fps||12));
+ /* 진짜 뒤집기(2026-12-24 사용자: 뒤집힐 때 어색): 마지막 프레임에서 그림 속 카드를 지운 그림(opt.end)으로 바꾸고, 같은 자리에 카드 뒷면(opt.back)을 올려 앞뒤로 돌림 */
+ const endF=()=>{setF(23);if(opt.end&&opt.back){fx.style.backgroundImage=`url(${opt.end})`;fx.style.backgroundSize='100% 100%';fx.style.backgroundPosition='0 0';o.classList.add('own')}};
+ const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);endF();startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/(opt.fps||12));
  const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;
   setTimeout(()=>{try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)},st>=4?520:380)};
  const finish=()=>{if(done)return;done=true;flipT.forEach(clearTimeout);cards.forEach((c,i)=>flip(i));
@@ -59,8 +62,27 @@ function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;
  let t=900;cards.forEach((c,i)=>{const hi=(GSTAR[res[i].g]||3)>=4;t+=hi?500:0;flipT.push(setTimeout(()=>flip(i),t));t+=hi?1100:560});flipT.push(setTimeout(finish,t+700))}
  const close=()=>{clearInterval(anim);flipT.forEach(clearTimeout);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);
   for(const r of res)if(r.nw&&(GSTAR[r.g]||3)>=4&&S.roster.includes(r.m))(S.acqQ=S.acqQ||[]).push({id:r.m.id,uq:r.k});save();try{render()}catch(e){}};
- const skip=()=>{if(f<24){clearInterval(anim);f=24;setF(23);}finish()};
+ const skip=()=>{if(f<24){clearInterval(anim);f=24;endF();}finish()};
  const kd=e=>{if(['z','Z','ㅋ','Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();done?close():skip()}};
  o.addEventListener('click',e=>{const b=e.target.closest('[data-s10]');if(b)return b.dataset.s10==='ok'?close():skip();const c=e.target.closest('.s10card');if(c&&f>=24){flip(cards.indexOf(c));if(cards.every(x=>x.classList.contains('on')))finish()}});
  document.addEventListener('keydown',kd,true)}
 ACT.tix10=()=>tix10();
+/* 1회 소환 연출(2026-12-24 사용자 「1회차도 카드 한 장 나오고 누가 나왔는지 보여줘」): 10연속 시트의 마법진 프레임(1~12) → 가운데 카드 한 장 → 뒤집기(10연속과 같은 빛·회전) → 이름·별·NEW/초월석 → 확인.
+   새로 얻은 ★4·★5만 끝나고 획득 연출(10연속과 같은 규칙). 중복은 dupFold()로 초월석. */
+function sum1Fx(r){const O=typeof AL10O!=='undefined'?AL10O:{};SUM.on=true;const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R,o=document.createElement('div');o.id='s10ov';o.className='one'+(O.back?' own':'');
+ o.style.setProperty('--c1',c1);o.style.setProperty('--c2',c2);
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div><div class="s10card g${st}" style="left:50%;top:47%;width:27%;height:40.5%;--c1:${c1};--c2:${c2}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10in">${O.back?`<div class="s10b" style="background-image:url(${O.back})"></div>`:''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div></div></div>
+  <div class="s1name"><b>${esc(u.name)}</b><span>${'★'.repeat(st)}<em>${r.nw?'NEW':'초월석 +1'}</em></span></div><div class="s10btns"><button class="mlbtn sub" data-s1="skip">넘기기</button><button class="mlbtn" data-s1="ok" hidden>확인</button></div>`;
+ document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
+ const fx=o.querySelector('.s10fx'),card=o.querySelector('.s10card'),nm=o.querySelector('.s1name');if(O.sheet)fx.style.backgroundImage=`url(${O.sheet})`;let f=0,T=[],stage=0;
+ const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
+ const cardIn=()=>{if(stage>=1)return;stage=1;clearInterval(anim);setF(11);o.classList.add('cardin');if(st>=4)card.classList.add('pre');T.push(setTimeout(flip,st>=4?1500:900))};
+ const flip=()=>{if(stage>=2)return;cardIn();stage=2;card.classList.add('on');T.push(setTimeout(()=>{try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)},st>=4?560:400));T.push(setTimeout(done,st>=4?1400:1000))};
+ const done=()=>{if(stage>=3)return;stage=3;nm.classList.add('on');o.querySelector('[data-s1=skip]').hidden=true;o.querySelector('[data-s1=ok]').hidden=false};
+ const anim=setInterval(()=>{f++;if(f>=12)return cardIn();setF(f);if(f===8)try{SFX.play('boom')}catch(e){}},1000/12);
+ const next=()=>{if(stage<1)cardIn();else if(stage<2)flip();else if(stage<3){T.forEach(clearTimeout);card.classList.add('on');done()}else close()};
+ const close=()=>{clearInterval(anim);T.forEach(clearTimeout);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);
+  if(r.nw&&st>=4&&S.roster.includes(r.m))(S.acqQ=S.acqQ||[]).push({id:r.m.id,uq:r.k});save();try{render()}catch(e){}};
+ const kd=e=>{if(['z','Z','ㅋ','Enter',' ','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();next()}};
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-s1]');if(b)return b.dataset.s1==='ok'?close():next();next()});
+ document.addEventListener('keydown',kd,true)}
