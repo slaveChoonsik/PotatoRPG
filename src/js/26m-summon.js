@@ -43,11 +43,11 @@ function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소�
  for(let i=0;i<10;i++){const k=sumRoll(),q=UNIQ[k],m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.tixLog=S.tixLog||[]).push([S.day||0,k])}
  if(S.tixLog.length>50)S.tixLog.splice(0,S.tixLog.length-50);dupFold();save();const bg=$('#bgov');if(bg)bg.remove();sum10Fx(res)}
-function sum10Fx(res){SUM.on=true;const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
- o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${SUM10P[i][0]/2.56}%;top:${SUM10P[i][1]/2.56}%;--c1:${c1};--c2:${c2}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
+function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;width:${opt.cw}%;height:${opt.ch}%`:'';const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${P10[i][0]/2.56}%;top:${P10[i][1]/2.56}%;--c1:${c1};--c2:${c2}${CSZ}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
   <div class="s10res"></div><div class="s10btns"><button class="mlbtn sub" data-s10="skip">모두 뒤집기</button><button class="mlbtn" data-s10="ok" hidden>확인</button></div>`;
  document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
- const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];let f=0,flipT=[],done=false;
+ const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];if(opt.sheet)fx.style.backgroundImage=`url(${opt.sheet})`;let f=0,flipT=[],done=false;
  const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
  const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/12);
  const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;setTimeout(()=>{try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)},st>=4?520:380)};
