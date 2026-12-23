@@ -9,7 +9,7 @@ const EP0={run:0,ev:{},sp:1};
 const EMA={ex:3,exq:2,sweat:3,gloom:3,dizzy:3};
 const EPN={suit:'정장대머리',doc:'의사맨',w:'춘식이워치'};
 const SF=i=>'assets/ep0/suit_f'+i+'.png?v=1',DOCF='assets/u/doctor_face.png?v=501';
-const epMe=()=>S.roster.find(z=>z.id===S.party[0])||S.roster[0];
+const epMe=()=>(typeof heroM==='function'&&heroM())||S.roster.find(z=>z.id===S.party[0])||S.roster[0];
 const epMeN=()=>{if(S.nick)return S.nick;const m=epMe();return m?m.name:'나'};
 const epMeF=()=>{const m=epMe();const u=m&&m.uq&&uqOf(m);return u?u.face||`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:''};
 const ME=t=>({n:epMeN(),f:epMeF(),t});

@@ -94,7 +94,7 @@ function heroPick(){if(!S.pickHero||$('#heropick'))return;const d=document.creat
  const card=(k,g)=>{const u=UNIQ[k],j=JOBS[u.job],sk=SK[j.sk];return`<button class="hpc" data-k="${k}"><img src="assets/u/${k}_full.png${FV[k]||''}" alt=""><div class="hpi"><small>${g}</small><b>${u.name} <i>★★★</i></b><span>${j.n} · ${j.role}</span><em>${sk?`<i class="ii2">${II('sk_'+j.sk)}</i>${sk.n} — ${sk.d}`:''}</em></div></button>`};
  d.innerHTML=`<div class="hpw"><h2>함께 모험을 떠날 주인공을 골라 주세요</h2><p>처음에는 고른 주인공 한 명과 함께 시작해요. 동료는 마을에서 모을 수 있어요.</p><div class="hpr">${card('kail','남자 주인공')}${card('rina','여자 주인공')}</div></div>`;
  d.onclick=e=>{const b=e.target.closest('.hpc');if(!b)return;const k=b.dataset.k,u=UNIQ[k],m=S.roster.find(x=>x.uq==='kail'||x.uq==='rina')||S.roster[0];
-  Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:'R'});m.hp=stats(m).hp;delete S.pickHero;const dm=docGrant();save();d.remove();render();showAcquire(m);if(dm){const w=setInterval(()=>{if(!$('#acq')){clearInterval(w);showAcquire(dm)}},500)}};
+  Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.heroId=m.id;delete S.pickHero;const dm=docGrant();save();d.remove();render();showAcquire(m);if(dm){const w=setInterval(()=>{if(!$('#acq')){clearInterval(w);showAcquire(dm)}},500)}};
  document.body.appendChild(d)}
 
 

@@ -2,7 +2,7 @@
    S.ep4 = {st, d0(해금한 날), wait(다음 날 대기), away(도야 부재), note(쪽지 읽음), arrived, boss, met(머쉬 첫 등장 봄), clone(분신 처치), rewarded, home, told, up(4성 적용), upSeen, goal, done, doneDay}
    - 해금은 EP.03 직후, 본편은 다음 날 아침부터 (하루 마치기는 플레이어가 직접)
    - 머쉬 분신은 별도 보스 데이터 EN.mushc (나중에 나올 머쉬 본체와 다름) */
-const heroM=()=>S.roster.find(m=>m.uq==='kail'||m.uq==='rina')||null;   // 파티장이 아니라 처음 고른 주인공
+const heroM=()=>{if(!S||!S.roster)return null;let m=S.heroId&&S.roster.find(z=>z.id===S.heroId);if(!m){m=S.roster.find(z=>z.uq==='kail'||z.uq==='rina')||null;if(m&&!S.pickHero)S.heroId=m.id}return m}; /* 주인공 = 처음 고른 카일·리나(S.heroId). 대사창 얼굴·이름(ME/IN)은 파티장이 아니라 이 주인공으로 고정(2026-12-23 사용자) */   // 파티장이 아니라 처음 고른 주인공
 const e4F=()=>{const m=heroM();return m?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:epMeF()};
 const e4N=()=>S.nick||(heroM()||{}).name||epMeN(); // 얼굴(주인공)과 이름이 어긋나지 않게
 const M4=t=>({n:e4N(),f:e4F(),t}),I4=t=>({n:e4N(),f:e4F(),t,k:'in'});
