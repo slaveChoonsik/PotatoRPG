@@ -18,7 +18,7 @@ const JCARD={heart:'♥',spade:'♠',bomb:'꽝'};
 function jCardCells(u){const L=D.lead;if(!L)return[];const c=[];for(let r=1;r<=3&&c.length<12;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const X=L.x+a,Y=L.y+b;if(dWalk(X,Y)&&!occAt(X,Y)&&!c.some(([x,y])=>x===X&&y===Y))c.push([X,Y])}
  const out=[];while(out.length<3&&c.length)out.push(c.splice(Math.floor(Math.random()*Math.min(c.length,8)),1)[0]);return out}
 function jFlip(u,card){const W=D.warn;if(W&&W.u===u.id&&W.k==='cards')D.warn=null;D.jcards=null;u.lastW=D.turn;
- if(card.k==='heart'){for(const a of onMap('a'))if(a.hp>0)heal(a,a.maxhp*.15);dlog('♥ 하트 카드! 파티 체력이 15% 회복됐어요','ok');SFX.play('heal')}
+ if(card.k==='heart'){{const hl=()=>{for(const a of onMap('a'))if(a.hp>0)heal(a,a.maxhp*.15)};if(typeof B!=='undefined'&&B)hl();else withB(u,99,99,2,hl)}dlog('♥ 하트 카드! 파티 체력이 15% 회복됐어요','ok');SFX.play('heal')}
  else if(card.k==='spade'){u.brk=Math.max(1,(u.brk||0)-40);dpop(u.id,'♠ 그로기 -40','crit');dlog(`♠ 스페이드 카드! ${u.name}의 그로기 게이지가 크게 줄었어요`,'gold')}
  else{const tl=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(dWalk(card.x+i,card.y+j))tl.push([card.x+i,card.y+j]);const L=bHitList(u,tl);if(L.length)withB(u,9,0,2,()=>{log(`${u.name}: 히히!`);for(const a of L)hit(u,a,1)});dflash(tl,'#d8a8ff');SFX.play('boom');dlog('꽝! 카드가 터졌어요','red');bSay(u,'히히! 꽝이라니까~',200)}}
 BPAT.joker={cd:[5],cdf:bMidCd,

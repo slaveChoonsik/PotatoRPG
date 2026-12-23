@@ -80,7 +80,7 @@ BPAT.hboss={cd:[6,5],
   if(D.units.some(z=>z.on&&z.hp>0&&z.bobj===b.id)&&b.hp<b.maxhp){const v=Math.max(1,Math.round(b.maxhp*.01));b.hp=Math.min(b.maxhp,b.hp+v);dpop(b.id,'+'+v,'heal')}},
  start(u){const a=bNearA(u);if(!a)return false;
   if(u.type==='hboss'){dlog(`${u.name}이(가) 모발 이식 시술을 준비해요! 2턴 안에 3번 때리면(궁극기는 한 방) 끊어요 · 못 끊으면 체력 8% 회복`,'red');bSay(u,'풍성함은 돈으로 사는 거임.',300);
-   return bWarn(u,{k:'implant',nm:'모발 이식',onCut(u){u.skipT=true;u.brk=Math.max(1,(u.brk||0)-30);dpop(u.id,'시술 실패!','crit');dlog(`시술 실패! ${u.name}이(가) 한 턴 쓰러져요 · 그로기 게이지가 줄었어요`,'gold');bSay(u,'아 내 모낭!!!',200)},res(u){withB(u,9,0,2,()=>heal(u,u.maxhp*.08));dlog(`${u.name}이(가) 시술을 마치고 체력을 회복했어요`,'bad')}})}
+   return bWarn(u,{k:'implant',nm:'모발 이식',onCut(u){u.skipT=true;u.brk=Math.max(1,(u.brk||0)-30);dpop(u.id,'시술 실패!','crit');dlog(`시술 실패! ${u.name}이(가) 한 턴 쓰러져요 · 그로기 게이지가 줄었어요`,'gold');bSay(u,'아 내 모낭!!!',200)},res(u){if(typeof B!=='undefined'&&B)heal(u,u.maxhp*.08);else withB(u,9,0,2,()=>heal(u,u.maxhp*.08));dlog(`${u.name}이(가) 시술을 마치고 체력을 회복했어요`,'bad')}})}
   const fi=bFaceTo(u,a),t=bFan(u,fi,4,0,true);if(!t.length)return false;const s=D.bst2||(D.bst2={});if(!s.glare){s.glare=1;bHint('보스 반대쪽을 보면 반사광을 피할 수 있어요')}
   dlog(`${u.name}의 머리가 번쩍여요! 2턴 뒤 붉은 반원 안에서 원장 쪽을 보고 있으면 실명 · 끊을 수 없어요`,'red');bSay(u,'보지 마셈!!! 보지 말라고!!!',300);
   return bWarn(u,{k:'glare',t,nm:'반사광',stop:'no',res(u,W){const [cx,cy]=bCen(u),L=bHitList(u,W.t).filter(z=>{const [fx,fy]=D4[z.face]||[0,1];return fx*(cx-z.x)+fy*(cy-z.y)>0});const safe=bHitList(u,W.t).length-L.length;
