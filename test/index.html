@@ -1154,7 +1154,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 보스 패턴 4: 던전 선택 화면 탱커 경고 */
 .dswarn{display:block;margin-top:2px;font-style:normal;font-weight:800;color:#ffe14a;text-shadow:0 1px 2px #000,0 0 2px #000;font-size:.92em;line-height:1.25}
 .dswarn.soft{color:#ffeaa0;font-weight:700}
-/* 시설 강화 창 (26x-facui.js) — 크기는 그림 너비 기준 cqw */
+/* 시설 강화 창 (26z-facui.js) — 크기는 그림 너비 기준 cqw */
 #fuov .uist>*{position:absolute;box-sizing:border-box}
 #fuov .uist{animation:sqPop .35s cubic-bezier(.2,1.4,.4,1)}
 .futt{display:flex;align-items:center;justify-content:center;font-size:1.9cqw;font-weight:900;color:#ffe7a8;text-shadow:0 .15cqw 0 #4a0f3a,0 0 .6cqw #ff7ad966;letter-spacing:.1cqw;white-space:nowrap}
@@ -1167,7 +1167,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .furow:hover{filter:brightness(1.12)}
 .furow.on::after{content:'';position:absolute;inset:.15cqw;border-radius:.7cqw;box-shadow:0 0 0 .2cqw #ffe07a,0 0 1.2cqw #ffd04a99,inset 0 0 1.2cqw #ffd04a55;pointer-events:none}
 .fuic{position:absolute;left:3.6%;top:14.5%;width:14.3%;height:72%;object-fit:contain;padding:.25cqw;box-sizing:border-box}
-.fun{position:absolute;left:21%;right:18%;top:10%;bottom:10%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:.5cqw;row-gap:.15cqw;overflow:hidden}
+.fun{position:absolute;left:21%;right:23%;top:10%;bottom:10%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:.5cqw;row-gap:.15cqw;overflow:hidden}
 .fun b{font-size:1.35cqw;color:#ffe7a8;white-space:nowrap}
 .fulv{font-size:1.05cqw;font-weight:800;color:#ffd0f0}
 .fun small{flex-basis:100%;font-size:.95cqw;color:#e8cfe8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2799,7 +2799,7 @@ function heroPick(){if(!S.pickHero||$('#heropick'))return;const d=document.creat
  const card=(k,g)=>{const u=UNIQ[k],j=JOBS[u.job],sk=SK[j.sk];return`<button class="hpc" data-k="${k}"><img src="assets/u/${k}_full.png${FV[k]||''}" alt=""><div class="hpi"><small>${g}</small><b>${u.name} <i>★★★</i></b><span>${j.n} · ${j.role}</span><em>${sk?`<i class="ii2">${II('sk_'+j.sk)}</i>${sk.n} — ${sk.d}`:''}</em></div></button>`};
  d.innerHTML=`<div class="hpw"><h2>함께 모험을 떠날 주인공을 골라 주세요</h2><p>처음에는 고른 주인공 한 명과 함께 시작해요. 동료는 마을에서 모을 수 있어요.</p><div class="hpr">${card('kail','남자 주인공')}${card('rina','여자 주인공')}</div></div>`;
  d.onclick=e=>{const b=e.target.closest('.hpc');if(!b)return;const k=b.dataset.k,u=UNIQ[k],m=S.roster.find(x=>x.uq==='kail'||x.uq==='rina')||S.roster[0];
-  Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:'R'});m.hp=stats(m).hp;delete S.pickHero;const dm=docGrant();save();d.remove();render();showAcquire(m);if(dm){const w=setInterval(()=>{if(!$('#acq')){clearInterval(w);showAcquire(dm)}},500)}};
+  Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:'R'});m.hp=stats(m).hp;S.heroId=m.id;delete S.pickHero;const dm=docGrant();save();d.remove();render();showAcquire(m);if(dm){const w=setInterval(()=>{if(!$('#acq')){clearInterval(w);showAcquire(dm)}},500)}};
  document.body.appendChild(d)}
 
 
@@ -7093,7 +7093,7 @@ const EP0={run:0,ev:{},sp:1};
 const EMA={ex:3,exq:2,sweat:3,gloom:3,dizzy:3};
 const EPN={suit:'정장대머리',doc:'의사맨',w:'춘식이워치'};
 const SF=i=>'assets/ep0/suit_f'+i+'.png?v=1',DOCF='assets/u/doctor_face.png?v=501';
-const epMe=()=>S.roster.find(z=>z.id===S.party[0])||S.roster[0];
+const epMe=()=>(typeof heroM==='function'&&heroM())||S.roster.find(z=>z.id===S.party[0])||S.roster[0];
 const epMeN=()=>{if(S.nick)return S.nick;const m=epMe();return m?m.name:'나'};
 const epMeF=()=>{const m=epMe();const u=m&&m.uq&&uqOf(m);return u?u.face||`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:''};
 const ME=t=>({n:epMeN(),f:epMeF(),t});
@@ -8942,7 +8942,7 @@ setInterval(ep3Poll,600);
    S.ep4 = {st, d0(해금한 날), wait(다음 날 대기), away(도야 부재), note(쪽지 읽음), arrived, boss, met(머쉬 첫 등장 봄), clone(분신 처치), rewarded, home, told, up(4성 적용), upSeen, goal, done, doneDay}
    - 해금은 EP.03 직후, 본편은 다음 날 아침부터 (하루 마치기는 플레이어가 직접)
    - 머쉬 분신은 별도 보스 데이터 EN.mushc (나중에 나올 머쉬 본체와 다름) */
-const heroM=()=>S.roster.find(m=>m.uq==='kail'||m.uq==='rina')||null;   // 파티장이 아니라 처음 고른 주인공
+const heroM=()=>{if(!S||!S.roster)return null;let m=S.heroId&&S.roster.find(z=>z.id===S.heroId);if(!m){m=S.roster.find(z=>z.uq==='kail'||z.uq==='rina')||null;if(m&&!S.pickHero)S.heroId=m.id}return m}; /* 주인공 = 처음 고른 카일·리나(S.heroId). 대사창 얼굴·이름(ME/IN)은 파티장이 아니라 이 주인공으로 고정(2026-12-23 사용자) */   // 파티장이 아니라 처음 고른 주인공
 const e4F=()=>{const m=heroM();return m?`assets/u/${uqK(m)}_face.png${FV[uqK(m)]||''}`:epMeF()};
 const e4N=()=>S.nick||(heroM()||{}).name||epMeN(); // 얼굴(주인공)과 이름이 어긋나지 않게
 const M4=t=>({n:e4N(),f:e4F(),t}),I4=t=>({n:e4N(),f:e4F(),t,k:'in'});
@@ -11255,59 +11255,6 @@ ACT.deskgo=v=>{DESKS.pose={f:v==='build'?24:22,t:performance.now()+1500};P[v]()}
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='grecep'&&deskOn()&&!CUT.on){const l=pick(DESKL);DESKS.pose={f:22,t:performance.now()+1200};dlgShow([DK(l[0],l[1])]).then(deskMenu);return true}return _i(o)}}
 /* 「Z · …」 안내는 주인공 머리 위에 뜨는데, 데스크 바로 앞에서는 안내원 얼굴을 가려서 이때만 주인공 발 아래로 */
 {const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{if(deskOn()){const tp=$('#tprompt'),nr=t2Near();if(tp&&!tp.hidden&&nr&&nr.id==='grecep'){const cv=$('#town2'),r=t2Rect(),dp=cv.width/cv.getBoundingClientRect().width;tp.style.top=(r.oy+T2.y*r.h+r.h*.035)/dp+'px'}}}catch(e){}return r0}}
-/* ===== 시설 강화 창 (2026-12-23 사용자 그림) =====
- - 그림 assets/ui/fac/: bg(1672×941, 왼쪽 목록 칸은 지우고 칸 한 줄은 slot 으로 따로), 시설 아이콘 11개, 별, 비활성 단추(btn_off).
- - 기존 「본거지 건설」 창(P.build)과 같은 시설·같은 기능(facup·bmbuy·bmmove·facdel)을 그림 화면으로 보여 줌. 세로 화면은 글자가 너무 작아져서 옛 창 그대로.
- - 목록은 시설이 칸(6개)보다 많아 스크롤, 한 칸씩 멈춤. 오른쪽: 큰 아이콘·지금/다음/조건 세 줄·재료 4칸·단추(골드는 단추에). */
-const FUL=['guild','forge','alchemy','farm','train','shop','kitchen','store'];
-const FUV=1,FUA=n=>`assets/ui/fac/${n}.webp?v=${FUV}`;
-const FU={sel:'guild',sc:0};
-const fuPortrait=()=>innerWidth<=innerHeight;
-function fuInfo(id){const B0=BDEF[id],F=FAC[id],l=fl(id),st=stageOf();
- if(!l){const need=B0.need||1,c=facCost(id,1),ok=st>=need;return{id,B0,F,l,t:1,c,built:false,ok:ok&&canCost(c),
-  why:!ok?`길드 본부 Lv.${need} 필요`:!canCost(c)?'재료가 부족해요':'',cond:ok?['ok','지을 수 있어요']:['bad',`길드 본부를 Lv.${need} 이상으로 올려야 지을 수 있어요`]}}
- const t=l+1,mx=facMax(id);if(t>5)return{id,B0,F,l,t,c:null,built:true,max:true,ok:false,why:'최고 레벨',cond:['ok','최고 레벨이에요']};
- const c=facCost(id,t),gl=id==='guild'&&S.guild.lv<guildNeed(t),hq=t>mx;
- const cond=hq?['bad',`길드 본부를 Lv.${t-1} 이상으로 올려야 해요`]:gl?['bad',`길드 레벨 ${guildNeed(t)} 필요 (지금 ${S.guild.lv}) · 명성을 모아 올려요`]:['ok','조건을 모두 채웠어요'];
- return{id,B0,F,l,t,c,built:true,ok:!hq&&!gl&&canCost(c),why:hq?`본부 Lv.${t-1} 필요`:gl?`길드 Lv.${guildNeed(t)} 필요`:!canCost(c)?'재료가 부족해요':'',cond}}
-const fuStars=(l,cls)=>`<span class="fustars ${cls||''}">${[1,2,3,4,5].map(i=>`<img src="${FUA(i<=l?'star_on':'star_off')}" alt="">`).join('')}</span>`;
-function fuRow(id){const o=fuInfo(id),tag=!o.built?'<em class="fut no">미건설</em>':o.max?'<em class="fut mx">MAX</em>':o.ok?'<em class="fut up"><img src="'+FUA('up')+'" alt="">강화 가능</em>':'';
- return`<button class="furow ${FU.sel===id?'on':''}" data-fu="sel" data-v="${id}"><img class="fuic" src="${FUA(id)}" alt=""><span class="fun"><b>${esc(o.B0.n)}</b>${o.built?`<span class="fulv">Lv.${o.l}</span>${fuStars(o.l)}`:''}<small>${esc(o.F.d)}</small></span>${tag}</button>`}
-function fuR(){if(!S)return;const W=1672,H=941,X=(x,y,w,h)=>PX(x,y,w,h,W,H),st=stageOf(),d=uiOv('fuov',FUA('bg'),W,H),L=d.querySelector('.fulist'),sc=L?L.scrollTop:FU.sc;
- if(!FUL.includes(FU.sel))FU.sel=FUL[0];const o=fuInfo(FU.sel),c=o.c||{},mats=Object.entries(c).filter(([k,v])=>k!=='gold'&&v),gold=c.gold||0;
- const have=k=>haveRes(k),cell=(i)=>{const m=mats[i];if(!m)return`<div class="fubox off" style="${X(808+198*i,652,124,122)}"></div>`;const [k,v]=m,h=have(k);
-  return`<div class="fubox ${h<v?'lack':''}" style="${X(808+198*i,652,124,122)}" title="${esc(RES[k]||k)}"><img src="assets/i/${k}.png" alt=""><b>${numF(v)}</b><small>${esc(RES[k]||k)} · 보유 ${numF(h)}</small></div>`};
- const lbl=!o.built?`짓기 · 자리 고르기${gold?` · ${numF(gold)}골드`:''}`:o.max?'최고 레벨이에요':`Lv.${o.t}로 강화${gold?` · ${numF(gold)}골드`:''}`;
- d.innerHTML=`<div class="futt" style="${X(430,62,340,72)}">시설 강화</div><div class="futt r" style="${X(900,62,350,72)}">본거지 ${st}단계 · ${esc(STAGE[st]||'')}</div>
-  <button class="fux" data-fu="close" style="${X(1491,58,80,80)}" aria-label="닫기"></button>
-  <div class="fulist" style="${X(56,180,616,716)}">${FUL.map(fuRow).join('')}</div>
-  <div class="fubig" style="${X(1048,190,236,218)}"><img src="${FUA(o.id)}" alt=""></div>
-  <div class="funame" style="${X(716,186,318,60)}">${esc(o.B0.n)}</div>
-  <div class="fulvl" style="${X(716,246,318,44)}">${!o.built?'아직 짓지 않았어요':o.max?`Lv.${o.l} · 최고 레벨`:`Lv.${o.l} <i>→</i> Lv.${o.t}`}</div>
-  <div style="${X(716,292,318,44)}">${fuStars(o.l,'big')}</div>
-  <div class="fudesc" style="${X(716,338,318,74)}">${esc(o.F.d)}</div>
-  <div class="fuside" style="${X(1300,190,316,222)}"><span class="fugold">보유 골드 <b class="${gold>have('gold')?'bad':''}">${numF(have('gold'))}</b></span>${o.built&&!o.B0.fixed?`<button class="fus" data-fu="move">이동·회전</button>`:''}${o.built&&!o.B0.core?`<button class="fus" data-fu="del">철거</button>`:''}</div>
-  <div class="furl" style="${X(752,437,836,48)}"><em>지금</em><span>${o.built?esc(o.F.eff(o.l)):'—'}</span></div>
-  <div class="furl" style="${X(752,508,836,48)}"><em>${o.max?'다음':'Lv.'+o.t}</em><span>${o.max?'더 올릴 수 없어요':esc(o.F.eff(o.t))}</span></div>
-  <div class="furl ${o.cond[0]}" style="${X(752,578,836,48)}"><em>조건</em><span>${o.cond[0]==='ok'?'✔ ':''}${esc(o.cond[1])}</span></div>
-  ${o.max?'':[0,1,2,3].map(cell).join('')}
-  ${o.ok?'':`<img class="fuoff" src="${FUA('btn_off')}" alt="" style="${X(844,795,643,98)}">`}
-  <button class="fugo ${o.ok?'':'off'}" data-fu="go" style="${X(848,798,636,92)}" ${o.ok?'':'aria-disabled="true"'}><b>${lbl}</b>${o.ok||o.max?'':`<small>${esc(o.why)}</small>`}</button>`;
- const L2=d.querySelector('.fulist');L2.scrollTop=sc;FU.sc=sc;fuFit(d)}
-function fuFit(d){for(const e of d.querySelectorAll('.furl span,.fun small,.funame,.fudesc,.fubox small')){e.style.fontSize='';let n=0;while(n++<12&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)){const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(f*.92)+'px'}}}
-function fuOpen(id){if(id&&FUL.includes(id))FU.sel=id;fuR();const d=$('#fuov');if(d&&!d.dataset.on){d.dataset.on=1;d.addEventListener('click',fuClick)}
- const L=d&&d.querySelector('.fulist'),r=L&&L.querySelector('.furow.on');if(r&&id)r.scrollIntoView({block:'nearest'})}
-function fuClose(){const d=$('#fuov');if(d)d.remove()}
-function fuClick(e){const b=e.target.closest('[data-fu]');if(!b)return;const a=b.dataset.fu,o=fuInfo(FU.sel);
- if(a==='close')return fuClose();
- if(a==='sel'){const L=$('#fuov .fulist');FU.sc=L?L.scrollTop:0;FU.sel=b.dataset.v;try{SFX.play('click')}catch(x){}return fuR()}
- if(a==='go'){if(!o.ok)return toast(o.why||'지금은 할 수 없어요');if(!o.built){fuClose();return ACT.bmbuy(o.id)}const t=o.t;ACT.facup(o.id);if(fl(o.id)===t){try{SFX.play('lvup')}catch(x){}const big=$('#fuov .fubig');if(big){big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop')}}return}
- if(a==='move'){fuClose();return ACT.bmmove(o.id)}
- if(a==='del'){fuClose();return ACT.facdel(o.id)}}
-/* 기존 P.build 를 감쌈: 가로 화면이면 그림 창, 세로 화면이면 옛 창. facup 이 끝나면 P.build()를 다시 부르므로 그대로 새로 그려짐 */
-{const old=P.build;P.build=function(){if(fuPortrait()||!S)return old.apply(this,arguments);try{closeModal()}catch(e){}fuOpen()};P.build0=old}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fuov')){e.stopPropagation();fuClose()}},true);
-addEventListener('resize',()=>{if($('#fuov')&&fuPortrait()){fuClose();P.build0()}});
 /* ===================== SUB QUEST #26 「리본의 비밀」(가제) — 2026-12-23 사용자 기획서 =====================
  개방·시작: 안내 데스크 대머리(26w-desk.js)와 첫 대화 → 자동 시작. 날짜·메인 EP·다른 서브퀘 조건 없음, 1회만.
  SCENE 01 데스크 인사 → 02 실랑이(점점 격해짐) → 너임마번쩍(#07 연출: sqFlash·sqBig·흔들림 + 정수리 빛) → 기절·암전
@@ -11458,6 +11405,60 @@ P.build=function(){const st=stageOf();
  <p class="dim">길드 본부 레벨이 오르면 다른 시설을 더 높이 올릴 수 있어요. 시설마다 재료와 골드를 내고 업그레이드해요.</p>
  <div class="cards">${FACU.map(card).join('')}</div>`,'wide')};
 ACT.facup2=v=>{const B0=BDEF[v]||{};if(!fl(v)&&stageOf()<(B0.need||1))return toast(`길드 본부 Lv.${B0.need} 이 필요해요`);ACT.facup(v)};
+/* ===== 시설 강화 창 (2026-12-23 사용자 그림) =====
+ - 그림 assets/ui/fac/: bg(1672×941, 왼쪽 목록 칸은 지우고 칸 한 줄은 slot 으로 따로), 시설 아이콘 11개, 별, 비활성 단추(btn_off).
+ - 26y-facui.js(다른 작업)의 「길드 시설 강화」 창 위에 얹는 그림 화면: 목록·이름은 그쪽 FACU, Lv.0 시설은 그쪽 ACT.facup2 로 바로 열기(「미건설」·자리 고르기·이동·회전·철거 없음, 2026-12-23 사용자).
+ - 세로 화면은 글자가 너무 작아져서 26y 의 창 그대로. 이 파일은 26y 보다 뒤에 실행돼야 함(파일 이름 26z).
+ - 목록은 시설이 칸(6개)보다 많아 스크롤, 한 칸씩 멈춤. 오른쪽: 큰 아이콘·지금/다음/조건 세 줄·재료 4칸·단추(골드는 단추에). */
+const FUL=(typeof FACU!=='undefined'?FACU.map(x=>x[0]):['guild','tavern','inn','forge','alchemy','shop','kitchen','store','farm']).filter(id=>FAC[id]&&BDEF[id]);
+const fuNm=id=>{const r=typeof FACU!=='undefined'&&FACU.find(x=>x[0]===id);return r?r[1]:BDEF[id].n};
+const FUV=1,FUA=n=>`assets/ui/fac/${n}.webp?v=${FUV}`;
+const FU={sel:'guild',sc:0};
+const fuPortrait=()=>innerWidth<=innerHeight;
+function fuInfo(id){const B0=BDEF[id],F=FAC[id],l=fl(id),st=stageOf();
+ if(!l){const need=B0.need||1,c=facCost(id,1),ok=st>=need;return{id,B0,F,l:0,t:1,c,built:false,ok:ok&&canCost(c),
+  why:!ok?`본부 Lv.${need} 필요`:!canCost(c)?'재료가 부족해요':'',cond:ok?['ok','조건을 모두 채웠어요']:['bad',`길드 본부를 Lv.${need} 이상으로 올려야 해요`]}}
+ const t=l+1,mx=facMax(id);if(t>5)return{id,B0,F,l,t,c:null,built:true,max:true,ok:false,why:'최고 레벨',cond:['ok','최고 레벨이에요']};
+ const c=facCost(id,t),gl=id==='guild'&&S.guild.lv<guildNeed(t),hq=t>mx;
+ const cond=hq?['bad',`길드 본부를 Lv.${t-1} 이상으로 올려야 해요`]:gl?['bad',`길드 레벨 ${guildNeed(t)} 필요 (지금 ${S.guild.lv}) · 명성을 모아 올려요`]:['ok','조건을 모두 채웠어요'];
+ return{id,B0,F,l,t,c,built:true,ok:!hq&&!gl&&canCost(c),why:hq?`본부 Lv.${t-1} 필요`:gl?`길드 Lv.${guildNeed(t)} 필요`:!canCost(c)?'재료가 부족해요':'',cond}}
+const fuStars=(l,cls)=>`<span class="fustars ${cls||''}">${[1,2,3,4,5].map(i=>`<img src="${FUA(i<=l?'star_on':'star_off')}" alt="">`).join('')}</span>`;
+function fuRow(id){const o=fuInfo(id),tag=o.max?'<em class="fut mx">MAX</em>':o.ok?'<em class="fut up"><img src="'+FUA('up')+'" alt="">강화 가능</em>':'';
+ return`<button class="furow ${FU.sel===id?'on':''}" data-fu="sel" data-v="${id}"><img class="fuic" src="${FUA(id)}" alt=""><span class="fun"><b>${esc(fuNm(id))}</b><span class="fulv">Lv.${o.l}</span>${fuStars(o.l)}<small>${esc(o.F.d)}</small></span>${tag}</button>`}
+function fuR(){if(!S)return;const W=1672,H=941,X=(x,y,w,h)=>PX(x,y,w,h,W,H),st=stageOf(),d=uiOv('fuov',FUA('bg'),W,H),L=d.querySelector('.fulist'),sc=L?L.scrollTop:FU.sc;
+ if(!FUL.includes(FU.sel))FU.sel=FUL[0];const o=fuInfo(FU.sel),c=o.c||{},mats=Object.entries(c).filter(([k,v])=>k!=='gold'&&v),gold=c.gold||0;
+ const have=k=>haveRes(k),cell=(i)=>{const m=mats[i];if(!m)return`<div class="fubox off" style="${X(808+198*i,652,124,122)}"></div>`;const [k,v]=m,h=have(k);
+  return`<div class="fubox ${h<v?'lack':''}" style="${X(808+198*i,652,124,122)}" title="${esc(RES[k]||k)}"><img src="assets/i/${k}.png" alt=""><b>${numF(v)}</b><small>${esc(RES[k]||k)} · 보유 ${numF(h)}</small></div>`};
+ const lbl=o.max?'최고 레벨이에요':`Lv.${o.t}로 강화${gold?` · ${numF(gold)}골드`:''}`;
+ d.innerHTML=`<div class="futt" style="${X(420,62,360,72)}">길드 시설 강화</div><div class="futt r" style="${X(900,62,350,72)}">본거지 ${st}단계 · ${esc(STAGE[st]||'')}</div>
+  <button class="fux" data-fu="close" style="${X(1491,58,80,80)}" aria-label="닫기"></button>
+  <div class="fulist" style="${X(56,180,616,716)}">${FUL.map(fuRow).join('')}</div>
+  <div class="fubig" style="${X(1048,190,236,218)}"><img src="${FUA(o.id)}" alt=""></div>
+  <div class="funame" style="${X(716,186,318,60)}">${esc(fuNm(o.id))}</div>
+  <div class="fulvl" style="${X(716,246,318,44)}">${o.max?`Lv.${o.l} · 최고 레벨`:`Lv.${o.l} <i>→</i> Lv.${o.t}`}</div>
+  <div style="${X(716,292,318,44)}">${fuStars(o.l,'big')}</div>
+  <div class="fudesc" style="${X(716,338,318,74)}">${esc(o.F.d)}</div>
+  <div class="fuside" style="${X(1300,190,316,222)}"><span class="fugold">보유 골드 <b class="${gold>have('gold')?'bad':''}">${numF(have('gold'))}</b></span></div>
+  <div class="furl" style="${X(752,437,836,48)}"><em>지금</em><span>${o.built?esc(o.F.eff(o.l)):'아직 없어요'}</span></div>
+  <div class="furl" style="${X(752,508,836,48)}"><em>${o.max?'다음':'Lv.'+o.t}</em><span>${o.max?'더 올릴 수 없어요':esc(o.F.eff(o.t))}</span></div>
+  <div class="furl ${o.cond[0]}" style="${X(752,578,836,48)}"><em>조건</em><span>${o.cond[0]==='ok'?'✔ ':''}${esc(o.cond[1])}</span></div>
+  ${o.max?'':[0,1,2,3].map(cell).join('')}
+  ${o.ok?'':`<img class="fuoff" src="${FUA('btn_off')}" alt="" style="${X(844,795,643,98)}">`}
+  <button class="fugo ${o.ok?'':'off'}" data-fu="go" style="${X(848,798,636,92)}" ${o.ok?'':'aria-disabled="true"'}><b>${lbl}</b>${o.ok||o.max?'':`<small>${esc(o.why)}</small>`}</button>`;
+ const L2=d.querySelector('.fulist');L2.scrollTop=sc;FU.sc=sc;fuFit(d)}
+function fuFit(d){for(const e of d.querySelectorAll('.furl span,.fun small,.funame,.fudesc,.fubox small')){e.style.fontSize='';let n=0;while(n++<12&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)){const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(f*.92)+'px'}}}
+function fuOpen(id){if(id&&FUL.includes(id))FU.sel=id;fuR();const d=$('#fuov');if(d&&!d.dataset.on){d.dataset.on=1;d.addEventListener('click',fuClick)}
+ const L=d&&d.querySelector('.fulist'),r=L&&L.querySelector('.furow.on');if(r&&id)r.scrollIntoView({block:'nearest'})}
+function fuClose(){const d=$('#fuov');if(d)d.remove()}
+function fuClick(e){const b=e.target.closest('[data-fu]');if(!b)return;const a=b.dataset.fu,o=fuInfo(FU.sel);
+ if(a==='close')return fuClose();
+ if(a==='sel'){const L=$('#fuov .fulist');FU.sc=L?L.scrollTop:0;FU.sel=b.dataset.v;try{SFX.play('click')}catch(x){}return fuR()}
+ if(a==='go'){if(!o.ok)return toast(o.why||'지금은 할 수 없어요');const t=o.t;(ACT.facup2||ACT.facup)(o.id);if(fl(o.id)===t){try{SFX.play('lvup')}catch(x){}const big=$('#fuov .fubig');if(big){big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop')}}return}
+ }
+/* 기존 P.build 를 감쌈: 가로 화면이면 그림 창, 세로 화면이면 옛 창. facup 이 끝나면 P.build()를 다시 부르므로 그대로 새로 그려짐 */
+{const old=P.build;P.build=function(){if(fuPortrait()||!S)return old.apply(this,arguments);try{closeModal()}catch(e){}fuOpen()};P.build0=old}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fuov')){e.stopPropagation();fuClose()}},true);
+addEventListener('resize',()=>{if($('#fuov')&&fuPortrait()){fuClose();P.build0()}});
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)
