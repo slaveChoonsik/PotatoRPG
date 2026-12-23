@@ -89,7 +89,7 @@ async function ep6s03(){const E=ep6();e4Cut();await wait(300);
 
 /* ---------- 던전 : 스토리 런 표시 ---------- */
 const ep6Run=()=>{const E=ep6();return !!(E&&!E.done&&E.unlock&&!E.kill)};
-{const _s=startMushw;startMushw=function(){const d0=D,r=_s.apply(this,arguments);try{if(D&&D!==d0&&D.th==='mushw'&&ep6Run()){D.ep6=1;const E=ep6();if(E.st==='03'||E.st==='04'){E.st='05';ep6Obj('뒤틀린 버섯숲 가장 깊은 곳(16층)에서 머쉬 토벌하기',null)}}}catch(e){console.error(e)}return r}}
+{const _s=startMushw;startMushw=function(){const d0=D,r=_s.apply(this,arguments);try{if(D&&D!==d0&&D.th==='mushw'&&ep6Run()){D.ep6=1;const E=ep6();if(E.st==='03'||E.st==='04'){E.st='05';ep6Obj('뒤틀린 버섯숲 가장 깊은 곳(16층)에서 머쉬 토벌하기',EP2ARW)}}}catch(e){console.error(e)}return r}}
 /* SCENE 05 : 숲속의 가정집 (15층 최초) */
 async function ep6House(W){const E=ep6(),ok=()=>D===W;W.dlgLock=true;await wait(500);
  await epSay(I4('이런곳에 가정집이라니..'));await epW('님앙!! 수색대가 발견한 장소가 여기임!!','저 안에 김순덕 있는듯함!!');
@@ -179,6 +179,7 @@ function ep6Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
   if(D.floor===16&&!E.kill&&(!E.room||!E.met)){const b=D.units.find(u=>u.type==='mushb'&&u.hp>0&&u.on);if(!E.room||(b&&cheb(D.lead,b)<=6))return sqRun(()=>ep6Room(D))}
   return}
  const pan=SCREEN==='village'?T2.pan:null;if(!pan||!sqFreeB())return;const vil=sqVil();
+ if(E.st==='05'&&E.obj&&!E.arw)E.arw=EP2ARW; /* 버섯숲 토벌 중 마을로 돌아오면 지하철 화살표 (예전 세이브 포함) */
  if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(E.st==='03'&&pan==='plaza'&&vil)return sqRun(ep6s03);
  if(E.kill&&(!E.s9||!E.rwd)&&vil)return sqRun(ep6Resume);

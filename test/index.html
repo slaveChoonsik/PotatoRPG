@@ -1143,6 +1143,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .tutor small{font-size:11.5px;line-height:1.35}
  .tutor b{font-size:12.5px}
  .tutor button{white-space:nowrap;flex:none}
+ /* 던전 전투 중에는 위쪽 가운데의 보스 체력바·리더 정보를 가리지 않게 아래 전투 기록 바로 위로 */
+ body.joyv:not(.joyt) .tutor{top:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
  /* 테스트 서버 단추(테스트 전용)가 이동 패드와 겹쳐서 왼쪽 가운데로 */
  #testbadge{bottom:auto!important;top:46%!important}
  #tbB{padding:3px 7px!important;font-size:11px!important;opacity:.75!important}
@@ -2360,7 +2362,7 @@ function t2Inner(o){
  if(o.id==='mclerk'){dlgShow([{n:'마법상인',f:'assets/ui/mshop_face.png?v=1',t:pick(['어서 오게. 별빛이 자네를 이곳으로 이끌었군.','물약이 필요한가? 내 물건은 효과 하나는 확실하다네.','흠… 약초 냄새가 나는군. 좋은 모험가의 냄새야.'])}]).then(()=>openMShop());return true}
  if(o.id==='mbrew')return P.alchemy(),true;
  if(o.id==='gcheck')return P.ginfo(),true;
- if(o.id==='gmaster'){if(doyaOut())return P.guild(),true;dlgShow([{n:'도야',f:'assets/g/doya_face.png?v=3',t:(typeof ep5Line==='function'&&ep5Line())||pick(['왔군. 길드마스터실까지 올라온 걸 보니 용건이 있는 모양이다.','…세금 얘기라면 서두르도록. 나는 바쁘다.','길드의 명예는 너희 손에 달려 있다. 잊지 말도록.'])}]).then(()=>P.guild());return true}
+ if(o.id==='gmaster'){if(doyaOut()){if(!doyaAway())toast('도야가 파티에 들어가 있어서 자리를 비웠어요 · 파티에서 빼면 마스터실로 돌아와요');return P.guild(),true}dlgShow([{n:'도야',f:'assets/g/doya_face.png?v=3',t:(typeof ep5Line==='function'&&ep5Line())||pick(['왔군. 길드마스터실까지 올라온 걸 보니 용건이 있는 모양이다.','…세금 얘기라면 서두르도록. 나는 바쁘다.','길드의 명예는 너희 손에 달려 있다. 잊지 말도록.'])}]).then(()=>P.guild());return true}
  if(o.id==='grecep')return P.guild(),true;
  if(o.id==='gboard')return P.quests(),true;
  if(o.id==='ghonor')return P.ginfo(),true;
@@ -3184,7 +3186,7 @@ const P={
  guild(){
   const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7),price=taxOf(wk),paid=S.taxWeek===wk,sp=S.spirits||0,top=Math.max(...S.roster.map(m=>m.lv));
   modal(`<div class="mhead"><h2>길드 본부</h2><div class="row"><button class="pri" data-act="open" data-v="build">건설 · 시설</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="close">닫기</button></div></div>
-  <div class="mc"><div class="hd"><img src="assets/g/doya_face.png" alt="" style="object-fit:cover;border-radius:8px"><div><b>길드마스터 도야 <span class="tag">화염술사</span></b><br><small>${doyaAway()?'책상 위에 「메타몽 팝업 갔어요」라고 적힌 쪽지가 놓여 있다.':doyaOut()?'“(왕좌 위에 쪽지가 놓여 있다) 출전 중이다. 세금은 세금함에 넣어 두도록.”':paid?'“이번 주 세금은 확인했다. 몽들도… 뭐, 기뻐하는 것 같군. 다음 주도 기한 엄수다.”':'“이번 주 세금 납부일이다. 납부하면 몽을 한 마리 본부에 들이도록 하지. …약속은 지킨다.”'}</small></div></div></div>
+  <div class="mc"><div class="hd"><img src="assets/g/doya_face.png" alt="" style="object-fit:cover;border-radius:8px"><div><b>길드마스터 도야 <span class="tag">화염술사</span></b><br><small>${doyaAway()?'책상 위에 「메타몽 팝업 갔어요」라고 적힌 쪽지가 놓여 있다.':doyaOut()?'“(왕좌 위에 쪽지가 놓여 있다) 출전 중이다. 세금은 세금함에 넣어 두도록.” — 도야를 파티에서 빼면 왕좌로 돌아와요. 보고할 일이 있으면 그때 말을 걸어요.':paid?'“이번 주 세금은 확인했다. 몽들도… 뭐, 기뻐하는 것 같군. 다음 주도 기한 엄수다.”':'“이번 주 세금 납부일이다. 납부하면 몽을 한 마리 본부에 들이도록 하지. …약속은 지킨다.”'}</small></div></div></div>
   ${S.mtax&&S.mtax.on?`<div class="mc"><b>세금 납부</b><small>${mtaxDue()?'오늘은 납부일이에요!':`다음 납부일 ${S.mtax.next}일차 (D-${S.mtax.next-S.day})`} · 납부 ${S.mtax.cnt}회 · 마을의 메타몽 ${S.mongs||0}마리</small><button class="pri" data-act="mtax">세금 납부 열기</button></div>`:`<div class="mc"><b>${wk}주차 세금 · ${price}골드</b><small>세금을 내면 몽이 한 마리 본부에 들어와요. 다음 주까지 ${left}일 남았어요. 주마다 세금이 올라요.</small>
   <button class="pri" data-act="tax" ${paid||S.gold<price?'disabled':''}>${paid?'이번 주 납부 완료':S.gold<price?`골드가 부족해요 (${S.gold}/${price})`:'세금 내고 몽 받기'}</button></div>`}
   <div class="mc"><div class="hd"><img class="px" src="${icon('spirit')}" alt=""><div><b>본부에 사는 몽 ${S.mongs||0}마리 · 남은 흉내 ${sp}번</b><br><small>몽의 흉내: 용병 1명을 길드에서 레벨이 가장 높은 용병(Lv.${top})과 같은 레벨로 만들어요. 세금을 걷을 때마다 몽이 한 마리씩 본부에 들어와요.</small></div></div>
@@ -4441,6 +4443,10 @@ const JOY={x:0,y:0,on:false};
  j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
  setInterval(()=>{const vis=(SCREEN==='dungeon'||SCREEN==='village')&&$('#modal').hidden&&!$('#acq')&&!$('#dlg')&&!$('.uiov')&&!(typeof B!=='undefined'&&B);document.body.classList.toggle('joyv',vis);document.body.classList.toggle('joyt',vis&&SCREEN==='village');if(!vis&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform=''}},150)})();
 
+/* 전멸 확인(2026-12-23): 보스 예고기처럼 턴이 끝난 뒤에 들어온 피해로 파티가 모두 쓰러지면, 아무 버튼을 누를 때까지 「파티 전멸」 창이 안 뜨던 것 → 잠깐 기다렸다가 바로 전멸 처리 */
+setInterval(()=>{try{if(SCREEN!=='dungeon'||!D||!D.units||D.busy||D.dlgLock||$('#dlg')||!$('#modal').hidden||(typeof CUT!=='undefined'&&CUT.on)){if(D)D._wipeW=0;return}
+ const A=D.units.filter(u=>u.side==='a'&&u.m);if(!A.length||A.some(u=>u.hp>0)||onMap('a').length){D._wipeW=0;return} /* 숨긴 동료(장면용)는 체력이 남아 있으니 건드리지 않음 */
+ if((D._wipeW=(D._wipeW||0)+1)<4)return;D._wipeW=0;reap();if(D&&!onMap('a').length){dSync();wipe()}}catch(e){}},400);
 /* ===== 초월: 3~5성 중복 획득 → 초월석 → 최대 5회 (1회당 능력치 +10% · 단계별 해금) ===== */
 const TR_MAX=5,TRU=[null,{n:'초월 1',d:'모든 능력치 +10%'},{n:'초월 2',d:'능력치 +20% · 【선제의 기운】 전투 시작 시 궁극기 게이지 20%'},{n:'초월 3',d:'능력치 +30% · 【궁극기 강화】 궁극기 피해 +25%'},{n:'초월 4',d:'능력치 +40% · 【날카로운 감각】 치명타 확률 +8%'},{n:'초월 5',d:'능력치 +50% · 【궁극기 각성】 궁극기 사용 후 게이지 30% 회복 · 이름에 금빛 테두리'}];
 const trMax=m=>Math.min(5,GSTAR[m.gr||(UNIQ[m.uq]||{}).gr||'L']||3),trStars=(t,mx)=>Array.from({length:mx},(_,i)=>`<i class="ts ${i<t?(i<2?'sv':'gd'):'em'}">✦</i>`).join(''),trOK=m=>m&&m.uq&&['R','E','L'].includes(m.gr||(UNIQ[m.uq]||{}).gr||'L');
@@ -7964,7 +7970,9 @@ async function sq1Tut(){const Q=()=>sqQ('SQ_001'),st=n=>{Q().tut=n;save()};const
   epClear();cutStart();if(T2.pan==='ghq3')cutAct('doc','doc',.42,.5,'idle',{flip:1});T2.pet=null;await wait(700);
   await epW('ㅇㅇ 설정 끝났음.','이제 어디 가든 님 따라다님.','좋은 주인 되셈. 유기하면 안 됨.');
   if(CUT.acts.doc)await epSay(DO('님아 축하함.'),ME('…진짜 양심 없으시네요.'),DO('동료끼리 그러는 거 아님.'));await epSay(MGS('몽~!'));
-  st(6);await sqDoneCard();sqSet('SQ_001',{st:'COMPLETED',done:1,doneDay:S.day});sqObj(null,null);sqCompOff();cutEnd();render()}}
+  st(6)}
+ /* 완료 카드가 뜬 사이에 게임을 끄면 tut=6으로만 저장돼 영영 안 끝나던 것: 6단계면 카드부터 이어서 완료 */
+ if(Q().tut>=6&&Q().st!=='COMPLETED'){await sqDoneCard();sqSet('SQ_001',{st:'COMPLETED',done:1,doneDay:S.day});sqObj(null,null);sqCompOff();if(CUT.on)cutEnd();render()}}
 /* 펫 메뉴: 카드를 누르면 선택 → 「동행 설정」 버튼으로 데려가기 */
 const PETSEL={k:null};
 queueMicrotask(()=>{ACT.pets=()=>{if(!petOk()){toast('아직 펫이 없어요.');return}S.pets=S.pets||[];if(S.petNew){S.petNew=0;save()}const k=PETSEL.k&&S.pets.includes(PETSEL.k)?PETSEL.k:null;
@@ -8310,7 +8318,7 @@ async function sq2Flash(slot,idx){const o=$('#fgov');if(o)o.remove();epClear();c
  const sl=fgS();if(sl[idx]===slot){const it=slot.it;it.id=++S.uid;S.items.push(it);sl[idx]=null;sq2Crafted(it);save();render();
   await sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:'<img src="assets/sq/newwand.png?v=2" alt="">',name:'의사맨을 위한 완드',desc:'직접 캔 철광석으로 만든 완드. 의사맨에게 선물하자.'})}
  await sq2Give()}
-function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,null],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
+function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,SQ2MINE],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
 async function sq2Start(){const Q=sq2();if(!Q||Q.st!=='AVAILABLE')return;epClear();cutStart();
  const P=T2P.camp,q=cutSnap(P,.66,.45);cutAct('doc','doc',q[0],q[1],'idle');if(T2.pan!=='camp'||Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.15)await cutGo('camp',q[0]-.06,q[1]+.01,1);cutFace('me',T2.x<q[0]?1:3);
  await epSay(DO('님아.'),ME('네?'),DO('나 요즘 갖고 싶은 거 있음.'),ME('뭔데요?'),DO('새 완드.'));
@@ -8595,7 +8603,7 @@ async function ep2Intro(){if(!D||D.th!=='clinic')return;S.ep2.entered=1;S.ep2.st
  await epSay(ME('아니, 어떻게 된 게 이거마저 던전이야?'),ME('마트도 던전이고 병원도 던전이고…….'),ME('이 동네에는 정상적인 건물이 없나?'));
  await epW('님앙!! 연세탈모의원 도착함!!','던전 탐사 ㄱㄱ');await epSay(ME('누가 던전 탐사하러 왔냐고…….'));
  await cutCG('assets/clinic/cg_flyer.jpg?v=1',{ms:400});await epSay(IN('그래도 여기까지 왔는데.'),IN('저렇게 자신만만하게 광고하는 원장놈 얼굴은 봐야겠다.'),IN('의사맨을 데려오기 전에 제대로 확인해 두는 게 좋겠지.'));await cutCGHide(300);
- await sqCard('연세탈모의원','— 1F —','');if(D)D.dlgLock=false;ep2Obj('연세탈모의원을 탐사하여 병원 원장 만나기',null)}
+ await sqCard('연세탈모의원','— 1F —','');if(D)D.dlgLock=false;ep2Obj('연세탈모의원을 탐사하여 병원 원장 만나기',EP2ARW)}
 async function ep2Boss(){if(!D||D.th!=='clinic')return;S.ep2.met=1;S.ep2.st='06';save();D.dlgLock=true;
  await cutCG('assets/clinic/hboss_full.jpg?v=1',{ms:600});await epSay(IN('저 사람이 그 광고지에 있던 원장인가?'));await wait(1300);
  await epSay(HB('자네, 탈모 끼가 있음.'),ME('…뭐라고요?'));await cutCGHide(300);sqBgm('boss');await sqCard('BOSS — 탈모 전문 병원 원장','PHASE 1','');sqBgm(undefined);if(D)D.dlgLock=false}
@@ -8618,11 +8626,12 @@ function ep2Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  const E=S.ep2;const mushHere=E&&E.mush&&!(S.ep3&&S.ep3.mushGone);
  if(pan==='plaza'&&mushHere&&!CUT.on){if(!CUT.acts.mush){const q=cutSnap(T2P.plaza,.53,.63);cutAct('mush','mush',q[0],q[1],'idle',{ms:220})}CUT.acts.mush.mark=typeof ep3Ready==='function'&&ep3Ready()?1:0}else if(CUT.acts.mush&&!CUT.on&&(pan!=='plaza'||!mushHere))delete CUT.acts.mush;
  if(!sqFreeB())return;const vil=sqVil();
+ if(E&&E.temp&&E.entered&&!E.cleared&&!E.open&&E.obj&&!E.arw)E.arw=EP2ARW; /* 의원 탐사 중 마을로 돌아오면 지하철 화살표 (예전 세이브 포함) */
  if(E&&E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(!E){if(S.ep1&&S.ep1.done&&S.ep1.endDay!=null&&S.day>=S.ep1.endDay+5&&pan==='plaza'&&vil)return sqRun(ep2Start);return}
  if(E.done)return;
  if(['01','02','03'].includes(E.st)&&!E.temp&&pan==='plaza'&&vil){delete S.ep2;return sqRun(ep2Start)}
- if(E.temp&&!E.open&&!E.cleared&&!E.obj&&pan)ep2Obj(E.entered?'연세탈모의원을 탐사하여 병원 원장 만나기':'지하철을 타고 연세탈모의원 방문하기 (의사맨은 파티에서 빼기)',E.entered?null:EP2ARW);
+ if(E.temp&&!E.open&&!E.cleared&&!E.obj&&pan)ep2Obj(E.entered?'연세탈모의원을 탐사하여 병원 원장 만나기':'지하철을 타고 연세탈모의원 방문하기 (의사맨은 파티에서 빼기)',EP2ARW);
  if(E.cleared&&!E.open&&pan&&vil)return sqRun(ep2End);
  if(E.open&&!E.done&&pan&&vil)return sqRun(async()=>{epClear();cutStart();const q=cutSnap(T2P.plaza,.53,.63);if(T2.pan!=='plaza')await cutGo('plaza',.50,.72,0);cutAct('mush','mush',q[0],q[1],'idle');E.mush=1;await cutCam(q[0],q[1]-.03,1200);await epSay(IN('저런 사람도 길드에 있었나?'));await cutFade(1,900);await cutCamBack(10);E.done=1;E.st='COMPLETE';E.doneDay=S.day;await sqCommit();await cutBanner('동료임.',true,'02');cutEnd();await cutFade(0,600)})
  }catch(e){console.error('ep2Poll',e)}}
@@ -10023,7 +10032,7 @@ const sq16=()=>sqQ('SQ_016'),sq16St=st=>sqSet('SQ_016',{st});
 const bhM=()=>S.roster.find(m=>m.uq==='noel'),ssM=()=>S.roster.find(m=>m.uq==='shushu');
 const BH16=t=>({n:UNIQ.noel.name,f:UNIQ.noel.face,t}),SS16=t=>({n:UNIQ.shushu.name,f:UNIQ.shushu.face,t});
 const sq16P=()=>cutSnap(T2P.plaza,.415,.69);
-const sq16Arw=()=>{const M=SQARW.master;return{camp:M.camp,north:M.north,west:M.west,east:M.east,south:M.south,ghq1:[.5,.95],plaza:sq16P()}};
+const sq16Arw=()=>{const M=SQARW.master;return{camp:M.camp,north:M.north,west:M.west,east:M.east,south:M.south,ghq1:[.5,.95],plaza:sq16P(),v3:1}}; /* v3: 광장 좌표가 새 지도 기준(블화 자리) — 없으면 길드 문을 가리켰음 */
 function sq16Obj(){const Q=sq16();if(!Q||Q.done)return;let m=null;
  if(Q.st==='SEARCH')m=ssM()?(Q.away?['블화의 여동생 찾기 (1/1) · 광장을 한 번 나갔다 오면 블화가 다시 나타나요',null]:['블화의 여동생 찾기 (1/1) · 마을 광장의 블화에게 말 걸기',sq16Arw()]):['블화의 여동생 찾기 (0/1) · 이름도 생김새도 모름. 전설 용병 중 누군가일지도?',null];
  sqObjOf('SQ_016',m&&m[0],m&&m[1])}
@@ -10312,7 +10321,7 @@ async function ep5s05(){const E=ep5();E.unlock=1;E.unlockDay=S.day;E.st='06';awa
 async function ep5Arrive(W){W._e5a=0;const E=ep5(),ok=()=>D===W;cutBars(1);sqBgm('');{const d=cutOv('cutfade');d.style.transition='none';d.style.opacity=1}
  await wait(1200);sqBgm(undefined);await cutFade(0,900);await wait(500);
  await epSay(I4('머쉬와 같은 스승 밑에서 배운 마녀라…….'),I4('이번에는 싸우지 않고 이야기만 듣고 돌아올 수 있으면 좋겠는데.'));
- E.arrived=1;E.st='07';ep5Obj('겨울궁전 가장 깊은 곳(6층)에서 마녀 만나기',null);ep4Clean();if(ok()){W.dlgLock=false;hud()}}
+ E.arrived=1;E.st='07';ep5Obj('겨울궁전 가장 깊은 곳(6층)에서 마녀 만나기',EP2ARW);ep4Clean();if(ok()){W.dlgLock=false;hud()}}
 
 /* 장면 전에는 겨울마녀가 먼저 알아채지 않게 (장면이 끝나면 met) */
 {const _e=eAI;eAI=function(u){try{if(D&&D.ep5&&u.type==='iboss'&&S.ep5&&!S.ep5.met)return}catch(e){}return _e.apply(this,arguments)}}
@@ -10431,6 +10440,7 @@ function ep5Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
   if(D.floor===T.F&&!E.met){const b=D.units.find(u=>u.type===T.boss&&u.hp>0&&u.on);if(b&&cheb(D.lead,b)<=5)return sqRun(()=>ep5Meet(D,b))}
   return}
  const pan=SCREEN==='village'?T2.pan:null;if(!pan||!sqFreeB())return;const vil=sqVil();
+ if(E.st==='07'&&!E.win&&E.obj&&!E.arw)E.arw=EP2ARW; /* 겨울궁전 탐사 중 마을로 돌아오면 지하철 화살표 (예전 세이브 포함) */
  if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(E.win&&(!E.info||!E.rwd)&&vil)return sqRun(ep5Resume);
  if(E.st==='14'&&E.rwd&&vil)return sqRun(ep5s11);
@@ -11006,7 +11016,7 @@ async function ep6s03(){const E=ep6();e4Cut();await wait(300);
 
 /* ---------- 던전 : 스토리 런 표시 ---------- */
 const ep6Run=()=>{const E=ep6();return !!(E&&!E.done&&E.unlock&&!E.kill)};
-{const _s=startMushw;startMushw=function(){const d0=D,r=_s.apply(this,arguments);try{if(D&&D!==d0&&D.th==='mushw'&&ep6Run()){D.ep6=1;const E=ep6();if(E.st==='03'||E.st==='04'){E.st='05';ep6Obj('뒤틀린 버섯숲 가장 깊은 곳(16층)에서 머쉬 토벌하기',null)}}}catch(e){console.error(e)}return r}}
+{const _s=startMushw;startMushw=function(){const d0=D,r=_s.apply(this,arguments);try{if(D&&D!==d0&&D.th==='mushw'&&ep6Run()){D.ep6=1;const E=ep6();if(E.st==='03'||E.st==='04'){E.st='05';ep6Obj('뒤틀린 버섯숲 가장 깊은 곳(16층)에서 머쉬 토벌하기',EP2ARW)}}}catch(e){console.error(e)}return r}}
 /* SCENE 05 : 숲속의 가정집 (15층 최초) */
 async function ep6House(W){const E=ep6(),ok=()=>D===W;W.dlgLock=true;await wait(500);
  await epSay(I4('이런곳에 가정집이라니..'));await epW('님앙!! 수색대가 발견한 장소가 여기임!!','저 안에 김순덕 있는듯함!!');
@@ -11096,6 +11106,7 @@ function ep6Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
   if(D.floor===16&&!E.kill&&(!E.room||!E.met)){const b=D.units.find(u=>u.type==='mushb'&&u.hp>0&&u.on);if(!E.room||(b&&cheb(D.lead,b)<=6))return sqRun(()=>ep6Room(D))}
   return}
  const pan=SCREEN==='village'?T2.pan:null;if(!pan||!sqFreeB())return;const vil=sqVil();
+ if(E.st==='05'&&E.obj&&!E.arw)E.arw=EP2ARW; /* 버섯숲 토벌 중 마을로 돌아오면 지하철 화살표 (예전 세이브 포함) */
  if(E.obj&&!epCur()&&!CUT.arrow&&E.arw)CUT.arrow=E.arw;
  if(E.st==='03'&&pan==='plaza'&&vil)return sqRun(ep6s03);
  if(E.kill&&(!E.s9||!E.rwd)&&vil)return sqRun(ep6Resume);
