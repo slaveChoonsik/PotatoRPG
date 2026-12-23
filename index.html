@@ -379,6 +379,8 @@ body,#cutmono p,#cutsys .cs b,.tutor,.ep0w .ep0o{word-break:keep-all;overflow-wr
 .ckbw{border-radius:2cqw;overflow:hidden}.ckbw i,.albw i{display:block;height:100%;width:0;border-radius:2cqw;background:repeating-linear-gradient(-45deg,#f0b048 0 .8cqw,#ffd27a .8cqw 1.6cqw);transition:width .2s linear}
 .steam{display:flex;align-items:center;justify-content:center;font-size:2.4cqw;color:#fff;opacity:.8;animation:stm 1.4s ease-in-out infinite}
 @keyframes stm{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-.8cqw);opacity:.95}}
+.ckpot{pointer-events:none;background:url(assets/ui/cookpot.png?v=1) 0 0/400% 200% no-repeat;animation:ckpot .6s steps(4) infinite}
+@keyframes ckpot{to{background-position-x:133.333%}}
 .cstab{border-radius:.9cqw}.cstab.on{box-shadow:0 0 0 .25cqw #ffcf70,0 0 1cqw #ffcf70aa!important;background:#ffe0a033!important}
 .cssort i{position:absolute;right:8%;top:22%;font-style:normal;font-size:1.3cqw;color:#fff4e0;background:#6a4048;padding:0 .3cqw;border-radius:.3cqw}
 .cscell{border-radius:10%;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 .2cqw var(--gc)!important}
@@ -2347,7 +2349,7 @@ function cookR(){const W=1672,H=941,st=uiOv('cook','assets/ui/cook.jpg?v=1',W,H)
  if(so&&CK.tab==='r'){const lock=so.lv>kl,free=c.q.indexOf(null);info=`<span>${dishIc(so.id,'sm')}<b>${so.n}</b> · ${so.d} · ${ndTxt(so)} · ⏱ ${fmtT(ckDur(so))}</span><button class="ckgo" data-ck="cook" ${lock||!mealOk(so)||free<0||!T.n?'disabled':''}>${lock?`식당 Lv.${so.lv} 필요`:!T.n?'요리사 필요':free<0?'조리대 가득':'조리하기'}</button>`}
  else if(so){const n=(c.st[so.id]||[]).length,mx=Math.max(...(c.st[so.id]||[1]));info=`<span>${dishIc(so.id,'sm')}<b>${so.n}</b> ×${n} · ${so.d} · 품질 ×${mx.toFixed(2)}</span><button class="ckgo" data-ck="eat" ${b||!n?'disabled':''}>${b?'오늘은 이미 먹었어요':'다같이 먹기'}</button>`}
  else info=`<span class="dim">${b?`오늘의 식사: <b>${b.n}</b> · ${b.d}`:'요리를 고르면 재료와 효과가 보여요. 완성된 요리는 요리 목록에서 먹으면 하루 버프!'}</span>`;
- const q=c.q.map((x,i)=>{const y=[562,717][i],o=x&&MEAL.find(z=>z.id===x.id);return`<div class="ckqi" style="${X(905,y+2,105,102)}">${o?dishIc(o.id):''}</div><div class="ckql" style="${X(1045,y+8,412,44)}">${o?`<b>${o.n}</b> <span id="cktm${i}">${fmtT(x.t0+x.dur-Date.now())}</span>`:'<span class="dim">빈 조리대</span>'}</div><div class="ckbw" style="${X(1047,y+64,410,22)}"><i id="ckbar${i}"></i></div>${o?`<div class="steam" style="${X(1495,y-4,90,50)}">♨</div>`:''}`}).join('');
+ const q=c.q.map((x,i)=>{const y=[562,717][i],o=x&&MEAL.find(z=>z.id===x.id);return`<div class="ckqi" style="${X(905,y+2,105,102)}">${o?dishIc(o.id):''}</div><div class="ckql" style="${X(1045,y+8,412,44)}">${o?`<b>${o.n}</b> <span id="cktm${i}">${fmtT(x.t0+x.dur-Date.now())}</span>`:'<span class="dim">빈 조리대</span>'}</div><div class="ckbw" style="${X(1047,y+64,410,22)}"><i id="ckbar${i}"></i></div>${o?`<div class="ckpot" style="${X(1490,[557,713][i],100,120)};background-position-y:${i*100}%"></div>`:''}`}).join('');
  st.innerHTML=`<button class="uix" style="${X(1604,76,54,54)}" data-ck="close">✕</button>
  <div class="uival" style="${X(1205,20,135,40)}">${numF(S.gold)}</div><div class="uival" style="${X(1475,20,135,40)}">${numF(S.food.p)}</div>
  ${slots}<div class="ckteam" style="${X(428,402,820,30)}">요리력 ${T.pw} · 조리 속도 +${T.sp}% · 대성공 ${T.cr}%${T.n?'':' — 빈 칸(+)을 눌러 요리사를 배치하세요'}</div>
