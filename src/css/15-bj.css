@@ -1,0 +1,31 @@
+/* --- 블랙잭 (27g-bj.js) · #csov 틀 안 --- */
+.bjtab{flex-direction:column;align-items:center;justify-content:space-between;gap:.6cqw;background:radial-gradient(ellipse at 50% 45%,#2f6a4a 0,#1f4a34 55%,#14301f 100%)!important;border-color:#d9a441!important}
+.bjarea{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw}
+.bjrow{display:flex;align-items:center;gap:1.6cqw;min-height:11.5cqw}
+.bjlb{width:9cqw;text-align:right;font-size:1.4cqw;font-weight:900;color:#ffe9b0;text-shadow:0 .12cqw .25cqw #000}
+.bjlb b{display:inline-block;min-width:2.6cqw;margin-left:.3cqw;padding:.05cqw .5cqw;border-radius:1cqw;background:#00000066;color:#fff;text-align:center}
+.bjlb b.bust{background:#c0244a}.bjlb small{font-size:.9cqw;color:#ffcf70}
+.bjhand{display:flex;gap:0;min-width:24cqw}
+.bjc{position:relative;width:7.4cqw;height:10.6cqw;margin-right:-1.6cqw;border-radius:.8cqw;background:linear-gradient(160deg,#fff,#f1ece4);box-shadow:0 .4cqw .8cqw rgba(0,0,0,.45),inset 0 0 0 .12cqw #d8cfc0;color:#1e1e2a;font-family:Georgia,'Times New Roman',serif}
+.bjc.red{color:#c8203a}
+.bjc b{position:absolute;left:.5cqw;top:.35cqw;display:flex;flex-direction:column;align-items:center;font-size:1.55cqw;line-height:1;font-weight:900}
+.bjc b i{font-style:normal;font-size:1.1cqw}
+.bjc b.rv{left:auto;top:auto;right:.5cqw;bottom:.35cqw;transform:rotate(180deg)}
+.bjc em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:3.6cqw}
+.bjc.back{background:repeating-linear-gradient(45deg,#7a2a8a 0 .5cqw,#5a1a6a .5cqw 1cqw);box-shadow:0 .4cqw .8cqw rgba(0,0,0,.45),inset 0 0 0 .35cqw #fff,inset 0 0 0 .5cqw #d9a441}
+.bjc.ghost{background:none;box-shadow:inset 0 0 0 .15cqw #ffffff44;border:0}
+.bjc.new{animation:bjIn .32s cubic-bezier(.2,1.2,.4,1)}
+@keyframes bjIn{from{transform:translate(6cqw,-6cqw) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.bjtab .csctl{flex-wrap:wrap;justify-content:center;color:#ffe9b0;font-weight:800;font-size:1.2cqw}
+.bjbet{color:#ffe680;font-size:1.5cqw}
+.csst .csgo.bjst{background:linear-gradient(#6aa8ff,#2a5ac0);border-color:#d0e4ff}
+.csst .csgo.bjdb{background:linear-gradient(#ffc46a,#c07a20);border-color:#ffe8c0}
+.bjtab .csmsg{min-height:2.2cqw}
+/* --- 하이로우 --- */
+.hlhist{display:flex;min-height:7cqw;transform:scale(.62);transform-origin:50% 100%;margin-bottom:-2cqw;opacity:.85}
+.hlmain{gap:3cqw}.hlcur .bjc{width:10cqw;height:14.3cqw;margin:0}.hlcur .bjc b{font-size:2.1cqw}.hlcur .bjc em{font-size:5cqw}
+.hlinfo{display:flex;flex-direction:column;gap:.5cqw;font-size:1.3cqw;font-weight:800;color:#ffe9b0;text-shadow:0 .12cqw .25cqw #000}
+.hlinfo b{color:#ffe680;font-size:1.6cqw;margin-left:.4cqw}
+.csst .csgo.hlup{background:linear-gradient(#ff6a6a,#c02430);border-color:#ffd0d0}
+.csst .csgo.hldn{background:linear-gradient(#6aa8ff,#2a5ac0);border-color:#d0e4ff}
+.csst .csgo small{font-size:1cqw;opacity:.9}
