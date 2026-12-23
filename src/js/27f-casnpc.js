@@ -4,10 +4,11 @@
    - 사장에게 말 걸기 → 메뉴(슬롯머신 · 홀짝 · 환전·경품 · 이야기). 슬롯머신 줄은 기계라 그대로 앞에서 Z로도 열림.
    - 테이블·카운터 자체에 있던 말 걸기 자리는 직원 자리로 옮김.
    - 환전원은 계산대 뒤(가림 처리)에 서 있어서 계산대 위에 떠 보였음 → 계산대 왼쪽 바닥에 서게 옮김(가림 없음). */
-{const o=CSTF.find(z=>z.id==='cash');if(o){o.x=.776;o.y=.6;delete o.cut}}
+/* 2026-12-23 사용자: 「깃발 있는 곳 빈 공간으로 들어가고, 가려지는 부분은 잘리게」 → 깃발 위 계산대 뒤, 계산대 윗면 뒤쪽 선(y .612)에서 잘라 그림 */
+{const o=CSTF.find(z=>z.id==='cash');if(o){o.x=.877;o.y=.648;o.cut=.612}}
 {const P=T2P.casino,H=P.h.filter(z=>z.id!=='cdice'&&z.id!=='ccounter');
  H.push({id:'cdice',n:'룰렛 딜러 · 홀짝 주사위',r:[.445,.4,.535,.6],door:[.47,.66]},
-        {id:'ccounter',n:'환전원 · 환전소 · 오늘의 경품',r:[.74,.44,.81,.61],door:[.745,.66]});
+        {id:'ccounter',n:'환전원 · 환전소 · 오늘의 경품',r:[.84,.46,.92,.62],door:[.745,.66]});
  P.h=H}
 /* 사장 자리 이름 바꾸기 */
 {const _h=t2H;t2H=P=>{const L=_h(P);if(P!==T2P.casino)return L;for(const z of L)if(z.id==='cboss')z.n='도박장 사장 · 게임 고르기';return L}}

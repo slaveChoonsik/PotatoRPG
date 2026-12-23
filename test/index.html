@@ -3204,7 +3204,7 @@ function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'
  if(T2.pan==='mine')mineDraw(x,r,t);
  if(P.labels){x.save();x.textAlign='center';x.textBaseline='middle';x.font=`bold ${Math.round(r.h*.021)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.fillStyle='#fff3d6';for(const [lx,ly,lt,lw] of P.labels){const fs0=Math.round(r.h*.021);let fs=fs0;if(lw){x.font=`bold ${fs}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;const tw=x.measureText(lt).width,mw=lw*r.w;if(tw>mw)fs=Math.max(8,Math.floor(fs*mw/tw))}x.font=`bold ${fs}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.fillText(lt,r.ox+lx*r.w,r.oy+ly*r.h+fs*.06)}x.restore()}
  t2DrawEx(x,r,t,P);
- for(const o of t2H(P)){const a=.35+.25*Math.sin(t/300),px=r.ox+o.door[0]*r.w,py=r.oy+o.door[1]*r.h;x.save();x.globalCompositeOperation='lighter';x.fillStyle=o===nr?`rgba(255,230,140,${a+.2})`:`rgba(200,170,255,${a*.6})`;x.beginPath();x.ellipse(px,py,r.w*.022,r.w*.009,0,0,7);x.fill();x.restore()}
+ for(const o of (P.noMark?[]:t2H(P))){const a=.35+.25*Math.sin(t/300),px=r.ox+o.door[0]*r.w,py=r.oy+o.door[1]*r.h;x.save();x.globalCompositeOperation='lighter';x.fillStyle=o===nr?`rgba(255,230,140,${a+.2})`:`rgba(200,170,255,${a*.6})`;x.beginPath();x.ellipse(px,py,r.w*.022,r.w*.009,0,0,7);x.fill();x.restore()}
  if(T2.pan==='camp'){const F=S.roster.filter(m=>m.fav).slice(0,CAMPSP.length);F.forEach((m,i)=>{const [fx,fy]=CAMPSP[i],uq=m.uq&&uqOf(m),q=uq&&uq.ws?uq:(!m.uq&&JW[m.job]);if(!q)return;const sh=GIMG(q.ws);if(!sh.complete||!sh.naturalWidth)return;const w=r.w*.05,px=r.ox+fx*r.w,py=r.oy+fy*r.h,L=q.wf.i||q.wf.d,fr=L[Math.floor((t+i*370)/600)%L.length],SS=q.S||120,cut=.62,br=Math.sin(t/700+i)*w*.012;x.imageSmoothingEnabled=true;x.drawImage(sh,fr*SS,0,SS,SS*cut,px-w/2,py-w*cut-w*.06+br,w,w*cut);x.fillStyle='#f3d6f4';x.strokeStyle='#b080c0';x.lineWidth=Math.max(1,w*.03);x.beginPath();x.roundRect(px-w*.38,py-w*.16,w*.76,w*.2,w*.06);x.fill();x.stroke();x.fillStyle='#e4bce8';x.fillRect(px-w*.34,py-w*.12,w*.68,w*.03);x.font=`bold ${Math.max(9,Math.round(r.h*.015))}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.004);x.strokeStyle='#3a1838';x.strokeText(m.name,px,py-w*.7);x.fillStyle='#fff0fa';x.fillText(m.name,px,py-w*.7)})}
  if(P.npc&&P.npc.one){const q=P.npc,sh=GIMG(q.one),hh=r.h*(P.cs||.085)*1.25,px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(px,py,hh*.22,hh*.06,0,0,7);x.fill();if(sh.complete&&sh.naturalWidth){const NH=sh.naturalHeight,k=[.5,1,2,3,4].reduce((b,v)=>Math.abs(NH*v-hh)<Math.abs(NH*b-hh)?v:b,.5),dh=NH*k,dw=sh.naturalWidth*k;x.imageSmoothingEnabled=k<1;x.drawImage(sh,Math.round(px-dw/2),Math.round(py-dh),dw,dh);x.imageSmoothingEnabled=true}x.font=`bold ${Math.round(r.h*.022)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.005);x.strokeStyle='#3a1c10';x.strokeText(q.n,px,py-hh-4);x.fillStyle='#fff0c8';x.fillText(q.n,px,py-hh-4)}
  else if(P.npc&&!(P.npc.hide&&P.npc.hide())){const q=P.npc,sh=GIMG(q.wsp||('assets/j/'+q.ws+'_w.png')),sz=r.h*(P.cs||.085)*1.6,px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(px,py,sz*.2,sz*.06,0,0,7);x.fill();if(sh.complete&&sh.naturalWidth){x.imageSmoothingEnabled=true;const fi=q.fr?q.fr[Math.floor(t/240)%q.fr.length]:0;x.drawImage(sh,fi*120,0,120,120,px-sz/2,py-sz*.97+(q.fr?0:Math.sin(t/400)*sz*.015),sz,sz)}x.font=`bold ${Math.round(r.h*.022)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.005);x.strokeStyle='#2a1030';const ny=q.nb?py+r.h*.035:py-sz*.95;/* nb: 머리 위가 방 이름표와 겹치면 발밑에 이름 */if(!q.nn){x.strokeText(q.n,px,ny);x.fillStyle='#ffe0ff';x.fillText(q.n,px,ny)}}
@@ -11682,6 +11682,40 @@ const CSK=(id,t,i)=>({n:cstById(id).n,f:CSFF(i),t});
   if(o.id==='cdice')cstSay('crou',pick(CSTB.cdice));
   if(o.id==='cslot')cstSay('boss',pick(CSTB.cslot),1800)}
  return _i.apply(this,arguments)}}
+
+/* ---------- 손님: 데리고 있는 대머리 영웅(SQ7UQ)이 랜덤하게 놀러 옴 (2026-12-23 사용자) ----------
+ 도박장에 들어올 때마다 0~3명을 새로 뽑음(가진 대머리가 없으면 아무도 없음). 슬롯 앞은 뒷모습, 나머지는 서 있음.
+ 장식이라 걷는 칸은 막지 않고, 가까이 가면 말풍선 · 누르면 짧은 대사. 컷신 배우(CUT.acts 'cg0~2')로 그림. */
+const CGSP=[[.341,.33,'back','slot'],[.407,.33,'back','slot'],[.470,.33,'back','slot'],[.535,.33,'back','slot'],[.598,.33,'back','slot'],[.664,.33,'back','slot'],
+ [.555,.50,'idle','rou'],[.66,.64,'idle','rou'],[.20,.62,'idle','sofa'],[.30,.47,'idle','sofa'],[.13,.42,'idle','card'],[.86,.42,'idle','card']];
+const CGL={slot:['잭팟 가즈아~!','이번엔 진짜 터진다… 느낌이 와.','감자가… 감자가 사라지고 있어…','한 판만 더! 진짜 마지막!'],
+ rou:['홀이다. 무조건 홀이야.','더블! 더블 나와라!','어제는 짝이었으니까 오늘은 홀이지.'],
+ sofa:['여기 소파 진짜 편하다… 집에 안 갈래.','쉬는 김에 구경 중이야.','사장님이 음료는 공짜래!'],card:['카드 게임 언제 열려요?','딜러님 셔플 솜씨 구경 중~']};
+const CGS={list:[],key:''};
+function cgPick(){const own=[...new Set((S.roster||[]).filter(m=>m.uq&&SQ7UQ.includes(m.uq)&&UNIQ[m.uq]&&UNIQ[m.uq].ws).map(m=>m.uq))];
+ if(!own.length)return[];const n=Math.min(own.length,[0,1,1,2,2,3][Math.random()*6|0]);const sp=CGSP.slice().sort(()=>Math.random()-.5),k=own.slice().sort(()=>Math.random()-.5);
+ const out=[],used=new Set();for(let i=0;i<n;i++){const s=sp.find(q=>!used.has(q[3]+q[0]));if(!s)break;used.add(s[3]+s[0]);out.push({uq:k[i],x:s[0],y:s[1],anim:s[2],kind:s[3]})}return out}
+function cgTick(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const here=cstOn()&&!CUT.on;
+ if(!here){if(CGS.list.length){for(let i=0;i<3;i++)delete CUT.acts['cg'+i];CGS.list=[]}CGS.in=0;return}
+ if(!CGS.in){CGS.in=1;CGS.list=cgPick()}
+ CGS.list.forEach((g,i)=>{const id='cg'+i;if(!CUT.acts[id]||CUT.acts[id].pan!=='casino'){const k=uqActor(g.uq);if(!k)return;const a=cutAct(id,k,g.x,g.y,g.anim,{free:1,ms:g.anim==='idle'?260:400});a.flip=g.x>.5&&g.anim!=='back'?1:0}})}catch(e){console.error('cgTick',e)}}
+setInterval(cgTick,600);
+/* 말풍선: 가까이 가면 한 번 */
+{const _d=cstDraw;cstDraw=function(x,r){_d.apply(this,arguments);if(!cstOn())return;const now=performance.now();
+ CGS.list.forEach((g,i)=>{const a=CUT.acts['cg'+i];if(!a)return;const near=Math.hypot(T2.x-g.x,(T2.y-g.y)*1.3)<.11;
+  if(near&&!g.seen){g.seen=1;g.say={t:pick(CGL[g.kind]),until:now+2400}}else if(!near&&Math.hypot(T2.x-g.x,T2.y-g.y)>.18)g.seen=0;
+  if(g.say&&now<g.say.until){const P=T2P.casino,sz=r.h*(P.cs||.07),H=sz*1.6*102/120,px=r.ox+g.x*r.w,py=r.oy+g.y*r.h,t=g.say.t,fs=Math.max(11,r.h*.019);
+   x.save();x.font=`700 ${fs}px sans-serif`;const tw=Math.min(x.measureText(t).width,r.w*.3),bw=tw+fs*1.2,bh=fs*1.9,bx=Math.min(r.ox+r.w-bw-6,Math.max(r.ox+6,px-bw/2)),by=py-H*1.15-bh;
+   x.fillStyle='rgba(255,250,244,.96)';x.strokeStyle='#6a3a5a';x.lineWidth=2;x.beginPath();x.roundRect(bx,by,bw,bh,bh/2.4);x.fill();x.stroke();x.beginPath();x.moveTo(px-6,by+bh-1);x.lineTo(px,by+bh+8);x.lineTo(px+6,by+bh-1);x.fill();
+   x.fillStyle='#3a1a2e';x.textAlign='center';x.textBaseline='middle';x.fillText(t,bx+bw/2,by+bh/2,tw);x.restore()}})}}
+/* 말 걸기 */
+{const _h=t2H;t2H=P=>{const L=_h(P);if(P!==T2P.casino||!cstOn())return L;return L.concat(CGS.list.map((g,i)=>({id:'cguest'+i,n:(UNIQ[g.uq].name||'손님')+' · 말 걸기',r:[g.x-.03,g.y-.12,g.x+.03,g.y],door:[g.x,Math.min(.93,g.y+(g.anim==='back'?.05:.04))]})))}}
+{const _i=t2Inner;t2Inner=function(o){if(o&&/^cguest\d$/.test(o.id)&&cstOn()&&!CUT.on){const g=CGS.list[+o.id.slice(6)];if(g){const m=(S.roster||[]).find(z=>z.uq===g.uq);dlgShow([{n:UNIQ[g.uq].name,f:m?faceOf(m):'',t:pick(CGL[g.kind])}]);return true}}return _i.apply(this,arguments)}}
+
+/* 바닥의 연보라 자리 표시(문 앞 동그라미)를 도박장에서는 안 그림 (2026-12-23 사용자) — 07 t2 그리기의 P.noMark */
+T2P.casino.noMark=1;
+/* 슬롯머신은 6대 어느 기계 앞에서든 열림 (2026-12-23 사용자) — 같은 id 'cslot'을 기계마다 하나씩 */
+{const P=T2P.casino,XS=[.341,.407,.470,.535,.598,.664];P.h=P.h.filter(z=>z.id!=='cslot').concat(XS.map((x,i)=>({id:'cslot',n:`슬롯머신 ${i+1}번 · 감자 슬롯`,r:[x-.03,.11,x+.03,.31],door:[x,.37]})))}
 /* ===================== SUB QUEST #26 「리본의 비밀」(가제) — 2026-12-23 사용자 기획서 =====================
  개방·시작: 안내 데스크 대머리(26w-desk.js)와 첫 대화 → 자동 시작. 날짜·메인 EP·다른 서브퀘 조건 없음, 1회만.
  SCENE 01 데스크 인사 → 02 실랑이(점점 격해짐) → 너임마번쩍(#07 연출: sqFlash·sqBig·흔들림 + 정수리 빛) → 기절·암전
@@ -12662,10 +12696,11 @@ queueMicrotask(()=>{ACT.sev=()=>startSev();ACT.sevlock=()=>toast('🔒 아직 �
    - 사장에게 말 걸기 → 메뉴(슬롯머신 · 홀짝 · 환전·경품 · 이야기). 슬롯머신 줄은 기계라 그대로 앞에서 Z로도 열림.
    - 테이블·카운터 자체에 있던 말 걸기 자리는 직원 자리로 옮김.
    - 환전원은 계산대 뒤(가림 처리)에 서 있어서 계산대 위에 떠 보였음 → 계산대 왼쪽 바닥에 서게 옮김(가림 없음). */
-{const o=CSTF.find(z=>z.id==='cash');if(o){o.x=.776;o.y=.6;delete o.cut}}
+/* 2026-12-23 사용자: 「깃발 있는 곳 빈 공간으로 들어가고, 가려지는 부분은 잘리게」 → 깃발 위 계산대 뒤, 계산대 윗면 뒤쪽 선(y .612)에서 잘라 그림 */
+{const o=CSTF.find(z=>z.id==='cash');if(o){o.x=.877;o.y=.648;o.cut=.612}}
 {const P=T2P.casino,H=P.h.filter(z=>z.id!=='cdice'&&z.id!=='ccounter');
  H.push({id:'cdice',n:'룰렛 딜러 · 홀짝 주사위',r:[.445,.4,.535,.6],door:[.47,.66]},
-        {id:'ccounter',n:'환전원 · 환전소 · 오늘의 경품',r:[.74,.44,.81,.61],door:[.745,.66]});
+        {id:'ccounter',n:'환전원 · 환전소 · 오늘의 경품',r:[.84,.46,.92,.62],door:[.745,.66]});
  P.h=H}
 /* 사장 자리 이름 바꾸기 */
 {const _h=t2H;t2H=P=>{const L=_h(P);if(P!==T2P.casino)return L;for(const z of L)if(z.id==='cboss')z.n='도박장 사장 · 게임 고르기';return L}}

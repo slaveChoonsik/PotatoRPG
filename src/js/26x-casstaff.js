@@ -53,3 +53,37 @@ const CSK=(id,t,i)=>({n:cstById(id).n,f:CSFF(i),t});
   if(o.id==='cdice')cstSay('crou',pick(CSTB.cdice));
   if(o.id==='cslot')cstSay('boss',pick(CSTB.cslot),1800)}
  return _i.apply(this,arguments)}}
+
+/* ---------- 손님: 데리고 있는 대머리 영웅(SQ7UQ)이 랜덤하게 놀러 옴 (2026-12-23 사용자) ----------
+ 도박장에 들어올 때마다 0~3명을 새로 뽑음(가진 대머리가 없으면 아무도 없음). 슬롯 앞은 뒷모습, 나머지는 서 있음.
+ 장식이라 걷는 칸은 막지 않고, 가까이 가면 말풍선 · 누르면 짧은 대사. 컷신 배우(CUT.acts 'cg0~2')로 그림. */
+const CGSP=[[.341,.33,'back','slot'],[.407,.33,'back','slot'],[.470,.33,'back','slot'],[.535,.33,'back','slot'],[.598,.33,'back','slot'],[.664,.33,'back','slot'],
+ [.555,.50,'idle','rou'],[.66,.64,'idle','rou'],[.20,.62,'idle','sofa'],[.30,.47,'idle','sofa'],[.13,.42,'idle','card'],[.86,.42,'idle','card']];
+const CGL={slot:['잭팟 가즈아~!','이번엔 진짜 터진다… 느낌이 와.','감자가… 감자가 사라지고 있어…','한 판만 더! 진짜 마지막!'],
+ rou:['홀이다. 무조건 홀이야.','더블! 더블 나와라!','어제는 짝이었으니까 오늘은 홀이지.'],
+ sofa:['여기 소파 진짜 편하다… 집에 안 갈래.','쉬는 김에 구경 중이야.','사장님이 음료는 공짜래!'],card:['카드 게임 언제 열려요?','딜러님 셔플 솜씨 구경 중~']};
+const CGS={list:[],key:''};
+function cgPick(){const own=[...new Set((S.roster||[]).filter(m=>m.uq&&SQ7UQ.includes(m.uq)&&UNIQ[m.uq]&&UNIQ[m.uq].ws).map(m=>m.uq))];
+ if(!own.length)return[];const n=Math.min(own.length,[0,1,1,2,2,3][Math.random()*6|0]);const sp=CGSP.slice().sort(()=>Math.random()-.5),k=own.slice().sort(()=>Math.random()-.5);
+ const out=[],used=new Set();for(let i=0;i<n;i++){const s=sp.find(q=>!used.has(q[3]+q[0]));if(!s)break;used.add(s[3]+s[0]);out.push({uq:k[i],x:s[0],y:s[1],anim:s[2],kind:s[3]})}return out}
+function cgTick(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const here=cstOn()&&!CUT.on;
+ if(!here){if(CGS.list.length){for(let i=0;i<3;i++)delete CUT.acts['cg'+i];CGS.list=[]}CGS.in=0;return}
+ if(!CGS.in){CGS.in=1;CGS.list=cgPick()}
+ CGS.list.forEach((g,i)=>{const id='cg'+i;if(!CUT.acts[id]||CUT.acts[id].pan!=='casino'){const k=uqActor(g.uq);if(!k)return;const a=cutAct(id,k,g.x,g.y,g.anim,{free:1,ms:g.anim==='idle'?260:400});a.flip=g.x>.5&&g.anim!=='back'?1:0}})}catch(e){console.error('cgTick',e)}}
+setInterval(cgTick,600);
+/* 말풍선: 가까이 가면 한 번 */
+{const _d=cstDraw;cstDraw=function(x,r){_d.apply(this,arguments);if(!cstOn())return;const now=performance.now();
+ CGS.list.forEach((g,i)=>{const a=CUT.acts['cg'+i];if(!a)return;const near=Math.hypot(T2.x-g.x,(T2.y-g.y)*1.3)<.11;
+  if(near&&!g.seen){g.seen=1;g.say={t:pick(CGL[g.kind]),until:now+2400}}else if(!near&&Math.hypot(T2.x-g.x,T2.y-g.y)>.18)g.seen=0;
+  if(g.say&&now<g.say.until){const P=T2P.casino,sz=r.h*(P.cs||.07),H=sz*1.6*102/120,px=r.ox+g.x*r.w,py=r.oy+g.y*r.h,t=g.say.t,fs=Math.max(11,r.h*.019);
+   x.save();x.font=`700 ${fs}px sans-serif`;const tw=Math.min(x.measureText(t).width,r.w*.3),bw=tw+fs*1.2,bh=fs*1.9,bx=Math.min(r.ox+r.w-bw-6,Math.max(r.ox+6,px-bw/2)),by=py-H*1.15-bh;
+   x.fillStyle='rgba(255,250,244,.96)';x.strokeStyle='#6a3a5a';x.lineWidth=2;x.beginPath();x.roundRect(bx,by,bw,bh,bh/2.4);x.fill();x.stroke();x.beginPath();x.moveTo(px-6,by+bh-1);x.lineTo(px,by+bh+8);x.lineTo(px+6,by+bh-1);x.fill();
+   x.fillStyle='#3a1a2e';x.textAlign='center';x.textBaseline='middle';x.fillText(t,bx+bw/2,by+bh/2,tw);x.restore()}})}}
+/* 말 걸기 */
+{const _h=t2H;t2H=P=>{const L=_h(P);if(P!==T2P.casino||!cstOn())return L;return L.concat(CGS.list.map((g,i)=>({id:'cguest'+i,n:(UNIQ[g.uq].name||'손님')+' · 말 걸기',r:[g.x-.03,g.y-.12,g.x+.03,g.y],door:[g.x,Math.min(.93,g.y+(g.anim==='back'?.05:.04))]})))}}
+{const _i=t2Inner;t2Inner=function(o){if(o&&/^cguest\d$/.test(o.id)&&cstOn()&&!CUT.on){const g=CGS.list[+o.id.slice(6)];if(g){const m=(S.roster||[]).find(z=>z.uq===g.uq);dlgShow([{n:UNIQ[g.uq].name,f:m?faceOf(m):'',t:pick(CGL[g.kind])}]);return true}}return _i.apply(this,arguments)}}
+
+/* 바닥의 연보라 자리 표시(문 앞 동그라미)를 도박장에서는 안 그림 (2026-12-23 사용자) — 07 t2 그리기의 P.noMark */
+T2P.casino.noMark=1;
+/* 슬롯머신은 6대 어느 기계 앞에서든 열림 (2026-12-23 사용자) — 같은 id 'cslot'을 기계마다 하나씩 */
+{const P=T2P.casino,XS=[.341,.407,.470,.535,.598,.664];P.h=P.h.filter(z=>z.id!=='cslot').concat(XS.map((x,i)=>({id:'cslot',n:`슬롯머신 ${i+1}번 · 감자 슬롯`,r:[x-.03,.11,x+.03,.31],door:[x,.37]})))}
