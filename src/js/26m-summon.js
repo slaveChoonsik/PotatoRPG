@@ -51,13 +51,12 @@ function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;
  const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
  const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/(opt.fps||12));
  const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;
-  /* 카드가 열릴 때 빛(2026-12-24 사용자): 카드 자리에서 등급 색 빛이 퍼짐, ★4·★5는 더 크게 */
-  {const b=document.createElement('div'),c=cards[i];b.className='s10burst g'+st;b.style.left=c.style.left;b.style.top=c.style.top;b.style.setProperty('--c1',c.style.getPropertyValue('--c1'));c.after(b);setTimeout(()=>b.remove(),st>=4?1300:900)}try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)};
+  setTimeout(()=>{try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)},st>=4?520:380)};
  const finish=()=>{if(done)return;done=true;flipT.forEach(clearTimeout);cards.forEach((c,i)=>flip(i));
   const r=o.querySelector('.s10res');r.innerHTML=[...res].sort((a,b)=>(GSTAR[b.g]||3)-(GSTAR[a.g]||3)).map(x=>`<span class="mlchip merc s${GSTAR[x.g]||3}">${UNIQ[x.k].face||UNIQ[x.k].img?`<img src="${UNIQ[x.k].face||UNIQ[x.k].img}" alt="">`:''}★${GSTAR[x.g]||3} ${esc(UNIQ[x.k].name)} <b>${x.nw?'NEW':'초월석 +1'}</b></span>`).join('');
   o.querySelector('[data-s10=skip]').hidden=true;o.querySelector('[data-s10=ok]').hidden=false};
  function startFlip(){cards.forEach(c=>c.classList.add('pre'));if(best>=5)try{SFX.play('lvup')}catch(e){}
- cards.forEach((c,i)=>flipT.push(setTimeout(()=>flip(i),900+i*(220+((GSTAR[res[i].g]||3)>=4?260:0)))));flipT.push(setTimeout(finish,900+10*300+600))}
+ let t=900;cards.forEach((c,i)=>{const hi=(GSTAR[res[i].g]||3)>=4;t+=hi?500:0;flipT.push(setTimeout(()=>flip(i),t));t+=hi?1100:560});flipT.push(setTimeout(finish,t+700))}
  const close=()=>{clearInterval(anim);flipT.forEach(clearTimeout);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);
   for(const r of res)if(r.nw&&(GSTAR[r.g]||3)>=4&&S.roster.includes(r.m))(S.acqQ=S.acqQ||[]).push({id:r.m.id,uq:r.k});save();try{render()}catch(e){}};
  const skip=()=>{if(f<24){clearInterval(anim);f=24;setF(23);}finish()};
