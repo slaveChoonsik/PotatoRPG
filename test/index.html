@@ -11077,11 +11077,11 @@ function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소�
  for(let i=0;i<10;i++){const k=sumRoll(),q=UNIQ[k],m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.tixLog=S.tixLog||[]).push([S.day||0,k])}
  if(S.tixLog.length>50)S.tixLog.splice(0,S.tixLog.length-50);dupFold();save();const bg=$('#bgov');if(bg)bg.remove();sum10Fx(res)}
-function sum10Fx(res){SUM.on=true;const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
- o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${SUM10P[i][0]/2.56}%;top:${SUM10P[i][1]/2.56}%;--c1:${c1};--c2:${c2}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
+function sum10Fx(res,opt={}){SUM.on=true;const P10=opt.pos||SUM10P,CSZ=opt.cw?`;width:${opt.cw}%;height:${opt.ch}%`:'';const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${P10[i][0]/2.56}%;top:${P10[i][1]/2.56}%;--c1:${c1};--c2:${c2}${CSZ}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
   <div class="s10res"></div><div class="s10btns"><button class="mlbtn sub" data-s10="skip">모두 뒤집기</button><button class="mlbtn" data-s10="ok" hidden>확인</button></div>`;
  document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
- const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];let f=0,flipT=[],done=false;
+ const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];if(opt.sheet)fx.style.backgroundImage=`url(${opt.sheet})`;let f=0,flipT=[],done=false;
  const setF=n=>{fx.style.backgroundPosition=`${(n%6)/5*100}% ${Math.floor(n/6)/3*100}%`};setF(0);
  const anim=setInterval(()=>{f++;if(f>=24){clearInterval(anim);setF(23);startFlip();return}setF(f);if(f===12)try{SFX.play('boom')}catch(e){}},1000/12);
  const flip=i=>{if(cards[i].classList.contains('on'))return;cards[i].classList.add('on');const st=GSTAR[res[i].g]||3;try{SFX.play(st>=5?'fanfare':st>=4?'drop4':'buy')}catch(e){}if(st>=5)o.classList.add('flash5'),setTimeout(()=>o.classList.remove('flash5'),450)};
@@ -12871,9 +12871,12 @@ queueMicrotask(()=>{const _g=ACT.casgo;ACT.casgo=v=>{if(v==='hl'){closeModal();h
    - 감자 10연성 조건: 수용소 용병 고용(옛 스카우트, 시설 키 tavern) Lv.3 이상. 아래면 잠금 표시.
    - 비용 AL10P 감자(임시 100개). 바로 10명이 나옴(기다리는 시간 없음).
    - 확률·대상은 노예소환권과 같음: sumR()(★3 93%·★4 6%·★5 1% + 용병 고용 Lv당 ★4 +0.5%p·★5 +0.1%p), sumPool(던전 전용 드랍·도야 제외). Lv.1로 나옴.
-   - 연출은 노예소환권 10연속과 같은 sum10Fx. 중복은 dupFold()(초월석). 기록 S.alcLog(최근 50). 결과는 연출 전에 저장.
+   - 연출은 sum10Fx에 사용자 프레임 시트 AL10O(assets/ui/alc10.webp, 24프레임·카드 자리)를 넘겨 씀(노예소환권 10연속은 원래 sum10.webp 그대로). 중복은 dupFold()(초월석). 기록 S.alcLog(최근 50). 결과는 연출 전에 저장.
    - 연금술 체험(서브퀘 #05) 진행 중엔 고르는 창 없이 원래 가마솥 창. */
-const AL10P=100,AL10LV=3;
+const AL10P=100,AL10LV=3,AL10S='assets/ui/alc10.webp?v=1';
+/* 연출 시트: 사용자 프레임 24장(tools/alc10cut.py) — 마지막 프레임의 카드 자리(1024px 그림의 가운데 ÷4 = 256 단위), 카드 크기 % */
+const AL10O={sheet:AL10S,pos:[44,86,128,170,212].map(x=>[x,92.6]).concat([44,86,128,170,212].map(x=>[x,156.4])),cw:13.7,ch:20.4};
+let AL10IMG=null;const al10Pre=()=>{if(!AL10IMG){AL10IMG=new Image();AL10IMG.src=AL10S}return AL10IMG};
 const al10Lv=()=>{try{return fl('tavern')||0}catch(e){return 0}};
 function alc10(){if(typeof SUM!=='undefined'&&SUM.on)return;if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
  if(al10Lv()<AL10LV)return toast(`수용소 용병 고용 Lv.${AL10LV}부터 할 수 있어요 (지금 Lv.${al10Lv()})`);
@@ -12881,8 +12884,9 @@ function alc10(){if(typeof SUM!=='undefined'&&SUM.on)return;if(D||SCREEN!=='vill
  const had=new Set(S.roster.filter(m=>m.uq).map(m=>m.uq)),res=[];S.food.p-=AL10P;
  for(let i=0;i<10;i++){const k=sumRoll(),q=UNIQ[k],m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.alcLog=S.alcLog||[]).push([S.day||0,k])}
- if(S.alcLog.length>50)S.alcLog.splice(0,S.alcLog.length-50);dupFold();save();closeModal();sum10Fx(res)}
-function alcMenu(){const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=sumR(),pc=v=>(v*100).toFixed(1)+'%',E=r.find(x=>x[0]==='E')[1],L=r.find(x=>x[0]==='L')[1];
+ if(S.alcLog.length>50)S.alcLog.splice(0,S.alcLog.length-50);dupFold();save();closeModal();
+ const im=al10Pre(),go=()=>sum10Fx(res,AL10O);if(im.complete&&im.naturalWidth)go();else{let ok=0;const f=()=>{if(ok)return;ok=1;go()};im.addEventListener('load',f,{once:true});im.addEventListener('error',f,{once:true});setTimeout(f,4000)}}
+function alcMenu(){al10Pre();const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=sumR(),pc=v=>(v*100).toFixed(1)+'%',E=r.find(x=>x[0]==='E')[1],L=r.find(x=>x[0]==='L')[1];
  modal(`<div class="mhead"><h2>🧪 연금술사 대머리</h2><button data-act="close" aria-label="닫기">✕</button></div>
  <div class="almenu">
   <button class="btn" data-act="alcPot"><b>가마솥 연성</b><small>골드·감자를 넣고 시간이 지나면 1명</small></button>
