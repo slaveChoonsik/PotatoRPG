@@ -54,7 +54,7 @@ function plan(u,k){
  if(u.side==='a'&&D&&(u.gauge||0)<100)return{err:`궁극기 게이지가 부족해요 (${Math.floor(u.gauge||0)}%) · 때리거나 맞으면 차요`};
  if((s.k==='heal'&&k!=='revive'||k==='dance'||k==='finale')&&D&&!onMap(u.side==='a'?'e':'a').some(e=>e.aware&&cheb(e,u)<=6))return{err:'전투 중(주변에 적이 있을 때)에만 쓸 수 있어요'};
  if(s.tg==='e'){const t=(k==='heartshot'||k==='rapidshot')?snipeT(u):SKRANGED.has(k)?lineFoe(u,5):frontFoe(u);return t?{t,er:Math.max(1,cheb(u,t)),ar:0}:{err:`${(DNAME[u.face]||"앞")} ${SKRANGED.has(k)?'직선 위에':'바로 앞에'} 적이 없어요`}}
- if(s.tg==='ae'){const r=SKAROUND.has(k)?1:k==='pyre'?5:['vow','vow2','genesis2'].includes(k)?4:3;return onMap(u.side==='a'?'e':'a').some(x=>cheb(u,x)<=r)?{er:r,ar:0}:{err:`${r===1?'주변':'반경 3칸 안에'} 적이 없어요`}}
+ if(s.tg==='ae'){const r=s.r||(SKAROUND.has(k)?1:k==='pyre'?5:['vow','vow2','genesis2'].includes(k)?4:3);return onMap(u.side==='a'?'e':'a').some(x=>cheb(u,x)<=r)?{er:r,ar:0}:{err:`${r===1?'주변':`반경 ${r}칸 안에`} 적이 없어요`}}
  if(k==='encore'){return onMap(u.side).some(x=>x!==u&&cheb(u,x)<=3)?{er:0,ar:3}:{err:'곁에 다른 동료가 없어요'}}
  if(s.tg==='s')return{er:k==='thunderfall'?4:1,ar:0};
  return{er:0,ar:3}; // a / aa / da
