@@ -4,7 +4,8 @@
  - 세로 화면은 글자가 너무 작아져서 26y 의 창 그대로. 이 파일은 26y 보다 뒤에 실행돼야 함(파일 이름 26z).
  - 목록은 시설이 칸(6개)보다 많아 스크롤, 한 칸씩 멈춤. 오른쪽: 큰 아이콘·지금/다음/조건 세 줄·재료 4칸·단추(골드는 단추에). */
 const FUL=(typeof FACU!=='undefined'?FACU.map(x=>x[0]):['guild','tavern','inn','forge','alchemy','shop','kitchen','store','farm']).filter(id=>FAC[id]&&BDEF[id]);
-const fuNm=id=>{const r=typeof FACU!=='undefined'&&FACU.find(x=>x[0]===id);return r?r[1]:BDEF[id].n};
+const FUSN={guild:'길드 본부',tavern:'수용소 · 용병 고용',inn:'수용소 · 숙소',shop:'무기·방어구 상점',farm:'서울 감자농장'};   // 그림 창 목록 칸이 좁아 긴 이름은 줄임(긴 이름이면 Lv·별이 밀려남)
+const fuNm=id=>{if(FUSN[id])return FUSN[id];const r=typeof FACU!=='undefined'&&FACU.find(x=>x[0]===id);return r?r[1]:BDEF[id].n};
 const FUV=1,FUA=n=>`assets/ui/fac/${n}.webp?v=${FUV}`;
 const FU={sel:'guild',sc:0};
 const fuPortrait=()=>innerWidth<=innerHeight;

@@ -11218,8 +11218,8 @@ function dlgAuto(d){try{
  칸: 0 앞 · 1 왼쪽 · 2 오른쪽 · 3 뒤 · 4~9 앞 걷기 · 10~15 뒤 걷기 · 16~21 옆 걷기(오른쪽) · 22 인사 · 23 손 흔들기 · 24 안내 · 25 서류 · 26 들썩 · 27 기뻐함.
  데스크(grecep) 뒤에 서 있고, 데스크를 누르면 대사 → 시설 강화(P.build) / 세금·길드 정보(P.guild, 원래 데스크 기능) 고르기.
  이름은 아직 없음(임시 「안내 데스크 대머리」). */
-const DESKP={x:.50,y:.247,cut:.213},DESKA='assets/npc/desk.webp?v=1',DESKN='안내 데스크 대머리';
-const DESKF=i=>`assets/npc/desk_f${i}.png?v=1`,DK=(t,i=0)=>({n:DESKN,f:DESKF(i),t});
+const DESKP={x:.481,y:.245,cut:.26},DESKA='assets/npc/desk.webp?v=1',DESKN='안내 데스크 대머리';
+const DESKOCC='assets/npc/desk_occ.png?v=1',DESKF=i=>`assets/npc/desk_f${i}.png?v=1`,DK=(t,i=0)=>({n:DESKN,f:DESKF(i),t});
 const DESKS={wave:0,clip:0,seen:0};
 EPA.desk={im:DESKA,cw:256,ch:256,ref:205,foot:6,runR:1,F:{front:[0],stand:[0],idle:[0],back:[3],fw:[4,5,6,7,8,9],bw:[10,11,12,13,14,15],run:[16,17,18,19,20,21],bow:[22],wave:[23],point:[24],clip:[25],fidget:[26],happy:[27]}};
 function deskOn(){return SCREEN==='village'&&!D&&typeof T2!=='undefined'&&T2.pan==='ghq1'}
@@ -11232,13 +11232,15 @@ function deskFrame(now){
  if(now>DESKS.clip){DESKS.clip=now+9000+Math.random()*6000;DESKS.pose={f:Math.random()<.7?25:26,t:now+1800}}
  return 0}
 function deskDraw(x,r){if(!deskOn())return;const im=GIMG(DESKA);if(!im.complete||!im.naturalWidth)return;
- const now=performance.now(),P=T2P.ghq1,sz=r.h*(P.cs||.07),chH=sz*1.6*102/120,H=chH*1.22,f=deskFrame(now),k=H/205;
+ const now=performance.now(),P=T2P.ghq1,sz=r.h*(P.cs||.07),chH=sz*1.6*102/120,H=chH*.95,f=deskFrame(now),k=H/205;
  const px=r.ox+DESKP.x*r.w,py=r.oy+DESKP.y*r.h,cut=r.oy+DESKP.cut*r.h,bob=f===0?Math.sin(now/520)*H*.008:0;
  const F=DESKS.fx||{},jx=F.sh?(Math.random()-.5)*H*.035*F.sh:0,jy=F.sh?(Math.random()-.5)*H*.02*F.sh:0;
  x.save();x.beginPath();x.rect(px-256*k,py-256*k-10,512*k,cut-(py-256*k-10));x.clip();x.imageSmoothingEnabled=false;
  x.drawImage(im,f*256,0,256,256,px-128*k+jx,py-250*k+bob+jy,256*k,256*k);
  if(F.red){const c=DESKS.rc||(DESKS.rc=document.createElement('canvas'));c.width=c.height=256;const g=c.getContext('2d');g.clearRect(0,0,256,256);g.globalCompositeOperation='source-over';g.drawImage(im,f*256,0,256,256,0,0,256,256);g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(230,30,40,${Math.min(.5,F.red*.5)})`;g.fillRect(0,0,256,256);x.drawImage(c,0,0,256,256,px-128*k+jx,py-250*k+bob+jy,256*k,256*k)}x.restore();
  /* 정수리 빛 (#26 너임마번쩍): F.glow 0~1+ */
+ /* 계산대·모니터를 바탕 그림에서 다시 덮어 그림 → 데스크 뒤·모니터 뒤에 선 것처럼 (assets/npc/desk_occ.png, 바탕 ghq1 1448×1086 의 622,204 부터 159×80) */
+ {const oc=GIMG(DESKOCC);if(oc.complete&&oc.naturalWidth)x.drawImage(oc,r.ox+622/1448*r.w,r.oy+204/1086*r.h,159/1448*r.w,80/1086*r.h)}
  if(F.glow){const hx=px+jx,hy=py-250*k+56*k+jy,R=H*(.5+F.glow*1.6);x.save();x.globalCompositeOperation='lighter';
   const g=x.createRadialGradient(hx,hy,0,hx,hy,R);g.addColorStop(0,`rgba(255,255,235,${Math.min(1,.55*F.glow)})`);g.addColorStop(.35,`rgba(255,240,170,${Math.min(.8,.35*F.glow)})`);g.addColorStop(1,'rgba(255,220,120,0)');x.fillStyle=g;x.beginPath();x.arc(hx,hy,R,0,7);x.fill();
   x.translate(hx,hy);x.rotate(now/900);x.fillStyle=`rgba(255,250,210,${Math.min(.7,.3*F.glow)})`;for(let i=0;i<12;i++){x.rotate(Math.PI/6);x.beginPath();x.moveTo(0,0);x.lineTo(R*1.25,-R*.06);x.lineTo(R*1.25,R*.06);x.fill()}x.restore()}}
@@ -11255,6 +11257,25 @@ ACT.deskgo=v=>{DESKS.pose={f:v==='build'?24:22,t:performance.now()+1500};P[v]()}
 {const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='grecep'&&deskOn()&&!CUT.on){const l=pick(DESKL);DESKS.pose={f:22,t:performance.now()+1200};dlgShow([DK(l[0],l[1])]).then(deskMenu);return true}return _i(o)}}
 /* 「Z · …」 안내는 주인공 머리 위에 뜨는데, 데스크 바로 앞에서는 안내원 얼굴을 가려서 이때만 주인공 발 아래로 */
 {const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{if(deskOn()){const tp=$('#tprompt'),nr=t2Near();if(tp&&!tp.hidden&&nr&&nr.id==='grecep'){const cv=$('#town2'),r=t2Rect(),dp=cv.width/cv.getBoundingClientRect().width;tp.style.top=(r.oy+T2.y*r.h+r.h*.035)/dp+'px'}}}catch(e){}return r0}}
+/* ===== 길드 시설 강화 창 (2026-12-23 사용자: 이동·회전 삭제, 새 시설 짓기 삭제, 업그레이드만, 우리 마을 건물에 맞게) =====
+ 마을이 한 장짜리 지도(05b-town3)가 되면서 자리 고르기·이동·회전·철거는 의미가 없어져 뺐음.
+ 목록은 마을에 실제 건물이 있고 레벨 효과가 있는 시설만(FACU). 훈련장은 마을에 건물·입구가 없어 뺌, 편의점은 레벨 효과가 없어 뺌.
+ 아직 Lv.0 인 시설(예전 「새 시설」)은 「Lv.1로 열기」로 바로 올림(비용 = 기존 facCost 1단계, 필요한 본부 단계 = BDEF.need).
+ 레벨·비용·효과 계산은 기존 FAC·facCost·facMax·ACT.facup 그대로. */
+const FACU=[['guild','모험가 길드 · 길드 본부'],['tavern','춘식이 수용소 · 용병 고용'],['inn','춘식이 수용소 · 숙소'],['forge','대장간'],['alchemy','마법·잡화점'],['shop','무기·방어구 상점'],['kitchen','춘식이 식당'],['store','일반창고'],['farm','서울 감자농장']];
+/* 이 창은 세로 화면용(26x-facui.js 가 가로 화면이면 그림 창을 띄우고 세로면 여기로 옴) */
+P.build=function(){const st=stageOf();
+ const card=([id,nm])=>{const B0=BDEF[id]||{},F=FAC[id];if(!F)return'';const l=fl(id),t=l+1,top=t>5,c=top?null:facCost(id,t),mx=facMax(id),need=B0.need||1,
+  gl=id==='guild'&&!top&&S.guild.lv<guildNeed(t),locked=!l&&st<need,over=!top&&t>mx;
+  const why=locked?`길드 본부 Lv.${need} 필요`:over?`본부 Lv.${t-1} 필요`:gl?`길드 Lv.${guildNeed(t)} 필요`:'';
+  return`<div class="mc fcu">${II('fac_'+id,'big')}<b>${nm} <span class="tag">${l?'Lv.'+l:'Lv.0'}</span></b><small>${l?F.eff(l):F.d}</small>
+  ${top?'<small>최고 레벨</small>':`<small class="dim">Lv.${t}: ${F.eff(t)}</small><small>${costTxt(c)}</small>${!canCost(c)&&!why?`<small class="bad">${lackTxt(c)}</small>`:''}
+  <button class="pri" data-act="facup2" data-v="${id}" ${why||!canCost(c)?'disabled':''}>${why||(l?'업그레이드':'Lv.1로 열기')}</button>`}</div>`};
+ modal(`<div class="mhead"><h2>길드 시설 강화 <small class="dim">길드 본부 Lv.${st}</small></h2><button data-act="close">닫기</button></div>
+ <div class="row">${Object.keys(RES).filter(k=>!['wheat','carrot','dried'].includes(k)).map(k=>`<span class="tag" title="${RESD[k]}">${RES[k]} ${S.res[k]||0}</span>`).join('')}<span class="tag">골드 ${S.gold}</span></div>
+ <p class="dim">길드 본부 레벨이 오르면 다른 시설을 더 높이 올릴 수 있어요. 시설마다 재료와 골드를 내고 업그레이드해요.</p>
+ <div class="cards">${FACU.map(card).join('')}</div>`,'wide')};
+ACT.facup2=v=>{const B0=BDEF[v]||{};if(!fl(v)&&stageOf()<(B0.need||1))return toast(`길드 본부 Lv.${B0.need} 이 필요해요`);ACT.facup(v)};
 /* ===================== SUB QUEST #26 「리본의 비밀」(가제) — 2026-12-23 사용자 기획서 =====================
  개방·시작: 안내 데스크 대머리(26w-desk.js)와 첫 대화 → 자동 시작. 날짜·메인 EP·다른 서브퀘 조건 없음, 1회만.
  SCENE 01 데스크 인사 → 02 실랑이(점점 격해짐) → 너임마번쩍(#07 연출: sqFlash·sqBig·흔들림 + 정수리 빛) → 기절·암전
@@ -11387,31 +11408,14 @@ function sq28Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')r
 setInterval(sq28Poll,300);
 QLOG.push({id:'SQ_028',no:'28',t:SQ28T,ic:'assets/u/doctor_face.png?v=1',im:'assets/i/potato.png?v=1',fit:1,d:'농장에 들어서자 의사맨이 허겁지겁 달려와 감자를 달라고 했다. 몇 개를 주겠다고 해도 너무 적다더니, 마스터의 지시라며 가진 감자를 전부 가져갔다. 대신 위로금이라며 골드를 건네고 떠났다.',r:()=>['위로금 1,000 골드']});
 Object.assign(QLH,{SQ_028:[['ep1'],'농장에서 감자를 많이 거둔 뒤 농장에 들러 보세요']});
-/* ===== 길드 시설 강화 창 (2026-12-23 사용자: 이동·회전 삭제, 새 시설 짓기 삭제, 업그레이드만, 우리 마을 건물에 맞게) =====
- 마을이 한 장짜리 지도(05b-town3)가 되면서 자리 고르기·이동·회전·철거는 의미가 없어져 뺐음.
- 목록은 마을에 실제 건물이 있고 레벨 효과가 있는 시설만(FACU). 훈련장은 마을에 건물·입구가 없어 뺌, 편의점은 레벨 효과가 없어 뺌.
- 아직 Lv.0 인 시설(예전 「새 시설」)은 「Lv.1로 열기」로 바로 올림(비용 = 기존 facCost 1단계, 필요한 본부 단계 = BDEF.need).
- 레벨·비용·효과 계산은 기존 FAC·facCost·facMax·ACT.facup 그대로. */
-const FACU=[['guild','모험가 길드 · 길드 본부'],['tavern','춘식이 수용소 · 용병 고용'],['inn','춘식이 수용소 · 숙소'],['forge','대장간'],['alchemy','마법·잡화점'],['shop','무기·방어구 상점'],['kitchen','춘식이 식당'],['store','일반창고'],['farm','서울 감자농장']];
-P.build=function(){const st=stageOf();
- const card=([id,nm])=>{const B0=BDEF[id]||{},F=FAC[id];if(!F)return'';const l=fl(id),t=l+1,top=t>5,c=top?null:facCost(id,t),mx=facMax(id),need=B0.need||1,
-  gl=id==='guild'&&!top&&S.guild.lv<guildNeed(t),locked=!l&&st<need,over=!top&&t>mx;
-  const why=locked?`길드 본부 Lv.${need} 필요`:over?`본부 Lv.${t-1} 필요`:gl?`길드 Lv.${guildNeed(t)} 필요`:'';
-  return`<div class="mc fcu">${II('fac_'+id,'big')}<b>${nm} <span class="tag">${l?'Lv.'+l:'Lv.0'}</span></b><small>${l?F.eff(l):F.d}</small>
-  ${top?'<small>최고 레벨</small>':`<small class="dim">Lv.${t}: ${F.eff(t)}</small><small>${costTxt(c)}</small>${!canCost(c)&&!why?`<small class="bad">${lackTxt(c)}</small>`:''}
-  <button class="pri" data-act="facup2" data-v="${id}" ${why||!canCost(c)?'disabled':''}>${why||(l?'업그레이드':'Lv.1로 열기')}</button>`}</div>`};
- modal(`<div class="mhead"><h2>길드 시설 강화 <small class="dim">길드 본부 Lv.${st}</small></h2><button data-act="close">닫기</button></div>
- <div class="row">${Object.keys(RES).filter(k=>!['wheat','carrot','dried'].includes(k)).map(k=>`<span class="tag" title="${RESD[k]}">${RES[k]} ${S.res[k]||0}</span>`).join('')}<span class="tag">골드 ${S.gold}</span></div>
- <p class="dim">길드 본부 레벨이 오르면 다른 시설을 더 높이 올릴 수 있어요. 시설마다 재료와 골드를 내고 업그레이드해요.</p>
- <div class="cards">${FACU.map(card).join('')}</div>`,'wide')};
-ACT.facup2=v=>{const B0=BDEF[v]||{};if(!fl(v)&&stageOf()<(B0.need||1))return toast(`길드 본부 Lv.${B0.need} 이 필요해요`);ACT.facup(v)};
 /* ===== 시설 강화 창 (2026-12-23 사용자 그림) =====
  - 그림 assets/ui/fac/: bg(1672×941, 왼쪽 목록 칸은 지우고 칸 한 줄은 slot 으로 따로), 시설 아이콘 11개, 별, 비활성 단추(btn_off).
  - 26y-facui.js(다른 작업)의 「길드 시설 강화」 창 위에 얹는 그림 화면: 목록·이름은 그쪽 FACU, Lv.0 시설은 그쪽 ACT.facup2 로 바로 열기(「미건설」·자리 고르기·이동·회전·철거 없음, 2026-12-23 사용자).
  - 세로 화면은 글자가 너무 작아져서 26y 의 창 그대로. 이 파일은 26y 보다 뒤에 실행돼야 함(파일 이름 26z).
  - 목록은 시설이 칸(6개)보다 많아 스크롤, 한 칸씩 멈춤. 오른쪽: 큰 아이콘·지금/다음/조건 세 줄·재료 4칸·단추(골드는 단추에). */
 const FUL=(typeof FACU!=='undefined'?FACU.map(x=>x[0]):['guild','tavern','inn','forge','alchemy','shop','kitchen','store','farm']).filter(id=>FAC[id]&&BDEF[id]);
-const fuNm=id=>{const r=typeof FACU!=='undefined'&&FACU.find(x=>x[0]===id);return r?r[1]:BDEF[id].n};
+const FUSN={guild:'길드 본부',tavern:'수용소 · 용병 고용',inn:'수용소 · 숙소',shop:'무기·방어구 상점',farm:'서울 감자농장'};   // 그림 창 목록 칸이 좁아 긴 이름은 줄임(긴 이름이면 Lv·별이 밀려남)
+const fuNm=id=>{if(FUSN[id])return FUSN[id];const r=typeof FACU!=='undefined'&&FACU.find(x=>x[0]===id);return r?r[1]:BDEF[id].n};
 const FUV=1,FUA=n=>`assets/ui/fac/${n}.webp?v=${FUV}`;
 const FU={sel:'guild',sc:0};
 const fuPortrait=()=>innerWidth<=innerHeight;
@@ -11459,6 +11463,58 @@ function fuClick(e){const b=e.target.closest('[data-fu]');if(!b)return;const a=b
 {const old=P.build;P.build=function(){if(fuPortrait()||!S)return old.apply(this,arguments);try{closeModal()}catch(e){}fuOpen()};P.build0=old}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fuov')){e.stopPropagation();fuClose()}},true);
 addEventListener('resize',()=>{if($('#fuov')&&fuPortrait()){fuClose();P.build0()}});
+/* ===================== SUB QUEST #27 「대머리체의 기초」(가제) — 2026-12-23 사용자 기획서 =====================
+ 개방: 미르스타디움 해금(mirOpen) + 메인 EP.06 클리어(S.ep6.done). 방문·클리어 여부, 의사맨 파티 편성은 상관없음.
+ 시작: 개방 뒤 수용소 의사맨(sqdoc)에게 말 걸기. 다른 의사맨 이야기(#02 지팡이·#25 지하철)가 남아 있으면 그쪽 먼저.
+ #25 끝난 날에는 바로 이어지지 않게: #25를 마친 그날은 의사맨에게 한 번 더 말을 걸어야 시작(SQ27G.once).
+ 진행: SCENE 01 대머리체·인사 예절 → SCENE 02 모교 → 워치 「신규 던전 정보」 → 건대부고 해금(schoolUnlock, 이미 열려 있으면 그대로) → 완료.
+ 저장 S.sq.SQ_027: st 'STARTED'→'SCHOOL'→(unlock=1)→'COMPLETED'. 해금 전에 끊기면 다시 처음부터, 해금 뒤 끊기면 마지막 대사·완료만.
+ 강제 이동 없음. 대사는 기획서 원문 그대로. */
+SQIDS.push('SQ_027');
+const SQ27T='대머리체의 기초';
+const sq27=()=>sqQ('SQ_027');
+const SQ27G={once:0};
+const sq27Open=()=>typeof mirOpen==='function'&&mirOpen()&&!!(S.ep6&&S.ep6.done);
+function sq27Doc(){const d0=CUT.acts.docN||{x:.66,y:.45};const dp=cutSnap(T2P.camp,d0.x,d0.y);delete CUT.acts.docN;return cutAct('doc27','doc',dp[0],dp[1],'idle')}
+async function sq27a(){S.sq=S.sq||{};const Q=S.sq.SQ_027={st:'STARTED',openDay:S.day};save();e4Cut();T2.goal=null;
+ const a=sq27Doc();const q=cutSnap(T2P.camp,a.x-.07,a.y+.03);if(Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.03)await cutWalk('me',q[0],q[1],{spd:.2});cutFace('me',1);a.flip=1;await cutCam(a.x-.03,a.y-.02,600);sqBgm('ep0calm');
+ /* SCENE 01 : 대머리체의 기초 */
+ await epSay(M4('심심해요. 뭐 할 거 없어요?'));
+ await epSay(DO('그럼 대머리체나 공부하셈.'));
+ cutEmo('me','sweat',1300);await epSay(M4('…그걸 공부까지 해야 해요?'));
+ await epSay(DO('당연함.'),DO('반갑대머리! 하면 반갑번쩍! 정도로 응대하는 게 매너임.'));
+ await epSay(I4('나름대로 예절도 있는 모양이다.'));
+ cutAnim('doc27','up',{ms:140});cutEmo('doc27','e:shine',1300);await epSay(DO('자. 반갑대머리!'));cutAnim('doc27','idle');
+ await wait(300);await epSay(M4('…반갑번쩍.'));
+ for(let i=0;i<2;i++){a.hop=1;await wait(260);a.hop=0;await wait(200)}cutEmo('doc27','e:heart',1300);await wait(900);
+ await sqCard('SUB QUEST #27',SQ27T,'서브퀘스트 발생!');
+ /* SCENE 02 : 모교 */
+ Q.st='SCHOOL';save();
+ await epSay(DO('가르침을 주다 보니 갑자기 모교 가고싶어짐..'));
+ await epSay(M4('모교요? 어디 나오셨는데요?'));
+ await epSay(DO('건대부고임.'),DO('님도 가보셈. 추억이 많은 곳임.'));
+ try{SFX.play('ep0ping')}catch(e){}epWatchFx('shake');await epW('님앙! 신규 던전 정보 입수했음!');epWatchFx(null);
+ {const Q2=sq27();if(!Q2.unlock){if(!(S.unlock&&S.unlock.school))schoolUnlock();Q2.unlock=1;Q2.unlockDay=S.day;Q2.st='DUNGEON_UNLOCKED'}}await sqCommit(sv=>sv.sq&&sv.sq.SQ_027&&sv.sq.SQ_027.unlock&&sv.unlock&&sv.unlock.school);
+ await sqDark(.9,500);await sqItemAcq({top:'NEW DUNGEON UNLOCKED',title:'신규 던전 건대부고가 해금되었습니다!',img:'assets/school/icon.jpg?v=1',name:'건대부고',desc:'총 8층 · 지하철 → 던전 선택에서 입장',saved:1});
+ await sq27b(true)}
+async function sq27b(live){const Q=sq27();if(!Q)return;
+ if(!live){e4Cut();const a=sq27Doc();a.flip=1;const q=cutSnap(T2P.camp,a.x-.07,a.y+.03);if(T2.pan==='camp'){T2.x=q[0];T2.y=q[1];cutFace('me',1)}}
+ await epSay(I4('고등학교까지 던전인 건 이제 놀랍지도 않다.'));await wait(400);
+ await cutFade(1,700);Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day});await sqCommit(sv=>sv.sq&&sv.sq.SQ_027&&sv.sq.SQ_027.done);
+ delete CUT.acts.doc27;epClear();T2.camX=T2.camY=null;cutEnd();sqBgm(undefined);try{render()}catch(e){}
+ await sqDone('27',SQ27T,'<span>획득 보상</span><p>🏫 신규 던전 건대부고</p>');toast('자동 저장 완료 ✔');await cutFade(0,600)}
+/* 의사맨에게 말 걸기 (기존 의사맨 이야기가 남아 있으면 그쪽 먼저 — #25 감싼 것보다 나중에 감싸서 여기서 먼저 확인) */
+{const _i=t2Inner;t2Inner=o=>{if(o&&o.id==='sqdoc'&&T2.pan==='camp'&&sqFree()&&!SQ.busy&&sq27Open()&&!(S.sq&&S.sq.SQ_027)){
+  const Q2=S.sq&&S.sq.SQ_002,Q25=S.sq&&S.sq.SQ_025;
+  const other=(Q2&&['AVAILABLE','GIVE_WAND'].includes(Q2.st))||(Q25&&!Q25.done);
+  if(!other){if(Q25&&Q25.doneDay===S.day&&!SQ27G.once){SQ27G.once=1;return _i(o)}sqRun(sq27a);return true}}
+ return _i(o)}}
+/* 끊겼을 때: 해금 전이면 기록 지우고 다음에 말 걸면 처음부터, 해금 뒤면 마을에서 마지막 장면·완료만 */
+setInterval(()=>{try{if(typeof S==='undefined'||!S||!S.sq||SCREEN!=='village'||D)return;const Q=S.sq.SQ_027;if(!Q||Q.done)return;
+ if(!Q.unlock&&!SQ.busy&&!CUT.on){delete S.sq.SQ_027;save();return}
+ if(Q.unlock&&sqFreeB())sqRun(()=>sq27b(false))}catch(e){}},1500);
+QLOG.push({id:'SQ_027',no:'27',t:SQ27T,ic:DOCF,im:'assets/school/icon.jpg?v=1',fit:1,d:'머쉬를 토벌하고 심심해하던 차에 의사맨에게 대머리체와 인사 예절을 배웠다. 「반갑대머리!」에는 「반갑번쩍!」으로 응대하는 게 매너라고 한다. 가르치다 보니 모교가 그리워졌다는 의사맨이 건대부고의 위치를 알려 주었다.',r:()=>['신규 던전 건대부고']});
+Object.assign(QLH,{SQ_027:[['ep1'],'미르스타디움이 열리고 메인 EP.06을 마친 뒤 수용소 의사맨에게 말을 걸어 보세요']});
 /* ===================== ★5 궁극기 연출 =====================
    ★5(특별 용병) : 전용 컷인 1.5초(어두운 화면 + 큰 일러스트가 가로질러 지나감 + 금색 별 5개 틀 + 기술 이름)
                    → 맞는 순간 0.1초 멈춤 · 화면 흔들림 · 흰 번쩍임 · 큰 피해 숫자(치명타는 붉게 튀어 오름)

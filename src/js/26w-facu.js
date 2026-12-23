@@ -4,6 +4,7 @@
  아직 Lv.0 인 시설(예전 「새 시설」)은 「Lv.1로 열기」로 바로 올림(비용 = 기존 facCost 1단계, 필요한 본부 단계 = BDEF.need).
  레벨·비용·효과 계산은 기존 FAC·facCost·facMax·ACT.facup 그대로. */
 const FACU=[['guild','모험가 길드 · 길드 본부'],['tavern','춘식이 수용소 · 용병 고용'],['inn','춘식이 수용소 · 숙소'],['forge','대장간'],['alchemy','마법·잡화점'],['shop','무기·방어구 상점'],['kitchen','춘식이 식당'],['store','일반창고'],['farm','서울 감자농장']];
+/* 이 창은 세로 화면용(26x-facui.js 가 가로 화면이면 그림 창을 띄우고 세로면 여기로 옴) */
 P.build=function(){const st=stageOf();
  const card=([id,nm])=>{const B0=BDEF[id]||{},F=FAC[id];if(!F)return'';const l=fl(id),t=l+1,top=t>5,c=top?null:facCost(id,t),mx=facMax(id),need=B0.need||1,
   gl=id==='guild'&&!top&&S.guild.lv<guildNeed(t),locked=!l&&st<need,over=!top&&t>mx;
