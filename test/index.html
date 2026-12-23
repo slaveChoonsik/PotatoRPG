@@ -982,8 +982,8 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 #s10ov.flash5{animation:sumFlash .45s ease-out}
 .s10stage{position:relative;width:min(118vh - 150px,96vw);aspect-ratio:1;margin:-9vh 0 -14vh}
 @media(max-aspect-ratio:1/1){.s10stage{width:min(112vw,100vh - 150px);margin:-4vh 0 -8vh}}
-.s10fx{position:absolute;inset:0;background:url(assets/ui/sum10.webp?v=2) 0 0/600% 400% no-repeat}
-.s10card{position:absolute;width:13.6%;height:18%;transform:translate(-50%,-50%);perspective:400px;cursor:pointer}
+.s10fx{position:absolute;inset:0;background:url(assets/ui/sum10.webp?v=3) 0 0/600% 400% no-repeat}
+.s10card{position:absolute;width:13.7%;height:20.5%;transform:translate(-50%,-50%);perspective:400px;cursor:pointer}
 .s10f{position:absolute;inset:0;border-radius:6%;background:linear-gradient(160deg,#2a1444,#140822);border:2px solid var(--c1);box-shadow:0 0 10px var(--c1);transform:rotateY(90deg);opacity:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .s10card.on .s10f{animation:s10flip .35s ease-out forwards}
 @keyframes s10flip{0%{transform:rotateY(90deg);opacity:1}100%{transform:rotateY(0);opacity:1}}
@@ -11068,10 +11068,10 @@ function tixRates(){const o=document.createElement('div');o.id='mlov';
  document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('.mlx').onclick=cl;o.addEventListener('pointerdown',e=>{if(e.target===o)cl()})}
 ACT.tixRates=()=>tixRates();
 /* ===== 10연속 소환 (노예소환권 10장) =====
- - 연출 그림 assets/ui/sum10.webp: 768px 칸 6×4(원본 256px 시트를 Real-ESRGAN 4배 → 3배 크기, tools/esr.py) = 24프레임(마법진 → 별 → 소용돌이 → 카드 부채 → 카드 10장 두 줄). 12프레임/초.
+ - 연출 그림 assets/ui/sum10.webp: 768px 칸 6×4(사용자 1024px 프레임 24장, tools/sum10cut.py, 2026-12-24) = 24프레임(마법진 → 소용돌이 → 왕관 → 카드 부채 → 카드 10장 두 줄). 12프레임/초.
  - 마지막 프레임의 카드 10장 자리(SUM10P, 칸 기준 비율)에 결과 카드를 겹쳐 한 장씩 뒤집음. ★4 이상은 뒤집기 전에 카드 뒷면이 빛남(.s10g: ★4 보라, ★5 금빛+회전 광선).
  - 확률은 1회와 같음(SUMR). 결과를 다 넣은 뒤 dupFold()로 중복을 초월석으로 바꾸고, 새로 얻은 ★4·★5만 획득 연출(S.acqQ). */
-const SUM10P=[[59.5,110],[94.5,110],[129,110],[164,110],[199.5,110],[59.5,164.5],[94.5,164.5],[129,164.5],[164,164.5],[199.5,164.5]];
+const SUM10P=[[44.1,92.25],[86.1,92.25],[128.1,92.25],[170.1,92.25],[212.1,92.25],[44.1,156],[86.1,156],[128.1,156],[170.1,156],[212.1,156]];
 function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소환권이 10장 필요해요 (보유 ${S.tix||0}장)`);if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
  const had=new Set(S.roster.filter(m=>m.uq).map(m=>m.uq)),res=[];S.tix-=10;
  for(let i=0;i<10;i++){const k=sumRoll(),q=UNIQ[k],m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;
