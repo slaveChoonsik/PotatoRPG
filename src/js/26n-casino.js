@@ -4,12 +4,16 @@
    원래 비밀통로로 가던 춘식이 제작소(lab · 더 깊은 계단 = 주간 레이드)는 「수상한 비밀창고」 문으로 그대로 들어간다.
    골드는 안 쓰고 감자로 코인을 산다: 감자 1 = 코인 10 (CSX.buy), 되팔기 코인 12 = 감자 1 (CSX.sell).
    슬롯(SLS, 9그림, 왼쪽부터 3개 = p3배 · 왼쪽 두 칸 = p2배, 환급률 약 93%) · 홀짝 주사위(홀·짝 ×1.9, 더블 ×5.5).
-   경품은 날마다 바뀜(casShop, 저장마다 다른 씨앗 S.cas.salt + 날짜): 보통 4칸 + 희귀 1칸(60%) + 마지막 칸(대박 12% · 희귀 40%). 보통·희귀는 10%로 특가 −40%. 초월석은 산 순간 그 등급 내 용병 중 초월 자리가 남은 용병에게.
+   경품은 날마다 바뀜(casShop, 저장마다 다른 씨앗 S.cas.salt + 날짜): 보통 4칸 + 희귀 1칸(60%) + 마지막 칸(대박 CJACK=2% · 희귀 40%). 보통·희귀는 10%로 특가 −40%. 초월석은 산 순간 그 등급 내 용병 중 초월 자리가 남은 용병에게.
    저장: S.coin · S.cas={salt,shop:{d,it:[{id,left,sale}]},log,won,lost}. 결과는 연출 전에 바로 저장. */
+/* 대박 경품이 나올 하루 확률 (2026-12-23 사용자: 완전 적은 확률로) */
+const CJACK=.02;
 const CSX={buy:10,sell:12,bets:[10,20,50,100,200,500]};
 /* 슬롯 그림: assets/casino/sym.webp 칸 순서 */
 const SLS=[{n:'감자',w:36,p3:6,p2:2},{n:'고구마',w:24,p3:10,p2:3},{n:'당근',w:15,p3:16,p2:3},{n:'코인',w:9,p3:25,p2:4},{n:'대머리',w:6,p3:40,p2:5},{n:'리본',w:4,p3:60,p2:6},{n:'메타몽',w:3,p3:100,p2:8},{n:'별',w:2,p3:250,p2:12},{n:'왕관',w:1,p3:1000,p2:30}];
 const CASV='?v=1',CASA='assets/casino/';
+/* 코인 그림 (2026-12-23 사용자 그림): 한 개 · 무더기 */
+const CCO=(c='')=>`<img class="ii ${c}" src="${CASA}coin.webp${CASV}" alt="코인">`,CCS=(c='')=>`<img class="ii ${c}" src="${CASA}coins.webp${CASV}" alt="코인">`;
 /* ---------- 경품 목록 (t: 0 보통 · 1 희귀 · 2 대박) — 2026-12-23 사용자: 골드·노예소환권·★3~5 장비·★3~5 초월석·철괴·도핑(물약), ★4·★5는 아주 비싸게 ---------- */
 const casW=st=>{const it=mkWpn(pick(wTypes()),st);S.items.push(it);return it.name};
 /* 초월석: 산 순간, 그 등급 용병 중 초월할 자리가 남은 용병을 먼저 골라 S.trs 에 1개 */
@@ -47,7 +51,7 @@ function casShop(){const c=casS();if(c.shop&&c.shop.d===S.day&&Array.isArray(c.s
  const T=k=>CPOOL.filter(p=>p.t===k),used=[],take=L=>{const a=L.filter(p=>!used.includes(p.id));used.push(a[Math.floor(R()*a.length)].id)};
  for(let i=0;i<4;i++)take(T(0));
  take(R()<.6?T(1):T(0));
- {const r=R();take(r<.12?T(2):r<.52?T(1):T(0))}
+ {const r=R();take(r<CJACK?T(2):r<CJACK+.4?T(1):T(0))}
  c.shop={d:S.day,it:used.map(id=>{const p=CPOOL.find(x=>x.id===id);return{id,left:p.q,sale:p.t<2&&R()<.1?1:0}})};save();return c.shop}
 const casPrice=e=>{const p=CPOOL.find(x=>x.id===e.id);return p?Math.round(p.c*(e.sale?.6:1)):0};
 const casIc=p=>p.tr?`<span class="cstr"><img class="ii" src="${p.img}" alt=""><b>★${p.tr}</b></span>`:p.wic?wIcon({wt:0,wst:p.wic,wset:'rose'},'cswi'):p.img?`<img class="ii" src="${p.img}" alt="">`:II(p.ic);
@@ -58,7 +62,7 @@ function openCasino(mode){if(typeof S==='undefined'||!S)return;casS();CSN.mode=m
 function casClose(){const o=$('#csov');if(o)o.remove();CSN.roll=false}
 function casR(){let o=$('#csov');if(!o){o=document.createElement('div');o.id='csov';o.className='uiov';o.innerHTML='<div class="csst" style="aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9))"></div>';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o&&!CSN.roll)casClose()})}
  const st=o.querySelector('.csst'),c=casS(),T=CSN.tab,dice=CSN.mode==='dice';
- let h=`<div class="cshd"><b>${dice?'룰렛 테이블 · 홀짝 주사위':'카운터'}</b><small>지하 도박장 · 감자 전용</small><span class="cswal"><i>${II('gold')}<em>코인</em><b>${numF(S.coin)}</b></i><i>${II('potato')}<em>감자</em><b>${numF(casPot())}</b></i></span><button class="csx" data-cs="close" aria-label="닫기"><img src="${CASA}b_close.webp${CASV}" alt=""></button></div>`;
+ let h=`<div class="cshd"><b>${dice?'룰렛 테이블 · 홀짝 주사위':'카운터'}</b><small>지하 도박장 · 감자 전용</small><span class="cswal"><i>${CCO()}<em>코인</em><b>${numF(S.coin)}</b></i><i>${II('potato')}<em>감자</em><b>${numF(casPot())}</b></i></span><button class="csx" data-cs="close" aria-label="닫기"><img src="${CASA}b_close.webp${CASV}" alt=""></button></div>`;
  if(!dice)h+=`<div class="cstabs">${[['ex','🥔 환전소'],['prize','🎁 오늘의 경품']].map(([k,n])=>`<button class="${k===T?'on':''}" data-cs="tab" data-v="${k}">${n}</button>`).join('')}</div>`;
  h+=`<div class="csbody ${dice?'solo':''}">`;
  if(dice){const P=[['odd','홀',1.9],['even','짝',1.9],['dbl','더블',5.5]];
@@ -68,14 +72,14 @@ function casR(){let o=$('#csov');if(!o){o=document.createElement('div');o.id='cs
    <div class="csctl"><span>건 코인</span><div class="csbets">${CSX.bets.map(b=>`<button class="${b===CSN.dbet?'on':''}" data-cs="dbet" data-v="${b}" ${S.coin<b?'data-low="1"':''}>${numF(b)}</button>`).join('')}</div><button class="csgo" data-cs="roll" ${CSN.roll||!CSN.pick?'disabled':''}>${CSN.roll?'굴리는 중…':CSN.pick?'굴리기!':'먼저 고르세요'}</button></div></div>`}
  else if(T==='ex'){const n=CSN.n,mxB=casPot(),mxS=Math.floor(S.coin/CSX.sell);
   const num=`<div class="csnum"><button data-cs="n-" data-v="10">−10</button><button data-cs="n-" data-v="1">−1</button><span>${numF(n)}</span><button data-cs="n+" data-v="1">+1</button><button data-cs="n+" data-v="10">+10</button></div>`;
-  h+=`<div class="csex"><div class="csexc"><b>감자 → 코인</b><p>${II('potato')} 1개 = ${II('gold')} ${CSX.buy}개</p>${num}
+  h+=`<div class="csex"><div class="csexc"><b>감자 → 코인</b><p>${II('potato')} 1개 = ${CCS()} ${CSX.buy}개</p>${num}
     <button class="csgo" data-cs="buy" ${n<1||n>mxB?'disabled':''}>감자 ${numF(n)}개 → 코인 ${numF(n*CSX.buy)}개</button><small>보유 감자 ${numF(mxB)}개 <button class="cslink" data-cs="nmax" data-v="b">전부</button></small></div>
-   <div class="csexc"><b>코인 → 감자</b><p>${II('gold')} ${CSX.sell}개 = ${II('potato')} 1개 <em>(수수료 포함)</em></p>${num}
+   <div class="csexc"><b>코인 → 감자</b><p>${CCS()} ${CSX.sell}개 = ${II('potato')} 1개 <em>(수수료 포함)</em></p>${num}
     <button class="csgo" data-cs="sell" ${n<1||n>mxS?'disabled':''}>코인 ${numF(n*CSX.sell)}개 → 감자 ${numF(n)}개</button><small>바꿀 수 있는 감자 ${numF(mxS)}개 <button class="cslink" data-cs="nmax" data-v="s">최대</button></small></div></div>
    <div class="csnote">골드로는 코인을 살 수 없어요. 감자는 감자농장에서 길러요.</div>`}
  else{const sh=casShop();
   h+=`<div class="csprize">${sh.it.map((e,i)=>{const p=CPOOL.find(x=>x.id===e.id);if(!p)return'';const pr=casPrice(e),why=casWhy(p),ok=e.left>0&&S.coin>=pr&&!why;
-   return`<div class="cspz t${p.t} ${e.left>0?'':'sold'}">${p.t===2?'<i class="cstag big">대박!</i>':p.t===1?'<i class="cstag">희귀</i>':''}${e.sale?'<i class="cstag sale">특가 −40%</i>':''}${casIc(p)}<b>${esc(p.n)}</b><em>${why?`<span class="why">${why}</span>`:'남은 수량 '+e.left}</em><button class="csgo" data-cs="prize" data-v="${i}" ${ok?'':'disabled'}>${II('gold')}${e.sale?`<s>${numF(p.c)}</s>`:''}${numF(pr)}</button></div>`}).join('')}</div>
+   return`<div class="cspz t${p.t} ${e.left>0?'':'sold'}">${p.t===2?'<i class="cstag big">대박!</i>':p.t===1?'<i class="cstag">희귀</i>':''}${e.sale?'<i class="cstag sale">특가 −40%</i>':''}${casIc(p)}<b>${esc(p.n)}</b><em>${why?`<span class="why">${why}</span>`:'남은 수량 '+e.left}</em><button class="csgo" data-cs="prize" data-v="${i}" ${ok?'':'disabled'}>${CCO()}${e.sale?`<s>${numF(p.c)}</s>`:''}${numF(pr)}</button></div>`}).join('')}</div>
    <div class="csnote">경품은 날마다 바뀌어요 · 가끔 대박 경품이 들어와요</div>`}
  h+=`</div><div class="cslog">${c.log.length?c.log.map(t=>`<span>${esc(t)}</span>`).join(''):'<span>아직 기록이 없어요</span>'}</div>`;
  st.innerHTML=h;st.onclick=casClick}
@@ -111,7 +115,7 @@ function openSlot(){if(typeof S==='undefined'||!S)return;casS();SL.spin=false;SL
 function slClose(){if(SL.spin)return;SL.auto=0;const o=$('#slov');if(o)o.remove()}
 function slR(){const W=1672,H=941,st=uiOv('slov',CASA+'slotbg.webp'+CASV,W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),b=SL.bet,can=!SL.spin&&S.coin>=b;
  const btn=(k,x,y,s,act,off,tip,cl='')=>`<button class="slb ${cl}" style="${X(x,y,s,s)}" data-sl="${act}" ${off?'disabled':''} aria-label="${tip}" title="${tip}"><img src="${CASA}b_${k}.webp${CASV}" alt=""><img class="p" src="${CASA}b_${k}${k==='close'?'':'_p'}.webp${CASV}" alt=""></button>`;
- let h=`<div class="slval" style="${X(60,92,330,80)}">${II('gold')}<span><em>코인</em><b>${numF(S.coin)}</b></span></div><div class="slval" style="${X(1290,92,330,80)}">${II('potato')}<span><em>감자</em><b>${numF(casPot())}</b></span></div>`;
+ let h=`<div class="slval" style="${X(60,92,330,80)}">${CCS()}<span><em>코인</em><b>${numF(S.coin)}</b></span></div><div class="slval" style="${X(1290,92,330,80)}">${II('potato')}<span><em>감자</em><b>${numF(casPot())}</b></span></div>`;
  h+=`<button class="slttl" style="${X(590,84,490,96)}" data-sl="table"><b>감자 슬롯</b><small>배당표 보기 ▸</small></button>`;
  h+=[468,722,976].map((x,i)=>`<div class="slreel" id="slr${i}" style="${X(x,272,229,388)}">${slReel(i)}</div>`).join('');
  h+=`<div class="slwin" id="slwin" style="${X(468,272,737,388)}"></div>`;
