@@ -71,6 +71,7 @@
 - 이미지 기반 UI: `uiOv(id,img,W,H)` + `PX(x,y,w,h,W,H)`로 이미지 좌표에 버튼 배치.
 - 도야를 만나는 장면은 길드마스터실 카펫 위치 `dyMeet()` (= ghq3 .5, .46)에서 시작.
 - 펫 고유 버프 `PETB`, 요리 버프 `S.buff`(가방→소비에서 먹기), 보상창 `clearRw`.
+- 조리 현황(요리실)에서 조리 중인 칸은 `.ckpot`이 바탕 냄비 위에 불 켜진 냄비(빨강·주황 불꽃·김, 4프레임)를 겹친다. 그림 `assets/ui/cookpot.png`은 `tools/cookpot.py`가 `cook.jpg`에서 냄비 자리를 잘라 만들므로, `cook.jpg`를 바꾸면 다시 돌리고 `?v=`를 올린다.
 - 길드 본부(ghq1~3) 간판 글자는 그림에 새겨져 있다. 바꿀 땐 `tools/ghqsigns.py`의 SIGNS를 고쳐 다시 새기고(원본 그림은 커밋 2cf9117의 `assets/town/ghq*.jpg`) `assets/town/` 주소의 `?v=`를 올린다. 그 위에 글자를 덧그리지 않는다.
 - 던전에서 얻은 펫은 `D.runPets` → `LASTRUN.pets`로 넘어가 보상창(`clearRw`)·귀환창에 나온다.
 - 동료 전투 AI `aAI`, 위험칸 회피 `teleDodge`/`safeStep`, 후퇴 `D.retreat`.
