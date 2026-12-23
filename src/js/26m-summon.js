@@ -32,7 +32,7 @@ function tixRates(){const o=document.createElement('div');o.id='mlov';
 ACT.tixRates=()=>tixRates();
 /* ===== 10연속 소환 (노예소환권 10장) =====
  - 연출 그림 assets/ui/sum10.webp: 256px 칸 6×4 = 24프레임(마법진 → 별 → 소용돌이 → 카드 부채 → 카드 10장 두 줄). 12프레임/초.
- - 마지막 프레임의 카드 10장 자리(SUM10P, 칸 기준 비율)에 결과 카드를 겹쳐 한 장씩 뒤집음.
+ - 마지막 프레임의 카드 10장 자리(SUM10P, 칸 기준 비율)에 결과 카드를 겹쳐 한 장씩 뒤집음. ★4 이상은 뒤집기 전에 카드 뒷면이 빛남(.s10g: ★4 보라, ★5 금빛+회전 광선).
  - 확률은 1회와 같음(SUMR). 결과를 다 넣은 뒤 dupFold()로 중복을 초월석으로 바꾸고, 새로 얻은 ★4·★5만 획득 연출(S.acqQ). */
 const SUM10P=[[59.5,110],[94.5,110],[129,110],[164,110],[199.5,110],[59.5,164.5],[94.5,164.5],[129,164.5],[164,164.5],[199.5,164.5]];
 function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소환권이 10장 필요해요 (보유 ${S.tix||0}장)`);if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
@@ -41,7 +41,7 @@ function tix10(){if(SUM.on)return;if(!((S.tix||0)>=10))return toast(`노예소�
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.tixLog=S.tixLog||[]).push([S.day||0,k])}
  if(S.tixLog.length>50)S.tixLog.splice(0,S.tixLog.length-50);dupFold();save();const bg=$('#bgov');if(bg)bg.remove();sum10Fx(res)}
 function sum10Fx(res){SUM.on=true;const o=document.createElement('div');o.id='s10ov';const best=Math.max(...res.map(r=>GSTAR[r.g]||3));
- o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${SUM10P[i][0]/2.56}%;top:${SUM10P[i][1]/2.56}%;--c1:${c1};--c2:${c2}"><div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
+ o.innerHTML=`<div class="s10stage"><div class="s10fx"></div>${res.map((r,i)=>{const u=UNIQ[r.k],st=GSTAR[r.g]||3,[c1,c2]=SUMC[r.g]||SUMC.R;return`<div class="s10card g${st}" style="left:${SUM10P[i][0]/2.56}%;top:${SUM10P[i][1]/2.56}%;--c1:${c1};--c2:${c2}">${st>=4?'<div class="s10g"><b></b><i></i><i></i><i></i></div>':''}<div class="s10f">${u.face||u.img?`<img src="${u.face||u.img}" alt="">`:''}<i>${'★'.repeat(st)}</i></div></div>`}).join('')}</div>
   <div class="s10res"></div><div class="s10btns"><button class="mlbtn sub" data-s10="skip">모두 뒤집기</button><button class="mlbtn" data-s10="ok" hidden>확인</button></div>`;
  document.body.appendChild(o);try{SFX.play('lvup')}catch(e){}
  const fx=o.querySelector('.s10fx'),cards=[...o.querySelectorAll('.s10card')];let f=0,flipT=[],done=false;
@@ -51,7 +51,8 @@ function sum10Fx(res){SUM.on=true;const o=document.createElement('div');o.id='s1
  const finish=()=>{if(done)return;done=true;flipT.forEach(clearTimeout);cards.forEach((c,i)=>flip(i));
   const r=o.querySelector('.s10res');r.innerHTML=[...res].sort((a,b)=>(GSTAR[b.g]||3)-(GSTAR[a.g]||3)).map(x=>`<span class="mlchip merc s${GSTAR[x.g]||3}">${UNIQ[x.k].face||UNIQ[x.k].img?`<img src="${UNIQ[x.k].face||UNIQ[x.k].img}" alt="">`:''}★${GSTAR[x.g]||3} ${esc(UNIQ[x.k].name)} <b>${x.nw?'NEW':'초월석 +1'}</b></span>`).join('');
   o.querySelector('[data-s10=skip]').hidden=true;o.querySelector('[data-s10=ok]').hidden=false};
- function startFlip(){cards.forEach((c,i)=>flipT.push(setTimeout(()=>flip(i),200+i*(220+((GSTAR[res[i].g]||3)>=4?260:0)))));flipT.push(setTimeout(finish,200+10*300+600))}
+ function startFlip(){cards.forEach(c=>c.classList.add('pre'));if(best>=5)try{SFX.play('lvup')}catch(e){}
+ cards.forEach((c,i)=>flipT.push(setTimeout(()=>flip(i),900+i*(220+((GSTAR[res[i].g]||3)>=4?260:0)))));flipT.push(setTimeout(finish,900+10*300+600))}
  const close=()=>{clearInterval(anim);flipT.forEach(clearTimeout);o.remove();SUM.on=false;document.removeEventListener('keydown',kd,true);
   for(const r of res)if(r.nw&&(GSTAR[r.g]||3)>=4&&S.roster.includes(r.m))(S.acqQ=S.acqQ||[]).push({id:r.m.id,uq:r.k});save();try{render()}catch(e){}};
  const skip=()=>{if(f<24){clearInterval(anim);f=24;setF(23);}finish()};

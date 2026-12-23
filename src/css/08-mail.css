@@ -76,3 +76,15 @@ body.cutmode .mailb{opacity:0!important;pointer-events:none!important}
 .s10res .s5{border-color:#ffc23a;box-shadow:0 0 8px #ffc23a88}.s10res .s4{border-color:#b67cff}
 .s10btns{position:relative;z-index:1;display:flex;gap:8px}
 .s10rate{margin-top:4px;padding:2px 8px;min-height:0;border-radius:6px;border:1px solid #e8b65a99;background:#2a1444;color:#ffe0b0;font-size:12px;font-weight:700}
+.s10g{position:absolute;inset:-38% -45%;pointer-events:none;opacity:0;transition:opacity .35s;mix-blend-mode:screen}
+.s10card.pre .s10g{opacity:1}
+.s10card.on .s10g{animation:s10gOut .5s ease-out forwards}
+@keyframes s10gOut{0%{opacity:1;transform:scale(1)}40%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:scale(1.6)}}
+.s10g b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,transparent 34%,color-mix(in srgb,var(--c1) 85%,transparent) 50%,transparent 74%);animation:s10gP 1s ease-in-out infinite alternate}
+.s10card.g5 .s10g b{background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 35%,transparent) 0,transparent 30%,var(--c1) 50%,transparent 76%)}
+@keyframes s10gP{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.05)}}
+.s10g i{position:absolute;left:50%;bottom:20%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--c2);box-shadow:0 0 6px var(--c1);animation:s10gU 1.2s linear infinite;opacity:0}
+.s10g i:nth-child(2){left:30%;animation-delay:.4s}.s10g i:nth-child(3){left:68%;animation-delay:.8s}.s10g i:nth-child(4){left:46%;animation-delay:.2s}
+@keyframes s10gU{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-120%)}}
+.s10card.g5 .s10g::before{content:'';position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c1) 55%,transparent) 0 8deg,transparent 8deg 30deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 75%);mask:radial-gradient(closest-side,#000 30%,transparent 75%);animation:sumRot 3s linear infinite}
+.s10card.g5 .s10g b{animation-duration:.6s}
