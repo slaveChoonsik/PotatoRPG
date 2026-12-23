@@ -1,0 +1,68 @@
+/* ===== 비밀통로 지하 도박장 (26n-casino.js) — 그림 없이 CSS로만 ===== */
+.csst{position:relative;container-type:inline-size;user-select:none;animation:sqPop .45s cubic-bezier(.2,1.4,.4,1);display:flex;flex-direction:column;box-sizing:border-box;padding:1.4cqw 1.8cqw 1.2cqw;gap:1cqw;border-radius:1.2cqw;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 38%,rgba(40,120,70,.55),transparent 62%),repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 .4cqw,transparent .4cqw .8cqw),linear-gradient(#123a24,#0a2216 70%,#071810);
+ box-shadow:inset 0 0 0 .35cqw #c9963a,inset 0 0 0 .6cqw #4a2a10,inset 0 0 3cqw rgba(0,0,0,.7),0 1cqw 3cqw rgba(0,0,0,.6);color:#fff6e0}
+.csst button{font-family:inherit;cursor:pointer;margin:0}
+.cshd{display:flex;align-items:center;gap:1.2cqw;padding:0 .4cqw}
+.cshd>b{font-size:2.6cqw;font-weight:900;color:#ffd86b;letter-spacing:.1cqw;text-shadow:0 .2cqw 0 #6a3a08,0 0 1.2cqw rgba(255,200,80,.5)}
+.cshd>small{font-size:1.1cqw;color:#b9e0c4;margin-top:.8cqw}
+.cswal{margin-left:auto;display:flex;gap:.8cqw}
+.cswal i{display:flex;align-items:center;gap:.5cqw;font-style:normal;background:rgba(0,0,0,.45);border:.12cqw solid #c9963a;border-radius:3cqw;padding:.3cqw 1.1cqw .3cqw .4cqw}
+.cswal .ii{width:2.4cqw;height:2.4cqw}.cswal em{font-style:normal;font-size:1cqw;color:#d6c79c}.cswal b{font-size:1.5cqw;min-width:5cqw;text-align:right}
+.csst .csx{width:3.4cqw;height:3.4cqw;border-radius:50%;border:.15cqw solid #ffd86b;background:#4a1d10;color:#ffe9b0;font-size:1.6cqw;font-weight:900}
+.cstabs{display:flex;gap:.6cqw}
+.csst .cstabs button{flex:1;padding:.7cqw 0;border-radius:.8cqw .8cqw 0 0;background:linear-gradient(#2b5a3c,#183a26);border:.12cqw solid #5f9a72;border-bottom:0;color:#cfe8d6;font-size:1.35cqw;font-weight:800}
+.csst .cstabs button.on{background:linear-gradient(#ffd86b,#d99a2a);color:#3a1d04;border-color:#ffe9a8;box-shadow:0 0 1cqw rgba(255,210,100,.5)}
+.csst .cstabs button:disabled{opacity:.6}
+.csbody{flex:1;min-height:0;display:flex;gap:1.4cqw;align-items:stretch;background:rgba(0,0,0,.25);border:.12cqw solid #5f9a72;border-radius:0 0 1cqw 1cqw;padding:1.2cqw}
+.csslot,.csdice{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
+.csreels{display:flex;gap:1cqw;padding:1cqw 1.4cqw;border-radius:1.4cqw;background:linear-gradient(#6a1a1a,#3a0a0a);box-shadow:inset 0 0 0 .3cqw #ffd86b,0 .6cqw 1.4cqw rgba(0,0,0,.6)}
+.csreel{width:10cqw;height:10cqw;border-radius:.8cqw;background:linear-gradient(#fffaf0,#e8dcc0 55%,#c9b88f);box-shadow:inset 0 .5cqw 1cqw rgba(0,0,0,.35),inset 0 -.4cqw .8cqw rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.csreel .ii{width:7cqw;height:7cqw}
+.csreel.run .ii{filter:blur(.12cqw);transform:translateY(-.3cqw)}
+.csreels.jack{animation:csjack .5s ease-in-out 4}
+@keyframes csjack{50%{box-shadow:inset 0 0 0 .3cqw #fff,0 0 4cqw #ffd86b}}
+.csmsg{min-height:2.4cqw;font-size:1.6cqw;font-weight:900;color:#ffe680;text-shadow:0 .15cqw .3cqw #000;text-align:center}
+.csctl{display:flex;align-items:center;gap:1cqw}
+.csctl>span{font-size:1.1cqw;color:#b9e0c4}
+.csbets{display:flex;gap:.4cqw}
+.csst .csbets button{min-width:4.6cqw;padding:.45cqw .6cqw;border-radius:.6cqw;background:#183a26;border:.12cqw solid #5f9a72;color:#e8f5ea;font-size:1.2cqw;font-weight:800}
+.csst .csbets button.on{background:#ffd86b;color:#3a1d04;border-color:#fff2c0}
+.csst .csbets button[data-low]{opacity:.45}
+.csst .csgo{padding:.7cqw 2cqw;border-radius:3cqw;background:linear-gradient(#ff7a5a,#c8301e);border:.18cqw solid #ffd0a0;color:#fff;font-size:1.5cqw;font-weight:900;text-shadow:0 .12cqw 0 #6a1006;box-shadow:0 .35cqw 0 #6a1006,0 .6cqw 1cqw rgba(0,0,0,.4);display:inline-flex;align-items:center;gap:.4cqw}
+.csst .csgo:active{transform:translateY(.25cqw);box-shadow:0 .1cqw 0 #6a1006}
+.csst .csgo:disabled{filter:grayscale(.8) brightness(.7);cursor:default}
+.csgo .ii{width:1.8cqw;height:1.8cqw}
+.cstable{width:19cqw;flex:none;display:flex;flex-direction:column;gap:.25cqw;background:rgba(0,0,0,.35);border:.12cqw solid #c9963a;border-radius:1cqw;padding:.8cqw 1cqw}
+.cstable>b{text-align:center;font-size:1.25cqw;color:#ffd86b}
+.cstable p{margin:0;display:flex;align-items:center;gap:.1cqw;font-size:1.2cqw}.cstable p .ii{width:2.1cqw;height:2.1cqw}.cstable em{margin-left:auto;font-style:normal;font-weight:900;color:#ffe680}
+.cstable .cs2{font-size:.9cqw;color:#b9e0c4;justify-content:center;margin-top:.3cqw}
+.csdd{display:flex;gap:2cqw}
+.csdie{width:9cqw;height:9cqw;border-radius:1.4cqw;background:linear-gradient(145deg,#fff,#e9e2d4);box-shadow:inset 0 -.5cqw 1cqw rgba(0,0,0,.18),0 .6cqw 1.2cqw rgba(0,0,0,.55);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:1.2cqw;box-sizing:border-box;gap:.3cqw}
+.csdie i{border-radius:50%}.csdie i.on{background:radial-gradient(circle at 35% 35%,#c0303a,#6a0a14)}
+.csdie.run{animation:csdr .16s linear infinite}
+@keyframes csdr{50%{transform:rotate(14deg) translateY(-.5cqw)}}
+.cspick{display:flex;gap:.8cqw}
+.csst .cspick button{display:flex;flex-direction:column;align-items:center;width:13cqw;padding:.6cqw;border-radius:1cqw;background:#183a26;border:.14cqw solid #5f9a72;color:#e8f5ea}
+.csst .cspick button b{font-size:1.8cqw}.csst .cspick button small{font-size:.85cqw;color:#b9e0c4}
+.csst .cspick button.on{background:linear-gradient(#ffd86b,#d99a2a);border-color:#fff2c0;color:#3a1d04}.csst .cspick button.on small{color:#5a3608}
+.csex{flex:1;display:flex;gap:1.4cqw}
+.csexc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;background:rgba(0,0,0,.3);border:.12cqw solid #c9963a;border-radius:1.2cqw;padding:1cqw}
+.csexc>b{font-size:1.8cqw;color:#ffd86b}.csexc p{margin:0;display:flex;align-items:center;gap:.4cqw;font-size:1.4cqw}.csexc p .ii{width:2.6cqw;height:2.6cqw}.csexc p em{font-style:normal;font-size:.95cqw;color:#b9e0c4}
+.csexc small{font-size:1.05cqw;color:#cfe8d6;display:flex;align-items:center;gap:.6cqw}
+.csnum{display:flex;align-items:center;gap:.4cqw}.csnum span{min-width:7cqw;text-align:center;font-size:2cqw;font-weight:900}
+.csst .csnum button{padding:.4cqw .7cqw;border-radius:.6cqw;background:#183a26;border:.12cqw solid #5f9a72;color:#e8f5ea;font-size:1.1cqw;font-weight:800}
+.csst .cslink{padding:.15cqw .7cqw;border-radius:2cqw;background:#2b5a3c;border:.1cqw solid #8fc4a0;color:#fff;font-size:.95cqw}
+.csnote{position:absolute;left:0;right:0;bottom:4.2cqw;text-align:center;font-size:.95cqw;color:#9cc7aa;pointer-events:none}
+.csbody{position:relative}
+.csbody:has(.csex),.csbody:has(.csprize){padding-bottom:2.4cqw}
+.csnote{position:static;align-self:center}
+.csbody:has(.csex),.csbody:has(.csprize){flex-direction:column}
+.csprize{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw}
+.cspz{display:grid;grid-template:auto auto/5cqw 1fr auto;align-items:center;column-gap:.8cqw;background:rgba(0,0,0,.32);border:.12cqw solid #c9963a;border-radius:1cqw;padding:.7cqw .9cqw}
+.cspz .ii{grid-row:1/3;width:5cqw;height:5cqw;object-fit:contain}
+.cspz b{font-size:1.4cqw}.cspz small{grid-column:2;font-size:.9cqw;color:#b9e0c4}.cspz em{grid-column:3;grid-row:1;font-style:normal;font-size:.9cqw;color:#ffe0a0;text-align:right}
+.csst .cspz .csgo{grid-column:3;grid-row:2;padding:.35cqw 1cqw;font-size:1.15cqw}
+.cspz.sold{opacity:.5}
+.cslog{display:flex;gap:1.2cqw;overflow:hidden;white-space:nowrap;font-size:.95cqw;color:#9cc7aa;padding:0 .4cqw;height:1.4cqw}
+.cspz .csgo .ii{grid-row:auto;width:1.8cqw;height:1.8cqw}.cspz>.ii{grid-row:1/3}.csexc{justify-content:center;max-height:100%}
