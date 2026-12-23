@@ -131,7 +131,7 @@ function jfix(t){return typeof t!=='string'?t:t.replace(/([가-힣])(이\(가\)|
 function toast(t){t=jfix(t);const box=$('#toast');if(!box)return;const same=[...box.children].find(c=>c.dataset.t===t);if(same){same.dataset.n=(+same.dataset.n||1)+1;same.textContent=t+' ×'+same.dataset.n;clearTimeout(same._tm);same._tm=setTimeout(()=>same.remove(),2700);return}
  const d=document.createElement('div');d.dataset.t=t;d.textContent=t;box.appendChild(d);d._tm=setTimeout(()=>d.remove(),2700);while(box.children.length>3)box.firstChild.remove()}
 function modal(html,cls=''){const m=$('#modal');if(m.hidden)try{SFX.play('open')}catch(e){}m.innerHTML=`<div class="modal ${cls}" role="dialog">${html}</div>`;m.hidden=false}
-function closeModal(){if(!$('#modal').hidden)try{SFX.play('close')}catch(e){}$('#modal').hidden=true;$('#modal').innerHTML=''}
+function closeModal(){if(!$('#modal').hidden)try{SFX.play('close')}catch(e){}$('#modal').hidden=true;$('#modal').innerHTML='';$('#modal').style.zIndex=''}
 
 
 /* ---------- 부산물 / 장비 ---------- */

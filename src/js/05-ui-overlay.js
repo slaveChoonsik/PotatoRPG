@@ -297,7 +297,7 @@ function openMdet(id){const m=byId(id);if(!m)return;closeModal();const W=1448,H=
   if(a==='tip')return toast(t.dataset.tip);
   if(a==='eq'){$('#mdov').remove();return P.eq(m.id)}
   if(a==='party'){ACT.tp2(m.id);closeModal();return openMdet(m.id)}
-  if(a==='ult'){const k=uk,l=ul;modal(`<div class="mhead"><h2>${SK[k].n} Lv.${l}</h2><button data-act="close">닫기</button></div><p>${SK[k].d}</p><p class="dim">${skInfo(m,k)}${l<5?` · Lv.5: ${skL5(k)}`:''}</p><p>남은 포인트 ${spLeft(m)}</p><button class="pri" data-act="skup" data-v="${m.id}|${k}" ${spLeft(m)<1||l>=5?'disabled':''}>${l>=5?'최대':'강화'}</button>`)}}}
+  if(a==='ult'){const k=uk,l=ul;modal(`<div class="mhead"><h2>${SK[k].n} Lv.${l}</h2><button data-act="close">닫기</button></div><p>${SK[k].d}</p><p class="dim">${skInfo(m,k)}${l<5?` · Lv.5: ${skL5(k)}`:''}</p><p>남은 포인트 ${spLeft(m)}</p><button class="pri" data-act="skup" data-v="${m.id}|${k}" ${spLeft(m)<1||l>=5?'disabled':''}>${l>=5?'최대':'강화'}</button>`);const z=$('#modal');if(z)z.style.zIndex=70 /* 상세 창(#mdov 60)에 가리지 않게. closeModal·openMdet 에서 되돌림 */}}}
 queueMicrotask(()=>{P._mdetOld=P.mdet;P.mdet=id=>openMdet(id)});
 
 /* ===== 던전 선택 UI (assets/ui/dsel.jpg 1672x941) ===== */
