@@ -9,3 +9,7 @@
 
 .dgn .dbot .dbsl{display:flex;gap:calc(var(--u)*.45)}
 .dgn .dbot .u2slot.emp{opacity:.55;pointer-events:none}
+/* 편의점 상품 칸 그림 (cvs_items.png 8칸 시트) */
+.u2slot.cvf .cvsi{display:block;width:74%;aspect-ratio:1;background:url(assets/ui/cvs_items.png?v=1) 0 0/800% 100% no-repeat}
+.u2slot.cvf .cvim{width:74%;height:74%;object-fit:contain}
+.bgsl .cvsi,.bgic .cvsi{display:block;width:80%;aspect-ratio:1;margin:auto;background:url(assets/ui/cvs_items.png?v=1) 0 0/800% 100% no-repeat}
