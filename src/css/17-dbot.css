@@ -1,6 +1,7 @@
-/* --- 던전 아래 가운데 물약·귀환 줄 (10-dungeon-floor.js hud, 2026-12-25 사용자: 위쪽 파티장 정보창 삭제) --- */
-.dgn .dbot{left:50%;bottom:calc(var(--u)*1.1);top:auto;transform:translateX(-50%);display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.45) calc(var(--u)*.7);border-radius:calc(var(--u)*1.6);background:linear-gradient(#3a1c46e6,#24102ee6);box-shadow:0 0 0 calc(var(--u)*.16) #e9b866,0 calc(var(--u)*.3) calc(var(--u)*.9) #0009;pointer-events:auto;z-index:5}
-.dgn .dbot .u2slot{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6)}
+/* --- 던전 물약·귀환 (10-dungeon-floor.js hud) ---
+   2026-12-25 사용자: 위쪽 파티장 정보창 삭제 → 「상자로 묶지 말고 로그 위 빈 공간에 나열」.
+   전투 로그 창(.dlogw, 가운데 아래·폭 34u·높이 8u·아래 0.9u, shell.html 106줄) 바로 위, 로그 왼쪽 끝에 맞춰 테두리 없이 나란히. 휴대폰은 로그와 같은 zoom(1.22, 10-mobile.css) */
+.dgn .dbot{left:calc(50% - var(--u)*17);bottom:calc(var(--u)*9.5);top:auto;transform:none;display:flex;align-items:flex-end;gap:calc(var(--u)*.5);padding:0;background:none;box-shadow:none;border:0;pointer-events:auto;z-index:5}
+.dgn .dbot .u2slot{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4)}
 .dgn .dbot .u2slot .cnt{font-size:calc(var(--u)*.9)}
-.dgn .dbot .u2btn{height:calc(var(--u)*3.2);font-size:calc(var(--u)*1.15);padding:0 calc(var(--u)*1.1)}
-.dgn .dbot:not(:has(.u2slot)){padding:calc(var(--u)*.4)}
+.dgn .dbot .u2btn{height:calc(var(--u)*3);font-size:calc(var(--u)*1.1);padding:0 calc(var(--u)*1)}
