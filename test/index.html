@@ -7466,7 +7466,7 @@ function cutPath(P,x0,y0,x1,y1,noBlk){if(!P||!P.mask)return[[x1,y1]];if(!P._m)P.
 
 /* ---------- 배우(정장대머리·의사맨) ---------- */
 /* 정장대머리도 플레이어처럼 못 가는 곳(벽·분수·가구)에 서거나 지나가지 않게: 가장 가까운 걸을 수 있는 곳으로 붙여요 */
-const WALKERS={suit:1,doc:1};
+const WALKERS={suit:1,doc:1,doc4:1};
 /* 걸을 수 있는 칸을 덩어리로 나눠 가장 큰 덩어리(맵의 본 바닥)를 기억 — 작은 고립 칸에 끼지 않게 */
 function t2Main(P){if(P._main)return P._main;if(!P._m)P._m=P.mask.split('|');const M=P._m,H=M.length,W=M[0].length,lab=new Int32Array(W*H).fill(-1);let best=-1,bestN=0,id=0;
  for(let i=0;i<W*H;i++){if(lab[i]>=0||M[(i/W)|0][i%W]!=='1')continue;const q=[i];lab[i]=id;for(let h=0;h<q.length;h++){const c=q[h],cx=c%W,cy=(c/W)|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+a,ny=cy+b;if(nx<0||ny<0||nx>=W||ny>=H)continue;const k=ny*W+nx;if(lab[k]>=0||M[ny][nx]!=='1')continue;lab[k]=id;q.push(k)}}if(q.length>bestN){bestN=q.length;best=id}id++}
@@ -7483,7 +7483,7 @@ function cutAct(id,k,x,y,anim='idle',o={}){if(WALKERS[k]&&!o.free)[x,y]=cutSnap(
 function cutAnim(id,anim,o={}){const a=CUT.acts[id];if(!a)return;a.anim=anim;a.t0=performance.now();a.once=!!o.once;a.ms=o.ms||(anim==='run'?85:anim==='fw'||anim==='bw'?110:140);if(o.flip!=null)a.flip=o.flip;a.hold=o.hold;return new Promise(r=>{if(!o.once)return r();const n=EPA[a.k].F[anim].length;setTimeout(r,n*a.ms/(EP0.sp||1))})}
 function cutDirAnim(a,dx,dy){const E=EPA[a.k];if(a.k==='mongp'){a.anim='run';a.ms=90;if(Math.abs(dx)>.0001)a.flip=dx<0?1:0;return}if(a.k==='doc'){a.anim='run';a.ms=80;if(Math.abs(dx)>.0001)a.flip=E.runR?(dx<0?1:0):(dx>0?1:0);return}
  if(Math.abs(dx)>Math.abs(dy)*.7){a.anim='run';a.ms=90;a.flip=E.runR?(dx<0?1:0):(dx>0?1:0)}else{a.anim=dy>0?'fw':'bw';a.ms=110;a.flip=0}}
-function cutWalk(who,x,y,o={}){return new Promise(res=>{const P=T2P[T2.pan],a=who==='me'?null:CUT.acts[who],x0=a?a.x:T2.x,y0=a?a.y:T2.y;if(a&&WALKERS[a.k]&&!o.direct)[x,y]=cutSnap(P,x,y);const path=o.direct?[[x,y]]:cutPath(P,x0,y0,x,y);CUT.mv=CUT.mv.filter(m=>m.who!==who);CUT.mv.push({who,path,spd:(o.spd||.2),res,end:o.end,face:o.face})})}
+function cutWalk(who,x,y,o={}){return new Promise(res=>{const P=T2P[T2.pan],a=who==='me'?null:CUT.acts[who];/* 걷는 배우가 못 가는 칸(벽·가구 속)에서 출발하면 벽을 뚫고 가로질렀음 → 가장 가까운 바닥으로 먼저 옮기고 길 찾기 */if(a&&WALKERS[a.k]&&!o.direct&&P&&P.mask&&!t2InMain(P,a.x,a.y)){const q=cutSnap(P,a.x,a.y);a.x=q[0];a.y=q[1]}const x0=a?a.x:T2.x,y0=a?a.y:T2.y;if(a&&WALKERS[a.k]&&!o.direct)[x,y]=cutSnap(P,x,y);const path=o.direct?[[x,y]]:cutPath(P,x0,y0,x,y);CUT.mv=CUT.mv.filter(m=>m.who!==who);CUT.mv.push({who,path,spd:(o.spd||.2),res,end:o.end,face:o.face})})}
 function cutFace(who,f){if(who==='me'){T2.face=f;return}const a=CUT.acts[who];if(!a)return;const E=EPA[a.k];if(a.k==='suit'){a.anim=f===0?'back':f===2?'idle':'stand';a.flip=f===3?1:0}else{a.flip=f===1?1:0}}
 function cutEmo(who,n,ms=1400){CUT.emo.push({who,n,t0:performance.now(),ms});const n0=n;n=n.replace('e:','');try{SFX.play(n0==='e:shine'?'buff':n0==='e:heart'?'heal':n0==='e:gloom'?'ep0sigh':n0==='e:angry'?'hurt':n==='q'||n==='qy'?'pop':n==='sweat'?'nd':n==='sigh'?'ep0sigh':'event')}catch(e){}}
 function cutTick(t){const dt=Math.min(50,t-(CUT.lastT||t))/1000*(EP0.sp||1);CUT.lastT=t;let meMv=0;
@@ -7598,8 +7598,8 @@ async function ep0s03(){epSave('03');epClear();cutStart();window.__bgmForce='ep0
  await cutWalk('suit',.5,.61,{spd:.42,end:'idle'});cutFace('me',0);
  await epSay(SU('님앙!! 면접보러옴? 오셈!',3),ME('아… 네. 안녕하세요.'));
  CUT.follow=null;const p1=cutWalk('suit',.79,.31,{spd:.2,end:'back'});await wait(500);await cutWalk('me',.77,.36,{spd:.2});await p1;try{SFX.play('stairs')}catch(e){}await cutFade(1,500);
- await cutGo('ghq2',.79,.30,2);cutAct('suit','suit',.79,.33,'idle');cutFade(0,600);
- const sp2=cutPath(T2P.ghq2,CUT.acts.suit.x,CUT.acts.suit.y,EP0SIT[0],EP0SIT[1]);const p2=cutWalk('suit',EP0SIT[0],EP0SIT[1],{spd:.2,end:'sit'});await wait(650);await cutWalkVia('me',sp2.slice(0,-1),EP0SITME[0],EP0SITME[1],{spd:.2,face:1});await p2;await wait(400);return ep0s04()}
+ /* 2026-12-24 사용자: 대머리가 벽을 뚫고 지나감 → 둘 다 걸을 수 있는 계단참·복도에서 시작(.79,.33은 벽 속이었음) */await cutGo('ghq2',.80,.20,2);cutAct('suit','suit',.80,.27,'idle');cutFade(0,600);
+ const sp2=cutPath(T2P.ghq2,CUT.acts.suit.x,CUT.acts.suit.y,EP0SIT[0],EP0SIT[1]);const p2=cutWalk('suit',EP0SIT[0],EP0SIT[1],{spd:.2,end:'sit'});await wait(650);await cutWalkVia('me',[[.80,.27],...sp2.slice(0,-1)]/* 대머리가 출발한 자리부터 같은 길로 */,EP0SITME[0],EP0SITME[1],{spd:.2,face:1});await p2;await wait(400);return ep0s04()}
 async function ep0s04(){
  await epSay(ME('혹시 사장님이신가요?'));cutEmo('suit','sweat',1800);await wait(500);
  await epSay(SU('님앙.. 우리 대장.. 아니지 사장님 메타몽송 듣느라 바쁨.. 저는 면접관임',1),IN('…메타몽송?'));
