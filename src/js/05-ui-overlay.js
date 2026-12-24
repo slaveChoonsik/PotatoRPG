@@ -234,7 +234,7 @@ const CVS=[{id:'ramen',n:'불닭 컵라면',cat:'food',t:'heal',pot:'heal',q:1,g
  {id:'choco',n:'초콜릿',cat:'snack',t:'buff',pot:'rage',q:2,g:75,gr:'고급',d:'당 충전 완료! 투지의 영약 2개로 보관돼요.'},
  {id:'cola',n:'콜라',cat:'drink',t:'heal',pot:'heal',q:1,g:20,gr:'일반',d:'시원한 탄산! 회복 물약 1개로 보관돼요.'}];
 const CV={cat:'food',tab:'all',sel:0,n:1};
-function cvsList(){return CVS.filter(o=>(CV.cat==='all'||o.cat===CV.cat)&&(CV.tab==='all'||o.t===CV.tab))}
+function cvsList(){return CVS.filter(o=>!(o.hide&&o.hide())&&(CV.cat==='all'||o.cat===CV.cat)&&(CV.tab==='all'||o.t===CV.tab))}
 function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=cvsList();if(CV.sel>=L.length)CV.sel=0;S.pots=S.pots||{};
  let h=`<button class="cvb" style="${X(1535,108,88,82)}" data-cv="close" aria-label="닫기"></button><div class="cvgold" style="${X(1310,142,150,44)}">${numF(S.gold)}</div>`;
  [['food',332],['drink',430],['snack',522],['etc',614],['etc2',706]].forEach(([k,y])=>h+=`<button class="cvcat ${CV.cat===k?'on':''}" style="${X(384,y-42,148,84)}" data-cv="cat" data-v="${k}"></button>`);

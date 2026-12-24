@@ -41,3 +41,8 @@
 #fmov .frpl:has(.frst) .frtm{font-size:.85cqw;line-height:1}
 #fmov .frpl:has(.frst) .frbar{height:.45cqw}
 #fmov .frpl .frnm.frnb{font-size:.95cqw;background:#2a140acc;border-radius:.5cqw;padding:.05cqw .5cqw;text-shadow:none}
+
+/* 씨앗 6종(왕감자·대왕감자 추가, 2026-12-24): 3칸 × 2줄 */
+#fmov .frpk6 .frpkl{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+#fmov .frpk6 .frpki .frsd{width:5cqw;height:5cqw}
+#fmov .frpk6 .frpki small,#fmov .frpk6 .frpki em{white-space:nowrap}
