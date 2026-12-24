@@ -317,7 +317,8 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   CUT.ptr=tutA('clinic');await tutCam('clinic');await epW('여기 편의점임! 물약이랑 먹을거 사는 곳임!','던전 가기 전에 들르셈!');
   CUT.ptr=tutA('kitchen');await tutCam('kitchen');await epW('춘식이 식당임! 감자로 밥 해먹을 수 있음 ㅎㅎ','밥 먹으면 힘남!');
   CUT.ptr=tutA('cave');await tutCam('cave');await epW('지하철임!! 여기가 던전 입구임!','일은 여기서 하는거임 ㅎㅎ');
-  CUT.ptr=tutA('shop');await tutCam('shop');await epW('왼쪽엔 무기 상점이랑 대장간 있음!','연금술사한테 가면 동료 소환도 됨!');
+  CUT.ptr=tutA('shop');await tutCam('shop');await epW('왼쪽엔 무기 상점이랑 대장간 있음!');
+  /* 2026-12-24 사용자: 연금술사 소개 때는 「수상한 비밀창고」를 가리킴 */CUT.ptr=tutA('secret');await tutCam('secret');await epW('여기 수상한 비밀창고에 연금술사 있음!','연금술사한테 가면 동료 소환도 됨!');
   CUT.ptr=tutA('farm');await tutCam('farm');await epW('왼쪽 위는 서울 감자농장임!','감자 키워서 밥 해먹으셈! 농사도 업무임 ㅎㅎ');
   CUT.ptr=null;EP0.dlgTop=0;await cutCamBack(800);cutEnd();step(6)}
  const W2={v3:1,plaza:[.853,.68],ghq1:[.5,.95],camp:[.5,.88]}; /* 새 지도: 동쪽 「수상한 비밀창고」(춘식이 제작소) 문 */
@@ -328,11 +329,22 @@ async function ep0Tut(){if(EP0.tut)return;EP0.tut=1;epHook();const g=EP0.gen||0,
   await epWaitFor(()=>EP0.ev['o:forge']||T2.pan==='smithy');await wait(900);
   await epW('여기가 대장간임!!','던전에서 캔 광석 가져오면 장비 만들어줌!','장비 강화도 여기서 함! 쎄지려면 자주 오셈 ㅎㅎ');
   await epWaitFor(()=>!modalOpen());step(8)}
- if(st()<=8){epObj('서울 감자농장에서 감자 캐기',tutA('farm',{west:[.93,.5],smithy:[.5,.92],wshop:[.5,.92],lab:[.5,.9],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]}));
+ if(st()<=8){const FA=tutA('farm',{west:[.93,.5],smithy:[.5,.92],wshop:[.5,.92],lab:[.5,.9],south:[.3,.64],pfarm:[.5,.36],camp:[.5,.88],ghq1:[.5,.95]});epObj('서울 감자농장에서 감자 캐기',FA);
   await epWq('님앙!! 제일 중요한거 알려줌!!','「서울 감자농장」 가서 감자 캐셈!','농부 아저씨가 심어 둔 감자 다 익었다고 함!!');
   await epWaitFor(()=>!!$('#fmov'));await wait(600);
-  await epW('다 자란거 누르면 뽑을 수 있음 ㅎㅎ','씨앗 심고 물 한 번만 주면 진짜 시간으로 자람!! 게임 꺼도 자람!','당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간!','다 자란건 안 시드니까 천천히 와도 됨! 씨앗은 편의점에서 팜!!','감자는 밥, 요리, 납품, 연금 소환까지 다 씀!!');
-  await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(9)}
+  /* 2026-12-24 사용자: 감자 캔 뒤 씨앗 심기 → 물 주기까지 에피소드에서 직접 해 보기 */
+  const T0=Date.now()-1000,fp=()=>(frS().pl||[]).filter(p=>p&&p.t0>=T0);
+  epObj('다 자란 감자 눌러서 캐기',FA);
+  await epW('다 자란거 누르면 뽑을 수 있음 ㅎㅎ','감자는 밥, 요리, 납품, 연금 소환까지 다 씀!!');
+  await epWaitFor(()=>(frS().pl||[]).some((p,i)=>!p&&i<frCap())||fp().length);
+  if(!fp().length){epObj('빈 밭 눌러서 씨앗 심기',FA);/* 씨앗이 하나도 없으면 감자 씨앗 3개 */if(!['c','w','p','s'].some(k=>frS().sd[k]>0)){frS().sd.p=(frS().sd.p||0)+3;save();try{frR()}catch(e){}}
+   await epW('님 잘함!! 이제 직접 심어 보셈!','빈 밭 누르고 씨앗 고르면 됨!');
+   await epWaitFor(()=>fp().length)}
+  if(!fp().some(p=>p.w)){epObj('심은 밭 한 번 더 눌러서 물 주기',FA);await epW('심었으면 물 줘야 함!!','심은 밭 한 번 더 누르면 물 줌! 물은 무제한임 ㅎㅎ');
+   await epWaitFor(()=>fp().some(p=>p.w))}
+  epObj(null);await wait(500);
+  await epW('님 잘함!! 이제 진짜 시간으로 자람!! 게임 꺼도 자람!','당근 30분 · 밀 45분 · 감자 1시간 · 고구마 8시간!','다 자란건 안 시드니까 천천히 와도 됨! 씨앗은 편의점에서 팜!!');
+  epObj('감자농장 창 닫기',FA);await epWaitFor(()=>!$('#fmov')&&!modalOpen());step(9)}
  if(st()<=9){epObj('지하철 · 던전 입구로 가기',tutA('cave',{south:[.5,.03],pfarm:[.415,.87],west:[.93,.5],smithy:[.5,.92],lab:[.5,.9],ghq1:[.5,.95],camp:[.5,.88]}));
   await epWq('감자 다 캤으면 이제 첫 출근임!! 지하철 가서 던전 ㄱㄱ','들어가면 던전 고르는거 나옴! 광진마트 ㄱㄱ');
   await epWaitFor(()=>SCREEN==='dungeon'&&D);epObj(null);const k0=(S.rec&&S.rec.kills)||0;await wait(1500);

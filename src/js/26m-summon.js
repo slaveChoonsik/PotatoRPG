@@ -8,7 +8,7 @@ const SUMR=[['R',.93],['E',.06],['L',.01]],SUMX=['doya'];
 const tavB=()=>{try{return Math.max(0,(fl('tavern')||1)-1)}catch(e){return 0}};
 function sumR(){const b=tavB(),E=.06+.005*b,L=.01+.001*b;return[['R',1-E-L],['E',E],['L',L]]}
 function sumPool(g){return Object.keys(UNIQ).filter(k=>!SUMX.includes(k)&&(UNIQ[k].gr||'L')===g&&UNIQ[k].base)}
-function sumRoll(){let r=Math.random(),g='R';for(const [k,p] of sumR()){if(r<p){g=k;break}r-=p}let P=sumPool(g);if(!P.length)P=sumPool('R');return pick(P)}
+function sumRoll(ex){let r=Math.random(),g='R';for(const [k,p] of sumR()){if(r<p){g=k;break}r-=p}const F=k=>!(ex&&ex.includes(k));let P=sumPool(g).filter(F);if(!P.length)P=sumPool('R').filter(F);if(!P.length)P=sumPool('R');return pick(P)}
 const SUMC={R:['#6ab8ff','#d8f0ff'],E:['#b67cff','#f0dcff'],L:['#ffc23a','#fff4c0']};
 function tixUse(){if(SUM.on)return;if(!(S.tix>0))return toast('노예소환권이 없어요');if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요');
  const k=sumRoll(),q=UNIQ[k];S.tix--;const m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;S.roster.push(m);

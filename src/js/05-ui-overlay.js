@@ -155,7 +155,8 @@ const UQT={seokju:58};
 function uqTime(m){const k=m&&m.uq,gr=(m&&m.gr)||'R';if(k&&UQT[k])return UQT[k]*60000;const [lo,hi]=gr==='L'?[41,60]:gr==='E'?[21,40]:[1,20];let h=2166136261;for(const c of (k||m.name||'x'))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const sec=lo*60+h%((hi-lo)*60+1);return sec*1000}
 function alRoll(g,p){const o=alOdds(g,p),r=Math.random(),gr=r<o.L?'L':r<o.L+o.E?'E':r<o.L+o.E+o.R?'R':(Math.random()<.3?'C':'N');
  const top=Math.max(1,...S.roster.map(m=>m.lv)),busy=(alS().sl||[]).filter(Boolean).map(x=>x.m&&x.m.uq);
- const free=gg=>Object.keys(UNIQ).filter(k=>!UNIQ[k].starter&&!UNIQ[k].drop&&(UNIQ[k].gr||'L')===gg&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&!busy.includes(k)&&!(S.uqDead||[]).includes(k));
+ /* 2026-12-24 사용자: 처음 연성(서브퀘 #05 체험 포함)에는 카일·리나·의사맨이나 이미 데리고 있는 용병(중복 → 초월석)이 안 나오게 */const first=!(S.alN>0);S.alN=(S.alN||0)+1;
+ const free=gg=>Object.keys(UNIQ).filter(k=>!UNIQ[k].starter&&!UNIQ[k].drop&&(UNIQ[k].gr||'L')===gg&&!(first&&(['kail','rina','doctor'].includes(k)||S.roster.some(r=>r.uq===k)))&&(!S.roster.some(r=>r.uq===k)||trRoom(k))&&!busy.includes(k)&&!(S.uqDead||[]).includes(k));
  /* 획득 연출(전용 그림)이 있는 고유 용병만 나와요 — 일반 용병은 더 이상 연성되지 않아요 */
  const fa=gg=>free(gg).filter(k=>ACQIMG[k]);const ord={L:['L','E','R'],E:['E','R','L'],R:['R','E','L'],N:['R','E','L'],C:['R','E','L']}[gr]||['R','E','L'];
  let uq=null;for(const g2 of ord){uq=pick(fa(g2))||null;if(uq)break}

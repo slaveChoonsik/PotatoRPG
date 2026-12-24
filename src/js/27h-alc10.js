@@ -14,7 +14,8 @@ function alc10(){if(typeof SUM!=='undefined'&&SUM.on)return;if(D||SCREEN!=='vill
  if(al10Lv()<AL10LV)return toast(`수용소 용병 고용 Lv.${AL10LV}부터 할 수 있어요 (지금 Lv.${al10Lv()})`);
  if((S.food.p||0)<AL10P)return toast(`감자가 ${AL10P}개 필요해요 (보유 ${S.food.p||0}개)`);
  const had=new Set(S.roster.filter(m=>m.uq).map(m=>m.uq)),res=[];S.food.p-=AL10P;
- for(let i=0;i<10;i++){const k=sumRoll(),q=UNIQ[k],m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;
+ /* 2026-12-24 사용자: 처음 감자 10연성에는 카일·리나·의사맨과 이미 데리고 있는 용병이 안 나오고, 10명 안에서도 겹치지 않게 */const first=!(S.alc10N>0);S.alc10N=(S.alc10N||0)+1;const ex=first?['kail','rina','doctor',...S.roster.map(r=>r.uq).filter(Boolean)]:null;
+ for(let i=0;i<10;i++){const k=sumRoll(ex);if(ex)ex.push(k);const q=UNIQ[k],m=mk(q.base,1);Object.assign(m,{name:q.name,job:q.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:q.gr});m.hp=stats(m).hp;
   const nw=!had.has(k);had.add(k);S.roster.push(m);res.push({k,g:q.gr||'L',m,nw});(S.alcLog=S.alcLog||[]).push([S.day||0,k])}
  if(S.alcLog.length>50)S.alcLog.splice(0,S.alcLog.length-50);dupFold();save();closeModal();
 sum10Fx(res)}
