@@ -20,6 +20,14 @@ const DLV={
  ice:{s:0.28,h:5.42,a:8.09,d:12.58,bh:12.47,ba:9.91,bd:6.69,x:2.5},
  mushw:{s:0.2,h:6.07,a:10.69,d:29.72,bh:13.24,ba:9.37,bd:7.65,x:3},
  school:{s:0.21,h:8.06,a:10.37,d:19.18,bh:19.85,ba:13.34,bd:9.83,x:3}};
+/* 2026-12-24 사용자: "난이도가 전체적으로 높아, 초반 던전은 비교적 쉽게 클리어할 수 있게" → 위 표에 낮춤 배율을 곱해요.
+   [h,a,d, bh,ba,bd] = 일반 몹 체력·공격·방어, 보스(중간 보스 포함) 체력·공격·방어. 초반일수록 많이 낮춤.
+   목표(★3·초반 장비(low) 기준 파티, tools/dlevel/verify.js): 초반(의원·카페·책·궁성) 1층 몹 평타 2~3대·한 대에 후열 5~8%, 보스 40~60대·후열 14~17%
+   / 중반(미르·여우·얼음) 1층 3~4대·후열 9~12%, 보스 70~100대·후열 19~24% / 후반(버섯숲·건대부고)은 조금만 낮춤 */
+const DEASE={
+ clinic:[.7,.6,.7, .75,.62,.8], cafe:[.68,.6,.7, .36,.4,.8], book:[.5,.48,.6, .3,.45,.7], castle:[.52,.48,.6, .34,.45,.7],
+ mir:[.55,.55,.7, .4,.5,.8], fox:[.58,.58,.7, .42,.52,.8], ice:[.65,.63,.8, .52,.58,.85], mushw:[.72,.75,.85, .6,.72,.9], school:[.72,.75,.85, .6,.72,.9]};
+for(const k in DEASE){const T=DLV[k],E=DEASE[k];if(!T)continue;T.h*=E[0];T.a*=E[1];T.d*=E[2];T.bh*=E[3];T.ba*=E[4];T.bd*=E[5];if(T.mh){T.mh*=E[3];T.ma*=E[4];T.md*=E[5]}}
 function dlvXp(){const t=typeof D!=='undefined'&&D&&D.th&&DLV[D.th];return t&&t.x||1}
 function dlvFl(f){const t=D&&D.th&&DLV[D.th];return t?1+(fmul(f)-1)*t.s:fmul(f)}
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{const T=D&&D.th&&DLV[D.th],d=EN[t];if(!T||!d)return e;
@@ -28,7 +36,8 @@ function dlvFl(f){const t=D&&D.th&&DLV[D.th];return t?1+(fmul(f)-1)*t.s:fmul(f)}
 /* 초반 던전 (2026-12-22 사용자 "초반 던전 난이도라던가 다시 체크해줘"): 테마가 없는 광진마트·지하 미궁.
    테스트 서버 실전: 마트 1층 Lv2(무기만) 2명 체력 97% 유지, 문어 Lv4 2명 14턴·최저 체력 88% → 거의 안 아픔(방어에 막혀 1~2 피해).
    mart f: 층별 [체력, 공격] 배율(1층은 튜토리얼 첫 전투라 덜 올림), b: 문어 [체력, 공격] · cave: 지하 미궁 [체력, 공격] */
-const DLV0={mart:{f:[[1.15,1.5],[1.3,1.9],[1.4,2]],b:[2.2,2.2]},cave:null};
+/* 2026-12-24 사용자 "전체적으로 높아": 첫 던전이라 크게 낮춤 (옛 값 f [[1.15,1.5],[1.3,1.9],[1.4,2]] · b [2.2,2.2]) */
+const DLV0={mart:{f:[[1,1.1],[1.1,1.35],[1.2,1.5]],b:[1.5,1.5]},cave:null};
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{if(!D||D.th||D.cafe||D.novice||D.raid||D.ep4||D.octoRaid)return e;const d=EN[t];if(!d)return e;
  let k=null;if(D.mart){const T=DLV0.mart;k=d.boss?T.b:T.f[Math.max(0,Math.min(T.f.length,D.floor|0)-1)]}else if(DLV0.cave)k=d.boss&&DLV0.cave.b?DLV0.cave.b:DLV0.cave.f;
  if(!k)return e;e.maxhp=e.hp=Math.max(1,Math.round(e.maxhp*k[0]));e.atk=Math.max(1,Math.round(e.atk*k[1]))}catch(_){}return e}}

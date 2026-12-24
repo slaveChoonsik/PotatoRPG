@@ -176,7 +176,7 @@ function worldTurn(eo){
  if(!onMap('a').length){dSync();return wipe()}
  dSync();
  const L=D.lead;
- if(D.turn%40===0&&onMap('e').length<14){for(let i=0;i<40;i++){const x=R(2,D.W-3),y=R(2,D.H-3);if(!dWalk(x,y)||occAt(x,y)||Math.abs(x-L.x)+Math.abs(y-L.y)<10)continue;for(const t of group(D.floor)){const p=freeNear(x,y,2);if(p)D.units.push(mkFoe(t,...p,false))}dlog('어디선가 몬스터 무리가 나타난 것 같아요…');break}}
+ /* 몬스터 리젠(40턴마다 새 무리) 삭제 — 2026-12-24 사용자 */if(false&&D.turn%40===0&&onMap('e').length<14){for(let i=0;i<40;i++){const x=R(2,D.W-3),y=R(2,D.H-3);if(!dWalk(x,y)||occAt(x,y)||Math.abs(x-L.x)+Math.abs(y-L.y)<10)continue;for(const t of group(D.floor)){const p=freeNear(x,y,2);if(p)D.units.push(mkFoe(t,...p,false))}dlog('어디선가 몬스터 무리가 나타난 것 같아요…');break}}
  hud();
 }
 /** 한 줄 이동: 싸울 상대가 근처에 없으면 동료가 앞사람이 있던 칸으로 줄지어 따라온다 */
