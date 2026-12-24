@@ -21,7 +21,7 @@ const COND={ok:{n:'정상',c:'#7ad67a',d:'문제없어요'},tired:{n:'피로',c:
  severe:{n:'중상',c:'#ff5a5a',d:'출정 불가 · 하루 마치기에서 야식 먹고 자면 나아요'},rest:{n:'회복 중',c:'#7ab8ff',d:'치료 직후라 오늘은 공격·방어 -10%'}};
 function condOf(m){if(m.hp<=0)return'severe';if(m.rest)return'rest';if((m.inj||0)>0)return'hurt';if((m.fat||0)>=2)return'tired';return'ok'}
 const condHtml=m=>{const k=condOf(m),c=COND[k];return`<span class="cnd" data-tip="컨디션 ${c.n} — ${c.d}" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`};
-const canSortie=m=>condOf(m)!=='severe';
+const canSortie=m=>condOf(m)!=='severe'&&!(m&&m.exped); /* 원정 중(28b-exped)이면 출전 불가 */
 /* 장비 랜덤 옵션 */
 const OPT={atk:{n:'공격',v:l=>R(1,2+l)},def:{n:'방어',v:l=>R(1,1+l)},hp:{n:'체력',v:l=>R(5,8+l*4)},spd:{n:'속도',v:l=>R(1,1+Math.ceil(l/3))},
  crit:{n:'치명타',p:1,v:()=>R(1,4)/100},xp:{n:'경험치',p:1,v:()=>R(3,8)/100},gold:{n:'골드 획득',p:1,v:()=>R(3,8)/100}};

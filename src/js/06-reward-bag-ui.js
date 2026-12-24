@@ -82,7 +82,7 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),
   if(a==='out'){const id=S.party[+v];if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(+v,1);PT.sel=id;save();return ptR()}
   if(a==='pick'){const id=+v,mm=S.roster.find(z=>z.id===id),i=S.party.indexOf(id);
    if(PT.sel!==id){PT.sel=id;if(i<0&&S.party.length<4&&canSortie(mm))S.party.push(id);save();return ptR()}
-   if(i>=0){if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(i,1)}else{if(!canSortie(mm))return toast('부상이 심해서 출전할 수 없어요');if(S.party.length>=4)return toast('파티는 최대 4명이에요. 위 칸을 눌러 먼저 빼 주세요');S.party.push(id)}save();return ptR()}
+   if(i>=0){if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(i,1)}else{if(!canSortie(mm))return toast(mm&&mm.exped?'원정 중이라 출전할 수 없어요':'부상이 심해서 출전할 수 없어요');if(S.party.length>=4)return toast('파티는 최대 4명이에요. 위 칸을 눌러 먼저 빼 주세요');S.party.push(id)}save();return ptR()}
   if(a==='auto'){const c=S.roster.filter(canSortie).sort((x,y)=>mPow(y)-mPow(x)).slice(0,4);if(!c.length)return;const rk=x=>{const b=(JOBS[x.job]||{}).base;return b==='war'?0:b==='rog'?1:b==='arc'?2:b==='mag'?3:4};S.party=c.sort((x,y)=>rk(x)-rk(y)).map(x=>x.id);save();toast('전투력 순으로 자동 편성했어요');return ptR()}};
  /* 휠: 목록 쪽 아무 데서나 (트랙패드는 조금씩 모아서 한 줄) · 막대: 누르거나 끌어서 이동 */
  st.onwheel=e=>{if(e.clientX>=st.getBoundingClientRect().left+st.clientWidth*.56)return;e.preventDefault();PT.wh=(PT.wh||0)+e.deltaY*(e.deltaMode?40:1);if(Math.abs(PT.wh)<40)return;const d=PT.wh>0?1:-1;PT.wh=0;const o=PT.off;PT.off=Math.max(0,Math.min(rows-3,PT.off+d));if(PT.off!==o)ptR()};
