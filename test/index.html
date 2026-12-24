@@ -252,7 +252,7 @@ body.ulting #toast,body.ulting .tutor{opacity:0;transition:opacity .2s}
 #dlg .dt{position:absolute;left:27%;top:33%;right:7%;bottom:24%;color:#3a2440;font-size:clamp(13px,2.4vw,21px);line-height:1.5;font-weight:600;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word}
 #dlg .dt .ghost{opacity:0}
 /* 2026-12-24 QA: 대화창이 떠 있는 동안 네모 이동 패드·아래 안내 글 숨김 (평소엔 둥근 조이스틱만, 안내 글이 대화창 뒤로 겹치지 않게) */
-body:has(#dlg) .townw .vpad,body:has(#acq) .townw .vpad{display:none!important}
+body:has(#dlg) .townw .vpad,body:has(#acq) .townw .vpad,body:has(.uiov) .townw .vpad,body:has(#modal:not([hidden])) .townw .vpad{display:none!important}
 body:has(#dlg) .ghint{display:none!important}
 /* 서브퀘스트 UI */
 #sqcard{position:fixed;left:50%;top:9vh;z-index:9200;transform:translate(-50%,-30px);opacity:0;transition:.4s;pointer-events:none}#sqcard.in{transform:translate(-50%,0);opacity:1}#sqcard.out{opacity:0;transform:translate(-50%,-20px)}
@@ -2882,7 +2882,7 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
  if(np>1){h+=`<button class="dsar ${DS.pg>0?'':'off'}" style="${X(118,420,90,125)}" data-ds="pg" data-v="-1"></button><button class="dsar ${DS.pg<np-1?'':'off'}" style="${X(1465,420,90,125)}" data-ds="pg" data-v="1"></button><div class="dspg" style="${X(760,760,150,40)}">${DS.pg+1} / ${np}</div>`}
  const CX=[246,553,860,1166];
  L.slice(DS.pg*4,DS.pg*4+4).forEach((o,i)=>{const x=CX[i];
-  if(o.hl)h+=`<div class="dshl" style="${X(x-6,290,272,452)}"><span>메인 퀘스트</span></div>`;h+=`<div class="dsim" style="${X(x+4,308,252,196)}"><img src="${o.img}" alt="" ${o.dark?'style="filter:brightness(.55) hue-rotate(200deg)"':''}><b>${o.n}</b></div>`;
+  if(o.hl)h+=`<div class="dshl" style="${X(x-6,290,272,452)}"><span>메인 퀘스트</span></div>`;h+=`<div class="dsim" style="${X(x+4,308,252,196)}"><img src="${o.img}" alt="" ${o.lk?'style="filter:brightness(.42) grayscale(.75)"':o.dark?'style="filter:brightness(.55) hue-rotate(200deg)"':''}><b>${o.n}</b></div>`;
   h+=`<div class="dsd" style="${X(x+10,532,240,108)}">${o.d}</div>`;
   h+=`<button class="dsbtn" style="${X(x+16,666,228,62)}" data-ds="go" data-a="${o.a}">${o.b}</button>`});
  for(let i=L.length-DS.pg*4;i<4;i++){if(i<0)continue;const x=CX[i];h+=`<div class="dsd" style="${X(x+10,532,240,108)};opacity:.5">새 던전 준비 중</div>`}
@@ -13362,7 +13362,7 @@ function alcMenuArt(){al10Pre();const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=
 const DSORD=['mine','mart','clinic','cafe','book','castle','mir','fox','ice','mushw','school','cau','sev'],DSNAMED=['mine','mart'];
 const dsKey=a=>{a=String(a||'').replace(/lock$/,'');return a==='tomine'?'mine':a==='clin'?'clinic':a};
 {const _dl=dselList;dselList=function(){const L=_dl.apply(this,arguments);try{
- for(const o of L){const k=dsKey(o.a);if(/lock$/.test(o.a||'')&&!DSNAMED.includes(k)){o.n='🔒 ???';o.dark=1;o.hl=0}}
+ for(const o of L){const k=dsKey(o.a);if(/lock$/.test(o.a||'')&&!DSNAMED.includes(k)){o.n='🔒 ???';o.dark=1;o.lk=1;o.hl=0}}
  const rk=o=>{const k=dsKey(o.a);if(k==='cave')return 1e4;const i=DSORD.indexOf(k);return i<0?5e3:i};
  return L.map((o,i)=>[o,i]).sort((p,q)=>rk(p[0])-rk(q[0])||p[1]-q[1]).map(p=>p[0])}catch(e){return L}}}
 /* ===== 모바일 가로 화면 ===== */
