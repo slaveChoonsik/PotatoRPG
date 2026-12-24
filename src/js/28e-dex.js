@@ -95,7 +95,7 @@ const dxU=k=>{const m=dxM(k);return m&&typeof uqOf==='function'?uqOf(m)||UNIQ[k]
 const dxFull=k=>{const m=dxM(k),f=m&&typeof uqK==='function'?uqK(m):k;return`assets/u/${f}_full.png${(typeof FV!=='undefined'&&FV[f])||''}`};
 const dxNo=k=>'No.'+String(dxKeys().indexOf(k)+1).padStart(3,'0');
 const dxStar=k=>{const m=dxM(k),g=(m&&(m.gup||m.gr))||dxGr(k);return{g,n:{C:1,N:2,R:3,E:4,L:5}[g]||3}};
-function dxList(){const K=dxKeys();return DX.tab==='L'?K.filter(k=>dxGr(k)==='L'):DX.tab==='ER'?K.filter(k=>dxGr(k)!=='L'):K}
+function dxList(){const K=dxKeys();return /^[LER]$/.test(DX.tab)?K.filter(k=>dxGr(k)===DX.tab):K}
 function dxCard(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),nw=got&&S.dex.nw.includes(k);
  return`<li><button class="dxc g${got?s.g:''} ${got?'got':'lock'}" data-act="dxsee" data-v="${k}" aria-label="${got?esc(u.name):'아직 만나지 못한 동료'} ${dxNo(k)}"><span class="dxno">${dxNo(k)}</span><i class="dxgem"></i>${got?`<span class="dxst">${'★'.repeat(s.n)}</span>`:''}<img class="dxsp" src="${u.img}" alt="" loading="lazy"><span class="dxnm">${got?esc(u.name):'???'}</span>${nw?'<em class="dxnew">NEW</em>':''}</button></li>`}
 function dxView(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),j=(typeof JOBS!=='undefined'&&JOBS[u.job])||{},day=got?S.dex.g[k]:null;
@@ -105,15 +105,15 @@ function dxView(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),j=(typeof JOBS!==
  const up=dxM(k)&&typeof uq4==='function'&&uq4(dxM(k));
  return`<div class="dxv">${fr}<div class="dxtx"><small>${dxNo(k)} · <span class="dxs g${s.g}">${'★'.repeat(s.n)}</span>${day!=null?` · ${day}일차 합류`:''}</small><h3>${esc(u.name)}</h3>${u.title&&u.title!==j.n?`<p class="dxti">${esc(u.title)}</p>`:''}<ul>${j.n?`<li>${esc(j.n)}</li>`:''}${j.role?`<li>${esc(j.role)}</li>`:''}${up?'<li class="up">★4 승급</li>':''}</ul><p class="dxd">${esc(DXD[k]||u.title||'')}</p><div class="dxrw">${u.line?`<div class="dxq"><span>${esc(u.line)}</span></div>`:''}${nav}</div></div></div>`}
 function dxDraw(){const b=$('#dxbody');if(!b)return;const K=dxKeys(),tot=K.length,got=K.filter(dxGot).length,p=tot?got/tot:0;
- const C={all:K,L:K.filter(k=>dxGr(k)==='L'),ER:K.filter(k=>dxGr(k)!=='L')};
- document.querySelectorAll('#dxov .frtabs button').forEach(x=>{const t=x.dataset.v,A=C[t];x.setAttribute('aria-selected',t===DX.tab);x.firstElementChild.textContent=`${{all:'전체',L:'★5',ER:'★4·★3'}[t]} ${A.filter(dxGot).length}/${A.length}`});
+ const C={all:K,L:K.filter(k=>dxGr(k)==='L'),E:K.filter(k=>dxGr(k)==='E'),R:K.filter(k=>dxGr(k)==='R')};
+ document.querySelectorAll('#dxov .frtabs button').forEach(x=>{const t=x.dataset.v,A=C[t]||K;x.setAttribute('aria-selected',t===DX.tab);x.firstElementChild.textContent=`${{all:'전체',L:'★5',E:'★4',R:'★3'}[t]} ${A.filter(dxGot).length}/${A.length}`});
  $('#dxbar').innerHTML=`<span><b>모은 동료 ${got} / ${tot}</b><small>${got>=tot?'모든 동료를 만났어요!':'못 만난 동료는 검은 실루엣으로 보여요'}</small></span><span class="dxg" style="--p:${p}" role="img" aria-label="수집률 ${Math.floor(p*100)}%"><i></i><em>${Math.floor(p*100)}%</em></span>`;
  b.innerHTML=DX.id?dxView(DX.id):`<ul class="dxl">${dxList().map(dxCard).join('')}</ul>`;b.scrollTop=DX.id?0:DX.y}
 function closeDex(){const o=$('#dxov');if(!o)return;o.remove();try{SFX.play('close')}catch(e){}}
 function openDex(){if(typeof S==='undefined'||!S)return;dexSync();DX.id='';DX.y=0;if(!$('#modal').hidden)closeModal();
  let o=$('#dxov');if(!o){o=document.createElement('div');o.id='dxov';o.className='uiov';o.onclick=e=>{if(e.target===o)closeDex()};document.body.appendChild(o);try{SFX.play('open')}catch(e){}}
  const T=k=>`<button role="tab" data-act="dxtab" data-v="${k}"><span></span></button>`;
- o.innerHTML=`<div class="frst" role="dialog" aria-label="도감"><h2>도감</h2><button class="frx" data-act="dxclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('all')}${T('L')}${T('ER')}</div><div id="dxbar"></div><div id="dxbody"></div></div>`;dxDraw()}
+ o.innerHTML=`<div class="frst" role="dialog" aria-label="도감"><h2>도감</h2><button class="frx" data-act="dxclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('all')}${T('L')}${T('E')}${T('R')}</div><div id="dxbar"></div><div id="dxbody"></div></div>`;dxDraw()}
 queueMicrotask(()=>{ACT.dex=openDex;ACT.dxclose=closeDex;ACT.dxtab=v=>{DX.tab=v;DX.id='';DX.y=0;try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxsee=v=>{const b=$('#dxbody');if(v&&b&&!DX.id)DX.y=b.scrollTop;DX.id=v||'';if(v&&S.dex){const i=S.dex.nw.indexOf(v);if(i>=0){S.dex.nw.splice(i,1);save()}}try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxnav=v=>{const L=dxList();if(!L.length)return;const i=L.indexOf(DX.id),n=L[((i<0?0:i)+(+v)+L.length)%L.length];ACT.dxsee(n);const b=$('#dxbody');if(b)b.scrollTop=0}});
