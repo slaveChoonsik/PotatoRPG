@@ -6,6 +6,6 @@
 const DSORD=['mine','mart','clinic','cafe','book','castle','mir','fox','ice','mushw','school','cau','sev'],DSNAMED=['mine','mart'];
 const dsKey=a=>{a=String(a||'').replace(/lock$/,'');return a==='tomine'?'mine':a==='clin'?'clinic':a};
 {const _dl=dselList;dselList=function(){const L=_dl.apply(this,arguments);try{
- for(const o of L){const k=dsKey(o.a);if(/lock$/.test(o.a||'')&&!DSNAMED.includes(k)){o.n='🔒 ???';o.dark=1;o.hl=0}}
+ for(const o of L){const k=dsKey(o.a);if(/lock$/.test(o.a||'')&&!DSNAMED.includes(k)){o.n='🔒 ???';o.dark=1;o.lk=1;o.hl=0}}
  const rk=o=>{const k=dsKey(o.a);if(k==='cave')return 1e4;const i=DSORD.indexOf(k);return i<0?5e3:i};
  return L.map((o,i)=>[o,i]).sort((p,q)=>rk(p[0])-rk(q[0])||p[1]-q[1]).map(p=>p[0])}catch(e){return L}}}

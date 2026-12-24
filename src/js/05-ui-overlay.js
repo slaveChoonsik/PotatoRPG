@@ -318,7 +318,7 @@ function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/ds
  if(np>1){h+=`<button class="dsar ${DS.pg>0?'':'off'}" style="${X(118,420,90,125)}" data-ds="pg" data-v="-1"></button><button class="dsar ${DS.pg<np-1?'':'off'}" style="${X(1465,420,90,125)}" data-ds="pg" data-v="1"></button><div class="dspg" style="${X(760,760,150,40)}">${DS.pg+1} / ${np}</div>`}
  const CX=[246,553,860,1166];
  L.slice(DS.pg*4,DS.pg*4+4).forEach((o,i)=>{const x=CX[i];
-  if(o.hl)h+=`<div class="dshl" style="${X(x-6,290,272,452)}"><span>메인 퀘스트</span></div>`;h+=`<div class="dsim" style="${X(x+4,308,252,196)}"><img src="${o.img}" alt="" ${o.dark?'style="filter:brightness(.55) hue-rotate(200deg)"':''}><b>${o.n}</b></div>`;
+  if(o.hl)h+=`<div class="dshl" style="${X(x-6,290,272,452)}"><span>메인 퀘스트</span></div>`;h+=`<div class="dsim" style="${X(x+4,308,252,196)}"><img src="${o.img}" alt="" ${o.lk?'style="filter:brightness(.42) grayscale(.75)"':o.dark?'style="filter:brightness(.55) hue-rotate(200deg)"':''}><b>${o.n}</b></div>`;
   h+=`<div class="dsd" style="${X(x+10,532,240,108)}">${o.d}</div>`;
   h+=`<button class="dsbtn" style="${X(x+16,666,228,62)}" data-ds="go" data-a="${o.a}">${o.b}</button>`});
  for(let i=L.length-DS.pg*4;i<4;i++){if(i<0)continue;const x=CX[i];h+=`<div class="dsd" style="${X(x+10,532,240,108)};opacity:.5">새 던전 준비 중</div>`}
