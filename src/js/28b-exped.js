@@ -105,3 +105,5 @@ setInterval(()=>{try{if(!S||!S.exp||!S.exp.on||!S.party)return;const ids=S.exp.o
 .exw .exm.on{border-color:#e0a020;background:rgba(224,160,32,.22)}.exw .exm img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none;background:#f1e6ef}
 .exw .exm span{display:flex;flex-direction:column;min-width:0}.exw .exm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exw .exm .tag{font-style:normal}.exw .exsp{color:#ff8fd8;font-weight:700}`;document.head.appendChild(st)}
+/* 춘식이워치 메뉴에서도 원정대 열기(2026-12-25 사용자). 마을에서만. 원정 중이면 진행 상황, 아니면 원정지 고르기 */
+{const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="exp"]')){const x=d.querySelector('[data-w="x"]');if(x){const b=document.createElement('button');b.dataset.w='exp';const E=(S.exp&&S.exp.on);b.textContent=E?`🧭 원정대 (D-${Math.max(0,E.ret-(S.day|0))})`:'🧭 원정대';x.parentNode.insertBefore(b,x);b.addEventListener('click',()=>setTimeout(()=>{if(D||SCREEN!=='village')return toast('마을에서 볼 수 있어요');try{const w=$('#wmenu');if(w)w.remove()}catch(e){}expOpen()},0))}}return r}}
