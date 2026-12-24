@@ -1,0 +1,42 @@
+/* 가계부 · 일일 정산 (28c-ledger.js) */
+#ledov{z-index:9200}
+#ledov .ldw{position:relative;width:min(640px,94vw);max-height:92vh;overflow:auto;padding:16px 18px 18px;border-radius:18px;background:linear-gradient(180deg,#fff8ec,#f6e6cc);border:3px solid #c8954a;box-shadow:0 10px 40px #000a;color:#4a2a18;font-weight:700;box-sizing:border-box}
+#ledov h3{margin:0 0 10px;text-align:center;font-size:20px;color:#6a3a12}
+#ledov .ldx{position:absolute;right:10px;top:8px;width:34px;height:34px;border-radius:10px;border:2px solid #c8954a;background:#fff;color:#6a3a12;font-size:18px;font-weight:900;cursor:pointer;padding:0}
+#ledov .in{color:#2f8a2a}#ledov .out{color:#c0442e}
+#ledov .ldyest{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:12px;background:#fff;border:2px dashed #d8b47a;margin-bottom:10px;font-size:14px}
+#ledov .ldyest>b{font-size:13px;color:#8a5a20}
+#ledov .ldyest em{font-style:normal;font-weight:900}
+#ledov .ldyest small{font-size:12px;color:#7a5a3a}
+#ledov .ldyest .dim{color:#9a8a7a}
+#ledov .ldsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#ledov .ldsum>div{display:flex;flex-direction:column;align-items:center;padding:7px 4px;border-radius:12px;background:#fff;border:2px solid #ead2a8}
+#ledov .ldsum small{font-size:12px;color:#8a6a4a}
+#ledov .ldsum b{font-size:18px;font-weight:900;white-space:nowrap}
+#ledov .ldchart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:150px;padding:8px 6px 4px;border-radius:12px;background:#fff;border:2px solid #ead2a8}
+#ledov .ldday{display:flex;flex-direction:column;align-items:center;min-width:0}
+#ledov .ldbx{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:2px solid #e2c89a}
+#ledov .ldbx i{display:block;width:38%;min-height:1px;border-radius:4px 4px 0 0}
+#ledov i.in{background:linear-gradient(180deg,#7ad86a,#3a9a32)}
+#ledov i.out{background:linear-gradient(180deg,#f09a7a,#c84a32)}
+#ledov .ldday b{font-size:12px;margin-top:3px}
+#ledov .ldday.now b{color:#c87a10}
+#ledov .ldday small{font-size:10.5px;color:#2f8a2a;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#ledov .ldday small.neg{color:#c0442e}
+#ledov .ldleg{display:flex;justify-content:center;gap:16px;margin:5px 0 10px;font-size:12px;color:#7a5a3a}
+#ledov .ldleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#ledov .ldtabs{display:flex;gap:6px;margin-bottom:8px}
+#ledov .ldtabs button{flex:1;padding:8px;border-radius:12px;border:2px solid #d8b47a;background:#fff;color:#7a5030;font-weight:900;font-size:14px;cursor:pointer}
+#ledov .ldtabs button.on{background:#ffd98a;color:#5a3010;border-color:#c8954a}
+#ledov .ldlist{display:flex;flex-direction:column;gap:6px}
+#ledov .ldrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:#fff;border:2px solid #ead2a8}
+#ledov .ldnm{display:flex;flex-direction:column;min-width:0}
+#ledov .ldnm b{font-size:14px}
+#ledov .ldnm small{font-size:11.5px;color:#8a6a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ledov .ldbar{height:12px;border-radius:6px;background:#f2e6d2;overflow:hidden}
+#ledov .ldbar i{display:block;height:100%;border-radius:6px}
+#ledov .ldrow em{font-style:normal;font-weight:900;font-size:14px;text-align:right;white-space:nowrap}
+#ledov .ldrow em small{display:block;font-size:11px;color:#8a6a4a;font-weight:700}
+#ledov .ldemp{margin:6px 0;padding:16px;text-align:center;border-radius:12px;background:#fff;border:2px dashed #ead2a8;color:#8a6a4a;font-size:14px}
+#ledov .ldemp small{font-size:12px;color:#a08a70}
+@media (max-height:520px){#ledov .ldw{padding:10px 12px}#ledov .ldchart{height:110px}#ledov h3{font-size:17px;margin-bottom:6px}}
