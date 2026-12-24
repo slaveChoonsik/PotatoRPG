@@ -93,7 +93,7 @@ function expShow(res,out){const d=EXPD.find(x=>x.k===res.to)||EXPD[0];try{SFX.pl
 /* 돌아올 날이 되면: 마을·컷신 아님·다른 창 없음 → 결과(먼저 저장) → 창 */
 setInterval(()=>{try{if(typeof S==='undefined'||!S||!S.exp||!S.exp.on)return;const E=S.exp,on=E.on;if((S.day|0)<on.ret)return;
  if(SCREEN!=='village'||(typeof D!=='undefined'&&D)||CUT.on||!$('#modal').hidden)return;if((typeof SQ!=='undefined'&&SQ.busy)||(typeof EP0!=='undefined'&&EP0.run)||(typeof EP1!=='undefined'&&EP1.busy))return;if(typeof sqVil==='function'&&!sqVil())return;
- if(!E.res){E.res=expRoll();save()}const res=E.res,out=expGrant(res);if(out)expShow(res,out)}catch(e){console.error('exped',e)}},1000);
+ if(!E.res){E.res=expRoll();save()}const res=E.res,out=expGrant(res);if(out){try{render()}catch(e){}/* 2026-12-25 사용자: 골드·감자 숫자가 맵을 옮겨야 바뀌었음 → 받자마자 화면 다시 그림 */expShow(res,out)}}catch(e){console.error('exped',e)}},1000);
 /* 원정 중인 용병이 어쩌다 파티에 들어가 있으면 뺌(이야기 장면이 억지로 넣은 경우 등) */
 setInterval(()=>{try{if(!S||!S.exp||!S.exp.on||!S.party)return;const ids=S.exp.on.ids;if(S.party.some(id=>ids.includes(id))&&S.party.length>1){S.party=S.party.filter(id=>!ids.includes(id));if(!S.party.length)S.party=[S.roster.find(m=>!m.exped).id]}}catch(e){}},3000);
 {const st=document.createElement('style');st.textContent=`.exw .exlist{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto;padding:2px}
