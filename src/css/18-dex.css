@@ -1,0 +1,70 @@
+/* 캐릭터 도감 (28e-dex.js). 창 틀·탭·버튼은 친구·퀘스트 창과 같은 assets/ui/friend (05-friends.css 의 .frst 틀을 그대로 씀),
+   상세 부품은 assets/ui/dex (시트 B). 카드 칸 .dxc 는 시트 A 그림이 오기 전까지 CSS로 그린 임시 칸 — 그림이 오면 background 만 바꾸면 됨. */
+body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
+#wmenu .dxwi{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:4px}
+#dxov button{min-height:0;min-width:0;margin:0;border:0;border-radius:0;box-shadow:none;cursor:pointer;font-family:inherit;font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 2px #3a0a3a;white-space:nowrap;background:url(assets/ui/friend/b_pur.png?v=1) center/100% 100% no-repeat;width:calc(184*var(--u));height:calc(64*var(--u));padding:0;font-size:calc(26*var(--u))}
+#dxov button:not(:disabled):hover{filter:brightness(1.1)}#dxov button:focus-visible{outline:2px solid #ffe3a0;outline-offset:1px}
+#dxov .frx{left:calc(1336*var(--u));top:calc(66*var(--u));width:calc(114*var(--u));height:calc(125*var(--u));background-image:url(assets/ui/friend/x.png?v=1)}
+#dxov .frtabs button{width:100%;height:100%;padding:calc(16*var(--u)) 0 0;font-size:calc(30*var(--u));color:#d8c4e4;background-image:url(assets/ui/friend/tab.png?v=1)}#dxov .frtabs button[aria-selected=true]{color:#fff;background-image:url(assets/ui/friend/tab_on.png?v=1)}
+/* 크림색 줄: 모은 수 + 수집률 게이지 */
+#dxbar{left:calc(172*var(--u));top:calc(284*var(--u));width:calc(1192*var(--u));height:calc(78*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(34*var(--u));color:#5a2048;text-align:center}
+#dxbar>span:first-child{display:grid;gap:calc(3*var(--u));min-width:0}#dxbar b{font-size:calc(29*var(--u));line-height:1.15}#dxbar small{font-size:calc(22*var(--u));line-height:1.2;opacity:.85}
+.dxg{flex:none;position:relative;width:calc(430*var(--u));height:calc(51*var(--u));background:url(assets/ui/dex/gauge.png?v=1) center/100% 100% no-repeat}
+.dxg i{position:absolute;left:4.6%;top:18%;height:64%;width:calc(90.8%*var(--p));overflow:hidden;border-radius:calc(16*var(--u))}
+.dxg i::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(430*var(--u)*.908);background:url(assets/ui/dex/gauge_fill.png?v=1) 0 0/100% 100% no-repeat}
+.dxg em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:calc(22*var(--u));color:#fff;text-shadow:0 1px 2px #2a0a2a,0 0 3px #2a0a2a}
+#dxbody{left:calc(156*var(--u));top:calc(394*var(--u));width:calc(1226*var(--u));height:calc(512*var(--u));overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e0b060 transparent}
+/* 목록 */
+.dxl{list-style:none;margin:0;padding:calc(18*var(--u)) calc(14*var(--u)) calc(12*var(--u));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(26*var(--u)) calc(18*var(--u))}
+.dxl li{min-width:0}
+/* 임시 카드 칸 (시트 A 그림 대기) — 금테 + 자두색 판 + 등급색 보석·이름띠 */
+#dxov .dxc{--gc:#e0b060;position:relative;display:block;width:100%;height:auto;aspect-ratio:3/4;padding:0;white-space:normal;text-shadow:none;border-radius:calc(12*var(--u));
+ background:linear-gradient(180deg,#6a1d5e 0%,#4a1248 55%,#3a0d3c 100%);border:calc(5*var(--u)) solid #e8b866;
+ box-shadow:inset 0 0 0 calc(3*var(--u)) #7a2a6a,inset 0 0 0 calc(5*var(--u)) #f6d48a55,0 calc(5*var(--u)) 0 #24081f,0 0 0 calc(2*var(--u)) #3a0c30}
+#dxov .dxc.gR{--gc:#5ab0f0}#dxov .dxc.gE{--gc:#c07ae8}#dxov .dxc.gL{--gc:#ffb040;border-color:#ffd27a;box-shadow:inset 0 0 0 calc(3*var(--u)) #8a3070,inset 0 0 0 calc(5*var(--u)) #ffe2a066,0 calc(5*var(--u)) 0 #24081f,0 0 calc(12*var(--u)) #ff7ac060}
+#dxov .dxc:hover{filter:brightness(1.12);transform:translateY(calc(-3*var(--u)))}
+.dxc .dxgem{position:absolute;left:50%;top:calc(-15*var(--u));width:calc(24*var(--u));height:calc(24*var(--u));transform:translateX(-50%) rotate(45deg);background:radial-gradient(circle at 35% 35%,#fff8 0 18%,transparent 19%),var(--gc);border:calc(3*var(--u)) solid #f6c870;box-shadow:0 calc(2*var(--u)) 0 #3a0c30}
+.dxc.gL .dxgem{background:radial-gradient(circle at 35% 35%,#fff8 0 18%,transparent 19%),#ed39a6;border-color:#ffd27a;box-shadow:0 0 0 calc(3*var(--u)) #ffb040,0 calc(2*var(--u)) 0 #3a0c30}
+.dxc .dxno{position:absolute;left:7%;top:5%;padding:calc(3*var(--u)) calc(8*var(--u));background:#2a0a2a;border:calc(2*var(--u)) solid #e0b060;border-radius:calc(4*var(--u));font-size:calc(16*var(--u));line-height:1;color:#ffd98a;font-weight:800}
+.dxc .dxst{position:absolute;right:7%;top:6%;font-size:calc(15*var(--u));line-height:1;letter-spacing:-.05em;color:var(--gc);text-shadow:0 1px 1px #2a0a2a}
+.dxc .dxsp{position:absolute;left:50%;top:15%;width:80%;aspect-ratio:1;transform:translateX(-50%);object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.dxc .dxnm{position:absolute;left:6%;right:6%;bottom:5%;height:17%;display:grid;place-items:center;padding:0 calc(6*var(--u));box-sizing:border-box;background:linear-gradient(180deg,#7a2a78,#4a1450);border:calc(3*var(--u)) solid #e0b060;border-top-color:var(--gc);border-radius:calc(6*var(--u));font-size:calc(22*var(--u));line-height:1.05;color:#fff;font-weight:800;text-shadow:0 1px 2px #2a0a2a;overflow:hidden;word-break:keep-all;text-align:center}
+.dxc .dxnew{position:absolute;right:calc(-10*var(--u));top:calc(-10*var(--u));padding:calc(4*var(--u)) calc(9*var(--u));border-radius:99px;background:#e8102a;border:calc(2*var(--u)) solid #ffd0a0;font-style:normal;font-size:calc(15*var(--u));line-height:1;font-weight:800;color:#fff}
+/* 못 만난 동료: 어둡고 흐린 칸 + 검은 실루엣 */
+#dxov .dxc.lock{background:linear-gradient(180deg,#2e1634,#1c0a20);border-color:#7a6650;box-shadow:inset 0 0 0 calc(3*var(--u)) #3a2438,0 calc(5*var(--u)) 0 #14060f,0 0 0 calc(2*var(--u)) #2a0c22}
+.dxc.lock .dxgem{background:#5a5262;border-color:#8a7a66;box-shadow:none}
+.dxc.lock .dxno{background:#1a0a1a;border-color:#7a6650;color:#b8a8a0}
+.dxc.lock .dxsp,.dxful.sil{filter:brightness(0) drop-shadow(0 0 calc(2*var(--u)) #8a5aa055);opacity:.88}
+.dxc.lock .dxnm{background:#2a1430;border-color:#7a6650;color:#a898b0}
+/* 상세 */
+.dxv{display:grid;grid-template-columns:calc(310*var(--u)) minmax(0,1fr);gap:calc(44*var(--u));align-items:center;min-height:100%;box-sizing:border-box;padding:calc(10*var(--u)) calc(40*var(--u)) calc(10*var(--u)) calc(56*var(--u))}
+.dxfr{position:relative;width:100%;aspect-ratio:337/527}
+.dxfr img{position:absolute;display:block;pointer-events:none}
+.dxbg{left:8.6%;top:7.8%;width:83.1%;height:85.7%;object-fit:cover}
+.dxful{left:12%;top:11%;width:76%;height:80%;object-fit:contain;object-position:50% 100%}.dxful.px{image-rendering:pixelated}
+.dxfrm{inset:0;width:100%;height:100%}
+.dxtx{display:flex;flex-direction:column;align-items:flex-start;gap:calc(12*var(--u));min-width:0}
+.dxtx small{font-size:calc(24*var(--u));color:#ffd98a;font-weight:700}.dxs.gR{color:#5ab0f0}.dxs.gE{color:#c07ae8}.dxs.gL{color:#ffb040}
+.dxtx h3{margin:0;font-size:calc(42*var(--u));line-height:1.15;color:#fff;word-break:keep-all}
+.dxti{margin:calc(-6*var(--u)) 0 0;font-size:calc(26*var(--u));color:#f0c8e8;font-weight:700}
+.dxtx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(10*var(--u))}.dxtx li{font-size:calc(22*var(--u));line-height:1.3;padding:calc(6*var(--u)) calc(15*var(--u));background:#ffe8d0;color:#6a2058;font-weight:700}.dxtx li.up{background:#c07ae8;color:#fff}
+.dxd{margin:0;font-size:calc(26*var(--u));line-height:1.55;word-break:keep-all;text-wrap:pretty;color:#fff3e6}
+.dxh{margin:0;display:flex;flex-direction:column;gap:calc(6*var(--u));font-size:calc(25*var(--u));line-height:1.4;color:#fff3e6}.dxh b{font-size:calc(22*var(--u));color:#ffd98a}
+.dxq{width:min(100%,calc(640*var(--u)));aspect-ratio:964/204;background:url(assets/ui/dex/bubble.png?v=1) center/100% 100% no-repeat;display:grid;place-items:center;padding:0 12% 4%;box-sizing:border-box}
+.dxq span{font-size:calc(22*var(--u));line-height:1.4;color:#5a2048;font-weight:700;text-align:center;word-break:keep-all}
+.dxbt{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(4*var(--u))}
+#dxov .dxar{width:calc(66*var(--u));height:calc(66*var(--u));background:url(assets/ui/dex/arrow.png?v=1) center/100% 100% no-repeat}#dxov .dxar.nx{transform:scaleX(-1)}
+/* 세로 화면 (친구·퀘스트 창의 세로 틀) */
+@media(max-aspect-ratio:1/1){
+#dxov button{width:calc(222*var(--u));height:calc(86*var(--u));font-size:calc(36*var(--u))}
+#dxov .frx{left:calc(960*var(--u));top:calc(54*var(--u));width:calc(140*var(--u));height:calc(153*var(--u))}
+#dxov .frtabs button{font-size:calc(34*var(--u));padding-top:calc(26*var(--u));background-image:url(assets/ui/friend/tab_p.png?v=1)}#dxov .frtabs button[aria-selected=true]{background-image:url(assets/ui/friend/tab_p_on.png?v=1)}
+#dxbar{left:calc(176*var(--u));top:calc(358*var(--u));width:calc(824*var(--u));height:calc(178*var(--u));flex-direction:column;gap:calc(14*var(--u))}#dxbar b{font-size:calc(40*var(--u))}#dxbar small{font-size:calc(30*var(--u))}
+.dxg{width:calc(560*var(--u));height:calc(66*var(--u))}.dxg i::before{width:calc(560*var(--u)*.908)}.dxg em{font-size:calc(30*var(--u))}
+#dxbody{left:calc(154*var(--u));top:calc(576*var(--u));width:calc(868*var(--u));height:calc(1206*var(--u))}
+.dxl{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(40*var(--u)) calc(26*var(--u));padding:calc(24*var(--u)) calc(16*var(--u))}
+.dxc .dxno{font-size:calc(24*var(--u))}.dxc .dxst{font-size:calc(22*var(--u))}.dxc .dxnm{font-size:calc(30*var(--u))}.dxc .dxnew{font-size:calc(22*var(--u))}
+.dxv{grid-template-columns:1fr;justify-items:center;align-content:start;gap:calc(30*var(--u));padding:calc(20*var(--u)) calc(30*var(--u))}
+.dxfr{width:calc(420*var(--u))}
+.dxtx{gap:calc(18*var(--u));width:100%}.dxtx small{font-size:calc(32*var(--u))}.dxtx h3{font-size:calc(56*var(--u))}.dxti{font-size:calc(34*var(--u))}.dxtx li{font-size:calc(30*var(--u))}.dxd,.dxh{font-size:calc(36*var(--u))}.dxh b{font-size:calc(30*var(--u))}
+.dxq{width:100%}.dxq span{font-size:calc(30*var(--u))}#dxov .dxar{width:calc(90*var(--u));height:calc(90*var(--u))}}
