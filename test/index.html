@@ -12383,6 +12383,77 @@ setInterval(()=>{try{const Q=S&&S.sq&&S.sq.SQ_032;if(!Q||Q.done||Q.obj||SCREEN!=
  else if(Q.st==='TOLD')sqObjOf('SQ_032','길드 2층 사무실로 돌아가 신입사원 대머리에게 도야의 말 전하기',SQ32ARW.office)}catch(e){}},1500);
 QLOG.push({id:'SQ_032',no:'32',t:SQ32T,ic:'assets/sq/rookie_fc.png?v=3',im:'assets/sq/rookie_f4.png?v=3',fit:1,d:'길드 2층 신입사원 대머리가 퇴사하고 싶다며 대신 마스터에게 말해 달라고 부탁했다. 도야는 입사한 지 한 달밖에 안 됐다며 직접 오라고 했고, 그 말을 전하자 신입사원은 퇴사하기 귀찮다며 그냥 다니기로 했다.',r:()=>[numF(SQ32G)+' 골드']});
 Object.assign(QLH,{SQ_032:[[],'30일 차가 지난 뒤 길드 2층 사무실에 들러 보세요']});
+/* ===================== SUB QUEST #33 「당근인줄알았음」 (서울 감자농장) =====================
+   - 개방: 당근 누적 수확 10개(S.rec.carH). 농장 수확(frAdd 'c')·옛 수확 미니게임(fmEnd)만 센다.
+     예전 세이브는 당근만 따로 센 기록이 없어서, 처음 한 번 지금 가진 당근 수(S.res.carrot)로 채운다.
+   - 시작: 개방된 뒤 농장(pfarm)에 새로 들어오면 자동 시작(가진 당근이 5개 이상일 때. 모자라면 5개가 모일 때까지 기다림). 최초 1회.
+     #32 완료는 조건이 아님(2026-12-24 사용자). 발동 조건·보상은 임시.
+   - 대머리는 서브퀘 #29 단골 대머리 도트(EPA.b29)·얼굴(BD29)을 그대로 씀. 새 그림 없음.
+   - S.sq.SQ_033 = {st, taken, gold, done}. 당근 5개는 taken 기록으로 한 번만 빼고, 500골드도 gold 기록으로 한 번만.
+     도중에 꺼지면 남은 장면부터 이어서(중복 차감·중복 지급 없음). */
+const sq33=()=>sqQ('SQ_033'),SQ33GOLD=500,SQ33NEED=10,SQ33GIVE=5,SQ33T='당근인줄알았음';SQIDS.push('SQ_033');
+const sq33St=st=>sqSet('SQ_033',{st});
+/* ---- 당근 누적 수확 세기 ---- */
+function carH(){S.rec=S.rec||{};if(S.rec.carH==null)S.rec.carH=(S.res&&S.res.carrot)|0;return S.rec.carH}
+{const _a=frAdd;frAdd=function(k,n){const r=_a.apply(this,arguments);try{if(k==='c'&&n>0){carH();S.rec.carH+=n}}catch(e){}return r}}
+{const _e=fmEnd;fmEnd=function(){let c0=0;try{c0=(S.res&&S.res.carrot)|0}catch(e){}const r=_e.apply(this,arguments);try{const d=((S.res&&S.res.carrot)|0)-c0;if(d>0){carH();S.rec.carH+=d}}catch(e){}return r}}
+const carHave=()=>(S.res&&S.res.carrot)|0;
+
+/* 농장 아래쪽 두 밭 위 가로 길(y .58~.60)에서 장면. 주인공은 입구 길(x .40~.44)을 올라와 멈춤 */
+const SQ33ME=[.43,.595],SQ33B=[.52,.585];
+async function sq33Set(){e4Cut();T2.goal=null;if(T2.pan!=='pfarm')await cutGo('pfarm',SQ33ME[0],SQ33ME[1],3);await imgReady(EPA.b29.im,3000);
+ T2.x=SQ33ME[0];T2.y=SQ33ME[1];cutFace('me',3);cutAct('b33','b29',SQ33B[0],SQ33B[1],'left',{free:1})}
+
+/* ---------- SCENE 01 : 밭 앞의 대머리 ---------- */
+async function sq33a(){sq33St('STARTED');e4Cut();T2.goal=null;await imgReady(EPA.b29.im,3000);
+ /* 밭 앞에서 왔다 갔다 서성임 */
+ cutAct('b33','b29',SQ33B[0]+.05,SQ33B[1],'right',{free:1});
+ const pace=(async()=>{for(let i=0;i<2;i++){await cutWalk('b33',SQ33B[0]-.02,SQ33B[1],{spd:.08,direct:true});await cutWalk('b33',SQ33B[0]+.06,SQ33B[1],{spd:.08,direct:true})}})();
+ await cutWalk('me',SQ33ME[0],SQ33ME[1],{spd:.16});cutFace('me',3);await pace;
+ await cutWalk('b33',SQ33B[0],SQ33B[1],{spd:.1,direct:true});cutAnim('b33','left');cutEmo('b33','ex',1000);await wait(700);
+ await epSay(BD29('당근 5개만 주실수있음?',1));await sqCard('SUB QUEST #33',SQ33T,'서브퀘스트 발생!');
+ await epSay(ME('어디에 쓰시게요?'),BD29('당근 먹으면 머리카락 자란다는 소문을 들었음.',0));
+ cutEmo('me','dots',1200);await epSay(ME('그건 처음 듣는데요.'));
+ await sq33b()}
+/* ---------- SCENE 02 : 당근 전달 · 먹방 ---------- */
+async function sq33b(){const Q=sq33();if(Q.taken==null){sq33Take();await sqCommit(sv=>sv.sq&&sv.sq.SQ_033&&sv.sq.SQ_033.taken!=null);try{render()}catch(e){}
+  await sqPop('당근을 건넸다',`당근 -${SQ33GIVE}개`,'#ff9a4a')}
+ /* 그 자리에서 전부 먹어치운다 */
+ sq33St('EATING');const a=CUT.acts.b33;cutAnim('b33','joy');
+ for(let i=0;i<5;i++){try{SFX.play('pop')}catch(e){}if(a){const y0=a.y;await cutTween(110,e=>{a.y=y0-.008*Math.sin(e*Math.PI)})}await wait(170)}
+ cutAnim('b33','left');await wait(300);
+ /* 잠시 침묵 */
+ cutEmo('b33','dots',1600);cutEmo('me','dots',1600);await wait(1800);
+ cutAnim('b33','wave');await epSay(BD29('어떰?',4));cutAnim('b33','left');
+ await epSay(ME('똑같은데요.'));
+ cutAnim('b33','shock');await epSay(BD29('아.',2));cutAnim('b33','cross');await wait(500);
+ await epSay(BD29('당근이 아니라 검은콩이었음.',3));
+ cutEmo('me','sweat',1600);await epSay(ME('…….'));cutAnim('b33','left');
+ await sq33c()}
+/* 가진 당근 5개만 뺀다(밭에 심은 당근·씨앗·다른 작물은 그대로). 한 번만 */
+function sq33Take(){const Q=sq33();if(!Q||Q.taken!=null)return;S.res=S.res||{};const n=Math.min(SQ33GIVE,carHave());S.res.carrot=carHave()-n;Object.assign(Q,{taken:n,st:'CARROT_GIVEN'});save()}
+/* ---------- SCENE 03 : 당근값 ---------- */
+async function sq33c(){const Q=sq33();if(!Q.gold){cutAnim('b33','bow');await epSay(BD29('당근값임.',0));
+  sq33Pay();await sqCommit(sv=>sv.sq&&sv.sq.SQ_033&&sv.sq.SQ_033.gold);try{SFX.play('coin')}catch(e){}try{render()}catch(e){}await sqPop(`+${numF(SQ33GOLD)} G`,`당근값 ${numF(SQ33GOLD)}골드를 받았다!`,'#ffd84a')}
+ sq33St('BALD_LEAVING');if(CUT.acts.b33){await cutWalk('b33',.69,.585,{spd:.16,direct:true});await cutWalk('b33',.69,.47,{spd:.16,direct:true});delete CUT.acts.b33}
+ await sq33Fin()}
+function sq33Pay(){const Q=sq33();if(!Q||Q.gold)return;S.gold=(S.gold|0)+SQ33GOLD;Object.assign(Q,{gold:SQ33GOLD,st:'GOLD_PAID'});save()}
+async function sq33Fin(){await cutFade(1,800);const Q=sq33();Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});await sqCommit(sv=>sv.sq&&sv.sq.SQ_033&&sv.sq.SQ_033.done);epClear();CUT.mfx=[];T2.camX=T2.camY=null;cutEnd();try{render()}catch(e){}
+ await sqDone('33',SQ33T,`<span>획득 보상</span><p>💰 당근값 ${numF(SQ33GOLD)}골드</p><p>🥕 당근 ${numF(Q.taken||0)}개를 건넴</p>`);toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,600)}
+
+/* ---------- 개방 · 발동 · 이어하기 ---------- */
+let SQ33PAN=null,SQ33IN=0;
+function sq33Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')return;const pan=SCREEN==='village'?T2.pan:null;if(pan!==SQ33PAN){SQ33IN=pan==='pfarm'&&SQ33PAN!=='pfarm'?1:0}SQ33PAN=pan;
+ S.sq=S.sq||{};let Q=S.sq.SQ_033;if(!Q){if(carH()<SQ33NEED)return;Q=S.sq.SQ_033={st:'AVAILABLE',openDay:S.day};save();SQ33IN=0}
+ if(Q.st==='COMPLETED'||pan!=='pfarm'||!sqFree()||!sqVil())return;
+ /* #28(감자 좀 주셈) 장면이 같은 농장에서 먼저 */
+ {const q8=S.sq.SQ_028;if(q8&&q8.st!=='COMPLETED'&&(q8.st!=='AVAILABLE'||SQ28IN))return}
+ if(Q.taken!=null||Q.gold)return sqRun(async()=>{await sq33Set();if(Q.gold)await sq33c();else await sq33b()});
+ if(SQ33IN&&carHave()>=SQ33GIVE)return sqRun(async()=>{SQ33IN=0;await sq33a()})
+ }catch(e){console.error('sq33Poll',e)}}
+setInterval(sq33Poll,300);
+QLOG.push({id:'SQ_033',no:'33',t:SQ33T,ic:S29A+'f0.png?v=1',im:'assets/i/carrot.png?v=1',fit:1,d:'농장 밭 앞에서 서성이던 대머리가 당근을 달라고 했다. 당근을 먹으면 머리카락이 자란다는 소문을 들었다며 그 자리에서 다 먹어치웠지만, 알고 보니 당근이 아니라 검은콩이었다. 대머리는 당근값을 주고 떠났다.',r:()=>['당근값 500 골드','당근 5개 소모']});
+Object.assign(QLH,{SQ_033:[['ep1'],'농장에서 당근을 거둔 뒤 당근을 가지고 농장에 들러 보세요']});
 /* ===== 시설 강화 창 (2026-12-23 사용자 그림) =====
  - 그림 assets/ui/fac/: bg(1672×941, 왼쪽 목록 칸은 지우고 칸 한 줄은 slot 으로 따로), 시설 아이콘 11개, 별, 비활성 단추(btn_off).
  - 26y-facui.js(다른 작업)의 「길드 시설 강화」 창 위에 얹는 그림 화면: 목록·이름은 그쪽 FACU, Lv.0 시설은 그쪽 ACT.facup2 로 바로 열기(「미건설」·자리 고르기·이동·회전·철거 없음, 2026-12-23 사용자).
@@ -13529,7 +13600,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
+<button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
 <button data-t="ep6pre">EP.06 조건 맞추기 (EP.05 완료 3일 뒤 · 파티장 LV.50)</button>
 <button data-t="ep6wait">EP.06 EP.05 막 끝난 상태로 (수색 중 대사)</button>
 <button data-t="ep6weak">EP.06 3일 지남 · 파티장 LV.49 (강해지고 와 대사)</button>
@@ -13612,6 +13683,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq31'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.pets=S.pets||[];if(!S.petOn){S.petOn=S.pets[0]||'poodle';if(!S.pets.includes(S.petOn))S.pets.push(S.petOn)}S.petClr=S.petClr||{};S.petClr[S.petOn]=Math.max(S.petClr[S.petOn]||0,SQ31N-1);S.sq=S.sq||{};delete S.sq.SQ_031;save();render();toast('지금 펫과 던전을 한 번 더 완주하고 돌아오면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq30'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.pets=S.pets||[];for(const k of Object.keys(PETS)){if(new Set(S.pets).size>=SQ30N)break;if(!S.pets.includes(k))S.pets.push(k)}S.sq=S.sq||{};delete S.sq.SQ_030;save();render();toast('동물사육장 문을 누르면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq29'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.day=Math.max(S.day|0,SQ29DAY);S.sq=S.sq||{};delete S.sq.SQ_029;delete S.sq29blk;save();if(T2.pan==='cvs'){T2.pan='plaza'}render();toast('편의점에 들어가면 시작돼요')}")}catch(e){alert(e)}}
+ else if(t==='sq33'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.carH=Math.max(carH(),SQ33NEED);S.sq=S.sq||{};delete S.sq.SQ_033;S.res.carrot=Math.max(S.res.carrot|0,8);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq28'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.potH=Math.max(potH(),SQ28NEED);S.sq=S.sq||{};delete S.sq.SQ_028;S.food.p=Math.max(S.food.p|0,37);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='hero6'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else{closeModal();const N=[];for(const k of ['raphael','nurse','fixer','smile','mech','scholar']){if(S.roster.some(m=>m.uq===k))continue;const u=UNIQ[k],m=mk(u.base,30);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);N.push(m)}save();render();if(!N.length)toast('여섯 명이 이미 있어요');else{(S.acqQ=S.acqQ||[]).push(...N.map(m=>({id:m.id,uq:m.uq})));save()}}")}catch(e){alert(e)}}
