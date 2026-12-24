@@ -1,8 +1,8 @@
-function pPot(k){const L=D&&D.lead;if(!L||!(S.pots[k]>0))return;
+function pPot(k,cv){const L=D&&D.lead,cn=cv&&cvsN(cv);if(!L||!(cv?((S.cvi||{})[cv]>0):S.pots[k]>0))return;
  if(k==='revive'&&!revivable().length){dlog('일으켜 세울 쓰러진 동료가 없어요 (턴 소비 없음)','bad');return hud()}
- pAct(()=>{S.pots[k]--;
-  if(k==='heal'){const t=onMap('a').sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];withB(t,0,0,2,()=>heal(t,t.maxhp*.5));dlog(`${t.name}에게 회복 물약을 먹였어요`,'ok')}
-  else if(k==='rage'){for(const u of onMap('a')){u.st.atkUp=3;dpop(u.id,'투지!','crit')}dlog('투지의 영약! 파티의 공격력이 올랐어요','ok')}
+ pAct(()=>{if(cv)S.cvi[cv]--;else S.pots[k]--;
+  if(k==='heal'){const t=onMap('a').sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];withB(t,0,0,2,()=>heal(t,t.maxhp*.5));dlog(`${t.name}에게 ${cn||'회복 물약'}을(를) 먹였어요`,'ok')}
+  else if(k==='rage'){for(const u of onMap('a')){u.st.atkUp=3;dpop(u.id,'투지!','crit')}dlog(`${cn||'투지의 영약'}! 파티의 공격력이 올랐어요`,'ok')}
   else{const dn=revivable()[0],q=freeNear(L.x,L.y,2);if(dn&&q){place(dn,...q);dn.hp=Math.round(dn.maxhp*.5);dn.st={};dn.m.hp=dn.hp;dpop(dn.id,'소생','heal');dlog(`소생의 물약! ${dn.name}이(가) 다시 일어났어요`,'gold')}}
  })}
 function turnStart(){if(!D)return;D.snap={hp:new Map((D.party||[]).map(u=>[u.id,u.hp])),aw:new Set(D.units.filter(u=>u.side==='e'&&u.on&&u.aware).map(u=>u.id)),ek:D.units.filter(u=>u.side==='e'&&u.on).length,mark:(D.log||[]).length,fl:D.floor}}
