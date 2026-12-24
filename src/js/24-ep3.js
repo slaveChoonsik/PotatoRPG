@@ -31,7 +31,8 @@ async function ep3Start(){S.ep3={st:'01',d0:S.day};save();epClear();cutStart();
  await sqItemAcq({title:'「정상화 경고장」을 획득했습니다!',img:'assets/ep3/cg_letter.jpg?v=1',name:'정상화 경고장 × 1',desc:'스토리 전용 퀘스트 아이템',saved:1});
  await epSay(ME('잠깐만요. 정상화가 무슨…….'),MU('그럼, 다음에 뵙겠습니다.',3));
  /* 마법 소멸 */
- const a=CUT.acts.mush;CUT.fx=[{x:a.x,y:a.y,t0:performance.now()}];try{SFX.play('portal')}catch(e){}await cutAnim('mush','cast',{once:true,ms:200});await wait(150);
+ /* 2026-12-25 사용자: 마법진이 이상하게 쓰여서 EP.03(트럼프궁전 해금 전) 머쉬 소멸 장면의 마법진(CUT.fx) 삭제 — 사라지는 동작·소리·번쩍임은 그대로 */
+ const a=CUT.acts.mush;try{SFX.play('portal')}catch(e){}await cutAnim('mush','cast',{once:true,ms:200});await wait(150);
  a.aura=1;cutAnim('mush','vanish',{once:true,ms:190});try{SFX.play('genesis')}catch(e){}await wait(760);sqFlash(600,'#e8c8ff');await wait(570);a.alpha=.5;await wait(250);delete CUT.acts.mush;CUT.fx=[];
  S.ep3.mushGone=1;S.ep3.st='03';await sqCommit();
  await epSay(ME('…….'),IN('이 동네 사람들은 왜 하나같이 할 말만 하고 사라지는 거야?'));

@@ -69,3 +69,7 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .dxfr{width:calc(420*var(--u))}
 .dxtx{gap:calc(18*var(--u));width:100%}.dxtx small{font-size:calc(32*var(--u))}.dxtx h3{font-size:calc(56*var(--u))}.dxti{font-size:calc(34*var(--u))}.dxtx li{font-size:calc(30*var(--u))}.dxd,.dxh{font-size:calc(36*var(--u))}.dxh b{font-size:calc(30*var(--u))}
 .dxrw{justify-content:center}.dxq{width:100%}.dxq span{font-size:calc(30*var(--u))}#dxov .dxar{width:calc(90*var(--u));height:calc(90*var(--u))}}
+/* 「지난 이야기」 넷째 탭(28f-dexstory.js, 2026-12-25): 네 칸이 한 줄에 들어가게 + 글자 살짝 줄임 */
+#dxov .frtabs:has([data-v=st]){grid-template-columns:repeat(4,1fr)}
+#dxov .frtabs:has([data-v=st]) button{font-size:calc(26*var(--u));white-space:nowrap}
+@media (orientation:portrait){#dxov .frtabs:has([data-v=st]) button{font-size:calc(28*var(--u))}}

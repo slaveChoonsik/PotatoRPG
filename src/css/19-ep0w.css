@@ -1,0 +1,9 @@
+/* --- 춘식이워치 할 일 표시 키우기 + 접기 (27z-ep0w.js, 2026-12-25 사용자) --- */
+.ep0w{gap:8px}
+.ep0w img{width:96px}
+.ep0w .ep0o{font-size:16px;padding:7px 13px;max-width:280px;border-radius:14px;line-height:1.35}
+.ep0w .ep0fd{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:-4px;border-radius:50%;background:#5a2a5acc;border:2px solid #d8a040;color:#ffe3a0;font-style:normal;font-size:12px;font-weight:900;box-shadow:0 2px 6px #0006;cursor:pointer}
+.ep0w .ep0fd[hidden]{display:none}
+.ep0w .ep0fd:hover{background:#7a3a7a}
+.ep0w.fold .ep0o{display:none}
+@media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:24px;height:24px;font-size:11px}}
