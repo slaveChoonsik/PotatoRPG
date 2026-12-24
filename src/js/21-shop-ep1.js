@@ -70,7 +70,7 @@ function epWatchFx(mode){if(mode==='shake'&&!(S.ep0&&S.ep0.done&&S.ep1&&!S.ep1.d
 function epNotice(){return new Promise(res=>{try{SFX.play('ep0ping');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
  d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=2" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1400)},600)})}
-function epUnlock(name,sub,img,o={}){return new Promise(res=>{try{SFX.play('genesis');if(!o.noFan)setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
+function epUnlock(name,sub,img,o={}){return new Promise(res=>{try{SFX.play('genesis')/* 해금 빵빠레 삭제(2026-12-24 사용자) */}catch(e){}const d=cutOv('cutunl');
  d.innerHTML=`<div class="ul"><div class="rays"></div><span class="k">신규 기능 해금</span><img src="${img||'assets/emo/shine.png?v=1'}" alt="" ${img?'class="pix"':''}><b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1200)},900)})}
 function epQuestCard(){return new Promise(res=>{try{SFX.play('open')}catch(e){}const d=cutOv('cutqst');
