@@ -8,7 +8,7 @@ const MAPLK={
  alchemy:{n:'마법·잡화점',q:'메인 퀘스트 EP.03',ok:()=>!!(S.ep3&&(S.ep3.done||+S.ep3.st>=12))},
  /* 광진마트는 신입사원 교육(EP.0) 9단계 「지하철 · 던전 입구」부터 열림 (사용자 요청 2026-12-19: 첫 출근 던전) */
  mart:{n:'광진마트',q:'신입사원 교육',ok:()=>!!(S.martClear||S.ep0&&(S.ep0.done||(S.ep0.tut||0)>=9)||S.ep1&&(S.ep1.done||+S.ep1.st>=11))},
- mine:{n:'탄광',q:'서브퀘스트 #02',ok:()=>{const Q=S.sq&&S.sq.SQ_002;return !!(Q&&['TRAVEL_MINE','MINING','RETURN_TOWN','CRAFT_WAND','GIVE_WAND','COMPLETE','COMPLETED'].includes(Q.st))}}};
+ mine:{n:'탄광',q:'서브퀘스트 #02',ok:()=>{const Q=S.sq&&S.sq.SQ_002;return !!(Q&&['TRAVEL_MINE','MINING','RETURN_TOWN','SMELT','CRAFT_WAND','GIVE_WAND','COMPLETE','COMPLETED'].includes(Q.st))}}};
 function mapLk(k){if(typeof S==='undefined'||!S||!S.mapLk)return null;const m=MAPLK[k];try{return m&&!m.ok()?m:null}catch(e){return null}}
 const mapLkMsg=m=>`🔒 ${m.n}은(는) 아직 열리지 않았어요 · ${m.q} 진행 중에 열려요`;
 {const f=t2Open;t2Open=o=>{if(o&&!CUT.on&&T2.pan==='plaza'){const m=mapLk(o.id);if(m)return void toast(mapLkMsg(m))}return f(o)}}

@@ -17,7 +17,7 @@ async function sq2Flash(slot,idx){const o=$('#fgov');if(o)o.remove();epClear();c
  const sl=fgS();if(sl[idx]===slot){const it=slot.it;it.id=++S.uid;S.items.push(it);sl[idx]=null;sq2Crafted(it);save();render();
   await sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:'<img src="assets/sq/newwand.png?v=2" alt="">',name:'의사맨을 위한 완드',desc:'직접 캔 철광석으로 만든 완드. 의사맨에게 선물하자.'})}
  await sq2Give()}
-function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,SQ2MINE],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
+function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,SQ2MINE],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],SMELT:['대장간 용광로에서 철광석을 철괴로 만들기',{...SQ2FORGE,smithy:[.50,.50]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
 async function sq2Start(){const Q=sq2();if(!Q||Q.st!=='AVAILABLE')return;epClear();cutStart();
  const P=T2P.camp,q=cutSnap(P,.66,.45);cutAct('doc','doc',q[0],q[1],'idle');if(T2.pan!=='camp'||Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.15)await cutGo('camp',q[0]-.06,q[1]+.01,1);cutFace('me',T2.x<q[0]?1:3);
  await epSay(DO('님아.'),ME('네?'),DO('나 요즘 갖고 싶은 거 있음.'),ME('뭔데요?'),DO('새 완드.'));
@@ -41,7 +41,21 @@ async function sq2Ride(){cutStart();sqfOff();await cutCG('assets/ep0/cg_subway.j
 let SQ2CHEER=0;
 async function sq2Mined(){cutStart();const a=CUT.acts.docF;sqfOff();const q=cutSnap(T2P.mine,T2.x+.05,T2.y);cutAct('doc','doc',a?a.x:q[0],a?a.y:q[1],'idle');await cutWalk('doc',q[0],q[1],{spd:.15});cutFace('me',1);
  await epSay(DO('오 다 모았음?'),ME('네. 다 캤어요.'),DO('수고했음.'),ME('이제 직접 만드실 거죠?'),DO('나 대장장이 아님.'),ME('저도 아닌데요.'),DO('님은 배울 수 있음.'),ME('…….'),DO('사람은 평생 배워야 하는 거임.'),IN('진짜 대단한 인간이다.'));
- await epSay(DO('난 먼저 마을 가서 기다리고 있겠음.'),DO('완드 다 되면 바로 부르셈.'));await cutWalk('doc',T2.x+.25,T2.y+.05,{spd:.12});sqSet('SQ_002',{st:'RETURN_TOWN'});delete CUT.acts.doc;cutEnd();await sqCard('퀘스트 갱신','마을로 돌아가 대장간에서 완드 제작하기','✔ 완드 제작에 필요한 재료 수집하기');sq2Obj()}
+ await epSay(DO('난 먼저 마을 가서 기다리고 있겠음.'),DO('완드 다 되면 바로 부르셈.'));/* 2026-12-24 사용자: 엉뚱한 쪽으로 걸어갔음 → 탄광 출구(지하철, T2P.mine.exit)로 */{const E=(T2P.mine&&T2P.mine.exit)||[.53,.90];await cutWalk('doc',E[0],E[1],{spd:.15})}sqSet('SQ_002',{st:'RETURN_TOWN'});delete CUT.acts.doc;cutEnd();await sqCard('퀘스트 갱신','마을로 돌아가 철광석을 철괴로 만들기','✔ 완드 제작에 필요한 재료 수집하기');sq2Obj()}
+/* 2026-12-24 사용자: 완드 만들기 전에 철광석 → 철괴(용광로) 단계 + 의사맨이 「이번만」 번쩍으로 제련을 끝내 줌.
+   RETURN_TOWN → SMELT → (용광로에서 철광석 제련 시작 = sq2SmeltGo) → 번쩍 → 철괴 받음 → CRAFT_WAND(Q.bar=1이면 완드는 철괴로 만듦).
+   예전 저장에서 이미 CRAFT_WAND인 사람은 그대로 철광석으로 만듦. */
+async function sq2SmeltTut(){const Q=sq2();Q.smTut=1;save();epWatchFx('shake');
+ await epW('님아 캔 광석은 그대로 못 씀.','용광로에서 철광석을 철괴로 녹여야 함.','용광로 여셈.');epWatchFx(null);sq2Obj()}
+function sq2SmeltGo(){const Q=sq2(),j=smS().job;if(Q&&Q.st==='SMELT'&&!Q.smFlash&&j&&(j.k||'iore')==='iore')sqRun(sq2SmeltFlash)}
+async function sq2SmeltFlash(){const Q=sq2();if(!Q||Q.smFlash)return;const o=$('#smov');if(o)o.remove();epClear();cutStart();
+ const q=cutSnap(T2P[T2.pan],T2.x+.06,T2.y+.01);cutAct('doc','doc',q[0]+.12,q[1],'idle',{flip:1});await cutWalk('doc',q[0],q[1],{spd:.16});cutFace('me',T2.x<q[0]?1:3);
+ await epSay(DO('님아 잠깐.'),DO('그거 기다리다 해 지겠음.'),DO('이번만 도와줌.'),ME('이번만이요?'),DO('ㅇㅇ 다음부턴 직접 기다리셈.'));cutAnim('doc','up',{once:true});await wait(500);
+ try{SFX.play('genesis')}catch(e){}sqFlash(900,'rgba(255,250,230,.85)');await epSay(DO('번쩍!!!!!!!!!'));
+ const sm=smS(),j=sm.job;let n=0;if(j&&(j.k||'iore')==='iore'){n=j.n;S.ore=(S.ore||0)+n;sm.job=null}
+ Q.smFlash=1;Q.st='CRAFT_WAND';Q.bar=1;save();render();try{SFX.play('coin')}catch(e){}
+ await wait(400);cutEmo('me','e:q',1600);await epSay(IN('용광로가 순식간에 식어 버렸다.'),IN('철괴 '+n+'개가 반짝이고 있다.'),DO('이제 대장간 제작 메뉴에서 완드 만드셈.'));
+ delete CUT.acts.doc;cutEnd();await sqCard('퀘스트 갱신','대장간 제작 메뉴에서 완드 만들기','✔ 철광석을 철괴로 만들기');sq2Obj()}
 async function sq2Smithy(){const Q=sq2();Q.forgeTut=1;save();epWatchFx('shake');
  await epW('님아 직접 모은 재료로 장비 제작 가능함.','대장간 제작 메뉴 여셈.');epWatchFx(null);sq2Obj()}
 async function sq2ForgeTalk(){await epW('제작 메뉴에서 만들고 싶은 무기 선택하면 됨.','이번에는 완드 만들어야 함.','재료 충분한지 확인하셈.','준비됐으면 제작 ㄱㄱ.')}
@@ -199,11 +213,12 @@ function sqPoll3(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')re
  {let Q=S.sq.SQ_002;
   if(!Q&&S.ep1&&S.ep1.done&&S.ep1.endDay!=null){Q=S.sq.SQ_002={st:'WAITING',d0:S.ep1.endDay};save()}
   if(Q&&Q.st==='WAITING'&&S.day>=Q.d0+3){Q.st='AVAILABLE';save()}
-  if(Q&&['TRAVEL_MINE','MINING','RETURN_TOWN','CRAFT_WAND','GIVE_WAND'].includes(Q.st)){
+  if(Q&&['TRAVEL_MINE','MINING','RETURN_TOWN','SMELT','CRAFT_WAND','GIVE_WAND'].includes(Q.st)){
    if(pan&&!CUT.acts.docF)sqfOn([['docF','doc']]);
    if(!Q.obj||Q._o!==Q.st+(Q.mined||0)){Q._o=Q.st+(Q.mined||0);sq2Obj()}
    if(Q.st==='MINING'){if((Q.mined||0)>=SQ2NEED&&vil)return sqRun(sq2Mined);if(pan==='mine'&&vil&&!MQ&&performance.now()-SQ2CHEER>24000){if(SQ2CHEER){const a=CUT.acts.docF;if(a)cutAnim('docF','up',{once:true});toast('의사맨: “'+pick(SQ2DOC)+'”')}SQ2CHEER=performance.now()}}
-   if(Q.st==='RETURN_TOWN'&&pan&&pan!=='mine'){Q.st='CRAFT_WAND';save();try{subwayFx()}catch(e){}sq2Obj()}
+   if(Q.st==='RETURN_TOWN'&&pan&&pan!=='mine'){Q.st='SMELT';save();try{subwayFx()}catch(e){}sq2Obj()}
+   if(Q.st==='SMELT'&&pan==='smithy'&&!Q.smTut&&vil)return sqRun(sq2SmeltTut);
    if(Q.st==='CRAFT_WAND'){if(S.items.some(x=>x.sq2)){Q.st='GIVE_WAND';save();sq2Obj()}else if(pan==='smithy'&&!Q.forgeTut&&vil)return sqRun(sq2Smithy)}
    if(Q.st==='GIVE_WAND'){if(!S.items.some(x=>x.sq2)&&!Q.rewarded){Q.st='CRAFT_WAND';Q.craftTalk=0;save();sq2Obj()}else if(!Q.craftTalk&&vil)return sqRun(sq2CraftTalk)}}
   else if(SQF.ids.includes('docF'))sqfOff()}
