@@ -50,7 +50,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .vpad button{min-width:46px;min-height:46px}
  /* 던전 화면: 글자가 5px 정도로 작던 체력·층·로그 창을 키움 (휴대폰은 화면이 16:9보다 넓어 자리가 남음) */
  .dgn .pcards{zoom:1.5}.dgn .dfl,.dgn .dmmw,.dgn .drun{zoom:1.32}
- .dgn .dlead{zoom:1.45}
+ .dgn .dlead{zoom:1.45}.dgn .dbot{zoom:1.45}
  .dgn .dlogw{zoom:1.22}
  .dgn .u2act{zoom:1.12}
  #joy{zoom:1.08}

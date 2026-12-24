@@ -1,0 +1,6 @@
+/* --- 던전 아래 가운데 물약·귀환 줄 (10-dungeon-floor.js hud, 2026-12-25 사용자: 위쪽 파티장 정보창 삭제) --- */
+.dgn .dbot{left:50%;bottom:calc(var(--u)*1.1);top:auto;transform:translateX(-50%);display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.45) calc(var(--u)*.7);border-radius:calc(var(--u)*1.6);background:linear-gradient(#3a1c46e6,#24102ee6);box-shadow:0 0 0 calc(var(--u)*.16) #e9b866,0 calc(var(--u)*.3) calc(var(--u)*.9) #0009;pointer-events:auto;z-index:5}
+.dgn .dbot .u2slot{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6)}
+.dgn .dbot .u2slot .cnt{font-size:calc(var(--u)*.9)}
+.dgn .dbot .u2btn{height:calc(var(--u)*3.2);font-size:calc(var(--u)*1.15);padding:0 calc(var(--u)*1.1)}
+.dgn .dbot:not(:has(.u2slot)){padding:calc(var(--u)*.4)}
