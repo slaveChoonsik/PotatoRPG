@@ -31,11 +31,14 @@ document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.clos
 
 /* ===== 확장 ⑥ 모션 · 효과음 · 스킬 이펙트 ===== */
 /* --- 효과음: Web Audio로 즉석 합성 (파일 없음) --- */
-const SFX=(()=>{let ac=null,master=null,last={};
+/* 2026-12-24 사용자 「효과음 소리가 크고 작고 제멋대로 → 통일」: 효과음마다 실제 크기(K-가중 100ms 최대 음량)를 재서 맞춘 배율.
+   보통 효과음 −34, 버튼·발소리처럼 자주 나는 작은 소리 −41, 레벨업·대박 드랍·폭발 같은 큰 순간 −31 기준. 새 효과음을 만들면 한 줄 추가(없으면 1). */
+const SFXN={ep0ping:2.4,ep0buzz:1.99,ep0sigh:3.09,ep0train:1.93,ep0tick:0.58,ep0alarm:1.27,ep0bonk:0.47,ep0love:1.37,step:1.46,hit:0.52,crit:0.6,critHurt:0.69,hurt:1.34,die:0.6,slash:0.52,arrow:0.87,magic:1.09,fire:1.12,ice:1.08,bolt:0.44,boom:0.9,genesis:0.9,pyre:0.75,roar:1.15,brk:0.43,harp:1.0,heal:1.1,buff:1.31,song:1.82,shield:0.92,shout:0.78,lvup:0.98,coin:1.05,warn:1.23,event:2.29,ui:2.02,pop:0.9,nu:0.94,nr:0.92,nd:0.95,nl:0.96,miss:1.22,drop3:1.48,drop4:1.6,drop5:0.83,door:1.14,portal:0.88,chest:0.88,eat:1.45,open:1.98,close:2.18,fanfare:1.29,stairs:2.05};
+const SFX=(()=>{let ac=null,master=null,last={},nm=1;
  const on=()=>!(S&&S.opt&&S.opt.mute);
  function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination)}catch(e){return null}}if(ac.state==='suspended')ac.resume();return ac}
- function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
- function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
+ function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*nm*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
+ function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*nm*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
  const P={
   ep0ping:()=>{tone(1320,.07,'sine',.08,1,0);tone(1760,.1,'sine',.07,1,.09)},
   ep0buzz:()=>{tone(95,.1,'sawtooth',.09,1,0);tone(95,.1,'sawtooth',.09,1,.14);tone(1320,.07,'sine',.09,1,.3);tone(1760,.09,'sine',.08,1,.38)},
@@ -111,7 +114,7 @@ const SFX=(()=>{let ac=null,master=null,last={};
   // cut-in sting: whoosh + rising arpeggio in the hero's key
   noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
   try{EL[T[0]](t0,b,ti)}catch(e){}}
- return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;try{P[k]()}catch(e){}},unlock(){ctx()}}})();
+ return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;nm=SFXN[k]||1;try{P[k]()}catch(e){}nm=1},unlock(){ctx()}}})();
 document.addEventListener('pointerdown',()=>SFX.unlock(),{once:true});
 document.addEventListener('keydown',()=>SFX.unlock(),{once:true});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))SFX.play('ui')},true);

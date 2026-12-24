@@ -52,9 +52,9 @@ const DY=(t,o={})=>Object.assign({n:'도야',f:DYF,t},o);
 
 function ep1Save(st){S.ep1=S.ep1||{};if(st)S.ep1.st=st;save()}
 /* 골드 획득 사운드(띠링) */
-const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.7*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.9*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-const BUZZA={a:null,t:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.t<250)return;this.t=n;try{if(!this.a)this.a=new Audio('assets/sfx/watch_buzz.mp3?v=1');const a=this.a;a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.132*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.064*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const BUZZA={a:null,t:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.t<250)return;this.t=n;try{if(!this.a)this.a=new Audio('assets/sfx/watch_buzz.mp3?v=1');const a=this.a;a.volume=.023*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 {const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();if(k==='ep0buzz')return BUZZA.play();if(k==='mong'){_p('pop');return setTimeout(()=>_p('pop'),120)}return _p(k)}}
 
 /* ---------- 연출 도구 ---------- */
@@ -70,7 +70,7 @@ function epWatchFx(mode){if(mode==='shake'&&!(S.ep0&&S.ep0.done&&S.ep1&&!S.ep1.d
 function epNotice(){return new Promise(res=>{try{SFX.play('ep0ping');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
  d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=2" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1400)},600)})}
-function epUnlock(name,sub,img){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
+function epUnlock(name,sub,img,o={}){return new Promise(res=>{try{SFX.play('genesis');if(!o.noFan)setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
  d.innerHTML=`<div class="ul"><div class="rays"></div><span class="k">신규 기능 해금</span><img src="${img||'assets/emo/shine.png?v=1'}" alt="" ${img?'class="pix"':''}><b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1200)},900)})}
 function epQuestCard(){return new Promise(res=>{try{SFX.play('open')}catch(e){}const d=cutOv('cutqst');
@@ -155,7 +155,7 @@ async function ep1s06(){
  await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('세금.'),ME('…네?'),DY('메타몽 사야 된다고.'));
  window.__bgmForce=null;await wait(1300);window.__bgmForce='ep0silly';
  await epSay(IN('내가 지금 메타몽을 사주려고 취업한 건가?'),DY('나머지 설명은 춘식이워치한테 들어.'));
- mtaxUnlock();await epUnlock('세금 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
+ mtaxUnlock();await epUnlock('세금 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png',{noFan:1}/* 2026-12-24 사용자: 빵빠레 촌스러움 */);
  await epW('님앙!! 새로운 기능 생김!!','세금 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
  await epSay(IN('좋은 건 사장님뿐인 것 같은데.'));
  if(!S.ep1.ttut){await mtaxTutorial();S.ep1.ttut=1}
@@ -342,7 +342,7 @@ function mmDraw(x,r,t){if(!S.mtax||!S.mtax.mons||!S.mtax.mons.length)return;cons
   x.save();x.imageSmoothingEnabled=true;x.drawImage(im,fi*120,row*100,120,100,px-w/2,py-h+w*.03-jp,w,h);
   if(an==='sleep'&&!m.v){const zz=GIMG('assets/emo/zzz.png?v=1');if(zz.complete){const b=Math.sin(now/500)*w*.04;x.globalAlpha=.85;x.drawImage(zz,px+w*.18,py-h-w*.12+b,w*.32,w*.32)}}x.restore()})}
 /* 마을 메타몽에게 말 걸기: 근처에서 Z(말풍선 버튼) 또는 직접 누르기 → 폴짝폴짝 「몽 !!!! 몽 !!!!」 + 목소리 */
-const MONGA={pool:[],i:0,play(rate=1){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/mong.mp3?v=1');a.preload='auto';this.pool.push(a)}const a=this.pool[this.i++%4];a.volume=Math.max(0,Math.min(1,.42*(typeof sfxV==='function'?sfxV():1)));a.preservesPitch=a.webkitPreservesPitch=false;a.playbackRate=rate;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const MONGA={pool:[],i:0,play(rate=1){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/mong.mp3?v=1');a.preload='auto';this.pool.push(a)}const a=this.pool[this.i++%4];a.volume=Math.max(0,Math.min(1,.066*(typeof sfxV==='function'?sfxV():1)));a.preservesPitch=a.webkitPreservesPitch=false;a.playbackRate=rate;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const mmList=()=>S&&S.mtax&&S.mtax.mons||[],MMT=1900,MMG=640; // 말하는 시간 · 두 번째 「몽」까지 간격(ms)
 const mmBusy=()=>CUT.on||SQ.busy||EP0.run&&!(S.ep0&&S.ep0.tut)||EP1.busy;
 const mmObj=i=>{const s=MMS[i];return{id:'mmong',i,n:'메타몽 · 말 걸기',r:[s.x-.02,s.y-.05,s.x+.02,s.y+.01],door:[s.x,s.y]}};
@@ -379,7 +379,7 @@ function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 
   if(k==='close'){st.parentNode.remove();return}
   if(k==='sel'){TXS.sel=+b.dataset.v;try{SFX.play('ui')}catch(_){}return openTax(o)}
   if(k==='pay'){if(!mtaxDue())return toast(`다음 납부일은 ${S.mtax.next}일차예요 (D-${S.mtax.next-S.day})`);const T=MTAX_T[TXS.sel];if(S.gold<T.g)return toast('골드가 부족해요');
-   mtaxConfirm(T).then(okk=>{if(!okk)return;const got=mtaxPay(TXS.sel);if(!got)return toast('납부할 수 없어요');try{SFX.play('coin');setTimeout(()=>SFX.play('fanfare'),300)}catch(_){}try{rTop()}catch(_){}openTax(o);
+   mtaxConfirm(T).then(okk=>{if(!okk)return;const got=mtaxPay(TXS.sel);if(!got)return toast('납부할 수 없어요');try{SFX.play('coin')}catch(_){}/* 납부 빵빠레도 뺌(2026-12-24) */try{rTop()}catch(_){}openTax(o);
     EP1.busy=1;epW('님앙!! 세금 납부 완료임!!','마스터님 좋아하심!!','마을에 메타몽 한 마리 추가됨!!').then(()=>{EP1.busy=0;if(got.length)toast('납부 보상: '+got.join(' · '))})})}}}
 function mtaxConfirm(T){return new Promise(res=>{const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>세금 납부</b><p><em>${T.g.toLocaleString()}골드</em>를 납부할까요?<br><small>보유 ${S.gold.toLocaleString()} → ${(S.gold-T.g).toLocaleString()}골드</small></p><p class="rw">받는 보상: 메타몽 +1${mtRw(T.r).map(s=>' · '+s).join('')}</p><div class="row"><button data-c="0">취소</button><button class="pri" data-c="1">납부하기</button></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();res(!!(b&&b.dataset.c==='1'))}})}
 async function mtaxTutorial(){openTax({tut:1});const ov=$('#taxov');if(!ov)return;EP0.dlgSide=1;const st=ov.querySelector('.uist'),W=1536,H=1024;

@@ -17,3 +17,10 @@
 #petacq.eq .sv{position:absolute;left:12%;right:12%;top:77.3%;margin:0;font-size:3cqw;text-align:center}
 #petacq.eq button{position:absolute;left:19.5%;right:19.5%;top:83.6%;height:8.4%;padding:0;border:0;border-radius:99px;background:transparent;color:#fff;font-size:5.2cqw;font-weight:900;text-shadow:0 .4cqw 0 #3a1040}
 #petacq.eq button:hover{background:#ffffff14}
+
+/* --- 골드 받기 팝업 (22-subquests sqPop, 글자에 「골드」가 있으면) --- */
+#sqpop.gold{box-sizing:border-box;width:min(92vw,600px);aspect-ratio:1302/434;background:url(assets/ui/quest/sub_banner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 16px #000b);container-type:inline-size}
+#sqpop.gold .gr{position:absolute;left:37%;right:37%;top:19.5%;height:12%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:2.6cqw;letter-spacing:.2em;color:#ffe3a0;text-shadow:0 .2cqw 0 #3a1040}
+#sqpop.gold .gc{position:absolute;left:12%;top:36%;width:17%;height:auto;filter:drop-shadow(0 .5cqw .8cqw #0008)}
+#sqpop.gold b{position:absolute;left:29%;right:11%;top:36%;height:28%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.6cqw;line-height:1.2;color:#ffd84a;-webkit-text-stroke:0;text-shadow:0 .35cqw 0 #3a1040,0 0 1.6cqw #ffb84a88;word-break:keep-all}
+#sqpop.gold small{position:absolute;left:14%;right:14%;top:64%;margin:0;padding:0;background:none;font-size:2.5cqw;color:#e8c8ff}

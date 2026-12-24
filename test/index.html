@@ -1451,6 +1451,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #petacq.eq .sv{position:absolute;left:12%;right:12%;top:77.3%;margin:0;font-size:3cqw;text-align:center}
 #petacq.eq button{position:absolute;left:19.5%;right:19.5%;top:83.6%;height:8.4%;padding:0;border:0;border-radius:99px;background:transparent;color:#fff;font-size:5.2cqw;font-weight:900;text-shadow:0 .4cqw 0 #3a1040}
 #petacq.eq button:hover{background:#ffffff14}
+
+/* --- 골드 받기 팝업 (22-subquests sqPop, 글자에 「골드」가 있으면) --- */
+#sqpop.gold{box-sizing:border-box;width:min(92vw,600px);aspect-ratio:1302/434;background:url(assets/ui/quest/sub_banner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 16px #000b);container-type:inline-size}
+#sqpop.gold .gr{position:absolute;left:37%;right:37%;top:19.5%;height:12%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:2.6cqw;letter-spacing:.2em;color:#ffe3a0;text-shadow:0 .2cqw 0 #3a1040}
+#sqpop.gold .gc{position:absolute;left:12%;top:36%;width:17%;height:auto;filter:drop-shadow(0 .5cqw .8cqw #0008)}
+#sqpop.gold b{position:absolute;left:29%;right:11%;top:36%;height:28%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.6cqw;line-height:1.2;color:#ffd84a;-webkit-text-stroke:0;text-shadow:0 .35cqw 0 #3a1040,0 0 1.6cqw #ffb84a88;word-break:keep-all}
+#sqpop.gold small{position:absolute;left:14%;right:14%;top:64%;margin:0;padding:0;background:none;font-size:2.5cqw;color:#e8c8ff}
 /* 가계부 · 일일 정산 (28c-ledger.js) */
 #ledov{z-index:9200}
 #ledov .ldw{position:relative;width:min(640px,94vw);max-height:92vh;overflow:auto;padding:16px 18px 18px;border-radius:18px;background:linear-gradient(180deg,#fff8ec,#f6e6cc);border:3px solid #c8954a;box-shadow:0 10px 40px #000a;color:#4a2a18;font-weight:700;box-sizing:border-box}
@@ -2498,7 +2505,7 @@ function showAcquire(m){if(!m||!m.uq||!UNIQ[m.uq])return;{const g=dupFold();if(g
  if(ACQIMG[uqK(m)]){d.style.background='#000';d.innerHTML=`<div class="a5fl"></div><img class="a5im" src="assets/acq/${m.uq}.jpg?v=2" alt="">${sp}<div class="acqd"><b>${esc(q.name)}</b><p></p><i>▼</i></div>`;
   const L=ACQL[m.uq]||q.line||'',pp=d.querySelector('.acqd p');let ci=0;d._typing=true;setTimeout(()=>{const tm=setInterval(()=>{if(!d.isConnected){clearInterval(tm);return}if(!d._typing||ci>=L.length){pp.textContent=L;d._typing=false;d.classList.add('acqdone');clearInterval(tm);return}pp.textContent=L.slice(0,++ci)},38)},1000)}
  let said=false;d.onclick=()=>{if(d._typing){d._typing=false;return}if(ACQIMG[uqK(m)]){d.remove();return}d.remove();if(!said&&ACQL[m.uq]){said=true;dlgShow([{n:q.name,f:q.face,t:ACQL[m.uq]}])}};document.body.appendChild(d);try{SFX.play('lvup')}catch(e){}}
-const TYPEW={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a){this.a=new Audio('assets/sfx/typewriter.mp3');this.a.loop=true}this.a.volume=.55*(typeof sfxV==='function'?sfxV():1);this.a.currentTime=0;const p=this.a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}},stop(){try{if(this.a)this.a.pause()}catch(e){}}};
+const TYPEW={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a){this.a=new Audio('assets/sfx/typewriter.mp3');this.a.loop=true}this.a.volume=.078*(typeof sfxV==='function'?sfxV():1);this.a.currentTime=0;const p=this.a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}},stop(){try{if(this.a)this.a.pause()}catch(e){}}};
 /* 문장 단위 묶음: 줄 끝에서 문장이 잘리면 그 문장을 통째로 다음 줄로 (한 줄보다 긴 문장은 그 안에서 줄바꿈) */
 function dlgSeg(t){const out=[];const re=/[^\s].*?(?:[.!?…~]+|ㅋ+|ㅎ+|ㄱㄱ|$)(?=\s|$)/gs;let m;while((m=re.exec(t))){out.push([m.index,m.index+m[0].length]);if(!m[0].length)re.lastIndex++}return out.length?out:[[0,t.length]]}
 function dlgBrk(t){return t;/* 문장마다 강제 줄바꿈 하지 않음(자동 줄바꿈은 낱말 단위) */const parts=t.split(/(?<=[.!?…~]|ㅋ|ㅎ|ㄱㄱ)\s+/);let out='',cur='';for(const p of parts){if(!cur){cur=p;continue}if(cur.replace(/\s/g,'').length>=7){out+=(out?'\n':'')+cur;cur=p}else cur+=' '+p}if(cur)out+=(out?'\n':'')+cur;return out}
@@ -5283,11 +5290,14 @@ document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.clos
 
 /* ===== 확장 ⑥ 모션 · 효과음 · 스킬 이펙트 ===== */
 /* --- 효과음: Web Audio로 즉석 합성 (파일 없음) --- */
-const SFX=(()=>{let ac=null,master=null,last={};
+/* 2026-12-24 사용자 「효과음 소리가 크고 작고 제멋대로 → 통일」: 효과음마다 실제 크기(K-가중 100ms 최대 음량)를 재서 맞춘 배율.
+   보통 효과음 −34, 버튼·발소리처럼 자주 나는 작은 소리 −41, 레벨업·대박 드랍·폭발 같은 큰 순간 −31 기준. 새 효과음을 만들면 한 줄 추가(없으면 1). */
+const SFXN={ep0ping:2.4,ep0buzz:1.99,ep0sigh:3.09,ep0train:1.93,ep0tick:0.58,ep0alarm:1.27,ep0bonk:0.47,ep0love:1.37,step:1.46,hit:0.52,crit:0.6,critHurt:0.69,hurt:1.34,die:0.6,slash:0.52,arrow:0.87,magic:1.09,fire:1.12,ice:1.08,bolt:0.44,boom:0.9,genesis:0.9,pyre:0.75,roar:1.15,brk:0.43,harp:1.0,heal:1.1,buff:1.31,song:1.82,shield:0.92,shout:0.78,lvup:0.98,coin:1.05,warn:1.23,event:2.29,ui:2.02,pop:0.9,nu:0.94,nr:0.92,nd:0.95,nl:0.96,miss:1.22,drop3:1.48,drop4:1.6,drop5:0.83,door:1.14,portal:0.88,chest:0.88,eat:1.45,open:1.98,close:2.18,fanfare:1.29,stairs:2.05};
+const SFX=(()=>{let ac=null,master=null,last={},nm=1;
  const on=()=>!(S&&S.opt&&S.opt.mute);
  function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination)}catch(e){return null}}if(ac.state==='suspended')ac.resume();return ac}
- function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
- function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
+ function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*nm*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
+ function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*nm*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
  const P={
   ep0ping:()=>{tone(1320,.07,'sine',.08,1,0);tone(1760,.1,'sine',.07,1,.09)},
   ep0buzz:()=>{tone(95,.1,'sawtooth',.09,1,0);tone(95,.1,'sawtooth',.09,1,.14);tone(1320,.07,'sine',.09,1,.3);tone(1760,.09,'sine',.08,1,.38)},
@@ -5363,7 +5373,7 @@ const SFX=(()=>{let ac=null,master=null,last={};
   // cut-in sting: whoosh + rising arpeggio in the hero's key
   noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
   try{EL[T[0]](t0,b,ti)}catch(e){}}
- return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;try{P[k]()}catch(e){}},unlock(){ctx()}}})();
+ return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;nm=SFXN[k]||1;try{P[k]()}catch(e){}nm=1},unlock(){ctx()}}})();
 document.addEventListener('pointerdown',()=>SFX.unlock(),{once:true});
 document.addEventListener('keydown',()=>SFX.unlock(),{once:true});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))SFX.play('ui')},true);
@@ -7840,9 +7850,9 @@ const DY=(t,o={})=>Object.assign({n:'도야',f:DYF,t},o);
 
 function ep1Save(st){S.ep1=S.ep1||{};if(st)S.ep1.st=st;save()}
 /* 골드 획득 사운드(띠링) */
-const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.7*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.9*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-const BUZZA={a:null,t:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.t<250)return;this.t=n;try{if(!this.a)this.a=new Audio('assets/sfx/watch_buzz.mp3?v=1');const a=this.a;a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const COINA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/coin.mp3'));const a=this.pool[this.i++%4];a.volume=.132*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const CLACKA={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a)this.a=new Audio('assets/sfx/watch_clack.mp3?v=1');const a=this.a;a.volume=.064*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const BUZZA={a:null,t:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.t<250)return;this.t=n;try{if(!this.a)this.a=new Audio('assets/sfx/watch_buzz.mp3?v=1');const a=this.a;a.volume=.023*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 {const _p=SFX.play;SFX.play=k=>{if(k==='coin'||k==='gold')return COINA.play();if(k==='clack')return CLACKA.play();if(k==='ep0buzz')return BUZZA.play();if(k==='mong'){_p('pop');return setTimeout(()=>_p('pop'),120)}return _p(k)}}
 
 /* ---------- 연출 도구 ---------- */
@@ -7858,7 +7868,7 @@ function epWatchFx(mode){if(mode==='shake'&&!(S.ep0&&S.ep0.done&&S.ep1&&!S.ep1.d
 function epNotice(){return new Promise(res=>{try{SFX.play('ep0ping');setTimeout(()=>SFX.play('event'),200)}catch(e){}const d=cutOv('cutntf');
  d.innerHTML=`<div class="nf"><div class="nh"><img src="assets/ep0/watch_face.png?v=2" alt=""><span>춘식이워치 신규 알림</span></div><b>마스터의 면담 <em>제안</em></b><p>마스터님이 님에게 면담을 <em>제안</em>함!!<br>길드 3층 마스터실로 오셈!</p><small>화면을 누르면 계속</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},350)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1400)},600)})}
-function epUnlock(name,sub,img){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
+function epUnlock(name,sub,img,o={}){return new Promise(res=>{try{SFX.play('genesis');if(!o.noFan)setTimeout(()=>SFX.play('fanfare'),350)}catch(e){}const d=cutOv('cutunl');
  d.innerHTML=`<div class="ul"><div class="rays"></div><span class="k">신규 기능 해금</span><img src="${img||'assets/emo/shine.png?v=1'}" alt="" ${img?'class="pix"':''}><b>${esc(name)}</b><small>${esc(sub)}</small></div>`;
  let ok=false;const go=()=>{if(ok)return;ok=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},400)};setTimeout(()=>{d.onclick=go;if(window.EP0AUTO)setTimeout(go,1200)},900)})}
 function epQuestCard(){return new Promise(res=>{try{SFX.play('open')}catch(e){}const d=cutOv('cutqst');
@@ -7943,7 +7953,7 @@ async function ep1s06(){
  await epSay(DY('아, 그리고 세금은 일주일에 한 번씩 걷을 거야.'),DY('얼마를 낼지는 네가 정하면 돼.'),DY('성의껏 내면 나도 그만큼 챙겨줄 테니까.'),ME('그런데 세금은 대체 어디에 쓰시는 건데요?'),DY('세금.'),ME('…네?'),DY('메타몽 사야 된다고.'));
  window.__bgmForce=null;await wait(1300);window.__bgmForce='ep0silly';
  await epSay(IN('내가 지금 메타몽을 사주려고 취업한 건가?'),DY('나머지 설명은 춘식이워치한테 들어.'));
- mtaxUnlock();await epUnlock('세금 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png');
+ mtaxUnlock();await epUnlock('세금 납부','7일마다 마스터님께 골드를 내고 보상과 메타몽을 받아요','assets/i/metamong.png',{noFan:1}/* 2026-12-24 사용자: 빵빠레 촌스러움 */);
  await epW('님앙!! 새로운 기능 생김!!','세금 납부 시스템임!!','7일마다 마스터님한테 골드 내면 됨!','얼마 낼지는 님 자유임!','많이 내면 보상도 받을 수 있음!!','그리고 납부할 때마다 마을에 메타몽 한 마리씩 생김!!','마을이 메타몽으로 가득해짐!! 좋지 않음?');
  await epSay(IN('좋은 건 사장님뿐인 것 같은데.'));
  if(!S.ep1.ttut){await mtaxTutorial();S.ep1.ttut=1}
@@ -8130,7 +8140,7 @@ function mmDraw(x,r,t){if(!S.mtax||!S.mtax.mons||!S.mtax.mons.length)return;cons
   x.save();x.imageSmoothingEnabled=true;x.drawImage(im,fi*120,row*100,120,100,px-w/2,py-h+w*.03-jp,w,h);
   if(an==='sleep'&&!m.v){const zz=GIMG('assets/emo/zzz.png?v=1');if(zz.complete){const b=Math.sin(now/500)*w*.04;x.globalAlpha=.85;x.drawImage(zz,px+w*.18,py-h-w*.12+b,w*.32,w*.32)}}x.restore()})}
 /* 마을 메타몽에게 말 걸기: 근처에서 Z(말풍선 버튼) 또는 직접 누르기 → 폴짝폴짝 「몽 !!!! 몽 !!!!」 + 목소리 */
-const MONGA={pool:[],i:0,play(rate=1){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/mong.mp3?v=1');a.preload='auto';this.pool.push(a)}const a=this.pool[this.i++%4];a.volume=Math.max(0,Math.min(1,.42*(typeof sfxV==='function'?sfxV():1)));a.preservesPitch=a.webkitPreservesPitch=false;a.playbackRate=rate;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const MONGA={pool:[],i:0,play(rate=1){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/mong.mp3?v=1');a.preload='auto';this.pool.push(a)}const a=this.pool[this.i++%4];a.volume=Math.max(0,Math.min(1,.066*(typeof sfxV==='function'?sfxV():1)));a.preservesPitch=a.webkitPreservesPitch=false;a.playbackRate=rate;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const mmList=()=>S&&S.mtax&&S.mtax.mons||[],MMT=1900,MMG=640; // 말하는 시간 · 두 번째 「몽」까지 간격(ms)
 const mmBusy=()=>CUT.on||SQ.busy||EP0.run&&!(S.ep0&&S.ep0.tut)||EP1.busy;
 const mmObj=i=>{const s=MMS[i];return{id:'mmong',i,n:'메타몽 · 말 걸기',r:[s.x-.02,s.y-.05,s.x+.02,s.y+.01],door:[s.x,s.y]}};
@@ -8167,7 +8177,7 @@ function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 
   if(k==='close'){st.parentNode.remove();return}
   if(k==='sel'){TXS.sel=+b.dataset.v;try{SFX.play('ui')}catch(_){}return openTax(o)}
   if(k==='pay'){if(!mtaxDue())return toast(`다음 납부일은 ${S.mtax.next}일차예요 (D-${S.mtax.next-S.day})`);const T=MTAX_T[TXS.sel];if(S.gold<T.g)return toast('골드가 부족해요');
-   mtaxConfirm(T).then(okk=>{if(!okk)return;const got=mtaxPay(TXS.sel);if(!got)return toast('납부할 수 없어요');try{SFX.play('coin');setTimeout(()=>SFX.play('fanfare'),300)}catch(_){}try{rTop()}catch(_){}openTax(o);
+   mtaxConfirm(T).then(okk=>{if(!okk)return;const got=mtaxPay(TXS.sel);if(!got)return toast('납부할 수 없어요');try{SFX.play('coin')}catch(_){}/* 납부 빵빠레도 뺌(2026-12-24) */try{rTop()}catch(_){}openTax(o);
     EP1.busy=1;epW('님앙!! 세금 납부 완료임!!','마스터님 좋아하심!!','마을에 메타몽 한 마리 추가됨!!').then(()=>{EP1.busy=0;if(got.length)toast('납부 보상: '+got.join(' · '))})})}}}
 function mtaxConfirm(T){return new Promise(res=>{const d=cutOv('txcf');d.innerHTML=`<div class="cf"><b>세금 납부</b><p><em>${T.g.toLocaleString()}골드</em>를 납부할까요?<br><small>보유 ${S.gold.toLocaleString()} → ${(S.gold-T.g).toLocaleString()}골드</small></p><p class="rw">받는 보상: 메타몽 +1${mtRw(T.r).map(s=>' · '+s).join('')}</p><div class="row"><button data-c="0">취소</button><button class="pri" data-c="1">납부하기</button></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();res(!!(b&&b.dataset.c==='1'))}})}
 async function mtaxTutorial(){openTax({tut:1});const ov=$('#taxov');if(!ov)return;EP0.dlgSide=1;const st=ov.querySelector('.uist'),W=1536,H=1024;
@@ -8342,7 +8352,7 @@ function objArw(){const M=(S.ep8&&!S.ep8.done&&S.ep8.obj&&S.ep8)||(S.ep6&&!S.ep6
 /* 공통 연출 */
 function sqFlash(ms=500,col='#fff'){const d=cutOv('sqflash');d.style.cssText=`position:fixed;inset:0;z-index:9200;pointer-events:none;background:${col};opacity:1;transition:opacity ${ms}ms`;void d.offsetWidth;d.style.opacity=0;setTimeout(()=>d.remove(),ms+50)}
 function sqDark(o,ms=1200){const d=cutOv('sqdark');d.style.cssText=`position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(30,0,50,.25),rgba(8,0,20,.82));transition:opacity ${ms}ms;opacity:${d.style.opacity||0}`;void d.offsetWidth;d.style.opacity=o;if(!o)setTimeout(()=>{if(d.style.opacity==='0')d.remove()},ms+50);return wait(ms)}
-function sqPop(txt,sub,col='#ff5a5a'){return new Promise(res=>{const d=cutOv('sqpop');d.innerHTML=`<b style="color:${col}">${esc(txt)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;d.classList.add('in');setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)},window.EP0AUTO?900:2000)})}
+function sqPop(txt,sub,col='#ff5a5a'){return new Promise(res=>{const d=cutOv('sqpop');/* 2026-12-24 사용자: 골드 받을 때 글자만 떠서 허전 → 서브퀘 띠 그림 + 도박장 금화 무더기 그림을 뒷배경으로 */const gold=/골드/.test(txt);d.className=gold?'gold':'';d.innerHTML=gold?`<i class="gr">GOLD</i><img class="gc" src="assets/casino/coins.webp" alt=""><b>${esc(txt)}</b>${sub?`<small>${esc(sub)}</small>`:''}`:`<b style="color:${col}">${esc(txt)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;d.classList.add('in');setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},400)},window.EP0AUTO?900:2000)})}
 function sqBig(txt){return new Promise(res=>{const d=cutOv('sqbig');d.textContent=txt;d.classList.add('in');setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();res()},350)},window.EP0AUTO?700:1500)})}
 function sqItemAcq(o){return new Promise(res=>{try{SFX.play('genesis');setTimeout(()=>SFX.play('fanfare'),300)}catch(e){}const d=cutOv('petacq','item');
  let sp='';for(let i=0;i<22;i++)sp+=`<span style="left:${(i*41)%100}%;top:${(i*29)%90}%;animation-delay:${(i*.17)%2}s">${i%3?'✦':'★'}</span>`;
@@ -13085,7 +13095,7 @@ queueMicrotask(()=>{ACT.casgo=v=>{closeModal();if(v==='slot'){cstSay('boss',pick
          · 더블다운(처음 두 장일 때 같은 금액 더 걸고 한 장만) · 스플릿·보험 없음.
    거는 코인은 딜 할 때 바로 빠지고 저장. 패 도중 창을 닫으면 자동으로 스탠드해서 결과를 냄. */
 /* 카드 뒤집는 소리(2026-12-24 사용자 파일 assets/sfx/card.mp3) — 카드를 나눠 주거나 뒤집을 때마다 */
-const CARDA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/card.mp3?v=1'));const a=this.pool[this.i++%4];a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const CARDA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/card.mp3?v=1'));const a=this.pool[this.i++%4];a.volume=.316*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const BJ={bet:10,ph:'bet',p:[],d:[],hole:1,msg:'',busy:0,dbl:0,last:null};
 const BJS=['♠','♥','♦','♣'],BJR=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const bjDraw=()=>({r:BJR[(Math.random()*13)|0],s:BJS[(Math.random()*4)|0]});

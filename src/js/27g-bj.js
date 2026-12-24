@@ -5,7 +5,7 @@
          · 더블다운(처음 두 장일 때 같은 금액 더 걸고 한 장만) · 스플릿·보험 없음.
    거는 코인은 딜 할 때 바로 빠지고 저장. 패 도중 창을 닫으면 자동으로 스탠드해서 결과를 냄. */
 /* 카드 뒤집는 소리(2026-12-24 사용자 파일 assets/sfx/card.mp3) — 카드를 나눠 주거나 뒤집을 때마다 */
-const CARDA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/card.mp3?v=1'));const a=this.pool[this.i++%4];a.volume=.85*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+const CARDA={pool:[],i:0,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.pool.length)for(let k=0;k<4;k++)this.pool.push(new Audio('assets/sfx/card.mp3?v=1'));const a=this.pool[this.i++%4];a.volume=.316*(typeof sfxV==='function'?sfxV():1);a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
 const BJ={bet:10,ph:'bet',p:[],d:[],hole:1,msg:'',busy:0,dbl:0,last:null};
 const BJS=['♠','♥','♦','♣'],BJR=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const bjDraw=()=>({r:BJR[(Math.random()*13)|0],s:BJS[(Math.random()*4)|0]});
