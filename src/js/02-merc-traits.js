@@ -230,8 +230,9 @@ const ofiRoll=ri=>{const row=ri>=4?(Math.random()<.5?3:4):ri-1;return row*10+Mat
 const ASL={h:0,a:1,g:2,b:3,k:4},aSetOf=it=>it.aset!=null?it.aset:it.rc==='heavy'?1:it.rc==='light'?0:it.rc==='robe'?2:(it.id||0)%3;
 const aIcon=(it,c='')=>it.pic?`<i class="wic ${c}" style="background:url(${it.pic}) center/contain no-repeat"></i>`:it.ofi!=null?`<i class="wic oic ${c}" style="background-position:${(it.ofi%10)/9*100}% ${Math.floor(it.ofi/10)/4*100}%"></i>`:`<i class="wic aic ${c}" style="background-position:${(aSetOf(it)*5+ASL[it.slot])/14*100}% ${Math.min(4,it.rar||0)/4*100}%"></i>`;
 const itName=it=>`${ofiOk(it)&&''}${it.wt!=null?wIcon(it):ASL[it.slot]!=null?aIcon(it):II(it.rc)}<b style="color:${RAR[it.rar].c}">${it.wst?`<span class="wst">${'★'.repeat(it.wst)}</span> `:`[${RAR[it.rar].n}] `}${esc(it.name)}${it.en?' +'+it.en:''}</b>`;
-const canWear=(m,it)=>it.sq2?'선물할 물건':!it.cls.includes(m.base)?'직업 제한':it.slot!=='w'&&m.lv<it.req?`Lv.${it.req} 필요`:'';
-const reqTx=it=>it.slot==='w'?'':` · 착용 Lv.${it.req} 이상`; // 무기는 레벨 제한 없음
+/* 2026-12-24 사용자: 장비 착용 레벨 제한 삭제 — 직업만 맞으면 누구나 착용(방어구·장신구의 it.req는 남아 있지만 안 씀) */
+const canWear=(m,it)=>it.sq2?'선물할 물건':!it.cls.includes(m.base)?'직업 제한':'';
+const reqTx=it=>'';
 function killMerc(m){if(m.uq)(S.uqDead=S.uqDead||[]).push(m.uq);S.roster=S.roster.filter(r=>r.id!==m.id);S.party=S.party.filter(x=>x!==m.id);(S.graves=S.graves||[]).push({name:m.name,job:JOBS[m.job].n,lv:m.lv,day:S.day})}
 function ensureRoster(){if(!S.roster.length){const m=mk(pick(Object.keys(CL)),1);S.roster.push(m);S.party=[m.id];return m}}
 

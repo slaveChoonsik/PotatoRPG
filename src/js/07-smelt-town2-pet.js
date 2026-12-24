@@ -165,7 +165,7 @@ const P={
  eq(id){
   const m=byId(id);if(!m)return closeModal();EQBACK='mdet:'+id;const free=S.items.filter(it=>!ownerOf(it));
   modal(`<div class="mhead"><h2>${esc(m.name)}의 장비</h2><button data-act="eqback">뒤로</button></div>
-  <small class="dim">${CL[m.base].n} 계열 · Lv.${m.lv}. 직업이 맞아야 착용할 수 있어요. 무기는 레벨 제한이 없고, 방어구·장신구는 레벨 조건이 있어요.</small>
+  <small class="dim">${CL[m.base].n} 계열 · Lv.${m.lv}. 직업이 맞아야 착용할 수 있어요. 레벨 제한은 없어요.</small>
   <div class="cards">${SLOTS.map(sl=>{const it=itemById(m.eq[sl]);return`<div class="mc"><b>${SLOTN[sl]}</b>${it?`${itName(it)}<small>${itStat(it)}</small><button data-act="uneq" data-v="${m.id}|${sl}">벗기</button>`:'<small class="dim">비어 있음</small>'}</div>`}).join('')}</div>
   <b>창고</b>${free.length?`<div class="cards">${free.map(it=>{const why=canWear(m,it);return`<div class="mc">${itName(it)}<small>${SLOTN[it.slot]}${reqTx(it)} · ${it.cls.length>2?'모든 직업':it.cls.map(c=>CL[c].n).join('/')}</small><small>${itStat(it)}</small><button ${why?'disabled':'class="pri"'} data-act="doeq" data-v="${m.id}|${it.id}">${why||'착용'}</button></div>`}).join('')}</div>`:'<p class="dim">창고가 비어 있어요. 대장간에서 장비를 만드세요.</p>'}`);
  },
