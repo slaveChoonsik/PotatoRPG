@@ -11,11 +11,11 @@ function alcMenuArt(){al10Pre();const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=
   <div class="altt">연금술사 대머리</div><button class="alx" data-al="x" aria-label="닫기">✕</button>
   <button class="alrow r1" data-al="pot"><span class="alic">⚗️</span><span class="altx"><b>가마솥 연성</b><small>골드·감자를 넣고 시간이 지나면 1명</small></span></button>
   <img class="alcard c2 ${ok?'':'lock'}" src="assets/ui/alc/card_ten.webp?v=1" alt=""><button class="alrow r2 card ${ok?'':'lock'} ${can?'':'cant'}" data-al="ten"><span class="altx"><b>감자 10연성 ${ok?'':'🔒'}</b>
-   <small>${ok?`감자 ${AL10P}개 → 바로 10명 · 보유 ${numF(p)}개`:`수용소 용병 고용 Lv.${AL10LV}부터 (지금 Lv.${lv})`}</small>
+   <small>${ok?`감자 ${AL10P}~${numF(AL10MAX)}개 직접 고르기 · 많이 넣을수록 ★4·★5↑ · 보유 ${numF(p)}개`:`수용소 용병 고용 Lv.${AL10LV}부터 (지금 Lv.${lv})`}</small>
    <small class="alpr"><em class="g3">★3 ${pc(1-E-L)}</em><em class="g4">★4 ${pc(E)}</em><em class="g5">★5 ${pc(L)}</em></small></span></button></div>`;
  document.body.appendChild(o);
  o.addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b){if(e.target===o)o.remove();return}const a=b.dataset.al;
-  if(a==='x')return o.remove();if(a==='pot'){o.remove();closeModal();return _openAlc0()}if(a==='ten'){const before=SUM&&SUM.on;alc10();if(typeof SUM!=='undefined'&&SUM.on&&!before)o.remove()}})}
+  if(a==='x')return o.remove();if(a==='pot'){o.remove();closeModal();return _openAlc0()}if(a==='ten'){alc10()}})}
 {const _m=alcMenu;alcMenu=function(){if(innerWidth>innerHeight)return alcMenuArt();return _m.apply(this,arguments)}}
 {const st=document.createElement('style');st.textContent=`#alov{position:fixed;inset:0;z-index:8500;display:flex;align-items:center;justify-content:center;background:#0008;animation:acqPop .25s both}
 #alov .alw{position:relative;width:min(96vw,calc(92vh*1672/941));aspect-ratio:1672/941;container-type:inline-size}
