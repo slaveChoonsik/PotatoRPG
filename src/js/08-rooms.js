@@ -212,6 +212,11 @@ function portalOf(g,st,ex){const th=(D.th&&DTH[D.th])?D.th:'mart',F=MLF();if(D.f
  const d=bfs(g,st[0],st[1]),t=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(v===0&&d[y][x]>=0&&((x+.5-z[0])/(z[2]+.15))**2+((y+.5-z[1])/(z[3]+.15))**2<=1)t.push([x,y])}));if(!t.length)return null;
  t.sort((a,b)=>Math.hypot(a[0]+.5-z[0],a[1]+.5-z[1])-Math.hypot(b[0]+.5-z[0],b[1]+.5-z[1]));return{z,c:t[0],s:new Set(t.map(p=>p.join(',')))}}
 const onPortal=(x,y)=>D.pz?D.pz.s.has(x+','+y):x===D.sx&&y===D.sy;
+/* 귀환 자리 = 시작 지점 푸른 원판 전체(2026-12-24 사용자 「점이 아니라 파란색 위에서」). 원판 크기는 그 던전 위층 포탈 원판(PZONE)과 같다고 보고, 시작 칸을 가운데로 한 타원 안이면 됨.
+   PZONE이 없는 던전(광진마트 바깥·미궁 등)은 시작 칸 둘레 1칸. */
+function onStart(x,y){if(!D)return false;if(x===D.stx&&y===D.sty)return true;const th=(D.th&&DTH[D.th])?D.th:'mart',Z=PZONE[th]||{};let q=Z[D.floor];if(!q){const v=Object.values(Z);q=v[0]}
+ /* 그린 원판은 빛까지 포함하면 PZONE 타원보다 크고, 던전에 따라 시작 칸이 원판 아래쪽에 있어서(사용자 화면) 넉넉히: 가로 ×1.25+0.5, 세로 ×1.25+0.9, 가운데를 반 칸 위로 */
+ const rx=q?q[2]*1.25+.5:1.5,ry=q?q[3]*1.25+.9:1.6;if(D.g&&!(D.g[y]&&D.g[y][x]===0))return false;return((x+.5-(D.stx+.5))/rx)**2+((y+.5-(D.sty))/ry)**2<=1}
 function martGrid(){const m=MG(),W=m.W+6,H=m.H+6,g=[];for(let y=0;y<H;y++){const r=[];for(let x=0;x<W;x++){const v=m.g[y-3]&&m.g[y-3][x-3];r.push(v==='1'?0:1)}g.push(r)}return{g,st:[m.st[0]+3,m.st[1]+3],ex:[m.ex[0]+3,m.ex[1]+3]}}
 function martGround(){const m=MG(),cv=document.createElement('canvas');cv.width=D.W*64;cv.height=D.H*64;const c=cv.getContext('2d');c.fillStyle='#120a18';c.fillRect(0,0,cv.width,cv.height);const im=GIMG(MFLR());const go=()=>{c.imageSmoothingEnabled=false;c.drawImage(im,3*64,3*64,m.W*64,m.H*64);if(D.floor===1&&!DT()){const ex=(3+17.5)*64,ey=(3+17.2)*64;c.font='bold 44px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif';c.textAlign='center';c.textBaseline='middle';const w=c.measureText('입구').width+44;c.fillStyle='rgba(60,20,70,.85)';c.beginPath();c.roundRect(ex-w/2,ey-30,w,60,30);c.fill();c.lineWidth=4;c.strokeStyle='#ffd8f4';c.stroke();c.fillStyle='#fff';c.fillText('입구',ex,ey+2)}};if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',()=>{go();if(SCREEN==='dungeon')draw()});D.gc=cv}
 function startMart(){if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
