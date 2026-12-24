@@ -39,3 +39,8 @@
 #sqcard.sub.upd i{font-size:2.3cqw;-webkit-line-clamp:1;color:#c8f0b0}
 /* 세로 화면: 띠가 작아져서 글자 키움 */
 @media (orientation:portrait){#sqcard.sub .c{width:97vw}#sqcard.sub small{font-size:2.9cqw}#sqcard.sub b{font-size:5.4cqw}#sqcard.sub i{font-size:3.3cqw;-webkit-line-clamp:2}#sqcard.sub.upd b{font-size:4.4cqw}#sqcard.sub.upd i{font-size:3cqw}}
+
+/* 제련소 「가진 광석 전부 한 번에 굽기」 (06 smR, 2026-12-25) */
+#smov .small-all{pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:1.4cqw;border:.25cqw solid #f0c060;background:linear-gradient(180deg,#8a3aa8,#5a1f78);color:#fff3d6;font-weight:900;font-size:1.35cqw;text-shadow:0 .15cqw 0 #2a0a3a;box-shadow:0 .4cqw 1cqw #0006;cursor:pointer;white-space:nowrap;padding:0}
+#smov .small-all:hover{filter:brightness(1.12)}
+#smov .small-all.off{filter:grayscale(.7) brightness(.8);cursor:default}

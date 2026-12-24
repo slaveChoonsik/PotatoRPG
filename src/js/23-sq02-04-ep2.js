@@ -47,12 +47,12 @@ async function sq2Mined(){cutStart();const a=CUT.acts.docF;sqfOff();const q=cutS
    예전 저장에서 이미 CRAFT_WAND인 사람은 그대로 철광석으로 만듦. */
 async function sq2SmeltTut(){const Q=sq2();Q.smTut=1;save();epWatchFx('shake');
  await epW('님아 캔 광석은 그대로 못 씀.','용광로에서 철광석을 철괴로 녹여야 함.','용광로 여셈.');epWatchFx(null);sq2Obj()}
-function sq2SmeltGo(){const Q=sq2(),j=smS().job;if(Q&&Q.st==='SMELT'&&!Q.smFlash&&j&&(j.k||'iore')==='iore')sqRun(sq2SmeltFlash)}
+function sq2SmeltGo(){const Q=sq2(),j=smS().job;if(Q&&Q.st==='SMELT'&&!Q.smFlash&&j&&((j.k||'iore')==='iore'||j.list&&j.list.some(x=>x.k==='iore')))sqRun(sq2SmeltFlash)}
 async function sq2SmeltFlash(){const Q=sq2();if(!Q||Q.smFlash)return;const o=$('#smov');if(o)o.remove();epClear();cutStart();
  const q=cutSnap(T2P[T2.pan],T2.x+.06,T2.y+.01);cutAct('doc','doc',q[0]+.12,q[1],'idle',{flip:1});await cutWalk('doc',q[0],q[1],{spd:.16});cutFace('me',T2.x<q[0]?1:3);
  await epSay(DO('님아 잠깐.'),DO('그거 기다리다 해 지겠음.'),DO('이번만 도와줌.'),ME('이번만이요?'),DO('ㅇㅇ 다음부턴 직접 기다리셈.'));cutAnim('doc','up',{once:true});await wait(500);
  try{SFX.play('genesis')}catch(e){}sqFlash(900,'rgba(255,250,230,.85)');await epSay(DO('번쩍!!!!!!!!!'));
- const sm=smS(),j=sm.job;let n=0;if(j&&(j.k||'iore')==='iore'){n=j.n;S.ore=(S.ore||0)+n;sm.job=null}
+ const sm=smS(),j=sm.job;let n=0;if(j&&((j.k||'iore')==='iore'||j.list&&j.list.some(x=>x.k==='iore'))){n=j.list?((j.list.find(x=>x.k==='iore')||{}).n||0):j.n;smGive(j);sm.job=null}/* 한꺼번에 굽기면 다른 광석도 같이 받음 */
  Q.smFlash=1;Q.st='CRAFT_WAND';Q.bar=1;save();render();try{SFX.play('coin')}catch(e){}
  await wait(400);cutEmo('me','e:q',1600);await epSay(IN('용광로가 순식간에 식어 버렸다.'),IN('철괴 '+n+'개가 반짝이고 있다.'),DO('이제 대장간 제작 메뉴에서 완드 만드셈.'));
  delete CUT.acts.doc;cutEnd();await sqCard('퀘스트 갱신','대장간 제작 메뉴에서 완드 만들기','✔ 철광석을 철괴로 만들기');sq2Obj()}

@@ -60,7 +60,7 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),
  const rows=Math.max(1,Math.ceil(L.length/5));PT.off=Math.max(0,Math.min(PT.off,rows-3));
  const xs=[154,300,445,591,737],ys=[297,433,570];let cells='';for(let k=0;k<15;k++){const m=L[PT.off*5+k];if(!m)continue;const pi=S.party.indexOf(m.id),bad=!canSortie(m);
   cells+=`<button class="cscell ptc ${PT.sel===m.id?'sel':''} ${pi>=0?'inp':''} ${bad?'bad':''}" style="${X(xs[k%5],ys[Math.floor(k/5)],118,109)}" data-pt="pick" data-v="${m.id}" title="${esc(m.name)} Lv.${m.lv}${pi>=0?' · 파티 '+(pi+1)+'번':''}${bad?' · 부상이 심해 출전 불가':''}"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><i class="ptheart ${m.fav?'on':''}" data-pt="fav" data-v="${m.id}" title="즐겨찾기 (공용 숙소 침대에 누워 있어요)">${m.fav?'♥':'♡'}</i><span>${esc(m.name)}</span></button>`}
- const sl=[970,1115,1258,1402].map((x,i)=>{const m=S.roster.find(z=>z.id===S.party[i]);if(!m)return `<div class="ptdrop" data-slot="${i}" style="${X(x+10,318,106,104)}"></div>`;return m?`<button class="ptslot" style="${X(x+10,318,106,104)}" data-pt="out" data-v="${i}" data-slot="${i}" title="${esc(m.name)} — 끌어서 순서 바꾸기 / 누르면 빼기"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><span>${esc(m.name)}</span></button>`:''}).join('');
+ const sl=[970,1115,1258,1402].map((x,i)=>{const m=S.roster.find(z=>z.id===S.party[i]);if(!m)return `<div class="ptdrop" data-slot="${i}" style="${X(x+10,318,106,104)}"></div>`;return m?`<button class="ptslot" style="${X(x+10,318,106,104)}" data-pt="out" data-v="${i}" data-slot="${i}" title="${esc(m.name)} — 누르면 정보 보기 · 한 번 더 누르면 빼기 · 끌어서 순서 바꾸기"><img src="${faceOf(m)}" class="${m.uq?'':'pxi'}" alt=""><span>${esc(m.name)}</span></button>`:''}).join('');
  const tr=[[157,196,113,56],[281,196,72,56],[361,196,72,56],[442,196,74,56],[522,196,76,56],[603,196,76,56],[684,196,82,56]],TB=['all','sw','sh','rg','hl','bw','mg'];
  const tabs=TB.map((t,i)=>`<button class="cstab ${PT.tab===t?'on':''}" style="${X(...tr[i])}" data-pt="tab" data-v="${t}" title="${['전체','전사','방어(기사·탱커)','도적','사제·음유시인','궁수','마법사'][i]}"></button>`).join('');
  const m=S.roster.find(z=>z.id===PT.sel),g=m?(GST[m.gr||'N']||2):0,j=m&&JOBS[m.job];
@@ -79,9 +79,10 @@ function ptR(){const W=1672,H=941,st=uiOv('ptov','assets/ui/party.jpg?v=2',W,H),
   if(a==='eq'){const id=PT.sel;if(!byId(id))return;$('#ptov').remove();save();window.__mdPT=1;try{EP0.ev['p:eq']=1}catch(e){}return openMdet(id)}
   if(a==='tab'){PT.tab=v;PT.off=0;return ptR()}if(a==='sort'){PT.asc=!PT.asc;return ptR()}if(a==='up'){PT.off--;return ptR()}if(a==='dn'){PT.off++;return ptR()}
   if(a==='fav'){const mm=S.roster.find(z=>z.id===(v?+v:PT.sel));if(!mm)return;mm.fav=!mm.fav;if(mm.fav&&S.roster.filter(z=>z.fav).length>CAMPSP.length){mm.fav=false;return toast(`즐겨찾기는 최대 ${CAMPSP.length}명이에요 (침대 수)`)}save();toast(mm.fav?`${mm.name} 즐겨찾기! 공용 숙소 침대에서 쉬고 있어요`:`${mm.name} 즐겨찾기 해제`);return ptR()}
-  if(a==='out'){const id=S.party[+v];if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(+v,1);PT.sel=id;save();return ptR()}
+  /* 2026-12-25 사용자: 장비 보려고 누르면 자꾸 빠짐 → 처음 누르면 고르기만(오른쪽에 정보·장비), 고른 용병을 한 번 더 누르면 빼기 */
+  if(a==='out'){const id=S.party[+v];if(PT.sel!==id){PT.sel=id;return ptR()}if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(+v,1);PT.sel=id;save();return ptR()}
   if(a==='pick'){const id=+v,mm=S.roster.find(z=>z.id===id),i=S.party.indexOf(id);
-   if(PT.sel!==id){PT.sel=id;if(i<0&&S.party.length<4&&canSortie(mm))S.party.push(id);save();return ptR()}
+   if(PT.sel!==id){PT.sel=id;if(i<0&&S.party.length<4&&canSortie(mm))S.party.push(id);save();return ptR()}/* 아래 목록: 처음 누르면 고르기(빈자리가 있으면 넣기) — 원래대로. 위 파티 칸만 처음엔 고르기만 */
    if(i>=0){if(S.party.length<=1)return toast('파티에는 최소 1명이 있어야 해요');S.party.splice(i,1)}else{if(!canSortie(mm))return toast(mm&&mm.exped?'원정 중이라 출전할 수 없어요':'부상이 심해서 출전할 수 없어요');if(S.party.length>=4)return toast('파티는 최대 4명이에요. 위 칸을 눌러 먼저 빼 주세요');S.party.push(id)}save();return ptR()}
   if(a==='auto'){const c=S.roster.filter(canSortie).sort((x,y)=>mPow(y)-mPow(x)).slice(0,4);if(!c.length)return;const rk=x=>{const b=(JOBS[x.job]||{}).base;return b==='war'?0:b==='rog'?1:b==='arc'?2:b==='mag'?3:4};S.party=c.sort((x,y)=>rk(x)-rk(y)).map(x=>x.id);save();toast('전투력 순으로 자동 편성했어요');return ptR()}};
  /* 휠: 목록 쪽 아무 데서나 (트랙패드는 조금씩 모아서 한 줄) · 막대: 누르거나 끌어서 이동 */
@@ -263,6 +264,8 @@ const SM={n:0,k:0},SM_T=15000;
 const smS=()=>{S.smelt=S.smelt||{job:null};return S.smelt};
 const smO=j=>SMO.find(o=>o.r===(j&&j.k||'iore'))||SMO[0];
 const smHave=o=>S.res[o.r]||0,smOut=o=>o.o==='ore'?(S.ore||0):(S.res[o.o]||0);
+/* 제련 결과 넣기: 한 종류(j.k·j.n) 또는 한꺼번에(j.list). 받은 내용 글자를 돌려줌 */
+function smGive(j){const L=j.list||[{k:j.k||'iore',n:j.n}];return L.map(x=>{const o=smO(x);if(o.o==='ore')S.ore=(S.ore||0)+x.n;else S.res[o.o]=(S.res[o.o]||0)+x.n;return `${o.b} ${x.n}개`}).join(' · ')}
 const smI=(c,cl='')=>`<i class="smi ${cl}" style="background-position:${c/7*100}% 0"></i>`;
 function openSmelt2(){SM.n=Math.min(SM.n,smHave(SMO[SM.k]||SMO[0]));smR();clearInterval(openSmelt2.iv);openSmelt2.iv=setInterval(()=>{if(!$('#smov'))return clearInterval(openSmelt2.iv);const j=smS().job,t=$('#smtm');if(j&&t){const l=j.t0+j.dur-Date.now();if(l<=0){if(t.textContent!=='완료!')smR();return}t.textContent=fmtT(l)}},250)}
 function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),sm=smS(),j=sm.job,done=j&&Date.now()>=j.t0+j.dur;
@@ -272,13 +275,14 @@ function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W
  /* 왼쪽 칸 6개 중 앞 4칸 = 광석 종류. 눌러서 고른다 */
  const CX=[252,380,505],CY=[342,465];
  h+=SMO.map((o,i)=>{const n=smHave(o);return`<button class="smslot smpick ${i===SM.k?'on':''} ${n?'':'zero'}" style="${X(CX[i%3],CY[i/3|0],110,104)}" data-sm="ore" data-v="${i}" title="${o.n} → ${o.b}">${smI(o.c)}<b>${numF(n)}</b><span>${o.n}</span></button>`}).join('');
- if(j)h+=`<button class="smslot smout ${done?'done':''}" style="${X(1070,345,108,100)}" data-sm="claim" title="${jo.b}">${smI(jo.c+1)}<b>${j.n}</b>${done?'<em>받기</em>':''}</button>`;
+ /* 결과 칸: 한꺼번에 굽기면 광석마다 칸 하나씩(3×2) */if(j)h+=(j.list||[{k:j.k||'iore',n:j.n}]).map((x,i)=>{const o=smO(x);return`<button class="smslot smout ${done?'done':''}" style="${X(1070+126*(i%3),345+122*(i/3|0),108,100)}" data-sm="claim" title="${o.b}">${smI(o.c+1)}<b>${x.n}</b>${done?'<em>받기</em>':''}</button>`}).join('');
  h+=`<button class="alpm" style="${X(366,610,48,48)}" data-sm="-"></button><input class="alv smq smin" style="${X(415,612,93,42)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(511,610,48,48)}" data-sm="+"></button><div class="smmax" style="${X(562,612,70,42)}">/&nbsp;${numF(have)}</div>`;
  h+=`<div class="alv smtime" id="smtm" style="${X(770,634,155,40)}">${j?(done?'완료!':fmtT(j.t0+j.dur-Date.now())):fmtT(SM.n*O.t)}</div>`;
  if(O.o!=='ore')h+=`<img class="smbar" src="assets/forge/smbar_${O.o[0]}.webp?v=1" alt="" style="${X(548,820,84,64)}">`;
  h+=`<button class="alpm" style="${X(252,828,44,44)}" data-sm="-"></button><input class="alv smq2 smin" style="${X(318,832,80,38)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(410,828,44,44)}" data-sm="+"></button><div class="alv smq2" id="smout2" style="${X(645,832,64,38)}">${SM.n}</div>`;
  h+=`<div class="sminfo" style="${X(912,793,188,32)}">${O.n} 1개 → ${O.b} 1개</div><div class="sminfo" style="${X(1052,836,110,32)}">${fmtT(O.t)}</div>`;
  h+=`<button class="fggo ${!j&&SM.n>0?'':'off'}" style="${X(1190,752,322,128)}" data-sm="go"></button>`;
+ h+=`<button class="small small-all ${!j&&SMO.some(o=>smHave(o)>0)?'':'off'}" style="${X(1196,662,310,52)}" data-sm="all">🔥 가진 광석 전부 한 번에 굽기</button>`;
  st.innerHTML=h;
  /* 숫자 칸을 눌러 직접 입력: 0~보유량으로 맞추고, 두 입력 칸·예상 결과·시간을 함께 갱신 */
  const sync=(n,skip)=>{st.querySelectorAll('.smin').forEach(i=>{if(i!==skip)i.value=n});const o=st.querySelector('#smout2');if(o)o.textContent=n;if(!j){const tm=st.querySelector('#smtm');if(tm)tm.textContent=fmtT(n*O.t);const g=st.querySelector('.fggo');if(g)g.classList.toggle('off',!(n>0))}};
@@ -288,4 +292,7 @@ function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W
   if(a==='ore'){const k=+t.dataset.v;if(k!==SM.k){SM.k=k;SM.n=0}return smR()}
   if(a==='+'){SM.n=Math.min(have,SM.n+mul);return smR()}if(a==='-'){SM.n=Math.max(0,SM.n-mul);return smR()}
   if(a==='go'){if(j)return toast('제련 중이에요. 끝나면 결과를 받아 주세요');if(SM.n<=0)return toast(have?'투입할 광석 수량을 정해 주세요':`${O.n}이 없어요. 탄광이나 던전에서 모아 오세요`);if(SM.n>have)return smR();S.res[O.r]-=SM.n;sm.job={k:O.r,n:SM.n,t0:Date.now(),dur:SM.n*O.t};SM.n=0;save();render();smR();toast('🔥 제련을 시작했어요!');try{sq2SmeltGo()}catch(_){}return}
-  if(a==='claim'){if(!j)return;if(!done)return toast('아직 제련 중이에요');const o=smO(j);if(o.o==='ore')S.ore=(S.ore||0)+j.n;else S.res[o.o]=(S.res[o.o]||0)+j.n;sm.job=null;save();render();smR();try{SFX.play('coin')}catch(e){}return toast(`${o.b} ${j.n}개를 받았어요!`)}}}
+  /* 2026-12-25 사용자: 광석 종류마다 따로 굽기 불편 → 가진 광석 전부 한 번에(시간은 모두 더함, 받을 때 한꺼번에) */
+  if(a==='all'){if(j)return toast('제련 중이에요. 끝나면 결과를 받아 주세요');const L=SMO.filter(o=>smHave(o)>0).map(o=>({k:o.r,n:smHave(o)}));if(!L.length)return toast('구울 광석이 없어요. 탄광이나 던전에서 모아 오세요');
+   for(const x of L)S.res[x.k]-=x.n;sm.job={k:L[0].k,n:L.reduce((a,x)=>a+x.n,0),list:L,t0:Date.now(),dur:L.reduce((a,x)=>a+x.n*smO(x).t,0)};SM.n=0;save();render();smR();toast(`🔥 광석 ${L.length}종을 한 번에 굽기 시작했어요!`);try{sq2SmeltGo()}catch(_){}return}
+  if(a==='claim'){if(!j)return;if(!done)return toast('아직 제련 중이에요');const tx=smGive(j);sm.job=null;save();render();smR();try{SFX.play('coin')}catch(e){}return toast(`${tx}를 받았어요!`)}}}
