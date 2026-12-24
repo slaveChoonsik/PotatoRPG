@@ -1458,6 +1458,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #sqpop.gold .gc{position:absolute;left:12%;top:36%;width:17%;height:auto;filter:drop-shadow(0 .5cqw .8cqw #0008)}
 #sqpop.gold b{position:absolute;left:29%;right:11%;top:36%;height:28%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.6cqw;line-height:1.2;color:#ffd84a;-webkit-text-stroke:0;text-shadow:0 .35cqw 0 #3a1040,0 0 1.6cqw #ffb84a88;word-break:keep-all}
 #sqpop.gold small{position:absolute;left:14%;right:14%;top:64%;margin:0;padding:0;background:none;font-size:2.5cqw;color:#e8c8ff}
+
+/* --- 날짜가 바뀐 걸 알리는 띠 (26x-sq26 등, #cutcap.wday) --- */
+#cutcap.wday{box-sizing:border-box;width:min(92vw,600px);aspect-ratio:1302/434;letter-spacing:0;background:url(assets/ui/quest/sub_banner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 16px #000b);container-type:inline-size}
+#cutcap.wday .gr{position:absolute;left:37%;right:37%;top:19.5%;height:12%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:2.4cqw;letter-spacing:.1em;color:#ffe3a0;text-shadow:0 .2cqw 0 #3a1040;white-space:nowrap}
+#cutcap.wday .gc{position:absolute;left:13%;top:33%;height:36%;width:auto;filter:drop-shadow(0 .5cqw .8cqw #0008)}
+#cutcap.wday b{position:absolute;left:27%;right:11%;top:36%;height:22%;display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:5cqw;font-weight:900;color:#fff3d6;text-shadow:0 .35cqw 0 #3a1040,0 0 1.4cqw #c070ff99;white-space:nowrap}
+#cutcap.wday b em{font-style:normal;font-size:3cqw;color:#ffd84a}
+#cutcap.wday small{position:absolute;left:27%;right:11%;top:58%;text-align:center;font-size:2.5cqw;color:#e8c8ff;letter-spacing:.05em}
 /* 가계부 · 일일 정산 (28c-ledger.js) */
 #ledov{z-index:9200}
 #ledov .ldw{position:relative;width:min(640px,94vw);max-height:92vh;overflow:auto;padding:16px 18px 18px;border-radius:18px;background:linear-gradient(180deg,#fff8ec,#f6e6cc);border:3px solid #c8954a;box-shadow:0 10px 40px #000a;color:#4a2a18;font-weight:700;box-sizing:border-box}
@@ -12005,7 +12013,7 @@ async function sq26c(live){const Q=sq26();if(!Q)return;
  await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;await wait(600);
  await cutCGHide(500);cutEmo('me','e:zzz',1200);await wait(900);
  /* 춘식이워치 확인: 날짜가 하루 지나 있음 */
- const cap=cutOv('cutcap');cap.textContent=`춘식이워치 · ${Q.from||S.day-1}일차 → ${Q.to||S.day}일차`;for(let i=0;i<3;i++){try{SFX.play('ep0tick')}catch(e){}await wait(600)}
+ /* 2026-12-24 사용자: 날짜 바뀐 걸 글자만이 아니라 띠 그림 + 춘식이워치 그림으로 */const cap=cutOv('cutcap','wday');cap.innerHTML=`<i class="gr">춘식이워치</i><img class="gc" src="assets/ep0/watch_face.png" alt=""><b>${Q.from||S.day-1}일차 <em>▶</em> ${Q.to||S.day}일차</b><small>어느새 하루가 지나 있다</small>`;for(let i=0;i<3;i++){try{SFX.play('ep0tick')}catch(e){}await wait(600)}
  cutEmo('me','ex',1100);await wait(700);cap.remove();
  await epSay(I4('리본 생각 한 번 했다고 하루가 날아갔다.'),I4('대체 이 동네는 왜 안내데스크에 치마 입은 대머리가 서 있는 걸까.'),I4('심지어 존나 세다.'));
  cutEmo('me','sweat',1400);await wait(900);

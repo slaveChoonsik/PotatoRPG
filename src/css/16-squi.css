@@ -24,3 +24,11 @@
 #sqpop.gold .gc{position:absolute;left:12%;top:36%;width:17%;height:auto;filter:drop-shadow(0 .5cqw .8cqw #0008)}
 #sqpop.gold b{position:absolute;left:29%;right:11%;top:36%;height:28%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.6cqw;line-height:1.2;color:#ffd84a;-webkit-text-stroke:0;text-shadow:0 .35cqw 0 #3a1040,0 0 1.6cqw #ffb84a88;word-break:keep-all}
 #sqpop.gold small{position:absolute;left:14%;right:14%;top:64%;margin:0;padding:0;background:none;font-size:2.5cqw;color:#e8c8ff}
+
+/* --- 날짜가 바뀐 걸 알리는 띠 (26x-sq26 등, #cutcap.wday) --- */
+#cutcap.wday{box-sizing:border-box;width:min(92vw,600px);aspect-ratio:1302/434;letter-spacing:0;background:url(assets/ui/quest/sub_banner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 16px #000b);container-type:inline-size}
+#cutcap.wday .gr{position:absolute;left:37%;right:37%;top:19.5%;height:12%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:2.4cqw;letter-spacing:.1em;color:#ffe3a0;text-shadow:0 .2cqw 0 #3a1040;white-space:nowrap}
+#cutcap.wday .gc{position:absolute;left:13%;top:33%;height:36%;width:auto;filter:drop-shadow(0 .5cqw .8cqw #0008)}
+#cutcap.wday b{position:absolute;left:27%;right:11%;top:36%;height:22%;display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:5cqw;font-weight:900;color:#fff3d6;text-shadow:0 .35cqw 0 #3a1040,0 0 1.4cqw #c070ff99;white-space:nowrap}
+#cutcap.wday b em{font-style:normal;font-size:3cqw;color:#ffd84a}
+#cutcap.wday small{position:absolute;left:27%;right:11%;top:58%;text-align:center;font-size:2.5cqw;color:#e8c8ff;letter-spacing:.05em}

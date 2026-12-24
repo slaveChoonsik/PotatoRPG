@@ -56,7 +56,7 @@ async function sq26c(live){const Q=sq26();if(!Q)return;
  await cutCG('assets/ep0/cg_morning.jpg?v=1',{ms:1600,cls:'dawn'});d.style.opacity=0;await wait(600);
  await cutCGHide(500);cutEmo('me','e:zzz',1200);await wait(900);
  /* 춘식이워치 확인: 날짜가 하루 지나 있음 */
- const cap=cutOv('cutcap');cap.textContent=`춘식이워치 · ${Q.from||S.day-1}일차 → ${Q.to||S.day}일차`;for(let i=0;i<3;i++){try{SFX.play('ep0tick')}catch(e){}await wait(600)}
+ /* 2026-12-24 사용자: 날짜 바뀐 걸 글자만이 아니라 띠 그림 + 춘식이워치 그림으로 */const cap=cutOv('cutcap','wday');cap.innerHTML=`<i class="gr">춘식이워치</i><img class="gc" src="assets/ep0/watch_face.png" alt=""><b>${Q.from||S.day-1}일차 <em>▶</em> ${Q.to||S.day}일차</b><small>어느새 하루가 지나 있다</small>`;for(let i=0;i<3;i++){try{SFX.play('ep0tick')}catch(e){}await wait(600)}
  cutEmo('me','ex',1100);await wait(700);cap.remove();
  await epSay(I4('리본 생각 한 번 했다고 하루가 날아갔다.'),I4('대체 이 동네는 왜 안내데스크에 치마 입은 대머리가 서 있는 걸까.'),I4('심지어 존나 세다.'));
  cutEmo('me','sweat',1400);await wait(900);
