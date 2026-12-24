@@ -1596,6 +1596,9 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .dxfr{width:calc(420*var(--u))}
 .dxtx{gap:calc(18*var(--u));width:100%}.dxtx small{font-size:calc(32*var(--u))}.dxtx h3{font-size:calc(56*var(--u))}.dxti{font-size:calc(34*var(--u))}.dxtx li{font-size:calc(30*var(--u))}.dxd,.dxh{font-size:calc(36*var(--u))}.dxh b{font-size:calc(30*var(--u))}
 .dxrw{justify-content:center}.dxq{width:100%}.dxq span{font-size:calc(30*var(--u))}#dxov .dxar{width:calc(90*var(--u));height:calc(90*var(--u))}}
+/* 탭 네 칸(전체·★5·★4·★3, 2026-12-25 사용자 「도감 4단계 3단계 따로」) */
+#dxov .frtabs{grid-template-columns:repeat(4,1fr)}
+#dxov .frtabs button{white-space:nowrap}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -13957,7 +13960,7 @@ const dxU=k=>{const m=dxM(k);return m&&typeof uqOf==='function'?uqOf(m)||UNIQ[k]
 const dxFull=k=>{const m=dxM(k),f=m&&typeof uqK==='function'?uqK(m):k;return`assets/u/${f}_full.png${(typeof FV!=='undefined'&&FV[f])||''}`};
 const dxNo=k=>'No.'+String(dxKeys().indexOf(k)+1).padStart(3,'0');
 const dxStar=k=>{const m=dxM(k),g=(m&&(m.gup||m.gr))||dxGr(k);return{g,n:{C:1,N:2,R:3,E:4,L:5}[g]||3}};
-function dxList(){const K=dxKeys();return DX.tab==='L'?K.filter(k=>dxGr(k)==='L'):DX.tab==='ER'?K.filter(k=>dxGr(k)!=='L'):K}
+function dxList(){const K=dxKeys();return /^[LER]$/.test(DX.tab)?K.filter(k=>dxGr(k)===DX.tab):K}
 function dxCard(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),nw=got&&S.dex.nw.includes(k);
  return`<li><button class="dxc g${got?s.g:''} ${got?'got':'lock'}" data-act="dxsee" data-v="${k}" aria-label="${got?esc(u.name):'아직 만나지 못한 동료'} ${dxNo(k)}"><span class="dxno">${dxNo(k)}</span><i class="dxgem"></i>${got?`<span class="dxst">${'★'.repeat(s.n)}</span>`:''}<img class="dxsp" src="${u.img}" alt="" loading="lazy"><span class="dxnm">${got?esc(u.name):'???'}</span>${nw?'<em class="dxnew">NEW</em>':''}</button></li>`}
 function dxView(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),j=(typeof JOBS!=='undefined'&&JOBS[u.job])||{},day=got?S.dex.g[k]:null;
@@ -13967,15 +13970,15 @@ function dxView(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),j=(typeof JOBS!==
  const up=dxM(k)&&typeof uq4==='function'&&uq4(dxM(k));
  return`<div class="dxv">${fr}<div class="dxtx"><small>${dxNo(k)} · <span class="dxs g${s.g}">${'★'.repeat(s.n)}</span>${day!=null?` · ${day}일차 합류`:''}</small><h3>${esc(u.name)}</h3>${u.title&&u.title!==j.n?`<p class="dxti">${esc(u.title)}</p>`:''}<ul>${j.n?`<li>${esc(j.n)}</li>`:''}${j.role?`<li>${esc(j.role)}</li>`:''}${up?'<li class="up">★4 승급</li>':''}</ul><p class="dxd">${esc(DXD[k]||u.title||'')}</p><div class="dxrw">${u.line?`<div class="dxq"><span>${esc(u.line)}</span></div>`:''}${nav}</div></div></div>`}
 function dxDraw(){const b=$('#dxbody');if(!b)return;const K=dxKeys(),tot=K.length,got=K.filter(dxGot).length,p=tot?got/tot:0;
- const C={all:K,L:K.filter(k=>dxGr(k)==='L'),ER:K.filter(k=>dxGr(k)!=='L')};
- document.querySelectorAll('#dxov .frtabs button').forEach(x=>{const t=x.dataset.v,A=C[t];x.setAttribute('aria-selected',t===DX.tab);x.firstElementChild.textContent=`${{all:'전체',L:'★5',ER:'★4·★3'}[t]} ${A.filter(dxGot).length}/${A.length}`});
+ const C={all:K,L:K.filter(k=>dxGr(k)==='L'),E:K.filter(k=>dxGr(k)==='E'),R:K.filter(k=>dxGr(k)==='R')};
+ document.querySelectorAll('#dxov .frtabs button').forEach(x=>{const t=x.dataset.v,A=C[t]||K;x.setAttribute('aria-selected',t===DX.tab);x.firstElementChild.textContent=`${{all:'전체',L:'★5',E:'★4',R:'★3'}[t]} ${A.filter(dxGot).length}/${A.length}`});
  $('#dxbar').innerHTML=`<span><b>모은 동료 ${got} / ${tot}</b><small>${got>=tot?'모든 동료를 만났어요!':'못 만난 동료는 검은 실루엣으로 보여요'}</small></span><span class="dxg" style="--p:${p}" role="img" aria-label="수집률 ${Math.floor(p*100)}%"><i></i><em>${Math.floor(p*100)}%</em></span>`;
  b.innerHTML=DX.id?dxView(DX.id):`<ul class="dxl">${dxList().map(dxCard).join('')}</ul>`;b.scrollTop=DX.id?0:DX.y}
 function closeDex(){const o=$('#dxov');if(!o)return;o.remove();try{SFX.play('close')}catch(e){}}
 function openDex(){if(typeof S==='undefined'||!S)return;dexSync();DX.id='';DX.y=0;if(!$('#modal').hidden)closeModal();
  let o=$('#dxov');if(!o){o=document.createElement('div');o.id='dxov';o.className='uiov';o.onclick=e=>{if(e.target===o)closeDex()};document.body.appendChild(o);try{SFX.play('open')}catch(e){}}
  const T=k=>`<button role="tab" data-act="dxtab" data-v="${k}"><span></span></button>`;
- o.innerHTML=`<div class="frst" role="dialog" aria-label="도감"><h2>도감</h2><button class="frx" data-act="dxclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('all')}${T('L')}${T('ER')}</div><div id="dxbar"></div><div id="dxbody"></div></div>`;dxDraw()}
+ o.innerHTML=`<div class="frst" role="dialog" aria-label="도감"><h2>도감</h2><button class="frx" data-act="dxclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('all')}${T('L')}${T('E')}${T('R')}</div><div id="dxbar"></div><div id="dxbody"></div></div>`;dxDraw()}
 queueMicrotask(()=>{ACT.dex=openDex;ACT.dxclose=closeDex;ACT.dxtab=v=>{DX.tab=v;DX.id='';DX.y=0;try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxsee=v=>{const b=$('#dxbody');if(v&&b&&!DX.id)DX.y=b.scrollTop;DX.id=v||'';if(v&&S.dex){const i=S.dex.nw.indexOf(v);if(i>=0){S.dex.nw.splice(i,1);save()}}try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxnav=v=>{const L=dxList();if(!L.length)return;const i=L.indexOf(DX.id),n=L[((i<0?0:i)+(+v)+L.length)%L.length];ACT.dxsee(n);const b=$('#dxbody');if(b)b.scrollTop=0}});
@@ -13983,6 +13986,16 @@ addEventListener('keydown',e=>{if(!$('#dxov'))return;if(e.key==='Escape'){e.stop
 /* 춘식이워치 메뉴에 「도감」 (가방 다음) */
 {const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="dex"]')){dexSync();const bag=d.querySelector('[data-w="bag"]'),b=document.createElement('button');b.dataset.w='dex';
   b.innerHTML=`<img class="dxwi" src="assets/ui/dex/icon.png?v=1" alt="">도감${S.dex&&S.dex.nw.length?'<i>NEW</i>':''}`;if(bag)bag.after(b);else d.querySelector('.wm').appendChild(b);b.addEventListener('click',()=>setTimeout(openDex,0))}return r}}
+/* ===== 퀘스트 창 완료 카드에서 바로 「📜 대사」 (2026-12-25 사용자 「지난 스크립트는 퀘스트창에서 볼 수 있게」) =====
+   27y-story.js 의 스크립트 보기(QLS·stView)를 쓰되, 완료 탭 카드마다 「보기」 옆에 「📜 대사」 단추를 달아 요약을 거치지 않고 대사로 바로 감.
+   대사 화면의 「← 요약으로」/Esc 는 그 퀘스트 요약, 한 번 더 Esc 면 목록. 도감의 「지난 이야기」 탭(28f)은 이 요청으로 뺌. */
+{const _c=qlCard;qlCard=function(q,st){const h=_c.apply(this,arguments);if(st!=='done'||typeof STORY==='undefined'||!STORY[q.id])return h;
+ return h.replace('<span class="frbt">','<span class="frbt qls2">').replace('</button></span></li>',`</button><button data-act="qlscrgo" data-v="${esc(q.id)}" aria-label="${esc(q.t)} 대사 보기">📜 대사</button></span></li>`)}}
+{const _d=qlDraw;qlDraw=function(){_d.apply(this,arguments);if(QL.tab!=='done'||QL.id)return;const s=$('#qlbar small');if(s&&typeof STORY!=='undefined'&&QLOG.some(q=>qlSt(q)==='done'&&STORY[q.id]))s.textContent='「📜 대사」를 누르면 지난 이야기 대사를 처음부터 다시 읽어요'}}
+queueMicrotask(()=>{ACT.qlscrgo=v=>{const b=$('#qlbody');if(b&&!QL.id)QL.y=b.scrollTop;QL.id=v||'';if(ACT.qlscr)ACT.qlscr(v);else qlDraw()}});
+{const st=document.createElement('style');st.textContent=`
+#qlov .frbt.qls2 button{width:calc(180*var(--u))}
+@media (max-aspect-ratio:1/1){#qlov .frbt.qls2 button{width:calc(198*var(--u))}}`;document.head.appendChild(st)}
 /* ===== 모바일 가로 화면 ===== */
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
