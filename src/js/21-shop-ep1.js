@@ -373,7 +373,7 @@ function openTax(o={}){if(!S.mtax||!S.mtax.on)return toast('아직 해금되지 
  h+=`<div class="txbar" style="${X(1004,622,428,30)}"><i style="width:${pr*100}%"></i></div>`;
  h+=`<div class="txnd" style="${X(1138,760,142,76)}">${due?'<b class="due">납부일이에요!</b>':`<b>D-${left}</b>`}<small>${M.next}일차</small>${M.last?`<small>지난 납부 ${M.last}일차</small>`:''}</div>`;
  const can=due&&S.gold>=T.g&&!o.tut;
- h+=`<button class="txpay ${can?'':'off'}" style="${X(500,800,425,104)}" data-tx="pay">${o.tut?'':`<small>${due?(S.gold<T.g?'골드가 부족해요':`${T.g.toLocaleString()}골드 납부`):`다음 납부일 ${M.next}일차 (D-${left})`}</small>`}</button>`;
+ h+=`<button class="txpay ${can?'':'off'}" style="${X(500,800,425,104)}" data-tx="pay"></button>`;/* 단추 아래 회색 안내 글자 삭제(2026-12-24 사용자) */
   st.innerHTML=h;txFit(st);st.parentNode.classList.toggle('tut',!!o.tut);
  st.onclick=e=>{const b=e.target.closest('[data-tx]');if(!b||o.tut&&b.dataset.tx!=='x')return;const k=b.dataset.tx;
   if(k==='close'){st.parentNode.remove();return}
