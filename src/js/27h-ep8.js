@@ -26,7 +26,7 @@ const ep8Ready=()=>!!(S.ep7&&S.ep7.done&&!S.ep8&&ep8Left()===0&&ep5Lead()&&ep5Le
 function ep8Mark(){const E=ep8();return ep8Ready()||!!(E&&!E.done&&(!E.unlock||E.got))}
 function ep8IdleT(){const E=ep8();if(E)return E.done?'':(E.obj||'');if(!(S.ep7&&S.ep7.done))return'';const n=ep8Left();
  return n>0?`다음 면담까지 ${n}일 남음 · 길드마스터 도야`:ep5Lead()&&ep5Lead().lv>=E8LV?'길드 3층 마스터실에서 도야에게 말 걸기':`파티장 LV.${E8LV} 이상으로 키운 뒤 마스터실 도야 찾아가기`}
-{const _i=ep6Idle;ep6Idle=function(){const r=_i.apply(this,arguments);if(r)return r;if(!(S.ep6&&S.ep6.done))return r;return ep8IdleT()||r}}
+{const _i=ep6Idle;ep6Idle=function(){const r=_i.apply(this,arguments);if(!(S.ep6&&S.ep6.done))return r;const E=ep8();if(E&&E.done)return EPNEXT;return ep8IdleT()||r}}
 {const _m=ep6Mark;ep6Mark=function(){return _m.apply(this,arguments)||ep8Mark()}}
 /* 퀘스트 창 */
 {const i=QLOG.findIndex(q=>q.id==='ep6');QLOG.splice(i<0?QLOG.length:i+1,0,{id:'ep8',no:'08',t:'마스터의 비밀',ic:'assets/g/doya_face.png?v=3',im:E8+'it_photo.webp?v=1',fit:1,

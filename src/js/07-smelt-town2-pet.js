@@ -106,7 +106,7 @@ const P={
    <div class="hpb"><div class="bar"><i style="width:${m.hp/st.hp*100}%"></i></div><small>${m.hp<=0?'쓰러짐':m.hp+'/'+st.hp}</small></div>
    <div class="st" title="${skillsOf(m).map(k=>SK[k].n+': '+SK[k].d).join('\n')}">공 ${st.atk} · 방 ${st.def} · 속 ${st.spd}<small>${skillsOf(m).map(k=>SK[k].n).join(' · ')}</small></div>
    <div class="eqd">${eqd(m)}</div>
-   <div class="bt3"><button data-act="tp" data-v="${m.id}" ${idx>=0?'class="pri"':''}>${idx>=0?`출전 ${idx+1}`:'대기'}</button><button data-act="eqm" data-v="${m.id}">장비</button>${opts.length?`<button data-act="adv" data-v="${m.id}" ${canAdv(m)?'':'disabled'} title="${r?`전직 조건: Lv.${r.lv} · ${r.gold}골드${r.mark?' · 증표 1':''}`:''}">전직</button>`:'<button disabled title="최종 전직 완료">완료</button>'}</div></div>`}).join('')}</div>`,'wide');
+   <div class="bt3"><button data-act="tp" data-v="${m.id}" ${idx>=0?'class="pri"':''}>${idx>=0?`출전 ${idx+1}`:'대기'}</button><button data-act="eqm" data-v="${m.id}">장비</button>${/* 전직은 삭제됨(2026-12): 전직 단추 없음 */''}</div></div>`}).join('')}</div>`,'wide');
  },
  tavern(){
   const full=S.roster.length>=capOf(),p=S.food.p,c=S.scout;

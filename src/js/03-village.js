@@ -60,7 +60,7 @@ function townHit(e){const cv=$('#town'),r=cv.getBoundingClientRect(),p=[(e.clien
  for(const id of ['clinic','alchemy','inn','tavern','guild','forge','cave','farm'])if(HULL[id]&&inPoly(p,HULL[id]))return id;return null}
 function hovName(id){if(!id)return'';const o=[...DH,...PH].find(x=>x.id===id);return o?o.n:TNAME[id]||''}
 function setHov(id){HOV=id;const cv=$('#town');if(cv)cv.style.cursor=id?'pointer':'default';document.querySelectorAll('.tl,.fac').forEach(b=>b.classList.toggle('hov',b.dataset.v===id))}
-const TALK=['수호자를 쓰러뜨리면 증표를 떨어뜨린대요. 2차 전직에 꼭 필요하죠.','고구마는 감자보다 귀해요. 좋은 요리에는 꼭 들어가죠.','대장간에서 장비를 강화하면 길드 용병 모두가 강해져요.','기사는 도발로 적의 공격을 끌어와요. 앞줄에 세우세요.','전멸하면 그날 번 전리품을 몽땅 잃어요. 욕심은 금물이에요.','빙결 마법사의 얼음은 적을 한 턴 묶어 둔대요.','주점의 브루노에게 감자랑 골드를 주면 용병을 찾아다 준대요.','게시판 의뢰를 해내면 보너스 골드를 받을 수 있어요.','우물물은 하루에 한 번, 용병들 기운을 북돋아 줘요.'];
+const TALK=['수호자를 쓰러뜨리면 증표를 떨어뜨린대요. 대장간에서 원하는 무기를 골라 만들 때 꼭 필요하죠.','고구마는 감자보다 귀해요. 좋은 요리에는 꼭 들어가죠.','대장간에서 장비를 강화하면 길드 용병 모두가 강해져요.','기사는 도발로 적의 공격을 끌어와요. 앞줄에 세우세요.','전멸하면 그날 번 전리품을 몽땅 잃어요. 욕심은 금물이에요.','빙결 마법사의 얼음은 적을 한 턴 묶어 둔대요.','주점의 브루노에게 감자랑 골드를 주면 용병을 찾아다 준대요.','게시판 의뢰를 해내면 보너스 골드를 받을 수 있어요.','우물물은 하루에 한 번, 용병들 기운을 북돋아 줘요.'];
 function genQuest(){const f=Math.max(1,Math.min((S.best||0)+R(0,2),S.ckpt+3));return{day:S.day,floor:f,reward:40+f*25,done:false}}
 function openPlace(id){
  if(!id)return;if(id==='farm')return openFarm();if(SCREEN==='village'&&ROOMS[id])return enterRoom(id);if((id==='guild'||id==='doya')&&SCREEN==='village')return enterGuild();

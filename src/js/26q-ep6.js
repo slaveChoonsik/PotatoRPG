@@ -9,7 +9,8 @@
 const E6='assets/ep6/',ep6=()=>S.ep6,E6LV2=50;
 const MB=(t)=>({n:'머쉬',f:E6+'face.png?v=1',t});
 function ep6Obj(t,arw){const E=ep6();if(!E)return;E.obj=t||null;E.arw=arw||null;if(!epCur())CUT.arrow=arw||null;save();try{epHudUpd()}catch(e){}}
-function ep6Idle(){const E=ep6();if(!E)return'';return E.done?'':(E.obj||'')}
+const EPNEXT='메인 스토리 · 다음 이야기는 준비 중이에요'; // 마지막 에피소드를 끝낸 뒤 할 일 칸이 비지 않게 (2026-12-24 QA)
+function ep6Idle(){const E=ep6();if(!E)return'';return E.done?EPNEXT:(E.obj||'')}
 function ep6Mark(){const E=ep6();return ep6Ready()||!!(E&&!E.done&&E.kill&&E.recall&&!E.told)}
 
 /* ---------- 머쉬 본체 그림 ---------- */
