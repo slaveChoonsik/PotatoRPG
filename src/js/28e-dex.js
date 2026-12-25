@@ -103,8 +103,17 @@ function dxView(k){const got=dxGot(k),u=dxU(k)||{},s=dxStar(k),j=(typeof JOBS!==
  const nav=`<div class="dxbt"><button class="dxar" data-act="dxnav" data-v="-1" aria-label="이전 동료"></button><button data-act="dxsee" data-v="">목록으로</button><button class="dxar nx" data-act="dxnav" data-v="1" aria-label="다음 동료"></button></div>`;
  if(!got)return`<div class="dxv">${fr}<div class="dxtx"><small>${dxNo(k)}</small><h3>???</h3><p class="dxd">아직 만나지 못한 동료예요.</p><p class="dxh"><b>만나는 곳</b>${esc(dxHint(k))}</p>${nav}</div></div>`;
  const up=dxM(k)&&typeof uq4==='function'&&uq4(dxM(k));
- return`<div class="dxv">${fr}<div class="dxtx"><small>${dxNo(k)} · <span class="dxs g${s.g}">${'★'.repeat(s.n)}</span>${day!=null?` · ${day}일차 합류`:''}</small><h3>${esc(u.name)}</h3>${u.title&&u.title!==j.n?`<p class="dxti">${esc(u.title)}</p>`:''}<ul>${j.n?`<li>${esc(j.n)}</li>`:''}${j.role?`<li>${esc(j.role)}</li>`:''}${up?'<li class="up">★4 승급</li>':''}</ul><p class="dxd">${esc(DXD[k]||u.title||'')}</p><div class="dxrw">${u.line?`<div class="dxq"><span>${esc(u.line)}</span></div>`:''}${nav}</div></div></div>`}
-function dxDraw(){const b=$('#dxbody');if(!b)return;const K=dxKeys(),tot=K.length,got=K.filter(dxGot).length,p=tot?got/tot:0;
+ return`<div class="dxv">${fr}<div class="dxtx"><small>${dxNo(k)} · <span class="dxs g${s.g}">${'★'.repeat(s.n)}</span>${day!=null?` · ${day}일차 합류`:''}</small><h3>${esc(u.name)}</h3>${u.title&&u.title!==j.n?`<p class="dxti">${esc(u.title)}</p>`:''}<ul>${j.n?`<li>${esc(j.n)}</li>`:''}${j.role?`<li>${esc(j.role)}</li>`:''}${up?'<li class="up">★4 승급</li>':''}</ul><p class="dxd">${esc(DXD[k]||u.title||'')}</p><div class="dxrw">${u.line?`<div class="dxq"><span>${esc(u.line)}</span></div>`:''}${nav}${dxUb(k)}</div></div></div>`}
+/* 상세 오른쪽 아래 궁극기 아이콘 → 누르면 어떤 스킬인지 보여 줌 (2026-12-25 사용자). 내보낸 동료는 기본 직업의 궁극기 */
+const dxUlt=k=>{const u=UNIQ[k]||{};let q='';try{q=ultOf(dxM(k)||{uq:k,job:u.job,base:u.base,gr:u.gr,tr:0})}catch(e){}return SK[q]?q:''};
+/* 아이콘 그림이 아직 없는 궁극기는 전투 화면처럼 얼굴로 */
+const dxUi=(k,q)=>{const n='sk_'+(q==='starharp2'?'starharp':q);return ICI[n]!=null?II(n,'big'):`<img src="${(dxU(k)||{}).face||UNIQ[k].img}" alt="">`};
+const dxUb=k=>{const q=dxUlt(k);return q?`<button class="dxult" data-act="dxult" data-v="${k}" aria-label="궁극기 ${esc(SK[q].n)} 설명 보기">${dxUi(k,q)}<span>궁극기</span></button>`:''};
+function dxUClose(){const o=$('#dxov .dxup');if(o)o.remove();return!!o}
+function dxUOpen(k){const o=$('#dxov'),q=dxUlt(k);if(!o||!q)return;dxUClose();const s=SK[q],m=dxM(k),d=document.createElement('div');d.className='dxup';
+ d.innerHTML=`<div class="dxuc" role="dialog" aria-label="궁극기 설명"><div class="dxuh">${dxUi(k,q)}<div><small>${esc((dxU(k)||{}).name||'')}의 궁극기${m?` · Lv.${skLv(m,q)}`:''}</small><h4>${esc(s.n)}</h4></div></div><p>${esc(s.d)}</p><button data-act="dxuclose">닫기</button></div>`;
+ d.onclick=e=>{if(e.target===d){e.stopPropagation();dxUClose()}};o.querySelector('.frst').appendChild(d);try{SFX.play('open')}catch(e){}}
+function dxDraw(){dxUClose();const b=$('#dxbody');if(!b)return;const K=dxKeys(),tot=K.length,got=K.filter(dxGot).length,p=tot?got/tot:0;
  const C={all:K,L:K.filter(k=>dxGr(k)==='L'),E:K.filter(k=>dxGr(k)==='E'),R:K.filter(k=>dxGr(k)==='R')};
  document.querySelectorAll('#dxov .frtabs button').forEach(x=>{const t=x.dataset.v,A=C[t]||K;x.setAttribute('aria-selected',t===DX.tab);x.firstElementChild.textContent=`${{all:'전체',L:'★5',E:'★4',R:'★3'}[t]} ${A.filter(dxGot).length}/${A.length}`});
  $('#dxbar').innerHTML=`<span><b>모은 동료 ${got} / ${tot}</b><small>${got>=tot?'모든 동료를 만났어요!':'못 만난 동료는 검은 실루엣으로 보여요'}</small></span><span class="dxg" style="--p:${p}" role="img" aria-label="수집률 ${Math.floor(p*100)}%"><i></i><em>${Math.floor(p*100)}%</em></span>`;
@@ -114,10 +123,10 @@ function openDex(){if(typeof S==='undefined'||!S)return;dexSync();DX.id='';DX.y=
  let o=$('#dxov');if(!o){o=document.createElement('div');o.id='dxov';o.className='uiov';o.onclick=e=>{if(e.target===o)closeDex()};document.body.appendChild(o);try{SFX.play('open')}catch(e){}}
  const T=k=>`<button role="tab" data-act="dxtab" data-v="${k}"><span></span></button>`;
  o.innerHTML=`<div class="frst" role="dialog" aria-label="도감"><h2>도감</h2><button class="frx" data-act="dxclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('all')}${T('L')}${T('E')}${T('R')}</div><div id="dxbar"></div><div id="dxbody"></div></div>`;dxDraw()}
-queueMicrotask(()=>{ACT.dex=openDex;ACT.dxclose=closeDex;ACT.dxtab=v=>{DX.tab=v;DX.id='';DX.y=0;try{SFX.play('ui')}catch(e){}dxDraw()};
+queueMicrotask(()=>{ACT.dex=openDex;ACT.dxult=dxUOpen;ACT.dxuclose=()=>{if(dxUClose())try{SFX.play('close')}catch(e){}};ACT.dxclose=closeDex;ACT.dxtab=v=>{DX.tab=v;DX.id='';DX.y=0;try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxsee=v=>{const b=$('#dxbody');if(v&&b&&!DX.id)DX.y=b.scrollTop;DX.id=v||'';if(v&&S.dex){const i=S.dex.nw.indexOf(v);if(i>=0){S.dex.nw.splice(i,1);save()}}try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxnav=v=>{const L=dxList();if(!L.length)return;const i=L.indexOf(DX.id),n=L[((i<0?0:i)+(+v)+L.length)%L.length];ACT.dxsee(n);const b=$('#dxbody');if(b)b.scrollTop=0}});
-addEventListener('keydown',e=>{if(!$('#dxov'))return;if(e.key==='Escape'){e.stopImmediatePropagation();if(DX.id)ACT.dxsee('');else closeDex()}else if(DX.id&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.stopImmediatePropagation();e.preventDefault();ACT.dxnav(e.key==='ArrowLeft'?-1:1)}},true);
+addEventListener('keydown',e=>{if(!$('#dxov'))return;if($('#dxov .dxup')){if(e.key==='Escape'){e.stopImmediatePropagation();dxUClose()}return}if(e.key==='Escape'){e.stopImmediatePropagation();if(DX.id)ACT.dxsee('');else closeDex()}else if(DX.id&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.stopImmediatePropagation();e.preventDefault();ACT.dxnav(e.key==='ArrowLeft'?-1:1)}},true);
 /* 춘식이워치 메뉴에 「도감」 (가방 다음) */
 {const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="dex"]')){dexSync();const bag=d.querySelector('[data-w="bag"]'),b=document.createElement('button');b.dataset.w='dex';
   b.innerHTML=`<img class="dxwi" src="assets/ui/dex/icon.png?v=1" alt="">도감${S.dex&&S.dex.nw.length?'<i>NEW</i>':''}`;if(bag)bag.after(b);else d.querySelector('.wm').appendChild(b);b.addEventListener('click',()=>setTimeout(openDex,0))}return r}}
