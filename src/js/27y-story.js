@@ -11,14 +11,15 @@ function stLines(id){const R=[];for(const [k,t] of (STORY[id]||[])){let o=null;
  const p=R[R.length-1];if(p&&!p.sep&&p.n===L.n&&p.t===L.t)continue;R.push(L)}
  while(R.length&&R[R.length-1].sep)R.pop();return R}
 function stView(q){const L=stLines(q.id);
- return`<div class="qlscr"><div class="qlsh"><button data-act="qlscr" data-v="">← 요약으로</button><b>${esc(q.no?`${qlMain(q)?'EP.':'#'}${q.no} `:'')}${esc(q.t)}</b><small>대사 ${L.filter(x=>!x.sep).length}줄</small></div>
+ return`<div class="qlscr"><div class="qlsh"><button data-act="qlscrbk">← 이전</button><b>${esc(q.no?`${qlMain(q)?'EP.':'#'}${q.no} `:'')}${esc(q.t)}</b><small>대사 ${L.filter(x=>!x.sep).length}줄</small></div>
  <ol class="qlsl">${L.map(x=>x.sep?'<li class="sep"><i></i></li>':`<li class="${x.nar?'nar':''} ${x.inn?'inn':''} ${x.w?'wch':''}">${x.nar?'':`<span class="fc">${x.f?`<img src="${esc(x.f)}" alt="" loading="lazy">`:''}</span>`}<div>${x.nar?'':`<b>${esc(x.n)}</b>`}<p>${esc(x.t)}</p></div></li>`).join('')}</ol>
- <div class="qlsf"><button data-act="qlscr" data-v="">← 요약으로</button></div></div>`}
+ <div class="qlsf"><button data-act="qlscrbk">← 이전</button></div></div>`}
 {const _v=qlView;qlView=function(q){let h=_v.apply(this,arguments);if(STORY[q.id]&&qlSt(q)==='done')h=h.replace('<button data-act="qlsee" data-v="">목록으로</button>',`<span class="qlbtns"><button class="qlsb" data-act="qlscr" data-v="${esc(q.id)}">📜 스크립트 보기</button><button data-act="qlsee" data-v="">목록으로</button></span>`);return h}}
-const QLS={id:''};
+const QLS={id:'',ls:0};/* ls=1: 완료 목록 카드의 「📜 대사」로 바로 들어옴 → 「이전」은 목록으로 */
+function qlScrBack(){const l=QLS.ls;QLS.id='';QLS.ls=0;if(l)return ACT.qlsee('');try{SFX.play('ui')}catch(e){}qlDraw()}
 {const _d=qlDraw;qlDraw=function(){_d.apply(this,arguments);if(!QLS.id||QL.tab!=='done'||QL.id!==QLS.id)return;const q=QLOG.find(x=>x.id===QLS.id),b=$('#qlbody');if(q&&b){b.innerHTML=stView(q);b.scrollTop=0}}}
-queueMicrotask(()=>{ACT.qlscr=v=>{QLS.id=v||'';try{SFX.play('ui')}catch(e){}qlDraw()};const _s=ACT.qlsee;ACT.qlsee=v=>{if(QLS.id&&!v){QLS.id='';try{SFX.play('ui')}catch(e){}return qlDraw()}QLS.id='';_s(v)};const _t=ACT.qltab;ACT.qltab=v=>{QLS.id='';_t(v)}});
-/* Esc: 스크립트 보기 중이면 요약으로(퀘스트 창의 Esc가 qlsee('')를 부르면 위에서 요약으로 돌림) */
+queueMicrotask(()=>{ACT.qlscrbk=qlScrBack;ACT.qlscr=v=>{QLS.id=v||'';QLS.ls=0;try{SFX.play('ui')}catch(e){}qlDraw()};const _s=ACT.qlsee;ACT.qlsee=v=>{if(QLS.id&&!v)return qlScrBack();QLS.id='';QLS.ls=0;_s(v)};const _t=ACT.qltab;ACT.qltab=v=>{QLS.id='';_t(v)}});
+/* Esc 도 「← 이전」과 같음(퀘스트 창의 Esc가 qlsee('')를 부르면 위에서 들어온 화면으로 돌림) */
 {const st=document.createElement('style');st.textContent=`
 .qlbtns{display:flex;gap:calc(14*var(--u));flex-wrap:wrap}.qltx .qlsb{background:linear-gradient(#ffe7a8,#e0a84a)!important;color:#4a1838!important;white-space:nowrap;width:auto!important;min-width:0!important;padding-left:calc(22*var(--u))!important;padding-right:calc(22*var(--u))!important}
 .qlscr{padding:calc(16*var(--u)) calc(30*var(--u)) calc(24*var(--u));box-sizing:border-box}
@@ -30,10 +31,11 @@ queueMicrotask(()=>{ACT.qlscr=v=>{QLS.id=v||'';try{SFX.play('ui')}catch(e){}qlDr
 .qlsl .fc img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .qlsl li>div{flex:1;min-width:0;background:#ffffff12;border-radius:calc(14*var(--u));padding:calc(6*var(--u)) calc(16*var(--u))}
 .qlsl b{display:block;font-size:calc(19*var(--u));color:#ffd98a;margin-bottom:calc(1*var(--u))}
-.qlsl p{margin:0;font-size:calc(25*var(--u));line-height:1.45;color:#fff3e6;word-break:keep-all}
-.qlsl li.inn p{color:#d9c8ff;font-style:italic}.qlsl li.inn p::before{content:'('}.qlsl li.inn p::after{content:')'}
+.qlscr,.qlscr button{font-family:'GameKR','Nanum Gothic','Malgun Gothic','Apple SD Gothic Neo',sans-serif!important}
+.qlsl p{margin:0;font-size:calc(25*var(--u));line-height:1.55;letter-spacing:-.01em;color:#fff3e6;word-break:keep-all}
+.qlsl li.inn p{color:#d9c8ff}.qlsl li.inn p::before{content:'('}.qlsl li.inn p::after{content:')'}
 .qlsl li.wch>div{background:#6ad0ff22}.qlsl li.wch b{color:#8fe0ff}
-.qlsl li.nar{justify-content:center}.qlsl li.nar>div{flex:0 1 88%;background:none;text-align:center}.qlsl li.nar p{color:#e8d6ff;font-style:italic;font-size:calc(24*var(--u))}
+.qlsl li.nar{justify-content:center}.qlsl li.nar>div{flex:0 1 88%;background:none;text-align:center}.qlsl li.nar p{color:#e8d6ff;font-size:calc(24*var(--u))}
 .qlsl li.sep{justify-content:center;padding:calc(8*var(--u)) 0}.qlsl li.sep i{display:block;width:40%;height:calc(2*var(--u));background:linear-gradient(90deg,transparent,#c9a35a,transparent)}
 .qlsf{display:flex;justify-content:center;margin-top:calc(24*var(--u))}
 @media (orientation:portrait){.qlsh b{font-size:calc(44*var(--u))}.qlsl p{font-size:calc(36*var(--u))}.qlsl b{font-size:calc(30*var(--u))}.qlsl .fc{flex-basis:calc(90*var(--u));height:calc(90*var(--u))}.qlsl li.nar p{font-size:calc(34*var(--u))}}`;document.head.appendChild(st)}

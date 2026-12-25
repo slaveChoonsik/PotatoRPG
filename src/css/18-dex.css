@@ -51,7 +51,9 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .dxd{margin:0;font-size:calc(25*var(--u));line-height:1.5;word-break:keep-all;text-wrap:pretty;color:#fff3e6}
 .dxh{margin:0;display:flex;flex-direction:column;gap:calc(6*var(--u));font-size:calc(25*var(--u));line-height:1.4;color:#fff3e6}.dxh b{font-size:calc(22*var(--u));color:#ffd98a}
 .dxrw{display:flex;align-items:center;flex-wrap:wrap;gap:calc(18*var(--u));width:100%}
-.dxq{flex:none;width:min(100%,calc(470*var(--u)));aspect-ratio:964/204;background:url(assets/ui/dex/bubble.png?v=1) center/100% 100% no-repeat;display:grid;place-items:center;padding:0 12% 4%;box-sizing:border-box}
+.dxq{flex:none;width:min(100%,calc(470*var(--u)));aspect-ratio:964/204;background:url(assets/ui/dex/bubble.png?v=1) center/100% 100% no-repeat;position:relative;box-sizing:border-box}
+/* 글자 칸 = 꼬리를 뺀 말풍선 몸통(bubble.png 세로 204 중 3~166, 2026-12-26 사용자: 가운데가 안 맞음) */
+.dxq span{position:absolute;left:12%;right:12%;top:1.5%;height:80.4%;display:grid;place-items:center}
 .dxq span{font-size:calc(21*var(--u));line-height:1.4;color:#5a2048;font-weight:700;text-align:center;word-break:keep-all}
 .dxbt{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(2*var(--u))}
 #dxov .dxar{width:calc(62*var(--u));height:calc(62*var(--u));background:url(assets/ui/dex/arrow.png?v=1) center/100% 100% no-repeat}#dxov .dxar.nx{transform:scaleX(-1)}
