@@ -85,3 +85,21 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 @media(max-aspect-ratio:1/1){#dxov .dxult{position:static;width:calc(230*var(--u));font-size:calc(34*var(--u))}#dxov .dxult>:first-child,.dxuh>:first-child{width:calc(150*var(--u))!important;height:calc(150*var(--u))!important}
 .dxuh small{font-size:calc(32*var(--u))}.dxuh h4{font-size:calc(50*var(--u))}.dxuc p{font-size:calc(38*var(--u))}}
 .dxuh img,#dxov .dxult img{object-fit:cover;background:#4a1248}
+
+/* 수집 보상 (2026-12-25 사용자): 게이지 눈금 + 보상 단추 + 보상 창 */
+.dxgr{display:flex;align-items:center;gap:calc(22*var(--u));flex:none}
+.dxg u{position:absolute;left:calc(4.6% + 90.8%*var(--m));bottom:14%;height:26%;width:calc(5*var(--u));margin-left:calc(-2.5*var(--u));background:#f6d48a;box-shadow:0 0 0 calc(1.5*var(--u)) #3a0c30;border-radius:calc(3*var(--u))}
+.dxg u.can{background:#7dff9a}.dxg u.done{background:#a898b0}
+.dxg em{z-index:1}
+#dxov .dxrb{position:relative;width:calc(150*var(--u));height:calc(58*var(--u));font-size:calc(25*var(--u))}
+.dxrb i{position:absolute;right:calc(-8*var(--u));top:calc(-12*var(--u));min-width:calc(32*var(--u));height:calc(32*var(--u));box-sizing:border-box;display:grid;place-items:center;border-radius:99px;background:#e8102a;border:calc(2*var(--u)) solid #ffd0a0;font-style:normal;font-size:calc(19*var(--u));color:#fff}
+.dxrc{padding-top:calc(28*var(--u));gap:calc(18*var(--u))}.dxrc h4{margin:0;font-size:calc(36*var(--u));line-height:1.2}
+.dxrc ul{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:calc(12*var(--u))}
+.dxrc li{display:grid;grid-template-columns:calc(140*var(--u)) minmax(0,1fr) calc(170*var(--u));align-items:center;gap:calc(18*var(--u));min-height:calc(86*var(--u));padding:calc(8*var(--u)) calc(20*var(--u));background:#2a0a2a99;border:calc(3*var(--u)) solid #9a6a70;border-radius:calc(12*var(--u))}
+.dxrc li.can{border-color:#ffd27a;background:#7a2a6a}.dxrc li.done{opacity:.6}
+.dxrc li b{display:grid;gap:calc(4*var(--u));font-size:calc(34*var(--u));line-height:1.1;color:#ffd98a}.dxrc li b small{font-size:calc(21*var(--u));color:#f0dce8;font-weight:700;white-space:nowrap}
+.dxrc li span{display:flex;flex-wrap:wrap;gap:calc(6*var(--u)) calc(30*var(--u))}.dxrc li i{display:flex;align-items:center;gap:calc(8*var(--u));font-style:normal;font-weight:800;font-size:calc(27*var(--u));white-space:nowrap}
+.dxrc li img{width:calc(56*var(--u));height:calc(56*var(--u));object-fit:contain}
+.dxrc li em{font-style:normal;text-align:center;font-weight:700;font-size:calc(24*var(--u));color:#d8c4e4}#dxov .dxrc li button{width:100%}
+@media(max-aspect-ratio:1/1){#dxov .dxrb{width:calc(200*var(--u));height:calc(78*var(--u));font-size:calc(34*var(--u))}.dxrb i{min-width:calc(44*var(--u));height:calc(44*var(--u));font-size:calc(26*var(--u))}
+.dxrc h4{font-size:calc(50*var(--u))}.dxrc li{grid-template-columns:calc(170*var(--u)) minmax(0,1fr) calc(200*var(--u));min-height:calc(130*var(--u))}.dxrc li b{font-size:calc(46*var(--u))}.dxrc li b small{font-size:calc(28*var(--u))}.dxrc li i{font-size:calc(36*var(--u))}.dxrc li img{width:calc(68*var(--u));height:calc(68*var(--u))}.dxrc li em{font-size:calc(32*var(--u))}}

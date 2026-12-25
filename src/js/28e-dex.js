@@ -113,20 +113,33 @@ function dxUClose(){const o=$('#dxov .dxup');if(o)o.remove();return!!o}
 function dxUOpen(k){const o=$('#dxov'),q=dxUlt(k);if(!o||!q)return;dxUClose();const s=SK[q],m=dxM(k),d=document.createElement('div');d.className='dxup';
  d.innerHTML=`<div class="dxuc" role="dialog" aria-label="궁극기 설명"><div class="dxuh">${dxUi(k,q)}<div><small>${esc((dxU(k)||{}).name||'')}의 궁극기${m?` · Lv.${skLv(m,q)}`:''}</small><h4>${esc(s.n)}</h4></div></div><p>${esc(s.d)}</p><button data-act="dxuclose">닫기</button></div>`;
  d.onclick=e=>{if(e.target===d){e.stopPropagation();dxUClose()}};o.querySelector('.frst').appendChild(d);try{SFX.play('open')}catch(e){}}
+/* 수집 보상 (2026-12-25 사용자 「10/30/50/70에 도감 보상」): 수집률 % 달성마다 한 번씩. [%, 골드, 노예소환권] — 내용은 임시, 이 표만 고치면 됨.
+   받은 기록 S.dex.rw=[받은 %]. 받는 순간 바로 저장해서 두 번 못 받음 */
+const DXRW=[[10,500,1],[30,1000,3],[50,2000,5],[70,5000,10]];
+const dxCnt=()=>{const K=dxKeys();return[K.filter(dxGot).length,K.length]};
+const dxNeed=p=>Math.ceil(dxKeys().length*p/100);
+const dxRwGot=p=>!!(S.dex&&Array.isArray(S.dex.rw)&&S.dex.rw.includes(p));
+const dxRwCan=p=>!dxRwGot(p)&&dxCnt()[0]>=dxNeed(p);
+const dxRwN=()=>DXRW.filter(r=>dxRwCan(r[0])).length;
+function dxClaim(v){const r=DXRW.find(x=>x[0]===+v);if(!r||!dxRwCan(r[0]))return;const d=dexSt();if(!Array.isArray(d.rw))d.rw=[];d.rw.push(r[0]);S.gold=(S.gold||0)+r[1];S.tix=(S.tix||0)+r[2];save();try{hud()}catch(e){}
+ try{SFX.play('coin')}catch(e){}dxDraw();dxRwOpen(1)}
+function dxRwOpen(q){const o=$('#dxov');if(!o)return;dxUClose();const g=dxCnt()[0],d=document.createElement('div');d.className='dxup';
+ d.innerHTML=`<div class="dxuc dxrc" role="dialog" aria-label="도감 보상"><h4>도감 보상</h4><ul>${DXRW.map(([p,G,T])=>{const n=dxNeed(p),ok=dxRwGot(p),can=dxRwCan(p);return`<li class="${ok?'done':can?'can':''}"><b>${p}%<small>${Math.min(g,n)} / ${n}명</small></b><span><i><img src="assets/casino/coins.webp?v=1" alt="골드">${G.toLocaleString()}</i><i><img src="assets/ui/ticket.png?v=1" alt="노예소환권">×${T}</i></span>${ok?'<em>받음 ✓</em>':can?`<button data-act="dxclaim" data-v="${p}">받기</button>`:'<em>미달성</em>'}</li>`}).join('')}</ul><button data-act="dxuclose">닫기</button></div>`;
+ d.onclick=e=>{if(e.target===d){e.stopPropagation();dxUClose()}};o.querySelector('.frst').appendChild(d);if(!q)try{SFX.play('open')}catch(e){}}
 function dxDraw(){dxUClose();const b=$('#dxbody');if(!b)return;const K=dxKeys(),tot=K.length,got=K.filter(dxGot).length,p=tot?got/tot:0;
  const C={all:K,L:K.filter(k=>dxGr(k)==='L'),E:K.filter(k=>dxGr(k)==='E'),R:K.filter(k=>dxGr(k)==='R')};
  document.querySelectorAll('#dxov .frtabs button').forEach(x=>{const t=x.dataset.v,A=C[t]||K;x.setAttribute('aria-selected',t===DX.tab);x.firstElementChild.textContent=`${{all:'전체',L:'★5',E:'★4',R:'★3'}[t]} ${A.filter(dxGot).length}/${A.length}`});
- $('#dxbar').innerHTML=`<span><b>모은 동료 ${got} / ${tot}</b><small>${got>=tot?'모든 동료를 만났어요!':'못 만난 동료는 검은 실루엣으로 보여요'}</small></span><span class="dxg" style="--p:${p}" role="img" aria-label="수집률 ${Math.floor(p*100)}%"><i></i><em>${Math.floor(p*100)}%</em></span>`;
+ $('#dxbar').innerHTML=`<span><b>모은 동료 ${got} / ${tot}</b><small>${got>=tot?'모든 동료를 만났어요!':'못 만난 동료는 검은 실루엣으로 보여요'}</small></span><span class="dxgr"><span class="dxg" style="--p:${p}" role="img" aria-label="수집률 ${Math.floor(p*100)}%"><i></i><em>${Math.floor(p*100)}%</em>${DXRW.map(r=>`<u class="${dxRwGot(r[0])?'done':dxRwCan(r[0])?'can':''}" style="--m:${r[0]/100}"></u>`).join('')}</span><button class="dxrb" data-act="dxrw">보상${dxRwN()?`<i>${dxRwN()}</i>`:''}</button></span>`;
  b.innerHTML=DX.id?dxView(DX.id):`<ul class="dxl">${dxList().map(dxCard).join('')}</ul>`;b.scrollTop=DX.id?0:DX.y}
 function closeDex(){const o=$('#dxov');if(!o)return;o.remove();try{SFX.play('close')}catch(e){}}
 function openDex(){if(typeof S==='undefined'||!S)return;dexSync();DX.id='';DX.y=0;if(!$('#modal').hidden)closeModal();
  let o=$('#dxov');if(!o){o=document.createElement('div');o.id='dxov';o.className='uiov';o.onclick=e=>{if(e.target===o)closeDex()};document.body.appendChild(o);try{SFX.play('open')}catch(e){}}
  const T=k=>`<button role="tab" data-act="dxtab" data-v="${k}"><span></span></button>`;
  o.innerHTML=`<div class="frst" role="dialog" aria-label="도감"><h2>도감</h2><button class="frx" data-act="dxclose" aria-label="닫기"></button><div class="frtabs" role="tablist">${T('all')}${T('L')}${T('E')}${T('R')}</div><div id="dxbar"></div><div id="dxbody"></div></div>`;dxDraw()}
-queueMicrotask(()=>{ACT.dex=openDex;ACT.dxult=dxUOpen;ACT.dxuclose=()=>{if(dxUClose())try{SFX.play('close')}catch(e){}};ACT.dxclose=closeDex;ACT.dxtab=v=>{DX.tab=v;DX.id='';DX.y=0;try{SFX.play('ui')}catch(e){}dxDraw()};
+queueMicrotask(()=>{ACT.dex=openDex;ACT.dxult=dxUOpen;ACT.dxrw=()=>dxRwOpen();ACT.dxclaim=dxClaim;ACT.dxuclose=()=>{if(dxUClose())try{SFX.play('close')}catch(e){}};ACT.dxclose=closeDex;ACT.dxtab=v=>{DX.tab=v;DX.id='';DX.y=0;try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxsee=v=>{const b=$('#dxbody');if(v&&b&&!DX.id)DX.y=b.scrollTop;DX.id=v||'';if(v&&S.dex){const i=S.dex.nw.indexOf(v);if(i>=0){S.dex.nw.splice(i,1);save()}}try{SFX.play('ui')}catch(e){}dxDraw()};
  ACT.dxnav=v=>{const L=dxList();if(!L.length)return;const i=L.indexOf(DX.id),n=L[((i<0?0:i)+(+v)+L.length)%L.length];ACT.dxsee(n);const b=$('#dxbody');if(b)b.scrollTop=0}});
 addEventListener('keydown',e=>{if(!$('#dxov'))return;if($('#dxov .dxup')){if(e.key==='Escape'){e.stopImmediatePropagation();dxUClose()}return}if(e.key==='Escape'){e.stopImmediatePropagation();if(DX.id)ACT.dxsee('');else closeDex()}else if(DX.id&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.stopImmediatePropagation();e.preventDefault();ACT.dxnav(e.key==='ArrowLeft'?-1:1)}},true);
 /* 춘식이워치 메뉴에 「도감」 (가방 다음) */
 {const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="dex"]')){dexSync();const bag=d.querySelector('[data-w="bag"]'),b=document.createElement('button');b.dataset.w='dex';
-  b.innerHTML=`<img class="dxwi" src="assets/ui/dex/icon.png?v=1" alt="">도감${S.dex&&S.dex.nw.length?'<i>NEW</i>':''}`;if(bag)bag.after(b);else d.querySelector('.wm').appendChild(b);b.addEventListener('click',()=>setTimeout(openDex,0))}return r}}
+  b.innerHTML=`<img class="dxwi" src="assets/ui/dex/icon.png?v=1" alt="">도감${dxRwN()?'<i>보상</i>':S.dex&&S.dex.nw.length?'<i>NEW</i>':''}`;if(bag)bag.after(b);else d.querySelector('.wm').appendChild(b);b.addEventListener('click',()=>setTimeout(openDex,0))}return r}}

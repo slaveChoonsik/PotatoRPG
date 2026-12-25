@@ -10,7 +10,7 @@ const LEDF=[
  [/^(sell|sellm|sello)$/,'판매'],
  [/^(frTake|fmEnd|ex)$/,'농사'],
  [/^(retreat|add|raidEnd|clearRw|afterRun|mushwRw|.*Clear)$/,'던전'],
- [/^achCheck$/,'업적'],[/^mailGrant$/,'우편'],[/^expGrant$/,'원정'],[/^give$/,'도박장 경품'],
+ [/^achCheck$/,'업적'],[/^mailGrant$/,'우편'],[/^expGrant$/,'원정'],[/^dxClaim$/,'도감 보상'],[/^give$/,'도박장 경품'],
  [/^(rescout|bcancel|facdel2)$/,'돌려받음'],
  [/^openPlace$/,'마을 탐색'],
  [/^(fgTake|forge|craft|enh)$/,'대장간'],[/^shopbuy$/,'상점'],[/^payCost$/,'시설 강화'],
