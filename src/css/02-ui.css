@@ -288,3 +288,7 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .uist .fgmb:hover{filter:brightness(1.15)}
 .fgmr.zero{opacity:.5}
 .fgmet p{margin:0;font-size:.78cqw;text-align:center;color:#ffd0ec}
+/* 2026-12-26 휴대폰 가로(낮은 화면)에서 워치 메뉴가 화면 아래로 잘리던 것: 두 줄 칸으로 펼치고 화면 안에 맞춤 */
+#wmenu .wm{max-height:calc(100dvh - 188px);overflow:auto}
+@media (max-height:560px){#wmenu .wm{top:84px;width:340px;max-height:calc(100dvh - 94px);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+ #wmenu .wm .t,#wmenu .wm .x{grid-column:1/-1}#wmenu button{padding:7px 10px;font-size:13px}}
