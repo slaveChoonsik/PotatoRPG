@@ -30,7 +30,7 @@ function dSetup(){
  D.uid=D.uid||0;D.turn=D.turn||0;
  if(!D.party)D.party=guestJoin(partyM().filter(r=>r.hp>0)).map(mkAlly);
  D.units=D.party.filter(u=>u.hp>0&&inRun(u.m));D.units.forEach(u=>{u.on=false;u.st={};u.defending=false});
- const L=D.units[0];if(!L)return;D.lead=L;place(L,D.px,D.py);let pv=L;for(const u of D.units.slice(1)){const p=D4.map(([a,b])=>[pv.x+a,pv.y+b]).find(([x,y])=>dWalk(x,y)&&!occAt(x,y)&&!(x===D.sx&&y===D.sy))||freeNear(pv.x,pv.y,2);if(p){place(u,...p);pv=u}}
+ /* 층이 바뀌어도 사용자가 바꿔 둔 리더(D.chief)를 그대로 앞에 세움. 쓰러졌으면 파티 순서대로 */const L=D.units.includes(D.chief)?D.chief:D.units[0];if(!L)return;D.lead=L;place(L,D.px,D.py);let pv=L;for(const u of D.units.filter(z=>z!==L)){const p=D4.map(([a,b])=>[pv.x+a,pv.y+b]).find(([x,y])=>dWalk(x,y)&&!occAt(x,y)&&!(x===D.sx&&y===D.sy))||freeNear(pv.x,pv.y,2);if(p){place(u,...p);pv=u}}
  for(const e of D.en){for(const t of e.types){const p=freeNear(e.x,e.y,2);if(!p)continue;const f=mkFoe(t,...p,e.boss&&EN[t].boss);if(e.boss)f.aware=false;if(EN[t].big){f.big=EN[t].big;f.x=e.x;f.y=e.y}D.units.push(f)}}
  D.en=[];D.pops=[];D.fl=[];syncLead(false);dExtra();
 }
