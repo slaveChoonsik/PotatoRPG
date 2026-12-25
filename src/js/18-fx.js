@@ -131,9 +131,11 @@ function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u
  const by=g.uy*T+T;x.save();x.translate(ux+ox,by+oy);x.scale(sc,sc);x.translate(-ux,-by);
  if(oy<-2){x.save();x.globalAlpha=.3;x.fillStyle='#000';x.beginPath();x.ellipse(ux+ox,by-3-oy,11,3.5,0,0,7);x.restore()}
  window.__um=1;drawUnit(x,u,T);window.__um=0;x.restore()}
+/* 2026-12-25 사용자 「궁극기 쓸 때 더 부드럽게」: 화면 어두워짐을 매끄러운 곡선(uSS)으로, 컷인 어두움(.55)에서 궁극기 어두움으로 끊기지 않게 이어 받음(g.cont), 끝날 때 0.6초에 걸쳐 밝아짐 */
+const uSS=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
 function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performance.now(),e=now-g.at;if(e>F.dur){D.ufx=null;document.body.classList.remove('ulting');return}
- const M=x.getTransform(),W=cv.width,H=cv.height,fade=e-(g.sk||0)<180?(e-(g.sk||0))/180:e>F.dur-450?(F.dur-e)/450:1,T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
- x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*(g.k==='samdo'?.78:g.k==='heartshot'?.25:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
+ const M=x.getTransform(),W=cv.width,H=cv.height,fade=e-(g.sk||0)<180?(e-(g.sk||0))/180:e>F.dur-600?uSS((F.dur-e)/600):1,dimA=e>F.dur-600?uSS((F.dur-e)/600):g.cont?1:uSS((e-(g.sk||0))/320),T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
+ x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=dimA*(g.k==='samdo'?.78:g.k==='heartshot'?.25:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
  if(g.k==='samdo'&&t>1080&&t<1240){x.globalAlpha=(1-(t-1080)/160)*.55;x.fillStyle='#ff2030';x.fillRect(0,0,W,H)}
  x.restore();
  x.save();x.setTransform(M);try{ufx5Sc(x,g,ux,uy,tx,ty)}catch(_){}
@@ -284,4 +286,4 @@ function domeDraw(x,u,cx,fy,T){const dk=(u.st.shield.src||'kokyo')+'_dome',im=GI
 /* 전설 용병 컷인: 궁극기 발동 전에 컷인을 보여준 뒤 실제 기술을 실행 */
 const CUTL={doya:{col:'#ff5a30',c2:'#ffd8a0'},tissue:{col:'#ffd040',c2:'#fff4c0'},mudi:{col:'#b8a8ff',c2:'#f0eaff'},noel:{col:'#7a9aff',c2:'#dce6ff'}};
 ['doya','tissue','mudi','noel'].forEach(n=>setTimeout(()=>GIMG('assets/u/'+n+'_full.png'+(FV[n]||'')),600));
-function cutFx(x,cv){if(!D||!D.cut)return;const c=D.cut,e=performance.now()-c.at;if(e>UCUT+60)return;const W=cv.width,H=cv.height;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=Math.min(1,e/150)*.55;x.fillStyle='#090712';x.fillRect(0,0,W,H);x.globalAlpha=1;ufxCut(x,W,H,c,e,c.uid);x.restore()}
+function cutFx(x,cv){if(!D||!D.cut)return;const c=D.cut,e=performance.now()-c.at;if(e>UCUT+60)return;const W=cv.width,H=cv.height;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=uSS(e/220)*.55;D._cutAt=performance.now();x.fillStyle='#090712';x.fillRect(0,0,W,H);x.globalAlpha=1;ufxCut(x,W,H,c,e,c.uid);x.restore()}

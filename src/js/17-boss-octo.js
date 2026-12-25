@@ -217,7 +217,7 @@ const UFX={pompom:{n:'응원 솜 대방출',who:'cutie',ally:1,dur:UCUT+2300,d0:
 ['song','firestorm'].forEach(k=>{const o=SK[k];if(o&&o.f&&!o.__snd){const f0=o.f;o.f=(...z)=>{if(D)try{SFX.ult(k)}catch(e){}return f0(...z)};o.__snd=1}});
 function ufxStart(k,u,t,ex){if(!D)return;try{SFX.ult(k)}catch(e){}{document.body.classList.add('ufxon');clearTimeout(window.__ufxT);const F_=UFX[k];window.__ufxT=setTimeout(()=>document.body.classList.remove('ufxon'),(F_?F_.dur:3000)+200)}let rs=7;const rnd=()=>(rs=(rs*9301+49297)%233280)/233280;
  D.ufx={k,at:performance.now(),uid:u.id,ux:u.x,uy:u.y,tx:t?t.x:u.x,ty:t?t.y:u.y,n:0,rnd,allies:onMap('a').filter(a=>a.hp>0&&cheb(a,u)<=6).map(a=>[a.x,a.y]),
-  P:Array.from({length:60},()=>({a:rnd(),b:rnd(),c:rnd(),d:rnd()}))};if(ex)Object.assign(D.ufx,ex);document.body.classList.add('ulting')}
+  P:Array.from({length:60},()=>({a:rnd(),b:rnd(),c:rnd(),d:rnd()}))};if(ex)Object.assign(D.ufx,ex);if((D._cutAt&&performance.now()-D._cutAt<400)||document.body.classList.contains('c5on'))D.ufx.cont=1;document.body.classList.add('ulting')}
 function uImg(x,k,cx,by,w,a,o={}){const im=o.full?GIMG('assets/u/'+k+'_full.png'+(FV[k]||'')):UFXI(k);if(!im.complete||!im.naturalWidth||a<=0)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=Math.max(0,Math.min(1,a));x.imageSmoothingEnabled=true;if(o.add)x.globalCompositeOperation='lighter';x.translate(cx,by-h*(o.ay??1)+h*(o.ay??1));if(o.rot)x.rotate(o.rot);if(o.flip)x.scale(-1,1);x.drawImage(im,-w/2,-h*(o.ay??1),w,h);x.restore()}
 function uPose(x,k,cx,by,frac,a,o={}){const im=UFXI(k);if(!im.complete||!im.naturalWidth)return;const h=31/frac,w=h*im.naturalWidth/im.naturalHeight;uImg(x,k,cx,by,w,a,o)}
 const uEase=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
