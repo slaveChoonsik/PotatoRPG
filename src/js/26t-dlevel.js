@@ -28,6 +28,10 @@ const DEASE={
  clinic:[.7,.6,.7, .75,.62,.8], cafe:[.68,.6,.7, .36,.4,.8], book:[.5,.48,.6, .3,.45,.7], castle:[.52,.48,.6, .34,.45,.7],
  mir:[.55,.55,.7, .4,.5,.8], fox:[.58,.58,.7, .42,.52,.8], ice:[.65,.63,.8, .52,.58,.85], mushw:[.72,.75,.85, .6,.72,.9], school:[.72,.75,.85, .6,.72,.9]};
 for(const k in DEASE){const T=DLV[k],E=DEASE[k];if(!T)continue;T.h*=E[0];T.a*=E[1];T.d*=E[2];T.bh*=E[3];T.ba*=E[4];T.bd*=E[5];if(T.mh){T.mh*=E[3];T.ma*=E[4];T.md*=E[5]}}
+/* 2026-12-25 사용자 「트럼프성 5층 난이도가 너무 높아」: 5층은 몹 풀이 가장 센 놈들(나이트·룩·마법서·유령·스페이드)에 수도 10마리라 4층에서 급하게 뛰었음
+   → 몹 수 10→7(09 DTH.castle.n0) + 5층 일반 몹 체력·공격 ×0.8 (6층 보스 방은 그대로) */
+const DFLE={castle:{5:[.8,.8]}};
+{const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{const k=D&&D.th&&DFLE[D.th]&&DFLE[D.th][D.floor],d=EN[t];if(k&&d&&!d.boss){e.maxhp=e.hp=Math.max(1,Math.round(e.maxhp*k[0]));e.atk=Math.max(1,Math.round(e.atk*k[1]))}}catch(_){}return e}}
 function dlvXp(){const t=typeof D!=='undefined'&&D&&D.th&&DLV[D.th];return t&&t.x||1}
 function dlvFl(f){const t=D&&D.th&&DLV[D.th];return t?1+(fmul(f)-1)*t.s:fmul(f)}
 {const _m=mkFoe0;mkFoe0=function(t,x,y,boss){const e=_m.apply(this,arguments);try{const T=D&&D.th&&DLV[D.th],d=EN[t];if(!T||!d)return e;
