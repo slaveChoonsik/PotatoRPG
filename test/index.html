@@ -6281,7 +6281,7 @@ const UFX={pompom:{n:'응원 솜 대방출',who:'cutie',ally:1,dur:UCUT+2300,d0:
 ['song','firestorm'].forEach(k=>{const o=SK[k];if(o&&o.f&&!o.__snd){const f0=o.f;o.f=(...z)=>{if(D)try{SFX.ult(k)}catch(e){}return f0(...z)};o.__snd=1}});
 function ufxStart(k,u,t,ex){if(!D)return;try{SFX.ult(k)}catch(e){}{document.body.classList.add('ufxon');clearTimeout(window.__ufxT);const F_=UFX[k];window.__ufxT=setTimeout(()=>document.body.classList.remove('ufxon'),(F_?F_.dur:3000)+200)}let rs=7;const rnd=()=>(rs=(rs*9301+49297)%233280)/233280;
  D.ufx={k,at:performance.now(),uid:u.id,ux:u.x,uy:u.y,tx:t?t.x:u.x,ty:t?t.y:u.y,n:0,rnd,allies:onMap('a').filter(a=>a.hp>0&&cheb(a,u)<=6).map(a=>[a.x,a.y]),
-  P:Array.from({length:60},()=>({a:rnd(),b:rnd(),c:rnd(),d:rnd()}))};if(ex)Object.assign(D.ufx,ex);document.body.classList.add('ulting')}
+  P:Array.from({length:60},()=>({a:rnd(),b:rnd(),c:rnd(),d:rnd()}))};if(ex)Object.assign(D.ufx,ex);if((D._cutAt&&performance.now()-D._cutAt<400)||document.body.classList.contains('c5on'))D.ufx.cont=1;document.body.classList.add('ulting')}
 function uImg(x,k,cx,by,w,a,o={}){const im=o.full?GIMG('assets/u/'+k+'_full.png'+(FV[k]||'')):UFXI(k);if(!im.complete||!im.naturalWidth||a<=0)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=Math.max(0,Math.min(1,a));x.imageSmoothingEnabled=true;if(o.add)x.globalCompositeOperation='lighter';x.translate(cx,by-h*(o.ay??1)+h*(o.ay??1));if(o.rot)x.rotate(o.rot);if(o.flip)x.scale(-1,1);x.drawImage(im,-w/2,-h*(o.ay??1),w,h);x.restore()}
 function uPose(x,k,cx,by,frac,a,o={}){const im=UFXI(k);if(!im.complete||!im.naturalWidth)return;const h=31/frac,w=h*im.naturalWidth/im.naturalHeight;uImg(x,k,cx,by,w,a,o)}
 const uEase=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
@@ -7149,9 +7149,11 @@ function ultMove(x,u,g,F,t,T){if(!u)return;const now=performance.now(),uq=u.m&&u
  const by=g.uy*T+T;x.save();x.translate(ux+ox,by+oy);x.scale(sc,sc);x.translate(-ux,-by);
  if(oy<-2){x.save();x.globalAlpha=.3;x.fillStyle='#000';x.beginPath();x.ellipse(ux+ox,by-3-oy,11,3.5,0,0,7);x.restore()}
  window.__um=1;drawUnit(x,u,T);window.__um=0;x.restore()}
+/* 2026-12-25 사용자 「궁극기 쓸 때 더 부드럽게」: 화면 어두워짐을 매끄러운 곡선(uSS)으로, 컷인 어두움(.55)에서 궁극기 어두움으로 끊기지 않게 이어 받음(g.cont), 끝날 때 0.6초에 걸쳐 밝아짐 */
+const uSS=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
 function ufxFx(x,cv){if(!D||!D.ufx)return;const g=D.ufx,F=UFX[g.k],now=performance.now(),e=now-g.at;if(e>F.dur){D.ufx=null;document.body.classList.remove('ulting');return}
- const M=x.getTransform(),W=cv.width,H=cv.height,fade=e-(g.sk||0)<180?(e-(g.sk||0))/180:e>F.dur-450?(F.dur-e)/450:1,T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
- x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*(g.k==='samdo'?.78:g.k==='heartshot'?.25:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
+ const M=x.getTransform(),W=cv.width,H=cv.height,fade=e-(g.sk||0)<180?(e-(g.sk||0))/180:e>F.dur-600?uSS((F.dur-e)/600):1,dimA=e>F.dur-600?uSS((F.dur-e)/600):g.cont?1:uSS((e-(g.sk||0))/320),T=32,ux=g.ux*T+16,uy=g.uy*T+28,tx=g.tx*T+16,ty=g.ty*T+28,t=e-(F.nocut?0:UCUT),P=g.P;
+ x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=dimA*(g.k==='samdo'?.78:g.k==='heartshot'?.25:.66);x.fillStyle=g.k==='samdo'?'#12040a':'#090712';x.fillRect(0,0,W,H);
  if(g.k==='samdo'&&t>1080&&t<1240){x.globalAlpha=(1-(t-1080)/160)*.55;x.fillStyle='#ff2030';x.fillRect(0,0,W,H)}
  x.restore();
  x.save();x.setTransform(M);try{ufx5Sc(x,g,ux,uy,tx,ty)}catch(_){}
@@ -7302,7 +7304,7 @@ function domeDraw(x,u,cx,fy,T){const dk=(u.st.shield.src||'kokyo')+'_dome',im=GI
 /* 전설 용병 컷인: 궁극기 발동 전에 컷인을 보여준 뒤 실제 기술을 실행 */
 const CUTL={doya:{col:'#ff5a30',c2:'#ffd8a0'},tissue:{col:'#ffd040',c2:'#fff4c0'},mudi:{col:'#b8a8ff',c2:'#f0eaff'},noel:{col:'#7a9aff',c2:'#dce6ff'}};
 ['doya','tissue','mudi','noel'].forEach(n=>setTimeout(()=>GIMG('assets/u/'+n+'_full.png'+(FV[n]||'')),600));
-function cutFx(x,cv){if(!D||!D.cut)return;const c=D.cut,e=performance.now()-c.at;if(e>UCUT+60)return;const W=cv.width,H=cv.height;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=Math.min(1,e/150)*.55;x.fillStyle='#090712';x.fillRect(0,0,W,H);x.globalAlpha=1;ufxCut(x,W,H,c,e,c.uid);x.restore()}
+function cutFx(x,cv){if(!D||!D.cut)return;const c=D.cut,e=performance.now()-c.at;if(e>UCUT+60)return;const W=cv.width,H=cv.height;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=uSS(e/220)*.55;D._cutAt=performance.now();x.fillStyle='#090712';x.fillRect(0,0,W,H);x.globalAlpha=1;ufxCut(x,W,H,c,e,c.uid);x.restore()}
 /* ===== 도야 궁극기: 홍련 운석 (조준 → 낙하 → 착탄 폭발 → 불타는 크레이터) — 시트 그림 재생 ===== */
 const DRG_IMP=1300,LOTUS_F=50;
 const MIMG=k=>GIMG('assets/fx/'+k+'.png');
@@ -12878,7 +12880,7 @@ function c5Start(u,k){const m=u.m,q=uqOf(m)||UNIQ[m.uq]||{},n=performance.now();
  document.body.classList.add('ulting','c5on');try{SFX.play('lvup')}catch(e){}setTimeout(()=>{if(D&&D.c5)try{SFX.play('boom')}catch(e){}},420);
  D.c5.T=setTimeout(c5Go,CUT5)}
 function c5Skip(){const c=D&&D.c5;if(!c||c.out)return;c.out=performance.now();clearTimeout(c.T);c.T=setTimeout(c5Go,170)}
-function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
+function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;D._cutAt=n;{const cv=document.getElementById('c5cv');if(cv){cv.id='c5cvOut';cv.style.transition='opacity .3s ease-out';requestAnimationFrame(()=>{cv.style.opacity='0'});setTimeout(()=>cv.remove(),340)}}/* 2026-12-25: 컷인 그림이 한 번에 사라지지 않고 0.3초에 걸쳐 흐려짐 */c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
  D.u5={uid:c.uid,cfg:c.cfg,at:n,P:p5Seeds(26)};setTimeout(()=>{if(!D||!D.ufx)document.body.classList.remove('ulting')},3200);
  D.u5run=c.uid;try{if(c.lead&&D.lead&&D.lead.id===c.uid)pSkill(0);else pAllySkill(c.uid,0)}finally{if(D)D.u5run=0}}
 let C5CLICK=0;
@@ -13739,6 +13741,7 @@ function alcMenuArt(){al10Pre();const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=
 /* ===================== 연세탈모의원 「원장」 패턴 다시 짜기 (2026-12-25 사용자) =====================
    사용자: "연출이 싸 보이고 밋밋함" → 피하기 중심으로, 2막 「수술실 소등」은 뺌.
    - 전부 끊을 수 없는 예고(stop:'no'). 바닥 예고를 보고 비켜 서는 패턴만 씀. 동료 AI는 예고 칸을 알아서 피함(inTele 이 D.warn.t 를 봄).
+   - 2026-12-25 사용자 「우리는 저렇게 못 피함」 → 표적·시간을 넉넉하게: 1막 침은 발밑 1칸, 2막 침은 십자 5칸·3턴, 스캔·회전 레이저 둘째 단계도 2턴, 패턴 간격 4턴/3턴, 피해 조금 낮춤.
    - 1막(원장, 3턴마다): 모발 이식 침 → 레이저 제모 → 두피 스캔 순서로 돌아감.
        · 모발 이식 침: 파티원마다 발밑에 십자 표적, 2턴 뒤 그 자리에 침이 꽂힘 (흩어져서 피하기)
        · 레이저 제모: 파티원 한 명을 지나는 가로·세로 줄, 2턴 뒤 레이저
@@ -13762,31 +13765,31 @@ function clRays(u,dirs,n){const B=u.big||1,t=[],segs=[];for(const [dx,dy] of dir
  return{t:clUniq(t),segs}}
 const CLPAT={
  needle(u,act){const A=clAl();if(!A.length)return false;const marks=A.map(a=>[a.x,a.y]),t=[];
-  for(const [x,y] of marks){if(act>=2){for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)t.push([x+i,y+j])}else for(const [i,j] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]])t.push([x+i,y+j])}
-  clFirst(u,'needle','모발 이식 들어감. 가만히 있으셈.','발밑의 분홍 표적 자리에 2턴 뒤 침이 꽂혀요 · 표적 밖으로 비켜 서세요');
-  dlog(`${u.name}이(가) 이식 침을 겨눠요! 2턴 뒤 분홍 표적 자리에 꽂혀요 · 끊을 수 없어요`,'red');
-  return bWarn(u,{k:'cl_needle',cl:'needle',nm:'모발 이식 침',stop:'no',cd:2,t:clUniq(t),marks,res(u,W){clHit(u,W.t,act>=2?1:.9,'모발 이식 침');clFx({k:'needle',marks:W.marks,big:act>=2});SFX.play('boom');D.shake={at:performance.now(),amp:4}}})},
+  for(const [x,y] of marks){if(act>=2){for(const [i,j] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]])t.push([x+i,y+j])}else t.push([x,y])}
+  clFirst(u,'needle','모발 이식 들어감. 가만히 있으셈.','발밑의 분홍 표적 칸에 2턴 뒤 침이 꽂혀요 · 한 칸만 비켜 서면 돼요');
+  dlog(`${u.name}이(가) 이식 침을 겨눠요! ${act>=2?3:2}턴 뒤 분홍 표적 자리에 꽂혀요 · 끊을 수 없어요`,'red');
+  return bWarn(u,{k:'cl_needle',cl:'needle',nm:'모발 이식 침',stop:'no',cd:act>=2?3:2,t:clUniq(t),marks,res(u,W){clHit(u,W.t,.8,'모발 이식 침');clFx({k:'needle',marks:W.marks,big:act>=2});SFX.play('boom');D.shake={at:performance.now(),amp:4}}})},
  laser(u,act){const A=clAl().filter(a=>cheb(a,u)<=9);if(!A.length)return false;const R=9,picks=[...A].sort(()=>Math.random()-.5).slice(0,act>=2?2:1);let t=[],segs=[],aims=[];
   for(const a of picks){for(const L of [clRow(u,a.y,R),clCol(u,a.x,R)])if(L){t=t.concat(L.t);segs.push(L.s)}aims.push([a.x,a.y])}if(!t.length)return false;
   clFirst(u,'laser','털 한 올도 남기지 않음. 레이저 제모 들어감.','붉은 줄 위에 서 있으면 2턴 뒤 레이저에 맞아요 · 줄에서 벗어나세요');
   dlog(`${u.name}이(가) 레이저를 조준해요! 2턴 뒤 붉은 ${segs.length}줄에 레이저 · 끊을 수 없어요`,'red');
-  return bWarn(u,{k:'cl_laser',cl:'laser',nm:'레이저 제모',stop:'no',cd:2,t:clUniq(t),segs,aims,res(u,W){clHit(u,W.t,1,'레이저 제모');clFx({k:'laser',segs:W.segs,u:u.id});SFX.play('boom');D.shake={at:performance.now(),amp:5}}})},
+  return bWarn(u,{k:'cl_laser',cl:'laser',nm:'레이저 제모',stop:'no',cd:2,t:clUniq(t),segs,aims,res(u,W){clHit(u,W.t,.9,'레이저 제모');clFx({k:'laser',segs:W.segs,u:u.id});SFX.play('boom');D.shake={at:performance.now(),amp:5}}})},
  scan(u,act){const [cx,cy]=bCen(u),B=u.big||1,h=(B-1)/2,R=act>=2?5:4,p=Math.random()<.5?0:1,C=[[],[]];
   for(let x=Math.floor(cx-R-h);x<=Math.ceil(cx+R+h);x++)for(let y=Math.floor(cy-R-h);y<=Math.ceil(cy+R+h);y++){const d=Math.max(Math.abs(x-cx),Math.abs(y-cy))-h;if(d<.5||d>R+.01||!dWalk(x,y))continue;C[(x+y)&1].push([x,y])}
   if(!C[0].length||!C[1].length)return false;
   clFirst(u,'scan','두피 상태 스캔해 드림. 움직이면 다시 찍음.','파란 바둑판이 터진 뒤 바로 나머지 칸이 터져요 · 한 번 터진 칸으로 옮겨 디디세요');
-  dlog(`${u.name}이(가) 두피 스캔을 시작해요! 파란 칸이 2턴 뒤 → 바로 나머지 칸이 1턴 뒤 · 끊을 수 없어요`,'red');
-  const two=(u,W)=>{clHit(u,W.t,.8,'두피 스캔');clFx({k:'scan',t:W.t});SFX.play('boom');D.shake={at:performance.now(),amp:3};
-   if(!W.second&&u.hp>0&&u.on){bWarn(u,{k:'cl_scan',cl:'scan',nm:'두피 스캔 2',stop:'no',cd:1,t:C[1-p],second:1,res:two});dlog('스캔이 반대 칸으로 옮겨 가요! 다음 차례에 터져요','red')}};
+  dlog(`${u.name}이(가) 두피 스캔을 시작해요! 파란 칸이 2턴 뒤 → 이어서 나머지 칸이 2턴 뒤 · 끊을 수 없어요`,'red');
+  const two=(u,W)=>{clHit(u,W.t,.7,'두피 스캔');clFx({k:'scan',t:W.t});SFX.play('boom');D.shake={at:performance.now(),amp:3};
+   if(!W.second&&u.hp>0&&u.on){bWarn(u,{k:'cl_scan',cl:'scan',nm:'두피 스캔 2',stop:'no',cd:2,t:C[1-p],second:1,res:two});dlog('스캔이 반대 칸으로 옮겨 가요! 2턴 뒤 터져요 · 방금 터진 칸으로 옮기세요','red')}};
   return bWarn(u,{k:'cl_scan',cl:'scan',nm:'두피 스캔',stop:'no',cd:2,t:C[p],res:two})},
  spin(u,act){const P=clRays(u,[[1,0],[-1,0],[0,1],[0,-1]],9);if(!P.t.length)return false;
   clFirst(u,'spin','가발 날아간 김에 풀코스로 해 드림.','원장 몸에서 + 모양 빛줄기 → 바로 × 모양이 이어져요 · 대각선과 줄 사이 칸으로 피하세요');
-  dlog(`${u.name}의 머리가 빛나요! 2턴 뒤 + 모양 레이저 → 이어서 × 모양 · 끊을 수 없어요`,'red');
-  const two=(u,W)=>{clHit(u,W.t,1.1,'회전 레이저');clFx({k:'laser',segs:W.segs,u:u.id,from:1});SFX.play('boom');D.shake={at:performance.now(),amp:6};
-   if(!W.second&&u.hp>0&&u.on){const Q=clRays(u,[[1,1],[-1,1],[1,-1],[-1,-1]],8);if(Q.t.length){bWarn(u,{k:'cl_spin',cl:'spin',nm:'회전 레이저 2',stop:'no',cd:1,t:Q.t,segs:Q.segs,second:1,res:two});dlog('빛줄기가 돌아가요! 다음 차례에 × 모양','red')}}};
-  return bWarn(u,{k:'cl_spin',cl:'spin',nm:'회전 레이저',stop:'no',cd:2,t:P.t,segs:P.segs,res:two})}};
+  dlog(`${u.name}의 머리가 빛나요! 3턴 뒤 + 모양 레이저 → 이어서 2턴 뒤 × 모양 · 끊을 수 없어요`,'red');
+  const two=(u,W)=>{clHit(u,W.t,1,'회전 레이저');clFx({k:'laser',segs:W.segs,u:u.id,from:1});SFX.play('boom');D.shake={at:performance.now(),amp:6};
+   if(!W.second&&u.hp>0&&u.on){const Q=clRays(u,[[1,1],[-1,1],[1,-1],[-1,-1]],8);if(Q.t.length){bWarn(u,{k:'cl_spin',cl:'spin',nm:'회전 레이저 2',stop:'no',cd:2,t:Q.t,segs:Q.segs,second:1,res:two});dlog('빛줄기가 돌아가요! 2턴 뒤 × 모양 · 원장과 같은 줄로 들어오면 안전','red')}}};
+  return bWarn(u,{k:'cl_spin',cl:'spin',nm:'회전 레이저',stop:'no',cd:3,t:P.t,segs:P.segs,res:two})}};
 const CLORD={1:['needle','laser','scan'],2:['spin','laser','scan','needle']};
-BPAT.hboss={cd:[3,2],
+BPAT.hboss={cd:[4,3],
  init(u){u.marks=[];u.clI=0},
  tick(b){if(b.type==='hboss2'&&b.act!==2){b.act=2;b.lastW=D.turn;b.clI=0;for(const z of D.units)if(z.bobj===b.id)z.on=false;D.visOv=0;D.bst2={babyT:D.turn+5};
    phaseFx(b,'2막 · 풀코스 시술');dlog('2막 「풀코스 시술」 · 패턴이 더 빨라지고, 원장 몸에서 빛줄기가 뻗어요','red')}
@@ -13812,7 +13815,7 @@ function clReticle(x,cx,cy,r,rgb,now,k){x.save();x.translate(cx,cy);x.rotate(now
 function clDraw(x,T,now,W){const rgb=CLC[W.cl]||'255,80,120';x.save();
  if(W.cl==='needle'){clBase(x,T,W,rgb,now,.16);const k=W.cd>1?1:.35;for(const [mx,my] of W.marks){const cx=mx*T+T/2,cy=my*T+T/2;
    /* 떨어질 침 그림자 */const sh=.5+.5*Math.sin(now/120);x.fillStyle=`rgba(30,0,20,${.25+.15*sh})`;x.beginPath();x.ellipse(cx,cy+T*.18,T*(.18+.14*(1-k)),T*(.08+.06*(1-k)),0,0,7);x.fill();
-   clReticle(x,cx,cy,T*(W.marks&&W.t.length>W.marks.length*6?1.45:1.05),rgb,now,k)}
+   clReticle(x,cx,cy,T*(W.marks&&W.t.length>W.marks.length*2?1.05:.75),rgb,now,k)}
   clBadge(x,W.marks[0][0]*T+T/2,W.marks[0][1]*T-T*.55,W.cd,rgb)}
  else if(W.cl==='laser'||W.cl==='spin'){clBase(x,T,W,rgb,now,.14);for(const s of W.segs)clBeam(x,T,s,rgb,now,1,true);
   if(W.cl==='spin'){const b=D.units.find(z=>z.id===W.u);if(b){const [vx,vy]=vpos(b),B=b.big||1,cx=(vx+B/2)*T,cy=(vy+B/2)*T-T*.4,r=T*(1.2+.25*Math.sin(now/80));x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.35,`rgba(${rgb},.35)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.restore();clBadge(x,cx,cy-T*.9,W.cd,rgb)}}

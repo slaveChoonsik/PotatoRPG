@@ -53,7 +53,7 @@ function c5Start(u,k){const m=u.m,q=uqOf(m)||UNIQ[m.uq]||{},n=performance.now();
  document.body.classList.add('ulting','c5on');try{SFX.play('lvup')}catch(e){}setTimeout(()=>{if(D&&D.c5)try{SFX.play('boom')}catch(e){}},420);
  D.c5.T=setTimeout(c5Go,CUT5)}
 function c5Skip(){const c=D&&D.c5;if(!c||c.out)return;c.out=performance.now();clearTimeout(c.T);c.T=setTimeout(c5Go,170)}
-function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
+function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;D._cutAt=n;{const cv=document.getElementById('c5cv');if(cv){cv.id='c5cvOut';cv.style.transition='opacity .3s ease-out';requestAnimationFrame(()=>{cv.style.opacity='0'});setTimeout(()=>cv.remove(),340)}}/* 2026-12-25: 컷인 그림이 한 번에 사라지지 않고 0.3초에 걸쳐 흐려짐 */c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
  D.u5={uid:c.uid,cfg:c.cfg,at:n,P:p5Seeds(26)};setTimeout(()=>{if(!D||!D.ufx)document.body.classList.remove('ulting')},3200);
  D.u5run=c.uid;try{if(c.lead&&D.lead&&D.lead.id===c.uid)pSkill(0);else pAllySkill(c.uid,0)}finally{if(D)D.u5run=0}}
 let C5CLICK=0;
