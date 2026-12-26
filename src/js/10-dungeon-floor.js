@@ -44,7 +44,7 @@ function mobCamPad(){const n=performance.now();if(n-MCPt<400)return MCP;MCPt=n;M
  const t=Math.min(r.width/VW,r.height/VH);if(!(t>0))return MCP;const ch=VH*t,cw=VW*t,top=r.top+(r.height-ch)/2,bot=top+ch,right=r.left+(r.width+cw)/2;
  let hb=innerHeight;for(const c of document.querySelectorAll('.dgn .dlogw,.dgn .dbot')){const z=c.getBoundingClientRect();if(z.height&&z.top>innerHeight*.5&&getComputedStyle(c).display!=='none')hb=Math.min(hb,z.top)}
  const vis=(Math.min(hb,bot)-Math.max(top,0))/t;
- MCP=[Math.ceil(Math.max(0,right-innerWidth)/t)+1,Math.ceil(Math.max(0,bot-hb)/t)+1,Math.ceil(Math.max(0,56-top)/t),vis>2?Math.min(.42,vis*.36/VH):.42];return MCP}
+ MCP=[Math.ceil(Math.max(0,right-innerWidth)/t)+1,Math.ceil(Math.max(0,bot-hb)/t)+1,Math.ceil(Math.max(0,56-top)/t),vis>2?Math.min(.42,vis*.6/VH):.42];return MCP}
 const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}if(D.wtch)y0=Math.max(0,y0-2);let ky=.42;if(MOBQ()){const p=mobCamPad();x1+=p[0];y1+=p[1];y0-=p[2];ky=p[3]||.42}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,ky)]};
 function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||!D)return;DRAF=requestAnimationFrame(f);
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
