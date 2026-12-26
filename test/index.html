@@ -15306,7 +15306,7 @@ P.record=function(){closeModal();const P_=AWP(1672,941),st=AW('setov','assets/ui
  {let armed=false,last=0;const arm=()=>{try{history.pushState({mobBack:1},'');armed=true}catch(e){}};
   const busy=()=>document.body.classList.contains('cutmode')||!!document.querySelector('#dlg,#acq');
   const sig=()=>document.body.children.length+'|'+((document.getElementById('modal')||{}).hidden)+'|'+document.querySelectorAll('.uiov').length;
-  const closeTop=()=>{const s0=sig();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));if(sig()!==s0)return true;
+  const closeTop=()=>{const s0=sig();document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));if(sig()!==s0)return true;
    const ov=[...document.querySelectorAll('.uiov')].pop();if(ov){const x=ov.querySelector('.uix,.awx,.csx,.mlx,[data-act="close"],[data-al="close"],[data-ck="close"],[data-cs="close"],[data-pt="close"],[data-fg="close"]');if(x){x.click();return true}ov.remove();return true}
    const m=document.getElementById('modal');if(m&&!m.hidden){try{closeModal()}catch(e){m.hidden=true}return true}return false};
   addEventListener('popstate',()=>{armed=false;if(busy()){arm();return}if(closeTop()){arm();return}const n=Date.now();if(n-last<2200){history.back();return}last=n;try{toast('뒤로 버튼을 한 번 더 누르면 나가요')}catch(e){}arm()});
