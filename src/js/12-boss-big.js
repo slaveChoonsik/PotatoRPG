@@ -157,7 +157,7 @@ function reap(){
    let txt=`${u.name} 처치! 골드 +${gold}`;const ml=matLv(D.floor);
    if(u.boss){for(const k of ['metal','hide','ess']){const kk=mkey(k,Math.min(10,ml+1));D.runMats[kk]=(D.runMats[kk]||0)+2}D.runOre+=3;D.bossDead=true;S.ckpt=Math.max(S.ckpt,D.floor+1);D.runMark++;txt+=' · 수호자의 증표 +1';bossWin(u);petDrop(u.name);if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),1);itMinR(it,1);S.items.push(it);txt+=` · 수호자의 보물: ${it.name}`;{const [bx,by]=C32(u);dropFx(bx,by+14,Math.max(3,itGrade(it)))}}toast('수호자를 쓰러뜨렸어요! 계단이 열렸어요')}
    else if(Math.random()<.55){const kk=mkey(enMat(u.type),ml);D.runMats[kk]=(D.runMats[kk]||0)+1;txt+=` · ${matName(kk)}`}
-   txt+=dHerb(.3,u.boss)+killRes(u);if(Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 열쇠 +1'}
+   txt+=dHerb(.3,u.boss)+killRes(u);/* 옛 열쇠(S.keys)는 광진마트 황금 상자에만 씀 → 마트에서만 드랍. 층마다 나오는 보물상자 열쇠는 28k */if(D.mart&&!D.th&&Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 황금 상자 열쇠 +1'}
    if(Math.random()<.12){D.runOre++;txt+=' · 광석'}
    dlog(txt,'gold');
    for(const a of onMap('a')){const r=a.m;if(r.gst)continue;const b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;

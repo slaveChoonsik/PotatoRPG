@@ -139,13 +139,13 @@ function endDay(mode){
   m.ran=0;m.rest=0});
  const tl=fl('train');if(tl)for(const id of (S.train||[]).slice()){const m=byId(id);if(!m||S.party.includes(id)){S.train=S.train.filter(x=>x!==id);continue}if(m.lv>=MAX_LV)continue;const g=Math.round(xpNeed(m.lv)*(.12+.04*tl));m.xp+=g;let up=0;while(m.lv<MAX_LV&&m.xp>=xpNeed(m.lv)){m.xp-=xpNeed(m.lv);m.lv++;up++}
   if(m.tf&&tl>=3){m.tb=m.tb||{};if((m.tb[m.tf]||0)<15)m.tb[m.tf]=(m.tb[m.tf]||0)+1}log.push(`${m.name} 훈련: 경험치 +${g}${up?` · 레벨 업! Lv.${m.lv}`:''}${m.tf&&tl>=3?` · ${({hp:'체력',atk:'공격',def:'방어'})[m.tf]} 집중 훈련`:''}`)}
- S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.evt=null;S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
+ S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
 function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
  <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 ${sleepPct()}% 회복했어요${fl('inn')>1?` (숙소 Lv.${fl('inn')} 보너스 포함)`:''}. 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
  <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`세금 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
- <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
+ <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요.</p>`)}
 function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
 const SLOTS=['w','h','a','g','b','k','n','c'];
@@ -182,13 +182,13 @@ Object.assign(P,{
    +Object.keys(HERB).map(k=>card({i:'h_'+k,n:HERB[k],q:S.herbs[k]||0,d:'던전에서 주운 약초',use:'마법·잡화점에서 물약·비약',src:'던전 몬스터·보물상자'})).join('')
    +card({i:'ironore',n:'철광석',q:S.ore,d:'단단한 철광석',use:'대장간 길드 강화',src:'던전',price:15,btn:S.ore>0?`<button data-act="sello">1개 판매 · 15골드</button>`:''})+Object.keys(RES).filter(k=>!['wheat','carrot'].includes(k)).map(k=>card({i:k,n:RES[k],q:S.res[k]||0,d:RESD[k].split('. ')[1]||'',use:RESD[k].split('. ')[1]||'',src:RESD[k].split('. ')[0]})).join('');
   if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'요리 · 연금술사 소환 · 의뢰 납품',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'요리 · 의뢰 납품',src:'농장 수확'});
-  if(BAGT==='relic')body=card({i:'key',n:'보물상자 열쇠',q:S.keys||0,d:'던전 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'던전 보물상자 열기',src:'몬스터(드물게)·정예(30%)·수호자(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'대장간 지정 제작',src:'수호자 처치'});
+  if(BAGT==='relic')body=card({i:'key',n:'황금 상자 열쇠',q:S.keys||0,d:'광진마트 3층 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'광진마트 황금 보물상자 열기',src:'광진마트 몬스터(드물게)·정예(30%)·문어(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'대장간 지정 제작',src:'수호자 처치'});
   if(BAGT==='quest'){const L=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);body=L.map(q=>card({n:'의뢰서 · '+QOf(q).n(q),q:1,d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}`,use:q.done?'완료!':'게시판에서 보고',src:'의뢰 게시판'})).join('')+(S.chain&&S.chain<CHAIN.length?card({n:'탐험가의 부탁',q:1,d:CHAIN[S.chain].n,use:'게시판의 연속 의뢰',src:'의뢰 게시판'}):'')||'<p class="dim">받은 의뢰가 없어요. 광장 의뢰 게시판에서 수주하세요.</p>'}
   modal(`<div class="mhead"><h2>가방 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><div class="row">${T.map(([k,n])=>`<button data-act="bagt" data-v="${k}" ${BAGT===k?'class="pri"':''}>${n}</button>`).join('')}</div><div class="cards">${body||'<p class="dim">비어 있어요.</p>'}</div>`,'wide')}
 });
 Object.assign(ACT,{
  sleep:()=>openSleep(),  sleep2:()=>{const sl=$('#slpov');if(sl)sl.remove();const r=endDay();render();nightModal('free',r)},
- morning:()=>{closeModal();showEvent()},
+ morning:()=>closeModal(),
  mdet:v=>P.mdet(+v),
  tp2:v=>{const id=+v,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length>=4)return toast('출전은 최대 4명이에요');else S.party.push(id);save();render();P.mdet(id)},
  bagt:v=>P.bag(v),

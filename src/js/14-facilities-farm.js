@@ -67,7 +67,7 @@ const storeCap=()=>100+40*fl('store');
 const SHOPPOOL=[{k:'res:wood',n:'목재 5개',p:40,f:()=>S.res.wood+=5},{k:'res:stone',n:'석재 5개',p:55,f:()=>S.res.stone+=5},{k:'res:cloth',n:'천 3개',p:60,f:()=>S.res.cloth+=3},{k:'res:copper',n:'구리광석 2개',p:90,f:()=>S.res.copper+=2,lv:2},
  {k:'pot:heal',n:'회복 물약',p:45,f:()=>S.pots.heal++},{k:'pot:rage',n:'투지의 영약',p:80,f:()=>S.pots.rage++,lv:2},{k:'food:p',n:'감자 5개',p:30,f:()=>S.food.p+=5},{k:'food:s',n:'고구마 3개',p:35,f:()=>S.food.s+=3},
  {k:'res:wheat',n:'밀 4묶음',p:30,f:()=>S.res.wheat+=4},{k:'herb:r',n:'붉은 약초 3개',p:45,f:()=>S.herbs.r+=3},{k:'herb:b',n:'푸른 약초 2개',p:60,f:()=>S.herbs.b+=2,lv:2},{k:'res:dust',n:'마법 가루 2개',p:110,f:()=>S.res.dust+=2,lv:3},
- {k:'eq',n:'방어구',p:0,eq:'a'},{k:'eq2',n:'방어구',p:0,eq:'a'},{k:'eqw',n:'무기',p:0,eq:'w'},{k:'eqw2',n:'무기',p:0,eq:'w'},{k:'eqx',n:'장신구',p:0,eq:'x'},{k:'key',n:'보물상자 열쇠',p:90,f:()=>S.keys=(S.keys||0)+1},{k:'deco:banner',n:'길드 깃발 장식 (명성 +5)',p:150,f:()=>addFame(5),lv:2,once:1}];
+ {k:'eq',n:'방어구',p:0,eq:'a'},{k:'eq2',n:'방어구',p:0,eq:'a'},{k:'eqw',n:'무기',p:0,eq:'w'},{k:'eqw2',n:'무기',p:0,eq:'w'},{k:'eqx',n:'장신구',p:0,eq:'x'},{k:'key',n:'황금 상자 열쇠',p:90,f:()=>S.keys=(S.keys||0)+1},{k:'deco:banner',n:'길드 깃발 장식 (명성 +5)',p:150,f:()=>addFame(5),lv:2,once:1}];
 function shopStock(){const per=Math.floor((S.day-1)/3);if(S.shop&&S.shop.per===per&&S.shop.v===2)return S.shop;const FL=Math.max(1,fl('shop')),n=8+FL,pool=SHOPPOOL.filter(o=>(o.lv||1)<=FL),items=[];
  const sh=pool.slice().sort(()=>Math.random()-.5).sort((a,b)=>(b.eq?1:0)-(a.eq?1:0));for(const o of sh){if(items.length>=n)break;if(o.eq){if(o.eq==='w'){const it=mkWpn2();items.push({k:o.k,n:`★2 ${it.name} (무기)`,p:280,it,left:1});continue}const l=Math.max(1,Math.min(10,matLv(S.best||1))),pl=RECIPE.filter(r=>o.eq==='a'?r.slot==='a':['h','g','b','k'].includes(r.slot)),rc=pick(pl),it=rollItem(rc,l,0);it.rar=0;it.opt=[];items.push({k:o.k,n:`${it.name} (${SLOTN[it.slot]} Lv${it.lv})`,p:Math.round(itPrice(it)*2.2),it,left:1})}else items.push({k:o.k,n:o.n,p:o.p,left:o.once?1:3})}
  items.sort((a,b)=>(b.it?1:0)-(a.it?1:0));S.shop={per,items,until:per*3+4,v:2};return S.shop}
@@ -116,20 +116,6 @@ const CHAIN=[{n:'숲에서 붉은 약초 4개 모으기',ok:()=>S.herbs.r>=4,pay
  {n:'지하 4층 이상에서 부상당한 탐험가 찾기',ok:()=>S.chainFound,pay:()=>{},d:'지하 4층 이상 어딘가에 쓰러진 탐험가가 있다는 소문이에요. 그 칸으로 가 보세요.'},
  {n:'탐험가를 마을로 데려와 돌보기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'탐험가가 쉬어 갈 숙소비와 약값을 대신 내 주세요.'},
  {n:'감사의 선물 받기',ok:()=>true,pay:()=>{},d:'회복한 탐험가가 귀한 장비를 건네줘요.'}];
-/* 일일 이벤트 (데이터 기반) */
-const EVT=[
- {id:'merchant',n:'떠돌이 상인',t:'낯선 상인이 수레를 끌고 광장에 왔어요. “특별히 싸게 드리죠!”',ch:[{t:'푸른 약초 3개 · 90골드',ok:()=>S.gold>=90,f:()=>{S.gold-=90;S.herbs.b+=3;return'푸른 약초 3개를 샀어요.'}},{t:'목재 8 · 석재 6 · 150골드',ok:()=>S.gold>=150,f:()=>{S.gold-=150;S.res.wood+=8;S.res.stone+=6;return'건축 자재를 샀어요.'}},{t:'그냥 보낸다',f:()=>'상인은 아쉬운 표정으로 떠났어요.'}]},
- {id:'traveler',n:'부상당한 여행자',t:'마을 어귀에 다친 여행자가 쓰러져 있어요.',ch:[{t:'회복 물약을 준다',ok:()=>S.pots.heal>0,f:()=>{S.pots.heal--;addFame(12);S.gold+=60;return'여행자가 고마워하며 60골드를 두고 갔어요. 소문이 나서 명성 +12'}},{t:'감자 3개를 나눠 준다',ok:()=>S.food.p>=3,f:()=>{S.food.p-=3;addFame(6);return'따뜻한 감자에 기운을 차렸어요. 명성 +6'}},{t:'모른 척한다',f:()=>'여행자는 힘겹게 다른 마을로 떠났어요.'}]},
- {id:'harvest',n:'풍작',t:'밤새 내린 단비 덕분에 밭이 무성해요!',ok:()=>S.phase==='morning'&&!S.farmed,ch:[{t:'좋아요!',f:()=>{S.bonus={day:S.day,farm:2};return'오늘 농장 수확량이 2배예요.'}}]},
- {id:'gather',n:'특별 채집 기회',t:'숲 가장자리에 약초 군락이 피었대요. 쉬는 용병 한 명을 보내 볼까요?',ok:()=>S.roster.some(m=>!S.party.includes(m.id)&&m.hp>0),ch:[{t:'쉬는 용병을 보낸다 (피로 +1)',f:()=>{const m=S.roster.find(m=>!S.party.includes(m.id)&&m.hp>0);m.fat=(m.fat||0)+1;const r=R(2,4),g=Math.random()<.3?1:0;S.herbs.r+=r;S.herbs.g+=g;return`${m.name}이(가) 붉은 약초 ${r}개${g?', 황금 약초 1개':''}를 캐 왔어요.`}},{t:'오늘은 쉰다',f:()=>'용병들은 푹 쉬었어요.'}]},
- {id:'anomaly',n:'던전 이상 현상',t:'던전 깊은 곳에서 기분 나쁜 울림이 들려요. 오늘 몬스터가 사나워지지만 전리품도 늘어날 거예요.',ch:[{t:'도전한다 (적 +20%, 골드·경험치 +50%)',f:()=>{S.bonus={day:S.day,anom:1};return'오늘 던전은 위험하지만 보상이 커요.'}},{t:'조심한다',f:()=>'오늘은 평소처럼 탐험해요.'}]},
- {id:'rare',n:'희귀 몬스터 출현',t:'황금빛 몬스터를 봤다는 목격담이 돌아요!',ch:[{t:'오늘 찾아본다',f:()=>{S.bonus={day:S.day,gold:1};return'오늘 처음 내려가는 층에 황금 몬스터가 나타나요.'}}]},
- {id:'aid',n:'이웃 마을의 부탁',t:'이웃 마을이 도적 때문에 곤란하대요. 지원금을 보내면 길드의 이름이 알려질 거예요.',ch:[{t:'120골드를 보낸다',ok:()=>S.gold>=120,f:()=>{S.gold-=120;addFame(20);return'명성 +20'}},{t:'사정이 어렵다고 답한다',f:()=>'이웃 마을은 다른 길드를 찾아갔어요.'}]},
- {id:'visitor',n:'희귀 용병 방문',t:'실력 좋은 떠돌이 용병이 길드 문을 두드렸어요. “계약금만 맞으면 함께하지.”',ok:()=>S.roster.length<capOf(),ch:[{t:'계약한다 (350골드)',ok:()=>S.gold>=350,f:()=>{S.gold-=350;const top=Math.max(...S.roster.map(m=>m.lv));const m=mk(pick(Object.keys(CL)),Math.max(1,top-1));m.gr=Math.random()<.35?'E':'R';S.roster.push(m);return`${m.name}(${GRADE[m.gr].n} ${JOBS[m.job].n})이(가) 합류했어요!`}},{t:'정중히 거절한다',f:()=>'용병은 다음을 기약하며 떠났어요.'}]},
- {id:'storm',n:'밤사이 폭풍',t:'폭풍에 마을 울타리가 부서졌어요.',ch:[{t:'목재 4개로 고친다',ok:()=>S.res.wood>=4,f:()=>{S.res.wood-=4;addFame(4);return'금세 고쳤어요. 이웃들이 고마워해요. 명성 +4'}},{t:'40골드로 일꾼을 부른다',ok:()=>S.gold>=40,f:()=>{S.gold-=40;return'일꾼들이 고쳐 줬어요.'}},{t:'나중에 고친다',f:()=>'조금 허전하지만 괜찮아요.'}]}];
-function rollEvent(){if(Math.random()>.5)return null;const ok=EVT.filter(e=>!e.ok||e.ok());return ok.length?{id:pick(ok).id,day:S.day}:null}
-function showEvent(){const e=S.evt&&S.evt.day===S.day&&!S.evt.done&&EVT.find(x=>x.id===S.evt.id);if(!e)return false;
- modal(`<div class="mhead"><h2>오늘의 사건 · ${e.n}</h2></div><p>${e.t}</p><div class="cards">${e.ch.map((c,i)=>`<button ${c.ok&&!c.ok()?'disabled':''} data-act="evch" data-v="${i}">${c.t}</button>`).join('')}</div>`);return true}
 Object.assign(P,{
  build(){const st=stageOf();
   const rowB=id=>{const B0=BDEF[id],l=fl(id),F=FAC[id];if(!l){const need=B0.need,ok=st>=need,c=facCost(id,1);return`<div class="mc">${II('fac_'+id,'big')}<b>${B0.n} <span class="tag">미건설</span></b><small>${F.d} · ${F.eff(1)}</small><small>${ok?costTxt(c):`길드 본부 Lv.${need} 필요`}</small>${ok&&!canCost(c)?`<small class="bad">${lackTxt(c)}</small>`:''}<button class="pri" data-act="bmbuy" data-v="${id}" ${ok&&canCost(c)?'':'disabled'}>자리 골라 짓기</button></div>`}
@@ -166,7 +152,6 @@ Object.assign(ACT,{
  trtog:v=>{const id=+v;S.train=S.train||[];const i=S.train.indexOf(id);if(i>=0)S.train.splice(i,1);else if(S.train.length<fl('train')&&!S.party.includes(id))S.train.push(id);save();P.train()},
  trfoc:v=>{const [id,k]=v.split('|'),m=byId(+id);if(m){m.tf=m.tf===k?null:k;save();P.train()}},
  meal:v=>{const o=MEAL.find(x=>x.id===v);if(!o||BUFF()||!mealOk(o)||o.lv>fl('kitchen'))return;for(const [k,n] of Object.entries(mealNeed(o)))foodTake(k,n);const mul=1+.1*(fl('kitchen')-1),b={};for(const [k,x] of Object.entries(o.b))b[k]=+(x*mul).toFixed(3);S.buff={day:S.day,n:o.n,d:o.d,b};S.roster.forEach(m=>{if(o.id==='bread'||o.id==='feast')m.fat=Math.max(0,(m.fat||0)-1)});save();render();P.kitchen();toast(`${o.n}! 오늘 하루 ${o.d}`)},
- evch:v=>{const e=EVT.find(x=>x.id===S.evt.id),c=e&&e.ch[+v];if(!c||(c.ok&&!c.ok()))return;const msg=c.f();S.evt.done=1;save();render();modal(`<div class="mhead"><h2>${e.n}</h2><button data-act="close">닫기</button></div><p>${msg}</p>`)},
  qacc:v=>{const q=S.qb.list[+v];if(q){q.acc=true;save();P.quests()}},
  qdone:v=>{const q=S.qb.list[+v],T=q&&QOf(q);if(!q||q.done||!q.acc||T.prog(q)<T.need(q))return;
   if(T.deliver){if(q.t==='mat'){let n=q.n;for(const k of Object.keys(S.mats).filter(k=>k.startsWith(q.m+':')&&+k.split(':')[1]>=q.l).sort()){const u=Math.min(n,S.mats[k]);S.mats[k]-=u;n-=u;if(!n)break}}if(q.t==='crop')foodTake(q.c,q.n);if(q.t==='herb')S.herbs[q.h]-=q.n}

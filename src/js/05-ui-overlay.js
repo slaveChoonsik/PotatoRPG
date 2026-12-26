@@ -221,7 +221,7 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
  if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 던전 식량 · 의뢰 납품'});
   if(S.res.carrot)L.push({ic:II('carrot'),n:'당근',q:S.res.carrot,l2:`보유 ${S.res.carrot}개`,d:'농장에서 거둔 당근<br>사용: 요리(해시브라운·수프·샐러드·스튜) · 의뢰 납품'});if(S.res.wheat)L.push({ic:II('wheat'),n:'밀',q:S.res.wheat,l2:`보유 ${S.res.wheat}개`,d:'농장에서 거둔 밀<br>사용: 요리(그라탕·크로켓·감자전·뇨끼) · 의뢰 납품'});
   {const f=frS();FRK.forEach(k=>{if(f.sd[k])L.push({ic:frSeedIc(k,'bgsd'),n:FRC[k].n+' 씨앗',q:f.sd[k],l2:`보유 ${f.sd[k]}개 · ${frTm(FRC[k].m)}`,d:`서울 감자농장 밭에 심고 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 ${FRC[k].n} ${FRC[k].y}개<br>살 곳: 편의점 「기타」`})});if(f.ft)L.push({ic:'<img class="frsd bgsd" src="assets/farm/fert.png?v=1" alt="">',n:'비료',q:f.ft,l2:`보유 ${f.ft}개`,d:'자라는 작물에 주면 수확량 +2<br>살 곳: 편의점 「기타」'})}}
- if(t==='etc'){if(S.coin)L.push({ic:'<img src="assets/casino/coin.webp?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'도박장 코인',q:S.coin,l2:`보유 ${S.coin}개`,d:'비밀통로 지하 도박장 코인. 감자 1개 = 코인 10개<br>사용: 슬롯머신·홀짝 주사위·경품 교환소, 코인 10개 = 감자 1개로 되바꾸기'});if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
+ if(t==='etc'){if(S.coin)L.push({ic:'<img src="assets/casino/coin.webp?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'도박장 코인',q:S.coin,l2:`보유 ${S.coin}개`,d:'비밀통로 지하 도박장 코인. 감자 1개 = 코인 10개<br>사용: 슬롯머신·홀짝 주사위·경품 교환소, 코인 10개 = 감자 1개로 되바꾸기'});if(S.keys)L.push({ic:II('key'),n:'황금 상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'광진마트 3층 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
   if(S.ep1&&S.ep1.mochi)L.push({ic:'<img src="assets/ep1/mochi.png?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'초코크림찹쌀떡',q:1,l2:'퀘스트 아이템 · 판매·사용·버리기 불가',d:'광진마트에서만 판매하는 초코크림찹쌀떡. 의사맨이 언제 챙겼는지는 아무도 모른다. 길드마스터가 몹시 먹고 싶어 한다.'});
   const Q=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);Q.forEach(q=>L.push({ic:'📜',n:'의뢰서',q:1,l2:QOf(q).n(q),d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}<br>${q.done?'완료! 게시판에서 보고':'진행 중'}`}))}
  return L}
@@ -313,7 +313,7 @@ function dselList(){const L=[];
  L.push({n:'얼음 궁전 · 6층',img:'assets/ice/icon.jpg?v=1',d:`눈꽃이 흩날리는 수정 궁전. 6층 왕좌에 「얼음 궁전의 마녀」${S.iceClear?` · 완주 ${S.iceClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'ice'});
  L.push({n:'책속세계 · 6층',img:'assets/book/f1.png?v=1',d:`마법서 속 동화 미궁. 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'book'});
  L.push({n:'궁성마녀의 성 · 6층',drops:1,img:'assets/castle/f1.png?v=1',d:`트럼프 병사의 성. 3층 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'castle'});
- L.push({n:'지하 미궁',img:'assets/town/mine.jpg?v=5',dark:1,d:`끝없이 내려가는 미궁. 최고 ${S.best||0}층 · 난이도 ${dif().n} · 오늘은 ${DM().n}`,b:'자세히',a:'cave'});
+ L.push({n:'지하 미궁',img:'assets/town/mine.jpg?v=5',dark:1,d:`끝없이 내려가는 미궁. 최고 ${S.best||0}층 · 난이도 ${dif().n}`,b:'자세히',a:'cave'});
  return L}
 function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/dsel.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=dselList(),np=Math.ceil(L.length/4);DS.pg=Math.min(DS.pg,np-1);
  let h=`<button class="dsx" style="${X(1432,100,104,100)}" data-ds="close"></button><div class="dstt" style="${X(585,138,500,62)}">던전 선택</div>`;

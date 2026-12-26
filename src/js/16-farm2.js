@@ -112,7 +112,8 @@ const DMOD=[
  {id:'hunt',n:'보물 사냥의 날',ic:'🗝',d:'보물상자 +1 · 열쇠 드롭 2.5배',chest:1,key:2.5,w:1}];
 DMOD.forEach(m=>m.ic=II('dm_'+m.id));
 function rollDmod(){const tot=DMOD.reduce((a,m)=>a+m.w,0);let r=Math.random()*tot;for(const m of DMOD){r-=m.w;if(r<=0)return m.id}return'calm'}
-function DM(){if(typeof S==='undefined'||!S)return DMOD[0];if(!S.dmod||S.dmod.day!==S.day)S.dmod={day:S.day,id:S.day===1?'calm':rollDmod()};return mergeMod(DMOD.find(m=>m.id===S.dmod.id)||DMOD[0])}
+/* 2026-12-26 사용자 「오늘의 사건 삭제」: 날마다 바뀌는 특성은 끄고 늘 평범한 날. 고른 길(mergeMod) 효과는 그대로. 되살리려면 rollDmod 를 다시 쓰면 됨 */
+function DM(){return typeof S==='undefined'||!S?DMOD[0]:mergeMod(DMOD[0])}
 const visR=()=>(D&&D.visOv)||(D&&DM().vis)||42;
 const dmodHtml=()=>{const m=DM();return`<span class="dmod" data-tip="오늘의 던전 · ${m.n} — ${m.d}">${m.ic} ${m.n}</span>`};
 /* ===== 배경음악: Web Audio로 즉석 연주 (장면마다 다른 곡) ===== */
