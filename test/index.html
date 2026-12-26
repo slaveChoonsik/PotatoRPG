@@ -14690,6 +14690,19 @@ function escGo(){if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있
  const rep=[[/방향키나 화면 패드로 걷고/g,()=>document.body.classList.contains('joyv')?'조이스틱으로 걷고':'화면 패드로 걷고'],[/방향키·WASD로/g,'화면 패드로'],[/방향키로/g,'화면 패드로'],[/Z를 누르거나/g,'말 걸기 버튼을 누르거나'],[/클릭하면/g,'터치하면'],[/클릭해/g,'터치해'],[/클릭!/g,'터치!'],[/Space · Z · 터치!/g,'터치!'],[/방향키를 순서대로 눌러요!/g,'화살표를 순서대로 눌러요!']];
  const fix=el=>{if(!el||el.dataset.mobt===el.textContent)return;let t=el.textContent,n=t;rep.forEach(([a,b])=>{n=n.replace(a,typeof b==='function'?b():b)});if(n!==t)el.textContent=n;el.dataset.mobt=el.textContent};
  setInterval(()=>{document.querySelectorAll('.ghint,.fmqin>b,.mqhint').forEach(fix)},400);
+ /* 2026-12-26 휴대폰: 그림 창이 화면 크기에 맞춰 줄면서 글자가 5~8px로 너무 작아짐 → 9px까지 키우되, 칸을 넘치면 넘치지 않는 크기까지만 */
+ const MINF=9,SEL='[id$=ov]:not(#rotov),#modal,#battle,.dgn';let mfT=0;
+ const minFont=()=>{mfT=0;document.querySelectorAll(SEL).forEach(root=>{if(root.offsetParent===null&&getComputedStyle(root).position!=='fixed')return;
+  root.querySelectorAll('*').forEach(e=>{if(e.dataset.mf)return;if(!e.firstChild||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;
+   const fs=parseFloat(getComputedStyle(e).fontSize),r=e.getBoundingClientRect();if(r.width<4||!e.offsetWidth)return;const sc=r.width/e.offsetWidth;/* zoom·transform 배율 */if(!(fs*sc<MINF-.2))return;
+   const P=e.parentElement,sw=e.scrollWidth,cw=e.clientWidth,sh=e.scrollHeight,ch=e.clientHeight,psw=P.scrollWidth,psh=P.scrollHeight,pcw=P.clientWidth,pch=P.clientHeight;e.dataset.mf=fs.toFixed(2);
+   let f=MINF/sc;e.style.fontSize=f+'px';
+   const bad=()=>e.scrollWidth>Math.max(sw,cw)+1||(e.scrollHeight>Math.max(sh,ch)+2&&getComputedStyle(e).overflow!=='visible')||P.scrollWidth>Math.max(psw,pcw)+1||P.scrollHeight>Math.max(psh,pch)+2;
+   while(f>fs+.3&&bad()){f-=.5;e.style.fontSize=f+'px'}
+   if(f<=fs+.3){e.style.fontSize='';}})})};
+ const mfQ=()=>{if(!mfT)mfT=setTimeout(minFont,120)};
+ new MutationObserver(mfQ).observe(document.body,{childList:true,subtree:true});
+ addEventListener('resize',()=>{document.querySelectorAll('[data-mf]').forEach(e=>{e.style.fontSize='';delete e.dataset.mf});mfQ()});
 })();
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
