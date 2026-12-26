@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
-<base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>[TEST] 용병 길드 RPG</title><link rel="manifest" href="test/manifest.webmanifest"><meta name="theme-color" content="#0b0514"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="용병 길드"><link rel="apple-touch-icon" href="assets/icon/icon180.png">
+<base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>[TEST] 용병 길드 RPG</title><script>/* 2026-12-26 세로로 든 휴대폰: "가로로 돌려 주세요"에서 막히지 않게, 이 페이지를 틀(rotfr) 안에 다시 띄우고 틀을 90도 돌려 보여 줌.
+ 틀 안에서는 화면이 가로라서 게임이 그대로 돌아감(터치 좌표도 브라우저가 맞춰 줌). 바깥 페이지는 게임·로그인 코드를 실행하지 않음(<plaintext> 뒤는 읽지 않음).
+ ?rot=0 이면 끔. 휴대폰을 가로로 돌리면 틀은 그대로 펴서 보여 줌. */
+(function(){try{
+ if(self!==top||!matchMedia('(pointer:coarse)').matches||innerWidth>=innerHeight||/[?&]rot=0/.test(location.search))return;
+ window.__ROTHOST=1;const u=location.href;try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0514;overscroll-behavior:none;touch-action:none}#rotfr{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0514}</style><plaintext hidden>');
+ const go=()=>{const b=document.body||document.documentElement;const f=document.createElement('iframe');f.id='rotfr';f.allow='fullscreen; autoplay; clipboard-write';f.src=u;b.appendChild(f);
+  const fit=()=>{const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
+   if(W<H){f.style.width=H+'px';f.style.height=W+'px';f.style.transform='translate('+W+'px,0) rotate(90deg)'}else{f.style.width=W+'px';f.style.height=H+'px';f.style.transform='none'}};
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  document.title='용병 길드 RPG'};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+ setTimeout(()=>{if(!document.getElementById('rotfr'))go()},400);
+}catch(e){}})()</script><link rel="manifest" href="test/manifest.webmanifest"><meta name="theme-color" content="#0b0514"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="용병 길드"><link rel="apple-touch-icon" href="assets/icon/icon180.png">
 <style>
 /* VOICE: 어두운 던전과 따뜻한 마을, 장난기 있는 판타지
    IDEA: 용병 길드의 의뢰 게시판과 지하 미로 지도
@@ -1202,6 +1216,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  /* 알림 글자 */
  #toast div{font-size:13px}
 }
+/* 2026-12-26 "가로로 돌려 주세요"에서 막힌 사람용 단추: 누르면 다시 열면서 화면을 옆으로 눕혀 보여 줌 */
+#rotov .rotgo{margin-top:6px;padding:12px 22px;border-radius:999px;border:2px solid #ffd86a;background:linear-gradient(180deg,#ff8ad0,#c04a9a);color:#fff;font:800 16px 'Nanum Gothic',sans-serif;box-shadow:0 4px 16px #0008}
+#rotov em{font-style:normal;font-size:12px;color:#cdb8e8;margin-top:-12px}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -14569,11 +14586,18 @@ function pkDemo(n,a){const myRoom=()=>PKD.rooms.find(r=>r.seats.some(x=>x.uid===
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
  const H=document.documentElement;H.classList.add('mob');
- const ov=document.createElement('div');ov.id='rotov';ov.innerHTML='<div class="ph"></div><b>휴대폰을 가로로 돌려 주세요</b><small>이 게임은 가로 화면으로 즐겨요</small>';document.body.appendChild(ov);
+ /* 2026-12-26 돌린 틀(rotfr) 안이면: 전체 화면 요청 안 함(전체 화면이 되면 틀 돌림이 풀림), Google 로그인은 맨 바깥 창에서 열기(Google 화면은 틀 안에서 안 열림) */
+ const INF=(()=>{try{return !!(window.frameElement&&window.frameElement.id==='rotfr')}catch(e){return false}})();
+ if(INF){H.classList.add('inrot');const wrap=()=>{const sb=window.ACCT&&ACCT.sb;if(!sb||sb.auth.__rotw)return!!sb;const o=sb.auth.signInWithOAuth.bind(sb.auth);
+   sb.auth.signInWithOAuth=async a=>{a=a||{};a.options=Object.assign({},a.options,{skipBrowserRedirect:true});const r=await o(a);if(r&&r.data&&r.data.url){try{top.location.href=r.data.url}catch(e){location.href=r.data.url}}return r};sb.auth.__rotw=1;return true};
+  const iv=setInterval(()=>{if(wrap())clearInterval(iv)},300)}
+ const ov=document.createElement('div');ov.id='rotov';ov.innerHTML='<div class="ph"></div><b>휴대폰을 가로로 돌려 주세요</b><small>이 게임은 가로 화면으로 즐겨요</small><button type="button" class="rotgo">화면이 안 돌아가면 눌러 주세요</button><em>게임 화면을 옆으로 눕혀서 보여 줘요</em>';document.body.appendChild(ov);
+ ov.querySelector('.rotgo').onclick=()=>{try{save()}catch(e){}setTimeout(()=>location.reload(),150)};
  const standalone=()=>matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone;
  const lock=()=>{try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}};
  let last=0;
  const goFull=()=>{
+  if(INF)return;
   if(standalone()){lock();return}
   if(document.fullscreenElement||document.webkitFullscreenElement){lock();return}
   const now=Date.now();if(now-last<30000)return;last=now;

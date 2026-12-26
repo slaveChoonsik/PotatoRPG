@@ -1,5 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>용병 길드 RPG</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0514"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="용병 길드"><link rel="apple-touch-icon" href="assets/icon/icon180.png">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>용병 길드 RPG</title><script>/* 2026-12-26 세로로 든 휴대폰: "가로로 돌려 주세요"에서 막히지 않게, 이 페이지를 틀(rotfr) 안에 다시 띄우고 틀을 90도 돌려 보여 줌.
+ 틀 안에서는 화면이 가로라서 게임이 그대로 돌아감(터치 좌표도 브라우저가 맞춰 줌). 바깥 페이지는 게임·로그인 코드를 실행하지 않음(<plaintext> 뒤는 읽지 않음).
+ ?rot=0 이면 끔. 휴대폰을 가로로 돌리면 틀은 그대로 펴서 보여 줌. */
+(function(){try{
+ if(self!==top||!matchMedia('(pointer:coarse)').matches||innerWidth>=innerHeight||/[?&]rot=0/.test(location.search))return;
+ window.__ROTHOST=1;const u=location.href;try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0514;overscroll-behavior:none;touch-action:none}#rotfr{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0514}</style><plaintext hidden>');
+ const go=()=>{const b=document.body||document.documentElement;const f=document.createElement('iframe');f.id='rotfr';f.allow='fullscreen; autoplay; clipboard-write';f.src=u;b.appendChild(f);
+  const fit=()=>{const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
+   if(W<H){f.style.width=H+'px';f.style.height=W+'px';f.style.transform='translate('+W+'px,0) rotate(90deg)'}else{f.style.width=W+'px';f.style.height=H+'px';f.style.transform='none'}};
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  document.title='용병 길드 RPG'};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+ setTimeout(()=>{if(!document.getElementById('rotfr'))go()},400);
+}catch(e){}})()</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0514"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="용병 길드"><link rel="apple-touch-icon" href="assets/icon/icon180.png">
 <style>/*@@CSS@@*/</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}

@@ -78,3 +78,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  /* 알림 글자 */
  #toast div{font-size:13px}
 }
+/* 2026-12-26 "가로로 돌려 주세요"에서 막힌 사람용 단추: 누르면 다시 열면서 화면을 옆으로 눕혀 보여 줌 */
+#rotov .rotgo{margin-top:6px;padding:12px 22px;border-radius:999px;border:2px solid #ffd86a;background:linear-gradient(180deg,#ff8ad0,#c04a9a);color:#fff;font:800 16px 'Nanum Gothic',sans-serif;box-shadow:0 4px 16px #0008}
+#rotov em{font-style:normal;font-size:12px;color:#cdb8e8;margin-top:-12px}

@@ -264,3 +264,8 @@
 ## 편의점 상품 (2026-12-25)
 - 편의점에서 산 음식은 S.cvi[상품id]에 산 모양 그대로 보관(치즈 컵라면·초콜릿은 1개 사면 2개). 효과는 CVS[].pot(heal/rage)과 같음. 예전에 S.pots로 바뀐 것은 그대로 둠.
 - 사용: ACT.dcvi → pPot(k, 상품id). 던전 아래 칸 목록은 27z-cvsitem.js dItemSlots() (물약 먼저, 그다음 편의점 상품, 최대 5칸, 모자라면 빈칸). 귀환은 전투 기록 오른쪽 끝(17-dbot.css).
+
+## 세로 휴대폰 눕혀 보기 (2026-12-26)
+- 터치 기기에서 세로로 처음 열면 shell.html 맨 앞 스크립트가 같은 주소를 iframe#rotfr 안에 다시 띄우고 90도 돌려 보여 줌. 바깥 페이지는 `<plaintext>`로 나머지를 읽지 않아 게임·auth.js·cloud.js가 한 번만 돈다. `?rot=0`이면 끔.
+- 틀 안(98-mobile.js INF): 전체 화면 요청 안 함, Google 로그인은 signInWithOAuth를 감싸 skipBrowserRedirect 후 top 창으로 이동(auth.js는 안 건드림).
+- 가로로 열었다가 세로로 돌린 사람은 「가로로 돌려 주세요」 화면의 단추로 저장 후 다시 열면 눕혀 보기로 들어감.

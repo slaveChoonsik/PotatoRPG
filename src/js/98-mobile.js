@@ -2,11 +2,18 @@
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
  const H=document.documentElement;H.classList.add('mob');
- const ov=document.createElement('div');ov.id='rotov';ov.innerHTML='<div class="ph"></div><b>휴대폰을 가로로 돌려 주세요</b><small>이 게임은 가로 화면으로 즐겨요</small>';document.body.appendChild(ov);
+ /* 2026-12-26 돌린 틀(rotfr) 안이면: 전체 화면 요청 안 함(전체 화면이 되면 틀 돌림이 풀림), Google 로그인은 맨 바깥 창에서 열기(Google 화면은 틀 안에서 안 열림) */
+ const INF=(()=>{try{return !!(window.frameElement&&window.frameElement.id==='rotfr')}catch(e){return false}})();
+ if(INF){H.classList.add('inrot');const wrap=()=>{const sb=window.ACCT&&ACCT.sb;if(!sb||sb.auth.__rotw)return!!sb;const o=sb.auth.signInWithOAuth.bind(sb.auth);
+   sb.auth.signInWithOAuth=async a=>{a=a||{};a.options=Object.assign({},a.options,{skipBrowserRedirect:true});const r=await o(a);if(r&&r.data&&r.data.url){try{top.location.href=r.data.url}catch(e){location.href=r.data.url}}return r};sb.auth.__rotw=1;return true};
+  const iv=setInterval(()=>{if(wrap())clearInterval(iv)},300)}
+ const ov=document.createElement('div');ov.id='rotov';ov.innerHTML='<div class="ph"></div><b>휴대폰을 가로로 돌려 주세요</b><small>이 게임은 가로 화면으로 즐겨요</small><button type="button" class="rotgo">화면이 안 돌아가면 눌러 주세요</button><em>게임 화면을 옆으로 눕혀서 보여 줘요</em>';document.body.appendChild(ov);
+ ov.querySelector('.rotgo').onclick=()=>{try{save()}catch(e){}setTimeout(()=>location.reload(),150)};
  const standalone=()=>matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone;
  const lock=()=>{try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}};
  let last=0;
  const goFull=()=>{
+  if(INF)return;
   if(standalone()){lock();return}
   if(document.fullscreenElement||document.webkitFullscreenElement){lock();return}
   const now=Date.now();if(now-last<30000)return;last=now;
