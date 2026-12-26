@@ -3055,7 +3055,7 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
  if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 던전 식량 · 의뢰 납품'});
   if(S.res.carrot)L.push({ic:II('carrot'),n:'당근',q:S.res.carrot,l2:`보유 ${S.res.carrot}개`,d:'농장에서 거둔 당근<br>사용: 요리(해시브라운·수프·샐러드·스튜) · 의뢰 납품'});if(S.res.wheat)L.push({ic:II('wheat'),n:'밀',q:S.res.wheat,l2:`보유 ${S.res.wheat}개`,d:'농장에서 거둔 밀<br>사용: 요리(그라탕·크로켓·감자전·뇨끼) · 의뢰 납품'});
   {const f=frS();FRK.forEach(k=>{if(f.sd[k])L.push({ic:frSeedIc(k,'bgsd'),n:FRC[k].n+' 씨앗',q:f.sd[k],l2:`보유 ${f.sd[k]}개 · ${frTm(FRC[k].m)}`,d:`서울 감자농장 밭에 심고 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 ${FRC[k].n} ${FRC[k].y}개<br>살 곳: 편의점 「기타」`})});if(f.ft)L.push({ic:'<img class="frsd bgsd" src="assets/farm/fert.png?v=1" alt="">',n:'비료',q:f.ft,l2:`보유 ${f.ft}개`,d:'자라는 작물에 주면 수확량 +2<br>살 곳: 편의점 「기타」'})}}
- if(t==='etc'){if(S.coin)L.push({ic:'<img src="assets/casino/coin.webp?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'도박장 코인',q:S.coin,l2:`보유 ${S.coin}개`,d:'비밀통로 지하 도박장 코인. 감자 1개 = 코인 10개<br>사용: 슬롯머신·홀짝 주사위·경품 교환소, 코인 12개 = 감자 1개로 되바꾸기'});if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
+ if(t==='etc'){if(S.coin)L.push({ic:'<img src="assets/casino/coin.webp?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'도박장 코인',q:S.coin,l2:`보유 ${S.coin}개`,d:'비밀통로 지하 도박장 코인. 감자 1개 = 코인 10개<br>사용: 슬롯머신·홀짝 주사위·경품 교환소, 코인 10개 = 감자 1개로 되바꾸기'});if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
   if(S.ep1&&S.ep1.mochi)L.push({ic:'<img src="assets/ep1/mochi.png?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'초코크림찹쌀떡',q:1,l2:'퀘스트 아이템 · 판매·사용·버리기 불가',d:'광진마트에서만 판매하는 초코크림찹쌀떡. 의사맨이 언제 챙겼는지는 아무도 모른다. 길드마스터가 몹시 먹고 싶어 한다.'});
   const Q=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);Q.forEach(q=>L.push({ic:'📜',n:'의뢰서',q:1,l2:QOf(q).n(q),d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}<br>${q.done?'완료! 게시판에서 보고':'진행 중'}`}))}
  return L}
@@ -11531,13 +11531,13 @@ function sum1Fx(r){const O=typeof AL10O!=='undefined'?AL10O:{};SUM.on=true;const
    마을 「비밀통로」 문 → 걸어 다니는 방 T2P.casino(assets/casino/room.webp, 걷는 칸은 사용자 초록 마스크 → tools/casinocut.py).
    방 안에서 해당 자리로 가서 연다: 슬롯머신 줄(cslot) → 슬롯 그림 화면 #slov · 룰렛 테이블(cdice) → 홀짝 주사위 · 오른쪽 카운터(ccounter) → 환전소/오늘의 경품.
    원래 비밀통로로 가던 춘식이 제작소(lab · 더 깊은 계단 = 주간 레이드)는 「수상한 비밀창고」 문으로 그대로 들어간다.
-   골드는 안 쓰고 감자로 코인을 산다: 감자 1 = 코인 10 (CSX.buy), 되팔기 코인 12 = 감자 1 (CSX.sell).
+   골드는 안 쓰고 감자로 코인을 산다: 감자 1 = 코인 10 (CSX.buy), 되팔기 코인 10 = 감자 1 (수수료 없음, 2026-12-26 사용자) (CSX.sell).
    슬롯(SLS, 9그림, 왼쪽부터 3개 = p3배 · 왼쪽 두 칸 = p2배, 환급률 약 93%) · 홀짝 주사위(홀·짝 ×1.9, 더블 ×5.5).
    경품은 날마다 바뀜(casShop, 저장마다 다른 씨앗 S.cas.salt + 날짜): 보통 4칸 + 희귀 1칸(60%) + 마지막 칸(대박 CJACK=7% · 희귀 40%). 보통·희귀는 10%로 특가 −40%. 초월석은 산 순간 그 등급 내 용병 중 초월 자리가 남은 용병에게.
    저장: S.coin · S.cas={salt,shop:{d,it:[{id,left,sale}]},log,won,lost}. 결과는 연출 전에 바로 저장. */
 /* 대박 경품이 나올 하루 확률 (2026-12-23 사용자: 7% 정도) */
 const CJACK=.07;
-const CSX={buy:10,sell:12,bets:[10,20,50,100,200,500]};
+const CSX={buy:10,sell:10,bets:[10,20,50,100,200,500]};
 /* 슬롯 그림: assets/casino/sym.webp 칸 순서 */
 const SLS=[{n:'감자',w:36,p3:6,p2:2},{n:'고구마',w:24,p3:10,p2:3},{n:'당근',w:15,p3:16,p2:3},{n:'코인',w:9,p3:25,p2:4},{n:'대머리',w:6,p3:40,p2:5},{n:'리본',w:4,p3:60,p2:6},{n:'메타몽',w:3,p3:100,p2:8},{n:'별',w:2,p3:250,p2:12},{n:'왕관',w:1,p3:1000,p2:30}];
 const CASV='?v=1',CASA='assets/casino/';
@@ -11603,7 +11603,7 @@ function casR(){let o=$('#csov');if(!o){o=document.createElement('div');o.id='cs
   const num=`<div class="csnum"><button data-cs="n-" data-v="10">−10</button><button data-cs="n-" data-v="1">−1</button><span>${numF(n)}</span><button data-cs="n+" data-v="1">+1</button><button data-cs="n+" data-v="10">+10</button></div>`;
   h+=`<div class="csex"><div class="csexc"><b>감자 → 코인</b><p>${II('potato')} 1개 = ${CCS()} ${CSX.buy}개</p>${num}
     <button class="csgo" data-cs="buy" ${n<1||n>mxB?'disabled':''}>감자 ${numF(n)}개 → 코인 ${numF(n*CSX.buy)}개</button><small>보유 감자 ${numF(mxB)}개 <button class="cslink" data-cs="nmax" data-v="b">전부</button></small></div>
-   <div class="csexc"><b>코인 → 감자</b><p>${CCS()} ${CSX.sell}개 = ${II('potato')} 1개 <em>(수수료 포함)</em></p>${num}
+   <div class="csexc"><b>코인 → 감자</b><p>${CCS()} ${CSX.sell}개 = ${II('potato')} 1개 <em>(수수료 없음)</em></p>${num}
     <button class="csgo" data-cs="sell" ${n<1||n>mxS?'disabled':''}>코인 ${numF(n*CSX.sell)}개 → 감자 ${numF(n)}개</button><small>바꿀 수 있는 감자 ${numF(mxS)}개 <button class="cslink" data-cs="nmax" data-v="s">최대</button></small></div></div>
    <div class="csnote">골드로는 코인을 살 수 없어요. 감자는 감자농장에서 길러요.</div>`}
  else{const sh=casShop();

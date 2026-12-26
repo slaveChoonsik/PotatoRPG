@@ -2,13 +2,13 @@
    마을 「비밀통로」 문 → 걸어 다니는 방 T2P.casino(assets/casino/room.webp, 걷는 칸은 사용자 초록 마스크 → tools/casinocut.py).
    방 안에서 해당 자리로 가서 연다: 슬롯머신 줄(cslot) → 슬롯 그림 화면 #slov · 룰렛 테이블(cdice) → 홀짝 주사위 · 오른쪽 카운터(ccounter) → 환전소/오늘의 경품.
    원래 비밀통로로 가던 춘식이 제작소(lab · 더 깊은 계단 = 주간 레이드)는 「수상한 비밀창고」 문으로 그대로 들어간다.
-   골드는 안 쓰고 감자로 코인을 산다: 감자 1 = 코인 10 (CSX.buy), 되팔기 코인 12 = 감자 1 (CSX.sell).
+   골드는 안 쓰고 감자로 코인을 산다: 감자 1 = 코인 10 (CSX.buy), 되팔기 코인 10 = 감자 1 (수수료 없음, 2026-12-26 사용자) (CSX.sell).
    슬롯(SLS, 9그림, 왼쪽부터 3개 = p3배 · 왼쪽 두 칸 = p2배, 환급률 약 93%) · 홀짝 주사위(홀·짝 ×1.9, 더블 ×5.5).
    경품은 날마다 바뀜(casShop, 저장마다 다른 씨앗 S.cas.salt + 날짜): 보통 4칸 + 희귀 1칸(60%) + 마지막 칸(대박 CJACK=7% · 희귀 40%). 보통·희귀는 10%로 특가 −40%. 초월석은 산 순간 그 등급 내 용병 중 초월 자리가 남은 용병에게.
    저장: S.coin · S.cas={salt,shop:{d,it:[{id,left,sale}]},log,won,lost}. 결과는 연출 전에 바로 저장. */
 /* 대박 경품이 나올 하루 확률 (2026-12-23 사용자: 7% 정도) */
 const CJACK=.07;
-const CSX={buy:10,sell:12,bets:[10,20,50,100,200,500]};
+const CSX={buy:10,sell:10,bets:[10,20,50,100,200,500]};
 /* 슬롯 그림: assets/casino/sym.webp 칸 순서 */
 const SLS=[{n:'감자',w:36,p3:6,p2:2},{n:'고구마',w:24,p3:10,p2:3},{n:'당근',w:15,p3:16,p2:3},{n:'코인',w:9,p3:25,p2:4},{n:'대머리',w:6,p3:40,p2:5},{n:'리본',w:4,p3:60,p2:6},{n:'메타몽',w:3,p3:100,p2:8},{n:'별',w:2,p3:250,p2:12},{n:'왕관',w:1,p3:1000,p2:30}];
 const CASV='?v=1',CASA='assets/casino/';
@@ -74,7 +74,7 @@ function casR(){let o=$('#csov');if(!o){o=document.createElement('div');o.id='cs
   const num=`<div class="csnum"><button data-cs="n-" data-v="10">−10</button><button data-cs="n-" data-v="1">−1</button><span>${numF(n)}</span><button data-cs="n+" data-v="1">+1</button><button data-cs="n+" data-v="10">+10</button></div>`;
   h+=`<div class="csex"><div class="csexc"><b>감자 → 코인</b><p>${II('potato')} 1개 = ${CCS()} ${CSX.buy}개</p>${num}
     <button class="csgo" data-cs="buy" ${n<1||n>mxB?'disabled':''}>감자 ${numF(n)}개 → 코인 ${numF(n*CSX.buy)}개</button><small>보유 감자 ${numF(mxB)}개 <button class="cslink" data-cs="nmax" data-v="b">전부</button></small></div>
-   <div class="csexc"><b>코인 → 감자</b><p>${CCS()} ${CSX.sell}개 = ${II('potato')} 1개 <em>(수수료 포함)</em></p>${num}
+   <div class="csexc"><b>코인 → 감자</b><p>${CCS()} ${CSX.sell}개 = ${II('potato')} 1개 <em>(수수료 없음)</em></p>${num}
     <button class="csgo" data-cs="sell" ${n<1||n>mxS?'disabled':''}>코인 ${numF(n*CSX.sell)}개 → 감자 ${numF(n)}개</button><small>바꿀 수 있는 감자 ${numF(mxS)}개 <button class="cslink" data-cs="nmax" data-v="s">최대</button></small></div></div>
    <div class="csnote">골드로는 코인을 살 수 없어요. 감자는 감자농장에서 길러요.</div>`}
  else{const sh=casShop();
