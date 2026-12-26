@@ -560,7 +560,7 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .fgmet p{margin:0;font-size:.78cqw;text-align:center;color:#ffd0ec}
 /* 2026-12-26 휴대폰 가로(낮은 화면)에서 워치 메뉴가 화면 아래로 잘리던 것: 두 줄 칸으로 펼치고 화면 안에 맞춤 */
 #wmenu .wm{max-height:calc(100dvh - 188px);overflow:auto}
-@media (max-height:560px){#wmenu .wm{top:84px;width:340px;max-height:calc(100dvh - 94px);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+@media (max-height:560px){#wmenu .wm{top:84px;width:480px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 94px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
  #wmenu .wm .t,#wmenu .wm .x{grid-column:1/-1}#wmenu button{padding:7px 10px;font-size:13px}}
 /* ===== EP.0 컷신 ===== */
 body.cutmode .hudv,body.cutmode .vpad,body.cutmode .t2ex,body.cutmode .gearb,body.cutmode .ghint,body.cutmode #tprompt,body.cutmode .t2nm,body.cutmode #joy,body.cutmode #joyt,body.cutmode .ep0w,body.cutmode .tutor{opacity:0!important;pointer-events:none!important}
@@ -1732,6 +1732,15 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
  #pkov .pkmid{top:64%}
  #pkov .pks.p0 .pkc{width:38px;height:56px}#pkov .pks.p0 .pkc em{font-size:19px}
 }
+
+/* 던전 보물상자 열쇠 표시 (28k-tchest.js, 2026-12-26 사용자): 미니맵 바로 아래 */
+.tcui{position:absolute;right:0;top:calc(100% + var(--u)*1.3);height:calc(var(--u)*3);box-sizing:border-box;padding:0 calc(var(--u)*1) 0 calc(var(--u)*.7);display:flex;align-items:center;gap:calc(var(--u)*.5);white-space:nowrap;font-size:calc(var(--u)*1.15);line-height:1;font-weight:800;color:#e6d6f4;background:linear-gradient(180deg,#4a2266ee,#2b1242ee);border:calc(var(--u)*.16) solid #a87ac8;border-radius:99px;box-shadow:0 calc(var(--u)*.15) calc(var(--u)*.6) #0008}
+.tcui img{display:block;object-fit:contain;flex:none}.tcui .b{height:72%;width:auto}.tcui .k{height:74%;width:auto;filter:grayscale(1) brightness(.6);opacity:.75}.tcui b{color:#e6d6f4}
+.tcui.on{border-color:#ffd66a;color:#ffe9a8;box-shadow:0 0 calc(var(--u)*1) #ffc84a88}.tcui.on .k{filter:drop-shadow(0 0 calc(var(--u)*.4) #ffd66a);opacity:1}.tcui.on b{color:#ffe07a}
+.tcui.pop{animation:tcpop .55s cubic-bezier(.3,1.6,.5,1)}.tcui.pop .k{animation:tcpop .55s .06s cubic-bezier(.3,1.9,.5,1)}
+@keyframes tcpop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+.tcfly{position:absolute;left:0;top:0;height:46px;width:auto;z-index:40;pointer-events:none;filter:drop-shadow(0 0 8px #ffd66a) drop-shadow(0 0 3px #fff2b0)}
+@media (max-height:560px){.tcfly{height:34px}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -2714,7 +2723,7 @@ function openPlace(id){
 }
 function caveModal(){return openDsel()}
 function caveModalOld(){const ck=[1];for(let f=6;f<=S.ckpt;f+=5)ck.push(f);
- modal(`<div class="mhead"><h2>던전 입구</h2><button data-act="close">닫기</button></div>${SCREEN==='village'&&!S.oldTown&&T2.pan!=='mine'?`<div class="mc" style="border-color:#b89aff"><b>🚇 지하철 · 탄광행</b><small>지하철을 타고 보랏빛 수정이 빛나는 탄광 마을로 가요</small><div class="row"><button class="pri" data-act="tomine">탄광으로 출발</button></div></div>`:''}<div class="mc" style="border-color:#ff9ad0"><b>🛒 마트 · 3층</b><small>폭주 카트, 컵라면, 계산대가 날뛰는 동네 마트 · 3층 무대에 서핑 챔피언 「문어」${S.martClear?` · 완주 ${S.martClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="mart">마트 들어가기</button></div></div><div class="mc" style="border-color:#ff9ad0"><b>🍰 디저트카페 · 6층</b><small>케이크·마카롱·푸딩 몬스터가 사는 달콤한 미궁 · 6층 디저트 성에 파티시에 「슈가」${S.cafeClear?` · 완주 ${S.cafeClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="cafe">카페 들어가기</button></div></div><div class="mc" style="border-color:#ff9ad0"><b>📖 책속세계 · 6층</b><small>도서관의 마법서에서 시작되는 동화 미궁 · 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="book">책 속으로</button></div></div><div class="mc" style="border-color:#ff9ad0"><b>🃏 궁성마녀의 성 · 6층</b><small>트럼프 병사와 체스 말이 지키는 성 · 3층 중간 보스 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="castle">성으로</button></div></div><p>지하 미궁으로 내려가요. 5층마다 수호자가 계단을 지키고, 쓰러뜨리면 다음부터 그 아래층에서 시작할 수 있어요.</p><p style="color:#ff9a8a">전투에서 부산물 레벨은 지하 1–3층 Lv1, 4–6층 Lv2처럼 3층마다 올라가요.</p><div class="mc"><b>오늘의 던전 · ${DM().ic} ${DM().n}</b><small>${DM().d}</small></div><div class="row">${ck.map(f=>`<button class="pri" data-act="dungeon" data-v="${f}">지하 ${f}층부터</button>`).join('')}</div>${S.ckpt>=16||(S.best||0)>=15?`<div class="mc" style="border-color:#8a5ad0"><b>🜏 주간 레이드 · 심연의 군주</b><small>이번 주 남은 도전 ${RAID.tries-raidState().used}/${RAID.tries}</small><div class="row"><button data-act="raid">레이드 보기</button></div></div>`:`<div class="mc"><b>🜏 주간 레이드</b><small>지하 15층에 도달하면 열려요</small></div>`}`)}
+ modal(`<div class="mhead"><h2>던전 입구</h2><button data-act="close">닫기</button></div>${SCREEN==='village'&&!S.oldTown&&T2.pan!=='mine'?`<div class="mc" style="border-color:#b89aff"><b>🚇 지하철 · 탄광행</b><small>지하철을 타고 보랏빛 수정이 빛나는 탄광 마을로 가요</small><div class="row"><button class="pri" data-act="tomine">탄광으로 출발</button></div></div>`:''}<div class="mc" style="border-color:#ff9ad0"><b>🛒 마트 · 3층</b><small>폭주 카트, 컵라면, 계산대가 날뛰는 동네 마트 · 3층 무대에 서핑 챔피언 「문어」${S.martClear?` · 완주 ${S.martClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="mart">마트 들어가기</button></div></div><div class="mc" style="border-color:#ff9ad0"><b>🍰 디저트카페 · 6층</b><small>케이크·마카롱·푸딩 몬스터가 사는 달콤한 미궁 · 6층 디저트 성에 파티시에 「슈가」${S.cafeClear?` · 완주 ${S.cafeClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="cafe">카페 들어가기</button></div></div><div class="mc" style="border-color:#ff9ad0"><b>📖 책속세계 · 6층</b><small>도서관의 마법서에서 시작되는 동화 미궁 · 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="book">책 속으로</button></div></div><div class="mc" style="border-color:#ff9ad0"><b>🃏 궁성마녀의 성 · 6층</b><small>트럼프 병사와 체스 말이 지키는 성 · 3층 중간 보스 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상 있음'}</small><div class="row"><button class="pri" data-act="castle">성으로</button></div></div><p>지하 미궁으로 내려가요. 5층마다 수호자가 계단을 지키고, 쓰러뜨리면 다음부터 그 아래층에서 시작할 수 있어요.</p><p style="color:#ff9a8a">전투에서 부산물 레벨은 지하 1–3층 Lv1, 4–6층 Lv2처럼 3층마다 올라가요.</p><div class="row">${ck.map(f=>`<button class="pri" data-act="dungeon" data-v="${f}">지하 ${f}층부터</button>`).join('')}</div>${S.ckpt>=16||(S.best||0)>=15?`<div class="mc" style="border-color:#8a5ad0"><b>🜏 주간 레이드 · 심연의 군주</b><small>이번 주 남은 도전 ${RAID.tries-raidState().used}/${RAID.tries}</small><div class="row"><button data-act="raid">레이드 보기</button></div></div>`:`<div class="mc"><b>🜏 주간 레이드</b><small>지하 15층에 도달하면 열려요</small></div>`}`)}
 function facStatus(id){
  const hurt=S.roster.filter(m=>m.hp<stats(m).hp).length;
  return{inn:`용병 ${S.roster.length}명 · 출전 ${S.party.length}명${S.roster.some(canAdv)?' · 전직 가능!':''}`,
@@ -3072,7 +3081,7 @@ function bgItems(t){const L=[],eq=sl=>S.items.filter(i=>sl.includes(i.slot)).sor
  if(t==='farm'){if(S.food.p)L.push({ic:II('potato'),n:'감자',q:S.food.p,l2:`보유 ${S.food.p}개`,d:'농장에서 거둔 감자<br>사용: 요리 · 연금술사 소환 · 의뢰 납품'});if(S.food.s)L.push({ic:II('sweet'),n:'고구마',q:S.food.s,l2:`보유 ${S.food.s}개`,d:'달콤한 고구마<br>사용: 요리 · 던전 식량 · 의뢰 납품'});
   if(S.res.carrot)L.push({ic:II('carrot'),n:'당근',q:S.res.carrot,l2:`보유 ${S.res.carrot}개`,d:'농장에서 거둔 당근<br>사용: 요리(해시브라운·수프·샐러드·스튜) · 의뢰 납품'});if(S.res.wheat)L.push({ic:II('wheat'),n:'밀',q:S.res.wheat,l2:`보유 ${S.res.wheat}개`,d:'농장에서 거둔 밀<br>사용: 요리(그라탕·크로켓·감자전·뇨끼) · 의뢰 납품'});
   {const f=frS();FRK.forEach(k=>{if(f.sd[k])L.push({ic:frSeedIc(k,'bgsd'),n:FRC[k].n+' 씨앗',q:f.sd[k],l2:`보유 ${f.sd[k]}개 · ${frTm(FRC[k].m)}`,d:`서울 감자농장 밭에 심고 물을 한 번 주면 ${frTm(FRC[k].m)} 뒤에 ${FRC[k].n} ${FRC[k].y}개<br>살 곳: 편의점 「기타」`})});if(f.ft)L.push({ic:'<img class="frsd bgsd" src="assets/farm/fert.png?v=1" alt="">',n:'비료',q:f.ft,l2:`보유 ${f.ft}개`,d:'자라는 작물에 주면 수확량 +2<br>살 곳: 편의점 「기타」'})}}
- if(t==='etc'){if(S.coin)L.push({ic:'<img src="assets/casino/coin.webp?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'도박장 코인',q:S.coin,l2:`보유 ${S.coin}개`,d:'비밀통로 지하 도박장 코인. 감자 1개 = 코인 10개<br>사용: 슬롯머신·홀짝 주사위·경품 교환소, 코인 10개 = 감자 1개로 되바꾸기'});if(S.keys)L.push({ic:II('key'),n:'보물상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'던전 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
+ if(t==='etc'){if(S.coin)L.push({ic:'<img src="assets/casino/coin.webp?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'도박장 코인',q:S.coin,l2:`보유 ${S.coin}개`,d:'비밀통로 지하 도박장 코인. 감자 1개 = 코인 10개<br>사용: 슬롯머신·홀짝 주사위·경품 교환소, 코인 10개 = 감자 1개로 되바꾸기'});if(S.keys)L.push({ic:II('key'),n:'황금 상자 열쇠',q:S.keys,l2:`보유 ${S.keys}개`,d:'광진마트 3층 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요'});if(S.marks)L.push({ic:II('mark'),n:'수호자의 증표',q:S.marks,l2:`보유 ${S.marks}개`,d:'층을 지키는 수호자를 쓰러뜨린 증거'});
   if(S.ep1&&S.ep1.mochi)L.push({ic:'<img src="assets/ep1/mochi.png?v=1" alt="" style="width:100%;height:100%;object-fit:contain">',n:'초코크림찹쌀떡',q:1,l2:'퀘스트 아이템 · 판매·사용·버리기 불가',d:'광진마트에서만 판매하는 초코크림찹쌀떡. 의사맨이 언제 챙겼는지는 아무도 모른다. 길드마스터가 몹시 먹고 싶어 한다.'});
   const Q=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);Q.forEach(q=>L.push({ic:'📜',n:'의뢰서',q:1,l2:QOf(q).n(q),d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}<br>${q.done?'완료! 게시판에서 보고':'진행 중'}`}))}
  return L}
@@ -3164,7 +3173,7 @@ function dselList(){const L=[];
  L.push({n:'얼음 궁전 · 6층',img:'assets/ice/icon.jpg?v=1',d:`눈꽃이 흩날리는 수정 궁전. 6층 왕좌에 「얼음 궁전의 마녀」${S.iceClear?` · 완주 ${S.iceClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'ice'});
  L.push({n:'책속세계 · 6층',img:'assets/book/f1.png?v=1',d:`마법서 속 동화 미궁. 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'book'});
  L.push({n:'궁성마녀의 성 · 6층',drops:1,img:'assets/castle/f1.png?v=1',d:`트럼프 병사의 성. 3층 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'castle'});
- L.push({n:'지하 미궁',img:'assets/town/mine.jpg?v=5',dark:1,d:`끝없이 내려가는 미궁. 최고 ${S.best||0}층 · 난이도 ${dif().n} · 오늘은 ${DM().n}`,b:'자세히',a:'cave'});
+ L.push({n:'지하 미궁',img:'assets/town/mine.jpg?v=5',dark:1,d:`끝없이 내려가는 미궁. 최고 ${S.best||0}층 · 난이도 ${dif().n}`,b:'자세히',a:'cave'});
  return L}
 function openDsel(){closeModal();const W=1672,H=941,st=uiOv('dsov','assets/ui/dsel.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=dselList(),np=Math.ceil(L.length/4);DS.pg=Math.min(DS.pg,np-1);
  let h=`<button class="dsx" style="${X(1432,100,104,100)}" data-ds="close"></button><div class="dstt" style="${X(585,138,500,62)}">던전 선택</div>`;
@@ -4788,7 +4797,7 @@ function reap(){
    let txt=`${u.name} 처치! 골드 +${gold}`;const ml=matLv(D.floor);
    if(u.boss){for(const k of ['metal','hide','ess']){const kk=mkey(k,Math.min(10,ml+1));D.runMats[kk]=(D.runMats[kk]||0)+2}D.runOre+=3;D.bossDead=true;S.ckpt=Math.max(S.ckpt,D.floor+1);D.runMark++;txt+=' · 수호자의 증표 +1';bossWin(u);petDrop(u.name);if(S.items.length<storeCap()){const it=rollItem(pick(RECIPE.filter(r=>!rcLock(r))),Math.min(10,matLv(D.floor)+1),1);itMinR(it,1);S.items.push(it);txt+=` · 수호자의 보물: ${it.name}`;{const [bx,by]=C32(u);dropFx(bx,by+14,Math.max(3,itGrade(it)))}}toast('수호자를 쓰러뜨렸어요! 계단이 열렸어요')}
    else if(Math.random()<.55){const kk=mkey(enMat(u.type),ml);D.runMats[kk]=(D.runMats[kk]||0)+1;txt+=` · ${matName(kk)}`}
-   txt+=dHerb(.3,u.boss)+killRes(u);if(Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 열쇠 +1'}
+   txt+=dHerb(.3,u.boss)+killRes(u);/* 옛 열쇠(S.keys)는 광진마트 황금 상자에만 씀 → 마트에서만 드랍. 층마다 나오는 보물상자 열쇠는 28k */if(D.mart&&!D.th&&Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 황금 상자 열쇠 +1'}
    if(Math.random()<.12){D.runOre++;txt+=' · 광석'}
    dlog(txt,'gold');
    for(const a of onMap('a')){const r=a.m;if(r.gst)continue;const b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
@@ -5128,13 +5137,13 @@ function endDay(mode){
   m.ran=0;m.rest=0});
  const tl=fl('train');if(tl)for(const id of (S.train||[]).slice()){const m=byId(id);if(!m||S.party.includes(id)){S.train=S.train.filter(x=>x!==id);continue}if(m.lv>=MAX_LV)continue;const g=Math.round(xpNeed(m.lv)*(.12+.04*tl));m.xp+=g;let up=0;while(m.lv<MAX_LV&&m.xp>=xpNeed(m.lv)){m.xp-=xpNeed(m.lv);m.lv++;up++}
   if(m.tf&&tl>=3){m.tb=m.tb||{};if((m.tb[m.tf]||0)<15)m.tb[m.tf]=(m.tb[m.tf]||0)+1}log.push(`${m.name} 훈련: 경험치 +${g}${up?` · 레벨 업! Lv.${m.lv}`:''}${m.tf&&tl>=3?` · ${({hp:'체력',atk:'공격',def:'방어'})[m.tf]} 집중 훈련`:''}`)}
- S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.evt=null;S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
+ S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
 function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>
  <div class="cards"><div class="mc"><b>용병 회복</b><small>${mode==='rest'?'따끈한 야식을 먹고 푹 자서 모두 회복하고 피로·부상이 사라졌어요.':`쓰러지지 않은 용병 ${rec}명이 체력을 ${sleepPct()}% 회복했어요${fl('inn')>1?` (숙소 Lv.${fl('inn')} 보너스 포함)`:''}. 출전하지 않은 용병은 피로가 풀렸어요.`}</small></div>
  ${(S.nightLog||[]).length?`<div class="mc"><b>밤사이</b>${S.nightLog.map(t=>`<small>${esc(t)}</small>`).join('')}</div>`:''}<div class="mc"><b>용병 상태</b><small>${S.roster.map(m=>`${esc(m.name)} ${condHtml(m)}`).join(' ')}</small></div>
  <div class="mc"><b>길드</b><small>길드 Lv.${S.guild.lv} · 명성 ${S.guild.fame} · 용병 ${S.roster.length}명 (정원 무제한)</small><small>${S.mtax&&S.mtax.on?`세금 납부 ${mtaxDue()?'· 오늘 납부일!':`· 다음 납부일 ${S.mtax.next}일차`}`:`${wk}주차 세금 ${S.taxWeek===wk?'납부 완료':`미납 · 주말까지 ${left}일`}`}</small></div></div>
- <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요. 오늘의 던전: ${DM().ic} ${DM().n} — ${DM().d}</p>`)}
+ <p class="dim">${S.day}일차 아침이 밝았어요. 작물이 다 자랐어요.</p>`)}
 function qmenuHtml(){return`<div class="qmenu"><button class="qmtog" onclick="this.parentElement.classList.toggle('open')" aria-label="메뉴 열기">☰ 메뉴</button><button data-act="open" data-v="bag">가방</button><button data-act="open" data-v="build">건설</button><button data-act="open" data-v="quests">의뢰</button><button data-act="open" data-v="ginfo">길드 기록</button><button data-act="sleep" title="오늘을 마치고 다음 날 아침으로">하루 마치기</button></div>`}
 let EQBACK='inn',BAGT='wpn';
 const SLOTS=['w','h','a','g','b','k','n','c'];
@@ -5171,13 +5180,13 @@ Object.assign(P,{
    +Object.keys(HERB).map(k=>card({i:'h_'+k,n:HERB[k],q:S.herbs[k]||0,d:'던전에서 주운 약초',use:'마법·잡화점에서 물약·비약',src:'던전 몬스터·보물상자'})).join('')
    +card({i:'ironore',n:'철광석',q:S.ore,d:'단단한 철광석',use:'대장간 길드 강화',src:'던전',price:15,btn:S.ore>0?`<button data-act="sello">1개 판매 · 15골드</button>`:''})+Object.keys(RES).filter(k=>!['wheat','carrot'].includes(k)).map(k=>card({i:k,n:RES[k],q:S.res[k]||0,d:RESD[k].split('. ')[1]||'',use:RESD[k].split('. ')[1]||'',src:RESD[k].split('. ')[0]})).join('');
   if(BAGT==='farm')body=card({i:'wheat',n:'밀',q:S.res.wheat,d:'농장에서 거둔 밀',use:'식당 요리(파이·빵·만찬)',src:'농장 수확·상점'})+card({i:'carrot',n:'당근',q:S.res.carrot,d:'아삭한 당근',use:'식당 요리(수프·빵·만찬)',src:'농장 수확'})+card({i:'potato',n:'감자',q:S.food.p,d:'농장에서 거둔 감자',use:'요리 · 연금술사 소환 · 의뢰 납품',src:'농장 수확'})+card({i:'sweet',n:'고구마',q:S.food.s,d:'달콤한 고구마',use:'요리 · 의뢰 납품',src:'농장 수확'});
-  if(BAGT==='relic')body=card({i:'key',n:'보물상자 열쇠',q:S.keys||0,d:'던전 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'던전 보물상자 열기',src:'몬스터(드물게)·정예(30%)·수호자(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'대장간 지정 제작',src:'수호자 처치'});
+  if(BAGT==='relic')body=card({i:'key',n:'황금 상자 열쇠',q:S.keys||0,d:'광진마트 3층 황금 보물상자를 여는 열쇠. 한 번 쓰면 사라져요',use:'광진마트 황금 보물상자 열기',src:'광진마트 몬스터(드물게)·정예(30%)·문어(확정)·상점'})+card({n:'수호자의 증표',q:S.marks,d:'층을 지키는 수호자를 쓰러뜨린 증거',use:'대장간 지정 제작',src:'수호자 처치'});
   if(BAGT==='quest'){const L=(S.qb&&S.qb.day===S.day?S.qb.list:[]).filter(q=>q.acc);body=L.map(q=>card({n:'의뢰서 · '+QOf(q).n(q),q:1,d:`보상 ${q.rw}골드 · 명성 ${5*q.stars}`,use:q.done?'완료!':'게시판에서 보고',src:'의뢰 게시판'})).join('')+(S.chain&&S.chain<CHAIN.length?card({n:'탐험가의 부탁',q:1,d:CHAIN[S.chain].n,use:'게시판의 연속 의뢰',src:'의뢰 게시판'}):'')||'<p class="dim">받은 의뢰가 없어요. 광장 의뢰 게시판에서 수주하세요.</p>'}
   modal(`<div class="mhead"><h2>가방 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><div class="row">${T.map(([k,n])=>`<button data-act="bagt" data-v="${k}" ${BAGT===k?'class="pri"':''}>${n}</button>`).join('')}</div><div class="cards">${body||'<p class="dim">비어 있어요.</p>'}</div>`,'wide')}
 });
 Object.assign(ACT,{
  sleep:()=>openSleep(),  sleep2:()=>{const sl=$('#slpov');if(sl)sl.remove();const r=endDay();render();nightModal('free',r)},
- morning:()=>{closeModal();showEvent()},
+ morning:()=>closeModal(),
  mdet:v=>P.mdet(+v),
  tp2:v=>{const id=+v,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length>=4)return toast('출전은 최대 4명이에요');else S.party.push(id);save();render();P.mdet(id)},
  bagt:v=>P.bag(v),
@@ -5261,7 +5270,7 @@ const storeCap=()=>100+40*fl('store');
 const SHOPPOOL=[{k:'res:wood',n:'목재 5개',p:40,f:()=>S.res.wood+=5},{k:'res:stone',n:'석재 5개',p:55,f:()=>S.res.stone+=5},{k:'res:cloth',n:'천 3개',p:60,f:()=>S.res.cloth+=3},{k:'res:copper',n:'구리광석 2개',p:90,f:()=>S.res.copper+=2,lv:2},
  {k:'pot:heal',n:'회복 물약',p:45,f:()=>S.pots.heal++},{k:'pot:rage',n:'투지의 영약',p:80,f:()=>S.pots.rage++,lv:2},{k:'food:p',n:'감자 5개',p:30,f:()=>S.food.p+=5},{k:'food:s',n:'고구마 3개',p:35,f:()=>S.food.s+=3},
  {k:'res:wheat',n:'밀 4묶음',p:30,f:()=>S.res.wheat+=4},{k:'herb:r',n:'붉은 약초 3개',p:45,f:()=>S.herbs.r+=3},{k:'herb:b',n:'푸른 약초 2개',p:60,f:()=>S.herbs.b+=2,lv:2},{k:'res:dust',n:'마법 가루 2개',p:110,f:()=>S.res.dust+=2,lv:3},
- {k:'eq',n:'방어구',p:0,eq:'a'},{k:'eq2',n:'방어구',p:0,eq:'a'},{k:'eqw',n:'무기',p:0,eq:'w'},{k:'eqw2',n:'무기',p:0,eq:'w'},{k:'eqx',n:'장신구',p:0,eq:'x'},{k:'key',n:'보물상자 열쇠',p:90,f:()=>S.keys=(S.keys||0)+1},{k:'deco:banner',n:'길드 깃발 장식 (명성 +5)',p:150,f:()=>addFame(5),lv:2,once:1}];
+ {k:'eq',n:'방어구',p:0,eq:'a'},{k:'eq2',n:'방어구',p:0,eq:'a'},{k:'eqw',n:'무기',p:0,eq:'w'},{k:'eqw2',n:'무기',p:0,eq:'w'},{k:'eqx',n:'장신구',p:0,eq:'x'},{k:'key',n:'황금 상자 열쇠',p:90,f:()=>S.keys=(S.keys||0)+1},{k:'deco:banner',n:'길드 깃발 장식 (명성 +5)',p:150,f:()=>addFame(5),lv:2,once:1}];
 function shopStock(){const per=Math.floor((S.day-1)/3);if(S.shop&&S.shop.per===per&&S.shop.v===2)return S.shop;const FL=Math.max(1,fl('shop')),n=8+FL,pool=SHOPPOOL.filter(o=>(o.lv||1)<=FL),items=[];
  const sh=pool.slice().sort(()=>Math.random()-.5).sort((a,b)=>(b.eq?1:0)-(a.eq?1:0));for(const o of sh){if(items.length>=n)break;if(o.eq){if(o.eq==='w'){const it=mkWpn2();items.push({k:o.k,n:`★2 ${it.name} (무기)`,p:280,it,left:1});continue}const l=Math.max(1,Math.min(10,matLv(S.best||1))),pl=RECIPE.filter(r=>o.eq==='a'?r.slot==='a':['h','g','b','k'].includes(r.slot)),rc=pick(pl),it=rollItem(rc,l,0);it.rar=0;it.opt=[];items.push({k:o.k,n:`${it.name} (${SLOTN[it.slot]} Lv${it.lv})`,p:Math.round(itPrice(it)*2.2),it,left:1})}else items.push({k:o.k,n:o.n,p:o.p,left:o.once?1:3})}
  items.sort((a,b)=>(b.it?1:0)-(a.it?1:0));S.shop={per,items,until:per*3+4,v:2};return S.shop}
@@ -5310,20 +5319,6 @@ const CHAIN=[{n:'숲에서 붉은 약초 4개 모으기',ok:()=>S.herbs.r>=4,pay
  {n:'지하 4층 이상에서 부상당한 탐험가 찾기',ok:()=>S.chainFound,pay:()=>{},d:'지하 4층 이상 어딘가에 쓰러진 탐험가가 있다는 소문이에요. 그 칸으로 가 보세요.'},
  {n:'탐험가를 마을로 데려와 돌보기 (120골드)',ok:()=>S.gold>=120,pay:()=>S.gold-=120,d:'탐험가가 쉬어 갈 숙소비와 약값을 대신 내 주세요.'},
  {n:'감사의 선물 받기',ok:()=>true,pay:()=>{},d:'회복한 탐험가가 귀한 장비를 건네줘요.'}];
-/* 일일 이벤트 (데이터 기반) */
-const EVT=[
- {id:'merchant',n:'떠돌이 상인',t:'낯선 상인이 수레를 끌고 광장에 왔어요. “특별히 싸게 드리죠!”',ch:[{t:'푸른 약초 3개 · 90골드',ok:()=>S.gold>=90,f:()=>{S.gold-=90;S.herbs.b+=3;return'푸른 약초 3개를 샀어요.'}},{t:'목재 8 · 석재 6 · 150골드',ok:()=>S.gold>=150,f:()=>{S.gold-=150;S.res.wood+=8;S.res.stone+=6;return'건축 자재를 샀어요.'}},{t:'그냥 보낸다',f:()=>'상인은 아쉬운 표정으로 떠났어요.'}]},
- {id:'traveler',n:'부상당한 여행자',t:'마을 어귀에 다친 여행자가 쓰러져 있어요.',ch:[{t:'회복 물약을 준다',ok:()=>S.pots.heal>0,f:()=>{S.pots.heal--;addFame(12);S.gold+=60;return'여행자가 고마워하며 60골드를 두고 갔어요. 소문이 나서 명성 +12'}},{t:'감자 3개를 나눠 준다',ok:()=>S.food.p>=3,f:()=>{S.food.p-=3;addFame(6);return'따뜻한 감자에 기운을 차렸어요. 명성 +6'}},{t:'모른 척한다',f:()=>'여행자는 힘겹게 다른 마을로 떠났어요.'}]},
- {id:'harvest',n:'풍작',t:'밤새 내린 단비 덕분에 밭이 무성해요!',ok:()=>S.phase==='morning'&&!S.farmed,ch:[{t:'좋아요!',f:()=>{S.bonus={day:S.day,farm:2};return'오늘 농장 수확량이 2배예요.'}}]},
- {id:'gather',n:'특별 채집 기회',t:'숲 가장자리에 약초 군락이 피었대요. 쉬는 용병 한 명을 보내 볼까요?',ok:()=>S.roster.some(m=>!S.party.includes(m.id)&&m.hp>0),ch:[{t:'쉬는 용병을 보낸다 (피로 +1)',f:()=>{const m=S.roster.find(m=>!S.party.includes(m.id)&&m.hp>0);m.fat=(m.fat||0)+1;const r=R(2,4),g=Math.random()<.3?1:0;S.herbs.r+=r;S.herbs.g+=g;return`${m.name}이(가) 붉은 약초 ${r}개${g?', 황금 약초 1개':''}를 캐 왔어요.`}},{t:'오늘은 쉰다',f:()=>'용병들은 푹 쉬었어요.'}]},
- {id:'anomaly',n:'던전 이상 현상',t:'던전 깊은 곳에서 기분 나쁜 울림이 들려요. 오늘 몬스터가 사나워지지만 전리품도 늘어날 거예요.',ch:[{t:'도전한다 (적 +20%, 골드·경험치 +50%)',f:()=>{S.bonus={day:S.day,anom:1};return'오늘 던전은 위험하지만 보상이 커요.'}},{t:'조심한다',f:()=>'오늘은 평소처럼 탐험해요.'}]},
- {id:'rare',n:'희귀 몬스터 출현',t:'황금빛 몬스터를 봤다는 목격담이 돌아요!',ch:[{t:'오늘 찾아본다',f:()=>{S.bonus={day:S.day,gold:1};return'오늘 처음 내려가는 층에 황금 몬스터가 나타나요.'}}]},
- {id:'aid',n:'이웃 마을의 부탁',t:'이웃 마을이 도적 때문에 곤란하대요. 지원금을 보내면 길드의 이름이 알려질 거예요.',ch:[{t:'120골드를 보낸다',ok:()=>S.gold>=120,f:()=>{S.gold-=120;addFame(20);return'명성 +20'}},{t:'사정이 어렵다고 답한다',f:()=>'이웃 마을은 다른 길드를 찾아갔어요.'}]},
- {id:'visitor',n:'희귀 용병 방문',t:'실력 좋은 떠돌이 용병이 길드 문을 두드렸어요. “계약금만 맞으면 함께하지.”',ok:()=>S.roster.length<capOf(),ch:[{t:'계약한다 (350골드)',ok:()=>S.gold>=350,f:()=>{S.gold-=350;const top=Math.max(...S.roster.map(m=>m.lv));const m=mk(pick(Object.keys(CL)),Math.max(1,top-1));m.gr=Math.random()<.35?'E':'R';S.roster.push(m);return`${m.name}(${GRADE[m.gr].n} ${JOBS[m.job].n})이(가) 합류했어요!`}},{t:'정중히 거절한다',f:()=>'용병은 다음을 기약하며 떠났어요.'}]},
- {id:'storm',n:'밤사이 폭풍',t:'폭풍에 마을 울타리가 부서졌어요.',ch:[{t:'목재 4개로 고친다',ok:()=>S.res.wood>=4,f:()=>{S.res.wood-=4;addFame(4);return'금세 고쳤어요. 이웃들이 고마워해요. 명성 +4'}},{t:'40골드로 일꾼을 부른다',ok:()=>S.gold>=40,f:()=>{S.gold-=40;return'일꾼들이 고쳐 줬어요.'}},{t:'나중에 고친다',f:()=>'조금 허전하지만 괜찮아요.'}]}];
-function rollEvent(){if(Math.random()>.5)return null;const ok=EVT.filter(e=>!e.ok||e.ok());return ok.length?{id:pick(ok).id,day:S.day}:null}
-function showEvent(){const e=S.evt&&S.evt.day===S.day&&!S.evt.done&&EVT.find(x=>x.id===S.evt.id);if(!e)return false;
- modal(`<div class="mhead"><h2>오늘의 사건 · ${e.n}</h2></div><p>${e.t}</p><div class="cards">${e.ch.map((c,i)=>`<button ${c.ok&&!c.ok()?'disabled':''} data-act="evch" data-v="${i}">${c.t}</button>`).join('')}</div>`);return true}
 Object.assign(P,{
  build(){const st=stageOf();
   const rowB=id=>{const B0=BDEF[id],l=fl(id),F=FAC[id];if(!l){const need=B0.need,ok=st>=need,c=facCost(id,1);return`<div class="mc">${II('fac_'+id,'big')}<b>${B0.n} <span class="tag">미건설</span></b><small>${F.d} · ${F.eff(1)}</small><small>${ok?costTxt(c):`길드 본부 Lv.${need} 필요`}</small>${ok&&!canCost(c)?`<small class="bad">${lackTxt(c)}</small>`:''}<button class="pri" data-act="bmbuy" data-v="${id}" ${ok&&canCost(c)?'':'disabled'}>자리 골라 짓기</button></div>`}
@@ -5360,7 +5355,6 @@ Object.assign(ACT,{
  trtog:v=>{const id=+v;S.train=S.train||[];const i=S.train.indexOf(id);if(i>=0)S.train.splice(i,1);else if(S.train.length<fl('train')&&!S.party.includes(id))S.train.push(id);save();P.train()},
  trfoc:v=>{const [id,k]=v.split('|'),m=byId(+id);if(m){m.tf=m.tf===k?null:k;save();P.train()}},
  meal:v=>{const o=MEAL.find(x=>x.id===v);if(!o||BUFF()||!mealOk(o)||o.lv>fl('kitchen'))return;for(const [k,n] of Object.entries(mealNeed(o)))foodTake(k,n);const mul=1+.1*(fl('kitchen')-1),b={};for(const [k,x] of Object.entries(o.b))b[k]=+(x*mul).toFixed(3);S.buff={day:S.day,n:o.n,d:o.d,b};S.roster.forEach(m=>{if(o.id==='bread'||o.id==='feast')m.fat=Math.max(0,(m.fat||0)-1)});save();render();P.kitchen();toast(`${o.n}! 오늘 하루 ${o.d}`)},
- evch:v=>{const e=EVT.find(x=>x.id===S.evt.id),c=e&&e.ch[+v];if(!c||(c.ok&&!c.ok()))return;const msg=c.f();S.evt.done=1;save();render();modal(`<div class="mhead"><h2>${e.n}</h2><button data-act="close">닫기</button></div><p>${msg}</p>`)},
  qacc:v=>{const q=S.qb.list[+v];if(q){q.acc=true;save();P.quests()}},
  qdone:v=>{const q=S.qb.list[+v],T=q&&QOf(q);if(!q||q.done||!q.acc||T.prog(q)<T.need(q))return;
   if(T.deliver){if(q.t==='mat'){let n=q.n;for(const k of Object.keys(S.mats).filter(k=>k.startsWith(q.m+':')&&+k.split(':')[1]>=q.l).sort()){const u=Math.min(n,S.mats[k]);S.mats[k]-=u;n-=u;if(!n)break}}if(q.t==='crop')foodTake(q.c,q.n);if(q.t==='herb')S.herbs[q.h]-=q.n}
@@ -5847,7 +5841,8 @@ const DMOD=[
  {id:'hunt',n:'보물 사냥의 날',ic:'🗝',d:'보물상자 +1 · 열쇠 드롭 2.5배',chest:1,key:2.5,w:1}];
 DMOD.forEach(m=>m.ic=II('dm_'+m.id));
 function rollDmod(){const tot=DMOD.reduce((a,m)=>a+m.w,0);let r=Math.random()*tot;for(const m of DMOD){r-=m.w;if(r<=0)return m.id}return'calm'}
-function DM(){if(typeof S==='undefined'||!S)return DMOD[0];if(!S.dmod||S.dmod.day!==S.day)S.dmod={day:S.day,id:S.day===1?'calm':rollDmod()};return mergeMod(DMOD.find(m=>m.id===S.dmod.id)||DMOD[0])}
+/* 2026-12-26 사용자 「오늘의 사건 삭제」: 날마다 바뀌는 특성은 끄고 늘 평범한 날. 고른 길(mergeMod) 효과는 그대로. 되살리려면 rollDmod 를 다시 쓰면 됨 */
+function DM(){return typeof S==='undefined'||!S?DMOD[0]:mergeMod(DMOD[0])}
 const visR=()=>(D&&D.visOv)||(D&&DM().vis)||42;
 const dmodHtml=()=>{const m=DM();return`<span class="dmod" data-tip="오늘의 던전 · ${m.n} — ${m.d}">${m.ic} ${m.n}</span>`};
 /* ===== 배경음악: Web Audio로 즉석 연주 (장면마다 다른 곡) ===== */
@@ -14582,6 +14577,89 @@ function pkDemo(n,a){const myRoom=()=>PKD.rooms.find(r=>r.seats.some(x=>x.uid===
    hand:h?{id:h.id,phase:h.phase,pot:h.pl.reduce((a,p)=>a+p.total,0),cur_bet:h.cur,turn:h.turn,left:h.dl?Math.max(0,(h.dl-Date.now())/1000):null,call:mp?Math.max(h.cur-mp.bet,0):0,result:h.result||null,
     players:h.pl.slice().sort((a,b)=>a.seat-b.seat).map(p=>({seat:p.seat,nick:pkdNick(p.uid),folded:p.folded,allin:p.allin,picked:p.picked,bet:p.bet,total:p.total,cards:p.cards.map((c,i)=>p.uid===PKME||p.open[i]?c:null),open:p.open.slice()}))}:null,log:R.log.slice(-12)}}
  return{ok:false,err:'모르는 요청'}}
+/* ===== 던전 보물상자: 던전에 들어갈 때마다 딱 1개, 무작위 층·무작위 자리 + 그 층 몹 하나가 열쇠를 가짐 (2026-12-26 사용자) =====
+   상태 D.tc = {fl 놓을 층, put 놓았나, flo 놓인 층, who 열쇠 가진 몹, key 열쇠 얻음, shown 화면 표시에 들어감, dr 떨어지는 연출, c 상자}
+   층은 들어갈 때 정함: 테마 던전 = 마지막(보스) 층 빼고 아무 층, 광진마트 = 1~2층, 지하 미궁 = 시작 층부터 5층 안. 레이드·견습 숲길은 없음. 몹이 없는 층이면 다음 층으로 미룸.
+   자리는 시작 지점에서 걸어갈 수 있고 시작점·포탈·보스·몹과 떨어지고 둘레 8칸이 모두 걷는 칸인 곳. 열쇠가 있을 때 밟으면 열림, 없으면 덜컹거리며 안내.
+   열쇠: 그 층 일반 몹(정예 포함, 보스·보스 짝 제외) 중 무작위 하나. 쓰러지면(궁극기면 타격 시각 뒤) 몸에서 튀어 올라 빙글 → 통통 → 빛기둥과 함께 멈췄다가 미니맵 아래 표시로 날아감. 다음 층으로 가면 사라짐.
+   보상은 무작위: 골드는 이번 탐험 골드(D.runGold)로, 나머지 하나는 바로 지급. 수치 TCG·TCL 은 Claude 제안(임시). 그림 = tools/chestcut.py. 옛 열쇠 S.keys(광진마트 황금 상자)와는 따로임. */
+const TCIM={c:'assets/t/tchest.webp?v=1',o:'assets/t/tchesto.webp?v=1',k:'assets/t/tkey.webp?v=1'};
+const TCG=[60,120],TCGI=.3; /* 골드 범위, 던전 순서(DSORD) 한 단계마다 +30% */
+const TCL=[ /* [확률 무게, 주는 함수 → 글자] */
+ [35,()=>{if(S.items.length>=storeCap())return null;const it=mkWpn2();S.items.push(it);return`★${it.wst||2} ${it.name}`}],
+ [30,()=>{const n=R(2,4);S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+n;return`회복약 ${n}개`}],
+ [20,()=>{const n=R(3,6);S.ore=(S.ore||0)+n;return`철괴 ${n}개`}],
+ [15,()=>{S.tix=(S.tix||0)+1;return'노예소환권 1장'}]];
+const tcOk=()=>!!D&&!D.raid&&!D.novice;
+const tcHere=()=>D&&D.tc&&D.tc.put&&D.tc.flo===D.floor?D.tc:null;
+const tcFloor=()=>D.th&&DT()?R(1,Math.max(1,DT().F-1)):D.mart?R(1,2):D.floor+R(0,4);
+function tcSpot(){const q=[[D.px,D.py]],d=new Map([[D.px+','+D.py,0]]),L=[];
+ for(let i=0;i<q.length;i++){const [x,y]=q[i],n=d.get(x+','+y);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(!d.has(k)&&dWalk(X,Y)){d.set(k,n+1);q.push([X,Y])}}L.push([x,y,n])}
+ const U=onMap('e'),far=(x,y,r)=>U.every(u=>Math.max(Math.abs(u.x-x),Math.abs(u.y-y))>=(u.boss?r+2:r)),wide=(x,y)=>{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(!dWalk(x+a,y+b))return false;return true};
+ const base=L.filter(([x,y,n])=>n>=6&&!onPortal(x,y)&&!(x===D.sx&&y===D.sy)&&!D.ch.some(c=>c.x===x&&c.y===y)&&!occAt(x,y));
+ for(const f of [c=>c[2]>=10&&wide(c[0],c[1])&&far(c[0],c[1],2),c=>wide(c[0],c[1]),()=>true]){const P=base.filter(f);if(P.length)return pick(P)}return null}
+const tcMobs=()=>onMap('e').filter(u=>u.hp>0&&!u.boss&&!EN[u.type].boss&&!((DT()&&DT().duo)||[]).includes(u.type));
+function tcPut(p){const M=tcMobs();if(!M.length)return false;p=p||tcSpot();if(!p)return false;const c={x:p[0],y:p[1],tre:1};D.ch.push(c);Object.assign(D.tc,{put:1,flo:D.floor,who:pick(M),key:0,shown:0,dr:null,c});for(const k in TCIM)GIMG(TCIM[k]);
+ dlog('이 층에 보물상자가 있어요! 몬스터 하나가 열쇠를 갖고 있어요','gold');return true}
+{const _x=dExtra;dExtra=function(){const r=_x.apply(this,arguments);try{if(tcOk()){if(!D.tc)D.tc={fl:tcFloor(),put:0};if(!D.tc.put&&D.floor>=D.tc.fl)tcPut()}}catch(e){console.error('tchest',e)}return r}}
+/* 열쇠 가진 몹이 사라졌으면 그 자리에 떨어뜨림 (쓰러짐 정리 reap 뒤마다 확인) */
+function tcCheck(){const t=tcHere();if(!t||t.key||!t.who)return;const u=t.who;if(u.on&&u.hp>0&&D.units.includes(u))return;if(u.on&&D.units.includes(u))return; /* 아직 정리 전 */
+ const now=performance.now(),st=u._vh&&u._vh.until>now&&u._vh.until<now+9000?u._vh.until:now;t.key=1;
+ let side=1;if(!dWalk(u.x+1,u.y)&&dWalk(u.x-1,u.y))side=-1;t.dr={x:u.x*32+16,y:u.y*32+26,s:side,at:st+260,snd:0};dlog(`${u.name}이(가) 보물상자 열쇠를 떨어뜨렸어요!`,'gold')}
+{const _r=reap;reap=function(){const r=_r.apply(this,arguments);if(D)tcCheck();return r}}
+/* 떨어지는 연출 (던전 이펙트 층에 그림): 0~560 튀어 오름 → ~800·~960 두 번 통통 → ~2100 빛나며 떠 있음 → 화면 표시로 */
+const TKT=[560,800,960,2100];
+function tcKeyDraw(x){const t=tcHere(),q=t&&t.dr;if(!q)return;const e=performance.now()-q.at;if(e<0)return;
+ const W=D.mart?1.3:1,L=q.s*20*W;let X,Y,sx=1,rot=0;
+ if(e<TKT[0]){const k=e/TKT[0];X=q.x+L*.7*k;Y=q.y-12-Math.sin(k*Math.PI)*62*W-(1-k)*8;sx=Math.cos(k*Math.PI*5);rot=q.s*k*.5}
+ else if(e<TKT[1]){const k=(e-TKT[0])/(TKT[1]-TKT[0]);X=q.x+L*(.7+.22*k);Y=q.y-12-Math.sin(k*Math.PI)*17*W;rot=q.s*(.5-.35*k)}
+ else if(e<TKT[2]){const k=(e-TKT[1])/(TKT[2]-TKT[1]);X=q.x+L*(.92+.08*k);Y=q.y-12-Math.sin(k*Math.PI)*6*W;rot=q.s*.15*(1-k)}
+ else{const k=Math.min(1,(e-TKT[2])/420);X=q.x+L;Y=q.y-12-14*W*k*(2-k)-Math.sin((e-TKT[2])/260)*2.2*k}
+ const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;try{SFX.play(q.snd===1?'coin':'ui')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
+ const up=Math.max(0,Math.min(1,(e-TKT[2])/300)),out=Math.max(0,Math.min(1,(TKT[3]-e)/200)),gy=q.y;
+ x.save();x.globalAlpha=1;x.fillStyle='rgba(20,8,24,.35)';x.beginPath();x.ellipse(X,gy,9*W,3*W,0,0,7);x.fill();
+ if(up>0){x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,gy-92*W,0,gy);g.addColorStop(0,'rgba(255,220,120,0)');g.addColorStop(1,`rgba(255,214,110,${.55*up*out})`);x.fillStyle=g;x.beginPath();x.moveTo(X-7*W,gy-92*W);x.lineTo(X+7*W,gy-92*W);x.lineTo(X+15*W,gy);x.lineTo(X-15*W,gy);x.fill();
+  for(let i=0;i<2;i++){const k=((e/900)+i/2)%1;x.strokeStyle=`rgba(255,232,150,${(1-k)*.8*up*out})`;x.lineWidth=1.6;x.beginPath();x.ellipse(X,gy,(6+22*k)*W,(2+8*k)*W,0,0,7);x.stroke()}x.globalCompositeOperation='source-over'}
+ {const r=26*W,g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(255,236,150,${.75*Math.max(.55,up)})`);g.addColorStop(1,'rgba(255,214,90,0)');x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)}
+ const im=GIMG(TCIM.k),h=33*W;if(im.complete&&im.naturalWidth&&!q.fly){const w=h*im.naturalWidth/im.naturalHeight;x.save();x.translate(X,Y);x.rotate(rot);x.scale(Math.abs(sx)<.12?.12:sx,1);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+ x.fillStyle='#fff8d0';for(let i=0;i<4;i++){const k=(e/700+i/4)%1,a=i*1.57+e/900,r=(12+8*k)*W,s=Math.sin(k*Math.PI)*3*W,A=X+Math.cos(a)*r,B=Y+Math.sin(a)*r*.8;x.beginPath();x.moveTo(A,B-s);x.quadraticCurveTo(A,B,A+s,B);x.quadraticCurveTo(A,B,A,B+s);x.quadraticCurveTo(A,B,A-s,B);x.quadraticCurveTo(A,B,A,B-s);x.fill()}
+ if(up>0){x.globalAlpha=up*out;x.font=`900 ${Math.round(10*W)}px GameKR,"Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='center';x.lineWidth=3;x.lineJoin='round';x.strokeStyle='#4a1a3a';x.fillStyle='#ffe9a0';x.strokeText('보물상자 열쇠!',X,Y-26*W);x.fillText('보물상자 열쇠!',X,Y-26*W)}
+ if(e>=TKT[3]&&!q.fly){q.fly=1;const m=x.getTransform();tcFly(m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f,t)}
+ x.restore();if(q.fly)t.dr=null}
+{const _f=fxDraw;fxDraw=function(x){const r=_f.apply(this,arguments);try{tcKeyDraw(x)}catch(e){}return r}}
+/* 화면 좌표 → 상자(#main .dgn) 안 좌표: 세로 휴대폰은 화면을 눕혀 보여 주므로 기준점 3개로 거꾸로 계산 */
+function tcFly(cx,cy,t){const done=()=>{t.shown=performance.now();try{SFX.play('coin')}catch(e){}if(D&&D.tc===t)hud()},cv=$('#map'),box=cv&&cv.parentNode,chip=$('.tcui .k');if(!box||!chip)return done();
+ const P=[[0,0],[100,0],[0,100]].map(([l,p])=>{const i=document.createElement('i');i.style.cssText=`position:absolute;left:${l}px;top:${p}px;width:0;height:0`;box.appendChild(i);const r=i.getBoundingClientRect();i.remove();return[r.left,r.top]}),a=(P[1][0]-P[0][0])/100,b=(P[1][1]-P[0][1])/100,c=(P[2][0]-P[0][0])/100,d=(P[2][1]-P[0][1])/100,q=a*d-b*c||1;
+ const inv=(X,Y)=>{X-=P[0][0];Y-=P[0][1];return[(d*X-c*Y)/q,(a*Y-b*X)/q]},r=chip.getBoundingClientRect(),[ex,ey]=inv((r.left+r.right)/2,(r.top+r.bottom)/2);
+ /* 캔버스는 object-fit 으로 그려지므로 실제 그림 크기로 */ const cw=cv.offsetWidth,ch=cv.offsetHeight,fit=getComputedStyle(cv).objectFit,dpr=window.devicePixelRatio||1,s=fit==='none'?1/dpr:Math.min(cw/cv.width,ch/cv.height),sx=cv.offsetLeft+cw/2+(cx-cv.width/2)*s,sy=cv.offsetTop+ch/2+(cy-cv.height/2)*s;
+ const el=document.createElement('img');el.src=TCIM.k;el.alt='';el.className='tcfly';box.appendChild(el);const H=el.offsetHeight||40,mx=(sx+ex)/2+(ex-sx)*.05,my=Math.min(sy,ey)-H*1.2,K=[];
+ for(let i=0;i<=16;i++){const k=i/16,u=1-k;K.push({transform:`translate(${u*u*sx+2*u*k*mx+k*k*ex}px,${u*u*sy+2*u*k*my+k*k*ey}px) translate(-50%,-50%) rotate(${k*360}deg) scale(${1+.35*Math.sin(k*Math.PI)-.45*k})`})}
+ const A=el.animate(K,{duration:720,easing:'cubic-bezier(.45,.05,.6,1)',fill:'forwards'});let f=0;const fin=()=>{if(f)return;f=1;el.remove();done()};A.onfinish=fin;setTimeout(fin,1100)}
+/* 화면 표시: 미니맵 바로 아래. 이 층에 상자가 있을 때만 (열쇠 없음 = 흐리게, 얻으면 빛남, 상자를 열면 사라짐) */
+{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{tcCheck();const t=tcHere(),m=$('#hud .dmmw');if(t&&m&&!t.c.open){const d=document.createElement('div'),on=!!t.shown;d.className='tcui'+(on?' on':'')+(on&&performance.now()-t.shown<900?' pop':'');d.title=on?'보물상자 열쇠를 가지고 있어요':'이 층 몬스터 하나가 보물상자 열쇠를 갖고 있어요';
+  d.innerHTML=`<img class="b" src="${TCIM.c}" alt=""><span>${on?'열쇠 획득!':'열쇠 찾기'}</span><img class="k" src="${TCIM.k}" alt=""><b>${on?1:0}/1</b>`;m.appendChild(d)}}catch(e){}return r}}
+function tcOpen(c){if(c.open)return;const t=tcHere();if(t&&t.c===c&&!t.key){c.shk=performance.now();try{SFX.play('miss')}catch(e){}toast('잠겨 있어요. 이 층 몬스터 하나가 열쇠를 갖고 있어요');return}
+ c.open=true;c.oat=performance.now();if(t)t.dr=null;
+ const i=D.th||D.mart?Math.max(0,DSORD.indexOf(D.th||'mart')):Math.floor(D.floor/5),ex=onMap('a').some(u=>hasQ(u.m,'explorer'))?1.3:1,g=Math.round(R(TCG[0],TCG[1])*(1+TCGI*i)*ex);
+ D.runGold+=g;const out=[`골드 ${g}`];let w=Math.random()*TCL.reduce((s,l)=>s+l[0],0);const l=TCL.find(l=>(w-=l[0])<0)||TCL[1];out.push(l[1]()||TCL[1][1]());
+ try{SFX.play('chest');setTimeout(()=>SFX.play('coin'),220)}catch(e){}const [cx,cy]=C32(c);fxBurst(cx,cy-10,PAL.gold,26,90,800);fxAdd({t:'pillar',x:cx,y:cy,c:'#ffe07a',dur:700});
+ const s='보물상자: '+out.join(' · ');dlog(s,'gold');toast('🎁 '+s);save();hud();draw()}
+{const _a=chestAt;chestAt=function(x,y){if(D&&SCREEN==='dungeon'){const c=D.ch.find(c=>c.tre&&c.x===x&&c.y===y&&!c.open);if(c)return tcOpen(c)}return _a.apply(this,arguments)}}
+{const _d=chestDraw;chestDraw=function(x,c,T){if(!c.tre)return _d.apply(this,arguments);const im=GIMG(c.open?TCIM.o:TCIM.c);if(!im.complete||!im.naturalWidth)return;
+ const t=performance.now(),el=c.open?t-c.oat:0,w=T*(D.mart?1.25:.95),h=w*im.naturalHeight/im.naturalWidth,sk=c.shk&&t-c.shk<420?Math.sin((t-c.shk)/28)*2.4*(1-(t-c.shk)/420):0,cx=c.x*T+T/2+sk,by=c.y*T+T-3,k=c.open&&el<360?Math.sin(el/360*Math.PI)*.16:0;
+ x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle='rgba(20,8,24,.32)';x.beginPath();x.ellipse(cx,by-1,w*.5,w*.13,0,0,7);x.fill();
+ if(!c.open||el<1600){const a=c.open?Math.max(0,1-el/1600)*.75:.38+.16*Math.sin(t/420),r=w*(c.open?1.15:.95),G=x.createRadialGradient(cx,by-h*.45,0,cx,by-h*.45,r);G.addColorStop(0,`rgba(255,226,130,${a})`);G.addColorStop(1,'rgba(255,210,90,0)');x.fillStyle=G;x.fillRect(cx-r,by-h*.45-r,r*2,r*2)}
+ x.drawImage(im,cx-w*(1-k*.5)/2,by-h*(1+k),w*(1-k*.5),h*(1+k));
+ if(!c.open){x.fillStyle='#fff6c8';for(let i=0;i<3;i++){const p=(t/1500+i/3)%1,s=Math.sin(p*Math.PI)*w*.09,X=cx+[-.46,.42,.08][i]*w,Y=by-h*[.75,.55,1.08][i]-p*3;x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill()}}
+ x.restore()}}
+/* ===== 춘식이워치 「🚨 긴급탈출」 (2026-12-26 사용자) =====
+   끼이거나 길을 잃었을 때: 어디에 있든 마을 광장 한가운데(걷는 칸이 사방으로 가장 넓은 자리)로 옮김. 저장·퀘스트 진행은 건드리지 않음.
+   던전에서는 워치가 안 나오고 「귀환」이 어디서든 됨. 컷신 중에는 워치가 숨겨져 못 씀. */
+const ESCP=[.503,.681];
+function escGo(){if(D||SCREEN!=='village')return toast('마을에서 쓸 수 있어요. 던전에서는 「귀환」을 눌러 주세요');if(CUT.on)return toast('이야기 장면이 끝난 뒤에 쓸 수 있어요');
+ for(const k in TKEY)TKEY[k]=0;try{if(!$('#modal').hidden)closeModal()}catch(e){}
+ T2.pan='plaza';T2.x=ESCP[0];T2.y=ESCP[1];T2.face=0;T2.goal=null;T2.mv=0;T2.camX=T2.camY=null;try{SFX.play('door')}catch(e){}rTown2();toast('광장 한가운데로 옮겼어요')}
+{const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="esc"]')){const x=d.querySelector('[data-w="x"]');if(x){const b=document.createElement('button');b.dataset.w='esc';b.textContent='🚨 긴급탈출';x.parentNode.insertBefore(b,x);b.addEventListener('click',()=>setTimeout(escGo,0))}}return r}}
 /* ===== 모바일 가로 화면 ===== */
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
@@ -14615,7 +14693,7 @@ function pkDemo(n,a){const myRoom=()=>PKD.rooms.find(r=>r.seats.some(x=>x.uid===
 })();
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */
-window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,EVT,SK};
+window.__g={get D(){return D},get S(){return S},get B(){return B},move,pAttack,pSkill,pWait,RECIPE,itStat,P,ACT,BLD,canPlace,get BM(){return BM},bmBar,fl,get F(){return F},tacNow,inCombat,DEV,SK};
 window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advReq,canAdv,advOpts,mk:(b,l)=>mk(b,l),facCost,canCost,facMax,guildNeed,capOf,canWear,itemById,ownerOf,mkey,matLv,MAT,storeCap,MEAL,mealOk,POT,canPay,QOf,CHAIN,clinicCost,taxOf,SCOUT,dWalk:(x,y)=>dWalk(x,y),occAt:(x,y)=>occAt(x,y),onMap:s=>onMap(s),skLv,spLeft,skillsOf,stats,condOf,canSortie,GLV,BDEF,rcLock,craftCost,itPrice,get BM(){return BM},bmBar,canPlace,shopStock,CROP,HERB};
 }
 </script>
@@ -14627,7 +14705,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="dex70">도감 70% 채우기 (보상 확인용)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="pk7">세븐포커 열기 (컴퓨터 상대)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
+<button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="tchest">던전: 보물상자를 내 옆에 (열쇠는 가까운 몹)</button><button data-t="dex70">도감 70% 채우기 (보상 확인용)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="pk7">세븐포커 열기 (컴퓨터 상대)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
 <button data-t="ep6pre">EP.06 조건 맞추기 (EP.05 완료 3일 뒤 · 파티장 LV.50)</button>
 <button data-t="ep6wait">EP.06 EP.05 막 끝난 상태로 (수색 중 대사)</button>
 <button data-t="ep6weak">EP.06 3일 지남 · 파티장 LV.49 (강해지고 와 대사)</button>
@@ -14714,6 +14792,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq33'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.carH=Math.max(carH(),SQ33NEED);S.sq=S.sq||{};delete S.sq.SQ_033;S.res.carrot=Math.max(S.res.carrot|0,8);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq28'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.potH=Math.max(potH(),SQ28NEED);S.sq=S.sq||{};delete S.sq.SQ_028;S.food.p=Math.max(S.food.p|0,37);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
+ else if(t==='tchest'){try{M.hidden=true;__ev("if(!D||SCREEN!=='dungeon')toast('던전 안에서 눌러 주세요');else{const p=freeNear(D.px+2,D.py,4);if(p){D.tc=D.tc||{};if(tcHere()){const i=D.ch.indexOf(D.tc.c);if(i>=0)D.ch.splice(i,1)}if(tcPut(p)){D.tc.who=tcMobs().sort((a,b)=>cheb(a,D.lead)-cheb(b,D.lead))[0];hud();draw();toast('상자 = 바로 옆, 열쇠 = 가장 가까운 몹')}else toast('이 층에는 몹이 없어요')}}")}catch(e){alert(e.message)}}
  else if(t==='dex70'){try{M.hidden=true;__ev("if(!S)toast('게임을 시작한 뒤에 눌러 주세요');else{const d=dexSt();for(const k of dxKeys()){if(dxCnt()[0]>=dxNeed(70))break;if(d.g[k]==null)d.g[k]=S.day||1}save();toast('도감만 70% 채웠어요 (용병은 안 늘어남)')}")}catch(e){alert(e.message)}}
  else if(t==='hero6'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else{closeModal();const N=[];for(const k of ['raphael','nurse','fixer','smile','mech','scholar']){if(S.roster.some(m=>m.uq===k))continue;const u=UNIQ[k],m=mk(u.base,30);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);N.push(m)}save();render();if(!N.length)toast('여섯 명이 이미 있어요');else{(S.acqQ=S.acqQ||[]).push(...N.map(m=>({id:m.id,uq:m.uq})));save()}}")}catch(e){alert(e)}}
  else if(t==='doya'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else if(S.roster.some(m=>m.uq==='doya'))toast('도야가 이미 있어요');else if(S.roster.length>=capOf())toast('용병 자리가 가득 찼어요');else{closeModal();const u=UNIQ.doya,m=mk(u.base,u.lv);Object.assign(m,{name:u.name,job:u.job,uq:'doya',qk:(UQQK.doya||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);if(S.party.length<4)S.party.push(m.id);save();render();showAcquire(m)}")}catch(e){alert(e)}}
