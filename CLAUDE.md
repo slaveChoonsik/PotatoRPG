@@ -277,3 +277,10 @@
 - 터치 기기에서 세로로 처음 열면 shell.html 맨 앞 스크립트가 같은 주소를 iframe#rotfr 안에 다시 띄우고 90도 돌려 보여 줌. 바깥 페이지는 `<plaintext>`로 나머지를 읽지 않아 게임·auth.js·cloud.js가 한 번만 돈다. `?rot=0`이면 끔.
 - 틀 안(98-mobile.js INF): 전체 화면 요청 안 함, Google 로그인은 signInWithOAuth를 감싸 skipBrowserRedirect 후 top 창으로 이동(auth.js는 안 건드림).
 - 가로로 열었다가 세로로 돌린 사람은 「가로로 돌려 주세요」 화면의 단추로 저장 후 다시 열면 눕혀 보기로 들어감.
+
+## 사용자 그림 창 (2026-12-27) `28w-artwin.js` + `src/css/22-artwin.css`, 그림 `assets/ui/win/`
+- `AW(id,img,W,H)` = 그림 창(바깥 누르면 닫힘), 좌표는 그림 원본 픽셀 `AWP(W,H)(x,y,w,h)`, 글자는 창 폭 기준 cqw.
+- 화면만 바꾼 창(계산·저장 로직은 원래 파일 그대로): 전투 기록 `openMeter`(meter) · 가계부 `openLedger/ledR`(ledger) · 원정대 `expOpen/expPick/expNow`→`expArt`(exp, 왼쪽 6줄 쪽 넘김·오른쪽 양피지) · 길드 본부 `P.guild`(guild) · 길드 기록 `P.ginfo`(ginfo, 업적 12칸 쪽 넘김) · 길드 창고 `P.stash`(stash, 6×4칸·잠그기·판매) · 무기·방어구 상점 `P.shop`(wshop, 9칸·수량) · 저장·설정 `P.record`(settings) · 파티 전멸 `wipe` 감쌈(wipe).
+- 던전 소모품 5칸 바 `itembar.webp`(칸 자리 % 17-dbot.css), 눌릴 때 `slot_on.webp`, 전투 기록창 틀 `logpanel9.webp`(위 가운데 보석을 지운 9조각) + `logdia.webp`.
+- 그림 손질: `tools/defringe.py`(반투명 가장자리 흰 테두리 제거) → `tools/unline.py`(그림 속 '글자 자리 표시 막대'를 주변 색으로 지움, 끝에 d = 어두운 막대). 설정 그림의 슬라이더 손잡이도 지움(진짜 슬라이더를 올림).
+- 게이지(막대)는 그림의 홈 크기와 똑같이 꽉 차게(사용자 지시): 미터기 홈 x291~1302·y334/463/594/724 높이 51, 원정대 홈 x253~944, 길드 기록 홈 4열 x113/481/849/1217 폭 313·y503/658/814 높이 19.
