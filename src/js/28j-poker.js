@@ -75,7 +75,7 @@ function pkDraw(){const s=PK.st,h=s.hand,me=s.me,felt=$('#pkfelt'),bar=$('#pkbar
    const tgt=k=>k==='half'?cb+Math.floor((pot+call)/2):k==='full'?cb+pot+call:k==='ddadang'?cb*2:k==='bbing'?s.stake:0;
    const add=k=>Math.min(stk,Math.max(tgt(k),cb+s.stake)-mine);
    const B=(k,on,amt)=>`<button class="btn pkb ${k}" data-pk="act:${k}" ${on?'':'disabled'}>${PKACT[k]}${amt!=null?`<small>${numF(amt)}</small>`:''}</button>`;
-   b=B('die',true)+(call>0?B('call',true,Math.min(call,stk)):B('check',true))+(cb===0?B('bbing',stk>0,add('bbing')):B('ddadang',stk>call,add('ddadang')))+B('half',stk>call,add('half'))+B('full',stk>call,add('full'))+B('allin',stk>0,stk)+`<span class="pkhint pktm"><i style="width:${(Math.max(0,Math.min(100,(h.left||0)/20*100))*.828).toFixed(1)}%"></i><em>내 차례 · ${Math.ceil(h.left||0)}초</em></span>`}
+   b=B('die',true)+(call>0?B('call',true,Math.min(call,stk)):B('check',true))+(cb===0?B('bbing',stk>0,add('bbing')):B('ddadang',stk>call,add('ddadang')))+B('half',stk>call,add('half'))+B('full',stk>call,add('full'))+B('allin',stk>0,stk)+`<span class="pkhint pktm"><i style="width:${(Math.max(0,Math.min(100,(h.left||0)/20*100))*.814).toFixed(1)}%"></i><em>내 차례 · ${Math.ceil(h.left||0)}초</em></span>`}
   else b=`<span class="pkhint">${mp.allin?'올인 · 결과를 기다리는 중':'다른 플레이어 차례'}</span>`}
  else if(h&&h.phase==='pick')b=`<span class="pkhint">다른 플레이어가 공개할 카드를 고르는 중…${h.left!=null?` · ${Math.ceil(h.left)}초`:''}</span>`;
  else if(h&&h.phase==='done')b=`<span class="pkhint">${s.next_in!=null?`${s.next_in}초 뒤 다음 판`:''}</span>`;

@@ -8,5 +8,5 @@ function pkMyRank(cs){const c=(cs||[]).filter(x=>x!=null);if(!c.length)return'';
  const row=t.querySelector('.pks.p0 .pkcards');my.innerHTML='';if(!row||!row.children.length){my.hidden=true;return r}
  const s=PK.st,h=s&&s.hand,me=s&&s.me,p=h&&h.players&&h.players.find(x=>x.seat===me),res=h&&h.result&&h.result.players.find(x=>x.seat===me);
  const cs=res&&res.cards?res.cards:p?p.cards:[];const nm=res&&res.hand?res.hand:pkMyRank(cs);
- my.hidden=false;my.innerHTML=`<div class="pkmyr">${nm?`내 족보 <b>${esc(nm)}</b>`:'내 패'}${p&&p.folded?' <i>다이</i>':''}</div>`;my.appendChild(row);
+ my.hidden=false;my.innerHTML=`<div class="pkmyr"><span class="pkmyt">${nm?`<em>내 족보</em><b>${esc(nm)}</b>`:'내 패'}${p&&p.folded?' <i>다이</i>':''}</span></div>`;my.appendChild(row);{const pl=my.querySelector('.pkmyr');if(pl){let f=1;pl.style.fontSize='';const tx=pl.querySelector('.pkmyt'),cw=pl.clientWidth-117;const lb=pl.querySelector('em');if(tx&&lb&&tx.offsetWidth>cw)lb.remove();while(tx&&tx.offsetWidth>cw&&f>.5){f-=.05;pl.style.fontSize=(12*f)+'px';const bb=pl.querySelector('b');if(bb)bb.style.fontSize=(16*f)+'px'}}}
  }catch(e){console.error(e)}return r}}
