@@ -148,7 +148,10 @@ const UQ4={kail:{n:17,u:[11,12,13,14,15,16]},rina:{n:16,u:[11,12,13,14,15]}};
 for(const k in UQ4){const c=UQ4[k],p='assets/u/'+k+'4';UQ4[k]={...UNIQ[k],img:p+'.png?v=1',face:p+'_face.png?v=1',ws:p+'_w.png?v=2',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:c.u,l:[5,6,7,8,9,10],a:Array.from({length:23-c.n},(_,i)=>c.n+i)}}}
 /* 의사맨 ★4(서브퀘 #09): tools/doccut.py. fwk = 앞걷기 그림이 따로 있음 */
 UQ4.doctor={...UNIQ.doctor,img:'assets/u/doctor4.png?v=1',face:'assets/u/doctor4_face.png?v=2',ws:'assets/u/doctor4_w.png?v=1',S:120,lf:1,fwk:1,wf:{i:[0,1,2,3],d:[4,5,6,7,8,9,10,11],l:[12,13,14,15,16,17,18],u:[19,20,21,22,23,24,25],a:[26,27,28,29,30,31,32,33]}};
-const uq4=m=>!!(m&&m.uq&&UQ4[m.uq]&&(m.gup||m.gr)==='E'),uqK=m=>uq4(m)?m.uq+'4':m.uq,uqOf=m=>uq4(m)?UQ4[m.uq]:UNIQ[m.uq];
+/* ★5 카일·리나(2026-12-27 사용자 그림): tools/hero5krcut.py. 스킬·이펙트는 28q-hero5.js. 승급은 m.gup='L' (hero5Up) */
+const UQ5={kail:{title:'새벽별의 성검사',u5:{col:'#4a7aff',c2:'#ffe9a8',pt:['star','spark']}},rina:{title:'백합의 성검사',u5:{col:'#a060ff',c2:'#fff0ff',pt:['petal','spark']}}};
+for(const k in UQ5){const p='assets/u/'+k+'5';UQ5[k]={...UNIQ[k],...UQ5[k],gr:'L',img:p+'.png?v=1',face:p+'_face.png?v=1',ws:p+'_w.png?v=1',S:120,lf:1,wf:{i:[0,1,2,3,4],d:[5,6,7,8,9,10],u:[11,12,13,14,15,16],l:[5,6,7,8,9,10],a:[17,18,19,20,21,22]}}}
+const uq4=m=>!!(m&&m.uq&&UQ4[m.uq]&&(m.gup||m.gr)==='E'),uq5=m=>!!(m&&m.uq&&UQ5[m.uq]&&(m.gup||m.gr)==='L'),uqK=m=>uq5(m)?m.uq+'5':uq4(m)?m.uq+'4':m.uq,uqOf=m=>uq5(m)?UQ5[m.uq]:uq4(m)?UQ4[m.uq]:UNIQ[m.uq];
 function mercSpr(m){
  if(m.uq&&UNIQ[m.uq]){const u=uqOf(m);return{url:u.img,im:GIMG(u.img)}}
  if(JW[m.job]){const q=JW[m.job];return{url:q.img,im:GIMG(q.img)}}
@@ -287,7 +290,8 @@ const JOBS={
  diva:J('무대의 별','hea',2,'dancer','회복·버퍼','finale',{spd:1.3,atk:1.2,hp:1.1},null,{c:'#4a2e6a',d:'#24183a',g:'#ffd0ff'}),
  maestro:J('궁정악장','hea',2,'music','버퍼','encore',{spd:1.25,hp:1.15},null,{c:'#a82a8a',g:'#ffe070'})};
 const chain=j=>{const a=[];while(j){a.unshift(j);j=JOBS[j].from}return a};
-const skillsOf=m=>chain(m.job).map(j=>JOBS[j].sk);
+const SK5={kail:'starsword',rina:'lilyblade'}; /* ★5가 되면 직업은 그대로, 궁극기만 바뀜 */
+const skillsOf=m=>chain(m.job).map((j,i,a)=>i===a.length-1&&uq5(m)?SK5[m.uq]:JOBS[j].sk);
 /* ---------- 기벽: 용병마다 하나둘씩 타고나는 성격 (좋은 것·나쁜 것·양면) ---------- */
 const QK={
  tough:{n:'강철 피부',g:1,d:'방어 +15%'},swift:{n:'날랜 발',g:1,d:'속도 +15%'},brute:{n:'괴력',g:1,d:'공격 +12%'},lucky:{n:'행운아',g:1,d:'치명타 +6%'},

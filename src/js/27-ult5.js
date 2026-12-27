@@ -8,7 +8,7 @@
    입자 종류: fire ember feather mote cross spark star shadow petal snow heart paint foxfire card note */
 const CUT5=1500,U5DEF={col:'#ffb040',c2:'#fff2c0',pt:['star','mote']};
 const is5=u=>!!(u&&u.side==='a'&&u.m&&u.m.uq&&UNIQ[u.m.uq]&&(u.m.gr||'L')==='L');
-const u5Of=m=>(m&&UNIQ[m.uq]&&UNIQ[m.uq].u5)||U5DEF;
+const u5Of=m=>(m&&UNIQ[m.uq]&&((uqOf(m)||{}).u5||UNIQ[m.uq].u5))||U5DEF;
 /* 이동·행동 잠금: 컷인 중 / 궁극기 효과가 펼쳐지는 동안 */
 function ultLock(){if(!D)return false;const n=performance.now();if(D.c5)return true;
  if(D.ufx){const F=UFX[D.ufx.k];if(F&&n-D.ufx.at<F.dur-250)return true}
