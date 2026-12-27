@@ -49,7 +49,7 @@ async function pkSend(n,a){if(PK.busy)return;PK.busy=true;try{const r=await pkRp
 async function pkLeave(){clearInterval(PK.tm);PK.on=false;try{await pkRpc('pk_leave')}catch(e){}const o=$('#pkov');if(o)o.remove();pkLobby('자리에서 일어났어요. 남은 칩은 내 칩으로 돌아갔어요.')}
 let PKPOLL=0;async function pkPoll(){if(!PK.on||PKPOLL)return;PKPOLL=1;try{const s=await pkRpc('pk_state',{p_room:PK.room});if(!PK.on)return;if(s&&s.ok){if(s.gone||s.me==null){PK.on=false;clearInterval(PK.tm);const o=$('#pkov');if(o)o.remove();return pkLobby('테이블에서 나왔어요 (칩이 모자라거나 오래 자리를 비움).')}PK.st=s;pkDraw()}}catch(e){}finally{PKPOLL=0}}
 function pkDraw(){const s=PK.st,h=s.hand,me=s.me,felt=$('#pkfelt'),bar=$('#pkbar');if(!felt)return;
- const info=$('#pkinfo');if(info)info.textContent=`참가비 ${numF(s.stake)} · 내 칩 ${numF(s.stack|0)}`;
+ const info=$('#pkinfo');if(info)info.innerHTML=`<i>참가비 <b>${numF(s.stake)}</b></i><i>내 칩 <b>${numF(s.stack|0)}</b></i>`;
  /* 카드 소리: 새로 보인 카드 수가 늘면 */
  const nC=h&&h.players?h.players.reduce((a,p)=>a+((p.cards||[]).length),0):0;if(h&&(h.id!==PK.lastHid||nC>PK.lastN)){try{if(typeof CARDA!=='undefined')CARDA.play();}catch(e){}}PK.lastHid=h&&h.id;PK.lastN=nC;
  const pos=seat=>(seat-me+4)%4;   /* 0 아래(나) 1 왼쪽 2 위 3 오른쪽 */

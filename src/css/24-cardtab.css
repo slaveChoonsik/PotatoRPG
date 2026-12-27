@@ -1,0 +1,54 @@
+/* --- 카드 테이블(블랙잭·하이로우) 그림 바탕 (2026-12-27 사용자 그림 assets/casino/cardtab.webp 1672×941) ---
+   자리는 그림 픽셀 기준 %: 제목판 145~530×28~110 · 숫자 칸 1130~1280 / 1302~1455 × 38~100 · 닫기 1478~1570×25~118
+   딜러 자리 가운데 (835,281) · 플레이어 자리 가운데 (835,578) · 아래 띠 75~1590×790~910 */
+.csst:has(.bjtab){display:block;padding:0;gap:0;border-radius:.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.6);background:url(assets/casino/cardtab.webp?v=1) 0 0/100% 100% no-repeat}
+.csst:has(.bjtab) .cshd{position:absolute;inset:0;padding:0;pointer-events:none}
+.csst:has(.bjtab) .cshd>*{pointer-events:auto}
+.csst:has(.bjtab) .cshd>b{position:absolute;left:8.67%;top:2.98%;width:23%;height:8.7%;display:flex;align-items:center;justify-content:center;font-size:1.9cqw;white-space:nowrap}
+.csst:has(.bjtab) .cshd>small{position:absolute;left:35.2%;top:5.6%;margin:0;font-size:1cqw}
+.csst:has(.bjtab) .cswal{position:static}
+.csst:has(.bjtab) .cswal i{position:absolute;top:4%;height:6.6%;width:9.1%;box-sizing:border-box;background:none;border:0;padding:0 .9cqw 0 .5cqw;gap:.35cqw}
+.csst:has(.bjtab) .cswal i:nth-child(1){left:67.6%}.csst:has(.bjtab) .cswal i:nth-child(2){left:77.9%}
+.csst:has(.bjtab) .cswal b{min-width:0;flex:1;font-size:1.4cqw}.csst:has(.bjtab) .cswal em{display:none}
+.csst:has(.bjtab) .csx{position:absolute;left:88.9%;top:3.4%;width:4.5%;height:auto;aspect-ratio:1}
+.csst:has(.bjtab) .csbody.bjtab{position:absolute;inset:0;display:block;padding:0;border:0!important;border-radius:0;background:none!important}
+.bjtab .bjarea{position:absolute;inset:0;display:block}
+.bjtab .bjarea>*{position:absolute;left:50%;transform:translate(-50%,-50%)}
+.bjtab .bjc{width:5.6cqw;height:8cqw;margin-right:-1.1cqw}.bjtab .bjc b{font-size:1.25cqw}.bjtab .bjc b i{font-size:.9cqw}.bjtab .bjc em{font-size:2.8cqw}
+.bjtab .bjhand{min-width:16cqw}
+.bjtab .bjrow{min-height:0}
+/* 블랙잭: 딜러 줄 · 안내 · 내 줄 */
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(1){top:29.9%}
+.bjtab:not(.hltab) .bjarea>.csmsg{top:47.5%}
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(3){top:61.4%}
+.bjtab .bjrow .bjlb{width:8cqw}
+.bjtab .bjarea>.csmsg{min-height:0;width:max-content;max-width:52%;padding:.35cqw 1.4cqw;border-radius:2cqw;background:rgba(10,30,18,.72);box-shadow:0 0 0 .1cqw #d9a44188;font-size:1.35cqw}
+/* 하이로우: 지난 카드(위 자리) · 지금 카드+배율(아래 자리) · 안내(가운데) */
+.hltab .bjarea>.hlhist{top:29.9%;transform:translate(-50%,-50%) scale(.75);margin:0;min-height:0;transform-origin:50% 50%}
+.hltab .bjarea>.hlmain{top:61%}
+.hltab .bjarea>.csmsg{top:45%}
+.hltab .hlcur .bjc{width:7.2cqw;height:10.3cqw}.hltab .hlcur .bjc b{font-size:1.6cqw}.hltab .hlcur .bjc em{font-size:3.8cqw}
+.hltab .hlinfo{font-size:1.15cqw}.hltab .hlinfo b{font-size:1.4cqw}
+/* 아래 띠: 버튼 · 설명 / 기록은 탁자 위 어두운 벽 줄 */
+.bjtab .csctl{position:absolute;left:50%;top:87.6%;transform:translate(-50%,-50%);flex-wrap:nowrap;white-space:nowrap}
+.bjtab .csnote{position:absolute;left:50%;top:94.2%;transform:translateX(-50%);width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9cqw}
+.csst:has(.bjtab) .cslog{position:absolute;left:12%;right:12%;top:14.2%;justify-content:center;height:1.5cqw;padding:.15cqw 1cqw;border-radius:1cqw;background:rgba(20,6,24,.55);font-size:.9cqw}
+/* --- 세븐포커 테이블 그림 바탕 (2026-12-27 사용자 그림 assets/casino/pokertab.webp 1672×941) ---
+   위 자리 가운데 (832,245) · 왼쪽 (308,415) · 오른쪽 (1362,415) · 내 자리 (835,608) · 판돈 원 (832,421) */
+#pkov .pkt{position:relative;width:min(98vw,calc(96vh*16/9));height:auto;aspect-ratio:16/9;display:block;border:0;border-radius:10px;container-type:inline-size;background:url(assets/casino/pokertab.webp?v=1) 0 0/100% 100% no-repeat}
+#pkov .pktop{position:absolute;inset:0 0 auto 0;height:13%;padding:0;background:none}
+#pkov .pktop>b{position:absolute;left:8.67%;top:22.9%;width:23%;height:66.9%;display:flex;align-items:center;justify-content:center;font-size:1.9cqw;color:#ffd86b;text-shadow:0 .2cqw 0 #6a1a3a}
+#pkov .pktop span#pkinfo{position:static;flex:none;opacity:1}
+#pkov #pkinfo i{position:absolute;top:30.8%;height:50.8%;width:9.1%;display:flex;align-items:center;justify-content:center;gap:.4cqw;font-style:normal;font-size:.95cqw;color:#e8c8a0;white-space:nowrap}
+#pkov #pkinfo i b{position:static;width:auto;height:auto;display:inline;font-size:1.3cqw;color:#fff;text-shadow:none}
+#pkov #pkinfo i:nth-child(1){left:67.6%}#pkov #pkinfo i:nth-child(2){left:77.9%}
+#pkov .pktop .btn{position:absolute;left:88.4%;top:20.8%;width:5.5%;height:auto;aspect-ratio:1;padding:0;margin:0;border:0;border-radius:50%;background:radial-gradient(circle,#5a1a5c,#2a0a2e);color:#ffe9b0;font-size:.95cqw;font-weight:900;line-height:1.1;box-shadow:none}
+#pkov .pkfelt{position:absolute;inset:0;background:none;border:0}
+#pkov .pks{background:rgba(0,0,0,.28);border-color:transparent}
+#pkov .pks.p0{left:50%;top:64.6%;bottom:auto;transform:translate(-50%,-50%)}
+#pkov .pks.p1{left:18.4%;top:44.1%;transform:translate(-50%,-50%)}
+#pkov .pks.p2{left:49.8%;top:26%;transform:translate(-50%,-50%)}
+#pkov .pks.p3{left:81.5%;right:auto;top:44.1%;transform:translate(-50%,-50%)}
+#pkov .pkmid{left:49.8%;top:44.7%}
+#pkov .pkpot{background:none}
+#pkov .pkbar{position:absolute;left:4.5%;right:4.9%;top:84%;height:12.7%;min-height:0;padding:0 1%;box-sizing:border-box;background:none}
