@@ -13,7 +13,7 @@ const TCL=[ /* [확률 무게, 주는 함수 → 글자] */
  [15,()=>{S.tix=(S.tix||0)+1;return'노예소환권 1장'}]];
 const tcOk=()=>!!D&&!D.raid&&!D.novice;
 const tcHere=()=>D&&D.tc&&D.tc.put&&D.tc.flo===D.floor?D.tc:null;
-const tcFloor=()=>D.th&&DT()?R(1,Math.max(1,DT().F-1)):D.mart?R(1,2):D.floor+R(0,4);
+const tcFloor=()=>D.th==='dream'?D.floor+R(0,8):D.th&&DT()?R(1,Math.max(1,DT().F-1)):D.mart?R(1,2):D.floor+R(0,4);
 function tcSpot(){const q=[[D.px,D.py]],d=new Map([[D.px+','+D.py,0]]),L=[];
  for(let i=0;i<q.length;i++){const [x,y]=q[i],n=d.get(x+','+y);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(!d.has(k)&&dWalk(X,Y)){d.set(k,n+1);q.push([X,Y])}}L.push([x,y,n])}
  const U=onMap('e'),far=(x,y,r)=>U.every(u=>Math.max(Math.abs(u.x-x),Math.abs(u.y-y))>=(u.boss?r+2:r)),wide=(x,y)=>{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(!dWalk(x+a,y+b))return false;return true};

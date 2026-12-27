@@ -70,7 +70,7 @@ const EN={
 const FA={};const FIMG=n=>{if(!FA[n]){const im=new Image();im.onload=()=>{if(SCREEN==='dungeon')draw()};im.src='assets/f/'+n+'.png';FA[n]=im}return FA[n]};
 const isForest=f=>f<=5;
 const enSpr=t=>{const d=EN[t];if(d.src)return{url:d.src,im:GIMG(d.src),art:1};if(d.img)return{url:'assets/f/'+d.img+'.png',im:FIMG(d.img),art:1};if(t==='slime')return slime24();if(t==='bat')return bat24();const eb=ENB[t];if(eb){const p=d.pal;return hum24('e24:'+t,eb[0],{s:p.s,h:p.h,c:p.c,a:p.g,g:p.g,e:p.e==='#111'?'#111':p.e},(d.ov||[]).filter(w=>w!=='hat'&&w!=='hood'),eb[1])}return spr('e:'+t,d.grid||HUM,{...BP,...d.pal},(d.ov||[]).flatMap(w=>OV[w]))};
-const fmul=f=>f<=6?1+.25*(f-1):2.25+.2*(f-6);
+/* 꿈결 정원(28r)은 50층이라 골드가 너무 불지 않게 천천히 */const fmul=f=>typeof D!=='undefined'&&D&&D.th==='dream'?1+.06*(f-1):f<=6?1+.25*(f-1):2.25+.2*(f-6);
 function group(f){const a=group0(f),sw=a.find(t=>ETRAIT[t]==='swarm');if(sw&&Math.random()<.6)return Array.from({length:Math.max(2,R(3,5)+dif().grp)},()=>sw);return a}
 function group0(f){
  if(D&&D.mart){const pool=(DT()?DT().P():MARTP)[f]||MARTP[1];return Array.from({length:Math.max(1,(f===MLF()?R(1,2):R(1,Math.min(4,1+f)))+dif().grp)},()=>pick(pool))}

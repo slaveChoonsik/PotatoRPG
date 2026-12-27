@@ -160,7 +160,7 @@ function reap(){
    txt+=dHerb(.3,u.boss)+killRes(u);/* 옛 열쇠(S.keys)는 광진마트 황금 상자에만 씀 → 마트에서만 드랍. 층마다 나오는 보물상자 열쇠는 28k */if(D.mart&&!D.th&&Math.random()<(u.boss?1:Math.min(.9,(u.elite?.3:.035)*(DM().key||1)))){S.keys=(S.keys||0)+1;txt+=' · 황금 상자 열쇠 +1'}
    if(Math.random()<.12){D.runOre++;txt+=' · 광석'}
    dlog(txt,'gold');
-   for(const a of onMap('a')){const r=a.m;if(r.gst)continue;const b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
+   if(!dreamKill(u))for(const a of onMap('a')){const r=a.m;if(r.gst)continue;const b4=stats(r);r.xp+=Math.round(xp*xpMul(r));let up=false;while(r.lv<MAX_LV&&r.xp>=xpNeed(r.lv)){r.xp-=xpNeed(r.lv);r.lv++;up=true}if(r.lv>=MAX_LV)r.xp=0;
     if(up){const s=stats(r);Object.assign(a,{maxhp:s.hp,hp:s.hp,atk:Math.round(s.atk*Math.pow(1.15,D.altar||0)),def:s.def,spd:s.spd,crit:s.crit,lv:r.lv,skills:[ultOf(r)]});dlog(`${r.name} 레벨 업! Lv.${r.lv} (체력 +${s.hp-b4.hp} · 공격 +${s.atk-b4.atk} · 방어 +${s.def-b4.def} · 속도 +${s.spd-b4.spd})`,'gold');dpop(a.id,'LEVEL UP','crit');SFX.play('lvup');{const [lx,ly]=C32(a);fxAdd({t:'pillar',x:lx,y:ly,c:'#ffe07a',dur:700});fxAdd({t:'rise',x:lx,y:ly,glyph:'✦',pal:PAL.gold,n:6,dur:900})}if(advOpts(r).length&&canAdv(r)){toast(`${r.name}이(가) ${advOpts(r).some(([,j])=>j.aw)?'각성':'전직'}할 수 있어요! (여관)`);tut(advOpts(r).some(([,j])=>j.aw)?'awaken':'adv')}}}}
   else{u.m.hp=0;if(false){dlog(`${u.name}이(가) 끝내 숨을 거뒀어요… 장비는 길드 창고로 돌아왔어요.`,'red');killMerc(u.m);toast(`${u.name}이(가) 세상을 떠났어요`)}else dlog(`${u.name}이(가) 쓰러졌어요. 마을로 옮겨져 치료가 필요해요.`,'bad');
    if(u===D.lead){const n=onMap('a')[0];if(n){D.lead=n;syncLead(false);dlog(`${n.name}이(가) 앞장서요.`)}}}}
