@@ -1942,6 +1942,67 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .mlform .cdrow input{font-size:16px;padding:8px 10px}.cdlist{margin-top:16px;padding-top:12px;border-top:2px solid #e8b65a44}.cdlist .mlilab{margin-bottom:8px}
 .cdcode{letter-spacing:.04em;user-select:text;-webkit-user-select:text}
 @media (max-width:480px){.mlhead{flex-wrap:wrap}.mltabs{order:3;flex-basis:100%}}
+/* --- 카드 테이블(블랙잭·하이로우) 그림 바탕 (2026-12-27 사용자 그림 assets/casino/cardtab.webp 1672×941) ---
+   자리는 그림 픽셀 기준 %: 제목판 145~530×28~110 · 숫자 칸 1130~1280 / 1302~1455 × 38~100 · 닫기 1478~1570×25~118
+   딜러 자리 가운데 (835,281) · 플레이어 자리 가운데 (835,578) · 아래 띠 75~1590×790~910 */
+.csst:has(.bjtab){display:block;padding:0;gap:0;border-radius:.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.6);background:url(assets/casino/cardtab.webp?v=1) 0 0/100% 100% no-repeat}
+.csst:has(.bjtab) .cshd{position:absolute;inset:0;padding:0;pointer-events:none}
+.csst:has(.bjtab) .cshd>*{pointer-events:auto}
+.csst:has(.bjtab) .cshd>b{position:absolute;left:8.67%;top:2.98%;width:23%;height:8.7%;display:flex;align-items:center;justify-content:center;font-size:1.9cqw;white-space:nowrap}
+.csst:has(.bjtab) .cshd>small{position:absolute;left:35.2%;top:5.6%;margin:0;font-size:1cqw}
+.csst:has(.bjtab) .cswal{position:static}
+.csst:has(.bjtab) .cswal i{position:absolute;top:4%;height:6.6%;width:9.1%;box-sizing:border-box;background:none;border:0;padding:0 .9cqw 0 .5cqw;gap:.35cqw}
+.csst:has(.bjtab) .cswal i:nth-child(1){left:67.6%}.csst:has(.bjtab) .cswal i:nth-child(2){left:77.9%}
+.csst:has(.bjtab) .cswal b{min-width:0;flex:1;font-size:1.4cqw}.csst:has(.bjtab) .cswal em{display:none}
+.csst:has(.bjtab) .csx{position:absolute;left:88.9%;top:3.4%;width:4.5%;height:auto;aspect-ratio:1}
+.csst:has(.bjtab) .csbody.bjtab{position:absolute;inset:0;display:block;padding:0;border:0!important;border-radius:0;background:none!important}
+.bjtab .bjarea{position:absolute;inset:0;display:block}
+.bjtab .bjarea>*{position:absolute;left:50%;transform:translate(-50%,-50%)}
+.bjtab .bjc{width:5.6cqw;height:8cqw;margin-right:-1.1cqw}.bjtab .bjc b{font-size:1.25cqw}.bjtab .bjc b i{font-size:.9cqw}.bjtab .bjc em{font-size:2.8cqw}
+.bjtab .bjhand{min-width:16cqw}
+.bjtab .bjrow{min-height:0}
+/* 블랙잭: 딜러 줄 · 안내 · 내 줄 */
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(1){top:29.9%}
+.bjtab:not(.hltab) .bjarea>.csmsg{top:47.5%}
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(3){top:61.4%}
+.bjtab .bjrow .bjlb{width:8cqw}
+.bjtab .bjarea>.csmsg{min-height:0;width:max-content;max-width:52%;padding:.35cqw 1.4cqw;border-radius:2cqw;background:rgba(10,30,18,.72);box-shadow:0 0 0 .1cqw #d9a44188;font-size:1.35cqw}
+/* 하이로우: 지난 카드(위 자리) · 지금 카드+배율(아래 자리) · 안내(가운데) */
+.hltab .bjarea>.hlhist{top:29.9%;transform:translate(-50%,-50%) scale(.75);margin:0;min-height:0;transform-origin:50% 50%}
+.hltab .bjarea>.hlmain{top:61%}
+.hltab .bjarea>.csmsg{top:45%}
+.hltab .hlcur .bjc{width:7.2cqw;height:10.3cqw}.hltab .hlcur .bjc b{font-size:1.6cqw}.hltab .hlcur .bjc em{font-size:3.8cqw}
+.hltab .hlinfo{font-size:1.15cqw}.hltab .hlinfo b{font-size:1.4cqw}
+/* 아래 띠: 버튼 · 설명 / 기록은 탁자 위 어두운 벽 줄 */
+.bjtab .csctl{position:absolute;left:50%;top:87.6%;transform:translate(-50%,-50%);flex-wrap:nowrap;white-space:nowrap}
+.bjtab .csnote{position:absolute;left:50%;top:94.2%;transform:translateX(-50%);width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9cqw}
+.csst:has(.bjtab) .cslog{position:absolute;left:12%;right:12%;top:14.2%;justify-content:center;height:1.5cqw;padding:.15cqw 1cqw;border-radius:1cqw;background:rgba(20,6,24,.55);font-size:.9cqw}
+/* --- 세븐포커 테이블 그림 바탕 (2026-12-27 사용자 그림 assets/casino/pokertab.webp 1672×941) ---
+   위 자리 가운데 (832,245) · 왼쪽 (308,415) · 오른쪽 (1362,415) · 내 자리 (835,608) · 판돈 원 (832,421) */
+#pkov .pkt{position:relative;flex:none;width:1280px;height:720px;max-width:none;max-height:none;transform:scale(var(--pks,1));transform-origin:50% 50%;display:block;border:0;border-radius:10px;container-type:inline-size;background:url(assets/casino/pokertab.webp?v=1) 0 0/100% 100% no-repeat}
+#pkov .pktop{position:absolute;inset:0 0 auto 0;height:13%;padding:0;background:none}
+#pkov .pktop>b{position:absolute;left:8.67%;top:22.9%;width:23%;height:66.9%;display:flex;align-items:center;justify-content:center;font-size:1.9cqw;color:#ffd86b;text-shadow:0 .2cqw 0 #6a1a3a}
+#pkov .pktop span#pkinfo{position:static;flex:none;opacity:1}
+#pkov #pkinfo i{position:absolute;top:30.8%;height:50.8%;width:9.1%;display:flex;align-items:center;justify-content:center;gap:.4cqw;font-style:normal;font-size:.95cqw;color:#e8c8a0;white-space:nowrap}
+#pkov #pkinfo i b{position:static;width:auto;height:auto;display:inline;font-size:1.3cqw;color:#fff;text-shadow:none}
+#pkov #pkinfo i:nth-child(1){left:67.6%}#pkov #pkinfo i:nth-child(2){left:77.9%}
+#pkov .pktop .btn{position:absolute;left:88.4%;top:20.8%;width:5.5%;height:auto;aspect-ratio:1;padding:0;margin:0;border:0;border-radius:50%;background:radial-gradient(circle,#5a1a5c,#2a0a2e);color:#ffe9b0;font-size:.95cqw;font-weight:900;line-height:1.1;box-shadow:none}
+#pkov .pkfelt{position:absolute;inset:0;background:none;border:0}
+#pkov .pks{background:rgba(0,0,0,.28);border-color:transparent}
+#pkov .pks.p0{left:50%;top:64.6%;bottom:auto;transform:translate(-50%,-50%)}
+#pkov .pks.p1{left:18.4%;top:44.1%;transform:translate(-50%,-50%)}
+#pkov .pks.p2{left:49.8%;top:26%;transform:translate(-50%,-50%)}
+#pkov .pks.p3{left:81.5%;right:auto;top:44.1%;transform:translate(-50%,-50%)}
+#pkov .pkmid{left:49.8%;top:44.7%}
+#pkov .pkpot{background:none}
+#pkov .pkbar{position:absolute;left:4.5%;right:4.9%;top:84%;height:12.7%;min-height:0;padding:0 1%;box-sizing:border-box;background:none}
+/* 크기는 1280×720으로 고정하고 화면에 맞게 통째로 줄임(28q-pkscale.js --pks) — 휴대폰에서 글자·카드가 넘치던 것 */
+/* 족보·딴 칩·건 칩은 자리 옆으로 빼서 자리 높이가 테두리를 넘지 않게 */
+#pkov .pks .pkhand,#pkov .pks .pkwon{position:absolute;left:100%;margin-left:8px;white-space:nowrap;text-shadow:0 1px 3px #000}
+#pkov .pks .pkhand{top:38%}#pkov .pks .pkwon{top:58%}
+#pkov .pks.p3 .pkhand,#pkov .pks.p3 .pkwon{left:auto;right:100%;margin:0 8px 0 0}
+#pkov .pks .pkbet{position:absolute;right:100%;top:50%;margin-right:8px;white-space:nowrap}
+#pkov .pks.p1 .pkbet{right:auto;left:50%;top:100%;transform:translateX(-50%);margin:4px 0 0}
 
 /* 카일·리나 ★5 승급 연출 (28q-hero5.js) */
 #e4up.five .ss{height:min(15vh,11vw)}#e4up.z2 .s2b{opacity:1;transform:none;transition-delay:.18s}
@@ -14804,7 +14865,7 @@ async function pkSend(n,a){if(PK.busy)return;PK.busy=true;try{const r=await pkRp
 async function pkLeave(){clearInterval(PK.tm);PK.on=false;try{await pkRpc('pk_leave')}catch(e){}const o=$('#pkov');if(o)o.remove();pkLobby('자리에서 일어났어요. 남은 칩은 내 칩으로 돌아갔어요.')}
 let PKPOLL=0;async function pkPoll(){if(!PK.on||PKPOLL)return;PKPOLL=1;try{const s=await pkRpc('pk_state',{p_room:PK.room});if(!PK.on)return;if(s&&s.ok){if(s.gone||s.me==null){PK.on=false;clearInterval(PK.tm);const o=$('#pkov');if(o)o.remove();return pkLobby('테이블에서 나왔어요 (칩이 모자라거나 오래 자리를 비움).')}PK.st=s;pkDraw()}}catch(e){}finally{PKPOLL=0}}
 function pkDraw(){const s=PK.st,h=s.hand,me=s.me,felt=$('#pkfelt'),bar=$('#pkbar');if(!felt)return;
- const info=$('#pkinfo');if(info)info.textContent=`참가비 ${numF(s.stake)} · 내 칩 ${numF(s.stack|0)}`;
+ const info=$('#pkinfo');if(info)info.innerHTML=`<i>참가비 <b>${numF(s.stake)}</b></i><i>내 칩 <b>${numF(s.stack|0)}</b></i>`;
  /* 카드 소리: 새로 보인 카드 수가 늘면 */
  const nC=h&&h.players?h.players.reduce((a,p)=>a+((p.cards||[]).length),0):0;if(h&&(h.id!==PK.lastHid||nC>PK.lastN)){try{if(typeof CARDA!=='undefined')CARDA.play();}catch(e){}}PK.lastHid=h&&h.id;PK.lastN=nC;
  const pos=seat=>(seat-me+4)%4;   /* 0 아래(나) 1 왼쪽 2 위 3 오른쪽 */
@@ -15479,6 +15540,10 @@ Object.assign(BFXJ,{kail5:{sl:'k5_sl',h:'k5_hit',c:'burst_star',big:1},rina5:{sl
 function hero5Up(m){if(!m||!UQ5[m.uq]||uq5(m))return m;const h0=stats(m).hp;m.gup='L';m.gr='L';if(m.hp>0)m.hp=Math.min(stats(m).hp,m.hp+Math.max(0,stats(m).hp-h0));save();return m}
 async function hero5Fx(m){if(!m||!UQ5[m.uq])return;await Promise.all([imgReady(`assets/u/${m.uq}5_full.png${FV[m.uq+'5']}`,4000),imgReady(`assets/acq/${m.uq}5.jpg?v=2`,4000)]);await ep4UpFx(m,{five:1,top:'CHARACTER POWER UP',t1:'5성 승급 성공!'});
  await new Promise(res=>{const d=document.createElement('div');d.id='acq5';d.innerHTML=`<img src="assets/acq/${m.uq}5.jpg?v=2" alt="${esc(UNIQ[m.uq].name)} ★5"><i>화면을 누르면 계속</i>`;let gone=0;const go=()=>{if(gone)return;gone=1;d.classList.add('out');setTimeout(()=>{d.remove();res()},300)};d.onclick=go;document.body.append(d);if(window.EP0AUTO)setTimeout(go,900)})}
+/* 세븐포커 테이블: 1280×720 그대로 그리고 화면 크기에 맞게 통째로 줄임(2026-12-27 — 휴대폰에서 글자·카드가 그림 자리를 넘쳤음). CSS 24-cardtab.css 의 --pks */
+function pkFit(){const t=document.querySelector('#pkov .pkt');if(!t)return;t.style.setProperty('--pks',Math.min(innerWidth*.98/1280,innerHeight*.96/720).toFixed(4))}
+addEventListener('resize',pkFit);
+{const _t=pkTable;pkTable=function(){const r=_t.apply(this,arguments);pkFit();return r}}
 /* ===================== 꿈결 정원 (50층 던전, 2026-12-27 사용자 맵 4장 · 이름 임시) =====================
    사용자: 「새로운 던전 50층짜리고 레벨 1부터 초기화야 이 던전 한해서」
    - 이 던전 안에서만 파티 전원이 「꿈 레벨」(D.dr.lv)로 싸움. 들어가면 Lv.1, 던전 안에서 적을 잡아 함께 오르고(한 층을 다 잡으면 약 1레벨), 나오면 원래 레벨·체력 그대로.
