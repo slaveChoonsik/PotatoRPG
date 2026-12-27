@@ -12,4 +12,4 @@ create or replace function public.rank_consts() returns jsonb language sql immut
 revoke all on function public.rank_consts() from public, anon, authenticated;
 
 -- 확인용 쿼리 (결과: true)
---   select public.rank_consts()->'jobs' ? 'idolheal' as ok;
+--   select public.rank_consts()->'jobs' ? 'baldtective' as ok;

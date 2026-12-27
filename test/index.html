@@ -4568,7 +4568,7 @@ function u2logIc(l){const t=l.t||'';const k=/회복|HP를/.test(t)?'heal':/방�
 function u2bar(v,m,cls,txt){const p=Math.max(0,Math.min(1,m?v/m:0));return`<div class="u2bar ${cls||''}"><i style="right:calc(1.6% + 96.8% * ${(1-p).toFixed(4)});${p<=0?'display:none':''}"></i><b>${txt}</b></div>`}
 function hud(){
  const h=$('#hud');if(!h||!D)return;const L=D.lead,pm=(D.party||[]).filter(u=>inRun(u.m)),loot=Object.values(D.runMats).reduce((a,b)=>a+b,0);
- const tn=DT()?`${DT().n}`:D.mart?'마트':D.novice?'견습 숲길':D.raid?'심연의 왕좌':'지하 던전',tf=DT()?(DT().fl?DT().fl(D.floor):`${D.floor} / ${DT().F}층`):D.mart?`${D.floor} / 3층`:D.novice?`${D.floor} / 3층`:D.raid?(D.rleft!=null?`남은 ${Math.max(0,D.rleft)}턴`:'레이드'):`${D.floor}층`;
+ const tn=DT()?`${DT().hn||DT().n}`:D.mart?'마트':D.novice?'견습 숲길':D.raid?'심연의 왕좌':'지하 던전',tf=DT()?(DT().fl?DT().fl(D.floor):`${D.floor} / ${DT().F}층`):D.mart?`${D.floor} / 3층`:D.novice?`${D.floor} / 3층`:D.raid?(D.rleft!=null?`남은 ${Math.max(0,D.rleft)}턴`:'레이드'):`${D.floor}층`;
  const card=u=>{const f=u2face(u.m),g=Math.floor(u.gauge||0);return`<div class="pcard u2fr ${u.hp<=0?'dead':''}"><div class="pf ${f.c}" style="background-image:url('${f.u}')"></div><div class="pr"><div class="pn">${esc(u.name)}<small>Lv.${dLv(u.m)}</small></div>${u2bar(u.hp,u.maxhp,'',`${Math.max(0,Math.ceil(u.hp))} / ${u.maxhp}`)}${u2bar(g,100,'ult',`궁극기 ${g}%`)}</div>${u===L?'<span class="star">✦</span>':''}<span class="dst2">${Object.keys(u.st).filter(k=>STN[k]).map(k=>`<i title="${STN[k]}">${II('st_'+k,'s')}</i>`).join('')}</span></div>`};
  let lead='';
  if(L){const f=u2face(L.m),g=Math.floor(L.gauge||0),jb=JOBS[L.m.job],uq=L.m.uq&&UNIQ[L.m.uq],P=[L,...(D.party||[]).filter(u=>u!==L&&u.on&&u.hp>0)].slice(0,4);
@@ -4582,7 +4582,7 @@ function hud(){
  const runInfo=[`골드 ${D.runGold}`,`광석 ${D.runOre}`,`열쇠 ${S.keys||0}`,loot?`부산물 ${loot}`:'',D.runHerbs&&(D.runHerbs.r+D.runHerbs.b+D.runHerbs.g)?`약초 ${D.runHerbs.r+D.runHerbs.b+D.runHerbs.g}`:''].filter(Boolean).join(' · ');
  h.innerHTML=`${tacNow()&&L?`<div class="tacb">⚔ 전술 — <b>${esc(L.name)}</b> 차례${D.tq&&D.tq.length?` · 다음: ${D.tq.filter(u=>u.on&&u.hp>0).map(u=>esc(u.name)).join(', ')}`:' · 이 행동 뒤 적 차례'}</div>`:''}
  <div class="u2 pcards">${pm.map(card).join('')}</div>
- <div class="u2 dfl ${tn.length>3||(D.bossFloor&&!D.bossDead)?'long':''}"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b>${tf}</b></div>
+ <div class="u2 dfl ${tn.length>3||tf.length>9||(D.bossFloor&&!D.bossDead)?'long':''}"><span>${DT()?DT().ic:'⛏'} ${tn}</span>${D.bossFloor&&!D.bossDead?'<span class="bossb" title="수호자가 있는 층">👑</span>':''}<b${tf.length>12?` style="font-size:${Math.round(1200/tf.length)}%!important"`:''}>${tf}</b></div>
  <div class="u2 dmmw u2fr gem"><canvas id="mini" width="${D.W*8}" height="${D.H*8}" aria-label="미니맵"></canvas></div>
  
  ${(D.tsum||[]).length?`<div class="tsum"><b>이번 턴</b> ${D.tsum.join('')}</div>`:''}
@@ -15733,7 +15733,7 @@ const DRBOSS={10:'mr_golem',20:'bboss',30:'iboss',40:'kboss',50:'ros'};
 const DRP=[['fairy','shroom','islime','ibud'],['fairy','ibunny','mr_turf','ibud','iwisp'],['ifairy','ibat','shroom','iwisp','ghost'],['ifairy','ifox','icrys','cgrim','iwisp'],['ifairy','ifox','igolem','ghost','ispike']];
 const DRGR={},DRPOOL={};PZONE.dream={};
 {const row=h=>{const n=BigInt('0x'+h).toString(2);return'0'.repeat(53-n.length)+n};DRMAPS.forEach((q,i)=>{const f=i+1;DRGR[f]={W:53,H:30,g:q[4].split('.').map(row),st:q[1],ex:q[2]};DRPOOL[f]=DRP[Math.min(4,Math.floor(i/10))];if(f<DRF)PZONE.dream[f]=q[3]})}
-DTH.dream={n:'꿈결 정원',ic:'🌙',F:DRF,G:()=>DRGR,img:f=>`assets/dream/f${f}.webp?v=1`,P:()=>DRPOOL,CH:{},bz:'dream',clear:u=>dreamClear(u),n0:f=>f%10===0?1:3,fl:f=>`${f}층 · ${DRNM(f)}`,
+DTH.dream={n:'꿈결 정원',hn:'꿈결',ic:'🌙',F:DRF,G:()=>DRGR,img:f=>`assets/dream/f${f}.webp?v=1`,P:()=>DRPOOL,CH:{},bz:'dream',clear:u=>dreamClear(u),n0:f=>f%10===0?1:3,fl:f=>`${f}층 · ${DRNM(f)}`,
  get boss(){return DRBOSS[DRF]},get mid(){const f=D&&D.floor;return f&&f<DRF&&DRBOSS[f]?f:-1},get midBoss(){return DRBOSS[D&&D.floor]||DRBOSS[10]}};
 BINFO.dream={t:'꿈에 나타난 환영',c:'#9ab8ff',min:['fairy','iwisp'],pats:['slam','charge','curse','charge']};
 WCAP_TH.dream=4;if(!DSORD.includes('dream'))DSORD.push('dream');

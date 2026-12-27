@@ -12,7 +12,7 @@ const DRBOSS={10:'mr_golem',20:'bboss',30:'iboss',40:'kboss',50:'ros'};
 const DRP=[['fairy','shroom','islime','ibud'],['fairy','ibunny','mr_turf','ibud','iwisp'],['ifairy','ibat','shroom','iwisp','ghost'],['ifairy','ifox','icrys','cgrim','iwisp'],['ifairy','ifox','igolem','ghost','ispike']];
 const DRGR={},DRPOOL={};PZONE.dream={};
 {const row=h=>{const n=BigInt('0x'+h).toString(2);return'0'.repeat(53-n.length)+n};DRMAPS.forEach((q,i)=>{const f=i+1;DRGR[f]={W:53,H:30,g:q[4].split('.').map(row),st:q[1],ex:q[2]};DRPOOL[f]=DRP[Math.min(4,Math.floor(i/10))];if(f<DRF)PZONE.dream[f]=q[3]})}
-DTH.dream={n:'꿈결 정원',ic:'🌙',F:DRF,G:()=>DRGR,img:f=>`assets/dream/f${f}.webp?v=1`,P:()=>DRPOOL,CH:{},bz:'dream',clear:u=>dreamClear(u),n0:f=>f%10===0?1:3,fl:f=>`${f}층 · ${DRNM(f)}`,
+DTH.dream={n:'꿈결 정원',hn:'꿈결',ic:'🌙',F:DRF,G:()=>DRGR,img:f=>`assets/dream/f${f}.webp?v=1`,P:()=>DRPOOL,CH:{},bz:'dream',clear:u=>dreamClear(u),n0:f=>f%10===0?1:3,fl:f=>`${f}층 · ${DRNM(f)}`,
  get boss(){return DRBOSS[DRF]},get mid(){const f=D&&D.floor;return f&&f<DRF&&DRBOSS[f]?f:-1},get midBoss(){return DRBOSS[D&&D.floor]||DRBOSS[10]}};
 BINFO.dream={t:'꿈에 나타난 환영',c:'#9ab8ff',min:['fairy','iwisp'],pats:['slam','charge','curse','charge']};
 WCAP_TH.dream=4;if(!DSORD.includes('dream'))DSORD.push('dream');
