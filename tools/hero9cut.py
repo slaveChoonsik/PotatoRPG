@@ -20,8 +20,11 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'angel4':('hero4angel','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
  'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'banana':('hero4ban','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바나나 대머리
+ 'ramen':('hero4ram','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 라면 대머리
+ 'windsw':('hero4wind','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바람검사 대머리(공격 줄이 큰 그림 아래까지 옴)
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
-SKIN=set()   # hero7cut 에서 씀
+SKIN={'banana','ramen'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
@@ -38,7 +41,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'icemage'}
+BARCLR={'icemage','windsw','banana','ramen'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -50,7 +53,7 @@ def barclr(S):
             ids,cnt=np.unique(al[q][l[q]==i+1],return_counts=True)
             for j in ids[ids>0]:
                 yy,xx=np.where(al==j)
-                if (xx.max()-xx.min())>=2.2*(yy.max()-yy.min()): kill.add(int(j))
+                if (xx.max()-xx.min())>=2.2*(yy.max()-yy.min()) and yy.max()-yy.min()<45: kill.add(int(j))
             S[max(0,q[0].start-9):q[0].stop+9,max(0,q[1].start-12):q[1].stop+12,3]=0
     if kill: S[...,3][np.isin(al,list(kill))]=0
 def sheet(k):
@@ -64,7 +67,7 @@ def sheet(k):
         if a<30: continue
         comp.append(dict(i=i+1,y0=q[0].start,y1=q[0].stop,x0=q[1].start,x1=q[1].stop,a=a))
     big=max([c for c in comp if c['x0']<W*.2],key=lambda c:c['a'])
-    sp=[c for c in comp if c is not big and c['x1']>=big['x1']+20 and 70<=c['y1']-c['y0']<=260 and c['a']>2500]
+    sp=[c for c in comp if c is not big and (c['x1']>=big['x1']+20 or c['y0']>=big['y1']+10) and 70<=c['y1']-c['y0']<=260 and c['a']>2500]
     sp.sort(key=lambda c:(c['y0']+c['y1'])/2)
     rows=[];
     for c in sp:
@@ -92,7 +95,7 @@ def sheet(k):
         rows[ri]=out
     if len(rows[2])>6 and k in SKIN:   # 휘두른 자국이 따로 떨어진 시트: 살색이 있는 덩어리(사람)만
         def skin(c): q=S[c['y0']:c['y1'],c['x0']:c['x1']][l[c['y0']:c['y1'],c['x0']:c['x1']]==c['i']];return ((q[:,0]>225)&(q[:,1]>170)&(q[:,1]<225)&(q[:,2]>150)&(q[:,2]<215)).mean()
-        rows[2]=[c for c in rows[2] if skin(c)>.12]
+        md=np.median([c['a'] for c in rows[2]]);rows[2]=[c for c in rows[2] if c['a']>=.55*md and skin(c)>.04]
     n=[len(r) for r in rows];print(k,'줄',n,[(int(min(q['y0'] for q in r)),int(max(q['y1'] for q in r))) for r in rows])
     assert n[0]>=6 and n[1]>=12 and n[2]>=6,(k,n)
     st=rows[0][:5] if n[0]>=7 else rows[0][:4]+rows[0][:1]   # 대기 4장인 시트
@@ -144,9 +147,14 @@ def sheet(k):
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
     return len(F)
+FACEBOX={'banana':(.14,.0,.82)}
 FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
 def face(k,B,fr):
     """얼굴 192: 위쪽에서 살색 덩어리(얼굴)를 찾아 머리 전체(모자·후광 포함)가 들어가는 정사각형"""
+    if k in FACEBOX:   # 모자·후드로 얼굴 살색이 갈라지는 용병: 큰 그림에서 직접 정한 자리(가로 비율 x, 세로 비율 y, 크기 = 가로 비율)
+        fx_,fy_,fz_=FACEBOX[k];z=int(B.shape[1]*fz_);sx=int(B.shape[1]*fx_);sy=int(B.shape[0]*fy_)
+        P=np.zeros((z,z,4),'float32');ax,ay=max(0,sx),max(0,sy);bx,by=min(B.shape[1],sx+z),min(B.shape[0],sy+z);P[ay-sy:by-sy,ax-sx:bx-sx]=B[ay:by,ax:bx]
+        im(rs(P,1,(192,192))).save(O+f'u/{k}_face.png');return
     h=int(B.shape[0]*min(.7,fr+.15));q=B[:h];R,G,Bb,A=q[...,0],q[...,1],q[...,2],q[...,3]
     sk=(A>200)&(R>215)&(G>165)&(Bb>130)&(R-Bb>25)&(R-G<70);l2,n2=ni.label(ni.binary_opening(sk,iterations=2),E8);cs=ni.sum(l2>0,l2,range(1,n2+1))
     mi=1+int(np.argmax(cs));yy,xx=np.where(l2==mi);y0,y1,x0,x1=yy.min(),yy.max(),xx.min(),xx.max();w=x1-x0
@@ -164,9 +172,12 @@ def face(k,B,fr):
         for j in range(1,n2+1):
             if cs[j-1]>=cs[mi-1]*.08:
                 y_,x_=np.where(l2==j);ok=(y_-oy>=0)&(y_-oy<z)&(x_-ox>=0)&(x_-ox<z);sk2[y_[ok]-oy,x_[ok]-ox]=1
-        hm=ni.binary_dilation(ni.binary_fill_holes(ni.binary_closing(sk2,iterations=6)),iterations=9)
-        cy0=int(y1-oy-(y1-y0)*.05);col=np.zeros_like(hm);col[cy0:,max(0,int(x0-ox-w*.08)):int(x1-ox+w*.08)]=1
+        h0=ni.binary_fill_holes(ni.binary_closing(sk2,iterations=6));hm=ni.binary_dilation(h0,iterations=5)|(ni.binary_dilation(h0,iterations=14)&(P[...,:3].max(-1)<70))
+        cy0=int(y1-oy-(y1-y0)*.05);col=np.zeros_like(hm);col[cy0:,max(0,int(x0-ox+w*.02)):int(x1-ox-w*.02)]=1
         P[...,3][~(hm|col)]=0
+        l5,n5=ni.label(P[...,3]>20,E8)
+        if n5>1: c5=ni.sum(l5>0,l5,range(1,n5+1));P[...,3][~ni.binary_dilation(l5==1+int(np.argmax(c5)),iterations=1)]=0
+        P[...,3][~ni.binary_dilation(ni.binary_opening(P[...,3]>20,iterations=3),iterations=3)]=0
     im(rs(P,1,(192,192))).save(O+f'u/{k}_face.png')
 def grid(p,rows=4,cols=4,t=26):
     """4×4 이펙트 시트를 칸마다 (덩어리 가운데로 칸을 정함)"""
