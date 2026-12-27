@@ -1,0 +1,27 @@
+/* 세븐포커 베팅 단추 그림(2026-12-27 사용자 시트, tools/pkbcut.py → assets/casino/pkb/) */
+#pkov .pkbar{left:43%;gap:3px}
+#pkov .pkbar .pkb{width:101px;height:45px;min-width:0;padding:0 0 3px;border:0;border-radius:0;box-shadow:none;background:url(assets/casino/pkb/check.webp?v=1) center/100% 100% no-repeat;justify-content:center;color:#fff;font-size:15px;font-weight:900;line-height:1;text-shadow:0 1px 0 #000,0 0 3px #000,0 0 2px #000;filter:none;transition:transform .08s}
+#pkov .pkbar .pkb small{font-size:10.5px;line-height:1;margin-top:1px;font-weight:800;opacity:1;color:#ffe9a8;letter-spacing:-.2px}
+#pkov .pkbar .pkb.die{background-image:url(assets/casino/pkb/die.webp?v=1)}
+#pkov .pkbar .pkb.check{background-image:url(assets/casino/pkb/check.webp?v=1)}
+#pkov .pkbar .pkb.call{background-image:url(assets/casino/pkb/call.webp?v=1)}
+#pkov .pkbar .pkb.bbing{background-image:url(assets/casino/pkb/bbing.webp?v=1)}
+#pkov .pkbar .pkb.ddadang{background-image:url(assets/casino/pkb/ddadang.webp?v=1)}
+#pkov .pkbar .pkb.half{background-image:url(assets/casino/pkb/half.webp?v=1)}
+#pkov .pkbar .pkb.full{background-image:url(assets/casino/pkb/full.webp?v=1)}
+#pkov .pkbar .pkb.allin{width:117px;height:54px;margin:0 -4px 0 -2px;padding:0 0 8px;background-image:url(assets/casino/pkb/allin.webp?v=1);color:#fff4c8}
+#pkov .pkbar .pkb:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+#pkov .pkbar .pkb:active:not(:disabled){transform:translateY(1px);background-image:url(assets/casino/pkb/press.webp?v=1);color:#4a2a00;text-shadow:0 1px 0 #fff6,0 0 2px #fff4}
+#pkov .pkbar .pkb:active:not(:disabled) small{color:#5a3400}
+#pkov .pkbar .pkb:disabled{opacity:1;background-image:url(assets/casino/pkb/off.webp?v=1);color:#d0d0d0;cursor:default}
+#pkov .pkbar .pkb:disabled small{color:#bbb}
+/* 내 차례 남은 시간: 막대 틀 그림 */
+#pkov .pkbar .pktm{position:absolute;right:0;bottom:100%;margin:0 0 2px;width:186px;height:57px;background:url(assets/casino/pkb/timer.webp?v=1) center/100% 100% no-repeat}
+#pkov .pkbar .pktm i{position:absolute;left:8.6%;right:auto;top:37%;height:29%;border-radius:9px;background:linear-gradient(#ffe68a,#e8a52a 60%,#c27a12);transition:width .9s linear;transform-origin:left;box-shadow:inset 0 1px 0 #fff8}
+#pkov .pkbar .pktm em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:2px;font-style:normal;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000}
+/* 내 족보 이름표 */
+#pkov .pkmyr{position:relative;width:226px;height:81px;box-sizing:border-box;padding:24px 10px 0 64px;border:0;border-radius:0;background:url(assets/casino/pkb/rank.webp?v=1) 0 0/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:#5a2a00;font-size:13px;font-weight:900;text-shadow:0 1px 0 #fff7;margin-bottom:-6px}
+#pkov .pkmyr b{color:#7a1020;font-size:17px;margin:0;text-shadow:0 1px 0 #fff9}
+#pkov .pkmyr i{font-size:12px;font-style:normal;color:#fff;background:#7a2030;border-radius:8px;padding:0 6px;text-shadow:none}
+/* 내 자리는 카드가 아래로 빠져 낮으니 족보·딴 칩을 위아래로 나눔 */
+#pkov .pks.p0 .pkhand{top:auto;bottom:50%}#pkov .pks.p0 .pkwon{top:50%}

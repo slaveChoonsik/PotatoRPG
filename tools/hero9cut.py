@@ -19,9 +19,14 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'gym':('hero4gym','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
  'angel4':('hero4angel','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
+<<<<<<< HEAD
  'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}
 SKIN=set()   # hero7cut 에서 씀
 SOFT=set();WPN=set()
+=======
+ 'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
+>>>>>>> 6d6211d2a3c7b313013c4f21a1776e15d45df7d8
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
 def rs(p,s,z=None):   # 곱한 알파로 줄여 가장자리에 흰빛이 안 생기게
@@ -37,8 +42,24 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
+BARCLR={'icemage'}
+def barclr(S):
+    """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
+    띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
+    R,G,B,A=S[...,0],S[...,1],S[...,2],S[...,3];dk=(A>200)&(R<135)&(G<95)&(B<160)&(R-G>20)&(B>G)
+    l,n=ni.label(ni.binary_closing(dk,iterations=3),E8);al,_=ni.label(A>30,E8);kill=set()
+    for i,q in enumerate(ni.find_objects(l)):
+        h=q[0].stop-q[0].start;w=q[1].stop-q[1].start
+        if h>=14 and w>=2.5*h and (l[q]==i+1).mean()>.55:
+            ids,cnt=np.unique(al[q][l[q]==i+1],return_counts=True)
+            for j in ids[ids>0]:
+                yy,xx=np.where(al==j)
+                if (xx.max()-xx.min())>=2.2*(yy.max()-yy.min()): kill.add(int(j))
+            S[max(0,q[0].start-9):q[0].stop+9,max(0,q[1].start-12):q[1].stop+12,3]=0
+    if kill: S[...,3][np.isin(al,list(kill))]=0
 def sheet(k):
     d,sh,acq,fx,ult,fr=H[k];S=rd(f'/home/claude/{d}/src/{sh}.png');S[...,3]=np.where(S[...,3]<20,0,S[...,3])
+    if k in BARCLR: barclr(S)
     l,o=labels(S);W=S.shape[1]
     comp=[]
     for i,q in enumerate(o):
@@ -78,8 +99,12 @@ def sheet(k):
         rows[2]=[c for c in rows[2] if skin(c)>.12]
     n=[len(r) for r in rows];print(k,'줄',n,[(int(min(q['y0'] for q in r)),int(max(q['y1'] for q in r))) for r in rows])
     assert n[0]>=6 and n[1]>=12 and n[2]>=6,(k,n)
+<<<<<<< HEAD
     st=rows[0][:5] if n[0]>=7 else rows[0][:4]+rows[0][:1]   # 대기 4장인 시트
     order=st+rows[1][:12]+rows[2][:6]
+=======
+    order=rows[0][:5]+rows[1][:12]+rows[2][:6]
+>>>>>>> 6d6211d2a3c7b313013c4f21a1776e15d45df7d8
     T=108;hs=lambda L:[c['y1']-c['y0'] for c in L]
     RS=[T/np.median(hs(rows[0][:5]))]*5+[T/np.median(hs(rows[1][:6]))]*6+[T/np.median(hs(rows[1][6:12]))]*6+[T/np.percentile(hs(rows[2][:6]),25)]*6   # 줄마다 서 있는 키를 맞춤
     F=[]
@@ -119,6 +144,10 @@ def sheet(k):
         if c2['x0']>=bx[2]-5 and c2['x1']<=bx[3]+5 and c2['y0']>=bx[0]-5 and c2['y1']<=bx[1]+5: m[c2['y0']:c2['y1'],c2['x0']:c2['x1']]|=l[c2['y0']:c2['y1'],c2['x0']:c2['x1']]==c2['i']
     m[l==big['i']]=1;m=ni.binary_dilation(m,iterations=2)&(S[...,3]>0)
     yy,xx=np.where(m);B=S[yy.min():yy.max()+1,xx.min():xx.max()+1].copy();B[...,3]=np.where(m[yy.min():yy.max()+1,xx.min():xx.max()+1],B[...,3],0)
+    if k in BARCLR:   # 큰 그림 둘레의 떨어진 작은 조각(! 표시·반짝이)은 버림
+        l4,n4=ni.label(B[...,3]>0,E8);c4=ni.sum(l4>0,l4,range(1,n4+1));mx=c4.max()
+        B[...,3][np.isin(l4,[j+1 for j in range(n4) if c4[j]<mx*.03])]=0
+        yy,xx=np.where(B[...,3]>0);B=B[yy.min():yy.max()+1,xx.min():xx.max()+1]
     im(rs(B,520/B.shape[0])).save(O+f'u/{k}_full.png')
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
@@ -138,6 +167,14 @@ def face(k,B,fr):
     Y1=int(y1+(y1-y0)*.12);z=max(X1-X0,Y1-top);cx=(X0+X1)/2;sx=int(cx-z/2);sy=Y1-z
     P=np.zeros((z,z,4),'float32');ax,ay=max(0,sx),max(0,sy);bx,by=min(B.shape[1],sx+z),min(B.shape[0],sy+z);P[ay-sy:by-sy,ax-sx:bx-sx]=B[ay:by,ax:bx]
     l3,n3=ni.label(P[...,3]>60,E8);c3=ni.sum(l3>0,l3,range(1,n3+1));P[...,3][~ni.binary_dilation(l3==1+int(np.argmax(c3)),iterations=2)]=0
+    if k in BARCLR:   # 민머리 옆에 걸친 무기 끝(지팡이 머리 등)은 지움: 머리(살색 덩어리 둘레)와 턱 아래 옷깃만 남김
+        sk2=np.zeros(P.shape[:2],bool);oy,ox=sy,sx;yy,xx=np.where(l2==mi)
+        for j in range(1,n2+1):
+            if cs[j-1]>=cs[mi-1]*.08:
+                y_,x_=np.where(l2==j);ok=(y_-oy>=0)&(y_-oy<z)&(x_-ox>=0)&(x_-ox<z);sk2[y_[ok]-oy,x_[ok]-ox]=1
+        hm=ni.binary_dilation(ni.binary_fill_holes(ni.binary_closing(sk2,iterations=6)),iterations=9)
+        cy0=int(y1-oy-(y1-y0)*.05);col=np.zeros_like(hm);col[cy0:,max(0,int(x0-ox-w*.08)):int(x1-ox+w*.08)]=1
+        P[...,3][~(hm|col)]=0
     im(rs(P,1,(192,192))).save(O+f'u/{k}_face.png')
 def grid(p,rows=4,cols=4,t=26):
     """4×4 이펙트 시트를 칸마다 (덩어리 가운데로 칸을 정함)"""
