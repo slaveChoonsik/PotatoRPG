@@ -145,3 +145,6 @@
 #wpov .wpn{text-align:center;font-size:1.05cqw;color:#d8c8d8}
 #wpov .wpmsg{display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15cqw;line-height:1.6;color:#eadcea;padding:0 2cqw}
 #wpov .wpgo{color:#f4e6f4;text-shadow:0 .15cqw 0 #3a1a3a;font-size:1.5cqw}
+/* 그림 창 안의 흐린 글자(.dim)는 둘레 글자 크기를 따름 — 휴대폰에서 13px로 커져 옆 글자와 겹치던 것(2026-12-28) */
+.awst .dim,#ledov .ldy .dim{font-size:inherit}
+.stinfo small,.awst .shinfo small{white-space:normal;word-break:keep-all;overflow-wrap:break-word}

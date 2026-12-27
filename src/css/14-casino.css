@@ -124,3 +124,5 @@
 .sltab>div{grid-template-columns:repeat(2,auto);justify-content:center;gap:.35cqw 3cqw}
 .sltab span{margin-left:.6cqw}
 .slttl small{color:#fff;text-shadow:0 .1cqw .2cqw #000,0 0 .3cqw #000;font-weight:800}
+.slttl b{line-height:1.1}
+.cslink{min-height:0;line-height:1.3;vertical-align:middle}

@@ -14,7 +14,7 @@ openMeter=function(){const R=MTR,P=AWP(1672,941);
   let h=`<div class="awt" style="${P(560,92,550,82)}"><b>📊 전투 기록</b>${R?`<small>${D?'지금 던전':'지난 던전'} · ${R.fl?R.fl+'층까지 · ':''}${tm} · 지속 피해(화상·독)는 딜량에 안 들어가요</small>`:''}</div>
    <button class="awx" data-ms="x" style="${P(1505,106,92,92)}" aria-label="닫기">✕</button>`;
   h+=MTRK.map(([q,t],i)=>`<button class="awtab${q===k?' on':''}" data-ms="${q}" style="${P([128,612,1074][i],208,[468,446,474][i],70)}">${t} <small>${L.length?sum(q):''}</small></button>`).join('');
-  if(!L.length){h+=`<p class="awemp" style="${P(120,300,1440,500)}">아직 기록이 없어요.<br>던전에 다녀오면 용병별 딜량·힐량을 볼 수 있어요.</p>`}
+  if(!L.length){h+=`<p class="awemp" style="${P(120,300,1440,500)}"><span class="awpill">아직 기록이 없어요.<br>던전에 다녀오면 용병별 딜량·힐량을 볼 수 있어요.</span></p>`}
   else{const col=MTRK.find(x=>x[0]===k)[2],tot=L.reduce((a,b)=>a+b[k],0)||0,mx=Math.max(1,...L.map(x=>x[k]));
    L.slice().sort((a,b)=>b[k]-a[k]).slice(0,4).forEach((x,i)=>{const y=298+i*130;
     h+=`<img class="awface rnd" src="${faceOf(x.m)}" alt="" style="${P(150,y+12,100,100)}">
@@ -70,7 +70,7 @@ function expArt(){const E=expS(),on=E.on,P=AWP(1672,941),st=AW('exov','assets/ui
    h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${g.ic}</span>
    <div class="exrt${can?'':' off'}" style="${P(258,iy-2,690,th+2)}"><b>${esc(g.n)} ${can?'':'🔒'}</b><small>원정대장 Lv.${g.lv} 이상 · ${g.d}일 · 💰 약 ${numF(g.g*g.d)} · 🥔 ${g.p*g.d}개/명 · 특별 보상 ${g.tix+g.w4}%</small></div>
    <div class="exrb lv" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,bl/g.lv*100)}%"></i><small>${can?'갈 수 있어요':`원정대장 Lv.${g.lv}까지 ${g.lv-bl}`}</small></div>`}});
- if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></p>`;
+ if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}"><span class="awpill">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></span></p>`;
  if(pages>1)h+=`<button class="expg" data-ex="pg" data-v="-1" style="${P(994,146,40,355)}" ${EXPG?'':'disabled'}>▲</button><button class="expg" data-ex="pg" data-v="1" style="${P(994,505,40,355)}" ${EXPG<pages-1?'':'disabled'}>▼</button>
   <i class="expgt" style="${P(1004,150+EXPG*(710/pages),20,710/pages)}"></i>`;
  /* 오른쪽 양피지 */
@@ -152,7 +152,7 @@ P.stash=function(){closeModal();const P_=AWP(1602,981),st=AW('stov','assets/ui/w
  L.slice(STPG*24,STPG*24+24).forEach((x,i)=>{const c=i%6,r=(i/6)|0,k=STT==='eq'?'i'+x.id:'m'+x,on=STSEL===k;
   const ic=STT==='eq'?(x.wt!=null?wIcon(x,'big'):ASL[x.slot]!=null?aIcon(x,'big'):II(x.rc,'big')):II(x.split(':')[0],'big');
   h+=`<button class="stc${on?' on':''}" data-st="sel" data-v="${k}" style="${P_(gx[c],gy[r],134,136)}">${ic}${STT==='eq'?(ownerOf(x)?'<i class="own">E</i>':'')+(x.lock?'<i class="lk">🔒</i>':''):`<b>×${S.mats[x]}</b>`}</button>`});
- if(!L.length)h+=`<p class="awemp" style="${P_(110,300,905,600)}">${STT==='eq'?'보관 중인 장비가 없어요.':'부산물이 없어요.'}</p>`;
+ if(!L.length)h+=`<p class="awemp" style="${P_(110,300,905,600)}"><span class="awpill">${STT==='eq'?'보관 중인 장비가 없어요.':'부산물이 없어요.'}</span></p>`;
  if(pages>1)h+=`<button class="expg" data-st="pg" data-v="-1" style="${P_(1028,300,28,300)}" ${STPG?'':'disabled'}>▲</button><button class="expg" data-st="pg" data-v="1" style="${P_(1028,605,28,300)}" ${STPG<pages-1?'':'disabled'}>▼</button>`;
  /* 오른쪽 자세히 */
  let it=null,mk=null;if(STSEL&&STSEL[0]==='i')it=its.find(x=>'i'+x.id===STSEL);if(STSEL&&STSEL[0]==='m'&&S.mats[STSEL.slice(1)]>0)mk=STSEL.slice(1);

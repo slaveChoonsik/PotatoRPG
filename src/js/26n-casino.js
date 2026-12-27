@@ -116,7 +116,7 @@ function slClose(){if(SL.spin)return;SL.auto=0;const o=$('#slov');if(o)o.remove(
 function slR(){const W=1672,H=941,st=uiOv('slov',CASA+'slotbg.webp'+CASV,W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),b=SL.bet,can=!SL.spin&&S.coin>=b;
  const btn=(k,x,y,s,act,off,tip,cl='')=>`<button class="slb ${cl}" style="${X(x,y,s,s)}" data-sl="${act}" ${off?'disabled':''} aria-label="${tip}" title="${tip}"><img src="${CASA}b_${k}.webp${CASV}" alt=""><img class="p" src="${CASA}b_${k}${k==='close'?'':'_p'}.webp${CASV}" alt=""></button>`;
  let h=`<div class="slval" style="${X(60,92,330,80)}">${CCS()}<span><em>코인</em><b>${numF(S.coin)}</b></span></div><div class="slval" style="${X(1290,92,330,80)}">${II('potato')}<span><em>감자</em><b>${numF(casPot())}</b></span></div>`;
- h+=`<button class="slttl" style="${X(590,84,490,96)}" data-sl="table"><b>감자 슬롯</b><small>배당표 보기 ▸</small></button>`;
+ h+=`<button class="slttl" style="${X(590,70,490,80)}" data-sl="table"><b>감자 슬롯</b><small>배당표 보기 ▸</small></button>`;
  h+=[468,722,976].map((x,i)=>`<div class="slreel" id="slr${i}" style="${X(x,272,229,388)}">${slReel(i)}</div>`).join('');
  h+=`<div class="slwin" id="slwin" style="${X(468,272,737,388)}"></div>`;
  h+=`<div class="slbox" style="${X(497,745,196,80)}"><em>베팅</em><b>${numF(b)}</b></div><div class="slbox" style="${X(737,745,196,80)}"><em>당첨</em><b>${SL.last?'+'+numF(SL.last):'-'}</b></div><div class="slbox msg" style="${X(977,745,196,80)}" id="slmsg">${esc(SL.auto?`자동 ${SL.auto}회 남음`:SL.msg)}</div>`;

@@ -292,3 +292,10 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 #wmenu .wm{max-height:calc(100dvh - 188px);overflow:auto}
 @media (max-height:560px){#wmenu .wm{top:84px;width:480px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 94px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
  #wmenu .wm .t,#wmenu .wm .x{grid-column:1/-1}#wmenu button{padding:7px 10px;font-size:13px}}
+/* 빈 목록 안내 글자: 칸 선 위에 바로 얹지 않고 어두운 이름표 위에(2026-12-28 사용자 「이상한 부분 다 고쳐」) */
+.awpill{display:inline-block;padding:.7cqw 2cqw;border-radius:1.4cqw;background:rgba(22,6,30,.86);box-shadow:0 0 0 .12cqw #d9a44199;color:#f6e6ff;line-height:1.6;text-align:center}
+.bgemp{opacity:1}.bgemp .awpill{font-size:1.5cqw;color:#e8d6f4}
+.bgnone{align-items:center;text-align:center}.bgnone small{color:#d8c3e8;font-size:1.25cqw}
+.bgbtn.bgdim{opacity:1;background:rgba(30,10,36,.62)!important;border-radius:1.2cqw;pointer-events:none}
+.fgmet p{white-space:nowrap;letter-spacing:-.02cqw}
+#petacq:not(.eq) .pic{width:min(56%,34vh)} /* 낮은 화면에서 카드 위가 잘리던 것 */

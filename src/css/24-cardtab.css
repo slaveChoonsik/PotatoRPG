@@ -69,3 +69,12 @@
 #pkov .pkbar{left:52%;right:4.9%;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
 #pkov .pkbar .pkb{min-width:62px;padding:6px 6px}
 #pkov .pkbar .pkhint{white-space:nowrap;margin-left:4px}
+/* 블랙잭: 카드는 그림 속 칸 가운데, 이름·점수는 칸 왼쪽(오른쪽에 같은 폭 빈칸을 둬서 카드가 정확히 가운데) */
+.bjtab:not(.hltab) .bjarea>.bjrow{justify-content:center;gap:0}
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(1){width:33.3%}
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(3){width:42%}
+.bjtab:not(.hltab) .bjrow .bjlb{width:7.5cqw;flex:none;text-align:center}
+.bjtab:not(.hltab) .bjrow::after{content:'';width:7.5cqw;flex:none}
+.bjtab:not(.hltab) .bjrow .bjhand{flex:none;min-width:0;display:flex;justify-content:center}
+.bjtab .bjc.ghost{margin-right:.5cqw}.bjtab .bjc.ghost:last-child{margin-right:0}
+.bjtab:not(.hltab) .bjhand .bjc:last-child{margin-right:0}

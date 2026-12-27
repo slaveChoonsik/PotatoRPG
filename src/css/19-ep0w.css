@@ -7,3 +7,4 @@
 .ep0w .ep0fd:hover{background:#7a3a7a}
 .ep0w.fold .ep0o{display:none}
 @media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:24px;height:24px;font-size:11px}}
+.ep0w .ep0o{background:rgba(255,248,236,.96)} /* 뒤 건물 간판 글자가 비쳐 보이던 것 */

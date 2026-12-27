@@ -562,6 +562,13 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 #wmenu .wm{max-height:calc(100dvh - 188px);overflow:auto}
 @media (max-height:560px){#wmenu .wm{top:84px;width:480px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 94px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
  #wmenu .wm .t,#wmenu .wm .x{grid-column:1/-1}#wmenu button{padding:7px 10px;font-size:13px}}
+/* 빈 목록 안내 글자: 칸 선 위에 바로 얹지 않고 어두운 이름표 위에(2026-12-28 사용자 「이상한 부분 다 고쳐」) */
+.awpill{display:inline-block;padding:.7cqw 2cqw;border-radius:1.4cqw;background:rgba(22,6,30,.86);box-shadow:0 0 0 .12cqw #d9a44199;color:#f6e6ff;line-height:1.6;text-align:center}
+.bgemp{opacity:1}.bgemp .awpill{font-size:1.5cqw;color:#e8d6f4}
+.bgnone{align-items:center;text-align:center}.bgnone small{color:#d8c3e8;font-size:1.25cqw}
+.bgbtn.bgdim{opacity:1;background:rgba(30,10,36,.62)!important;border-radius:1.2cqw;pointer-events:none}
+.fgmet p{white-space:nowrap;letter-spacing:-.02cqw}
+#petacq:not(.eq) .pic{width:min(56%,34vh)} /* 낮은 화면에서 카드 위가 잘리던 것 */
 /* ===== EP.0 컷신 ===== */
 body.cutmode .hudv,body.cutmode .vpad,body.cutmode .t2ex,body.cutmode .gearb,body.cutmode .ghint,body.cutmode #tprompt,body.cutmode .t2nm,body.cutmode #joy,body.cutmode #joyt,body.cutmode .ep0w,body.cutmode .tutor{opacity:0!important;pointer-events:none!important}
 body::before,body::after{content:'';position:fixed;left:0;right:0;height:0;background:#000;z-index:8600;transition:height .5s;pointer-events:none}
@@ -1450,6 +1457,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sltab>div{grid-template-columns:repeat(2,auto);justify-content:center;gap:.35cqw 3cqw}
 .sltab span{margin-left:.6cqw}
 .slttl small{color:#fff;text-shadow:0 .1cqw .2cqw #000,0 0 .3cqw #000;font-weight:800}
+.slttl b{line-height:1.1}
+.cslink{min-height:0;line-height:1.3;vertical-align:middle}
 /* --- 블랙잭 (27g-bj.js) · #csov 틀 안 --- */
 .bjtab{flex-direction:column;align-items:center;justify-content:space-between;gap:.6cqw;background:radial-gradient(ellipse at 50% 45%,#2f6a4a 0,#1f4a34 55%,#14301f 100%)!important;border-color:#d9a441!important}
 .bjarea{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw}
@@ -1713,6 +1722,7 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .ep0w .ep0fd:hover{background:#7a3a7a}
 .ep0w.fold .ep0o{display:none}
 @media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:24px;height:24px;font-size:11px}}
+.ep0w .ep0o{background:rgba(255,248,236,.96)} /* 뒤 건물 간판 글자가 비쳐 보이던 것 */
 /* 세븐포커 (28j-poker.js) */
 .pkmod .pkwarn{background:#3a2a10;border:1px solid #c9a35a55}
 .pkmod .pkbank .pkbal{display:flex;gap:18px;font-size:15px;margin-bottom:6px}.pkmod .pkbal b{color:#ffd84a}
@@ -1929,6 +1939,9 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 #wpov .wpn{text-align:center;font-size:1.05cqw;color:#d8c8d8}
 #wpov .wpmsg{display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15cqw;line-height:1.6;color:#eadcea;padding:0 2cqw}
 #wpov .wpgo{color:#f4e6f4;text-shadow:0 .15cqw 0 #3a1a3a;font-size:1.5cqw}
+/* 그림 창 안의 흐린 글자(.dim)는 둘레 글자 크기를 따름 — 휴대폰에서 13px로 커져 옆 글자와 겹치던 것(2026-12-28) */
+.awst .dim,#ledov .ldy .dim{font-size:inherit}
+.stinfo small,.awst .shinfo small{white-space:normal;word-break:keep-all;overflow-wrap:break-word}
 
 /* 코드로 아이템 받기 (28m-code.js, 2026-12-27 사용자): 우편함 창의 탭 */
 .mltabs{scrollbar-width:none}.mltabs::-webkit-scrollbar{display:none}.mltabs button{flex:none}
@@ -2013,6 +2026,15 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 #pkov .pkbar{left:52%;right:4.9%;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
 #pkov .pkbar .pkb{min-width:62px;padding:6px 6px}
 #pkov .pkbar .pkhint{white-space:nowrap;margin-left:4px}
+/* 블랙잭: 카드는 그림 속 칸 가운데, 이름·점수는 칸 왼쪽(오른쪽에 같은 폭 빈칸을 둬서 카드가 정확히 가운데) */
+.bjtab:not(.hltab) .bjarea>.bjrow{justify-content:center;gap:0}
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(1){width:33.3%}
+.bjtab:not(.hltab) .bjarea>.bjrow:nth-child(3){width:42%}
+.bjtab:not(.hltab) .bjrow .bjlb{width:7.5cqw;flex:none;text-align:center}
+.bjtab:not(.hltab) .bjrow::after{content:'';width:7.5cqw;flex:none}
+.bjtab:not(.hltab) .bjrow .bjhand{flex:none;min-width:0;display:flex;justify-content:center}
+.bjtab .bjc.ghost{margin-right:.5cqw}.bjtab .bjc.ghost:last-child{margin-right:0}
+.bjtab:not(.hltab) .bjhand .bjc:last-child{margin-right:0}
 
 /* 카일·리나 ★5 승급 연출 (28q-hero5.js) */
 #e4up.five .ss{height:min(15vh,11vw)}#e4up.z2 .s2b{opacity:1;transform:none;transition-delay:.18s}
@@ -3476,8 +3498,8 @@ function openBag(tab){if(tab&&BG.tab!==tab){BG.tab=tab;BG.sel=0}const W=1448,H=1
  h+=`<div class="bggrid" data-t="${BG.tab}" style="${X(113,357,786,637.5)}"><div style="height:${rows/5*100}%">`;
  for(let idx=0;idx<L.length;idx++){const o=L[idx];h+=`<button class="bgsl ${idx===BG.sel?'on':''}" style="${PX(CX[idx%6],Math.floor(idx/6)*BP,122,116,786,rows*BP)};--gc:${o.c||'#f0c890'}" data-bg="s" data-v="${idx}">${o.ic}${o.q!=null&&!o.st?`<b>${numF(o.q)}</b>`:''}${o.st?`<em>${o.st}</em><b class="bgen">+${o.en}</b>`:''}${o.lock?'<u>🔒</u>':''}</button>`}
  h+='</div></div>';if(rows>5)h+=`<div class="bgbar" style="${X(903,357,8,626)}"><i style="height:${5/rows*100}%"></i></div>`;
- if(!L.length)h+=`<div class="bgemp" style="${X(113,560,786,80)}">비어 있어요</div>`;
- const o=L[BG.sel];if(o){h+=`<div class="bgic" style="${X(966,360,112,112)}">${o.ic}</div><div class="bgnm" style="${X(1090,360,236,112)}"><b style="color:${o.c||'#fff3e6'}">${esc(o.n)}</b>${o.g?`<small style="color:${o.c}">${o.g}${o.st?' · '+o.st+' · +'+o.en:''}</small>`:''}</div><div class="bgl2" style="${X(966,505,358,68)}">${o.l2}</div><div class="bgd" style="${X(966,600,358,165)}">${o.d}</div>`;
+ if(!L.length)h+=`<div class="bgemp" style="${X(113,560,786,80)}"><span class="awpill">비어 있어요</span></div>`;
+ const o=L[BG.sel];if(!o){h+=`<div class="bgnm bgnone" style="${X(966,360,358,112)}"><small>아이템을 고르면 여기에 자세히 나와요.</small></div>`;for(const y of [806,898])h+=`<div class="bgbtn off bgdim" style="${X(957,y,378,74)}"></div>`}if(o){h+=`<div class="bgic" style="${X(966,360,112,112)}">${o.ic}</div><div class="bgnm" style="${X(1090,360,236,112)}"><b style="color:${o.c||'#fff3e6'}">${esc(o.n)}</b>${o.g?`<small style="color:${o.c}">${o.g}${o.st?' · '+o.st+' · +'+o.en:''}</small>`:''}</div><div class="bgl2" style="${X(966,505,358,68)}">${o.l2}</div><div class="bgd" style="${X(966,600,358,165)}">${o.d}</div>`;
   for(const [k,y] of [['b1',806],['b2',898]]){const b=o[k];h+=b?`<button class="bgbtn ${b.off?'off':''}" style="${X(957,y,378,74)}" data-bg="a" data-a="${b.a}" data-v="${b.v==null?'':b.v}">${b.t}</button>`:`<div class="bgbtn off" style="${X(957,y,378,74)}"></div>`}}
  st.innerHTML=h;
  {const g=st.querySelector('.bggrid'),b=st.querySelector('.bgbar'),th=b&&b.firstElementChild,mv=()=>{if(th)th.style.top=g.scrollTop/g.scrollHeight*100+'%'};g.scrollTop=keep;g.onscroll=mv;mv();
@@ -3959,7 +3981,7 @@ function t2Draw(t){const cv=$('#town2');if(!cv)return;const x=cv.getContext('2d'
  for(const o of (P.noMark?[]:t2H(P))){const a=.35+.25*Math.sin(t/300),px=r.ox+o.door[0]*r.w,py=r.oy+o.door[1]*r.h;x.save();x.globalCompositeOperation='lighter';x.fillStyle=o===nr?`rgba(255,230,140,${a+.2})`:`rgba(200,170,255,${a*.6})`;x.beginPath();x.ellipse(px,py,r.w*.022,r.w*.009,0,0,7);x.fill();x.restore()}
  if(T2.pan==='camp'){const F=S.roster.filter(m=>m.fav).slice(0,CAMPSP.length);F.forEach((m,i)=>{const [fx,fy]=CAMPSP[i],uq=m.uq&&uqOf(m),q=uq&&uq.ws?uq:(!m.uq&&JW[m.job]);if(!q)return;const sh=GIMG(q.ws);if(!sh.complete||!sh.naturalWidth)return;const w=r.w*.05,px=r.ox+fx*r.w,py=r.oy+fy*r.h,L=q.wf.i||q.wf.d,fr=L[Math.floor((t+i*370)/600)%L.length],SS=q.S||120,cut=.62,br=Math.sin(t/700+i)*w*.012;x.imageSmoothingEnabled=true;x.drawImage(sh,fr*SS,0,SS,SS*cut,px-w/2,py-w*cut-w*.06+br,w,w*cut);x.fillStyle='#f3d6f4';x.strokeStyle='#b080c0';x.lineWidth=Math.max(1,w*.03);x.beginPath();x.roundRect(px-w*.38,py-w*.16,w*.76,w*.2,w*.06);x.fill();x.stroke();x.fillStyle='#e4bce8';x.fillRect(px-w*.34,py-w*.12,w*.68,w*.03);x.font=`bold ${Math.max(9,Math.round(r.h*.015))}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.004);x.strokeStyle='#3a1838';x.strokeText(m.name,px,py-w*.7);x.fillStyle='#fff0fa';x.fillText(m.name,px,py-w*.7)})}
  if(P.npc&&P.npc.one){const q=P.npc,sh=GIMG(q.one),hh=r.h*(P.cs||.085)*1.25,px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(px,py,hh*.22,hh*.06,0,0,7);x.fill();if(sh.complete&&sh.naturalWidth){const NH=sh.naturalHeight,k=[.5,1,2,3,4].reduce((b,v)=>Math.abs(NH*v-hh)<Math.abs(NH*b-hh)?v:b,.5),dh=NH*k,dw=sh.naturalWidth*k;x.imageSmoothingEnabled=k<1;x.drawImage(sh,Math.round(px-dw/2),Math.round(py-dh),dw,dh);x.imageSmoothingEnabled=true}x.font=`bold ${Math.round(r.h*.022)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.005);x.strokeStyle='#3a1c10';x.strokeText(q.n,px,py-hh-4);x.fillStyle='#fff0c8';x.fillText(q.n,px,py-hh-4)}
- else if(P.npc&&!(P.npc.hide&&P.npc.hide())){const q=P.npc,sh=GIMG(q.wsp||('assets/j/'+q.ws+'_w.png')),sz=r.h*(P.cs||.085)*1.6,px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(px,py,sz*.2,sz*.06,0,0,7);x.fill();if(sh.complete&&sh.naturalWidth){x.imageSmoothingEnabled=true;const fi=q.fr?q.fr[Math.floor(t/240)%q.fr.length]:0;x.drawImage(sh,fi*120,0,120,120,px-sz/2,py-sz*.97+(q.fr?0:Math.sin(t/400)*sz*.015),sz,sz)}x.font=`bold ${Math.round(r.h*.022)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.005);x.strokeStyle='#2a1030';const ny=q.nb?py+r.h*.035:py-sz*.95;/* nb: 머리 위가 방 이름표와 겹치면 발밑에 이름 */if(!q.nn){x.strokeText(q.n,px,ny);x.fillStyle='#ffe0ff';x.fillText(q.n,px,ny)}}
+ else if(P.npc&&!(P.npc.hide&&P.npc.hide())){const q=P.npc,sh=GIMG(q.wsp||('assets/j/'+q.ws+'_w.png')),sz=r.h*(P.cs||.085)*1.6,px=r.ox+q.x*r.w,py=r.oy+q.y*r.h;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(px,py,sz*.2,sz*.06,0,0,7);x.fill();if(sh.complete&&sh.naturalWidth){x.imageSmoothingEnabled=true;const fi=q.fr?q.fr[Math.floor(t/240)%q.fr.length]:0;x.drawImage(sh,fi*120,0,120,120,px-sz/2,py-sz*.97+(q.fr?0:Math.sin(t/400)*sz*.015),sz,sz)}x.font=`bold ${Math.round(r.h*.022)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.lineWidth=Math.max(2,r.h*.005);x.strokeStyle='#2a1030';let ny=q.nb?py+r.h*.035:py-sz*.95;if(!q.nb){/* 머리 위 이름이 화면 위 방 이름표와 겹치면 발밑으로(2026-12-28) */const tn=document.querySelector('.t2nm'),cv=x.canvas;if(tn&&cv&&tn.offsetParent){const A=tn.getBoundingClientRect(),C=cv.getBoundingClientRect(),k=C.width/(cv.clientWidth||C.width),fs=Math.round(r.h*.022)*k,lw=x.measureText(q.n).width*k,lx=C.left+px*k,ly=C.top+ny*k;if(ly>A.top-2&&ly-fs<A.bottom+2&&lx+lw/2>A.left-4&&lx-lw/2<A.right+4)ny=py+r.h*.035}}/* nb: 머리 위가 방 이름표와 겹치면 발밑에 이름 */if(!q.nn){x.strokeText(q.n,px,ny);x.fillStyle='#ffe0ff';x.fillText(q.n,px,ny)}}
  try{mmDraw(x,r,t)}catch(e){}cutDraw(x,r,t,0);petDraw(x,r,t,P);
  const m=CUT.hideMe?null:(CUT.meM||S.roster.find(z=>z.id===S.party[0])||S.roster[0]);if(m){const sz=r.h*(P.cs||.07),px=r.ox+T2.x*r.w,py=r.oy+T2.y*r.h;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(px,py,sz*.3,sz*.09,0,0,7);x.fill();
   const uq=m.uq&&uqOf(m),q=uq&&uq.ws?uq:(!m.uq&&JW[m.job]);let drawn=false;
@@ -12022,7 +12044,7 @@ function slClose(){if(SL.spin)return;SL.auto=0;const o=$('#slov');if(o)o.remove(
 function slR(){const W=1672,H=941,st=uiOv('slov',CASA+'slotbg.webp'+CASV,W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),b=SL.bet,can=!SL.spin&&S.coin>=b;
  const btn=(k,x,y,s,act,off,tip,cl='')=>`<button class="slb ${cl}" style="${X(x,y,s,s)}" data-sl="${act}" ${off?'disabled':''} aria-label="${tip}" title="${tip}"><img src="${CASA}b_${k}.webp${CASV}" alt=""><img class="p" src="${CASA}b_${k}${k==='close'?'':'_p'}.webp${CASV}" alt=""></button>`;
  let h=`<div class="slval" style="${X(60,92,330,80)}">${CCS()}<span><em>코인</em><b>${numF(S.coin)}</b></span></div><div class="slval" style="${X(1290,92,330,80)}">${II('potato')}<span><em>감자</em><b>${numF(casPot())}</b></span></div>`;
- h+=`<button class="slttl" style="${X(590,84,490,96)}" data-sl="table"><b>감자 슬롯</b><small>배당표 보기 ▸</small></button>`;
+ h+=`<button class="slttl" style="${X(590,70,490,80)}" data-sl="table"><b>감자 슬롯</b><small>배당표 보기 ▸</small></button>`;
  h+=[468,722,976].map((x,i)=>`<div class="slreel" id="slr${i}" style="${X(x,272,229,388)}">${slReel(i)}</div>`).join('');
  h+=`<div class="slwin" id="slwin" style="${X(468,272,737,388)}"></div>`;
  h+=`<div class="slbox" style="${X(497,745,196,80)}"><em>베팅</em><b>${numF(b)}</b></div><div class="slbox" style="${X(737,745,196,80)}"><em>당첨</em><b>${SL.last?'+'+numF(SL.last):'-'}</b></div><div class="slbox msg" style="${X(977,745,196,80)}" id="slmsg">${esc(SL.auto?`자동 ${SL.auto}회 남음`:SL.msg)}</div>`;
@@ -15945,7 +15967,7 @@ openMeter=function(){const R=MTR,P=AWP(1672,941);
   let h=`<div class="awt" style="${P(560,92,550,82)}"><b>📊 전투 기록</b>${R?`<small>${D?'지금 던전':'지난 던전'} · ${R.fl?R.fl+'층까지 · ':''}${tm} · 지속 피해(화상·독)는 딜량에 안 들어가요</small>`:''}</div>
    <button class="awx" data-ms="x" style="${P(1505,106,92,92)}" aria-label="닫기">✕</button>`;
   h+=MTRK.map(([q,t],i)=>`<button class="awtab${q===k?' on':''}" data-ms="${q}" style="${P([128,612,1074][i],208,[468,446,474][i],70)}">${t} <small>${L.length?sum(q):''}</small></button>`).join('');
-  if(!L.length){h+=`<p class="awemp" style="${P(120,300,1440,500)}">아직 기록이 없어요.<br>던전에 다녀오면 용병별 딜량·힐량을 볼 수 있어요.</p>`}
+  if(!L.length){h+=`<p class="awemp" style="${P(120,300,1440,500)}"><span class="awpill">아직 기록이 없어요.<br>던전에 다녀오면 용병별 딜량·힐량을 볼 수 있어요.</span></p>`}
   else{const col=MTRK.find(x=>x[0]===k)[2],tot=L.reduce((a,b)=>a+b[k],0)||0,mx=Math.max(1,...L.map(x=>x[k]));
    L.slice().sort((a,b)=>b[k]-a[k]).slice(0,4).forEach((x,i)=>{const y=298+i*130;
     h+=`<img class="awface rnd" src="${faceOf(x.m)}" alt="" style="${P(150,y+12,100,100)}">
@@ -16001,7 +16023,7 @@ function expArt(){const E=expS(),on=E.on,P=AWP(1672,941),st=AW('exov','assets/ui
    h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${g.ic}</span>
    <div class="exrt${can?'':' off'}" style="${P(258,iy-2,690,th+2)}"><b>${esc(g.n)} ${can?'':'🔒'}</b><small>원정대장 Lv.${g.lv} 이상 · ${g.d}일 · 💰 약 ${numF(g.g*g.d)} · 🥔 ${g.p*g.d}개/명 · 특별 보상 ${g.tix+g.w4}%</small></div>
    <div class="exrb lv" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,bl/g.lv*100)}%"></i><small>${can?'갈 수 있어요':`원정대장 Lv.${g.lv}까지 ${g.lv-bl}`}</small></div>`}});
- if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></p>`;
+ if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}"><span class="awpill">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></span></p>`;
  if(pages>1)h+=`<button class="expg" data-ex="pg" data-v="-1" style="${P(994,146,40,355)}" ${EXPG?'':'disabled'}>▲</button><button class="expg" data-ex="pg" data-v="1" style="${P(994,505,40,355)}" ${EXPG<pages-1?'':'disabled'}>▼</button>
   <i class="expgt" style="${P(1004,150+EXPG*(710/pages),20,710/pages)}"></i>`;
  /* 오른쪽 양피지 */
@@ -16083,7 +16105,7 @@ P.stash=function(){closeModal();const P_=AWP(1602,981),st=AW('stov','assets/ui/w
  L.slice(STPG*24,STPG*24+24).forEach((x,i)=>{const c=i%6,r=(i/6)|0,k=STT==='eq'?'i'+x.id:'m'+x,on=STSEL===k;
   const ic=STT==='eq'?(x.wt!=null?wIcon(x,'big'):ASL[x.slot]!=null?aIcon(x,'big'):II(x.rc,'big')):II(x.split(':')[0],'big');
   h+=`<button class="stc${on?' on':''}" data-st="sel" data-v="${k}" style="${P_(gx[c],gy[r],134,136)}">${ic}${STT==='eq'?(ownerOf(x)?'<i class="own">E</i>':'')+(x.lock?'<i class="lk">🔒</i>':''):`<b>×${S.mats[x]}</b>`}</button>`});
- if(!L.length)h+=`<p class="awemp" style="${P_(110,300,905,600)}">${STT==='eq'?'보관 중인 장비가 없어요.':'부산물이 없어요.'}</p>`;
+ if(!L.length)h+=`<p class="awemp" style="${P_(110,300,905,600)}"><span class="awpill">${STT==='eq'?'보관 중인 장비가 없어요.':'부산물이 없어요.'}</span></p>`;
  if(pages>1)h+=`<button class="expg" data-st="pg" data-v="-1" style="${P_(1028,300,28,300)}" ${STPG?'':'disabled'}>▲</button><button class="expg" data-st="pg" data-v="1" style="${P_(1028,605,28,300)}" ${STPG<pages-1?'':'disabled'}>▼</button>`;
  /* 오른쪽 자세히 */
  let it=null,mk=null;if(STSEL&&STSEL[0]==='i')it=its.find(x=>'i'+x.id===STSEL);if(STSEL&&STSEL[0]==='m'&&S.mats[STSEL.slice(1)]>0)mk=STSEL.slice(1);
