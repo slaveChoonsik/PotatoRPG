@@ -100,7 +100,7 @@ function guestMake(r){
  const num=(v,lo,hi,d=lo)=>typeof v==='number'&&isFinite(v)?Math.min(hi,Math.max(lo,v)):d,int=(v,lo,hi)=>Math.round(num(v,lo,hi));
  if(!r||!rkHas(CL,r.base))return null;const uq=rkHas(UNIQ,r.uq)?r.uq:null,job=rkHas(JOBS,r.job)?r.job:r.base,txt=(v,d)=>(typeof v==='string'&&v.replace(/[^가-힣A-Za-z0-9 #·]/g,'').slice(0,12).trim())||d;
  const m={id:'guest',name:uq?UNIQ[uq].name:txt(r.name,'용병'),from:txt(r.from,'친구'),base:r.base,job,gr:rkHas(GRADE,r.gr)?r.gr:'N',lv:int(r.lv,1,MAX_LV),xp:0,hp:1,eq:{},qk:[],ps:rkHas(PERS,r.ps)?r.ps:'calm',gt:rkHas(GTYPE,r.gt)?r.gt:'bal',fat:0,inj:0,tr:int(r.tr,0,5),elix:int(r.elix,0,5)};
- if(uq)m.uq=uq;if(UQ4[uq]&&m.gr==='E')m.gup='E';let sk=int(r.ulv,0,5);if(r.skl&&typeof r.skl==='object')for(const v of Object.values(r.skl))sk=Math.max(sk,int(v,0,5));if(sk)m.ulv=sk;
+ if(uq)m.uq=uq;if(UQ4[uq]&&m.gr==='E')m.gup='E';if(UQ5[uq]&&m.gr==='L')m.gup='L';let sk=int(r.ulv,0,5);if(r.skl&&typeof r.skl==='object')for(const v of Object.values(r.skl))sk=Math.max(sk,int(v,0,5));if(sk)m.ulv=sk;
  if(r.tb&&typeof r.tb==='object')m.tb={hp:num(r.tb.hp,0,15),atk:num(r.tb.atk,0,15),def:num(r.tb.def,0,15)};
  const its=(Array.isArray(r.items)?r.items:[]).slice(0,8).map((it,i)=>{const o={id:'g'+i,en:int(it&&it.en,0,10),opt:(Array.isArray(it&&it.opt)?it.opt:[]).filter(x=>Array.isArray(x)&&rkHas(OPT,x[0])).slice(0,6).map(x=>[x[0],num(x[1],0,x[0]==='crit'?.5:500)])};for(const k of['atk','def','hp','spd'])o[k]=num(it&&it[k],0,3000);o.crit=num(it&&it.crit,0,.5);if(it&&typeof it.wt==='number')o.wt=it.wt;/* 무기는 강화 배율을 공격력에 다시 곱하지 않음 */m.eq['s'+i]=o.id;return o});
  const K=['items','forge','petOn','buff'],sv=K.map(k=>S[k]);let st;

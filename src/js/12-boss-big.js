@@ -327,7 +327,7 @@ const BFXJ={war:{sl:'sl_o',h:'rock',c:'burst_f'},knight:{sl:'sl_w',h:'ring_b',c:
  mag:{pr:'ob_dark',h:'spike_p',c:'burst_p'},thunder:{pr:'ob_bolt',h:'bolt_p',c:'burst_star'},ice:{pr:'ob_ice',h:'snow',c:'burst_c'},fire:{pr:'cm_f',h:'fire',c:'burst_f'},
  hea:{pr:'ob_gold',h:'star_g',c:'burst_g'},priest:{pr:'ob_gold',h:'wings',c:'burst_g'},bard:{pr:'cm_p',h:'heart',c:'burst_star'},music:{pr:'cm_p',h:'moon',c:'burst_star'}};
 const BFXI=k=>GIMG('assets/fx/b/'+k+'.png?v=1');
-function bfxOf(u){const j=u.m&&u.m.job;if(!j)return null;if(BFXJ[j])return BFXJ[j];const J0=JOBS[j];return J0&&BFXJ[J0.base]||null}
+function bfxOf(u){const j=u.m&&u.m.job;if(!j)return null;if(uq5(u.m)&&BFXJ[uqK(u.m)])return BFXJ[uqK(u.m)];if(BFXJ[j])return BFXJ[j];const J0=JOBS[j];return J0&&BFXJ[J0.base]||null}
 function drawBfx(x,T){if(!D||!D.bfx2||!D.bfx2.length)return;const now=performance.now();D.bfx2=D.bfx2.filter(e=>now-e.at<900);
  for(const e of D.bfx2){const f=e.f,el=now-e.at,dist=Math.hypot(e.x-e.sx,e.y-e.sy),fly=f.pr&&dist>40?Math.min(260,90+dist*.9):0,ang=Math.atan2(e.y-e.sy,e.x-e.sx);
   x.save();
