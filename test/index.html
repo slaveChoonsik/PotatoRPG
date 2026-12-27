@@ -2019,6 +2019,33 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 #acq5{position:fixed;inset:0;z-index:9060;background:#0a0618;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:acq5in .5s ease-out;transition:opacity .3s}#acq5.out{opacity:0}
 #acq5 img{width:100%;height:100%;object-fit:contain}#acq5 i{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);font:700 14px 'GameKR','Nanum Gothic',sans-serif;color:#fff;padding:6px 16px;border-radius:20px;background:#0a0618b0;white-space:nowrap}
 @keyframes acq5in{from{opacity:0;transform:scale(1.06)}}
+/* 세븐포커 베팅 단추 그림(2026-12-27 사용자 시트, tools/pkbcut.py → assets/casino/pkb/) */
+#pkov .pkbar{left:43%;gap:3px}
+#pkov .pkbar .pkb{width:101px;height:45px;min-width:0;padding:0 0 3px;border:0;border-radius:0;box-shadow:none;background:url(assets/casino/pkb/check.webp?v=1) center/100% 100% no-repeat;justify-content:center;color:#fff;font-size:15px;font-weight:900;line-height:1;text-shadow:0 1px 0 #000,0 0 3px #000,0 0 2px #000;filter:none;transition:transform .08s}
+#pkov .pkbar .pkb small{font-size:10.5px;line-height:1;margin-top:1px;font-weight:800;opacity:1;color:#ffe9a8;letter-spacing:-.2px}
+#pkov .pkbar .pkb.die{background-image:url(assets/casino/pkb/die.webp?v=1)}
+#pkov .pkbar .pkb.check{background-image:url(assets/casino/pkb/check.webp?v=1)}
+#pkov .pkbar .pkb.call{background-image:url(assets/casino/pkb/call.webp?v=1)}
+#pkov .pkbar .pkb.bbing{background-image:url(assets/casino/pkb/bbing.webp?v=1)}
+#pkov .pkbar .pkb.ddadang{background-image:url(assets/casino/pkb/ddadang.webp?v=1)}
+#pkov .pkbar .pkb.half{background-image:url(assets/casino/pkb/half.webp?v=1)}
+#pkov .pkbar .pkb.full{background-image:url(assets/casino/pkb/full.webp?v=1)}
+#pkov .pkbar .pkb.allin{width:117px;height:54px;margin:0 -4px 0 -2px;padding:0 0 8px;background-image:url(assets/casino/pkb/allin.webp?v=1);color:#fff4c8}
+#pkov .pkbar .pkb:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+#pkov .pkbar .pkb:active:not(:disabled){transform:translateY(1px);background-image:url(assets/casino/pkb/press.webp?v=1);color:#4a2a00;text-shadow:0 1px 0 #fff6,0 0 2px #fff4}
+#pkov .pkbar .pkb:active:not(:disabled) small{color:#5a3400}
+#pkov .pkbar .pkb:disabled{opacity:1;background-image:url(assets/casino/pkb/off.webp?v=1);color:#d0d0d0;cursor:default}
+#pkov .pkbar .pkb:disabled small{color:#bbb}
+/* 내 차례 남은 시간: 막대 틀 그림 */
+#pkov .pkbar .pktm{position:absolute;right:0;bottom:100%;margin:0 0 2px;width:186px;height:57px;background:url(assets/casino/pkb/timer.webp?v=1) center/100% 100% no-repeat}
+#pkov .pkbar .pktm i{position:absolute;left:8.6%;right:auto;top:37%;height:29%;border-radius:9px;background:linear-gradient(#ffe68a,#e8a52a 60%,#c27a12);transition:width .9s linear;transform-origin:left;box-shadow:inset 0 1px 0 #fff8}
+#pkov .pkbar .pktm em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:2px;font-style:normal;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000}
+/* 내 족보 이름표 */
+#pkov .pkmyr{position:relative;width:226px;height:81px;box-sizing:border-box;padding:24px 10px 0 64px;border:0;border-radius:0;background:url(assets/casino/pkb/rank.webp?v=1) 0 0/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:#5a2a00;font-size:13px;font-weight:900;text-shadow:0 1px 0 #fff7;margin-bottom:-6px}
+#pkov .pkmyr b{color:#7a1020;font-size:17px;margin:0;text-shadow:0 1px 0 #fff9}
+#pkov .pkmyr i{font-size:12px;font-style:normal;color:#fff;background:#7a2030;border-radius:8px;padding:0 6px;text-shadow:none}
+/* 내 자리는 카드가 아래로 빠져 낮으니 족보·딴 칩을 위아래로 나눔 */
+#pkov .pks.p0 .pkhand{top:auto;bottom:50%}#pkov .pks.p0 .pkwon{top:50%}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -14901,7 +14928,7 @@ function pkDraw(){const s=PK.st,h=s.hand,me=s.me,felt=$('#pkfelt'),bar=$('#pkbar
    const tgt=k=>k==='half'?cb+Math.floor((pot+call)/2):k==='full'?cb+pot+call:k==='ddadang'?cb*2:k==='bbing'?s.stake:0;
    const add=k=>Math.min(stk,Math.max(tgt(k),cb+s.stake)-mine);
    const B=(k,on,amt)=>`<button class="btn pkb ${k}" data-pk="act:${k}" ${on?'':'disabled'}>${PKACT[k]}${amt!=null?`<small>${numF(amt)}</small>`:''}</button>`;
-   b=B('die',true)+(call>0?B('call',true,Math.min(call,stk)):B('check',true))+(cb===0?B('bbing',stk>0,add('bbing')):B('ddadang',stk>call,add('ddadang')))+B('half',stk>call,add('half'))+B('full',stk>call,add('full'))+B('allin',stk>0,stk)+`<span class="pkhint">내 차례 · ${Math.ceil(h.left||0)}초</span>`}
+   b=B('die',true)+(call>0?B('call',true,Math.min(call,stk)):B('check',true))+(cb===0?B('bbing',stk>0,add('bbing')):B('ddadang',stk>call,add('ddadang')))+B('half',stk>call,add('half'))+B('full',stk>call,add('full'))+B('allin',stk>0,stk)+`<span class="pkhint pktm"><i style="width:${(Math.max(0,Math.min(100,(h.left||0)/20*100))*.828).toFixed(1)}%"></i><em>내 차례 · ${Math.ceil(h.left||0)}초</em></span>`}
   else b=`<span class="pkhint">${mp.allin?'올인 · 결과를 기다리는 중':'다른 플레이어 차례'}</span>`}
  else if(h&&h.phase==='pick')b=`<span class="pkhint">다른 플레이어가 공개할 카드를 고르는 중…${h.left!=null?` · ${Math.ceil(h.left)}초`:''}</span>`;
  else if(h&&h.phase==='done')b=`<span class="pkhint">${s.next_in!=null?`${s.next_in}초 뒤 다음 판`:''}</span>`;
