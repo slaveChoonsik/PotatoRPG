@@ -20,11 +20,14 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'angel4':('hero4angel','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
  'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'shark':('hero4shark','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 샤크 대머리
+ 'reflect':('hero4ref','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 리플렉트 대머리
+ 'wbride':('hero4bride','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 신부 대머리
  'banana':('hero4ban','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바나나 대머리
  'ramen':('hero4ram','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 라면 대머리
  'windsw':('hero4wind','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바람검사 대머리(공격 줄이 큰 그림 아래까지 옴)
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
-SKIN={'banana','ramen'}   # hero7cut 에서 씀
+SKIN={'banana','ramen','reflect','wbride','shark'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
@@ -41,7 +44,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'icemage','windsw','banana','ramen'}
+BARCLR={'icemage','windsw','banana','ramen','reflect','wbride','shark'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -49,12 +52,18 @@ def barclr(S):
     l,n=ni.label(ni.binary_closing(dk,iterations=3),E8);al,_=ni.label(A>30,E8);kill=set()
     for i,q in enumerate(ni.find_objects(l)):
         h=q[0].stop-q[0].start;w=q[1].stop-q[1].start
-        if h>=14 and w>=2.5*h and (l[q]==i+1).mean()>.55:
+        if 14<=h<=70 and w>=200 and w>=2.5*h and (l[q]==i+1).mean()>.55:
             ids,cnt=np.unique(al[q][l[q]==i+1],return_counts=True)
             for j in ids[ids>0]:
                 yy,xx=np.where(al==j)
                 if (xx.max()-xx.min())>=2.2*(yy.max()-yy.min()) and yy.max()-yy.min()<45: kill.add(int(j))
             S[max(0,q[0].start-9):q[0].stop+9,max(0,q[1].start-12):q[1].stop+12,3]=0
+            for y0_,y1_ in ((max(0,q[0].start-22),max(0,q[0].start-9)),(q[0].stop+9,q[0].stop+22)):   # 띠 위·아래에 남은 얇은 금테 줄(세로 6칸 미만)
+                Z=S[y0_:y1_,max(0,q[1].start-12):q[1].stop+12,3];m=Z>30
+                if m.any():
+                    kp=ni.binary_dilation(ni.binary_opening(m,structure=np.ones((7,1))),iterations=1);rm=m&~kp
+                    for r_ in range(rm.shape[0]):
+                        if rm[r_].sum()>=.4*w: Z[r_][rm[r_]]=0   # 띠 너비 대부분을 가로지르는 줄만
     if kill: S[...,3][np.isin(al,list(kill))]=0
 def sheet(k):
     d,sh,acq,fx,ult,fr=H[k];S=rd(f'/home/claude/{d}/src/{sh}.png');S[...,3]=np.where(S[...,3]<20,0,S[...,3])
@@ -85,6 +94,8 @@ def sheet(k):
         medw=min(c['x1']-c['x0'] for c in R);out=[]
         for c in R:
             w=c['x1']-c['x0'];kk=int(round(w/medw))
+            if k in BARCLR and kk>=2: xs=[q['x0'] for q in R];pt=min([b-a for a,b in zip(xs,xs[1:])]+[10**6]);kk=max(1,int(round((w+max(0,pt-medw))/pt))) if pt<10**6 else kk
+            if kk<2: out.append(c);continue
             if kk<2: out.append(c);continue
             col=(l[c['y0']:c['y1'],c['x0']:c['x1']]==c['i']).sum(0);cut=[0]
             for j in range(1,kk):
@@ -111,13 +122,21 @@ def sheet(k):
             for c2 in comp:
                 if c2 is c or c2 in sp: continue
                 if c2['a']<c['a']*.4 and x0-60<=(c2['x0']+c2['x1'])/2<=x1+60 and c2['y0']>=y0-40 and c2['y1']<=y1+30 and zone[c2['y0']:c2['y1'],c2['x0']:c2['x1']].any(): m[c2['y0']:c2['y1'],c2['x0']:c2['x1']]|=l[c2['y0']:c2['y1'],c2['x0']:c2['x1']]==c2['i']
+        if j<17 and k in BARCLR:   # 다리·그림자가 몸과 떨어져 따로 잡힌 칸: 바로 밑·옆 조각을 붙임
+            zone=ni.binary_dilation(m,iterations=8)
+            for c2 in comp:
+                if c2 is c or c2 in sp or c2 is big: continue
+                if x0-10<=(c2['x0']+c2['x1'])/2<=x1+10 and c2['y0']>=y0-10 and c2['y1']<=y1+70 and c2['a']<c['a']*.6 and zone[c2['y0']:c2['y1'],c2['x0']:c2['x1']].any():
+                    m[c2['y0']:c2['y1'],c2['x0']:c2['x1']]|=l[c2['y0']:c2['y1'],c2['x0']:c2['x1']]==c2['i']
+            yb=np.where(m.any(1))[0].max()+1
+            if yb>c['y1']: c=dict(c,y1=yb);LB=m
         m=ni.binary_dilation(m,iterations=2)&(S[...,3]>0)
         yy,xx=np.where(m);Y0,Y1,X0,X1=yy.min(),yy.max()+1,xx.min(),xx.max()+1
         P=S[Y0:Y1,X0:X1].copy();P[...,3]=np.where(m[Y0:Y1,X0:X1],P[...,3],0)
-        cx=(X0+X1)/2;_b=c['y1'];_f=np.where(l[_b-max(3,int((c['y1']-c['y0'])*.12)):_b,x0:x1]==c['i'])[1]+x0;cx=(_f.min()+_f.max()+1)/2;s=min(s0,117/(X1-X0),116/(Y1-Y0));soft=k in SOFT and j>=17 and s<s0*.9
+        cx=(X0+X1)/2;_b=c['y1'];_f=np.where((l[_b-max(3,int((c['y1']-c['y0'])*.12)):_b,x0:x1]==c['i'])|(m[_b-max(3,int((c['y1']-c['y0'])*.12)):_b,x0:x1]))[1]+x0;cx=(_f.min()+_f.max()+1)/2;s=min(s0,117/(X1-X0),116/(Y1-Y0));soft=k in SOFT and j>=17 and s<s0*.9
         if soft: s=max(s,s0*.74,min(s0*.88,(117-40)/(X1-cx))) if k in WPN else max(s,s0*.88)
         # 발 가운데 (몸 덩어리 아래 12%)
-        by=c['y1'];ft=np.where(l[by-max(3,int((c['y1']-c['y0'])*.12)):by,x0:x1]==c['i'])[1]+x0;cx=(ft.min()+ft.max()+1)/2
+        by=c['y1'];ft=np.where((l[by-max(3,int((c['y1']-c['y0'])*.12)):by,x0:x1]==c['i'])|(m[by-max(3,int((c['y1']-c['y0'])*.12)):by,x0:x1]))[1]+x0;cx=(ft.min()+ft.max()+1)/2
         r=rs(P,s);ys,xs=np.where(r[...,3]>0);ox=round(60-(cx-X0)*s);ox=max(1-xs.min(),min(118-xs.max(),ox));oy=117-round((c['y1']-Y0)*s)
         oy=max(1-ys.min(),min(118-ys.max(),oy))
         if soft:   # 무기 쪽(오른쪽)은 다 보이게 몸을 옆으로 옮기고, 왼쪽·위로 넘치는 이펙트만 흐리게
@@ -147,7 +166,7 @@ def sheet(k):
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
     return len(F)
-FACEBOX={'banana':(.14,.0,.82)}
+FACEBOX={'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
 FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
 def face(k,B,fr):
     """얼굴 192: 위쪽에서 살색 덩어리(얼굴)를 찾아 머리 전체(모자·후광 포함)가 들어가는 정사각형"""
