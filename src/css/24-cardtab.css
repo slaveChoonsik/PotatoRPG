@@ -59,3 +59,13 @@
 #pkov .pks.p3 .pkhand,#pkov .pks.p3 .pkwon{left:auto;right:100%;margin:0 8px 0 0}
 #pkov .pks .pkbet{position:absolute;right:100%;top:50%;margin-right:8px;white-space:nowrap}
 #pkov .pks.p1 .pkbet{right:auto;left:50%;top:100%;transform:translateX(-50%);margin:4px 0 0}
+/* 내 패: 아래 베팅 띠 왼쪽에 크게(28r-pkmy.js #pkmy), 단추는 띠 오른쪽 */
+#pkov #pkmy{position:absolute;left:5.6%;bottom:3.9%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:auto;z-index:2}
+#pkov #pkmy .pkcards{zoom:1.6;gap:0}#pkov #pkmy .pkc{margin-right:-11px}#pkov #pkmy .pkc:last-child{margin-right:0}
+#pkov #pkmy .pkc.up{transform:translateY(-6px)}
+#pkov .pkmyr{padding:3px 14px;border-radius:14px;background:rgba(20,6,24,.82);border:1px solid #d9a441;color:#ffe9b0;font-size:15px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px #000}
+#pkov .pkmyr b{color:#ffd84a;font-size:18px;margin-left:4px}#pkov .pkmyr i{font-style:normal;font-size:12px;padding:1px 7px;border-radius:8px;background:#5a2030;margin-left:6px}
+#pkov .pks.p0 .pkcards{display:none}
+#pkov .pkbar{left:52%;right:4.9%;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
+#pkov .pkbar .pkb{min-width:62px;padding:6px 6px}
+#pkov .pkbar .pkhint{white-space:nowrap;margin-left:4px}
