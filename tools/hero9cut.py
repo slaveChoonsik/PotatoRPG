@@ -1,0 +1,167 @@
+"""롯데월드·건대부고 등 새 용병 9명 그림 (2026-12-27 사용자 시트) → assets/u, assets/acq, assets/fx/circ
+사용: python3 tools/hero9cut.py   (원본 폴더는 저장소에 없음: /home/claude/hero*/src)
+시트는 모두 같은 틀(왼쪽 큰 그림 · 1줄 대기 5+앞/뒤 · 2줄 걷기 6+뒤 걷기 6 · 3줄 공격 6 · 이펙트·아이콘 줄)이라 자동으로 딴다.
+- 도트 120칸 23장: 대기 0~4 · 걷기 5~10 · 뒤 걷기 11~16 · 공격 17~22 (27d-hero6 과 같은 배치)
+- 큰 그림 → 키_full.png(키 520) · 얼굴 192 (머리 전체, 떨어진 조각은 버림)
+- 이펙트: 궁극기 시트(4×4 = 16장)는 마법진 줄, 스킬 시트 2·3줄은 보호막 돔(4장)·명중(4장)"""
+import os
+from PIL import Image
+import numpy as np
+from scipy import ndimage as ni
+O=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets/')
+E8=np.ones((3,3))
+H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼굴 비율(머리 높이/전체))
+ 'ai':('hero5new','02_sheet','03_acquire','04_fx_small','05_fx_ult',.30),
+ 'parade':('hero4parade','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'balloon':('hero3balloon','04_sheet','02_acquire','03_fx',None,.66),
+ 'lotteb':('hero3lotte','03_sheet','02_acquire','04_fx',None,.50),
+ 'uniform':('hero4uniform','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'gym':('hero4gym','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
+ 'angel4':('hero4angel','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
+ 'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}
+rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
+im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
+def rs(p,s,z=None):   # 곱한 알파로 줄여 가장자리에 흰빛이 안 생기게
+    a=p[...,3:]/255;q=np.dstack([p[...,:3]*a,a*255]);h,w=q.shape[:2];z=z or (max(1,round(w*s)),max(1,round(h*s)))
+    c=[np.array(Image.fromarray(q[...,i].copy()).resize(z,Image.LANCZOS)) for i in range(4)];al=np.clip(c[3],0,255);al[al<8]=0
+    return np.dstack([np.clip(np.where(al>0,c[i]/np.maximum(al/255,1e-3),0),0,255) for i in range(3)]+[al])
+def labels(S):
+    """이름표(진보라 띠 + 금색 글자) 지우고 덩어리 나누기"""
+    A=S[...,3]>90;l,n=ni.label(ni.binary_dilation(A,E8,iterations=2)&A|A,E8);o=ni.find_objects(l)
+    keep=[]
+    for i,q in enumerate(o):
+        h=q[0].stop-q[0].start;w=q[1].stop-q[1].start;z=l[q]==i+1;px=S[q][z];dark=((px[:,:3].max(1)<90)).mean()
+        if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
+        keep.append(i+1)
+    return l,o
+def sheet(k):
+    d,sh,acq,fx,ult,fr=H[k];S=rd(f'/home/claude/{d}/src/{sh}.png');S[...,3]=np.where(S[...,3]<20,0,S[...,3])
+    l,o=labels(S);W=S.shape[1]
+    comp=[]
+    for i,q in enumerate(o):
+        if q is None: continue
+        z=l[q]==i+1;a=z.sum()
+        if a<30: continue
+        comp.append(dict(i=i+1,y0=q[0].start,y1=q[0].stop,x0=q[1].start,x1=q[1].stop,a=a))
+    big=max([c for c in comp if c['x0']<W*.2],key=lambda c:c['a'])
+    sp=[c for c in comp if c is not big and c['x1']>=big['x1']+20 and 70<=c['y1']-c['y0']<=260 and c['a']>2500]
+    sp.sort(key=lambda c:(c['y0']+c['y1'])/2)
+    rows=[];
+    for c in sp:
+        cy=(c['y0']+c['y1'])/2
+        if rows and c['y0']<np.mean([q['y1'] for q in rows[-1]])-.35*(c['y1']-c['y0']): rows[-1].append(c)
+        else: rows.append([c])
+        c['cy']=cy
+    rows=[sorted(r,key=lambda c:c['x0']) for r in rows if len(r)>=3][:4]
+    R1=rows[1];mw=min(c['x1']-c['x0'] for c in R1)
+    if len(R1)<12 and all(c['x1']-c['x0']<1.6*mw for c in R1) and len(rows)>=4:   # 뒤 걷기가 따로 한 줄인 시트
+        rows=[rows[0],R1[:6]+rows[2][:6],rows[3]];print('  뒤 걷기 따로',k)
+    for ri,need in ((0,7),(1,12)):   # 머리카락이 붙어 한 덩어리가 된 칸들: 세로 합이 가장 얇은 곳에서 나눔
+        R=rows[ri]
+        if len(R)>=need: continue
+        medw=min(c['x1']-c['x0'] for c in R);out=[]
+        for c in R:
+            w=c['x1']-c['x0'];kk=int(round(w/medw))
+            if kk<2: out.append(c);continue
+            col=(l[c['y0']:c['y1'],c['x0']:c['x1']]==c['i']).sum(0);cut=[0]
+            for j in range(1,kk):
+                g=int(j*w/kk);a0=max(1,g-int(medw*.3));a1=min(w-1,g+int(medw*.3));cut.append(a0+int(np.argmin(col[a0:a1])))
+            cut.append(w)
+            for a_,b_ in zip(cut,cut[1:]): out.append(dict(c,x0=c['x0']+a_,x1=c['x0']+b_))
+            print('  나눔',k,ri,kk)
+        rows[ri]=out
+    n=[len(r) for r in rows];print(k,'줄',n,[(int(min(q['y0'] for q in r)),int(max(q['y1'] for q in r))) for r in rows])
+    assert n[0]>=7 and n[1]>=12 and n[2]>=6,(k,n)
+    order=rows[0][:5]+rows[1][:12]+rows[2][:6]
+    T=108;hs=lambda L:[c['y1']-c['y0'] for c in L]
+    RS=[T/np.median(hs(rows[0][:5]))]*5+[T/np.median(hs(rows[1][:6]))]*6+[T/np.median(hs(rows[1][6:12]))]*6+[T/np.percentile(hs(rows[2][:6]),25)]*6   # 줄마다 서 있는 키를 맞춤
+    F=[]
+    for j,c in enumerate(order):
+        y0,y1,x0,x1=c['y0'],c['y1'],c['x0'],c['x1'];m=np.zeros(l.shape,bool);m[y0:y1,x0:x1]=l[y0:y1,x0:x1]==c['i']
+        s0=RS[j]
+        if j>=17:   # 공격 칸: 바로 붙은 작은 반짝이·음표도 같이 (몸 둘레 25px 안)
+            zone=ni.binary_dilation(m,iterations=25)
+            for c2 in comp:
+                if c2 is c or c2 in sp: continue
+                if c2['a']<c['a']*.4 and x0-60<=(c2['x0']+c2['x1'])/2<=x1+60 and c2['y0']>=y0-40 and c2['y1']<=y1+30 and zone[c2['y0']:c2['y1'],c2['x0']:c2['x1']].any(): m[c2['y0']:c2['y1'],c2['x0']:c2['x1']]|=l[c2['y0']:c2['y1'],c2['x0']:c2['x1']]==c2['i']
+        m=ni.binary_dilation(m,iterations=2)&(S[...,3]>0)
+        yy,xx=np.where(m);Y0,Y1,X0,X1=yy.min(),yy.max()+1,xx.min(),xx.max()+1
+        P=S[Y0:Y1,X0:X1].copy();P[...,3]=np.where(m[Y0:Y1,X0:X1],P[...,3],0)
+        s=min(s0,117/(X1-X0),116/(Y1-Y0))
+        # 발 가운데 (몸 덩어리 아래 12%)
+        by=c['y1'];ft=np.where(l[by-max(3,int((c['y1']-c['y0'])*.12)):by,x0:x1]==c['i'])[1]+x0;cx=(ft.min()+ft.max()+1)/2
+        r=rs(P,s);ys,xs=np.where(r[...,3]>0);ox=round(60-(cx-X0)*s);ox=max(1-xs.min(),min(118-xs.max(),ox));oy=117-round((c['y1']-Y0)*s)
+        oy=max(1-ys.min(),min(118-ys.max(),oy))
+        cv=Image.new('RGBA',(120,120));cv.paste(im(r),(int(ox),int(oy)));F.append(cv)
+    Wd=Image.new('RGBA',(120*len(F),120))
+    for i,f in enumerate(F): Wd.paste(f,(i*120,0))
+    Wd.save(O+f'u/{k}_w.png');F[0].save(O+f'u/{k}.png')
+    # 큰 그림: 가장 큰 덩어리 + 붙은 조각(같은 영역 안)
+    m=np.zeros(l.shape,bool);bx=(big['y0'],big['y1'],big['x0'],big['x1'])
+    for c2 in comp:
+        if c2['x0']>=bx[2]-5 and c2['x1']<=bx[3]+5 and c2['y0']>=bx[0]-5 and c2['y1']<=bx[1]+5: m[c2['y0']:c2['y1'],c2['x0']:c2['x1']]|=l[c2['y0']:c2['y1'],c2['x0']:c2['x1']]==c2['i']
+    m[l==big['i']]=1;m=ni.binary_dilation(m,iterations=2)&(S[...,3]>0)
+    yy,xx=np.where(m);B=S[yy.min():yy.max()+1,xx.min():xx.max()+1].copy();B[...,3]=np.where(m[yy.min():yy.max()+1,xx.min():xx.max()+1],B[...,3],0)
+    im(rs(B,520/B.shape[0])).save(O+f'u/{k}_full.png')
+    face(k,B,fr)
+    Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
+    return len(F)
+FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
+def face(k,B,fr):
+    """얼굴 192: 위쪽에서 살색 덩어리(얼굴)를 찾아 머리 전체(모자·후광 포함)가 들어가는 정사각형"""
+    h=int(B.shape[0]*min(.7,fr+.15));q=B[:h];R,G,Bb,A=q[...,0],q[...,1],q[...,2],q[...,3]
+    sk=(A>200)&(R>215)&(G>165)&(Bb>130)&(R-Bb>25)&(R-G<70);l2,n2=ni.label(ni.binary_opening(sk,iterations=2),E8);cs=ni.sum(l2>0,l2,range(1,n2+1))
+    mi=1+int(np.argmax(cs));yy,xx=np.where(l2==mi);y0,y1,x0,x1=yy.min(),yy.max(),xx.min(),xx.max();w=x1-x0
+    for j in range(1,n2+1):   # 눈·입 선으로 갈라진 얼굴 조각도 합침
+        if j==mi or cs[j-1]<cs[mi-1]*.08: continue
+        y_,x_=np.where(l2==j)
+        if y_.min()<y1 and y_.max()>y0 and x_.min()<x1+w*.6 and x_.max()>x0-w*.6 and y_.max()<y1+(y1-y0)*.3: y0,y1,x0,x1=min(y0,y_.min()),max(y1,y_.max()),min(x0,x_.min()),max(x1,x_.max())
+    w=x1-x0;m=FX.get(k,.18)
+    X0,X1=int(x0-w*m),int(x1+w*m);cols=(A[:,max(0,X0):X1]>60).any(1);top=int(np.argmax(cols))   # 모자·후광 꼭대기
+    Y1=int(y1+(y1-y0)*.12);z=max(X1-X0,Y1-top);cx=(X0+X1)/2;sx=int(cx-z/2);sy=Y1-z
+    P=np.zeros((z,z,4),'float32');ax,ay=max(0,sx),max(0,sy);bx,by=min(B.shape[1],sx+z),min(B.shape[0],sy+z);P[ay-sy:by-sy,ax-sx:bx-sx]=B[ay:by,ax:bx]
+    l3,n3=ni.label(P[...,3]>60,E8);c3=ni.sum(l3>0,l3,range(1,n3+1));P[...,3][~ni.binary_dilation(l3==1+int(np.argmax(c3)),iterations=2)]=0
+    im(rs(P,1,(192,192))).save(O+f'u/{k}_face.png')
+def grid(p,rows=4,cols=4,t=26):
+    """4×4 이펙트 시트를 칸마다 (덩어리 가운데로 칸을 정함)"""
+    S=rd(p);H_,W_=S.shape[:2];S[...,3]=np.where(S[...,3]<t,0,S[...,3]);l,n=ni.label(S[...,3]>t+14,E8);o=ni.find_objects(l)
+    C={}
+    for i,q in enumerate(o):
+        cy=(q[0].start+q[0].stop)/2;cx=(q[1].start+q[1].stop)/2;r=min(rows-1,int(cy/(H_/rows)));c=min(cols-1,int(cx/(W_/cols)));C.setdefault((r,c),[]).append(i+1)
+    return S,l,C,H_/rows,W_/cols
+def cell(S,l,C,r,c,ch,cw,base,w,up,dn):
+    ids=C.get((r,c),[]);m=np.isin(l,ids);m=ni.binary_dilation(m,iterations=5)&(S[...,3]>0)
+    cx=int((c+.5)*cw);P=S.copy();P[...,3]=np.where(m,P[...,3],0);o=np.zeros((up+dn,w,4),'float32')
+    sx=cx-w//2;sy=int(base-up);ax,ay=max(0,sx),max(0,sy);bx,by=min(S.shape[1],sx+w),min(S.shape[0],sy+up+dn);o[ay-sy:by-sy,ax-sx:bx-sx]=P[ay:by,ax:bx];return o
+def rowbase(S,l,C,r,ch):
+    b=[]
+    for (rr,c),ids in C.items():
+        if rr!=r: continue
+        yy=np.where(np.isin(l[int(r*ch):int((r+1)*ch)],ids))[0]
+        if len(yy): b.append(yy.max()+int(r*ch))
+    return max(b) if b else int((r+.85)*ch)
+def strip(F,out,s):
+    G=[im(rs(f,s)) for f in F];w,h=G[0].size;Wd=Image.new('RGBA',(w*len(G),h))
+    for i,g in enumerate(G): Wd.paste(g,(i*w,0))
+    Wd.save(O+out);return w,h,len(G)
+def fx(k):
+    d,sh,acq,fxs,ult,fr=H[k];M={}
+    if ult:
+        S,l,C,ch,cw=grid(f'/home/claude/{d}/src/{ult}.png');F=[]
+        for r in range(4):
+            b=rowbase(S,l,C,r,ch);F+=[cell(S,l,C,r,c,ch,cw,b+8,312,262,50) for c in range(4)]
+        M[k]=strip(F,f'fx/circ/{k}.png',.86)
+        S,l,C,ch,cw=grid(f'/home/claude/{d}/src/{fxs}.png')
+        b=rowbase(S,l,C,1,ch);M[k+'_dome']=strip([cell(S,l,C,1,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_dome.png',.8)
+        b=rowbase(S,l,C,3,ch);M[k+'_hit']=strip([cell(S,l,C,3,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_hit.png',.8)
+    else:   # ★3: 이펙트 시트 1줄(마법진)+4줄(띄우기) = 궁극기 8장, 3줄 = 돔
+        S,l,C,ch,cw=grid(f'/home/claude/{d}/src/{fxs}.png');F=[]
+        for r in (0,1,3):
+            b=rowbase(S,l,C,r,ch);F+=[cell(S,l,C,r,c,ch,cw,b+8,312,262,50) for c in range(4)]
+        M[k]=strip(F,f'fx/circ/{k}.png',.86)
+        b=rowbase(S,l,C,2,ch);M[k+'_dome']=strip([cell(S,l,C,2,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_dome.png',.8)
+    print(k,M)
+if __name__=='__main__':
+    import sys
+    for k in (sys.argv[1:] or H): sheet(k);fx(k)
