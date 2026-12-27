@@ -229,6 +229,9 @@ const lInSpot=(x,y)=>!!(D&&D.lb&&D.lb.spots&&D.lb.spots.some(s=>Math.max(Math.ab
 const lSpotOn=u=>{for(let i=0;i<(u.big||1);i++)for(let j=0;j<(u.big||1);j++)if(lInSpot(u.x+i,u.y+j))return true;return false};
 function duoSpots(n){const L=lCells(()=>true),S2=[];for(let i=0;i<n;i++){const c=pick(L);if(c)S2.push({x:c[0],y:c[1],n:null,goal:c})}return S2}
 function duoKo(u,o){if(D.lb.ko)return;u.hp=0;u.on=false;D.lb.ko={u,at:D.turn};D.warn=null;D.lb.gpd=null;
+ /* 2026-12-27 QA: 2막 교대 중에 무대 위 프리마가 쓰러지면 남은 쪽이 백스테이지(무적·턴 안 셈)라 커튼콜이 영원히 안 끝나고 전투가 멈췄음
+    → 쓰러진 자리 옆 무대로 바로 나오게(무적 풀림) */
+ if(o.duoBack||o.inv){o.duoBack=0;o.inv=0;const q=bigNear(u.x,u.y,2,o,6);if(q){o.ax=o.x;o.ay=o.y;o.at=performance.now();o.x=q[0];o.y=q[1]}dlog(`${o.name}이(가) 백스테이지에서 뛰쳐나왔어요!`,'red')}
  lWarn(o,{k:'curtain',nm:'커튼콜',stop:'groggy',cd:3,t:[],duo:1,say:'무대는 아직 안 끝났어!',
   res(b){const k=D.lb.ko;if(!k||k.dead)return;const q=bigNear(k.u.x,k.u.y,2,null,8)||bigNear(b.x+2,b.y,2,null,8);if(!q)return;Object.assign(k.u,{x:q[0],y:q[1],ax:null,on:true,hp:Math.round(k.u.maxhp*.5),st:{},down:0,brk:k.u.brkMax});D.units.push(k.u);D.lb.ko=null;phaseFx(b,'커튼콜 · 부활');dlog(`${k.u.name}이(가) 체력 50%로 다시 무대에 섰어요!`,'red')},
   onCut(){if(D.lb.ko){D.lb.ko.dead=1;dlog('커튼콜을 막았어요! 이제 남은 한 명만 쓰러뜨리면 돼요','gold')}}});

@@ -14,7 +14,8 @@ DTH.sev={n:'세브란스 병원',ic:'🏥',F:4,G:()=>SEVG,img:f=>'assets/sev/f'+
 PZONE.sev={1:[43.05,6.7,1.39,1.0],2:[5.59,4.5,1.64,1.18],3:[38.81,26.67,1.44,1.04]};
 BINFO.sev={t:'세브란스 병원',c:'#8ad0ff',min:['hmon','hcap'],pats:['slam','charge','curse','charge']};
 WCAP_TH.sev=4;
-DLV.sev={s:0.2,h:9.27,a:11.93,d:22.06,bh:22.83,ba:15.34,bd:11.3,x:3};
+/* 2026-12-27 밸런스 QA: 낮춤(DEASE)이 안 붙어 있었음 → Lv60 기준 1층 3.8대·후열 10%, 보스 157대·33% (임시 보스, 해금 시점 정해지면 다시) */
+DLV.sev={s:0.2,h:7.42,a:10.14,d:18.75,bh:13.7,ba:10.43,bd:10.17,x:3};
 const sevOpen=()=>!!(S&&S.unlock&&S.unlock.sev);
 function sevUnlock(){S.unlock=S.unlock||{};S.unlock.sev=1;save()}
 function startSev(){if(!sevOpen())return toast('🔒 아직 가는 길을 모르는 던전이에요');if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');

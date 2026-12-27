@@ -7168,6 +7168,9 @@ const lInSpot=(x,y)=>!!(D&&D.lb&&D.lb.spots&&D.lb.spots.some(s=>Math.max(Math.ab
 const lSpotOn=u=>{for(let i=0;i<(u.big||1);i++)for(let j=0;j<(u.big||1);j++)if(lInSpot(u.x+i,u.y+j))return true;return false};
 function duoSpots(n){const L=lCells(()=>true),S2=[];for(let i=0;i<n;i++){const c=pick(L);if(c)S2.push({x:c[0],y:c[1],n:null,goal:c})}return S2}
 function duoKo(u,o){if(D.lb.ko)return;u.hp=0;u.on=false;D.lb.ko={u,at:D.turn};D.warn=null;D.lb.gpd=null;
+ /* 2026-12-27 QA: 2막 교대 중에 무대 위 프리마가 쓰러지면 남은 쪽이 백스테이지(무적·턴 안 셈)라 커튼콜이 영원히 안 끝나고 전투가 멈췄음
+    → 쓰러진 자리 옆 무대로 바로 나오게(무적 풀림) */
+ if(o.duoBack||o.inv){o.duoBack=0;o.inv=0;const q=bigNear(u.x,u.y,2,o,6);if(q){o.ax=o.x;o.ay=o.y;o.at=performance.now();o.x=q[0];o.y=q[1]}dlog(`${o.name}이(가) 백스테이지에서 뛰쳐나왔어요!`,'red')}
  lWarn(o,{k:'curtain',nm:'커튼콜',stop:'groggy',cd:3,t:[],duo:1,say:'무대는 아직 안 끝났어!',
   res(b){const k=D.lb.ko;if(!k||k.dead)return;const q=bigNear(k.u.x,k.u.y,2,null,8)||bigNear(b.x+2,b.y,2,null,8);if(!q)return;Object.assign(k.u,{x:q[0],y:q[1],ax:null,on:true,hp:Math.round(k.u.maxhp*.5),st:{},down:0,brk:k.u.brkMax});D.units.push(k.u);D.lb.ko=null;phaseFx(b,'커튼콜 · 부활');dlog(`${k.u.name}이(가) 체력 50%로 다시 무대에 섰어요!`,'red')},
   onCut(){if(D.lb.ko){D.lb.ko.dead=1;dlog('커튼콜을 막았어요! 이제 남은 한 명만 쓰러뜨리면 돼요','gold')}}});
@@ -13549,7 +13552,9 @@ DTH.cau={n:'중앙대',ic:'🐉',F:20,G:()=>CAUG,img:f=>'assets/cau/f'+f+'.webp?
 PZONE.cau={1:[5.98,4.31,1.23,0.89],2:[5.11,28.75,1.69,1.22],3:[23.88,2.7,1.58,1.13],4:[42.19,13.22,1.87,1.35],5:[10.39,8.46,1.43,1.03],6:[39.41,26.13,1.41,1.02],7:[39.56,16.64,1.44,1.04],8:[44.11,5.12,1.43,1.03],9:[42.45,27.18,1.66,1.19],10:[5.58,3.53,1.56,1.12],11:[4.42,27.58,1.53,1.1],12:[5.88,4.83,1.25,0.9],13:[43.17,6.82,1.62,1.17],14:[6.73,9.07,1.36,0.98],15:[5.14,16.25,1.69,1.22],16:[25.09,4.74,1.71,1.23],17:[5.5,4.07,1.31,0.94],18:[4.08,29.04,1.62,1.17],19:[43.02,23.15,1.43,1.03]};
 BINFO.cau={t:'청룡의 전당',c:'#7ab8ff',min:['sc_desk','sc_tbook'],pats:['slam','charge','curse','charge']};
 WCAP_TH.cau=4;
-DLV.cau={s:0.2,h:9.27,a:11.93,d:22.06,bh:22.83,ba:15.34,bd:11.3,x:3};
+/* 2026-12-27 밸런스 QA: 26t의 DEASE(전체 낮춤)가 끝난 뒤에 정해져서 낮춤이 안 붙었고, 20층이라 층 기울기 0.2면 끝층이 1층의 1.7배
+   → Lv70(EP.08 조건) 기준 1층 몹 평타 6.4대·후열 16%, 끝층 9대·26%, 보스 170대·35% (건대부고 Lv55와 비슷한 손맛, tools/dlevel/verify.js) */
+DLV.cau={s:0.12,h:6.49,a:7.87,d:18.75,bh:12.56,ba:9.2,bd:10.17,x:3};
 const cauOpen=()=>!!(S&&S.unlock&&S.unlock.cau);
 function cauUnlock(){S.unlock=S.unlock||{};S.unlock.cau=1;save()}
 function startCau(){if(!cauOpen())return toast('🔒 아직 가는 길을 모르는 던전이에요');if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
@@ -13629,7 +13634,8 @@ DTH.sev={n:'세브란스 병원',ic:'🏥',F:4,G:()=>SEVG,img:f=>'assets/sev/f'+
 PZONE.sev={1:[43.05,6.7,1.39,1.0],2:[5.59,4.5,1.64,1.18],3:[38.81,26.67,1.44,1.04]};
 BINFO.sev={t:'세브란스 병원',c:'#8ad0ff',min:['hmon','hcap'],pats:['slam','charge','curse','charge']};
 WCAP_TH.sev=4;
-DLV.sev={s:0.2,h:9.27,a:11.93,d:22.06,bh:22.83,ba:15.34,bd:11.3,x:3};
+/* 2026-12-27 밸런스 QA: 낮춤(DEASE)이 안 붙어 있었음 → Lv60 기준 1층 3.8대·후열 10%, 보스 157대·33% (임시 보스, 해금 시점 정해지면 다시) */
+DLV.sev={s:0.2,h:7.42,a:10.14,d:18.75,bh:13.7,ba:10.43,bd:10.17,x:3};
 const sevOpen=()=>!!(S&&S.unlock&&S.unlock.sev);
 function sevUnlock(){S.unlock=S.unlock||{};S.unlock.sev=1;save()}
 function startSev(){if(!sevOpen())return toast('🔒 아직 가는 길을 모르는 던전이에요');if(!partyM().some(m=>m.hp>0))return toast('출전할 수 있는 용병이 없어요. 하루를 마치고 쉬면 회복돼요.');if(S.phase==='evening'||S.phase==='night')return toast('벌써 저녁이에요. 하루를 마치고 내일 떠나요.');
