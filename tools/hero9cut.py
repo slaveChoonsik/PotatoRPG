@@ -19,14 +19,10 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'gym':('hero4gym','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
  'angel4':('hero4angel','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
-<<<<<<< HEAD
- 'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}
-SKIN=set()   # hero7cut 에서 씀
-SOFT=set();WPN=set()
-=======
  'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
->>>>>>> 6d6211d2a3c7b313013c4f21a1776e15d45df7d8
+SKIN=set()   # hero7cut 에서 씀
+SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
 def rs(p,s,z=None):   # 곱한 알파로 줄여 가장자리에 흰빛이 안 생기게
@@ -99,12 +95,8 @@ def sheet(k):
         rows[2]=[c for c in rows[2] if skin(c)>.12]
     n=[len(r) for r in rows];print(k,'줄',n,[(int(min(q['y0'] for q in r)),int(max(q['y1'] for q in r))) for r in rows])
     assert n[0]>=6 and n[1]>=12 and n[2]>=6,(k,n)
-<<<<<<< HEAD
     st=rows[0][:5] if n[0]>=7 else rows[0][:4]+rows[0][:1]   # 대기 4장인 시트
     order=st+rows[1][:12]+rows[2][:6]
-=======
-    order=rows[0][:5]+rows[1][:12]+rows[2][:6]
->>>>>>> 6d6211d2a3c7b313013c4f21a1776e15d45df7d8
     T=108;hs=lambda L:[c['y1']-c['y0'] for c in L]
     RS=[T/np.median(hs(rows[0][:5]))]*5+[T/np.median(hs(rows[1][:6]))]*6+[T/np.median(hs(rows[1][6:12]))]*6+[T/np.percentile(hs(rows[2][:6]),25)]*6   # 줄마다 서 있는 키를 맞춤
     F=[]
