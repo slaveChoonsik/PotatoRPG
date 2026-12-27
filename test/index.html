@@ -2003,6 +2003,16 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 #pkov .pks.p3 .pkhand,#pkov .pks.p3 .pkwon{left:auto;right:100%;margin:0 8px 0 0}
 #pkov .pks .pkbet{position:absolute;right:100%;top:50%;margin-right:8px;white-space:nowrap}
 #pkov .pks.p1 .pkbet{right:auto;left:50%;top:100%;transform:translateX(-50%);margin:4px 0 0}
+/* 내 패: 아래 베팅 띠 왼쪽에 크게(28r-pkmy.js #pkmy), 단추는 띠 오른쪽 */
+#pkov #pkmy{position:absolute;left:5.6%;bottom:3.9%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:auto;z-index:2}
+#pkov #pkmy .pkcards{zoom:1.6;gap:0}#pkov #pkmy .pkc{margin-right:-11px}#pkov #pkmy .pkc:last-child{margin-right:0}
+#pkov #pkmy .pkc.up{transform:translateY(-6px)}
+#pkov .pkmyr{padding:3px 14px;border-radius:14px;background:rgba(20,6,24,.82);border:1px solid #d9a441;color:#ffe9b0;font-size:15px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px #000}
+#pkov .pkmyr b{color:#ffd84a;font-size:18px;margin-left:4px}#pkov .pkmyr i{font-style:normal;font-size:12px;padding:1px 7px;border-radius:8px;background:#5a2030;margin-left:6px}
+#pkov .pks.p0 .pkcards{display:none}
+#pkov .pkbar{left:52%;right:4.9%;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
+#pkov .pkbar .pkb{min-width:62px;padding:6px 6px}
+#pkov .pkbar .pkhint{white-space:nowrap;margin-left:4px}
 
 /* 카일·리나 ★5 승급 연출 (28q-hero5.js) */
 #e4up.five .ss{height:min(15vh,11vw)}#e4up.z2 .s2b{opacity:1;transform:none;transition-delay:.18s}
@@ -15606,6 +15616,18 @@ function dreamClear(u){const L=drReward(DRF);const first=!S.dreamClear;S.dreamCl
 {const _dl=dselList;dselList=function(){const L=_dl.apply(this,arguments),q=S.dream||{};const o=dreamOpen()?{n:'꿈결 정원 · 50층',img:'assets/dream/icon.jpg?v=1',d:`이 던전에서만 모두 Lv.1로 시작해요. 나오면 원래 레벨로 돌아와요.${q.best?` 최고 ${q.best}층`:''}${S.dreamClear?` · 완주 ${S.dreamClear}회`:''}`,b:'입장',a:'dream'}:{n:'🔒 ???',img:'assets/dream/icon.jpg?v=1',dark:1,lk:1,d:'아직 알려지지 않은 던전이에요. 누군가 위치를 알고 있을지도 몰라요.',b:'잠김',a:'dreamlock'};
  const i=L.findIndex(x=>/^cave/.test(x.a||''));L.splice(i<0?L.length:i,0,o);return L}}
 queueMicrotask(()=>{ACT.dream=()=>drAsk();ACT.dreamgo=v=>startDream(v);ACT.dreamlock=()=>toast('🔒 아직 가는 길을 모르는 던전이에요')});
+/* 세븐포커: 내 패를 아래 베팅 띠 쪽으로 크게 옮기고, 지금 내 족보를 위에 보여 줌(2026-12-27 사용자 「내 패가 너무 작아」「무슨 족보인지」).
+   pkDraw 가 테이블을 다시 그린 뒤, 내 자리(.pks.p0)의 카드 줄을 #pkmy 로 옮김(카드 고르기 data-pki 클릭은 #pkov 전체에서 받으니 그대로 됨).
+   족보는 테스트 엔진과 같은 판정(pkdBest/pkdName, 서버 014와 같은 규칙)으로 내가 볼 수 있는 내 카드만 셈. */
+function pkMyRank(cs){const c=(cs||[]).filter(x=>x!=null);if(!c.length)return'';const v=pkdBest(c),cat=Math.floor(v/4/33554432),r1=Math.floor(v/4/1048576)%32/2,r2=Math.floor(v/4/32768)%32/2;
+ let n=pkdName(v);if(cat===0||cat===1||cat===3||cat===7)n+=` (${PKR[r1]})`;else if(cat===2)n+=` (${PKR[r1]}·${PKR[r2]})`;else if(cat===6)n+=` (${PKR[r1]}·${PKR[r2]})`;return n}
+{const _d=pkDraw;pkDraw=function(){const r=_d.apply(this,arguments);try{
+ const t=document.querySelector('#pkov .pkt');if(!t)return r;let my=t.querySelector('#pkmy');if(!my){my=document.createElement('div');my.id='pkmy';t.appendChild(my)}
+ const row=t.querySelector('.pks.p0 .pkcards');my.innerHTML='';if(!row||!row.children.length){my.hidden=true;return r}
+ const s=PK.st,h=s&&s.hand,me=s&&s.me,p=h&&h.players&&h.players.find(x=>x.seat===me),res=h&&h.result&&h.result.players.find(x=>x.seat===me);
+ const cs=res&&res.cards?res.cards:p?p.cards:[];const nm=res&&res.hand?res.hand:pkMyRank(cs);
+ my.hidden=false;my.innerHTML=`<div class="pkmyr">${nm?`내 족보 <b>${esc(nm)}</b>`:'내 패'}${p&&p.folded?' <i>다이</i>':''}</div>`;my.appendChild(row);
+ }catch(e){console.error(e)}return r}}
 /* ===== 사용자 그림 창 (2026-12-27, assets/ui/win/*.webp) =====
    그림 위에 글자·단추를 퍼센트 좌표(PX)로 올림. 좌표는 그림 원본 픽셀 기준(W×H).
    AW(id,img,W,H) = 그림 창 하나(바깥 누르면 닫힘). 글자 크기는 창 폭 기준(cqw) → PC·휴대폰 비율 같음. */
