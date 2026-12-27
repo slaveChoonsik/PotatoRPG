@@ -81,3 +81,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 2026-12-26 "가로로 돌려 주세요"에서 막힌 사람용 단추: 누르면 다시 열면서 화면을 옆으로 눕혀 보여 줌 */
 #rotov .rotgo{margin-top:6px;padding:12px 22px;border-radius:999px;border:2px solid #ffd86a;background:linear-gradient(180deg,#ff8ad0,#c04a9a);color:#fff;font:800 16px 'Nanum Gothic',sans-serif;box-shadow:0 4px 16px #0008}
 #rotov em{font-style:normal;font-size:12px;color:#cdb8e8;margin-top:-12px}
+/* ===== 2026-12-27 휴대폰 QA(12-26) 고친 것 — 모두 터치 기기에서만 ===== */
+@media (pointer:coarse) and (max-height:600px){
+ /* 대사창: 화면 높이의 절반 넘게 덮어 말하는 사람·보스 그림을 가리던 것 → 화면 높이 약 40%로 */
+ #dlg:not(.side):not(.kw){width:min(92vw,660px,104vh)!important}
+ #dlg.kw:not(.side){width:min(92vw,600px,96vh)!important}
+ #dlg .dt{font-size:clamp(12px,3.5vh,16px)!important;line-height:1.45;overflow:hidden auto;overscroll-behavior:contain}
+ #dlg.kw .dt{font-size:clamp(12px,3.5vh,16px)!important}
+ #dlg .dn{font-size:clamp(11px,3.4vh,16px)!important}
+ /* 작은 단추: 모양은 그대로, 손가락으로 누르는 범위만 넓힘 */
+ .uist .fgmb,.csst .csbets button,.csst .cspick button,.ep0w .ep0fd{position:relative}
+ .uist .fgmb::before,.fgchk::before,.ckar::before,#ptov .pteqs::before,.csst .csx::before,.ep0w .ep0fd::before,.alpm::before{content:'';position:absolute;inset:-9px}
+ .csst .csbets button::before,[data-pt="tab"]::before,[data-ck="tab"]::before,[data-cs="tab"]::before{content:'';position:absolute;inset:-8px -1px}
+ /* 그림 창 안 작은 글자는 98-mobile.js의 minFont가 9px까지 키움(12-26 다른 작업) */
+ /* 마을·실내 아래 안내 글자: 마을 확대 비율에 같이 줄어 안 읽히던 것 */
+ .townw .ghint{zoom:1!important;background:#000b!important;color:#f4ecff!important}
+ /* 조이스틱: 가만히 있을 때는 조금 비쳐 보여 뒤 건물·입구가 보이게 */
+ body.joyv #joy:not(.on){opacity:.82}
+ /* 본서버 로그인 화면: 7~10px이던 글자·작은 단추 (모양·위치는 그대로) */
+ html.mob #acct .fi{font-size:max(1.45cqw,13px)}
+ html.mob #acct .rem span{font-size:max(1.15cqw,10px)}
+ html.mob #acct .xtra .btn.sec{font-size:max(1cqw,10px);position:relative}
+ html.mob #acct .xtra .btn.sec::before{content:'';position:absolute;inset:-10px -4px}
+ html.mob #acct .lt .msg,html.mob #acct .pn .msg,html.mob #acct .pn .note,html.mob #acct .pn label,html.mob #acct .pn .links{font-size:max(1.1cqw,10.5px)}
+ html.mob #acct .pn input{font-size:max(1.25cqw,13px)}
+ html.mob #acct .btn.sec{font-size:max(1.15cqw,10.5px)}
+ /* 길게 눌러 설명 보기 (98-mobile.js) */
+ #mtip{position:fixed;z-index:2147483100;max-width:min(72vw,420px);padding:7px 11px;border-radius:10px;background:#1c0f24f2;border:1.5px solid #d8a040;color:#fff3fb;font:700 13px/1.4 'Nanum Gothic',sans-serif;box-shadow:0 4px 14px #000a;pointer-events:none;white-space:pre-wrap;word-break:keep-all}
+}

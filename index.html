@@ -1201,6 +1201,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  /* 알림 글자 */
  #toast div{font-size:13px}
 }
+/* ===== 2026-12-27 휴대폰 QA(12-26) 고친 것 — 모두 터치 기기에서만 ===== */
+@media (pointer:coarse) and (max-height:600px){
+ /* 대사창: 화면 높이의 절반 넘게 덮어 말하는 사람·보스 그림을 가리던 것 → 화면 높이 약 40%로 */
+ #dlg:not(.side):not(.kw){width:min(92vw,660px,104vh)!important}
+ #dlg.kw:not(.side){width:min(92vw,600px,96vh)!important}
+ #dlg .dt{font-size:clamp(12px,3.5vh,16px)!important;line-height:1.45;overflow:hidden auto;overscroll-behavior:contain}
+ #dlg.kw .dt{font-size:clamp(12px,3.5vh,16px)!important}
+ #dlg .dn{font-size:clamp(11px,3.4vh,16px)!important}
+ /* 작은 단추: 모양은 그대로, 손가락으로 누르는 범위만 넓힘 */
+ .uist .fgmb,.csst .csbets button,.csst .cspick button,.ep0w .ep0fd{position:relative}
+ .uist .fgmb::before,.fgchk::before,.ckar::before,#ptov .pteqs::before,.csst .csx::before,.ep0w .ep0fd::before,.alpm::before{content:'';position:absolute;inset:-9px}
+ .csst .csbets button::before,[data-pt="tab"]::before,[data-ck="tab"]::before,[data-cs="tab"]::before{content:'';position:absolute;inset:-8px -1px}
+ /* 그림 창 안 작은 글자는 98-mobile.js의 minFont가 9px까지 키움(12-26 다른 작업) */
+ /* 마을·실내 아래 안내 글자: 마을 확대 비율에 같이 줄어 안 읽히던 것 */
+ .townw .ghint{zoom:1!important;background:#000b!important;color:#f4ecff!important}
+ /* 조이스틱: 가만히 있을 때는 조금 비쳐 보여 뒤 건물·입구가 보이게 */
+ body.joyv #joy:not(.on){opacity:.82}
+ /* 본서버 로그인 화면: 7~10px이던 글자·작은 단추 (모양·위치는 그대로) */
+ html.mob #acct .fi{font-size:max(1.45cqw,13px)}
+ html.mob #acct .rem span{font-size:max(1.15cqw,10px)}
+ html.mob #acct .xtra .btn.sec{font-size:max(1cqw,10px);position:relative}
+ html.mob #acct .xtra .btn.sec::before{content:'';position:absolute;inset:-10px -4px}
+ html.mob #acct .lt .msg,html.mob #acct .pn .msg,html.mob #acct .pn .note,html.mob #acct .pn label,html.mob #acct .pn .links{font-size:max(1.1cqw,10.5px)}
+ html.mob #acct .pn input{font-size:max(1.25cqw,13px)}
+ html.mob #acct .btn.sec{font-size:max(1.15cqw,10.5px)}
+ /* 길게 눌러 설명 보기 (98-mobile.js) */
+ #mtip{position:fixed;z-index:2147483100;max-width:min(72vw,420px);padding:7px 11px;border-radius:10px;background:#1c0f24f2;border:1.5px solid #d8a040;color:#fff3fb;font:700 13px/1.4 'Nanum Gothic',sans-serif;box-shadow:0 4px 14px #000a;pointer-events:none;white-space:pre-wrap;word-break:keep-all}
+}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -4192,7 +4220,15 @@ const ease=t=>t<0?0:t>1?1:t;
 function vpos(o){const t=ease((performance.now()-(o.at||0))/STEP);return o.ax==null?[o.x,o.y]:[o.ax+(o.x-o.ax)*t,o.ay+(o.y-o.ay)*t]}
 function ppos(){return vpos({x:D.px,y:D.py,ax:D.pax,ay:D.pay,at:D.pat})}
 const pMoving=()=>D&&performance.now()-(D.pat||0)<STEP;
-const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}if(D.wtch)y0=Math.max(0,y0-2);const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,.42)]};
+/* 2026-12-27 휴대폰(터치) 던전: 아래 전투 기록·소모품 줄과 위쪽 보스 체력바가 파티를 가리지 않게, 맵 끝에서도 카메라가 그만큼 더 움직이게 함 (PC는 그대로) */
+const MOBQ=()=>document.documentElement.classList.contains('mob');
+let MCP=[0,0,0,.42],MCPt=0;
+function mobCamPad(){const n=performance.now();if(n-MCPt<400)return MCP;MCPt=n;MCP=[0,0,0,.42];const cv=document.getElementById('map');if(!cv)return MCP;const r=cv.getBoundingClientRect();if(!r.width||!r.height)return MCP;
+ const t=Math.min(r.width/VW,r.height/VH);if(!(t>0))return MCP;const ch=VH*t,cw=VW*t,top=r.top+(r.height-ch)/2,bot=top+ch,right=r.left+(r.width+cw)/2;
+ let hb=innerHeight;for(const c of document.querySelectorAll('.dgn .dlogw,.dgn .dbot')){const z=c.getBoundingClientRect();if(z.height&&z.top>innerHeight*.5&&getComputedStyle(c).display!=='none')hb=Math.min(hb,z.top)}
+ const vis=(Math.min(hb,bot)-Math.max(top,0))/t;
+ MCP=[Math.ceil(Math.max(0,right-innerWidth)/t)+1,Math.ceil(Math.max(0,bot-hb)/t)+1,Math.ceil(Math.max(0,56-top)/t),vis>2?Math.min(.42,vis*.6/VH):.42];return MCP}
+const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}if(D.wtch)y0=Math.max(0,y0-2);let ky=.42;if(MOBQ()){const p=mobCamPad();x1+=p[0];y1+=p[1];y0-=p[2];ky=p[3]||.42}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,ky)]};
 function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||!D)return;DRAF=requestAnimationFrame(f);
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
  draw();{const n=performance.now();if(!window.__mt||n-window.__mt>90){window.__mt=n;try{mini()}catch(e){}}}};DRAF=requestAnimationFrame(f)}
@@ -5518,7 +5554,7 @@ document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.clos
 const SFXN={ep0ping:2.4,ep0buzz:1.99,ep0sigh:3.09,ep0train:1.93,ep0tick:0.58,ep0alarm:1.27,ep0bonk:0.47,ep0love:1.37,step:1.46,hit:0.52,crit:0.6,critHurt:0.69,hurt:1.34,die:0.6,slash:0.52,arrow:0.87,magic:1.09,fire:1.12,ice:1.08,bolt:0.44,boom:0.9,genesis:0.9,pyre:0.75,roar:1.15,brk:0.43,harp:1.0,heal:1.1,buff:1.31,song:1.82,shield:0.92,shout:0.78,lvup:0.98,coin:1.05,warn:1.23,event:2.29,ui:2.02,pop:0.9,nu:0.94,nr:0.92,nd:0.95,nl:0.96,miss:1.22,drop3:1.48,drop4:1.6,drop5:0.83,door:1.14,portal:0.88,chest:0.88,eat:1.45,open:1.98,close:2.18,fanfare:1.29,stairs:2.05};
 const SFX=(()=>{let ac=null,master=null,last={},nm=1;
  const on=()=>!(S&&S.opt&&S.opt.mute);
- function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination)}catch(e){return null}}if(ac.state==='suspended')ac.resume();return ac}
+ function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination)}catch(e){return null}}if(ac.state==='suspended'&&!window.__sfxSleep)ac.resume();return ac}
  function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*nm*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
  function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*nm*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
  const P={
@@ -6175,12 +6211,15 @@ function bossScreen(x,cv){if(!D)return;const now=performance.now(),W=cv.width,H=
    {const cr=cv.getBoundingClientRect(),k=cr.height?H/cr.height:1,[vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-3)*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B+3)*32)).y,ty=M0.d*32,b0=by-6*s,b1=by+bh+32*s,hit=m=>T1>b0-m&&T0<b1+m;
     /* 2026-12-25 사용자: 보스 체력바는 다시 늘 위쪽에 → 아래로 옮기던 것 끔 */D.bbLow=0;if(false&&hit(0))D.bbLow=1;
     if(D.bbLow&&cr.height){let top=H-(bh+60*s);for(const c of document.querySelectorAll('.dgn .dlogw,.dgn .tsum')){const z=c.getBoundingClientRect();if(z.height&&getComputedStyle(c).display!=='none')top=Math.min(top,(z.top-cr.top)*k)}by=Math.max(by,top-(bh+32*s)-10*s);/* 양옆 기술 단추·이동 패드에 닿지 않게 폭을 줄임 */let lim=bw/2;for(const c of document.querySelectorAll('.dgn .u2act button,#joy')){const z=c.getBoundingClientRect();if(!z.height||getComputedStyle(c).display==='none')continue;const zl=(z.left-cr.left)*W/cr.width,zr=(z.right-cr.left)*W/cr.width,zt=(z.top-cr.top)*k,zb=(z.bottom-cr.top)*k;if(zb<by-6*s||zt>by+bh+32*s)continue;lim=Math.min(lim,(zl+zr)/2>W/2?zl-W/2-16*s:W/2-zr-16*s)}bw=Math.max(W*.3,Math.min(bw,lim*2));bx=(W-bw)/2}}
+  /* 2026-12-27 휴대폰: 체력바가 왼쪽 파티 패널·오른쪽 층 표시와 겹치지 않게 폭을 줄이고, 보스와 겹치면 반투명하게 (자리는 늘 위쪽 그대로) */
+  if(document.documentElement.classList.contains('mob')){const cr=cv.getBoundingClientRect();if(cr.width&&cr.height){const kx=W/cr.width,ky=H/cr.height;let L=0,R=W;for(const c of document.querySelectorAll('.dgn .pcards,.dgn .dfl,.dgn .dmmw')){const z=c.getBoundingClientRect();if(!z.height||(z.top-cr.top)*ky>by+bh+38*s)continue;const zl=(z.left-cr.left)*kx,zr=(z.right-cr.left)*kx;if((zl+zr)/2<W/2)L=Math.max(L,zr+10*s);else R=Math.min(R,zl-10*s)}const half=Math.min(W/2-L,R-W/2);if(half>0&&bw/2>half){bw=Math.max(W*.22,half*2);bx=(W-bw)/2}
+   const [vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-2.5)*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B)*32)).y;if(T1>by-6*s&&T0<by+bh+38*s)x.globalAlpha=.5}}
   x.fillStyle='rgba(0,0,0,.65)';x.fillRect(bx-8*s,by-6*s,bw+16*s,bh+38*s);
   x.font=`bold ${Math.round(13*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.fillStyle='#ffe0d0';x.fillText(`${b.name}${b.down?' · 그로기!':b.guard>0?' · 방어 태세':''}`,W/2,by+bh+16*s);
   x.fillStyle='#3a0a0a';x.fillRect(bx,by,bw,bh);const g=x.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#ff4a3a');g.addColorStop(1,'#ff9a5a');x.fillStyle=g;x.fillRect(bx,by,bw*r,bh);
   x.fillStyle='#fff';if(!b.one)for(const p of (b.marks||[.7,.35])){x.fillRect(bx+bw*p-1,by-3*s,2,bh+6*s)}
   {const ht=`${b.hp} / ${b.maxhp}${b.one?'':b.act?` · ${b.act}막`:` · ${b.phase}페이즈`}`;x.font=`bold ${Math.round(10.5*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.lineJoin='round';x.lineWidth=3*s;x.strokeStyle='#2a0806';x.strokeText(ht,W/2,by+bh*.78);x.fillStyle='#fff';x.fillText(ht,W/2,by+bh*.78)}
-  const kb=b.down?1:b.brk/b.brkMax;x.fillStyle='#2a2410';x.fillRect(bx,by+bh+22*s,bw,5*s);x.fillStyle=b.down?(Math.floor(now/150)%2?'#fff':'#ffd84a'):'#e8c25a';x.fillRect(bx,by+bh+22*s,bw*kb,5*s)}
+  const kb=b.down?1:b.brk/b.brkMax;x.fillStyle='#2a2410';x.fillRect(bx,by+bh+22*s,bw,5*s);x.fillStyle=b.down?(Math.floor(now/150)%2?'#fff':'#ffd84a'):'#e8c25a';x.fillRect(bx,by+bh+22*s,bw*kb,5*s);x.globalAlpha=1}
  if(D.bfx){const e=now-D.bfx.at,u=D.units.find(z=>z.id===D.bfx.uid);if(e>2200||!u)D.bfx=null;else{const k=e<300?e/300:e>1800?(2200-e)/400:1,inf=BINFO[u.bz];
   x.globalAlpha=k*.7;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=k;const bh=90*s,y0=H*.42;const gr=x.createLinearGradient(0,y0-bh/2,0,y0+bh/2);gr.addColorStop(0,'rgba(80,0,0,0)');gr.addColorStop(.5,'rgba(120,10,10,.9)');gr.addColorStop(1,'rgba(80,0,0,0)');x.fillStyle=gr;x.fillRect(0,y0-bh/2,W,bh);
   const sl=Math.min(1,e/400),fu=EN[u.type]&&EN[u.type].full,im=fu?GIMG(fu):enSpr(u.type).im;if(im&&im.complete&&im.naturalWidth){const sz=(fu?240:170)*s;x.imageSmoothingEnabled=!!fu;x.drawImage(im,W*.22-sz/2+(1-sl)*-200*s,y0-sz*.62,sz,sz*im.naturalHeight/im.naturalWidth)}
@@ -13022,7 +13061,7 @@ function c5Draw(x,W,H,c,n){const e=n-c.at,cf=c.cfg,s=Math.min(W,H)/700,out=c.out
    const ny=pyt+ph*.66,sc=1+.25*(1-nk);x.save();x.translate(L,ny);x.scale(sc,sc);x.globalAlpha*=nk;x.lineJoin='round';x.lineWidth=7*s;x.strokeStyle='#2a0818';x.strokeText(c.sk,0,0);const tg=x.createLinearGradient(0,-f2/2,0,f2/2);tg.addColorStop(0,'#ffffff');tg.addColorStop(.5,cf.c2);tg.addColorStop(1,cf.col);x.fillStyle=tg;x.shadowColor=cf.col;x.shadowBlur=16*s;x.fillText(c.sk,0,0);x.restore()}
   x.restore()}
  // 8) 건너뛰기 안내
- if(e>350&&!c.out){x.save();x.globalAlpha=A*Math.min(1,(e-350)/200)*.75*(1-ex);x.font=`700 ${Math.round(Math.max(11,13*s))}px "Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='right';x.textBaseline='bottom';x.fillStyle='#fff';x.fillText('Z · 클릭으로 건너뛰기',W-14*s,H-10*s);x.restore()}
+ if(e>350&&!c.out){x.save();x.globalAlpha=A*Math.min(1,(e-350)/200)*.75*(1-ex);x.font=`700 ${Math.round(Math.max(11,13*s))}px "Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='right';x.textBaseline='bottom';x.fillStyle='#fff';x.fillText(MOBQ()?'화면을 누르면 건너뛰기':'Z · 클릭으로 건너뛰기',W-14*s,H-10*s);x.restore()}
  // 9) 빠져나갈 때 흰 번쩍임
  const wf=e>1240?Math.max(0,1-(e-1240)/220):0,of=out?Math.max(0,1-out):0;if(wf||c.out){x.globalAlpha=Math.max(wf*.75,c.out?of*.45:0);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
  x.globalAlpha=1}
@@ -14586,6 +14625,43 @@ function pkDemo(n,a){const myRoom=()=>PKD.rooms.find(r=>r.seats.some(x=>x.uid===
  const rep=[[/방향키나 화면 패드로 걷고/g,()=>document.body.classList.contains('joyv')?'조이스틱으로 걷고':'화면 패드로 걷고'],[/방향키·WASD로/g,'화면 패드로'],[/방향키로/g,'화면 패드로'],[/Z를 누르거나/g,'말 걸기 버튼을 누르거나'],[/클릭하면/g,'터치하면'],[/클릭해/g,'터치해'],[/클릭!/g,'터치!'],[/Space · Z · 터치!/g,'터치!'],[/방향키를 순서대로 눌러요!/g,'화살표를 순서대로 눌러요!']];
  const fix=el=>{if(!el||el.dataset.mobt===el.textContent)return;let t=el.textContent,n=t;rep.forEach(([a,b])=>{n=n.replace(a,typeof b==='function'?b():b)});if(n!==t)el.textContent=n;el.dataset.mobt=el.textContent};
  setInterval(()=>{document.querySelectorAll('.ghint,.fmqin>b,.mqhint').forEach(fix)},400);
+ /* 2026-12-26 휴대폰: 그림 창이 화면 크기에 맞춰 줄면서 글자가 5~8px로 너무 작아짐 → 9px까지 키우되, 칸을 넘치면 넘치지 않는 크기까지만 */
+ const MINF=9,SEL='[id$=ov]:not(#rotov),#modal,#battle,.dgn';let mfT=0;
+ const minFont=()=>{mfT=0;document.querySelectorAll(SEL).forEach(root=>{if(root.offsetParent===null&&getComputedStyle(root).position!=='fixed')return;
+  root.querySelectorAll('*').forEach(e=>{if(e.dataset.mf)return;if(!e.firstChild||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;
+   const fs=parseFloat(getComputedStyle(e).fontSize),r=e.getBoundingClientRect();if(r.width<4||!e.offsetWidth)return;const sc=r.width/e.offsetWidth;/* zoom·transform 배율 */if(!(fs*sc<MINF-.2))return;
+   const P=e.parentElement,sw=e.scrollWidth,cw=e.clientWidth,sh=e.scrollHeight,ch=e.clientHeight,psw=P.scrollWidth,psh=P.scrollHeight,pcw=P.clientWidth,pch=P.clientHeight;e.dataset.mf=fs.toFixed(2);
+   let f=MINF/sc;e.style.fontSize=f+'px';
+   const bad=()=>e.scrollWidth>Math.max(sw,cw)+1||(e.scrollHeight>Math.max(sh,ch)+2&&getComputedStyle(e).overflow!=='visible')||P.scrollWidth>Math.max(psw,pcw)+1||P.scrollHeight>Math.max(psh,pch)+2;
+   while(f>fs+.3&&bad()){f-=.5;e.style.fontSize=f+'px'}
+   if(f<=fs+.3){e.style.fontSize='';}})})};
+ const mfQ=()=>{if(!mfT)mfT=setTimeout(minFont,120)};
+ new MutationObserver(mfQ).observe(document.body,{childList:true,subtree:true});
+ addEventListener('resize',()=>{document.querySelectorAll('[data-mf]').forEach(e=>{e.style.fontSize='';delete e.dataset.mf});mfQ()});
+ /* 2026-12-27 키보드 문구가 더 남아 있던 곳: 글자 조각만 바꿈(굵은 글씨·색은 그대로) */
+ try{TUT.ult[1]=TUT.ult[1].replace('(또는 숫자키 1~4)','')}catch(e){}
+ const rep2=[[/지도를 누르거나 방향키로 위치를 고르세요/g,'지도를 눌러 위치를 고르세요'],[/\(또는 숫자키 1~4\)/g,''],[/방향키 누르거나 왼쪽 아래 조이스틱 밀면 됨!/g,'왼쪽 아래 조이스틱 밀면 됨!'],[/조이스틱·방향키로 걸어보기/g,'조이스틱으로 걸어보기']];
+ const fixT=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue;let u=t;rep2.forEach(([a,b])=>{u=u.replace(a,b)});if(u!==t)n.nodeValue=u}};
+ setInterval(()=>{document.querySelectorAll('.tutor,#bmbar small,#dlg .dt,.ep0w .ep0o,#qlov').forEach(fixT)},400);
+ /* 2026-12-27 마우스를 올려야 보이던 설명(title): 길게 누르면 말풍선으로. 상태이상 아이콘처럼 따로 누르는 동작이 없는 것은 짧게 눌러도 */
+ {let tm=0,tip=null,sup=0,sx=0,sy=0,ht=0;const hide=()=>{if(tip){tip.remove();tip=null}clearTimeout(ht)};
+  const show=(el,x,y)=>{const t=el.getAttribute('title');if(!t)return;hide();tip=document.createElement('div');tip.id='mtip';tip.textContent=t;document.body.appendChild(tip);const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,x-r.width/2))+'px';tip.style.top=(y-r.height-22<6?y+24:y-r.height-22)+'px';sup=Date.now();ht=setTimeout(hide,2600)};
+  addEventListener('pointerdown',e=>{hide();clearTimeout(tm);const el=e.target.closest&&e.target.closest('[title]');if(!el||el.closest('#testbadge'))return;sx=e.clientX;sy=e.clientY;
+   if(el.matches('.dst2 i'))return show(el,sx,sy);tm=setTimeout(()=>show(el,sx,sy),480)},true);
+  addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(tm)},true);
+  addEventListener('pointerup',()=>clearTimeout(tm),true);addEventListener('pointercancel',()=>clearTimeout(tm),true);
+  addEventListener('click',e=>{if(tip&&Date.now()-sup<900&&!(e.target.closest&&e.target.closest('.dst2'))){e.preventDefault();e.stopImmediatePropagation()}},true)}
+ /* 2026-12-27 앱을 내리거나 화면이 꺼지면 소리 멈춤, 돌아오면 다시 */
+ document.addEventListener('visibilitychange',()=>{try{if(document.hidden){window.__sfxSleep=true;const a=SFX.audio();if(a&&a.ac.state==='running')a.ac.suspend();TYPEW.stop()}else{window.__sfxSleep=false;SFX.audio()}}catch(e){}});
+ /* 2026-12-27 안드로이드 뒤로가기: 열린 창·알림을 닫음. 아무것도 없으면 「한 번 더 누르면 나가요」 (바로 게임이 꺼지지 않게) */
+ {let armed=false,last=0;const arm=()=>{try{history.pushState({mobBack:1},'');armed=true}catch(e){}};
+  const busy=()=>document.body.classList.contains('cutmode')||!!document.querySelector('#dlg,#acq');
+  const sig=()=>document.body.children.length+'|'+((document.getElementById('modal')||{}).hidden)+'|'+document.querySelectorAll('.uiov').length;
+  const closeTop=()=>{const s0=sig();document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));if(sig()!==s0)return true;
+   const ov=[...document.querySelectorAll('.uiov')].pop();if(ov){const x=ov.querySelector('.uix,.awx,.csx,.mlx,[data-act="close"],[data-al="close"],[data-ck="close"],[data-cs="close"],[data-pt="close"],[data-fg="close"]');if(x){x.click();return true}ov.remove();return true}
+   const m=document.getElementById('modal');if(m&&!m.hidden){try{closeModal()}catch(e){m.hidden=true}return true}return false};
+  addEventListener('popstate',()=>{armed=false;if(busy()){arm();return}if(closeTop()){arm();return}const n=Date.now();if(n-last<2200){history.back();return}last=n;try{toast('뒤로 버튼을 한 번 더 누르면 나가요')}catch(e){}arm()});
+  addEventListener('pointerdown',()=>{if(!armed)arm()},{capture:true,once:true})}
 })();
 window.GAME={get S(){return S},get KEY(){return KEY},set KEY(v){KEY=v},load:()=>load(),render:()=>render(),validSave:x=>validSave(x),toast:t=>toast(t),closeModal:()=>closeModal(),resetScreen:()=>{D=null;SCREEN='village'},hookSave:f=>{const _s=save;save=function(){const r=_s.apply(this,arguments);try{f()}catch(e){}return r}},get P(){return P},get ACT(){return ACT}};
 window.__gameReady=1;if(window.ACCT)ACCT.boot(); /* 로그인 → 클라우드 세이브 → load() → render() 는 auth.js · cloud.js 가 진행 */

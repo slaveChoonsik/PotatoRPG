@@ -131,7 +131,7 @@ function c5Draw(x,W,H,c,n){const e=n-c.at,cf=c.cfg,s=Math.min(W,H)/700,out=c.out
    const ny=pyt+ph*.66,sc=1+.25*(1-nk);x.save();x.translate(L,ny);x.scale(sc,sc);x.globalAlpha*=nk;x.lineJoin='round';x.lineWidth=7*s;x.strokeStyle='#2a0818';x.strokeText(c.sk,0,0);const tg=x.createLinearGradient(0,-f2/2,0,f2/2);tg.addColorStop(0,'#ffffff');tg.addColorStop(.5,cf.c2);tg.addColorStop(1,cf.col);x.fillStyle=tg;x.shadowColor=cf.col;x.shadowBlur=16*s;x.fillText(c.sk,0,0);x.restore()}
   x.restore()}
  // 8) 건너뛰기 안내
- if(e>350&&!c.out){x.save();x.globalAlpha=A*Math.min(1,(e-350)/200)*.75*(1-ex);x.font=`700 ${Math.round(Math.max(11,13*s))}px "Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='right';x.textBaseline='bottom';x.fillStyle='#fff';x.fillText('Z · 클릭으로 건너뛰기',W-14*s,H-10*s);x.restore()}
+ if(e>350&&!c.out){x.save();x.globalAlpha=A*Math.min(1,(e-350)/200)*.75*(1-ex);x.font=`700 ${Math.round(Math.max(11,13*s))}px "Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='right';x.textBaseline='bottom';x.fillStyle='#fff';x.fillText(MOBQ()?'화면을 누르면 건너뛰기':'Z · 클릭으로 건너뛰기',W-14*s,H-10*s);x.restore()}
  // 9) 빠져나갈 때 흰 번쩍임
  const wf=e>1240?Math.max(0,1-(e-1240)/220):0,of=out?Math.max(0,1-out):0;if(wf||c.out){x.globalAlpha=Math.max(wf*.75,c.out?of*.45:0);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
  x.globalAlpha=1}

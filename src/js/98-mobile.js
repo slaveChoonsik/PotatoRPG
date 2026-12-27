@@ -41,4 +41,28 @@
  const mfQ=()=>{if(!mfT)mfT=setTimeout(minFont,120)};
  new MutationObserver(mfQ).observe(document.body,{childList:true,subtree:true});
  addEventListener('resize',()=>{document.querySelectorAll('[data-mf]').forEach(e=>{e.style.fontSize='';delete e.dataset.mf});mfQ()});
+ /* 2026-12-27 키보드 문구가 더 남아 있던 곳: 글자 조각만 바꿈(굵은 글씨·색은 그대로) */
+ try{TUT.ult[1]=TUT.ult[1].replace('(또는 숫자키 1~4)','')}catch(e){}
+ const rep2=[[/지도를 누르거나 방향키로 위치를 고르세요/g,'지도를 눌러 위치를 고르세요'],[/\(또는 숫자키 1~4\)/g,''],[/방향키 누르거나 왼쪽 아래 조이스틱 밀면 됨!/g,'왼쪽 아래 조이스틱 밀면 됨!'],[/조이스틱·방향키로 걸어보기/g,'조이스틱으로 걸어보기']];
+ const fixT=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue;let u=t;rep2.forEach(([a,b])=>{u=u.replace(a,b)});if(u!==t)n.nodeValue=u}};
+ setInterval(()=>{document.querySelectorAll('.tutor,#bmbar small,#dlg .dt,.ep0w .ep0o,#qlov').forEach(fixT)},400);
+ /* 2026-12-27 마우스를 올려야 보이던 설명(title): 길게 누르면 말풍선으로. 상태이상 아이콘처럼 따로 누르는 동작이 없는 것은 짧게 눌러도 */
+ {let tm=0,tip=null,sup=0,sx=0,sy=0,ht=0;const hide=()=>{if(tip){tip.remove();tip=null}clearTimeout(ht)};
+  const show=(el,x,y)=>{const t=el.getAttribute('title');if(!t)return;hide();tip=document.createElement('div');tip.id='mtip';tip.textContent=t;document.body.appendChild(tip);const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,x-r.width/2))+'px';tip.style.top=(y-r.height-22<6?y+24:y-r.height-22)+'px';sup=Date.now();ht=setTimeout(hide,2600)};
+  addEventListener('pointerdown',e=>{hide();clearTimeout(tm);const el=e.target.closest&&e.target.closest('[title]');if(!el||el.closest('#testbadge'))return;sx=e.clientX;sy=e.clientY;
+   if(el.matches('.dst2 i'))return show(el,sx,sy);tm=setTimeout(()=>show(el,sx,sy),480)},true);
+  addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(tm)},true);
+  addEventListener('pointerup',()=>clearTimeout(tm),true);addEventListener('pointercancel',()=>clearTimeout(tm),true);
+  addEventListener('click',e=>{if(tip&&Date.now()-sup<900&&!(e.target.closest&&e.target.closest('.dst2'))){e.preventDefault();e.stopImmediatePropagation()}},true)}
+ /* 2026-12-27 앱을 내리거나 화면이 꺼지면 소리 멈춤, 돌아오면 다시 */
+ document.addEventListener('visibilitychange',()=>{try{if(document.hidden){window.__sfxSleep=true;const a=SFX.audio();if(a&&a.ac.state==='running')a.ac.suspend();TYPEW.stop()}else{window.__sfxSleep=false;SFX.audio()}}catch(e){}});
+ /* 2026-12-27 안드로이드 뒤로가기: 열린 창·알림을 닫음. 아무것도 없으면 「한 번 더 누르면 나가요」 (바로 게임이 꺼지지 않게) */
+ {let armed=false,last=0;const arm=()=>{try{history.pushState({mobBack:1},'');armed=true}catch(e){}};
+  const busy=()=>document.body.classList.contains('cutmode')||!!document.querySelector('#dlg,#acq');
+  const sig=()=>document.body.children.length+'|'+((document.getElementById('modal')||{}).hidden)+'|'+document.querySelectorAll('.uiov').length;
+  const closeTop=()=>{const s0=sig();document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));if(sig()!==s0)return true;
+   const ov=[...document.querySelectorAll('.uiov')].pop();if(ov){const x=ov.querySelector('.uix,.awx,.csx,.mlx,[data-act="close"],[data-al="close"],[data-ck="close"],[data-cs="close"],[data-pt="close"],[data-fg="close"]');if(x){x.click();return true}ov.remove();return true}
+   const m=document.getElementById('modal');if(m&&!m.hidden){try{closeModal()}catch(e){m.hidden=true}return true}return false};
+  addEventListener('popstate',()=>{armed=false;if(busy()){arm();return}if(closeTop()){arm();return}const n=Date.now();if(n-last<2200){history.back();return}last=n;try{toast('뒤로 버튼을 한 번 더 누르면 나가요')}catch(e){}arm()});
+  addEventListener('pointerdown',()=>{if(!armed)arm()},{capture:true,once:true})}
 })();

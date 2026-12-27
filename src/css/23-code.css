@@ -1,0 +1,13 @@
+
+/* 코드로 아이템 받기 (28m-code.js, 2026-12-27 사용자): 우편함 창의 탭 */
+.mltabs{scrollbar-width:none}.mltabs::-webkit-scrollbar{display:none}.mltabs button{flex:none}
+.cdbox{display:flex;flex-direction:column;gap:10px;padding:14px 4px 6px}.cdbox>label{font-size:16px;font-weight:800;color:#ffd98a}
+.cdrow{display:flex;gap:8px;align-items:stretch}.cdrow input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:800;letter-spacing:.04em;padding:10px 12px;border-radius:10px;border:2px solid #e8b65a99;background:#1a0b2c;color:#fff}
+.cdrow input::placeholder{font-weight:600;letter-spacing:0;color:#a891bd}.cdrow input:focus{outline:none;border-color:#ffe0a0;box-shadow:0 0 0 3px #e8b65a44}
+.cdmsg{margin:0;min-height:1.4em;font-size:14px;line-height:1.4;word-break:keep-all}.cdmsg.bad{color:#ffb0b0}
+.cdgot{padding:12px 14px;border-radius:12px;background:#ffffff14;border:2px solid #e8b65a}.cdgot>b{font-size:16px;color:#ffe9b0;word-break:keep-all;overflow-wrap:anywhere}
+.cdbox small,.cdnote{font-size:13px;line-height:1.5;color:#d9c2e8;word-break:keep-all}.cdbox small b{color:#ffd98a}
+.cd2{display:flex;gap:10px}.cd2 label{flex:1;min-width:0}.cd2 input,.cd2 select{width:100%;box-sizing:border-box}
+.mlform .cdrow input{font-size:16px;padding:8px 10px}.cdlist{margin-top:16px;padding-top:12px;border-top:2px solid #e8b65a44}.cdlist .mlilab{margin-bottom:8px}
+.cdcode{letter-spacing:.04em;user-select:text;-webkit-user-select:text}
+@media (max-width:480px){.mlhead{flex-wrap:wrap}.mltabs{order:3;flex-basis:100%}}

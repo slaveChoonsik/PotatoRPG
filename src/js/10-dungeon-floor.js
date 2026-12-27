@@ -37,7 +37,15 @@ const ease=t=>t<0?0:t>1?1:t;
 function vpos(o){const t=ease((performance.now()-(o.at||0))/STEP);return o.ax==null?[o.x,o.y]:[o.ax+(o.x-o.ax)*t,o.ay+(o.y-o.ay)*t]}
 function ppos(){return vpos({x:D.px,y:D.py,ax:D.pax,ay:D.pay,at:D.pat})}
 const pMoving=()=>D&&performance.now()-(D.pat||0)<STEP;
-const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}if(D.wtch)y0=Math.max(0,y0-2);const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,.42)]};
+/* 2026-12-27 휴대폰(터치) 던전: 아래 전투 기록·소모품 줄과 위쪽 보스 체력바가 파티를 가리지 않게, 맵 끝에서도 카메라가 그만큼 더 움직이게 함 (PC는 그대로) */
+const MOBQ=()=>document.documentElement.classList.contains('mob');
+let MCP=[0,0,0,.42],MCPt=0;
+function mobCamPad(){const n=performance.now();if(n-MCPt<400)return MCP;MCPt=n;MCP=[0,0,0,.42];const cv=document.getElementById('map');if(!cv)return MCP;const r=cv.getBoundingClientRect();if(!r.width||!r.height)return MCP;
+ const t=Math.min(r.width/VW,r.height/VH);if(!(t>0))return MCP;const ch=VH*t,cw=VW*t,top=r.top+(r.height-ch)/2,bot=top+ch,right=r.left+(r.width+cw)/2;
+ let hb=innerHeight;for(const c of document.querySelectorAll('.dgn .dlogw,.dgn .dbot')){const z=c.getBoundingClientRect();if(z.height&&z.top>innerHeight*.5&&getComputedStyle(c).display!=='none')hb=Math.min(hb,z.top)}
+ const vis=(Math.min(hb,bot)-Math.max(top,0))/t;
+ MCP=[Math.ceil(Math.max(0,right-innerWidth)/t)+1,Math.ceil(Math.max(0,bot-hb)/t)+1,Math.ceil(Math.max(0,56-top)/t),vis>2?Math.min(.42,vis*.6/VH):.42];return MCP}
+const cam=()=>{const [vx,vy]=D.pax==null?[D.px,D.py]:ppos();let x0=0,y0=0,x1=D.W,y1=D.H;if(D.mart&&typeof MG==='function'){try{const m=MG();if(m&&m.W){x0=3;y0=3;x1=3+m.W;y1=3+m.H}}catch(e){}}if(D.wtch)y0=Math.max(0,y0-2);let ky=.42;if(MOBQ()){const p=mobCamPad();x1+=p[0];y1+=p[1];y0-=p[2];ky=p[3]||.42}const f=(v,V,a,b,k)=>b-a<=V?a-(V-(b-a))/2:Math.max(a,Math.min(b-V,v-(V-1)*k));return[f(vx,VW,x0,x1,.5),f(vy,VH,y0,y1,ky)]};
 function dLoop(){cancelAnimationFrame(DRAF);const f=()=>{if(SCREEN!=='dungeon'||!D)return;DRAF=requestAnimationFrame(f);
  if(!B&&$('#modal').hidden&&!pMoving()){const k=LASTDIR&&HELD[LASTDIR]?LASTDIR:Object.keys(HELD).find(k=>HELD[k]);if(k)move(...DIRS[k])}
  draw();{const n=performance.now();if(!window.__mt||n-window.__mt>90){window.__mt=n;try{mini()}catch(e){}}}};DRAF=requestAnimationFrame(f)}
