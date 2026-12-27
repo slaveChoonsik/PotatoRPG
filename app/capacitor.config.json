@@ -1,0 +1,17 @@
+{
+  "appId": "io.github.slavechoonsik.potatorpg",
+  "appName": "춘식 RPG",
+  "webDir": "www",
+  "backgroundColor": "#0b0514",
+  "server": {
+    "url": "https://slavechoonsik.github.io/PotatoRPG/",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": { "backgroundColor": "#0b0514" },
+  "ios": { "backgroundColor": "#0b0514", "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#0b0514", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true, "style": "DARK" }
+  }
+}
