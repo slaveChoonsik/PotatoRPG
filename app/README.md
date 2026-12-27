@@ -11,6 +11,7 @@
 ## 만드는 법
 1. Node.js 24 이상 설치 → 이 폴더에서 `npm install`
 2. 설정을 바꿨으면 `npx cap sync`
+   - 아이폰은 저장소를 새로 받은 뒤에도 한 번 꼭 실행 (`ios/App/CapApp-SPM/symlinks`가 이때 만들어짐. 이 바로가기를 커밋하면 GitHub Pages 배포가 실패해서 본서버·테스트서버가 갱신되지 않음)
 3. 안드로이드: `npx cap open android` → Android Studio에서 실행·빌드 (Build > Generate Signed Bundle)
 4. 아이폰: Mac에서 `npx cap open ios` → Xcode에서 실행 (Apple 개발자 계정 필요)
 
