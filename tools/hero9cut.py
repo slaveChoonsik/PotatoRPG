@@ -21,6 +21,8 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
  'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
+SKIN=set()   # hero7cut 에서 씀
+SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
 def rs(p,s,z=None):   # 곱한 알파로 줄여 가장자리에 흰빛이 안 생기게
@@ -88,9 +90,13 @@ def sheet(k):
             for a_,b_ in zip(cut,cut[1:]): out.append(dict(c,x0=c['x0']+a_,x1=c['x0']+b_))
             print('  나눔',k,ri,kk)
         rows[ri]=out
+    if len(rows[2])>6 and k in SKIN:   # 휘두른 자국이 따로 떨어진 시트: 살색이 있는 덩어리(사람)만
+        def skin(c): q=S[c['y0']:c['y1'],c['x0']:c['x1']][l[c['y0']:c['y1'],c['x0']:c['x1']]==c['i']];return ((q[:,0]>225)&(q[:,1]>170)&(q[:,1]<225)&(q[:,2]>150)&(q[:,2]<215)).mean()
+        rows[2]=[c for c in rows[2] if skin(c)>.12]
     n=[len(r) for r in rows];print(k,'줄',n,[(int(min(q['y0'] for q in r)),int(max(q['y1'] for q in r))) for r in rows])
     assert n[0]>=6 and n[1]>=12 and n[2]>=6,(k,n)
-    order=rows[0][:5]+rows[1][:12]+rows[2][:6]
+    st=rows[0][:5] if n[0]>=7 else rows[0][:4]+rows[0][:1]   # 대기 4장인 시트
+    order=st+rows[1][:12]+rows[2][:6]
     T=108;hs=lambda L:[c['y1']-c['y0'] for c in L]
     RS=[T/np.median(hs(rows[0][:5]))]*5+[T/np.median(hs(rows[1][:6]))]*6+[T/np.median(hs(rows[1][6:12]))]*6+[T/np.percentile(hs(rows[2][:6]),25)]*6   # 줄마다 서 있는 키를 맞춤
     F=[]
@@ -105,12 +111,22 @@ def sheet(k):
         m=ni.binary_dilation(m,iterations=2)&(S[...,3]>0)
         yy,xx=np.where(m);Y0,Y1,X0,X1=yy.min(),yy.max()+1,xx.min(),xx.max()+1
         P=S[Y0:Y1,X0:X1].copy();P[...,3]=np.where(m[Y0:Y1,X0:X1],P[...,3],0)
-        s=min(s0,117/(X1-X0),116/(Y1-Y0))
+        cx=(X0+X1)/2;_b=c['y1'];_f=np.where(l[_b-max(3,int((c['y1']-c['y0'])*.12)):_b,x0:x1]==c['i'])[1]+x0;cx=(_f.min()+_f.max()+1)/2;s=min(s0,117/(X1-X0),116/(Y1-Y0));soft=k in SOFT and j>=17 and s<s0*.9
+        if soft: s=max(s,s0*.74,min(s0*.88,(117-40)/(X1-cx))) if k in WPN else max(s,s0*.88)
         # 발 가운데 (몸 덩어리 아래 12%)
         by=c['y1'];ft=np.where(l[by-max(3,int((c['y1']-c['y0'])*.12)):by,x0:x1]==c['i'])[1]+x0;cx=(ft.min()+ft.max()+1)/2
         r=rs(P,s);ys,xs=np.where(r[...,3]>0);ox=round(60-(cx-X0)*s);ox=max(1-xs.min(),min(118-xs.max(),ox));oy=117-round((c['y1']-Y0)*s)
         oy=max(1-ys.min(),min(118-ys.max(),oy))
-        cv=Image.new('RGBA',(120,120));cv.paste(im(r),(int(ox),int(oy)));F.append(cv)
+        if soft:   # 무기 쪽(오른쪽)은 다 보이게 몸을 옆으로 옮기고, 왼쪽·위로 넘치는 이펙트만 흐리게
+            ox=round(60-(cx-X0)*s);ox=max(ox-20,min(ox,117-xs.max())) if k in WPN else ox;oy=117-round((c['y1']-Y0)*s)
+        cv=Image.new('RGBA',(120,120));cv.paste(im(r),(int(ox),int(oy)))
+        if soft:
+            q=np.array(cv).astype('float32')
+            if ox+xs.max()>119: q[...,3]*=np.clip((119-np.arange(120))/12,0,1)[None,:]
+            if ox+xs.min()<0: q[...,3]*=np.clip(np.arange(120)/12,0,1)[None,:]
+            if oy+ys.min()<0: q[...,3]*=np.clip(np.arange(120)/12,0,1)[:,None]
+            cv=im(q)
+        F.append(cv)
     Wd=Image.new('RGBA',(120*len(F),120))
     for i,f in enumerate(F): Wd.paste(f,(i*120,0))
     Wd.save(O+f'u/{k}_w.png');F[0].save(O+f'u/{k}.png')
