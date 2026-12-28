@@ -167,7 +167,7 @@ footer a{color:#ffc2e2}
 <script>
 (function(){
 'use strict';
-/* ---------- 후보: 게임의 기본 ★4 (UNIQ gr:'E') 29명. SQL vote_cands()(023) 와 같은 키 ---------- */
+/* ---------- 후보: 게임의 기본 ★4 (UNIQ gr:'E') 30명. SQL vote_cands()(025) 와 같은 키 ---------- */
 /* No = 게임에 들어간 순서(저장소 기록 기준, 같은 날 함께 들어온 동료는 게임 UNIQ 순서). 카드는 No 오름차순으로 보여 줘요 */
 const CANDS=[
  ['cutie','김귀여움','동물잠옷단','hea','img/cutie_full.png?v=1'], // 처음부터 게임에 있던 동료, 2026-12-28 ★4로 올라 후보 추가(SQL 023). 카드 그림은 양옆 잘린 분홍 빛을 지운 vote/img 그림
@@ -198,7 +198,8 @@ const CANDS=[
  ['ramen','명라면','라면장인','mag'],
  ['reflect','김반사','반사의 수호자','war'],
  ['shark','임상어','상어좋아청년','war'],
- ['wbride','최신부','웨딩드레스 애호가','hea']
+ ['wbride','최신부','웨딩드레스 애호가','hea'],
+ ['pierrot','한건실','건실한삐청년','arc'] // 2026-12-28 새 ★4, 후보 추가(SQL 025)
 ].map(([k,name,title,base,full],i)=>({k,name,title,base,no:i+1,full:full||`../assets/u/${k}_full.png?v=1`,face:`../assets/u/${k}_face.png?v=1`}));
 const BY=Object.fromEntries(CANDS.map(c=>[c.k,c]));
 const CLS={war:'전사',arc:'궁수',rog:'도적',hea:'힐러',mag:'마법사'};
