@@ -7,7 +7,7 @@
 <meta name="description" content="춘식 RPG 오픈 전 ★4 동료 인기 투표. 게임 계정 하나에 한 표!">
 <!-- 대머리듀스 101: 오픈 전 ★4 동료 인기 투표 페이지.
      서버: supabase/022_vote_dumeoriduce.sql (vote_cast · vote_mine · vote_results). 한 계정 한 표는 서버가 막아요.
-     후보 CANDS 는 게임 src/js/01-core.js UNIQ 의 기본 ★4(gr:'E')와, SQL 의 vote_cands() 와 같아야 해요.
+     후보 CANDS 는 게임 src/js/01-core.js UNIQ 의 기본 ★4(gr:'E')와, SQL 의 vote_cands()(최신은 023) 와 같아야 해요.
      로그인 세션은 게임과 같은 저장 키(guild-rpg-auth)라 게임에 로그인돼 있으면 여기서도 로그인된 상태예요.
      ?demo=1 → 서버 없이 예시 결과·예시 로그인으로 화면만 미리 봐요(아무것도 저장 안 함). -->
 <script src="../config.js"></script>
@@ -167,7 +167,7 @@ footer a{color:#ffc2e2}
 <script>
 (function(){
 'use strict';
-/* ---------- 후보: 게임의 기본 ★4 (UNIQ gr:'E'). SQL vote_cands() 와 같은 순서·같은 키 ---------- */
+/* ---------- 후보: 게임의 기본 ★4 (UNIQ gr:'E') 29명. SQL vote_cands()(023) 와 같은 키 ---------- */
 const CANDS=[
  ['pirate','해적대머리','검은 깃털 선장','arc'],
  ['chunsam','춘삼이','황금 십자 기사','war'],
@@ -196,8 +196,9 @@ const CANDS=[
  ['windsw','바람검사 대머리','바람의 검사','rog'],
  ['banana','바나나 대머리','바나나의 왕(?)','arc'],
  ['ramen','라면 대머리','라면 마스터(?)','mag'],
- ['icemage','얼음마법사 대머리','혹한의 얼음마법사','mag']
-].map(([k,name,title,base],i)=>({k,name,title,base,no:i+1,full:`../assets/u/${k}_full.png?v=1`,face:`../assets/u/${k}_face.png?v=1`}));
+ ['icemage','얼음마법사 대머리','혹한의 얼음마법사','mag'],
+ ['cutie','귀여운대머리','고양이 가방 응원단','hea','img/cutie_full.png?v=1'] // 2026-12-28 ★4로 올라와 추가(SQL 023). 원본 전신 그림 양옆 잘린 분홍 빛을 지운 그림(vote/img)
+].map(([k,name,title,base,full],i)=>({k,name,title,base,no:i+1,full:full||`../assets/u/${k}_full.png?v=1`,face:`../assets/u/${k}_face.png?v=1`}));
 const BY=Object.fromEntries(CANDS.map(c=>[c.k,c]));
 const CLS={war:'전사',arc:'궁수',rog:'도적',hea:'힐러',mag:'마법사'};
 const DEMO=/[?&]demo=1\b/.test(location.search);
