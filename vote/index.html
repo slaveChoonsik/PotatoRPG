@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>대머리듀스 101 · ★4 동료 인기 투표</title>
-<meta name="description" content="춘식 RPG 오픈 전 ★4 동료 인기 투표. 게임 계정 하나에 한 표!">
+<meta name="description" content="춘식 RPG 오픈 전 ★4 동료 인기 투표. 게임 계정 하나에 3표!">
 <!-- 대머리듀스 101: 오픈 전 ★4 동료 인기 투표 페이지.
-     서버: supabase/022_vote_dumeoriduce.sql (vote_cast · vote_mine · vote_results). 한 계정 한 표는 서버가 막아요.
-     후보 CANDS 는 게임 src/js/01-core.js UNIQ 의 기본 ★4(gr:'E')와, SQL 의 vote_cands()(최신은 023) 와 같아야 해요.
+     서버: supabase/022_vote_dumeoriduce.sql + 026_vote_three.sql (vote_cast · vote_mine · vote_results). 한 계정 3표(서로 다른 동료에게 한 표씩)는 서버가 막아요.
+     026 을 아직 안 돌린 서버(한 계정 한 표, vote_mine 이 글자 하나)여도 페이지는 1표로 맞춰서 동작해요.
+     후보 CANDS 는 게임 src/js/01-core.js UNIQ 의 ★4 와, SQL 의 vote_cands()(최신은 026) 와 같아야 해요.
      로그인 세션은 게임과 같은 저장 키(guild-rpg-auth)라 게임에 로그인돼 있으면 여기서도 로그인된 상태예요.
      ?demo=1 → 서버 없이 예시 결과·예시 로그인으로 화면만 미리 봐요(아무것도 저장 안 함). -->
 <script src="../config.js"></script>
@@ -76,6 +77,7 @@ header{text-align:center;padding:28px 0 8px;position:relative}
 .res{max-width:760px;margin:0 auto}
 .rtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:#e9dbff;font-weight:700}
 .rtop b{color:#fff;font-size:18px}
+.rtop small{font-size:13px;color:#d8c8f5;font-weight:700}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin:6px 0 18px}
 .pd{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:18px 18px 10px 10px;padding:10px 6px 12px;background:linear-gradient(180deg,#ffffff24,#ffffff0a);border:1px solid #ffffff33}
 .pd img{width:100%;max-width:150px;aspect-ratio:3/4;object-fit:contain;object-position:center bottom;display:block}
@@ -133,7 +135,7 @@ footer a{color:#ffc2e2}
   <header>
     <h1 class="logo"><span class="t">대머리듀스</span><span class="n">101</span></h1>
     <p class="sub">춘식 RPG 오픈 전 <b>★4 동료 인기 투표</b></p>
-    <p class="rule">가장 데리고 싶은 ★4 동료에게 한 표! 게임 계정 하나에 <b>한 번만</b> 투표할 수 있고, 한 번 고른 표는 바꿀 수 없어요.</p>
+    <p class="rule" id="rule"></p>
     <div class="acct" id="acct"></div>
   </header>
   <div class="note ok" id="noteMine" hidden></div>
@@ -151,7 +153,7 @@ footer a{color:#ffc2e2}
 
   <section id="pRes" hidden>
     <div class="res">
-      <div class="rtop"><span>총 <b id="tot">0</b>표</span><span id="rstat"></span></div>
+      <div class="rtop"><span>총 <b id="tot">0</b>표<small id="voters"></small></span><span id="rstat"></span></div>
       <div class="podium" id="podium"></div>
       <div class="rows" id="rows"></div>
     </div>
@@ -207,7 +209,7 @@ const DEMO=/[?&]demo=1\b/.test(location.search);
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const st={sb:null,user:null,nick:'',mine:null,sel:null,filter:'all',res:null,ready:true,closed:false,busy:false};
+const st={sb:null,user:null,nick:'',mine:[],max:3,sel:null,filter:'all',res:null,ready:true,closed:false,busy:false};
 
 /* ---------- 오류 한국어 ---------- */
 function korErr(e){
@@ -237,23 +239,23 @@ const HERE=()=>location.origin+location.pathname;
 
 /* ---------- 서버 ---------- */
 const DEMO_RES={closed:false,counts:{banana:41,nurse:37,shark:33,ramen:29,icemage:27,ballet:22,pirate:19,detect:18,chunsam:16,dino:15,banjjak:13,wbride:12,skate:10,hanbok:9,miko:8,rapper:8,dancer:7,windsw:6,fight:5,parade:5,uniform:4,gym:4,brief:3,angel4:3,san:2,reflect:2,chunbae:1,minsik:0}};
-DEMO_RES.total=Object.values(DEMO_RES.counts).reduce((a,b)=>a+b,0);
+DEMO_RES.total=Object.values(DEMO_RES.counts).reduce((a,b)=>a+b,0);DEMO_RES.max=3;DEMO_RES.voters=Math.ceil(DEMO_RES.total/2.6);
 
 async function rpc(fn,args){
   const {data,error}=await st.sb.rpc(fn,args||{});
   if(error)throw error;return data;
 }
 async function loadResults(){
-  if(DEMO){st.res=JSON.parse(JSON.stringify(DEMO_RES));if(st.mine&&st._demoVoted){st.res.counts[st.mine]=(st.res.counts[st.mine]||0)+1;st.res.total++}return}
+  if(DEMO){st.res=JSON.parse(JSON.stringify(DEMO_RES));const dm=st._demoMine||[];dm.forEach(k=>{st.res.counts[k]=(st.res.counts[k]||0)+1;st.res.total++});if(dm.length)st.res.voters++;return}
   if(!st.sb)return;
-  try{st.res=await rpc('vote_results');st.ready=true;st.closed=!!(st.res&&st.res.closed)}
+  try{st.res=await rpc('vote_results');st.ready=true;st.closed=!!(st.res&&st.res.closed);st.max=(st.res&&st.res.max)|0||1}
   catch(e){if(missingFn(e)){st.ready=false;st.res=null}else{st.resErr=korErr(e)}}
 }
 async function loadMine(){
-  st.mine=null;
-  if(DEMO){st.mine=st._demoMine||null;return}
+  st.mine=[];
+  if(DEMO){st.mine=(st._demoMine||[]).slice();return}
   if(!st.user||!st.ready)return;
-  try{st.mine=await rpc('vote_mine')||null}catch(e){if(missingFn(e))st.ready=false}
+  try{const r=await rpc('vote_mine');st.mine=(Array.isArray(r)?r:(r?[r]:[])).filter(k=>BY[k])}catch(e){if(missingFn(e))st.ready=false}
 }
 async function loadNick(){
   st.nick='';
@@ -275,9 +277,19 @@ function renderAcct(){
     $('#inBtn').onclick=()=>DEMO?demoLogin():openLogin();
   }
 }
+const left=()=>Math.max(0,st.max-st.mine.length), full=()=>st.mine.length>0&&left()===0, isMine=k=>st.mine.includes(k);
+const names=ks=>ks.map(k=>`<b>${esc(BY[k].name)}</b>`).join(', ');
+function renderRule(){
+  $('#rule').innerHTML=st.max>1
+    ?`가장 데리고 싶은 ★4 동료에게 투표해 주세요! 게임 계정 하나에 <b>${st.max}표</b>, 서로 다른 동료에게 한 표씩 넣을 수 있고, 넣은 표는 바꿀 수 없어요.`
+    :`가장 데리고 싶은 ★4 동료에게 한 표! 게임 계정 하나에 <b>한 번만</b> 투표할 수 있고, 한 번 고른 표는 바꿀 수 없어요.`;
+}
 function renderNotes(){
+  renderRule();
   const m=$('#noteMine'),w=$('#noteWarn');
-  if(st.mine&&BY[st.mine]){m.hidden=false;m.innerHTML=`🎉 <b>${esc(BY[st.mine].name)}</b>에게 투표했어요! 결과 보기에서 순위를 확인해 보세요.`}
+  if(st.mine.length){m.hidden=false;m.innerHTML=full()
+    ?`🎉 ${names(st.mine)}에게 투표했어요! ${st.max>1?`${st.max}표를 모두 넣었어요. `:''}결과 보기에서 순위를 확인해 보세요.`
+    :`🎉 ${names(st.mine)}에게 투표했어요! <b>${left()}표</b>가 더 남았어요. 다른 동료도 골라 주세요.`}
   else m.hidden=true;
   let t='';
   if(!DEMO&&!st.sb)t='투표 서버에 연결하지 못했어요. 잠시 후 새로고침해 주세요.';
@@ -298,11 +310,11 @@ function renderChips(){
 }
 function renderGrid(){
   const list=shuffled().filter(c=>st.filter==='all'||c.base===st.filter);
-  const voted=!!st.mine;
+  const done=full();
   $('#grid').innerHTML=list.map(c=>{
-    const cls=['card'];if(st.sel===c.k&&!voted)cls.push('sel');if(st.mine===c.k)cls.push('mine');if(voted&&st.mine!==c.k)cls.push('dim');
+    const m=isMine(c.k),cls=['card'];if(st.sel===c.k&&!done&&!m)cls.push('sel');if(m)cls.push('mine');if(done&&!m)cls.push('dim');
     return `<div class="${cls.join(' ')}" data-k="${c.k}" tabindex="0" role="button" aria-label="${esc(c.name)}">
-      ${st.mine===c.k?'<span class="pick">내 픽 ♥</span>':''}
+      ${m?'<span class="pick">내 픽 ♥</span>':''}
       <span class="no">No.${String(c.no).padStart(2,'0')}</span><span class="cls ${c.base}">${CLS[c.base]}</span>
       <div class="art"><img src="${c.full}" alt="" loading="lazy" decoding="async"></div>
       <div class="stars">★★★★</div><div class="nm">${esc(c.name)}</div><div class="tt">${esc(c.title)}</div></div>`}).join('')||'<div class="empty">후보가 없어요.</div>';
@@ -313,15 +325,16 @@ function renderGrid(){
   renderBar();
 }
 function pick(k){
-  if(st.mine){showMsg('이미 투표했어요',`<b>${esc(BY[st.mine].name)}</b>에게 투표했어요.<br>투표는 계정마다 한 번만 할 수 있어요.`);return}
+  if(isMine(k)){showMsg('이미 투표한 동료예요',`<b>${esc(BY[k].name)}</b>에게는 이미 한 표를 넣었어요.${left()?`<br>남은 ${left()}표는 다른 동료에게 넣어 주세요.`:''}`);return}
+  if(full()){showMsg('투표를 다 했어요',`${names(st.mine)}에게 투표했어요.<br>${st.max>1?`투표는 계정마다 ${st.max}표까지예요.`:'투표는 계정마다 한 번만 할 수 있어요.'}`);return}
   st.sel=st.sel===k?null:k;renderGrid();
 }
 function renderBar(){
   const b=$('#bar'),c=st.sel&&BY[st.sel];
-  const on=!!c&&!st.mine&&$('#pVote').hidden===false;
+  const on=!!c&&!full()&&!isMine(st.sel)&&$('#pVote').hidden===false;
   b.classList.toggle('on',on);
   if(!c)return;
-  $('#barImg').src=c.face;$('#barTxt').textContent=`${c.name}에게 한 표`;
+  $('#barImg').src=c.face;$('#barTxt').textContent=st.max>1?`${c.name}에게 한 표 · 남은 표 ${left()}`:`${c.name}에게 한 표`;
   const btn=$('#barBtn');btn.disabled=st.busy||(!DEMO&&(!st.ready||st.closed));
   btn.onclick=()=>{if(!st.user){if(DEMO)return demoLogin().then(()=>confirmVote(c.k));return openLogin('투표하려면 게임 계정으로 로그인해 주세요.')}confirmVote(c.k)};
 }
@@ -330,6 +343,7 @@ function renderBar(){
 function renderRes(){
   const R=st.res,tot=R?R.total|0:0;
   $('#tot').textContent=tot.toLocaleString('ko-KR');
+  $('#voters').textContent=R&&R.voters!=null?` · ${(R.voters|0).toLocaleString('ko-KR')}명 참여`:'';
   $('#rstat').textContent=!R?'':(R.closed?'최종 결과':'실시간 집계 중');
   if(!R){$('#podium').innerHTML='';$('#rows').innerHTML=`<div class="empty">${esc(st.resErr||(!st.ready?'투표가 열리면 여기에서 순위를 볼 수 있어요.':'결과를 불러오는 중이에요…'))}</div>`;return}
   const cnt=k=>(R.counts&&R.counts[k])|0;
@@ -342,9 +356,9 @@ function renderRes(){
     const top=list.slice(0,3),ord=[top[1],top[0],top[2]],pc=['p2','p1','p3'];
     $('#podium').innerHTML=ord.map((c,i)=>c?`<div class="pd ${pc[i]}"><img src="${c.full}" alt=""><div class="rk">${c._r}위</div><div class="nm">${esc(c.name)}</div><div class="vc">${cnt(c.k).toLocaleString('ko-KR')}표 · ${pct(c.k).toFixed(1)}%</div></div>`:'<div></div>').join('');
   }else $('#podium').innerHTML='';
-  $('#rows').innerHTML=(tot?'':'<div class="empty">아직 표가 없어요. 첫 표의 주인공이 되어 주세요!</div>')+list.map(c=>`<div class="row${st.mine===c.k?' mine':''}">
+  $('#rows').innerHTML=(tot?'':'<div class="empty">아직 표가 없어요. 첫 표의 주인공이 되어 주세요!</div>')+list.map(c=>`<div class="row${isMine(c.k)?' mine':''}">
       <div class="r">${c._r}</div><img src="${c.face}" alt="" loading="lazy">
-      <div class="mid"><div class="nm">${esc(c.name)}${st.mine===c.k?'<small>내 픽</small>':''}</div><div class="track"><div class="fill" data-w="${(cnt(c.k)*100/max).toFixed(1)}"></div></div></div>
+      <div class="mid"><div class="nm">${esc(c.name)}${isMine(c.k)?'<small>내 픽</small>':''}</div><div class="track"><div class="fill" data-w="${(cnt(c.k)*100/max).toFixed(1)}"></div></div></div>
       <div class="v">${cnt(c.k).toLocaleString('ko-KR')}표<small>${pct(c.k).toFixed(1)}%</small></div></div>`).join('');
   requestAnimationFrame(()=>document.querySelectorAll('#rows .fill').forEach(f=>f.style.width=f.dataset.w+'%'));
 }
@@ -369,7 +383,7 @@ function showMsg(t,body){openDlg(`<h2>${esc(t)}</h2><p>${body}</p><div class="ac
 
 function confirmVote(k){
   const c=BY[k];
-  openDlg(`<h2>${esc(c.name)}에게 투표할까요?</h2><img class="big" src="${c.full}" alt=""><p>투표는 계정마다 <b>한 번만</b> 할 수 있고,<br>나중에 바꿀 수 없어요.</p><div class="msg" id="vmsg"></div>
+  openDlg(`<h2>${esc(c.name)}에게 투표할까요?</h2><img class="big" src="${c.full}" alt=""><p>${st.max>1?`계정마다 <b>${st.max}표</b>, 서로 다른 동료에게 한 표씩이에요.<br>지금 남은 표는 <b>${left()}표</b>, 넣은 표는 바꿀 수 없어요.`:'투표는 계정마다 <b>한 번만</b> 할 수 있고,<br>나중에 바꿀 수 없어요.'}</p><div class="msg" id="vmsg"></div>
     <div class="acts"><button class="btn gh" id="noB">다시 고를래요</button><button class="btn pk" id="yesB">투표하기</button></div>`);
   $('#noB').onclick=closeDlg;$('#yesB').onclick=()=>castVote(k);
 }
@@ -379,16 +393,17 @@ async function castVote(k){
   if(y){y.disabled=true;y.textContent='보내는 중…'}if(n)n.disabled=true;
   let r;
   try{
-    if(DEMO){r=st._demoMine?'already':'ok';if(r==='ok'){st._demoMine=k;st._demoVoted=1}}
+    if(DEMO){const dm=st._demoMine=st._demoMine||[];r=dm.includes(k)?'dup':dm.length>=st.max?'full':'ok';if(r==='ok')dm.push(k)}
     else r=await rpc('vote_cast',{p_cand:k});
   }catch(e){st.busy=false;if(y){y.disabled=false;y.textContent='투표하기'}if(n)n.disabled=false;msg(missingFn(e)?'투표 준비 중이에요. 곧 열려요!':korErr(e));return}
   st.busy=false;
   await loadMine();st.sel=null;
   if(r==='ok'){
-    const c=BY[k];
-    openDlg(`<h2>투표 완료! 🎉</h2><img class="big" src="${c.full}" alt=""><p><b>${esc(c.name)}</b>에게 한 표를 넣었어요.<br>소중한 한 표 고마워요!</p><div class="acts"><button class="btn gh" id="cB">닫기</button><button class="btn pk" id="rB">결과 보기</button></div>`);
+    const c=BY[k],n=left();
+    openDlg(`<h2>투표 완료! 🎉</h2><img class="big" src="${c.full}" alt=""><p><b>${esc(c.name)}</b>에게 한 표를 넣었어요.<br>${n?`<b>${n}표</b>가 더 남았어요. 다른 동료도 골라 주세요!`:(st.max>1?`${st.max}표를 모두 넣었어요. 고마워요!`:'소중한 한 표 고마워요!')}</p><div class="acts"><button class="btn gh" id="cB">${n?'더 고르기':'닫기'}</button><button class="btn pk" id="rB">결과 보기</button></div>`);
     $('#cB').onclick=closeDlg;$('#rB').onclick=()=>{closeDlg();setTab('res')};
-  }else if(r==='already'){showMsg('이미 투표했어요',st.mine&&BY[st.mine]?`이 계정은 <b>${esc(BY[st.mine].name)}</b>에게 이미 투표했어요.`:'이 계정은 이미 투표했어요.')}
+  }else if(r==='dup'){showMsg('이미 투표한 동료예요',`<b>${esc(BY[k].name)}</b>에게는 이미 한 표를 넣었어요.<br>다른 동료를 골라 주세요.`)}
+  else if(r==='full'||r==='already'){showMsg('투표를 다 했어요',st.mine.length?`이 계정은 ${names(st.mine)}에게 이미 투표했어요.`:'이 계정은 이미 투표를 다 했어요.')}
   else if(r==='closed'){st.closed=true;showMsg('투표가 마감됐어요','결과 보기에서 최종 순위를 확인해 주세요.')}
   else showMsg('투표하지 못했어요','후보 정보를 확인하지 못했어요. 새로고침한 뒤 다시 시도해 주세요.');
   refreshAll();
@@ -410,7 +425,7 @@ function openLogin(why){
       if(DEMO){st.user={id:'demo',email};}
       else{const {data,error}=await st.sb.auth.signInWithPassword({email,password:pw});if(error)throw error;st.user=data.user}
       closeDlg();await afterLogin();
-      if(st.sel&&!st.mine)confirmVote(st.sel);
+      if(st.sel&&!full()&&!isMine(st.sel))confirmVote(st.sel);
     }catch(err){b.disabled=false;m.textContent=korErr(err)}
   };
 }
@@ -436,8 +451,8 @@ function openSignup(){
   };
 }
 async function logout(){
-  if(DEMO){st.user=null;st._demoMine=null;st._demoVoted=0}else{try{await st.sb.auth.signOut()}catch(e){}st.user=null}
-  st.mine=null;st.nick='';refreshAll();
+  if(DEMO){st.user=null;st._demoMine=null}else{try{await st.sb.auth.signOut()}catch(e){}st.user=null}
+  st.mine=[];st.nick='';refreshAll();
 }
 async function demoLogin(){st.user={id:'demo',email:'demo@example.com'};await afterLogin()} // ?demo=1 전용: 비밀번호 없이 예시 계정
 async function afterLogin(){await Promise.all([loadNick(),loadMine()]);refreshAll()}
@@ -446,7 +461,7 @@ function refreshAll(){renderAcct();renderNotes();renderGrid();if(!$('#pRes').hid
 
 /* ---------- 시작 ---------- */
 async function boot(){
-  renderChips();renderAcct();renderGrid();
+  renderChips();renderRule();renderAcct();renderGrid();
   if(DEMO){await loadResults();renderNotes();return}
   if(!window.supabase||!window.SUPA||!SUPA.url||!SUPA.key){renderNotes();return}
   st.sb=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:'guild-rpg-auth',storage:STORE}});
