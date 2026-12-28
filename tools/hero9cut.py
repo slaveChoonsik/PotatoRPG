@@ -20,6 +20,14 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'angel4':('hero4angel','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
  'rapper':('hero4rapper','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.46),
  'hanbok':('hero4hanbok','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),
+ 'sherlock':('h3_sherlock','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'trot':('h3_trot','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'gamer':('h3_gamer','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'chefb':('h3_chefb','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'archb':('h3_archb','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'moonmg':('h3_moonmg','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'cupid':('h3_cupid','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'tuxgun':('h3_tuxgun','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
  'shark':('hero4shark','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 샤크 대머리
  'reflect':('hero4ref','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 리플렉트 대머리
  'wbride':('hero4bride','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 신부 대머리
@@ -27,7 +35,7 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'ramen':('hero4ram','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 라면 대머리
  'windsw':('hero4wind','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바람검사 대머리(공격 줄이 큰 그림 아래까지 옴)
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
-SKIN={'banana','ramen','reflect','wbride','shark'}   # hero7cut 에서 씀
+SKIN={'banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
@@ -44,7 +52,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'icemage','windsw','banana','ramen','reflect','wbride','shark'}
+BARCLR={'icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -161,12 +169,17 @@ def sheet(k):
     if k in BARCLR:   # 큰 그림 둘레의 떨어진 작은 조각(! 표시·반짝이)은 버림
         l4,n4=ni.label(B[...,3]>0,E8);c4=ni.sum(l4>0,l4,range(1,n4+1));mx=c4.max()
         B[...,3][np.isin(l4,[j+1 for j in range(n4) if c4[j]<mx*.03])]=0
+        l4,n4=ni.label(B[...,3]>40,E8);H4=B.shape[0]   # 발 밑에 따로 있는 별 배지 같은 덩어리
+        for j in range(1,n4+1):
+            ys_=np.where((l4==j).any(1))[0]
+            if ys_.min()>H4*.8: B[...,3][ni.binary_dilation(l4==j,iterations=3)]=0
+        if k=='cupid': B=B[:int(H4*.872)].copy()   # 그림자에 붙은 별 배지(시트 y 565부터)
         yy,xx=np.where(B[...,3]>0);B=B[yy.min():yy.max()+1,xx.min():xx.max()+1]
     im(rs(B,520/B.shape[0])).save(O+f'u/{k}_full.png')
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
     return len(F)
-FACEBOX={'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
+FACEBOX={'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
 FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
 def face(k,B,fr):
     """얼굴 192: 위쪽에서 살색 덩어리(얼굴)를 찾아 머리 전체(모자·후광 포함)가 들어가는 정사각형"""
