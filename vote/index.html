@@ -6,7 +6,7 @@
 <title>대머리듀스 101 · ★4 동료 인기 투표</title>
 <meta name="description" content="춘식 RPG 오픈 전 ★4 동료 인기 투표. 게임 계정 하나에 3표!">
 <!-- 대머리듀스 101: 오픈 전 ★4 동료 인기 투표 페이지.
-     서버: supabase/022_vote_dumeoriduce.sql + 026_vote_three.sql (vote_cast · vote_mine · vote_results). 한 계정 3표(서로 다른 동료에게 한 표씩)는 서버가 막아요.
+     서버: supabase/022_vote_dumeoriduce.sql + 026_vote_three.sql + 028_vote_discord.sql (vote_cast_many · vote_cast · vote_mine · vote_results). 028 은 표가 들어갈 때마다 디스코드에 1·2·3등을 올려요(한 번에 넣은 표는 메시지 한 번). 한 계정 3표(서로 다른 동료에게 한 표씩)는 서버가 막아요.
      026 을 아직 안 돌린 서버(한 계정 한 표, vote_mine 이 글자 하나)여도 페이지는 1표로 맞춰서 동작해요.
      후보 CANDS 는 게임 src/js/01-core.js UNIQ 의 ★4 와, SQL 의 vote_cands()(최신은 026) 와 같아야 해요.
      로그인 세션은 게임과 같은 저장 키(guild-rpg-auth)라 게임에 로그인돼 있으면 여기서도 로그인된 상태예요.
@@ -412,12 +412,17 @@ async function castVote(ks){
   if(st.busy)return;st.busy=true;
   const y=$('#yesB'),n=$('#noB'),msg=t=>{const m=$('#vmsg');if(m)m.textContent=t||''};
   if(y){y.disabled=true;y.textContent='보내는 중…'}if(n)n.disabled=true;
-  const ok=[],dup=[],bad=[];let stop=null,err=null;
-  for(const k of ks){ // 한 표씩 차례로 보내요(서버가 한 표마다 3표·중복을 다시 확인)
+  let ok=[],dup=[],bad=[],stop=null,err=null,many=!DEMO;
+  if(many){ // 서버에 한 번에 보내요(028: vote_cast_many, 디스코드 알림도 한 번). 서버가 아직 옛 버전이면 한 표씩 보내요
+    try{const r=await rpc('vote_cast_many',{p_cands:ks})||{};ok=r.ok||[];dup=r.dup||[];bad=r.bad||[];stop=r.stop||null}
+    catch(e){if(missingFn(e))many=false;else err=korErr(e)}
+  }
+  if(!many)for(const k of ks){ // 한 표씩 차례로 보내요(서버가 한 표마다 3표·중복을 다시 확인)
     let r;
     try{r=await castOne(k)}catch(e){err=missingFn(e)?'투표 준비 중이에요. 곧 열려요!':korErr(e);break}
     if(r==='ok')ok.push(k);else if(r==='dup')dup.push(k);else if(r==='bad')bad.push(k);else{stop=r;break}
   }
+  ok=ok.filter(k=>BY[k]);dup=dup.filter(k=>BY[k]);bad=bad.filter(k=>BY[k]);
   st.busy=false;
   if(err&&!ok.length){if(y){y.disabled=false;y.textContent=ks.length>1?`${ks.length}표 투표하기`:'투표하기'}if(n)n.disabled=false;msg(err);return}
   await loadMine();st.sel=[];
