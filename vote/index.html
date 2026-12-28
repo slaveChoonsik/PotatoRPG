@@ -70,7 +70,8 @@ header{text-align:center;padding:28px 0 8px;position:relative}
 /* 아래 고정 투표 띠 */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#2a0f4ecc,#1b0b33f2);backdrop-filter:blur(8px);border-top:1px solid #ffffff2a;display:flex;align-items:center;justify-content:center;gap:12px;transform:translateY(110%);transition:transform .2s}
 .bar.on{transform:none}
-.bar img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover}
+.bar .bimgs{display:flex;flex:none}.bar img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #2a0f4e}.bar img+img{margin-left:-14px}
+.dlg .picks{display:flex;justify-content:center;gap:8px;margin:6px 0 2px}.dlg .picks div{width:96px;font-size:13px;font-weight:800;color:var(--ink)}.dlg .picks img{width:96px;height:128px;object-fit:contain;object-position:bottom;display:block}
 .bar .bt{font-weight:800;font-size:15px}
 .bar .btn{padding:12px 26px;font-size:16px}
 /* 결과 */
@@ -162,7 +163,7 @@ footer a{color:#ffc2e2}
   <footer>대머리듀스 101 · 춘식 RPG 오픈 전 이벤트</footer>
 </div>
 
-<div class="bar" id="bar"><img id="barImg" alt=""><span class="bt" id="barTxt"></span><button class="btn pk" id="barBtn">투표하기</button></div>
+<div class="bar" id="bar"><span class="bimgs" id="barImgs"></span><span class="bt" id="barTxt"></span><button class="btn pk" id="barBtn">투표하기</button></div>
 
 <div class="mask" id="mask" hidden><div class="dlg" id="dlg"></div></div>
 
@@ -210,7 +211,7 @@ const DEMO=/[?&]demo=1\b/.test(location.search);
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const st={sb:null,user:null,nick:'',mine:[],max:3,sel:null,filter:'all',res:null,ready:true,closed:false,busy:false};
+const st={sb:null,user:null,nick:'',mine:[],max:3,sel:[],filter:'all',res:null,ready:true,closed:false,busy:false};
 
 /* ---------- 오류 한국어 ---------- */
 function korErr(e){
@@ -282,7 +283,7 @@ const left=()=>Math.max(0,st.max-st.mine.length), full=()=>st.mine.length>0&&lef
 const names=ks=>ks.map(k=>`<b>${esc(BY[k].name)}</b>`).join(', ');
 function renderRule(){
   $('#rule').innerHTML=st.max>1
-    ?`가장 데리고 싶은 ★4 동료에게 투표해 주세요! 게임 계정 하나에 <b>${st.max}표</b>, 서로 다른 동료에게 한 표씩 넣을 수 있고, 넣은 표는 바꿀 수 없어요.`
+    ?`가장 데리고 싶은 ★4 동료를 <b>${st.max}명까지</b> 골라 한 번에 투표해 주세요! 게임 계정 하나에 ${st.max}표, 서로 다른 동료에게 한 표씩이고, 넣은 표는 바꿀 수 없어요.`
     :`가장 데리고 싶은 ★4 동료에게 한 표! 게임 계정 하나에 <b>한 번만</b> 투표할 수 있고, 한 번 고른 표는 바꿀 수 없어요.`;
 }
 function renderNotes(){
@@ -310,10 +311,11 @@ function renderChips(){
   $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.filter=b.dataset.f;renderChips();renderGrid()});
 }
 function renderGrid(){
+  cleanSel();
   const list=shuffled().filter(c=>st.filter==='all'||c.base===st.filter);
   const done=full();
   $('#grid').innerHTML=list.map(c=>{
-    const m=isMine(c.k),cls=['card'];if(st.sel===c.k&&!done&&!m)cls.push('sel');if(m)cls.push('mine');if(done&&!m)cls.push('dim');
+    const m=isMine(c.k),cls=['card'];if(st.sel.includes(c.k)&&!done&&!m)cls.push('sel');if(m)cls.push('mine');if(done&&!m)cls.push('dim');
     return `<div class="${cls.join(' ')}" data-k="${c.k}" tabindex="0" role="button" aria-label="${esc(c.name)}">
       ${m?'<span class="pick">내 픽 ♥</span>':''}
       <span class="no">No.${String(c.no).padStart(2,'0')}</span><span class="cls ${c.base}">${CLS[c.base]}</span>
@@ -328,16 +330,23 @@ function renderGrid(){
 function pick(k){
   if(isMine(k)){showMsg('이미 투표한 동료예요',`<b>${esc(BY[k].name)}</b>에게는 이미 한 표를 넣었어요.${left()?`<br>남은 ${left()}표는 다른 동료에게 넣어 주세요.`:''}`);return}
   if(full()){showMsg('투표를 다 했어요',`${names(st.mine)}에게 투표했어요.<br>${st.max>1?`투표는 계정마다 ${st.max}표까지예요.`:'투표는 계정마다 한 번만 할 수 있어요.'}`);return}
-  st.sel=st.sel===k?null:k;renderGrid();
+  if(st.sel.includes(k))st.sel=st.sel.filter(x=>x!==k);
+  else if(st.sel.length>=left()){showMsg('더 고를 수 없어요',`남은 표는 <b>${left()}표</b>예요.<br>고른 동료를 한 번 더 누르면 빼고 다른 동료를 고를 수 있어요.`);return}
+  else st.sel=st.sel.concat(k);
+  renderGrid();
 }
+function cleanSel(){st.sel=st.sel.filter(k=>BY[k]&&!isMine(k)).slice(0,left())}
 function renderBar(){
-  const b=$('#bar'),c=st.sel&&BY[st.sel];
-  const on=!!c&&!full()&&!isMine(st.sel)&&$('#pVote').hidden===false;
+  const b=$('#bar'),sel=st.sel.filter(k=>BY[k]);
+  const on=sel.length>0&&!full()&&$('#pVote').hidden===false;
   b.classList.toggle('on',on);
-  if(!c)return;
-  $('#barImg').src=c.face;$('#barTxt').textContent=st.max>1?`${c.name}에게 한 표 · 남은 표 ${left()}`:`${c.name}에게 한 표`;
-  const btn=$('#barBtn');btn.disabled=st.busy||(!DEMO&&(!st.ready||st.closed));
-  btn.onclick=()=>{if(!st.user){if(DEMO)return demoLogin().then(()=>confirmVote(c.k));return openLogin('투표하려면 게임 계정으로 로그인해 주세요.')}confirmVote(c.k)};
+  if(!sel.length)return;
+  $('#barImgs').innerHTML=sel.map(k=>`<img src="${BY[k].face}" alt="">`).join('');
+  const nm=sel.length===1?`${BY[sel[0]].name}에게 한 표`:`${sel.length}명에게 한 표씩`;
+  $('#barTxt').textContent=st.max>1?`${nm} · 남은 표 ${left()}`:nm;
+  const btn=$('#barBtn');btn.textContent=sel.length>1?`${sel.length}표 투표하기`:'투표하기';
+  btn.disabled=st.busy||(!DEMO&&(!st.ready||st.closed));
+  btn.onclick=()=>{if(!st.user){if(DEMO)return demoLogin().then(()=>{cleanSel();if(st.sel.length)confirmVote()});return openLogin('투표하려면 게임 계정으로 로그인해 주세요.')}confirmVote()};
 }
 
 /* ---------- 화면: 결과 ---------- */
@@ -382,31 +391,51 @@ $('#mask').addEventListener('click',e=>{if(e.target.id==='mask'&&!st.busy)closeD
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mask').hidden&&!st.busy)closeDlg()});
 function showMsg(t,body){openDlg(`<h2>${esc(t)}</h2><p>${body}</p><div class="acts"><button class="btn pk" id="okB">확인</button></div>`);$('#okB').onclick=closeDlg}
 
-function confirmVote(k){
-  const c=BY[k];
-  openDlg(`<h2>${esc(c.name)}에게 투표할까요?</h2><img class="big" src="${c.full}" alt=""><p>${st.max>1?`계정마다 <b>${st.max}표</b>, 서로 다른 동료에게 한 표씩이에요.<br>지금 남은 표는 <b>${left()}표</b>, 넣은 표는 바꿀 수 없어요.`:'투표는 계정마다 <b>한 번만</b> 할 수 있고,<br>나중에 바꿀 수 없어요.'}</p><div class="msg" id="vmsg"></div>
-    <div class="acts"><button class="btn gh" id="noB">다시 고를래요</button><button class="btn pk" id="yesB">투표하기</button></div>`);
-  $('#noB').onclick=closeDlg;$('#yesB').onclick=()=>castVote(k);
+function confirmVote(){
+  cleanSel();const ks=st.sel.slice();if(!ks.length){renderGrid();return}
+  const n=ks.length,rest=left()-n;
+  const title=n===1?`${esc(BY[ks[0]].name)}에게 투표할까요?`:`${n}명에게 한 표씩 넣을까요?`;
+  const pics=n===1?`<img class="big" src="${BY[ks[0]].full}" alt="">`:`<div class="picks">${ks.map(k=>`<div><img src="${BY[k].full}" alt="">${esc(BY[k].name)}</div>`).join('')}</div>`;
+  const note=st.max>1
+    ?`계정마다 <b>${st.max}표</b>, 서로 다른 동료에게 한 표씩이에요.<br>${rest>0?`넣고 나면 <b>${rest}표</b>가 남아요. `:''}넣은 표는 바꿀 수 없어요.`
+    :'투표는 계정마다 <b>한 번만</b> 할 수 있고,<br>나중에 바꿀 수 없어요.';
+  openDlg(`<h2>${title}</h2>${pics}<p>${note}</p><div class="msg" id="vmsg"></div>
+    <div class="acts"><button class="btn gh" id="noB">다시 고를래요</button><button class="btn pk" id="yesB">${n>1?`${n}표 투표하기`:'투표하기'}</button></div>`);
+  $('#noB').onclick=closeDlg;$('#yesB').onclick=()=>castVote(ks);
 }
-async function castVote(k){
+async function castOne(k){
+  if(DEMO){const dm=st._demoMine=st._demoMine||[];const r=dm.includes(k)?'dup':dm.length>=st.max?'full':'ok';if(r==='ok')dm.push(k);return r}
+  return await rpc('vote_cast',{p_cand:k});
+}
+async function castVote(ks){
   if(st.busy)return;st.busy=true;
   const y=$('#yesB'),n=$('#noB'),msg=t=>{const m=$('#vmsg');if(m)m.textContent=t||''};
   if(y){y.disabled=true;y.textContent='보내는 중…'}if(n)n.disabled=true;
-  let r;
-  try{
-    if(DEMO){const dm=st._demoMine=st._demoMine||[];r=dm.includes(k)?'dup':dm.length>=st.max?'full':'ok';if(r==='ok')dm.push(k)}
-    else r=await rpc('vote_cast',{p_cand:k});
-  }catch(e){st.busy=false;if(y){y.disabled=false;y.textContent='투표하기'}if(n)n.disabled=false;msg(missingFn(e)?'투표 준비 중이에요. 곧 열려요!':korErr(e));return}
+  const ok=[],dup=[],bad=[];let stop=null,err=null;
+  for(const k of ks){ // 한 표씩 차례로 보내요(서버가 한 표마다 3표·중복을 다시 확인)
+    let r;
+    try{r=await castOne(k)}catch(e){err=missingFn(e)?'투표 준비 중이에요. 곧 열려요!':korErr(e);break}
+    if(r==='ok')ok.push(k);else if(r==='dup')dup.push(k);else if(r==='bad')bad.push(k);else{stop=r;break}
+  }
   st.busy=false;
-  await loadMine();st.sel=null;
-  if(r==='ok'){
-    const c=BY[k],n=left();
-    openDlg(`<h2>투표 완료! 🎉</h2><img class="big" src="${c.full}" alt=""><p><b>${esc(c.name)}</b>에게 한 표를 넣었어요.<br>${n?`<b>${n}표</b>가 더 남았어요. 다른 동료도 골라 주세요!`:(st.max>1?`${st.max}표를 모두 넣었어요. 고마워요!`:'소중한 한 표 고마워요!')}</p><div class="acts"><button class="btn gh" id="cB">${n?'더 고르기':'닫기'}</button><button class="btn pk" id="rB">결과 보기</button></div>`);
+  if(err&&!ok.length){if(y){y.disabled=false;y.textContent=ks.length>1?`${ks.length}표 투표하기`:'투표하기'}if(n)n.disabled=false;msg(err);return}
+  await loadMine();st.sel=[];
+  const rest=left(),lines=[];
+  if(dup.length)lines.push(`${names(dup)}에게는 이미 넣은 표가 있어서 빼고 보냈어요.`);
+  if(bad.length)lines.push(`${names(bad)}에게는 아직 투표할 수 없어요. 조금 뒤에 다시 시도해 주세요.`);
+  if(stop==='full'||stop==='already')lines.push('표를 다 써서 나머지는 넣지 못했어요.');
+  if(stop==='closed'){st.closed=true;lines.push('투표가 마감돼서 나머지는 넣지 못했어요.')}
+  if(err)lines.push('연결이 끊겨 나머지는 넣지 못했어요. 새로고침한 뒤 확인해 주세요.');
+  if(ok.length){
+    const pics=ok.length===1?`<img class="big" src="${BY[ok[0]].full}" alt="">`:`<div class="picks">${ok.map(k=>`<div><img src="${BY[k].full}" alt="">${esc(BY[k].name)}</div>`).join('')}</div>`;
+    const head=ok.length===1?`<b>${esc(BY[ok[0]].name)}</b>에게 한 표를 넣었어요.`:`${names(ok)}에게 한 표씩 넣었어요.`;
+    const tail=rest?`<b>${rest}표</b>가 더 남았어요. 다른 동료도 골라 주세요!`:(st.max>1?`${st.max}표를 모두 넣었어요. 고마워요!`:'소중한 한 표 고마워요!');
+    openDlg(`<h2>투표 완료! 🎉</h2>${pics}<p>${head}<br>${tail}${lines.length?'<br><br>'+lines.join('<br>'):''}</p><div class="acts"><button class="btn gh" id="cB">${rest?'더 고르기':'닫기'}</button><button class="btn pk" id="rB">결과 보기</button></div>`);
     $('#cB').onclick=closeDlg;$('#rB').onclick=()=>{closeDlg();setTab('res')};
-  }else if(r==='dup'){showMsg('이미 투표한 동료예요',`<b>${esc(BY[k].name)}</b>에게는 이미 한 표를 넣었어요.<br>다른 동료를 골라 주세요.`)}
-  else if(r==='full'||r==='already'){showMsg('투표를 다 했어요',st.mine.length?`이 계정은 ${names(st.mine)}에게 이미 투표했어요.`:'이 계정은 이미 투표를 다 했어요.')}
-  else if(r==='closed'){st.closed=true;showMsg('투표가 마감됐어요','결과 보기에서 최종 순위를 확인해 주세요.')}
-  else showMsg('투표하지 못했어요','후보 정보를 확인하지 못했어요. 새로고침한 뒤 다시 시도해 주세요.');
+  }else if(stop==='closed')showMsg('투표가 마감됐어요','결과 보기에서 최종 순위를 확인해 주세요.');
+  else if(stop==='full'||stop==='already')showMsg('투표를 다 했어요',st.mine.length?`이 계정은 ${names(st.mine)}에게 이미 투표했어요.`:'이 계정은 이미 투표를 다 했어요.');
+  else if(dup.length&&!bad.length)showMsg('이미 투표한 동료예요',`${names(dup)}에게는 이미 한 표를 넣었어요.<br>다른 동료를 골라 주세요.`);
+  else showMsg('투표하지 못했어요',lines.join('<br>')||'후보 정보를 확인하지 못했어요. 새로고침한 뒤 다시 시도해 주세요.');
   refreshAll();
 }
 
@@ -426,7 +455,7 @@ function openLogin(why){
       if(DEMO){st.user={id:'demo',email};}
       else{const {data,error}=await st.sb.auth.signInWithPassword({email,password:pw});if(error)throw error;st.user=data.user}
       closeDlg();await afterLogin();
-      if(st.sel&&!full()&&!isMine(st.sel))confirmVote(st.sel);
+      cleanSel();if(st.sel.length&&!full())confirmVote();
     }catch(err){b.disabled=false;m.textContent=korErr(err)}
   };
 }
