@@ -6,10 +6,10 @@
 {const bs=t=>!!(t.boss||(EN[t.type]&&EN[t.type].boss)),
  snd=(a,b,c)=>{try{SFX.play(a);setTimeout(()=>SFX.play(b),350);if(c)setTimeout(()=>SFX.play(c),900)}catch(e){}};
 Object.assign(SK,{
- fullreflect:{n:'완전 반사!',cd:4,tg:'ae',r:3,k:'buff',d:'반사 장벽·미러 가드·완전 반사. 주변 3칸 적을 3턴 도발하고 반사 광선으로 112% 피해. 아군 전체에 리플렉트 대머리 최대 체력 15% 보호막(3턴), 자신은 3턴간 받는 피해 40% 감소',
+ fullreflect:{n:'완전 반사!',cd:4,tg:'ae',r:3,k:'buff',d:'반사 장벽·미러 가드·완전 반사. 주변 3칸 적을 3턴 도발하고 반사 광선으로 112% 피해. 아군 전체에 김반사 최대 체력 15% 보호막(3턴), 자신은 3턴간 받는 피해 40% 감소',
   f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,3);u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('fullreflect',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.7,{});if(t.hp>0&&D)dpop(t.id,'도발','crit');t.aware=true});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.15,'reflect',3));snd('shield','slash','heavy')}},
- sharkrush:{n:'상어 돌진!',cd:4,tg:'ae',r:3,k:'buff',d:'상어의 물기·상어 방벽·상어 돌진. 주변 3칸 적을 3턴 도발하고 128% 피해 + 2턴 방어력 감소, 가장 강한 적 하나는 한 번 더 물어 144% 추가 피해. 아군 전체에 샤크 대머리 최대 체력 12% 보호막(3턴), 자신은 2턴간 받는 피해 40% 감소',
+ sharkrush:{n:'상어 돌진!',cd:4,tg:'ae',r:3,k:'buff',d:'상어의 물기·상어 방벽·상어 돌진. 주변 3칸 적을 3턴 도발하고 128% 피해 + 2턴 방어력 감소, 가장 강한 적 하나는 한 번 더 물어 144% 추가 피해. 아군 전체에 임상어 최대 체력 12% 보호막(3턴), 자신은 2턴간 받는 피해 40% 감소',
   f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,2);u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('sharkrush',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.8,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});
    const b=fs.filter(t=>t.hp>0).sort((a,b)=>(bs(b)-bs(a))||b.hp-a.hp)[0];if(b)hit(u,b,.9,{});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.12,'aqua',3));snd('heavy','slash','shield')}},

@@ -15,7 +15,7 @@ Object.assign(SK,{
  fulltackle:{n:'전력 태클',cd:4,tg:'ae',r:3,k:'atk',d:'"한 번 더!" 주변 3칸 적에게 192% 피해 + 3턴 도발 + 2턴간 방어력 감소. 자신은 최대 체력 18% 회복하고 2턴간 받는 피해 40% 감소',f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,2);u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('fulltackle',u,fs[0],h6XY(fs));fs.forEach(t=>{hit(u,t,1.2,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});heal(u,u.maxhp*.18);try{SFX.play('heavy');setTimeout(()=>SFX.play('slash'),350)}catch(e){}}},
  sanctuary:{n:'성역의 빛',cd:4,tg:'aa',k:'heal',d:'아군 전체를 공격력 190%만큼 회복하고 나쁜 상태를 하나씩 해제. 공격력 120% 수호의 보호막(3턴) + 2턴간 받는 피해 40% 감소 + 3턴 지속 회복(공격력 30%)',f:u=>{if(D)ufxStart('sanctuary',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*1.9);h6Sh(a,u.atk*1.2,'angel4',3);a.st.wall=Math.max(a.st.wall||0,2);a.st.regen={t:3,v:Math.round(u.atk*.3)}});try{SFX.play('harp');setTimeout(()=>SFX.play('shield'),500)}catch(e){}}},
  showtime:{n:'쇼타임!',cd:4,tg:'ae',r:4,k:'atk',d:'비트 폭격! 주변 4칸 적 전체에 3번 연속 112%씩 피해(치명타 +15%) + 2턴간 방어력 감소. 플로우 업으로 자신 공격력 증가(3턴)',f:u=>{const fs=h6Fo(u,4);if(D)ufxStart('showtime',u,fs[0],h6XY(fs));fs.forEach(t=>{for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.7,{crit:.15});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);if(D)dpop(t.id,'방어↓','crit')}t.aware=true});u.st.atkUp=Math.max(u.st.atkUp||0,3);try{SFX.play('buff');setTimeout(()=>SFX.play('slash'),300);setTimeout(()=>SFX.play('slash'),600)}catch(e){}}},
- moonfeast:{n:'달빛 연회',cd:4,tg:'ae',r:3,k:'atk',d:'만개하는 춤! 주변 3칸 적을 3턴 도발하고 160% 피해 + 2턴간 공격력 감소. 꽃비의 수호로 아군 전체에 한복 대머리 최대 체력 12% 보호막(3턴), 체력이 가장 낮은 아군은 나쁜 상태 하나 해제',f:u=>{u.st.taunt=3;u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('moonfeast',u,fs[0],h6XY(fs));fs.forEach(t=>{hit(u,t,1,{});if(t.hp>0){t.st.weak=Math.max(t.st.weak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});const L=h6Al(u);L.forEach(a=>h6Sh(a,u.maxhp*.12,'hanbok',3));const w=h6Low(L);if(w)h6Cl(w);try{SFX.play('harp');setTimeout(()=>SFX.play('shield'),500)}catch(e){}}}});
+ moonfeast:{n:'달빛 연회',cd:4,tg:'ae',r:3,k:'atk',d:'만개하는 춤! 주변 3칸 적을 3턴 도발하고 160% 피해 + 2턴간 공격력 감소. 꽃비의 수호로 아군 전체에 윤전통 최대 체력 12% 보호막(3턴), 체력이 가장 낮은 아군은 나쁜 상태 하나 해제',f:u=>{u.st.taunt=3;u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('moonfeast',u,fs[0],h6XY(fs));fs.forEach(t=>{hit(u,t,1,{});if(t.hp>0){t.st.weak=Math.max(t.st.weak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});const L=h6Al(u);L.forEach(a=>h6Sh(a,u.maxhp*.12,'hanbok',3));const w=h6Low(L);if(w)h6Cl(w);try{SFX.play('harp');setTimeout(()=>SFX.play('shield'),500)}catch(e){}}}});
 Object.assign(UFX,{
  starlive:{n:'스타라이트 라이브',who:'ai',gen:1,ally:1,c:[148,149,150],dur:UCUT+3600,d0:UCUT+1700,dt:60,col:'#b48aff',c2:'#fff0fa'},
  paradefinale:{n:'축제의 피날레',who:'parade',gen:1,c:[166,167,168],dur:UCUT+3600,d0:UCUT+1500,dt:50,col:'#ff9ad0',c2:'#fff4d0'},
@@ -35,7 +35,7 @@ const H9K=['ai','parade','balloon','lotteb','uniform','gym','angel4','rapper','h
 for(const k of H9K){FV[k]='?v=1';ACQIMG[k]=1;if(k!=='ai')SQ7UQ.push(k)}
 Object.assign(ACQL,{
  ai:'무대 조명이 켜졌네요. …오늘부터 여러분 곁에서 노래할게요. 끝까지, 같이 가요.',
- parade:'퍼레이드 대머리 등장~! 축제가 있는 곳이라면 어디든! 오늘부터 이 길드가 내 무대야!',
+ parade:'강축제 등장~! 축제가 있는 곳이라면 어디든! 오늘부터 이 길드가 내 무대야!',
  balloon:'풍선 하나 받아요! 터뜨리면 안 돼요~ 오늘부터 같이 놀아요!',
  lotteb:'꿈과 환상의 나라에서 왔어요! 이 길드에도 퍼레이드를 열어 드릴게요!',
  uniform:'중앙대 재학생…일걸요? 과제랑 축제 사이에서 시간 내서 왔어요! 열공 버프 필요하면 말해요!',
