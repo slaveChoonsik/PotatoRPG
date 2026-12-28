@@ -168,14 +168,16 @@ footer a{color:#ffc2e2}
 (function(){
 'use strict';
 /* ---------- 후보: 게임의 기본 ★4 (UNIQ gr:'E') 29명. SQL vote_cands()(023) 와 같은 키 ---------- */
+/* No = 게임에 들어간 순서(저장소 기록 기준, 같은 날 함께 들어온 동료는 게임 UNIQ 순서). 카드는 No 오름차순으로 보여 줘요 */
 const CANDS=[
+ ['cutie','귀여운대머리','고양이 가방 응원단','hea','img/cutie_full.png?v=1'], // 처음부터 게임에 있던 동료, 2026-12-28 ★4로 올라 후보 추가(SQL 023). 카드 그림은 양옆 잘린 분홍 빛을 지운 vote/img 그림
  ['pirate','해적대머리','검은 깃털 선장','arc'],
  ['chunsam','춘삼이','황금 십자 기사','war'],
  ['chunbae','춘배','숲바람 사수','arc'],
  ['minsik','민식이','물결 검객','rog'],
  ['banjjak','반짝','보랏빛 아이돌','hea'],
- ['dancer','부채대머리','부채춤 무희','rog'],
  ['miko','무녀대머리','신령의 무녀','hea'],
+ ['dancer','부채대머리','부채춤 무희','rog'],
  ['nurse','간호사 대머리','전문 간호사(자칭)','hea'],
  ['parade','퍼레이드 대머리','축제의 선도자','war'],
  ['uniform','교복 대머리','중앙대학교 재학생(?)','hea'],
@@ -183,6 +185,7 @@ const CANDS=[
  ['angel4','천사 대머리','하늘의 수호자(?)','hea'],
  ['rapper','래퍼 대머리','언더그라운드 래퍼(?)','mag'],
  ['hanbok','한복 대머리','설맞이 사절(?)','war'],
+ ['icemage','얼음마법사 대머리','혹한의 얼음마법사','mag'],
  ['detect','탐정 대머리','자칭 명탐정(?)','mag'],
  ['dino','다이노 대머리','몬스터 수집가(?)','mag'],
  ['brief','서류가방 대머리','수습 사원 탱커(?)','war'],
@@ -190,14 +193,12 @@ const CANDS=[
  ['fight','격투가 대머리','주먹 하나로(?)','war'],
  ['ballet','발레리나 대머리','무대의 발레리나(?)','rog'],
  ['skate','스케이트보드 대머리','열정의 스케이터(?)','rog'],
- ['reflect','리플렉트 대머리','반사의 수호자','war'],
- ['shark','샤크 대머리','상어 덕후','war'],
- ['wbride','신부 대머리','축복의 신부','hea'],
  ['windsw','바람검사 대머리','바람의 검사','rog'],
  ['banana','바나나 대머리','바나나의 왕(?)','arc'],
  ['ramen','라면 대머리','라면 마스터(?)','mag'],
- ['icemage','얼음마법사 대머리','혹한의 얼음마법사','mag'],
- ['cutie','귀여운대머리','고양이 가방 응원단','hea','img/cutie_full.png?v=1'] // 2026-12-28 ★4로 올라와 추가(SQL 023). 원본 전신 그림 양옆 잘린 분홍 빛을 지운 그림(vote/img)
+ ['reflect','리플렉트 대머리','반사의 수호자','war'],
+ ['shark','샤크 대머리','상어 덕후','war'],
+ ['wbride','신부 대머리','축복의 신부','hea']
 ].map(([k,name,title,base,full],i)=>({k,name,title,base,no:i+1,full:full||`../assets/u/${k}_full.png?v=1`,face:`../assets/u/${k}_face.png?v=1`}));
 const BY=Object.fromEntries(CANDS.map(c=>[c.k,c]));
 const CLS={war:'전사',arc:'궁수',rog:'도적',hea:'힐러',mag:'마법사'};
@@ -286,10 +287,8 @@ function renderNotes(){
 
 /* ---------- 화면: 투표 카드 ---------- */
 let ORDER=null;
-function shuffled(){ // 들어올 때마다 섞어서 보여 줘요(앞자리 후보가 유리하지 않게)
-  if(ORDER)return ORDER;
-  const a=CANDS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-  return ORDER=a;
+function shuffled(){ // 이름은 예전 그대로: 이제 섞지 않고 No(들어간 순서) 오름차순
+  return ORDER||(ORDER=CANDS.slice().sort((a,b)=>a.no-b.no));
 }
 function renderChips(){
   const opts=[['all','전체'],...Object.entries(CLS)];
