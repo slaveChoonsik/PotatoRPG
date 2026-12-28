@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>대머리듀스 101 · ★4 동료 인기 투표</title>
+<meta name="description" content="춘식 RPG 오픈 전 ★4 동료 인기 투표. 게임 계정 하나에 한 표!">
+<!-- 대머리듀스 101: 오픈 전 ★4 동료 인기 투표 페이지.
+     서버: supabase/022_vote_dumeoriduce.sql (vote_cast · vote_mine · vote_results). 한 계정 한 표는 서버가 막아요.
+     후보 CANDS 는 게임 src/js/01-core.js UNIQ 의 기본 ★4(gr:'E')와, SQL 의 vote_cands() 와 같아야 해요.
+     로그인 세션은 게임과 같은 저장 키(guild-rpg-auth)라 게임에 로그인돼 있으면 여기서도 로그인된 상태예요.
+     ?demo=1 → 서버 없이 예시 결과·예시 로그인으로 화면만 미리 봐요(아무것도 저장 안 함). -->
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\/script>')</script>
+<style>
+@font-face{font-family:'GameKR';src:url(../assets/font/NotoSansKR-Bold.woff?v=1) format('woff');font-weight:100 900;font-display:swap}
+:root{--pink:#ff5fa8;--pink2:#ff9ad0;--vio:#7b3fd1;--vio2:#4a1d8f;--ink:#2a1440;--gold:#ffd36a;--card:#fff;--bg1:#1b0b33;--bg2:#3a1466}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'GameKR','Nanum Gothic','Malgun Gothic',sans-serif;color:#fff;background:radial-gradient(120% 70% at 50% -10%,#8a2fc9 0%,var(--bg2) 38%,var(--bg1) 80%) fixed;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 120px}
+/* 머리 */
+header{text-align:center;padding:28px 0 8px;position:relative}
+.logo{display:inline-flex;align-items:baseline;justify-content:center;gap:.18em;font-weight:900;font-size:clamp(34px,7vw,64px);line-height:1;letter-spacing:-.02em;margin:0}
+.logo .t{background:linear-gradient(180deg,#fff 0%,#ffd9ef 55%,#ff8cc6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #b02a7a) drop-shadow(0 0 18px #ff5fa877)}
+.logo .n{font-size:1.15em;background:linear-gradient(180deg,#fff7c9,#ffd36a 50%,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #a0501a) drop-shadow(0 0 18px #ffd36a77)}
+.sub{margin:12px 0 0;font-size:clamp(14px,2.4vw,18px);color:#ffe3f3;font-weight:700}
+.sub b{color:var(--gold)}
+.rule{margin:8px auto 0;max-width:560px;font-size:13px;line-height:1.6;color:#d9c4f0;font-weight:500}
+/* 로그인 줄 */
+.acct{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;font-size:14px}
+.acct .who{background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-weight:700}
+.btn{border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;line-height:1.2}
+.btn.pk{background:linear-gradient(180deg,#ff86c2,#e83f93);color:#fff;box-shadow:0 3px 0 #a3226a,0 6px 18px #ff5fa855}
+.btn.pk:active{transform:translateY(2px);box-shadow:0 1px 0 #a3226a}
+.btn.gh{background:#ffffff1f;color:#fff;border:1px solid #ffffff40}
+.btn:disabled{opacity:.5;cursor:default}
+/* 알림 띠 */
+.note{margin:18px auto 0;max-width:640px;text-align:center;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.55;font-weight:700}
+.note.ok{background:linear-gradient(90deg,#ffd36a33,#ff5fa833);border:1px solid #ffd36a88;color:#fff4d0}
+.note.warn{background:#ff4d6d22;border:1px solid #ff8aa088;color:#ffd6de}
+.note[hidden]{display:none}
+/* 탭 */
+.tabs{display:flex;justify-content:center;gap:8px;margin:22px 0 14px}
+.tab{min-width:120px;padding:11px 20px;border-radius:999px;border:2px solid #ffffff44;background:#ffffff12;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.tab.on{background:#fff;color:var(--vio2);border-color:#fff;box-shadow:0 0 22px #ffffff55}
+.chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chip{padding:6px 14px;border-radius:999px;border:1px solid #ffffff40;background:transparent;color:#eadcff;font-weight:700;font-size:13px;cursor:pointer}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+/* 후보 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;border-radius:18px;padding:10px 10px 12px;background:linear-gradient(180deg,#fff 0%,#fff0f8 60%,#f6e6ff 100%);color:var(--ink);cursor:pointer;border:3px solid transparent;box-shadow:0 6px 18px #0006;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:center;outline:none}
+.card:hover{transform:translateY(-3px)}
+.card:focus-visible{border-color:var(--gold)}
+.card.sel{border-color:var(--pink);box-shadow:0 0 0 3px #ff5fa855,0 10px 26px #ff5fa866}
+.card.mine{border-color:var(--gold);box-shadow:0 0 0 3px #ffd36a66,0 10px 26px #ffd36a55}
+.card.dim{opacity:.55}
+.card .no{position:absolute;left:10px;top:9px;font-size:12px;font-weight:900;color:#b58ad6}
+.card .cls{position:absolute;right:9px;top:8px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;color:#fff}
+.cls.war{background:#e05a4a}.cls.arc{background:#3aa66a}.cls.rog{background:#5a5ad6}.cls.hea{background:#e889b8}.cls.mag{background:#8a4ae0}
+.card .art{position:relative;width:100%;aspect-ratio:3/4;margin-top:16px;border-radius:12px;background:radial-gradient(70% 55% at 50% 62%,#ffe4f3 0%,#ffffff00 70%)}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 4px 4px #0002)}
+.card .stars{margin-top:6px;color:#ffb21f;font-size:13px;letter-spacing:1px;text-shadow:0 1px 0 #a5640a55}
+.card .nm{margin-top:2px;font-size:16px;font-weight:900;line-height:1.25;word-break:keep-all}
+.card .tt{margin-top:2px;font-size:12px;color:#7a5a92;font-weight:600;line-height:1.3;word-break:keep-all}
+.card .pick{position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--gold);color:#5a3200;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px #0004}
+/* 아래 고정 투표 띠 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#2a0f4ecc,#1b0b33f2);backdrop-filter:blur(8px);border-top:1px solid #ffffff2a;display:flex;align-items:center;justify-content:center;gap:12px;transform:translateY(110%);transition:transform .2s}
+.bar.on{transform:none}
+.bar img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover}
+.bar .bt{font-weight:800;font-size:15px}
+.bar .btn{padding:12px 26px;font-size:16px}
+/* 결과 */
+.res{max-width:760px;margin:0 auto}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:#e9dbff;font-weight:700}
+.rtop b{color:#fff;font-size:18px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin:6px 0 18px}
+.pd{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:18px 18px 10px 10px;padding:10px 6px 12px;background:linear-gradient(180deg,#ffffff24,#ffffff0a);border:1px solid #ffffff33}
+.pd img{width:100%;max-width:150px;aspect-ratio:3/4;object-fit:contain;object-position:center bottom;display:block}
+.pd .rk{font-size:22px;font-weight:900;margin-top:4px}
+.pd.p1{background:linear-gradient(180deg,#ffd36a55,#ffd36a14);border-color:#ffd36a}
+.pd.p1 .rk{color:var(--gold)}.pd.p2 .rk{color:#e3e8f4}.pd.p3 .rk{color:#f0a86a}
+.pd .nm{font-size:15px;font-weight:900;margin-top:2px;word-break:keep-all}
+.pd .vc{font-size:13px;color:#ffe3f3;margin-top:2px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:38px 46px 1fr auto;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff1f}
+.row.mine{border-color:var(--gold);background:#ffd36a1f}
+.row .r{text-align:center;font-weight:900;font-size:17px;color:#f3e6ff}
+.row img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;display:block}
+.row .mid{min-width:0}
+.row .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm small{font-size:11px;color:var(--gold);margin-left:6px}
+.row .track{margin-top:5px;height:9px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+.row .fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#ff8cc6,#ffd36a);width:0;transition:width .6s}
+.row .v{text-align:right;font-weight:900;font-size:15px;white-space:nowrap}
+.row .v small{display:block;font-size:11px;color:#d8c4f0;font-weight:700}
+.empty{text-align:center;color:#d9c4f0;padding:40px 0;font-weight:700}
+/* 창 */
+.mask{position:fixed;inset:0;z-index:50;background:#0a0418cc;display:flex;align-items:center;justify-content:center;padding:16px}
+.mask[hidden]{display:none}
+.dlg{width:100%;max-width:380px;background:linear-gradient(180deg,#fff,#fff2fa);color:var(--ink);border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 60px #000a;text-align:center;position:relative}
+.dlg h2{margin:0 0 6px;font-size:21px;color:var(--vio2)}
+.dlg p{margin:6px 0;font-size:14px;line-height:1.6;color:#5a3a72}
+.dlg .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;color:#a07ab8;cursor:pointer;line-height:1}
+.dlg .big{width:150px;height:200px;object-fit:contain;object-position:bottom;margin:4px auto 0;display:block}
+.dlg .acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.dlg .acts .btn{flex:1}
+.dlg .btn.gh{background:#f1e6fa;color:var(--vio2);border:1px solid #d8bfee}
+.dlg form{text-align:left;margin-top:8px}
+.dlg label{display:block;font-size:13px;font-weight:800;color:#6a3a8a;margin:10px 0 4px}
+.dlg input{width:100%;padding:11px 14px;border-radius:12px;border:2px solid #e2c8f2;font-size:15px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+.dlg input:focus{border-color:var(--pink)}
+.dlg .msg{min-height:20px;margin-top:10px;font-size:13px;font-weight:700;color:#d0285a;text-align:center;white-space:pre-line}
+.dlg .msg.ok{color:#2f8a4a}
+.dlg .sw{margin-top:12px;font-size:13px;text-align:center;color:#7a5a92}
+.dlg .sw a{color:var(--pink);font-weight:800;cursor:pointer;text-decoration:underline}
+.dlg form .btn{width:100%;margin-top:14px;padding:12px}
+footer{text-align:center;color:#b89ad6;font-size:12px;margin-top:40px;line-height:1.7}
+footer a{color:#ffc2e2}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card .nm{font-size:15px}
+  .row{grid-template-columns:30px 40px 1fr auto;gap:8px;padding:8px 10px}
+  .row img{width:40px;height:40px}
+  .bar .bt{font-size:13px}.bar .btn{padding:11px 18px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="logo"><span class="t">대머리듀스</span><span class="n">101</span></h1>
+    <p class="sub">춘식 RPG 오픈 전 <b>★4 동료 인기 투표</b></p>
+    <p class="rule">가장 데리고 싶은 ★4 동료에게 한 표! 게임 계정 하나에 <b>한 번만</b> 투표할 수 있고, 한 번 고른 표는 바꿀 수 없어요.</p>
+    <div class="acct" id="acct"></div>
+  </header>
+  <div class="note ok" id="noteMine" hidden></div>
+  <div class="note warn" id="noteWarn" hidden></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="vote" role="tab">투표하기</button>
+    <button class="tab" data-tab="res" role="tab">결과 보기</button>
+  </div>
+
+  <section id="pVote">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="pRes" hidden>
+    <div class="res">
+      <div class="rtop"><span>총 <b id="tot">0</b>표</span><span id="rstat"></span></div>
+      <div class="podium" id="podium"></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <footer>대머리듀스 101 · 춘식 RPG 오픈 전 이벤트<br><a href="../">게임으로 가기</a></footer>
+</div>
+
+<div class="bar" id="bar"><img id="barImg" alt=""><span class="bt" id="barTxt"></span><button class="btn pk" id="barBtn">투표하기</button></div>
+
+<div class="mask" id="mask" hidden><div class="dlg" id="dlg"></div></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- 후보: 게임의 기본 ★4 (UNIQ gr:'E'). SQL vote_cands() 와 같은 순서·같은 키 ---------- */
+const CANDS=[
+ ['pirate','해적대머리','검은 깃털 선장','arc'],
+ ['chunsam','춘삼이','황금 십자 기사','war'],
+ ['chunbae','춘배','숲바람 사수','arc'],
+ ['minsik','민식이','물결 검객','rog'],
+ ['banjjak','반짝','보랏빛 아이돌','hea'],
+ ['dancer','부채대머리','부채춤 무희','rog'],
+ ['miko','무녀대머리','신령의 무녀','hea'],
+ ['nurse','간호사 대머리','전문 간호사(자칭)','hea'],
+ ['parade','퍼레이드 대머리','축제의 선도자','war'],
+ ['uniform','교복 대머리','중앙대학교 재학생(?)','hea'],
+ ['gym','체육복 대머리','체육부 주장(?)','war'],
+ ['angel4','천사 대머리','하늘의 수호자(?)','hea'],
+ ['rapper','래퍼 대머리','언더그라운드 래퍼(?)','mag'],
+ ['hanbok','한복 대머리','설맞이 사절(?)','war'],
+ ['detect','탐정 대머리','자칭 명탐정(?)','mag'],
+ ['dino','다이노 대머리','몬스터 수집가(?)','mag'],
+ ['brief','서류가방 대머리','수습 사원 탱커(?)','war'],
+ ['san','산 대머리','퍼포먼스 딜러(?)','rog'],
+ ['fight','격투가 대머리','주먹 하나로(?)','war'],
+ ['ballet','발레리나 대머리','무대의 발레리나(?)','rog'],
+ ['skate','스케이트보드 대머리','열정의 스케이터(?)','rog'],
+ ['reflect','리플렉트 대머리','반사의 수호자','war'],
+ ['shark','샤크 대머리','상어 덕후','war'],
+ ['wbride','신부 대머리','축복의 신부','hea'],
+ ['windsw','바람검사 대머리','바람의 검사','rog'],
+ ['banana','바나나 대머리','바나나의 왕(?)','arc'],
+ ['ramen','라면 대머리','라면 마스터(?)','mag'],
+ ['icemage','얼음마법사 대머리','혹한의 얼음마법사','mag']
+].map(([k,name,title,base],i)=>({k,name,title,base,no:i+1,full:`../assets/u/${k}_full.png?v=1`,face:`../assets/u/${k}_face.png?v=1`}));
+const BY=Object.fromEntries(CANDS.map(c=>[c.k,c]));
+const CLS={war:'전사',arc:'궁수',rog:'도적',hea:'힐러',mag:'마법사'};
+const DEMO=/[?&]demo=1\b/.test(location.search);
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={sb:null,user:null,nick:'',mine:null,sel:null,filter:'all',res:null,ready:true,closed:false,busy:false};
+
+/* ---------- 오류 한국어 ---------- */
+function korErr(e){
+  if(!e)return '알 수 없는 오류가 났어요. 잠시 후 다시 시도해 주세요.';
+  const c=e.code||e.error_code||'',m=String(e.message||e.msg||e).toLowerCase(),s=e.status;
+  if(c==='invalid_credentials'||m.includes('invalid login credentials'))return '이메일 또는 비밀번호가 맞지 않아요.';
+  if(c==='email_not_confirmed'||m.includes('email not confirmed')||m.includes('not_verified'))return '이메일 인증이 아직 안 됐어요. 받은 편지함의 인증 링크를 눌러 주세요.';
+  if(c==='user_already_exists'||m.includes('already registered'))return '이미 가입된 이메일이에요. 로그인해 주세요.';
+  if(c==='weak_password'||m.includes('password should'))return '비밀번호가 너무 약해요. 8자 이상, 영문과 숫자를 섞어 주세요.';
+  if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||s===429||m.includes('rate limit'))return '요청이 너무 많아요. 잠시 후 다시 시도해 주세요.';
+  if(c==='email_address_invalid'||m.includes('invalid email'))return '이메일 주소 형식이 올바르지 않아요.';
+  if(c==='signup_disabled')return '지금은 회원가입을 받지 않고 있어요.';
+  if(m.includes('jwt')||c==='session_not_found')return '로그인이 만료됐어요. 다시 로그인해 주세요.';
+  if(m.includes('failed to fetch')||m.includes('network')||m.includes('load failed'))return '서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.';
+  return '오류가 났어요: '+(e.message||e);
+}
+const missingFn=e=>e&&(e.code==='PGRST202'||e.code==='42883'||/could not find the function|does not exist/i.test(e.message||''));
+
+/* ---------- 세션 보관: 게임(auth.js)과 같은 방식·같은 키 ---------- */
+const REM='guild-rpg-remember';
+const STORE={
+  getItem:k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(e){return null}},
+  setItem:(k,v)=>{try{if(localStorage.getItem(REM)==='0'){sessionStorage.setItem(k,v);localStorage.removeItem(k)}else{localStorage.setItem(k,v);sessionStorage.removeItem(k)}}catch(e){}},
+  removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}
+};
+const HERE=()=>location.origin+location.pathname;
+
+/* ---------- 서버 ---------- */
+const DEMO_RES={closed:false,counts:{banana:41,nurse:37,shark:33,ramen:29,icemage:27,ballet:22,pirate:19,detect:18,chunsam:16,dino:15,banjjak:13,wbride:12,skate:10,hanbok:9,miko:8,rapper:8,dancer:7,windsw:6,fight:5,parade:5,uniform:4,gym:4,brief:3,angel4:3,san:2,reflect:2,chunbae:1,minsik:0}};
+DEMO_RES.total=Object.values(DEMO_RES.counts).reduce((a,b)=>a+b,0);
+
+async function rpc(fn,args){
+  const {data,error}=await st.sb.rpc(fn,args||{});
+  if(error)throw error;return data;
+}
+async function loadResults(){
+  if(DEMO){st.res=JSON.parse(JSON.stringify(DEMO_RES));if(st.mine&&st._demoVoted){st.res.counts[st.mine]=(st.res.counts[st.mine]||0)+1;st.res.total++}return}
+  if(!st.sb)return;
+  try{st.res=await rpc('vote_results');st.ready=true;st.closed=!!(st.res&&st.res.closed)}
+  catch(e){if(missingFn(e)){st.ready=false;st.res=null}else{st.resErr=korErr(e)}}
+}
+async function loadMine(){
+  st.mine=null;
+  if(DEMO){st.mine=st._demoMine||null;return}
+  if(!st.user||!st.ready)return;
+  try{st.mine=await rpc('vote_mine')||null}catch(e){if(missingFn(e))st.ready=false}
+}
+async function loadNick(){
+  st.nick='';
+  if(DEMO){st.nick=st.user?'춘식이팬':'';return}
+  if(!st.user)return;
+  try{const {data}=await st.sb.from('profiles').select('nickname,nickname_set').eq('id',st.user.id).maybeSingle();if(data&&data.nickname)st.nick=data.nickname}catch(e){}
+}
+
+/* ---------- 화면: 계정 줄 ---------- */
+function renderAcct(){
+  const a=$('#acct');
+  if(st.user){
+    const em=st.user.email||'';
+    const shown=st.nick||(em?em.replace(/^(.{2}).*(@.*)$/,'$1***$2'):'플레이어');
+    a.innerHTML=`<span class="who">👤 ${esc(shown)}</span><button class="btn gh" id="outBtn">로그아웃</button>`;
+    $('#outBtn').onclick=logout;
+  }else{
+    a.innerHTML=`<button class="btn pk" id="inBtn">로그인하고 투표하기</button>`;
+    $('#inBtn').onclick=()=>DEMO?demoLogin():openLogin();
+  }
+}
+function renderNotes(){
+  const m=$('#noteMine'),w=$('#noteWarn');
+  if(st.mine&&BY[st.mine]){m.hidden=false;m.innerHTML=`🎉 <b>${esc(BY[st.mine].name)}</b>에게 투표했어요! 결과 보기에서 순위를 확인해 보세요.`}
+  else m.hidden=true;
+  let t='';
+  if(!DEMO&&!st.sb)t='투표 서버에 연결하지 못했어요. 잠시 후 새로고침해 주세요.';
+  else if(!st.ready)t='투표 준비 중이에요. 곧 열려요!';
+  else if(st.closed)t='투표가 마감됐어요. 결과 보기에서 최종 순위를 확인해 주세요.';
+  w.hidden=!t;w.textContent=t;
+}
+
+/* ---------- 화면: 투표 카드 ---------- */
+let ORDER=null;
+function shuffled(){ // 들어올 때마다 섞어서 보여 줘요(앞자리 후보가 유리하지 않게)
+  if(ORDER)return ORDER;
+  const a=CANDS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return ORDER=a;
+}
+function renderChips(){
+  const opts=[['all','전체'],...Object.entries(CLS)];
+  $('#chips').innerHTML=opts.map(([k,n])=>`<button class="chip${st.filter===k?' on':''}" data-f="${k}">${n}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{st.filter=b.dataset.f;renderChips();renderGrid()});
+}
+function renderGrid(){
+  const list=shuffled().filter(c=>st.filter==='all'||c.base===st.filter);
+  const voted=!!st.mine;
+  $('#grid').innerHTML=list.map(c=>{
+    const cls=['card'];if(st.sel===c.k&&!voted)cls.push('sel');if(st.mine===c.k)cls.push('mine');if(voted&&st.mine!==c.k)cls.push('dim');
+    return `<div class="${cls.join(' ')}" data-k="${c.k}" tabindex="0" role="button" aria-label="${esc(c.name)}">
+      ${st.mine===c.k?'<span class="pick">내 픽 ♥</span>':''}
+      <span class="no">No.${String(c.no).padStart(2,'0')}</span><span class="cls ${c.base}">${CLS[c.base]}</span>
+      <div class="art"><img src="${c.full}" alt="" loading="lazy" decoding="async"></div>
+      <div class="stars">★★★★</div><div class="nm">${esc(c.name)}</div><div class="tt">${esc(c.title)}</div></div>`}).join('')||'<div class="empty">후보가 없어요.</div>';
+  $('#grid').querySelectorAll('.card').forEach(el=>{
+    const go=()=>pick(el.dataset.k);
+    el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+  });
+  renderBar();
+}
+function pick(k){
+  if(st.mine){showMsg('이미 투표했어요',`<b>${esc(BY[st.mine].name)}</b>에게 투표했어요.<br>투표는 계정마다 한 번만 할 수 있어요.`);return}
+  st.sel=st.sel===k?null:k;renderGrid();
+}
+function renderBar(){
+  const b=$('#bar'),c=st.sel&&BY[st.sel];
+  const on=!!c&&!st.mine&&$('#pVote').hidden===false;
+  b.classList.toggle('on',on);
+  if(!c)return;
+  $('#barImg').src=c.face;$('#barTxt').textContent=`${c.name}에게 한 표`;
+  const btn=$('#barBtn');btn.disabled=st.busy||(!DEMO&&(!st.ready||st.closed));
+  btn.onclick=()=>{if(!st.user){if(DEMO)return demoLogin().then(()=>confirmVote(c.k));return openLogin('투표하려면 게임 계정으로 로그인해 주세요.')}confirmVote(c.k)};
+}
+
+/* ---------- 화면: 결과 ---------- */
+function renderRes(){
+  const R=st.res,tot=R?R.total|0:0;
+  $('#tot').textContent=tot.toLocaleString('ko-KR');
+  $('#rstat').textContent=!R?'':(R.closed?'최종 결과':'실시간 집계 중');
+  if(!R){$('#podium').innerHTML='';$('#rows').innerHTML=`<div class="empty">${esc(st.resErr||(!st.ready?'투표가 열리면 여기에서 순위를 볼 수 있어요.':'결과를 불러오는 중이에요…'))}</div>`;return}
+  const cnt=k=>(R.counts&&R.counts[k])|0;
+  const list=CANDS.slice().sort((a,b)=>cnt(b.k)-cnt(a.k)||a.no-b.no);
+  // 같은 표 수는 같은 순위
+  let prev=-1,rank=0;list.forEach((c,i)=>{const v=cnt(c.k);if(v!==prev){rank=i+1;prev=v}c._r=rank});
+  const max=Math.max(1,...list.map(c=>cnt(c.k)));
+  const pct=k=>tot?(cnt(k)*100/tot):0;
+  if(tot>0){
+    const top=list.slice(0,3),ord=[top[1],top[0],top[2]],pc=['p2','p1','p3'];
+    $('#podium').innerHTML=ord.map((c,i)=>c?`<div class="pd ${pc[i]}"><img src="${c.full}" alt=""><div class="rk">${c._r}위</div><div class="nm">${esc(c.name)}</div><div class="vc">${cnt(c.k).toLocaleString('ko-KR')}표 · ${pct(c.k).toFixed(1)}%</div></div>`:'<div></div>').join('');
+  }else $('#podium').innerHTML='';
+  $('#rows').innerHTML=(tot?'':'<div class="empty">아직 표가 없어요. 첫 표의 주인공이 되어 주세요!</div>')+list.map(c=>`<div class="row${st.mine===c.k?' mine':''}">
+      <div class="r">${c._r}</div><img src="${c.face}" alt="" loading="lazy">
+      <div class="mid"><div class="nm">${esc(c.name)}${st.mine===c.k?'<small>내 픽</small>':''}</div><div class="track"><div class="fill" data-w="${(cnt(c.k)*100/max).toFixed(1)}"></div></div></div>
+      <div class="v">${cnt(c.k).toLocaleString('ko-KR')}표<small>${pct(c.k).toFixed(1)}%</small></div></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#rows .fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+}
+
+/* ---------- 탭 ---------- */
+let resTimer=null;
+function setTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('#pVote').hidden=t!=='vote';$('#pRes').hidden=t!=='res';
+  clearInterval(resTimer);
+  if(t==='res'){renderRes();loadResults().then(renderRes);resTimer=setInterval(()=>{if(!document.hidden)loadResults().then(renderRes)},20000)}
+  renderBar();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+/* ---------- 창 ---------- */
+function openDlg(html){const m=$('#mask');$('#dlg').innerHTML=`<button class="x" aria-label="닫기">×</button>${html}`;m.hidden=false;$('#dlg .x').onclick=closeDlg;const f=$('#dlg input');if(f)setTimeout(()=>f.focus(),50)}
+function closeDlg(){$('#mask').hidden=true;$('#dlg').innerHTML=''}
+$('#mask').addEventListener('click',e=>{if(e.target.id==='mask'&&!st.busy)closeDlg()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mask').hidden&&!st.busy)closeDlg()});
+function showMsg(t,body){openDlg(`<h2>${esc(t)}</h2><p>${body}</p><div class="acts"><button class="btn pk" id="okB">확인</button></div>`);$('#okB').onclick=closeDlg}
+
+function confirmVote(k){
+  const c=BY[k];
+  openDlg(`<h2>${esc(c.name)}에게 투표할까요?</h2><img class="big" src="${c.full}" alt=""><p>투표는 계정마다 <b>한 번만</b> 할 수 있고,<br>나중에 바꿀 수 없어요.</p><div class="msg" id="vmsg"></div>
+    <div class="acts"><button class="btn gh" id="noB">다시 고를래요</button><button class="btn pk" id="yesB">투표하기</button></div>`);
+  $('#noB').onclick=closeDlg;$('#yesB').onclick=()=>castVote(k);
+}
+async function castVote(k){
+  if(st.busy)return;st.busy=true;
+  const y=$('#yesB'),n=$('#noB'),msg=t=>{const m=$('#vmsg');if(m)m.textContent=t||''};
+  if(y){y.disabled=true;y.textContent='보내는 중…'}if(n)n.disabled=true;
+  let r;
+  try{
+    if(DEMO){r=st._demoMine?'already':'ok';if(r==='ok'){st._demoMine=k;st._demoVoted=1}}
+    else r=await rpc('vote_cast',{p_cand:k});
+  }catch(e){st.busy=false;if(y){y.disabled=false;y.textContent='투표하기'}if(n)n.disabled=false;msg(missingFn(e)?'투표 준비 중이에요. 곧 열려요!':korErr(e));return}
+  st.busy=false;
+  await loadMine();st.sel=null;
+  if(r==='ok'){
+    const c=BY[k];
+    openDlg(`<h2>투표 완료! 🎉</h2><img class="big" src="${c.full}" alt=""><p><b>${esc(c.name)}</b>에게 한 표를 넣었어요.<br>소중한 한 표 고마워요!</p><div class="acts"><button class="btn gh" id="cB">닫기</button><button class="btn pk" id="rB">결과 보기</button></div>`);
+    $('#cB').onclick=closeDlg;$('#rB').onclick=()=>{closeDlg();setTab('res')};
+  }else if(r==='already'){showMsg('이미 투표했어요',st.mine&&BY[st.mine]?`이 계정은 <b>${esc(BY[st.mine].name)}</b>에게 이미 투표했어요.`:'이 계정은 이미 투표했어요.')}
+  else if(r==='closed'){st.closed=true;showMsg('투표가 마감됐어요','결과 보기에서 최종 순위를 확인해 주세요.')}
+  else showMsg('투표하지 못했어요','후보 정보를 확인하지 못했어요. 새로고침한 뒤 다시 시도해 주세요.');
+  refreshAll();
+}
+
+/* ---------- 로그인 · 회원가입 ---------- */
+function openLogin(why){
+  openDlg(`<h2>로그인</h2><p>${esc(why||'춘식 RPG 게임 계정으로 로그인해요.')}</p>
+   <form id="lf" autocomplete="on"><label>이메일</label><input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+   <label>비밀번호</label><input type="password" name="pw" required autocomplete="current-password" placeholder="비밀번호">
+   <button class="btn pk" type="submit">로그인</button><div class="msg" id="lmsg"></div></form>
+   <div class="sw">계정이 없나요? <a id="toSign">회원가입</a> · <a href="../">비밀번호 찾기(게임)</a></div>`);
+  $('#toSign').onclick=openSignup;
+  $('#lf').onsubmit=async e=>{
+    e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('#lmsg');
+    const email=f.email.value.trim(),pw=f.pw.value;
+    b.disabled=true;m.className='msg';m.textContent='로그인 중…';
+    try{
+      if(DEMO){st.user={id:'demo',email};}
+      else{const {data,error}=await st.sb.auth.signInWithPassword({email,password:pw});if(error)throw error;st.user=data.user}
+      closeDlg();await afterLogin();
+      if(st.sel&&!st.mine)confirmVote(st.sel);
+    }catch(err){b.disabled=false;m.textContent=korErr(err)}
+  };
+}
+function openSignup(){
+  openDlg(`<h2>회원가입</h2><p>게임과 같은 계정이 만들어져요.<br>가입 뒤 메일의 인증 링크를 눌러야 투표할 수 있어요.</p>
+   <form id="sf"><label>닉네임</label><input name="nick" maxlength="12" required placeholder="2~12자">
+   <label>이메일</label><input type="email" name="email" required autocomplete="email">
+   <label>비밀번호</label><input type="password" name="pw" required minlength="8" autocomplete="new-password" placeholder="8자 이상, 영문+숫자">
+   <button class="btn pk" type="submit">가입하기</button><div class="msg" id="smsg"></div></form>
+   <div class="sw">이미 계정이 있나요? <a id="toLog">로그인</a></div>`);
+  $('#toLog').onclick=()=>openLogin();
+  $('#sf').onsubmit=async e=>{
+    e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('#smsg');
+    const nick=f.nick.value.trim(),email=f.email.value.trim(),pw=f.pw.value;
+    if(nick.length<2){m.textContent='닉네임은 2자 이상으로 지어 주세요.';return}
+    if(!(/[a-z]/i.test(pw)&&/\d/.test(pw))){m.textContent='비밀번호에 영문과 숫자를 섞어 주세요.';return}
+    b.disabled=true;m.className='msg';m.textContent='가입 중…';
+    try{
+      if(!DEMO){const {data,error}=await st.sb.auth.signUp({email,password:pw,options:{emailRedirectTo:HERE(),data:{nickname:nick}}});if(error)throw error;
+        if(data&&data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)throw {code:'user_already_exists'};}
+      m.className='msg ok';m.textContent=`${email} 로 인증 메일을 보냈어요.\n메일의 링크를 누른 뒤 이 페이지에서 로그인해 주세요.`;
+    }catch(err){b.disabled=false;m.textContent=korErr(err)}
+  };
+}
+async function logout(){
+  if(DEMO){st.user=null;st._demoMine=null;st._demoVoted=0}else{try{await st.sb.auth.signOut()}catch(e){}st.user=null}
+  st.mine=null;st.nick='';refreshAll();
+}
+async function demoLogin(){st.user={id:'demo',email:'demo@example.com'};await afterLogin()} // ?demo=1 전용: 비밀번호 없이 예시 계정
+async function afterLogin(){await Promise.all([loadNick(),loadMine()]);refreshAll()}
+
+function refreshAll(){renderAcct();renderNotes();renderGrid();if(!$('#pRes').hidden)loadResults().then(renderRes)}
+
+/* ---------- 시작 ---------- */
+async function boot(){
+  renderChips();renderAcct();renderGrid();
+  if(DEMO){await loadResults();renderNotes();return}
+  if(!window.supabase||!window.SUPA||!SUPA.url||!SUPA.key){renderNotes();return}
+  st.sb=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:'guild-rpg-auth',storage:STORE}});
+  try{const {data}=await st.sb.auth.getSession();st.user=data.session?data.session.user:null}catch(e){st.user=null}
+  if(location.hash.includes('access_token')||location.hash.includes('error'))history.replaceState(null,'',HERE()+location.search);
+  st.sb.auth.onAuthStateChange((ev,s)=>{const u=s?s.user:null;if((u&&u.id)!==(st.user&&st.user.id)){st.user=u;afterLogin()}});
+  await loadResults();
+  await Promise.all([loadNick(),loadMine()]);
+  refreshAll();
+}
+boot();
+})();
+</script>
+</body>
+</html>
