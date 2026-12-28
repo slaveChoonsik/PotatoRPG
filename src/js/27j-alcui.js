@@ -9,7 +9,7 @@ function alcMenuArt(){al10Pre();const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=
  let o=$('#alov');if(o)o.remove();o=document.createElement('div');o.id='alov';o.className='uiov';
  o.innerHTML=`<div class="alw"><img class="albg" src="${ALUI}" alt="">
   <div class="altt">연금술사 대머리</div><button class="alx" data-al="x" aria-label="닫기">✕</button>
-  <button class="alrow r1" data-al="pot"><span class="alic">⚗️</span><span class="altx"><b>가마솥 연성</b><small>골드·감자를 넣고 시간이 지나면 1명</small></span></button>
+  <img class="alcard c1" src="assets/ui/alc/card_pot.webp?v=1" alt=""><button class="alrow r1 card" data-al="pot"><span class="altx"><b>가마솥 연성</b><small>골드·감자를 넣고 시간이 지나면 1명</small></span></button>
   <img class="alcard c2 ${ok?'':'lock'}" src="assets/ui/alc/card_ten.webp?v=1" alt=""><button class="alrow r2 card ${ok?'':'lock'} ${can?'':'cant'}" data-al="ten"><span class="altx"><b>감자 10연성 ${ok?'':'🔒'}</b>
    <small>${ok?`감자 ${AL10P}~${numF(AL10MAX)}개 직접 고르기 · 많이 넣을수록 ★4·★5↑ · 보유 ${numF(p)}개`:`수용소 용병 고용 Lv.${AL10LV}부터 (지금 Lv.${lv})`}</small>
    <small class="alpr"><em class="g3">★3 ${pc(1-E-L)}</em><em class="g4">★4 ${pc(E)}</em><em class="g5">★5 ${pc(L)}</em></small></span></button></div>`;
@@ -31,6 +31,7 @@ function alcMenuArt(){al10Pre();const lv=al10Lv(),ok=lv>=AL10LV,p=S.food.p||0,r=
 #alov .altx{display:flex;flex-direction:column;gap:.5cqw;min-width:0}#alov .altx b{font-size:2.6cqw;color:#fff3d6;text-shadow:0 .2cqw 0 #2a0e38}#alov .altx small{font-size:1.55cqw;opacity:.9;line-height:1.35}
 #alov .alpr{display:flex;gap:1.2cqw}#alov .alpr em{font-style:normal;padding:.15cqw .8cqw;border-radius:2cqw;background:#00000055}#alov .g3{color:#d8c0a8}#alov .g4{color:#d0a0ff}#alov .g5{color:#ffe070}
 #alov .alcard{position:absolute;pointer-events:none;filter:drop-shadow(0 .4cqw .8cqw #000a)}#alov .alcard.c2{left:8.13%;width:83.73%;top:49.6%}
+#alov .alcard.c1{left:8.13%;width:83.73%;top:18.9%}#alov .alrow.r1.card{left:29.1%;width:58.6%;top:27.2%;height:19%;padding:0 1%}#alov .alrow.r1.card .altx b{font-size:2.4cqw}#alov .alrow.r1.card .altx small{font-size:1.45cqw}
 #alov .alrow.r2.card{left:29.1%;width:58.6%;top:57.9%;height:19%;padding:0 1%}#alov .alcard.lock{filter:grayscale(.8) brightness(.75)}
 #alov .alrow.r2.card .altx b{font-size:2.4cqw}#alov .alrow.r2.card .altx small{font-size:1.45cqw}
 #alov .alrow.lock{filter:grayscale(.75) brightness(.8)}#alov .alrow.cant .alic{opacity:.75}`;document.head.appendChild(st)}
