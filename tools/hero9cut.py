@@ -28,6 +28,7 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'moonmg':('h3_moonmg','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
  'cupid':('h3_cupid','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
  'tuxgun':('h3_tuxgun','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-28 ★3
+ 'pierrot':('hero4pierrot','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 마술 삐에로 대머리 한건실
  'shark':('hero4shark','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 샤크 대머리
  'reflect':('hero4ref','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 리플렉트 대머리
  'wbride':('hero4bride','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-28 신부 대머리
@@ -35,7 +36,7 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'ramen':('hero4ram','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 라면 대머리
  'windsw':('hero4wind','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바람검사 대머리(공격 줄이 큰 그림 아래까지 옴)
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
-SKIN={'banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
+SKIN={'pierrot','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
@@ -52,7 +53,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
+BARCLR={'pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -179,13 +180,19 @@ def sheet(k):
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
     return len(F)
-FACEBOX={'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
+FACEBOX={'pierrot':(-.03,-.02,.74),'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
+FACECUT={'pierrot':.7}
 FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
 def face(k,B,fr):
     """얼굴 192: 위쪽에서 살색 덩어리(얼굴)를 찾아 머리 전체(모자·후광 포함)가 들어가는 정사각형"""
     if k in FACEBOX:   # 모자·후드로 얼굴 살색이 갈라지는 용병: 큰 그림에서 직접 정한 자리(가로 비율 x, 세로 비율 y, 크기 = 가로 비율)
         fx_,fy_,fz_=FACEBOX[k];z=int(B.shape[1]*fz_);sx=int(B.shape[1]*fx_);sy=int(B.shape[0]*fy_)
         P=np.zeros((z,z,4),'float32');ax,ay=max(0,sx),max(0,sy);bx,by=min(B.shape[1],sx+z),min(B.shape[0],sy+z);P[ay-sy:by-sy,ax-sx:bx-sx]=B[ay:by,ax:bx]
+        if k in FACECUT:   # 머리 옆에 든 카드 등: 턱 위 줄에서는 민머리(살색 둘레)만 남김
+            R,G,Bb,A=P[...,0],P[...,1],P[...,2],P[...,3];sk=(A>200)&(R>215)&(G>165)&(Bb>130)&(R-Bb>25)&(R-G<70)
+            l2,n2=ni.label(ni.binary_opening(sk,iterations=2),E8);c2=ni.sum(l2>0,l2,range(1,n2+1));hd=l2==1+int(np.argmax(c2))
+            from skimage.morphology import convex_hull_image;hd=convex_hull_image(hd)
+            cy=int(z*FACECUT[k]);m=ni.binary_dilation(hd,iterations=max(3,z//45));xs=np.where(hd.any(0))[0];m[cy:,xs.min():xs.max()+1]=1;P[...,3][~m]=0
         im(rs(P,1,(192,192))).save(O+f'u/{k}_face.png');return
     h=int(B.shape[0]*min(.7,fr+.15));q=B[:h];R,G,Bb,A=q[...,0],q[...,1],q[...,2],q[...,3]
     sk=(A>200)&(R>215)&(G>165)&(Bb>130)&(R-Bb>25)&(R-G<70);l2,n2=ni.label(ni.binary_opening(sk,iterations=2),E8);cs=ni.sum(l2>0,l2,range(1,n2+1))
@@ -233,6 +240,7 @@ def strip(F,out,s):
     G=[im(rs(f,s)) for f in F];w,h=G[0].size;Wd=Image.new('RGBA',(w*len(G),h))
     for i,g in enumerate(G): Wd.paste(g,(i*w,0))
     Wd.save(O+out);return w,h,len(G)
+HITROW={'pierrot':0}   # 명중 이펙트로 쓸 이펙트 시트 줄(기본 4줄)
 def fx(k):
     d,sh,acq,fxs,ult,fr=H[k];M={}
     if ult:
@@ -242,7 +250,7 @@ def fx(k):
         M[k]=strip(F,f'fx/circ/{k}.png',.86)
         S,l,C,ch,cw=grid(f'/home/claude/{d}/src/{fxs}.png')
         b=rowbase(S,l,C,1,ch);M[k+'_dome']=strip([cell(S,l,C,1,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_dome.png',.8)
-        b=rowbase(S,l,C,3,ch);M[k+'_hit']=strip([cell(S,l,C,3,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_hit.png',.8)
+        hr=HITROW.get(k,3);b=rowbase(S,l,C,hr,ch);M[k+'_hit']=strip([cell(S,l,C,hr,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_hit.png',.8)
     else:   # ★3: 이펙트 시트 1줄(마법진)+4줄(띄우기) = 궁극기 8장, 3줄 = 돔
         S,l,C,ch,cw=grid(f'/home/claude/{d}/src/{fxs}.png');F=[]
         for r in (0,1,3):
