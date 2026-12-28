@@ -249,7 +249,7 @@ async function rpc(fn,args){
 async function loadResults(){
   if(DEMO){st.res=JSON.parse(JSON.stringify(DEMO_RES));const dm=st._demoMine||[];dm.forEach(k=>{st.res.counts[k]=(st.res.counts[k]||0)+1;st.res.total++});if(dm.length)st.res.voters++;return}
   if(!st.sb)return;
-  try{st.res=await rpc('vote_results');st.ready=true;st.closed=!!(st.res&&st.res.closed);st.max=(st.res&&st.res.max)|0||1}
+  try{const pm=st.max;st.res=await rpc('vote_results');st.ready=true;st.closed=!!(st.res&&st.res.closed);st.max=(st.res&&st.res.max)|0||1;if(pm!==st.max){renderNotes();renderGrid()}}
   catch(e){if(missingFn(e)){st.ready=false;st.res=null}else{st.resErr=korErr(e)}}
 }
 async function loadMine(){

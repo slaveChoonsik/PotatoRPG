@@ -6,7 +6,7 @@
 --   · 계정 하나에 3표. 3표는 서로 다른 동료에게 한 표씩 (같은 동료에게 2표 이상은 안 돼요).
 --   · 넣은 표는 바꾸거나 취소할 수 없어요. 마감되면 더 넣을 수 없어요(022 와 같음).
 --   · 내가 누구인지는 로그인 세션(auth.uid())으로만 정하고, 이메일 인증한 계정만 투표할 수 있어요(022 와 같음).
---   · 후보 목록은 025 와 같은 30명이에요(이 파일만 실행해도 30명).
+--   · 후보 목록은 027 과 같은 31명이에요(이 파일을 다시 실행해도 곽덕구가 빠지지 않아요).
 
 -- 1) 한 계정이 여러 줄을 가질 수 있게: 기본 키를 (계정, 후보) 로 -------------------------
 --    기존 한 줄씩 들어온 표는 그대로 남아요. 같은 계정·같은 후보 두 줄은 키가 막아요.
@@ -23,11 +23,11 @@ begin
 end $$;
 create index if not exists vote_ballots_user_idx on public.vote_ballots (user_id);
 
--- 2) 후보 (025 와 같은 30명) ------------------------------------------------------------
+-- 2) 후보 (027 과 같은 31명: 곽덕구 a20 포함) ------------------------------------------------------------
 create or replace function public.vote_cands() returns text[] language sql immutable as $$
   select array['pirate','chunsam','chunbae','minsik','banjjak','dancer','miko','nurse','parade','uniform',
                'gym','angel4','rapper','hanbok','detect','dino','brief','san','fight','ballet',
-               'skate','reflect','shark','wbride','windsw','banana','ramen','icemage','cutie','pierrot']
+               'skate','reflect','shark','wbride','windsw','banana','ramen','icemage','cutie','pierrot','a20']
 $$;
 
 -- 3) 한 계정이 넣을 수 있는 표 수 --------------------------------------------------------
