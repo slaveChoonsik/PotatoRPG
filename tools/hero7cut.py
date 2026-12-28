@@ -65,7 +65,7 @@ def fx7(k,T=34):
         r=HITROW[k];b=rowbase(S,l,C,r,ch);n=3 if k in('ballet','skate') else 4
     else:
         g,f,h=(3,2,1) if k=='detect' else (0,1,3)   # 마법진 줄, 가운데 그림 줄, 폭발/빛기둥 줄
-        bg,bf,bh=[rowbase(S,l,C,r,ch) for r in (g,f,h)];lift=26 if k=='detect' else 0;X=dict(ctr=True)
+        bg,bf,bh=[rowbase(S,l,C,r,ch) for r in (g,f,h)];lift=6 if k=='detect' else 0;X=dict(ctr=True)
         A=[cell7(S,l,C,g,c,ch,cw,bg+8,**X) for c in range(4)];B=[]
         for c in range(4):
             q=cell7(S,l,C,f,c,ch,cw,bf+8,**X)
