@@ -268,7 +268,7 @@ function renderAcct(){
     $('#outBtn').onclick=logout;
   }else{
     a.innerHTML=`<button class="btn pk" id="inBtn">로그인하고 투표하기</button>`;
-    $('#inBtn').onclick=()=>openLogin();
+    $('#inBtn').onclick=()=>DEMO?demoLogin():openLogin();
   }
 }
 function renderNotes(){
@@ -321,7 +321,7 @@ function renderBar(){
   if(!c)return;
   $('#barImg').src=c.face;$('#barTxt').textContent=`${c.name}에게 한 표`;
   const btn=$('#barBtn');btn.disabled=st.busy||(!DEMO&&(!st.ready||st.closed));
-  btn.onclick=()=>{if(!st.user)return openLogin('투표하려면 게임 계정으로 로그인해 주세요.');confirmVote(c.k)};
+  btn.onclick=()=>{if(!st.user){if(DEMO)return demoLogin().then(()=>confirmVote(c.k));return openLogin('투표하려면 게임 계정으로 로그인해 주세요.')}confirmVote(c.k)};
 }
 
 /* ---------- 화면: 결과 ---------- */
@@ -437,6 +437,7 @@ async function logout(){
   if(DEMO){st.user=null;st._demoMine=null;st._demoVoted=0}else{try{await st.sb.auth.signOut()}catch(e){}st.user=null}
   st.mine=null;st.nick='';refreshAll();
 }
+async function demoLogin(){st.user={id:'demo',email:'demo@example.com'};await afterLogin()} // ?demo=1 전용: 비밀번호 없이 예시 계정
 async function afterLogin(){await Promise.all([loadNick(),loadMine()]);refreshAll()}
 
 function refreshAll(){renderAcct();renderNotes();renderGrid();if(!$('#pRes').hidden)loadResults().then(renderRes)}
