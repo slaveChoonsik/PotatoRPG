@@ -131,9 +131,10 @@ const BGM=(()=>{let cur=null,step=0,nextT=0,timer=0,bus=null;
   ep0calm:{bpm:66,root:57,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],lead:'sine',arp:[0,2,4,2,0,4,2,4],v:.05,bell:1},
   ep0silly:{bpm:132,root:65,sc:[0,2,4,5,7,9,11],prog:[0,3,4,0],lead:'square',arp:[0,4,2,4,7,4,2,0],v:.032,drum:1},
   ep0love:{bpm:84,root:69,sc:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'triangle',arp:[0,2,4,7,4,2,4,6],v:.055,bell:1},
-  boss:{bpm:148,root:52,sc:[0,1,3,5,7,8,10],prog:[0,0,5,6],lead:'sawtooth',arp:[0,2,4,2,0,4,6,7],v:.04}};
+  boss:{bpm:148,root:52,sc:[0,1,3,5,7,8,10],prog:[0,0,5,6],lead:'sawtooth',arp:[0,2,4,2,0,4,6,7],v:.04},
+  /* 연세탈모의원 2막 광폭화 (2026-12-29 원장 기획서) */rage:{bpm:176,root:50,sc:[0,1,3,5,6,8,10],prog:[0,1,0,6],lead:'sawtooth',arp:[0,4,7,4,1,4,7,9],v:.045,drum:1}};
  const on=()=>!(S&&S.opt&&S.opt.bgm===false);
- function scene(){if(SCREEN==='farm')return'farm';if(SCREEN==='dungeon'&&D){const b=D.units.find(u=>u.boss&&u.on&&u.aware);if(b)return'boss';if(D.th&&SONG[D.th])return D.th;if(D.mart&&!D.th)return'mart';return isForest(D.floor)?'forest':'cave'}if(typeof T2!=='undefined'&&T2&&T2.pan==='mine'&&SCREEN==='village')return'cave';return'village'}
+ function scene(){if(SCREEN==='farm')return'farm';if(SCREEN==='dungeon'&&D){const b=D.units.find(u=>u.boss&&u.on&&u.aware);if(b)return b.type==='hboss2'?'rage':'boss';if(D.th&&SONG[D.th])return D.th;if(D.mart&&!D.th)return'mart';return isForest(D.floor)?'forest':'cave'}if(typeof T2!=='undefined'&&T2&&T2.pan==='mine'&&SCREEN==='village')return'cave';return'village'}
  const hz=n=>440*Math.pow(2,(n-69)/12);
  function note(ac,t,f,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.05)}
  function hat(ac,t,v){const n=Math.floor(ac.sampleRate*.04),b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='highpass';f.frequency.value=6000;g.gain.value=v;s.connect(f);f.connect(g);g.connect(bus);s.start(t)}
@@ -143,9 +144,9 @@ const BGM=(()=>{let cur=null,step=0,nextT=0,timer=0,bus=null;
   const s=SONG[cur],dt=60/s.bpm/2;
   while(nextT<ac.currentTime+.25){const bar=Math.floor(step/8)%s.prog.length,i=step%8,deg=s.prog[bar],chord=[0,2,4].map(k=>s.sc[(deg+k)%7]+12*Math.floor((deg+k)/7));
    const deg2=s.arp[i],n=s.root+s.sc[(deg+deg2)%7]+12*Math.floor((deg+deg2)/7)+12;
-   if(!(cur==='cave'&&i%2))note(ac,nextT,hz(n),dt*(cur==='boss'?.9:s.pluck?.7:1.6),s.lead,s.v);if(s.bell&&i%4===2)note(ac,nextT,hz(n+12),dt*2.4,'sine',s.v*.45);if(s.pluck&&i===0&&bar%2===1)note(ac,nextT,hz(s.root+24),dt*6,'sine',s.v*.5);
+   if(!(cur==='cave'&&i%2))note(ac,nextT,hz(n),dt*(cur==='boss'||cur==='rage'?.9:s.pluck?.7:1.6),s.lead,s.v);if(s.bell&&i%4===2)note(ac,nextT,hz(n+12),dt*2.4,'sine',s.v*.45);if(s.pluck&&i===0&&bar%2===1)note(ac,nextT,hz(s.root+24),dt*6,'sine',s.v*.5);
    if(i%4===0)note(ac,nextT,hz(s.root+chord[0]-12),dt*3.5,'triangle',s.v*1.4);
-   if(cur==='boss'||cur==='farm'||s.drum){if(i%4===0)kick(ac,nextT,.25);hat(ac,nextT,cur==='boss'?.05:.03)}else if(cur!=='cave'&&i%2===0)hat(ac,nextT,.015);
+   if(cur==='boss'||cur==='farm'||s.drum){if(i%4===0)kick(ac,nextT,.25);hat(ac,nextT,cur==='boss'||cur==='rage'?.05:.03)}else if(cur!=='cave'&&i%2===0)hat(ac,nextT,.015);
    if(cur==='village'&&i===0&&bar%2===0)note(ac,nextT,hz(s.root+chord[2]),dt*7,'sine',s.v*.6);
    nextT+=dt;step++}}
  return{start(){if(!timer)timer=setInterval(tick,60)},on}})();

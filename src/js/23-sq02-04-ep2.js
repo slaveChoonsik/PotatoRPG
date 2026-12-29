@@ -287,7 +287,7 @@ function clinicClear(u){const first=!S.clinClear;S.clinClear=(S.clinClear||0)+1;
 function hRage(u){try{SFX.play('roar')}catch(_){}const d=document.createElement('div');d.id='hrage';d.innerHTML='<div class="hb"></div><img alt=""><b>원장 폭주!</b>';document.body.appendChild(d);const im=d.querySelector('img');let k=0;const tk=()=>{im.src='assets/clinic/hrage'+(k%4)+'.png?v=1';k++};tk();const iv=setInterval(tk,260);requestAnimationFrame(()=>d.classList.add('on'));if(D)D.shake={at:performance.now(),amp:8};try{dlog(`${u.name}이(가) 폭주해요! 공격력이 올라가요`,'red')}catch(_){}u.atk=Math.round(u.atk*1.12);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>{clearInterval(iv);d.remove()},400)},1900)}
 async function ep2Phase(){const story=S.ep2&&S.ep2.temp&&!S.ep2.open;sqBgm('');try{SFX.play('drop')}catch(e){}
  await cutCG('assets/clinic/cg_wigoff.jpg?v=1',{ms:500});cutShake(400);await wait(2000);
- await cutCG('assets/clinic/cg_head.jpg?v=1',{ms:300});await epSay(HB('대머리인거 들킴 뭐임!!!!!',3));
+ await cutCG('assets/clinic/cg_head.jpg?v=1',{ms:300});await epSay(HB('대머리인거 들킴 뭐임!!!!!',3));await epSay(HB('보지 마!!! 이건 치료 과정의 일부라고!!!',3));
  if(story){await epSay(IN('탈모 전문 병원 원장이 대머리잖아.'),IN('광고지에 원장님이 직접 증명한다며…….'));S.ep2.st='07';save()}
  await cutCGHide(200);sqFlash(500,'#e0a0ff');cutShake(700);sqBgm(undefined);await sqCard('BOSS — 탈모 전문 병원 원장','PHASE 2','');if(D)D.dlgLock=false}
 /* 층 이동 훅: 5층 최초 입장 (EP.02 진행 중) */
