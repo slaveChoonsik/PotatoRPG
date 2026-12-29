@@ -2071,6 +2071,39 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 /* 슈가 실시간 패턴(28z-cafegame.js) 동안: 바닥 틈·재료가 가려지지 않게 아래쪽 창을 흐리게 */
 body.sggon .dlogw,body.sggon .dbot{opacity:.12!important;transition:opacity .25s;pointer-events:none}
 body.sggon .u2act{opacity:.35!important;transition:opacity .25s}
+/* 비밀상인 대머리 상점 창(28v-smer.js) — 그림 창이 오기 전까지 CSS. 16:9 창, 글자는 창 폭 기준 cqw */
+#smov{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:rgba(10,4,16,.62);font-family:GameKR,"Nanum Gothic","Malgun Gothic",sans-serif}
+#smov .smwin{position:relative;width:min(96vw,170vh);aspect-ratio:16/9;container-type:inline-size;display:flex;gap:1.2cqw;padding:1.6cqw;box-sizing:border-box;border-radius:1.6cqw;
+ background:radial-gradient(120% 90% at 20% 30%,#4a2a55 0%,#2a1533 55%,#1a0c22 100%);box-shadow:0 0 0 .3cqw #d9a441,0 0 0 .6cqw #3a1d18,0 1.2cqw 3cqw rgba(0,0,0,.6);color:#f4e6ff}
+#smov .smleft{position:relative;width:28%;flex:none;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border-radius:1.2cqw;background:radial-gradient(70% 55% at 50% 60%,rgba(255,200,120,.22),rgba(0,0,0,0) 70%),linear-gradient(#3b1f45,#24112c);box-shadow:inset 0 0 0 .18cqw #a9783a}
+#smov .smfull{position:absolute;left:50%;bottom:10%;height:84%;max-width:104%;object-fit:contain;object-position:bottom;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.5))}
+#smov .smname{position:relative;z-index:1;margin-bottom:1.4cqw;padding:.55cqw 1.8cqw;border-radius:2cqw;background:linear-gradient(#7a3a5a,#4e2040);box-shadow:0 0 0 .16cqw #e0b062;font-size:1.55cqw;font-weight:900;color:#ffe9b8;text-align:center;white-space:nowrap;text-shadow:0 .1cqw 0 #2a0f1f}
+#smov .smright{flex:1;min-width:0;display:flex;flex-direction:column;gap:1cqw}
+#smov .smtop{display:flex;align-items:center;gap:1cqw}
+#smov .smtop h3{margin:0;flex:1;font-size:2.2cqw;font-weight:900;color:#ffd98a;text-shadow:0 .12cqw 0 #3a1430,0 0 .8cqw rgba(255,190,90,.35);letter-spacing:.05cqw}
+#smov .smgold{display:flex;align-items:center;gap:.5cqw;padding:.45cqw 1.2cqw;border-radius:2cqw;background:rgba(20,6,26,.7);box-shadow:inset 0 0 0 .14cqw #c9973f;font-size:1.5cqw}
+#smov .smgold img{width:1.9cqw;height:1.9cqw}#smov .smgold b{color:#ffe07a;font-size:1.7cqw}#smov .smgold small{font-size:1.05cqw;color:#e2cfa0}
+#smov .smx{width:3.2cqw;height:3.2cqw;min-height:0;padding:0;border-radius:50%;border:0;background:radial-gradient(#7a3048,#4a1830);box-shadow:0 0 0 .16cqw #d9a441;color:#ffe9c0;font-size:1.6cqw;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#smov .smsay{display:flex;align-items:center;gap:1cqw;padding:.6cqw 1.2cqw .6cqw .6cqw;border-radius:1.2cqw;background:rgba(255,246,232,.95);color:#4a2234;box-shadow:inset 0 0 0 .15cqw #c99a55}
+#smov .smsay img{width:5cqw;height:5cqw;flex:none;border-radius:50%;background:#f1dcc8;box-shadow:0 0 0 .15cqw #b9884a;object-fit:cover}
+#smov .smsay p{margin:0;font-size:1.45cqw;font-weight:800;line-height:1.45}
+#smov .smgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:.9cqw}
+#smov .smcard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.7cqw .7cqw .8cqw;border-radius:1cqw;background:linear-gradient(#3e2148,#2b1533);box-shadow:inset 0 0 0 .14cqw #8a5e8f;text-align:center;min-width:0}
+#smov .smcard.rare{background:linear-gradient(#4f2a2a,#331a22);box-shadow:inset 0 0 0 .16cqw #e0b062,0 0 .9cqw rgba(255,200,100,.25)}
+#smov .smcard.out{opacity:.5}
+#smov .smic{position:relative;width:5.6cqw;height:5.6cqw;flex:none}
+#smov .smic img{width:100%;height:100%;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.45))}
+#smov .smrar,#smov .smsale{position:absolute;top:-.3cqw;font-style:normal;font-size:.95cqw;font-weight:900;padding:.08cqw .5cqw;border-radius:1cqw;white-space:nowrap}
+#smov .smrar{left:-1.6cqw;background:#e0b062;color:#4a2200}
+#smov .smsale{right:-1.8cqw;background:#e2445c;color:#fff}
+#smov .smnm{font-size:1.35cqw;font-weight:900;color:#ffe2b0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#smov .smds{font-size:1.02cqw;color:#e8d6f2;line-height:1.3;word-break:keep-all;opacity:.92}
+#smov .smpr{display:flex;align-items:center;justify-content:center;gap:.35cqw;font-size:1.4cqw}
+#smov .smpr img{width:1.5cqw;height:1.5cqw}#smov .smpr b{color:#ffe07a}#smov .smpr s{color:#b9a0c2;font-size:1.05cqw;margin-right:.3cqw}
+#smov .smbuy{width:86%;min-height:0;height:2.7cqw;padding:0 .4cqw;border:0;border-radius:1.5cqw;background:linear-gradient(#f07ab0,#c44a86);box-shadow:0 .22cqw 0 #7a2550,inset 0 .12cqw 0 rgba(255,255,255,.4);color:#fff;font-family:inherit;font-size:1.3cqw;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-shadow:0 .1cqw 0 #6a1d42}
+#smov .smbuy:active:not(:disabled){transform:translateY(.15cqw);box-shadow:0 .07cqw 0 #7a2550}
+#smov .smbuy:disabled{background:linear-gradient(#6a5a72,#4a3e52);box-shadow:0 .2cqw 0 #2a2030;color:#d6c8dc;font-size:1.05cqw;cursor:default;text-shadow:none}
+#smov .smfoot{font-size:1cqw;color:#c9b2d4;text-align:center}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -14783,6 +14816,7 @@ const LEDK=14;let LEDT=null,LEDON=1;
 function ledTag(t,f){const o=LEDT;LEDT=t;try{return f()}finally{LEDT=o}}
 // 함수 이름 → 분류(안쪽 함수부터 봄). 이름이 바뀌거나 새 수입·지출 함수를 만들면 여기 한 줄
 const LEDF=[
+ [/^(smBuy|smBuy1)$/,'비밀 상인'],
  [/^(sell|sellm|sello)$/,'판매'],
  [/^(frTake|fmEnd|ex)$/,'농사'],
  [/^(retreat|add|raidEnd|clearRw|afterRun|mushwRw|.*Clear)$/,'던전'],
@@ -16096,6 +16130,113 @@ Object.assign(TR2,{
  moonmg:{n:'만월의 축복',d:k=>`주는 회복량 +${tr2P(12,k)}%`,heal(u,t,amt,c){return 1+.12*c}},
  cupid:{n:'근자감',d:k=>`주는 피해 +${tr2P(12,k)}%`,atk(u,t,c){return{m:1+.12*c}}},
  tuxgun:{n:'흐트러지지 않는 품격',d:k=>`체력이 가득한 적에게 주는 피해 +${tr2P(30,k)}%`,atk(u,t,c){return t.hp>=t.maxhp?{m:1+.3*c}:null}}})}
+/* ===== 비밀상인 대머리 (2026-12-29 사용자 그림·지시) =====
+   던전 층에 들어갈 때마다 5% 확률(SMP)로 나타남. 한 번 나타난 탐험에서는 다시 안 나옴(D.smer.seen). 다음 층으로 가면 사라짐.
+   레이드·견습 숲길·보스 층·마지막 층엔 안 나옴. 자리는 보물상자와 같은 규칙(tcSpot): 시작점에서 걸어갈 수 있고 넓은 곳.
+   그 칸은 막힘(D.g 값 4 = 못 걷지만 바닥 그림은 그대로). 부딪히거나 옆 칸에 서면 상점 창이 열림(멀어졌다 다시 오면 또 열림).
+   물건은 골드로 삼. 그림 = tools/smercut.py(도트·얼굴·큰 그림) + tools/smitemcut.py(물건 24개).
+   물건 이름·효과·값은 Claude 제안(임시, 사용자 확인 대기): 표 SMI 한 줄씩. t = 0 보통 · 1 귀함.
+   효과는 산 순간 바로: 「이번 탐험」은 D.party 유닛 능력치를 바로 바꿈(탐험이 끝나면 원래대로), 「이번 층」은 지금 층 몹만. */
+const SMP=.05;
+const SMA='assets/npc/smer/';
+const SMIM={sh:SMA+'smer.webp?v=1',full:SMA+'full.webp?v=1',f:i=>SMA+`f${i}.webp?v=1`,it:i=>SMA+`it${String(i).padStart(2,'0')}.webp?v=1`};
+/* 도트 칸: 0 정면A 1 옆 2 뒤 3 정면B 4~9 정면 걷기 10~15 뒤 걷기 16 인사 17 동전 18 두 팔 */
+const SMC={cw:210,ch:180,ft:176,vis:156};
+const smOk=()=>!!D&&!D.raid&&!D.novice&&SCREEN==='dungeon';
+const smHere=()=>D&&D.smer&&D.smer.flo===D.floor&&D.smer.c?D.smer:null;
+const smAlly=()=>(D.party||[]).filter(u=>u.on&&u.hp>0);
+const smFoes=()=>onMap('e').filter(u=>u.hp>0&&!u.boss&&!(EN[u.type]||{}).boss);
+const smBuffU=(f)=>{for(const u of (D.party||[]))f(u)};
+const smRun=(k,v)=>{D.smer.buf=D.smer.buf||{};D.smer.buf[k]=(D.smer.buf[k]||0)+v};
+/* [번호, 이름, 설명, 값, 귀함, 줄 수 있나(이유 글자 or ''), 주기] */
+const SMI=[
+ [1,'초록 거품 물약','파티 전원 HP 40% 회복',150,0,()=>'',()=>{for(const u of smAlly())heal(u,u.maxhp*.4)}],
+ [2,'은하수 물약','파티 전원 궁극기 게이지 +50',300,0,()=>'',()=>{for(const u of smAlly())u.gauge=Math.min(100,(u.gauge||0)+50)}],
+ [3,'금 간 하트 물약','쓰러진 동료를 모두 HP 40%로 일으킴',400,0,()=>revivable().length?'':'쓰러진 동료가 없어요',()=>{for(const dn of revivable()){const q=freeNear(D.lead.x,D.lead.y,3);if(!q)break;place(dn,...q);dn.hp=Math.round(dn.maxhp*.4);dn.st={};dn.m.hp=dn.hp;dpop(dn.id,'부활','heal')}}],
+ [4,'해골 연기 물약','이번 탐험 동안 공격력 +15%',500,0,()=>'',()=>{smBuffU(u=>u.atk=Math.round(u.atk*1.15));smRun('atk',15)}],
+ [5,'리본 하트 묘약','이번 탐험 동안 최대 HP +15%',400,0,()=>'',()=>{smBuffU(u=>{const g=Math.round(u.maxhp*.15);u.maxhp+=g;if(u.hp>0)u.hp+=g});smRun('hp',15)}],
+ [6,'영혼의 등불','이번 탐험 동안 치명타 확률 +8%',450,0,()=>'',()=>{smBuffU(u=>u.crit=(u.crit||0)+.08);smRun('crit',8)}],
+ [7,'봉인된 마도서','파티 전원 궁극기 게이지 가득',900,1,()=>'',()=>{for(const u of smAlly())u.gauge=100}],
+ [8,'왕실 소환장','노예소환권 1장',3000,1,()=>'',()=>{S.tix=(S.tix||0)+1}],
+ [9,'해골 열쇠','이 층 보물상자 열쇠를 바로 얻음',350,0,()=>{const t=typeof tcHere==='function'&&tcHere();return !t||t.c.open?'이 층엔 보물상자가 없어요':t.key?'열쇠를 이미 갖고 있어요':''},()=>{const t=tcHere();t.key=1;t.dr=null;t.shown=performance.now();try{SFX.play('coin')}catch(e){}}],
+ [10,'계약의 도장','★3 초월석 (내 ★3 용병 중 하나에게)',2500,1,()=>casTrL(3).length?'':'초월할 ★3 용병이 없어요',()=>casTr(3)],
+ [11,'금 간 회중시계','이번 탐험 동안 속도 +3',500,0,()=>'',()=>{smBuffU(u=>u.spd=(u.spd||0)+3);smRun('spd',3)}],
+ [12,'수정 보따리','금괴 3개',600,0,()=>'',()=>{S.res.gbar=(S.res.gbar||0)+3}],
+ [13,'황금 앰플','파티 전원 HP 가득 회복',500,0,()=>'',()=>{for(const u of smAlly())heal(u,u.maxhp)}],
+ [14,'눈알 병','이번 층 일반 몹 방어력 −25%',350,0,()=>smFoes().length?'':'이 층에 남은 몹이 없어요',()=>{for(const u of smFoes())u.def=Math.round(u.def*.75)}],
+ [15,'유령의 병','이번 탐험 동안 방어력 +20%',450,0,()=>'',()=>{smBuffU(u=>u.def=Math.round(u.def*1.2));smRun('def',20)}],
+ [16,'산성 슬라임 병','이번 층 일반 몹 체력 −20%',400,0,()=>smFoes().length?'':'이 층에 남은 몹이 없어요',()=>{for(const u of smFoes())u.hp=Math.max(1,Math.round(u.hp-u.maxhp*.2))}],
+ [17,'보라 독버섯','이번 층 일반 몹 공격력 −20%',400,0,()=>smFoes().length?'':'이 층에 남은 몹이 없어요',()=>{for(const u of smFoes())u.atk=Math.round(u.atk*.8)}],
+ [18,'별가루 주머니','은괴 5개',500,0,()=>'',()=>{S.res.sbar=(S.res.sbar||0)+5}],
+ [19,'가시 고리','이번 탐험 동안 공격력 +25% · 최대 HP −10%',700,1,()=>'',()=>{smBuffU(u=>{u.atk=Math.round(u.atk*1.25);const g=Math.round(u.maxhp*.1);u.maxhp-=g;u.hp=Math.min(u.hp,u.maxhp)});smRun('atk',25)}],
+ [20,'무도회 가면','이번 탐험 동안 치명타 +5% · 속도 +2',550,0,()=>'',()=>{smBuffU(u=>{u.crit=(u.crit||0)+.05;u.spd=(u.spd||0)+2});smRun('crit',5)}],
+ [21,'운명의 동전','반반 확률: 낸 값의 2배를 돌려받거나 꽝',500,0,()=>'',(p)=>{const w=Math.random()<.5;if(w){S.gold+=p*2;return'앞면! 골드 '+numF(p*2)+' 돌려받음'}return'뒷면… 꽝'}],
+ [22,'수상한 보물상자','무기·회복약·철괴·노예소환권 중 하나 + 골드',800,1,()=>'',()=>{let w=Math.random()*TCL.reduce((s,l)=>s+l[0],0);const l=TCL.find(l=>(w-=l[0])<0)||TCL[1];const g=R(80,160);D.runGold+=g;return(l[1]()||TCL[1][1]())+` · 골드 ${g}`}],
+ [23,'궤도의 수정','★4 초월석 (내 ★4 용병 중 하나에게)',12000,1,()=>casTrL(4).length?'':'초월할 ★4 용병이 없어요',()=>casTr(4)],
+ [24,'수호 부적','파티 전원 보호막 (최대 HP 30%)',450,0,()=>'',()=>{for(const u of smAlly()){const sv=Math.round(u.maxhp*.3);u.st.shield={v:Math.max(sv,(u.st.shield&&u.st.shield.v)||0),t:4}}}]];
+const SMIBY=n=>SMI.find(r=>r[0]===n);
+const SMSALE=.7,SMTIER=.12;
+/* 물건 6칸: 보통 5 + 귀한 것 1(60%, 없으면 보통 하나 더). 하나는 특가 −30%. 값은 던전 순서마다 +12% */
+function smStock(){const i=D.th||D.mart?Math.max(0,DSORD.indexOf(D.th||'mart')):Math.floor(D.floor/5),k=1+SMTIER*i;
+ const N=SMI.filter(r=>!r[4]).map(r=>r[0]),Rr=SMI.filter(r=>r[4]).map(r=>r[0]),out=[],tk=L=>{const a=L.filter(n=>!out.includes(n));out.push(a[Math.floor(Math.random()*a.length)])};
+ for(let j=0;j<5;j++)tk(N);tk(Math.random()<.6?Rr:N);const sale=Math.floor(Math.random()*6);
+ return out.map((n,j)=>{const b=Math.round(SMIBY(n)[3]*k/10)*10;return{n,p:j===sale?Math.round(b*SMSALE/10)*10:b,o:b,sale:j===sale,left:1}})}
+function smPut(force,at){if(!D.smer)D.smer={};const m=D.smer;if(m.seen&&!force)return false;
+ const p=at||tcSpot();if(!p)return false;const c={x:p[0],y:p[1],open:true,mer:1};D.ch.push(c);
+ m.seen=1;m.flo=D.floor;m.c=c;m.stock=smStock();m.g0=D.g[p[1]][p[0]];D.g[p[1]][p[0]]=4;m.near=0;m.at=performance.now();m.talk=0;GIMG(SMIM.sh);GIMG(SMIM.full);
+ dlog('어디선가 수상한 대머리 상인이 나타났어요… (이 층에서만 만날 수 있어요)','gold');save();return true}
+{const _x=dExtra;dExtra=function(){const r=_x.apply(this,arguments);try{if(smOk()&&!(D.smer&&D.smer.seen)&&!D.bossFloor&&!lastFl()&&!(DT()&&D.floor>=DT().F)&&Math.random()<SMP)smPut()}catch(e){console.error('smer',e)}return r}}
+/* 부딪히면 / 옆에 서면 열기 */
+const smAdj=m=>D.lead&&Math.max(Math.abs(D.lead.x-m.c.x),Math.abs(D.lead.y-m.c.y))<=1;
+{const _m=move;move=function(dx,dy){const m=smHere();if(m&&D.lead&&!D.busy&&!$('#dlg')&&D.lead.x+dx===m.c.x&&D.lead.y+dy===m.c.y){const f=D4.findIndex(o=>o[0]===dx&&o[1]===dy);if(f>=0)D.lead.face=f;smOpen();return}
+ const r=_m.apply(this,arguments);try{const q=smHere();if(q){if(smAdj(q)){if(!q.near){q.near=1;setTimeout(()=>{const z=smHere();if(z&&smAdj(z)&&!$('#smov')&&!$('#dlg')&&!D.busy&&!(inCombat&&inCombat()))smOpen()},260)}}else q.near=0}}catch(e){}return r}}
+/* 그리기: 보물상자 목록(D.ch)에 끼워 넣어 앞뒤 순서대로 */
+{const _d=chestDraw;chestDraw=function(x,c,T){if(!c.mer)return _d.apply(this,arguments);const m=smHere(),im=GIMG(SMIM.sh);if(!m||!im.complete||!im.naturalWidth)return;
+ const t=performance.now(),s=26/SMC.vis*(T/32)*(D.mart?1.6:1),w=SMC.cw*s,h=SMC.ch*s,cx=c.x*T+T/2,by=c.y*T+T+1,el=t-(m.emo?m.emo.at:0);
+ let fr=Math.floor(t/2600)%5===4?3:0;if(m.emo&&el<m.emo.d)fr=m.emo.f;else if(Math.floor(t/9000)%3===2&&(t/9000)%1<.16)fr=17;
+ const a=Math.min(1,(t-m.at)/600);x.save();x.globalAlpha=a;x.fillStyle='rgba(20,8,24,.34)';x.beginPath();x.ellipse(cx,by-2,w*.17,w*.05,0,0,7);x.fill();
+ if(t-m.at<900){x.globalCompositeOperation='lighter';const k=(t-m.at)/900,G=x.createRadialGradient(cx,by-h*.4,0,cx,by-h*.4,w*.5);G.addColorStop(0,`rgba(200,150,255,${.6*(1-k)})`);G.addColorStop(1,'rgba(160,90,255,0)');x.fillStyle=G;x.fillRect(cx-w*.5,by-h*.9,w,h);x.globalCompositeOperation='source-over'}
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const bob=fr===0||fr===3?Math.sin(t/520)*.6*s*4:0;
+ x.drawImage(im,fr*SMC.cw,0,SMC.cw,SMC.ch,cx-w/2,by-SMC.ft*s+bob,w,h);
+ /* 머리 위: 말 걸기 전엔 반짝이는 ! , 이름표 */
+ const hy=by-SMC.vis*s-4;x.textAlign='center';x.lineJoin='round';
+ if(!m.talk){const p=1+.08*Math.sin(t/260);x.font=`900 ${Math.round(13*p*(T/32)*(D.mart?1.4:1))}px GameKR,"Nanum Gothic",sans-serif`;x.lineWidth=3;x.strokeStyle='#3a1a4a';x.fillStyle='#ffd84a';x.strokeText('!',cx,hy-2);x.fillText('!',cx,hy-2)}
+ x.font=`800 ${Math.round(7.5*(T/32)*(D.mart?1.4:1))}px GameKR,"Nanum Gothic",sans-serif`;x.lineWidth=2.4;x.strokeStyle='#2a0f33';x.fillStyle='#f1d8ff';const ny=by+9*(T/32)*(D.mart?1.4:1);x.strokeText('비밀상인 대머리',cx,ny);x.fillText('비밀상인 대머리',cx,ny);
+ x.restore()}}
+/* ===== 상점 창 ===== 그림 창이 오기 전까지 CSS 창(#smov, 16:9, 글자는 창 폭 기준 cqw) */
+const SML={hi:[['흐흐… 운 좋은 손님이군. 나를 만나는 건 흔한 일이 아니야.',0],['쉿. 여기서 본 건 비밀이야. 대신 물건은 진짜지.',5],['이 층을 떠나면 난 없어. 살 거면 지금 사.',2]],
+ buy:[['거래 성립~! 좋은 눈을 가졌군.',1],['흐흐, 단골 해도 돼. 만날 수 있다면 말이지.',5],['잘 골랐어. 그건 나도 아끼던 거야.',1]],
+ poor:[['골드가 모자라잖아. 외상은 안 받아.',4]],why:[['지금은 쓸모가 없을걸? 다음에 사.',2]],out:[['그건 이미 팔렸어.',2]],
+ bye:[['다음에 또 만날 수 있을지는… 운에 맡기라고.',0]]};
+function smSay(k,txt){const m=smHere(),L=SML[k],q=L[Math.floor(Math.random()*L.length)];if(m)m.say=[txt||q[0],q[1]];return q}
+function smOpen(){const m=smHere();if(!m)return;if(inCombat&&inCombat()){toast('싸우는 중엔 거래할 수 없어요');return}
+ m.emo={f:16,at:performance.now(),d:1100};if(!m.talk){m.talk=1;smSay('hi')}else smSay('hi');try{SFX.play('open')}catch(e){}smDraw()}
+function smDraw(){const m=smHere();if(!m)return smClose();let ov=$('#smov');if(!ov){ov=document.createElement('div');ov.id='smov';document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(e.target===ov)return smClose();if(!b)return;const v=b.dataset.sm;if(v==='x')return smClose();smBuy(+v)})}
+ const say=m.say||['흐흐…',0];
+ const cards=m.stock.map((s,j)=>{const r=SMIBY(s.n),why=s.left?r[5]():'',poor=S.gold<s.p,st=!s.left?'out':why?'why':poor?'poor':'ok';
+  return`<div class="smcard ${r[4]?'rare':''} ${st}"><div class="smic"><img src="${SMIM.it(s.n)}" alt="">${r[4]?'<i class="smrar">귀함</i>':''}${s.sale?'<i class="smsale">−30%</i>':''}</div>
+  <b class="smnm">${r[1]}</b><span class="smds">${r[2]}</span>
+  <div class="smpr">${s.sale?`<s>${numF(s.o)}</s>`:''}<img src="assets/casino/coin.webp" alt=""><b>${numF(s.p)}</b></div>
+  <button class="smbuy" data-sm="${j}" ${st==='ok'?'':'disabled'}>${st==='out'?'팔림':st==='why'?esc(why):st==='poor'?'골드 부족':'사기'}</button></div>`}).join('');
+ ov.innerHTML=`<div class="smwin"><div class="smleft"><img class="smfull" src="${SMIM.full}" alt=""><div class="smname">비밀상인 대머리</div></div>
+ <div class="smright"><div class="smtop"><h3>수상한 보따리</h3><div class="smgold"><img src="assets/casino/coin.webp" alt=""><b>${numF(S.gold)}</b><small>골드</small></div><button class="smx" data-sm="x" aria-label="닫기">✕</button></div>
+ <div class="smsay"><img src="${SMIM.f(say[1])}" alt=""><p>${esc(say[0])}</p></div>
+ <div class="smgrid">${cards}</div>
+ <div class="smfoot">이 층을 떠나면 상인도 사라져요 · 한 번 만난 탐험에서는 다시 나타나지 않아요</div></div></div>`}
+function smBuy(j){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;const r=SMIBY(s.n);
+ if(!s.left){smSay('out');return smDraw()}const why=r[5]();if(why){smSay('why',why+'.');return smDraw()}
+ if(S.gold<s.p){smSay('poor');try{SFX.play('miss')}catch(e){}return smDraw()}
+ smBuy1(s,r,m)}
+function smBuy1(s,r,m){S.gold-=s.p;s.left=0;let res='';try{res=r[6](s.p)||''}catch(e){console.error('smer buy',e)}
+ const q=smSay('buy');if(res)m.say=[res+(r[0]===21?'':' — '+q[0]),r[0]===21&&/꽝/.test(res)?4:1];
+ m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('coin')}catch(e){}
+ dlog(`비밀상인: ${r[1]} 구입 (골드 −${numF(s.p)})${res?' · '+res:''}`,'gold');save();hud();draw();smDraw()}
+function smClose(){const ov=$('#smov');if(!ov)return;const m=smHere();if(m)smSay('bye');ov.remove();try{SFX.play('close')}catch(e){}if(D)hud()}
+/* 층이 바뀌면 창 닫기 */
+{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{if($('#smov')&&(!D||SCREEN!=='dungeon'||!smHere()))$('#smov').remove()}catch(e){}return r}}
+/* Z(키보드)로 옆에 있을 때 열기 */
+addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&D&&SCREEN==='dungeon'&&!$('#smov')&&!$('#dlg')){const m=smHere();if(m&&smAdj(m))smOpen()}if(e.key==='Escape'&&$('#smov'))smClose()});
 /* ===== 사용자 그림 창 (2026-12-27, assets/ui/win/*.webp) =====
    그림 위에 글자·단추를 퍼센트 좌표(PX)로 올림. 좌표는 그림 원본 픽셀 기준(W×H).
    AW(id,img,W,H) = 그림 창 하나(바깥 누르면 닫힘). 글자 크기는 창 폭 기준(cqw) → PC·휴대폰 비율 같음. */
@@ -16835,7 +16976,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="hero10">얼음마법사 대머리 받기 (Lv.30)</button><button data-t="hero11">바람검사·바나나·라면 대머리 받기 (Lv.30)</button><button data-t="hero12">리플렉트·샤크·신부 대머리 받기 (Lv.30)</button><button data-t="hero13">새 ★3 대머리 8명 받기 (Lv.30)</button><button data-t="hero14">한건실(마술 삐에로) 받기 (Lv.30)</button><button data-t="hero16">소넷·새 ★3 대머리 4명 받기 (Lv.30)</button><button data-t="hero15">곽덕구(A20) 받기 (Lv.30)</button><button data-t="dream">꿈결 정원(50층) 해금</button><button data-t="dreamf">꿈결 정원 층 바로가기 (꿈 레벨 = 층)</button><button data-t="hero5">카일·리나 ★5 켜기/끄기 (승급 연출)</button><button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="hero7">새 용병 ★4 7명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="hero9">새 용병 9명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="tchest">던전: 보물상자를 내 옆에 (열쇠는 가까운 몹)</button><button data-t="dex70">도감 70% 채우기 (보상 확인용)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="sq34">서브퀘 #34 (낯선대머리)</button><button data-t="sq35">서브퀘 #35 대머리의 소개팅</button><button data-t="sq36">서브퀘 #36 백룸 (노란 문)</button><button data-t="broom">백룸 바로 들어가기</button><button data-t="lotte">롯데월드 해금만</button><button data-t="ep9a">EP.09 시작 조건 맞추기 (EP.08 완료·3일·LV80)</button><button data-t="ep9b">EP.09 건대부고 조사 단계로</button><button data-t="ep9c">EP.09 롯데월드 단계로</button><button data-t="ep9d">EP.09 매개체 전달 직전으로</button><button data-t="lottef">롯데월드 층 바로가기</button><button data-t="rose">연모의 저택 해금만</button><button data-t="rosef">연모의 저택 층 바로가기</button><button data-t="sq38">서브퀘 #38 준비(마법상점 주인에게 말 걸기)</button><button data-t="pk7">세븐포커 열기 (컴퓨터 상대)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
+<button data-t="hero10">얼음마법사 대머리 받기 (Lv.30)</button><button data-t="hero11">바람검사·바나나·라면 대머리 받기 (Lv.30)</button><button data-t="hero12">리플렉트·샤크·신부 대머리 받기 (Lv.30)</button><button data-t="hero13">새 ★3 대머리 8명 받기 (Lv.30)</button><button data-t="hero14">한건실(마술 삐에로) 받기 (Lv.30)</button><button data-t="hero16">소넷·새 ★3 대머리 4명 받기 (Lv.30)</button><button data-t="hero15">곽덕구(A20) 받기 (Lv.30)</button><button data-t="dream">꿈결 정원(50층) 해금</button><button data-t="dreamf">꿈결 정원 층 바로가기 (꿈 레벨 = 층)</button><button data-t="hero5">카일·리나 ★5 켜기/끄기 (승급 연출)</button><button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="hero7">새 용병 ★4 7명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="hero9">새 용병 9명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="tchest">던전: 보물상자를 내 옆에 (열쇠는 가까운 몹)</button><button data-t="smer">던전: 비밀상인 대머리를 내 옆에</button><button data-t="dex70">도감 70% 채우기 (보상 확인용)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="sq34">서브퀘 #34 (낯선대머리)</button><button data-t="sq35">서브퀘 #35 대머리의 소개팅</button><button data-t="sq36">서브퀘 #36 백룸 (노란 문)</button><button data-t="broom">백룸 바로 들어가기</button><button data-t="lotte">롯데월드 해금만</button><button data-t="ep9a">EP.09 시작 조건 맞추기 (EP.08 완료·3일·LV80)</button><button data-t="ep9b">EP.09 건대부고 조사 단계로</button><button data-t="ep9c">EP.09 롯데월드 단계로</button><button data-t="ep9d">EP.09 매개체 전달 직전으로</button><button data-t="lottef">롯데월드 층 바로가기</button><button data-t="rose">연모의 저택 해금만</button><button data-t="rosef">연모의 저택 층 바로가기</button><button data-t="sq38">서브퀘 #38 준비(마법상점 주인에게 말 걸기)</button><button data-t="pk7">세븐포커 열기 (컴퓨터 상대)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button>
 <button data-t="ep6pre">EP.06 조건 맞추기 (EP.05 완료 3일 뒤 · 파티장 LV.50)</button>
 <button data-t="ep6wait">EP.06 EP.05 막 끝난 상태로 (수색 중 대사)</button>
 <button data-t="ep6weak">EP.06 3일 지남 · 파티장 LV.49 (강해지고 와 대사)</button>
@@ -16938,6 +17079,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='sq33'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.carH=Math.max(carH(),SQ33NEED);S.sq=S.sq||{};delete S.sq.SQ_033;S.res.carrot=Math.max(S.res.carrot|0,8);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq28'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();S.rec=S.rec||{};S.rec.potH=Math.max(potH(),SQ28NEED);S.sq=S.sq||{};delete S.sq.SQ_028;S.food.p=Math.max(S.food.p|0,37);save();if(T2.pan==='pfarm'){T2.pan='plaza'}render();toast('감자 농장에 들어가면 시작돼요')}")}catch(e){alert(e)}}
  else if(t==='sq11'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(!sqFree())toast('메인 에피소드·대화가 끝난 뒤에 볼 수 있어요');else{closeModal();S.sq=S.sq||{};S.sq.SQ_011={st:'AVAILABLE'};save();T2.pan='plaza';T2.x=.29;T2.y=.46;render();toast('모험가 길드에 들어가면 시작돼요')}")}catch(e){alert(e)}}
+ else if(t==='smer'){try{M.hidden=true;__ev("if(!D||SCREEN!=='dungeon')toast('던전 안에서 눌러 주세요');else{const q=freeNear(D.lead.x+2,D.lead.y,3);if(D.smer)D.smer.seen=0;if(!q||!smPut(true,q))toast('둘 자리가 없어요');draw()}")}catch(e){}}
  else if(t==='tchest'){try{M.hidden=true;__ev("if(!D||SCREEN!=='dungeon')toast('던전 안에서 눌러 주세요');else{const p=freeNear(D.px+2,D.py,4);if(p){D.tc=D.tc||{};if(tcHere()){const i=D.ch.indexOf(D.tc.c);if(i>=0)D.ch.splice(i,1)}if(tcPut(p)){D.tc.who=tcMobs().sort((a,b)=>cheb(a,D.lead)-cheb(b,D.lead))[0];hud();draw();toast('상자 = 바로 옆, 열쇠 = 가장 가까운 몹')}else toast('이 층에는 몹이 없어요')}}")}catch(e){alert(e.message)}}
  else if(t==='dex70'){try{M.hidden=true;__ev("if(!S)toast('게임을 시작한 뒤에 눌러 주세요');else{const d=dexSt();for(const k of dxKeys()){if(dxCnt()[0]>=dxNeed(70))break;if(d.g[k]==null)d.g[k]=S.day||1}save();toast('도감만 70% 채웠어요 (용병은 안 늘어남)')}")}catch(e){alert(e.message)}}
  else if(t==='hero6'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else{closeModal();const N=[];for(const k of ['raphael','nurse','fixer','smile','mech','scholar']){if(S.roster.some(m=>m.uq===k))continue;const u=UNIQ[k],m=mk(u.base,30);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);N.push(m)}save();render();if(!N.length)toast('여섯 명이 이미 있어요');else{(S.acqQ=S.acqQ||[]).push(...N.map(m=>({id:m.id,uq:m.uq})));save()}}")}catch(e){alert(e)}}

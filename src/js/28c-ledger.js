@@ -7,6 +7,7 @@ const LEDK=14;let LEDT=null,LEDON=1;
 function ledTag(t,f){const o=LEDT;LEDT=t;try{return f()}finally{LEDT=o}}
 // 함수 이름 → 분류(안쪽 함수부터 봄). 이름이 바뀌거나 새 수입·지출 함수를 만들면 여기 한 줄
 const LEDF=[
+ [/^(smBuy|smBuy1)$/,'비밀 상인'],
  [/^(sell|sellm|sello)$/,'판매'],
  [/^(frTake|fmEnd|ex)$/,'농사'],
  [/^(retreat|add|raidEnd|clearRw|afterRun|mushwRw|.*Clear)$/,'던전'],

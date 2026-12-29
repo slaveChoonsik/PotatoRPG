@@ -1,0 +1,33 @@
+/* 비밀상인 대머리 상점 창(28v-smer.js) — 그림 창이 오기 전까지 CSS. 16:9 창, 글자는 창 폭 기준 cqw */
+#smov{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:rgba(10,4,16,.62);font-family:GameKR,"Nanum Gothic","Malgun Gothic",sans-serif}
+#smov .smwin{position:relative;width:min(96vw,170vh);aspect-ratio:16/9;container-type:inline-size;display:flex;gap:1.2cqw;padding:1.6cqw;box-sizing:border-box;border-radius:1.6cqw;
+ background:radial-gradient(120% 90% at 20% 30%,#4a2a55 0%,#2a1533 55%,#1a0c22 100%);box-shadow:0 0 0 .3cqw #d9a441,0 0 0 .6cqw #3a1d18,0 1.2cqw 3cqw rgba(0,0,0,.6);color:#f4e6ff}
+#smov .smleft{position:relative;width:28%;flex:none;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border-radius:1.2cqw;background:radial-gradient(70% 55% at 50% 60%,rgba(255,200,120,.22),rgba(0,0,0,0) 70%),linear-gradient(#3b1f45,#24112c);box-shadow:inset 0 0 0 .18cqw #a9783a}
+#smov .smfull{position:absolute;left:50%;bottom:10%;height:84%;max-width:104%;object-fit:contain;object-position:bottom;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.5))}
+#smov .smname{position:relative;z-index:1;margin-bottom:1.4cqw;padding:.55cqw 1.8cqw;border-radius:2cqw;background:linear-gradient(#7a3a5a,#4e2040);box-shadow:0 0 0 .16cqw #e0b062;font-size:1.55cqw;font-weight:900;color:#ffe9b8;text-align:center;white-space:nowrap;text-shadow:0 .1cqw 0 #2a0f1f}
+#smov .smright{flex:1;min-width:0;display:flex;flex-direction:column;gap:1cqw}
+#smov .smtop{display:flex;align-items:center;gap:1cqw}
+#smov .smtop h3{margin:0;flex:1;font-size:2.2cqw;font-weight:900;color:#ffd98a;text-shadow:0 .12cqw 0 #3a1430,0 0 .8cqw rgba(255,190,90,.35);letter-spacing:.05cqw}
+#smov .smgold{display:flex;align-items:center;gap:.5cqw;padding:.45cqw 1.2cqw;border-radius:2cqw;background:rgba(20,6,26,.7);box-shadow:inset 0 0 0 .14cqw #c9973f;font-size:1.5cqw}
+#smov .smgold img{width:1.9cqw;height:1.9cqw}#smov .smgold b{color:#ffe07a;font-size:1.7cqw}#smov .smgold small{font-size:1.05cqw;color:#e2cfa0}
+#smov .smx{width:3.2cqw;height:3.2cqw;min-height:0;padding:0;border-radius:50%;border:0;background:radial-gradient(#7a3048,#4a1830);box-shadow:0 0 0 .16cqw #d9a441;color:#ffe9c0;font-size:1.6cqw;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#smov .smsay{display:flex;align-items:center;gap:1cqw;padding:.6cqw 1.2cqw .6cqw .6cqw;border-radius:1.2cqw;background:rgba(255,246,232,.95);color:#4a2234;box-shadow:inset 0 0 0 .15cqw #c99a55}
+#smov .smsay img{width:5cqw;height:5cqw;flex:none;border-radius:50%;background:#f1dcc8;box-shadow:0 0 0 .15cqw #b9884a;object-fit:cover}
+#smov .smsay p{margin:0;font-size:1.45cqw;font-weight:800;line-height:1.45}
+#smov .smgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:.9cqw}
+#smov .smcard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.7cqw .7cqw .8cqw;border-radius:1cqw;background:linear-gradient(#3e2148,#2b1533);box-shadow:inset 0 0 0 .14cqw #8a5e8f;text-align:center;min-width:0}
+#smov .smcard.rare{background:linear-gradient(#4f2a2a,#331a22);box-shadow:inset 0 0 0 .16cqw #e0b062,0 0 .9cqw rgba(255,200,100,.25)}
+#smov .smcard.out{opacity:.5}
+#smov .smic{position:relative;width:5.6cqw;height:5.6cqw;flex:none}
+#smov .smic img{width:100%;height:100%;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.45))}
+#smov .smrar,#smov .smsale{position:absolute;top:-.3cqw;font-style:normal;font-size:.95cqw;font-weight:900;padding:.08cqw .5cqw;border-radius:1cqw;white-space:nowrap}
+#smov .smrar{left:-1.6cqw;background:#e0b062;color:#4a2200}
+#smov .smsale{right:-1.8cqw;background:#e2445c;color:#fff}
+#smov .smnm{font-size:1.35cqw;font-weight:900;color:#ffe2b0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#smov .smds{font-size:1.02cqw;color:#e8d6f2;line-height:1.3;word-break:keep-all;opacity:.92}
+#smov .smpr{display:flex;align-items:center;justify-content:center;gap:.35cqw;font-size:1.4cqw}
+#smov .smpr img{width:1.5cqw;height:1.5cqw}#smov .smpr b{color:#ffe07a}#smov .smpr s{color:#b9a0c2;font-size:1.05cqw;margin-right:.3cqw}
+#smov .smbuy{width:86%;min-height:0;height:2.7cqw;padding:0 .4cqw;border:0;border-radius:1.5cqw;background:linear-gradient(#f07ab0,#c44a86);box-shadow:0 .22cqw 0 #7a2550,inset 0 .12cqw 0 rgba(255,255,255,.4);color:#fff;font-family:inherit;font-size:1.3cqw;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-shadow:0 .1cqw 0 #6a1d42}
+#smov .smbuy:active:not(:disabled){transform:translateY(.15cqw);box-shadow:0 .07cqw 0 #7a2550}
+#smov .smbuy:disabled{background:linear-gradient(#6a5a72,#4a3e52);box-shadow:0 .2cqw 0 #2a2030;color:#d6c8dc;font-size:1.05cqw;cursor:default;text-shadow:none}
+#smov .smfoot{font-size:1cqw;color:#c9b2d4;text-align:center}
