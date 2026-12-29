@@ -311,7 +311,7 @@ function dselList(){const L=[];
  L.push({n:'디저트카페 · 6층',img:'assets/cafe/f1.png?v=1',d:`케이크·마카롱 몬스터의 달콤한 미궁. 6층에 「슈가」${S.cafeClear?` · 완주 ${S.cafeClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'cafe'});
  L.push({n:'여우신의 숲 · 9층',drops:1,img:'assets/fox/icon.jpg?v=1',d:`등나무와 여우 석상이 지키는 신비한 숲. 5층 중간보스 · 9층 「여우신」 · 전용 영웅 드랍${S.foxClear?` · 완주 ${S.foxClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'fox'});
  L.push({n:'얼음 궁전 · 6층',img:'assets/ice/icon.jpg?v=1',d:`눈꽃이 흩날리는 수정 궁전. 6층 왕좌에 「얼음 궁전의 마녀」${S.iceClear?` · 완주 ${S.iceClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'ice'});
- L.push({n:'책속세계 · 6층',img:'assets/book/f1.png?v=1',d:`마법서 속 동화 미궁. 6층 왕좌에 「백장미 왕자」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'book'});
+ L.push({n:'책속세계 · 6층',img:'assets/book/f1.png?v=1',d:`마법서 속 동화 미궁. 6층 왕좌에 「백장미 왕자 알폰소」${S.bookClear?` · 완주 ${S.bookClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'book'});
  L.push({n:'궁성마녀의 성 · 6층',drops:1,img:'assets/castle/f1.png?v=1',d:`트럼프 병사의 성. 3층 「조커」, 6층 「발레 듀오」${S.castleClear?` · 완주 ${S.castleClear}회`:' · 첫 완주 보상'}`,b:'입장',a:'castle'});
  L.push({n:'지하 미궁',img:'assets/town/mine.jpg?v=5',dark:1,d:`끝없이 내려가는 미궁. 최고 ${S.best||0}층 · 난이도 ${dif().n}`,b:'자세히',a:'cave'});
  return L}
