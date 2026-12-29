@@ -16703,7 +16703,7 @@ order(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return f
 /* ---------- 마카롱 샌드위치 ---------- */
 mac(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return false;const home=b.sgHome||[b.x,b.y];let best=null;
  for(let cx=SGMR+1;cx<D.W-SGMR-1;cx++)for(let cy=SGMH+3;cy<D.H-SGMH-3;cy++){let ok=true;for(let i=-SGMR;i<=SGMR&&ok;i++)for(let j=-SGMH-2;j<=SGMH+2;j++)if(!dWalk(cx+i,cy+j)){ok=false;break}if(!ok)continue;const d=Math.abs(cx-L.x)+Math.abs(cy-L.y);if(!best||d<best.d)best={cx,cy,d}}
- if(!best)return false;const {cx,cy}=best;let bp=null;for(let X=1;X<D.W-2;X++)for(let Y=1;Y<D.H-2;Y++){if(!bigFree(X,Y,2,b)||(X>cx-SGMR-6&&X<cx+SGMR+5&&Y>cy-SGMH-5&&Y<cy+SGMH+4))continue;const d=Math.hypot(X-home[0],Y-home[1])+Math.abs(X-cx)*.3+(Y>cy?40:0)/* 2026-12-29 점검: 아래쪽에 서면 큰 그림이 아래 틈을 가려서 위쪽을 먼저 */;if(!bp||d<bp.d)bp={X,Y,d}}
+ if(!best)return false;const {cx,cy}=best;let bp=null;for(let X=1;X<D.W-2;X++)for(let Y=1;Y<D.H-2;Y++){if(!bigFree(X,Y,2,b)||(X>cx-SGMR-4&&X<cx+SGMR+3&&Y>cy-SGMH-5&&Y<cy+SGMH+4))continue;/* 2026-12-29 점검: 아래에 서면 큰 그림이 아래 틈을 가리고, 멀리 서면 화면 밖·파티 카드 밑으로 감 → 식탁 바로 옆(벽 바깥 2칸)에 */const d=Math.min(Math.hypot(X-(cx+SGMR+3),Y-(cy-1)),Math.hypot(X-(cx-SGMR-4),Y-(cy-1)))*4+Math.hypot(X-home[0],Y-home[1])*.1;if(!bp||d<bp.d)bp={X,Y,d}}
  if(!bp)return false;stepUnit(b,bp.X,bp.Y);
  const g=()=>cx-3+Math.floor(Math.random()*5),gu=g();let gd=g();if(gd===gu)gd=gu>cx-1?gu-2:gu+2;
  const G={k:'mac',cx,cy,gu,gd,p:0,tip:'위아래 틈으로 빠져나가세요!',
