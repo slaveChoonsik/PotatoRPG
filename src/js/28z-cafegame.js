@@ -75,7 +75,7 @@ function sggMacEnd(G){const b=G.b,{cx,cy}=G;const V=onMap('a').filter(a=>Math.ab
 
 /* ----- 그리기: 바닥(캐릭터 아래) ----- */
 function sggPlate(x,cx,cy,w,on){const im=sgIm('plate');if(!im)return;const h=w*150/240;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,on?240:0,0,240,150,cx-w/2,cy-h/2,w,h);x.restore()}
-function sggFloor(x,T,now){const G=D.sgg;if(!G)return;x.save();
+function sggFloor(x,T,now){const G=D.sgg;if(!G||G.ext/* 다른 보스의 실시간 패턴(28zi) */)return;x.save();
  if(G.k==='order'){for(const z of G.its){if(z.got)continue;const e=Math.min(1,Math.max(0,(now-z.at)/260));if(e<=0)continue;const cx=z.x*T+T/2,cy=z.y*T+T/2;x.fillStyle=`rgba(255,240,170,${.22+.1*Math.sin(now/220)})`;x.beginPath();x.ellipse(cx,cy+T*.2,T*.95*e,T*.55*e,0,0,7);x.fill();sggPlate(x,cx,cy+T*.2,T*1.75*e,Math.floor(now/420)%2)}}
  else{const {cx,cy,p}=G,t=[];for(let i=cx-SGMR+p;i<=cx+SGMR-p;i++)for(let j=cy-SGMH;j<=cy+SGMH;j++)t.push([i,j]);sgBase(x,T,t,'206,16,70',now,.16+.03*p,p>=5);
   /* 틈: 밝은 바닥 + 바깥쪽 화살표 */for(const [g,y,d] of [[G.gu,cy-SGMH-1,-1],[G.gd,cy+SGMH+1,1]]){x.fillStyle=`rgba(170,255,190,${.4+.2*Math.sin(now/140)})`;x.fillRect(g*T,y*T,T*2,T);x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';x.lineJoin='round';const m=(g+1)*T,o=((now/9)%T)*d;for(const k of [0,1]){const Y=y*T+T/2+(k-.5)*T*d*.9+o*.35;x.beginPath();x.moveTo(m-11,Y-d*5);x.lineTo(m,Y+d*6);x.lineTo(m+11,Y-d*5);x.stroke()}}}
@@ -84,7 +84,7 @@ function sggFloor(x,T,now){const G=D.sgg;if(!G)return;x.save();
 function sggWall(G){if(G.st!=='run'){const k=G.st==='ready'?Math.min(1,G.t/700):0;return -(1-k)*(1-k)*7}const f=(G.t-G.p*SGMMS)/200;return G.p?G.p-1+Math.min(1,f*f*(3-2*Math.min(1,f)))||G.p:0}
 function sggMacDraw(x,T,cx,cy,q,a){const im=sgIm('mac');if(!im)return;const h=T*8.7,w=h*im.naturalWidth/im.naturalHeight,Y=(cy+.5)*T-h/2;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(a!=null)x.globalAlpha=a;const l=(cx-SGMR+q)*T+4,r=(cx+SGMR+1-q)*T-4;x.fillStyle='rgba(60,6,30,.25)';x.fillRect(l-w*.8,Y+h-T*.5,w*.7,T*.35);x.fillRect(r+w*.1,Y+h-T*.5,w*.7,T*.35);x.drawImage(im,l-w,Y,w,h);x.save();x.translate(r+w,Y);x.scale(-1,1);x.drawImage(im,0,0,w,h);x.restore();x.restore()}
 /* ----- 그리기: 캐릭터 위 ----- */
-function sggTop(x,T,now){const G=D.sgg;if(G){x.save();
+function sggTop(x,T,now){const G=D.sgg;if(G&&!G.ext){x.save();
   if(G.k==='order'){for(const [i,z] of G.its.entries()){const cx=z.x*T+T/2,cy=z.y*T+T/2;if(z.got)continue;const e=Math.min(1,Math.max(0,(now-z.at)/260));if(e<=0)continue;const on=D.lead&&D.lead.x===z.x&&D.lead.y===z.y;sgPut(x,z.k,cx,cy-T*.12-(1-e)*T*2+Math.sin(now/240+i)*2.4,T*1.12,{a:on?.5:e})}}
   else{const {cx,cy}=G,k=G.st==='run'?1:G.st==='ready'?Math.min(1,G.t/500):0;for(const [g,y] of [[G.gu,cy-SGMH-1],[G.gd,cy+SGMH+1]])for(let i=cx-SGMR;i<=cx+SGMR;i++){if(i===g||i===g+1)continue;sgPut(x,'whip',i*T+T/2,y*T+T*.95,T*1.12*Math.max(.01,k),{b:1,sy:1+.04*Math.sin(now/200+i)})}
    const q=sggWall(G),jit=G.st==='run'&&G.p>=5?Math.sin(now/22)*1.4:0;x.translate(0,jit);sggMacDraw(x,T,cx,cy,q)}
@@ -102,7 +102,7 @@ function sggTop(x,T,now){const G=D.sgg;if(G){x.save();
 /* ----- 화면 고정: 주문서·남은 시간·안내 글 ----- */
 function sggHud(x,cv){const now=performance.now(),W=cv.width,H=cv.height,s=Math.min(W,H)/720,G=D.sgg;x.save();x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='middle';
  const txt=(t,X,Y,px,c,o)=>{x.font=`900 ${Math.round(px)}px ${BFONT}`;x.lineJoin='round';x.lineWidth=px*.28;x.strokeStyle=o||'#4a0c28';x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y)};
- if(G){const top=H*.105;let y=top;
+ if(G&&!G.ext){const top=H*.105;let y=top;
   if(G.k==='order'){const im=sgIm('sheet'),h=H*.2,w=h*720/497,k=G.st==='intro'?Math.min(1,G.t/200):1,X=W/2-w/2,Y=H*.085-(1-k)*h*1.4,u=w/720;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(im)x.drawImage(im,X,Y,w,h);
    G.seq.forEach((q,i)=>{const cx=X+[154,358,561][i]*u,cy=Y+288*u,done=i<G.i,cur=i===G.i&&G.st==='run';if(cur){x.fillStyle=`rgba(255,222,120,${.35+.25*Math.sin(now/110)})`;x.beginPath();x.arc(cx,cy,84*u,0,7);x.fill();x.strokeStyle=`rgba(255,190,40,${.7+.3*Math.sin(now/110)})`;x.lineWidth=9*u;x.beginPath();x.arc(cx,cy,(91+4*Math.sin(now/110))*u,0,7);x.stroke()}
      sgPut(x,q,cx,cy,138*u*(cur?1.05+.05*Math.sin(now/110):1),{a:done?.3:1});if(done)txt('✔',cx,cy+4*u,110*u,'#7aff9a','#0c4a20')});
