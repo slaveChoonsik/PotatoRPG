@@ -26,6 +26,8 @@ function chHit(b,tiles,m,nm){const L=bHitList(b,tiles);if(L.length)withB(b,9,0,2
 function chStun(b,why){if(!b||b.hp<=0)return;b.down=2;b.brk=0;if(D.warn&&D.warn.u===b.id)D.warn=null;b.lastW=D.turn;dpop(b.id,why,'crit');dlog(`${b.name}: ${why} · 2턴 동안 그로기 · 받는 피해 1.5배`,'gold');SFX.play('brk');D.shake={at:performance.now(),amp:7}}
 /* 원장·동료와 떨어진 빈 칸 */
 function chSpot(b,minB,minA,R=9){const [cx,cy]=bCen(b);for(let i=0;i<300;i++){const x=Math.round(cx+(Math.random()*2-1)*R),y=Math.round(cy+(Math.random()*2-1)*R);if(!dWalk(x,y)||occAt(x,y))continue;if(Math.hypot(x-cx,y-cy)<minB)continue;if(chAl().some(a=>Math.max(Math.abs(a.x-x),Math.abs(a.y-y))<minA))continue;return[x,y]}return null}
+/* 2026-12-29 점검: 칸이 화면 UI(파티 카드·체력바·아래 단추)에 가리는지 — 마지막 그리기 때의 변환으로 */
+function chUi(X,Y){try{const m=D&&D._m;if(!m||typeof bUiHit!=='function')return false;const x={canvas:D._cv,getTransform:()=>m};return bUiHit(x,X*32-16,Y*32-40,X*32+48,Y*32+32)}catch(e){return false}}
 function chGone(u,msg){u.on=false;u.hp=0;chFx({k:'puff',x:u.x,y:u.y,dur:500});if(msg)dlog(msg)}
 function chSum(b,t,n,o,minB,minA){let k=0;for(let i=0;i<n;i++){const p=chSpot(b,minB,minA);if(!p)continue;const f=bSpawn(t,p[0],p[1],Object.assign({},o));if(!f)continue;f.aware=true;if(o.hpk){f.maxhp=Math.max(1,Math.round(f.maxhp*o.hpk));f.hp=f.maxhp}k++}return k}
 const chNear=u=>chAl().sort((a,b)=>man(a,u)-man(b,u))[0]||null;
@@ -62,7 +64,7 @@ const CHP={
   chFirst(b,'ray','이 광택… 세상의 모든 빛을 반사함.','빛줄기는 벽·기구에 막혀요 · 줄 사이 빈칸이나 기구 뒤로 피하세요 · 다음엔 × 모양으로 돌아가요');
   dlog(`${b.name}이(가) 머리를 닦아요… 반짝! 3턴 뒤 + 모양 반사광 → 이어서 × 모양`,'red');
   const two=(b,W)=>{chHit(b,W.t,.9,'대머리 반사광');chFx({k:'beam',segs:W.segs,dur:650});SFX.play('boom');D.shake={at:performance.now(),amp:5};
-   if(!W.second&&b.hp>0&&b.on){const Q=chRays(b,[[1,1],[-1,1],[1,-1],[-1,-1]],8);if(Q.t.length){dlog('머리가 돌아가요! 2턴 뒤 × 모양 반사광 · 방금 맞은 + 줄 위가 안전해요','red');bWarn(b,{k:'ch_ray',ch:'ray',nm:'반사광 2',stop:'no',cd:2,t:Q.t,segs:Q.segs,second:1,res:two})}}};
+   if(!W.second&&b.hp>0&&b.on){const Q=chRays(b,[[1,1],[-1,1],[1,-1],[-1,-1]],8);if(Q.t.length){dlog('머리가 돌아가요! 2턴 뒤 × 모양 반사광 · 방금 맞은 + 줄 위가 안전해요','red');bWarn(b,{k:'ch_ray',ch:'ray',nm:'× 반사광',stop:'no',cd:2,t:Q.t,segs:Q.segs,second:1,res:two})}}};
   return bWarn(b,{k:'ch_ray',ch:'ray',nm:'대머리 반사광',stop:'no',cd:3,t:P.t,segs:P.segs,res:two})},
  /* 07 모발 이식 수술 */
  graft(b){const a=chNear(b);if(!a)return false;const [cx,cy]=bCen(b),dx=a.x-cx,dy=a.y-cy,d=Math.abs(dx)>=Math.abs(dy)?[Math.sign(dx)||1,0]:[0,Math.sign(dy)||1],B=b.big||1,t=[];
@@ -80,7 +82,8 @@ function chLine(x0,y0,x1,y1){const t=[],dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx
 CHP.mirror=function(b){const [fx,fy]=bCen(b),cx=Math.round(fx),cy=Math.round(fy);let C=null;
  const near=(x,y)=>{for(let r=0;r<=2;r++)for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const X=x+i*Math.sign(cx-x||1),Y=y+j*Math.sign(cy-y||1);if(dWalk(X,Y))return[X,Y]}return null};
  const RS=[[6,4],[5,4],[6,3],[5,3],[4,3],[4,2],[3,2]],box=(rx,ry)=>[[cx-rx,cy-ry],[cx+rx,cy-ry],[cx+rx,cy+ry],[cx-rx,cy+ry]];
- for(const [rx,ry] of RS){const c=box(rx,ry);if(c.every(([x,y])=>dWalk(x,y))){C=c;break}}
+ for(const [rx,ry] of RS){const c=box(rx,ry);if(c.every(([x,y])=>dWalk(x,y)&&!chUi(x,y))){C=c;break}}
+ if(!C)for(const [rx,ry] of RS){const c=box(rx,ry);if(c.every(([x,y])=>dWalk(x,y))){C=c;break}}
  if(!C)for(const [rx,ry] of RS){const c=box(rx,ry).map(([x,y])=>near(x,y));if(c.every(Boolean)){C=c;break}}
  if(!C)return false;const segs=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]].map(([i,j])=>[C[i][0],C[i][1],C[j][0],C[j][1]]);
  const B=b.big||1,t=[],k=new Set;for(const g of segs)for(const [x,y] of chLine(...g)){const q=x+','+y;if(k.has(q)||!dWalk(x,y))continue;if(x>=b.x&&x<b.x+B&&y>=b.y&&y<b.y+B)continue;k.add(q);t.push([x,y])}
@@ -108,14 +111,14 @@ function chRays(b,dirs,n){const B=b.big||1,t=[],s=new Set,segs=[];for(const [dx,
   if(dx&&dy)st.push([dx>0?b.x+B-1:b.x,dy>0?b.y+B-1:b.y]);else if(dx){for(let i=0;i<B;i++)st.push([dx>0?b.x+B-1:b.x,b.y+i])}else{for(let i=0;i<B;i++)st.push([b.x+i,dy>0?b.y+B-1:b.y])}
   for(const [sx,sy] of st){let X=sx,Y=sy,last=null;for(let i=0;i<n;i++){X+=dx;Y+=dy;if(!dWalk(X,Y))break;const k=X+','+Y;if(!s.has(k)){s.add(k);t.push([X,Y])}last=[X,Y]}if(last)segs.push([sx+dx*.5,sy+dy*.5,last[0],last[1]])}}
  return{t,segs}}
-function chFanSpot(){const L=D.lead;if(!L)return null;const b=chB()||L;for(let i=0;i<300;i++){const [cx,cy]=bCen(b),x=Math.round(cx+(Math.random()*2-1)*9),y=Math.round(cy+(Math.random()*2-1)*9);if(!dWalk(x,y)||occAt(x,y))continue;const d=Math.max(Math.abs(x-L.x),Math.abs(y-L.y));if(d<5||d>9)continue;return[x,y]}return null}
+function chFanSpot(){const L=D.lead;if(!L)return null;const b=chB()||L;for(let i=0;i<300;i++){const [cx,cy]=bCen(b),x=Math.round(cx+(Math.random()*2-1)*9),y=Math.round(cy+(Math.random()*2-1)*9);if(!dWalk(x,y)||occAt(x,y))continue;const d=Math.max(Math.abs(x-L.x),Math.abs(y-L.y));if(d<5||d>9)continue;if(i<250&&chUi(x,y))continue;return[x,y]}return null}
 
 const CHORD={1:['chair','soap','intern','diag'],2:['dash','ray','dash','mirror','graft']};
 BPAT.hboss={cd:[4,3],
  init(u){u.marks=[];u.chI=0;D.ch2=null},
  tick(b){const S2=chS();
   /* 2막 시작: 1막 소환물·샴푸·진단 치우고 가발을 떨어뜨림 */
-  if(b.type==='hboss2'&&b.act!==2){b.act=2;b.lastW=D.turn;b.chI=0;for(const z of D.units)if(z.clk==='chair'||z.clk==='intern')chGone(z);S2.soap.clear();S2.diag=null;S2.chase=0;D.visOv=0;
+  if(b.type==='hboss2'&&b.act!==2){b.act=2;b.lastW=D.turn-2;/* 2026-12-29 점검: 1막 그로기가 이어지지 않게, 2막 체력은 1막과 같게(0.8×1.25), 첫 패턴은 다음 턴 */b.down=0;b.brk=b.brkMax||100;b.st={};b.maxhp=Math.round(b.maxhp*1.25);b.hp=b.maxhp;b.chI=0;for(const z of D.units)if(z.clk==='chair'||z.clk==='intern')chGone(z);S2.soap.clear();S2.diag=null;S2.chase=0;D.visOv=0;
    const f=bSpawn('hwigm',b.x-1,b.y+(b.big||1),{clk:'wig',name:'살아 움직이는 가발'});if(f){f.maxhp=f.hp=99999;f.atk=0;f.aware=true}
    dlog('2막 「폭주하는 대머리 원장」 · 떨어진 가발이 살아서 도망다녀요! 가발을 때리면 밀려나요','red')}
   /* 샴푸 마르기 */for(const [k,e] of S2.soap)if(D.turn>=e)S2.soap.delete(k);
@@ -143,7 +146,7 @@ function wigAI(u,b){if(Math.random()<.5)return;const ds=D4.slice().sort(()=>Math
  for(const [dx,dy] of ds.slice(0,3)){if(dWalk(u.x+dx,u.y+dy)&&!occAt(u.x+dx,u.y+dy)){stepUnit(u,u.x+dx,u.y+dy);break}}}
 {const _e=eAI;eAI=function(u){if(u&&u.clk&&D){const b=chB();try{if(u.clk==='chair')chairAI(u,b);else if(u.clk==='intern')internAI(u,b);else if(u.clk==='wig')wigAI(u,b)}catch(e){console.error(e)}return}
  /* 샴푸 뒤 4턴: 원장이 치료기를 휘두르며 쫓아옴(멀어도) */
- if(u&&(u.type==='hboss')&&D&&D.ch2&&D.ch2.chase>=D.turn&&!(D.warn&&D.warn.u===u.id)&&!(u.down>0)&&D.lead&&man(u,D.lead)!==1&&!(u.binv&&D.turn<=u.binv)){if(bossTurn(u))return;bigChase(u,D.lead);return}
+ if(u&&(u.type==='hboss')&&D&&D.ch2&&D.ch2.chase>=D.turn&&!(D.warn&&D.warn.u===u.id)&&!(u.down>0)&&D.lead&&man(u,D.lead)!==1&&!(u.binv&&D.turn<=u.binv)){/* 2026-12-29 점검: 옆 동료를 때리느라 제자리에 서 있지 않게 리더 쪽으로 먼저 움직임 */const x0=u.x,y0=u.y;bigChase(u,D.lead);if(u.x===x0&&u.y===y0&&bossTurn(u))return;return}
  return _e.apply(this,arguments)}}
 /* 가발은 맞으면 밀려남(피해 없음) */
 {const _h=hit;hit=function(u,t,m,o){if(t&&t.clk==='wig'&&u&&u.side==='a'){const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);let n=0;if(t._pT!==D.turn||!t._pN){for(let i=0;i<2;i++){const X=t.x+dx,Y=t.y+dy;if(!(dx||dy)||!dWalk(X,Y)||occAt(X,Y))break;t.ax=t.x;t.ay=t.y;t.at=performance.now();t.x=X;t.y=Y;n++}t._pT=D.turn;t._pN=1}if(n)dpop(t.id,'튕겨남!','skill');return 0}return _h.apply(this,arguments)}}
@@ -209,6 +212,8 @@ function chTop(x,T,now){if(!D)return;const S2=D.ch2,b=chB();x.save();
   else if(f.k==='pinch'){x.fillStyle=`rgba(${CHC.graft},${.4*w})`;for(const [X,Y] of f.t)x.fillRect(X*T+2,Y*T+2,T-4,T-4);const E=f.t[f.t.length-1],dr=f.dir||[0,1];if(E)chPF(x,'props',3,3,E[0]*T+T/2,E[1]*T+T/2,T*3,{a:Math.min(1,w*2),r:Math.atan2(dr[1],dr[0])-Math.PI/2})}
   else if(f.k==='puff'||f.k==='crash'||f.k==='helmet'){const cx=f.x*T+T/2,cy=f.y*T+T/2;if(f.k==='helmet')chSpr(x,'hdryer',6,cx,cy+T*.5,T*1.2,{a:w});x.fillStyle=f.k==='crash'?`rgba(255,220,120,${w})`:`rgba(255,255,255,${.7*w})`;for(let i=0;i<8;i++){const an=i*Math.PI/4,r=T*(.2+.8*e);x.beginPath();x.arc(cx+Math.cos(an)*r,cy+Math.sin(an)*r*.7,3*w+1,0,7);x.fill()}}}}
  x.restore()}
-{const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{chFloor(x,T,now)}catch(e){console.error(e)}return r}}
+{const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{if(D){D._m=x.getTransform();D._cv=x.canvas}chFloor(x,T,now)}catch(e){console.error(e)}return r}}
+/* 2026-12-29 점검: 진단 기록 칸(치료기가 떨어질 칸)을 동료 AI도 피하게 */
+{const _i=inTele;inTele=function(x,y){if(_i.apply(this,arguments))return true;const G=D&&D.ch2&&D.ch2.diag;return !!(G&&G.marks.some(m=>m.x===x&&m.y===y&&m.at>D.turn))}}
 {const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);try{chTop(x,T,performance.now())}catch(e){console.error(e)}}}
 }

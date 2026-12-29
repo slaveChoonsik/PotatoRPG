@@ -13,7 +13,7 @@ EN.lt_drum={...EN.slime,n:'퍼레이드 드러머',hp:Math.round(EN.slime.hp*3.2
 const LTP={1:['lt_dancer','cotton','icecream'],2:['lt_dancer','lt_drum','gift','teacup'],3:['lt_dancer','teacup','cotton','clockrab'],4:['lt_drum','card','sdia','gift'],5:['lt_drum','sclub','clockrab','marsh'],6:['lt_dancer','icecream','sundae','teacup'],7:['lt_dancer','lt_drum','crown','knight'],8:['lt_drum','parfait','clockrab','cotton'],9:['lt_dancer','lt_drum','crown','gift'],10:['lt_dancer','lt_drum']};
 /* 보스 */
 const LTB='assets/lotte/boss/';
-EN.ros={...EN.slime,n:'로젤리아',big:2,hp:EN.slime.hp*30,atk:Math.round(EN.slime.atk*3.6),def:EN.slime.def*3.6,xp:EN.slime.xp*26,gd:[260,340],boss:1,grid:null,ws:LTB+'ros.webp?v=1',S:200,lf:0,wf:{d:[0,1,2,3,4,5],u:[6,7,8,9,10,11],l:[6,7,8,9,10,11],a:[28,29,30,31]},pc:'#a0306a',pc2:'rgba(255,150,220,.35)',bc:['#ff7ad0','#ffd0f0','#ffe9a0','#ffffff'],full:LTB+'ros_full.png?v=1',src:LTB+'ros_full.png?v=1'};
+EN.ros={...EN.slime,n:'로젤리아',big:2,hp:EN.slime.hp*30,atk:Math.round(EN.slime.atk*3.6),def:EN.slime.def*3.6,xp:EN.slime.xp*26,gd:[260,340],boss:1,grid:null,ws:LTB+'ros.webp?v=1',S:200,lf:0,wf:{d:[0,1,2,3,4,5],u:[6,7,8,9,10,11],l:[6,7,8,9,10,11],a:[28,29,30,31]},pc:'#a0306a',pc2:'rgba(255,150,220,.35)',bc:['#ff7ad0','#ffd0f0','#ffe9a0','#ffffff'],full:LTB+'ros_full.png?v=2',src:LTB+'ros_full.png?v=2'};
 ENMAT.ros='ess';
 Object.assign(BNAME,{ros:'로젤리아'});Object.assign(BFACE,{ros:LTB+'f0.png?v=1'});Object.assign(BCAP,{ros:.45});
 const ROSK=1.25; /* 칸 200(이펙트가 칸 밖으로 안 나가게 키움) → 160칸 보스와 같은 크기로 보이게 */
@@ -74,11 +74,11 @@ BPAT.ros={cd:[4,3],
 /* 그리기 */
 function ltImg(x,im,cx,cy,w,a=1,rot=0,flip=false){if(!im.complete||!im.naturalWidth)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=Math.max(0,Math.min(1,a));x.translate(cx,cy);if(rot)x.rotate(rot);if(flip)x.scale(-1,1);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
 function ltFloor(x,T,now){if(!D||D.th!=='lotte')return;const W=D.warn;
- if(D.ltBig){const b=D.units.find(z=>z.id===D.ltBig.u&&z.on);if(b){const [cx,cy]=bCen(b);x.save();x.globalCompositeOperation='lighter';ltImg(x,LTX('bigc'),(cx+.5)*T,(cy+.5)*T,T*13.5,.45+.25*Math.sin(now/170),now/4000);x.restore()}}
+ if(D.ltBig){const b=D.units.find(z=>z.id===D.ltBig.u&&z.on);if(b){const [cx,cy]=bCen(b);/* 2026-12-29 점검: 원래 'lighter'+옅은 투명이라 빨간 칸 위에서 마법진이 안 보였음 → 보통 합성으로 또렷하게, 위험 범위(13칸)에 맞춰 둥글게, 안전한 바로 옆 칸은 초록 테두리 */const im=LTX('bigc'),B=b.big||1,R=(B/2+6)*T,X0=(cx+.5)*T,Y0=(cy+.5)*T;if(im.complete&&im.naturalWidth){x.save();x.globalAlpha=.62+.2*Math.sin(now/170);x.translate(X0,Y0);x.rotate(now/4000);x.drawImage(im,-R,-R,R*2,R*2);x.restore()}x.save();x.strokeStyle='rgba(255,90,190,.9)';x.lineWidth=3;x.setLineDash([8,6]);x.lineDashOffset=-now/40;x.strokeRect(X0-R,Y0-R,R*2,R*2);const r=(B/2+1)*T;x.strokeStyle='rgba(120,255,160,.95)';x.lineWidth=3;x.setLineDash([]);x.strokeRect(X0-r,Y0-r,r*2,r*2);x.restore()}}
  if(D.ltRib){const b=D.units.find(z=>z.id===D.ltRib.u&&z.on);if(b){const [cx,cy]=bCen(b);for(let i=0;i<3;i++)ltImg(x,LTX('swirl'),(cx+.5)*T,(cy+.5)*T,T*(6+i*1.2),.55,now/600+i*2.1)}}
  if(W&&W.k==='ltstar'&&D.ltStar)for(const [X,Y] of D.ltStar.c)ltImg(x,LTX('circle'),X*T+T/2,Y*T+T/2+T*.15,T*1.6,.7+.3*Math.sin(now/140+X));
  if(W&&W.k==='ltfire'&&D.ltFire)for(const [X,Y] of D.ltFire.c){x.save();x.globalCompositeOperation='lighter';ltImg(x,LTX('circle'),X*T+T/2,Y*T+T/2,T*3.2,.45+.2*Math.sin(now/150+Y));x.restore()}
- if(W&&W.k==='lthorse'&&D.ltHorse){const h=D.ltHorse,pul=.35+.2*Math.sin(now/120);x.save();x.fillStyle=`rgba(255,170,230,${pul*.5})`;if(h.vert)x.fillRect(h.line*T,0,T*2,T*32);else x.fillRect(0,h.line*T,T*48,T*2);x.restore()}}
+ if(W&&W.k==='lthorse'&&D.ltHorse){/* 2026-12-29 점검: 원래 얇고 흐려서 안 보였음 → 진한 칠 + 흰 점선 테두리 + 목마가 달려올 길에 희미한 목마 */const h=D.ltHorse,pul=.5+.2*Math.sin(now/120);x.save();x.fillStyle=`rgba(255,80,190,${pul*.55})`;const R=h.vert?[h.line*T,0,T*2,T*32]:[0,h.line*T,T*48,T*2];x.fillRect(...R);x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.setLineDash([10,6]);x.lineDashOffset=-now/30;x.strokeRect(R[0]+1,R[1]+1,R[2]-2,R[3]-2);x.restore();const n=h.vert?6:9;for(let i=0;i<n;i++){const p=((now/2600+i/n)%1);if(h.vert)ltImg(x,LTX('horse'),(h.line+1)*T,p*32*T,T*2,.35,Math.PI/2);else ltImg(x,LTX('horse'),p*48*T,(h.line+1)*T-T*.2,T*2,.35)}}}
 function ltTop(x,T,now){if(!D||D.th!=='lotte')return;const W=D.warn;
  /* 떨어지기 전 하늘의 별 */
  if(W&&W.k==='ltstar'&&D.ltStar){const e=(now-D.ltStar.at)/1000;for(const [X,Y] of D.ltStar.c){const k=(Math.sin(e*3+X)+1)/2;ltImg(x,LTX('star2'),X*T+T/2+T*.6,Y*T-T*(2.2+k*.4),T*1.7,.85,-.5)}}

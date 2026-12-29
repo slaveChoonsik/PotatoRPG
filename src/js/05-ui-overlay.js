@@ -254,7 +254,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!
  if(a==='close'){$('#cvov')&&$('#cvov').remove();return}
  if(a==='cat'){CV.cat=v;CV.sel=0;CV.n=1}else if(a==='tab'){CV.tab=v;CV.sel=0;CV.n=1}else if(a==='s'){CV.sel=+v;CV.n=1}
  else if(a==='n')CV.n=Math.max(1,CV.n+(+v));else if(a==='max'){const o=L[CV.sel];if(o)CV.n=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)))}
- else if(a==='buy'){const o=L[CV.sel];if(!o)return;const c=o.g*CV.n;if(S.gold<c)return toast('골드가 부족해요');S.gold-=c;if(o.buy){o.buy(CV.n);save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! 보유 ${o.have()}개`)}else{S.cvi=S.cvi||{};S.cvi[o.id]=(S.cvi[o.id]||0)+o.q*CV.n;save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! 던전에서 ${o.pot==='heal'?'회복 물약':'투지의 영약'}처럼 쓸 수 있어요 (보유 ${S.cvi[o.id]})`)};CV.n=1;if(typeof render==='function'&&!$('#town2'))render()}
+ else if(a==='buy'){const o=L[CV.sel];if(!o)return;const c=o.g*CV.n;if(S.gold<c)return toast('골드가 부족해요');S.gold-=c;S.rec=S.rec||{};S.rec.cvsN=(S.rec.cvsN|0)+1;if(o.buy){o.buy(CV.n);save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! 보유 ${o.have()}개`)}else{S.cvi=S.cvi||{};S.cvi[o.id]=(S.cvi[o.id]||0)+o.q*CV.n;save();try{SFX.play('buy')}catch(_){}toast(`${o.n} ×${CV.n} 구매! 던전에서 ${o.pot==='heal'?'회복 물약':'투지의 영약'}처럼 쓸 수 있어요 (보유 ${S.cvi[o.id]})`)};CV.n=1;if(typeof render==='function'&&!$('#town2'))render()}
  openCvs()});
 
 function openBag(tab){if(tab&&BG.tab!==tab){BG.tab=tab;BG.sel=0}const W=1448,H=1086,st=uiOv('bgov','assets/ui/bag.jpg?v=1',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),L=bgItems(BG.tab),BP=637.5/5,rows=Math.max(5,Math.ceil(L.length/6)),old=st.querySelector('.bggrid'),keep=old&&old.dataset.t===BG.tab?old.scrollTop:0;if(BG.sel>=L.length)BG.sel=0;
