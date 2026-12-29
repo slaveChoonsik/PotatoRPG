@@ -10,8 +10,10 @@ async function sq38a(){e4Cut();T2.goal=null;sqSet('SQ_038',{st:'STARTED'});
  await epSay(E3MS('너, 사랑하는 사람을 영원히 곁에 둘 수 있다면 어떨 것 같아?'),ME('갑자기 무슨 소리예요?'),E3MS('옛날에 그런 생각을 가진 마법사가 있었거든.'));
  await sqCard('SUB QUEST #38',SQ38T,'서브퀘스트 발생!');
  await epSay(NAR('상점 주인은 오래전 자신이 알고 지냈던 마법사에 관한 이야기를 들려준다.'),
-  E3MS('공간 마법에 상당한 재능을 가진 녀석이었어.'),
-  E3MS('사랑하는 사람을 위해 아름다운 정원과 저택을 만들었지. 오직 두 사람만을 위한 공간이었어.'),
+  E3MS('공간 마법에 상당한 재능을 가진 녀석이었어.'));
+ /* 2026-12-30 사용자 컷신 그림: 저택 서재의 연인 — 저택 이야기 동안 보여 줌 */
+ await cutCG('assets/sq/sq38/cg_lover.webp?v=1');
+ await epSay(E3MS('사랑하는 사람을 위해 아름다운 정원과 저택을 만들었지. 오직 두 사람만을 위한 공간이었어.'),
   E3MS('처음에는 그저 평범하게 사랑에 빠진 사람이었어.'),
   E3MS('그런데 시간이 지날수록 자신의 연인이 떠날지도 모른다는 생각에 사로잡히기 시작했지.'),
   NAR('마법사는 연인을 외부로부터 보호한다는 명목으로 저택의 구조를 조금씩 변경하기 시작했다.'),
@@ -21,7 +23,9 @@ async function sq38a(){e4Cut();T2.goal=null;sqSet('SQ_038',{st:'STARTED'});
   E3MS('몇 번이고 시도했지.'),
   E3MS('그럴 때마다 녀석은 공간을 더욱 복잡하게 뒤틀었어. 아무리 걸어도 같은 장소로 돌아오고, 문을 열어도 출구에 도달할 수 없도록.'),
   E3MS('결국 저택은 정상적인 공간이라고 부를 수도 없는 곳이 되어 버렸어.'),
-  E3MS('그리고 어느 날, 두 사람 모두 세상에서 자취를 감췄지.'),
+  E3MS('그리고 어느 날, 두 사람 모두 세상에서 자취를 감췄지.'));
+ await cutCGHide(700);
+ await epSay(
   ME('그 뒤로는 어떻게 됐는데요?'),
   E3MS('나도 몰라.'),
   NAR('잠시 침묵이 흐른다.'));
@@ -33,7 +37,7 @@ async function sq38a(){e4Cut();T2.goal=null;sqSet('SQ_038',{st:'STARTED'});
   NAR('마법상점 주인은 주인공에게 해당 공간의 좌표를 알려준다.'),
   E3MS('궁금하면 가봐. 그 안에 아직 누군가 남아 있을지도 모르니까.'));
  await sq38Fin()}
-async function sq38Fin(){const Q=sq38();
+async function sq38Fin(){const Q=sq38();try{cutCGHide(0)}catch(e){}
  if(!Q.unl){roseUnlock();Object.assign(Q,{unl:1,st:'UNLOCKED'});await sqCommit(sv=>sv.unlock&&sv.unlock.rose);
   await epUnlock('연모의 저택 해금!','지하철 던전 목록에서 13층 서브퀘 던전에 들어갈 수 있어요','assets/rose/icon.jpg?v=1',{noFan:1})}
  Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day,obj:null,arw:null});await sqCommit(sv=>sv.sq&&sv.sq.SQ_038&&sv.sq.SQ_038.done);
