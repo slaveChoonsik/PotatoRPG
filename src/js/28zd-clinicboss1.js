@@ -19,7 +19,7 @@ EN.hboss.pose=function(u,now){
 EN.hboss2.pose=function(u,now){
  if(u.down>0){if(!u._dn)u._dn=now;const e=now-u._dn;return e<250?36:e<550?37:e<900?38:39}u._dn=0;
  const W=D&&D.warn;if(W&&W.u===u.id){
-  if(W.k==='ch_ray')return W.second||W.cd<=1?31:[28,29,30,29][Math.floor(now/200)%4];
+  if(W.k==='ch_ray'||W.k==='ch_mir')return W.second||W.cd<=1?31:[28,29,30,29][Math.floor(now/200)%4];
   if(W.k==='ch_graft')return W.cd<=1?[34,35][Math.floor(now/300)%2]:[32,33][Math.floor(now/260)%2]}
  return null};
 /* 원장 2막 얼굴 8개(2026-12-29 사용자 시트, assets/clinic/f2/0~7: 기본·웃음·크게 웃음·놀람·화남·당황·비웃음·아파함). 전투 중 대사는 내용에 따라 고름 */

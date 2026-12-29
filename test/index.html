@@ -16913,7 +16913,7 @@ EN.hboss.pose=function(u,now){
 EN.hboss2.pose=function(u,now){
  if(u.down>0){if(!u._dn)u._dn=now;const e=now-u._dn;return e<250?36:e<550?37:e<900?38:39}u._dn=0;
  const W=D&&D.warn;if(W&&W.u===u.id){
-  if(W.k==='ch_ray')return W.second||W.cd<=1?31:[28,29,30,29][Math.floor(now/200)%4];
+  if(W.k==='ch_ray'||W.k==='ch_mir')return W.second||W.cd<=1?31:[28,29,30,29][Math.floor(now/200)%4];
   if(W.k==='ch_graft')return W.cd<=1?[34,35][Math.floor(now/300)%2]:[32,33][Math.floor(now/260)%2]}
  return null};
 /* 원장 2막 얼굴 8개(2026-12-29 사용자 시트, assets/clinic/f2/0~7: 기본·웃음·크게 웃음·놀람·화남·당황·비웃음·아파함). 전투 중 대사는 내용에 따라 고름 */
@@ -16936,7 +16936,7 @@ BFACE.hboss2='assets/clinic/f2/0.png?v=1';
      · 모발 이식 수술: 집게 예고(3칸 너비, 2턴) → 맞으면 거대 가발이 씌워짐. 리더면 시야가 좁아짐 → 선풍기 옆으로 가면 벗겨짐(동료는 4턴 뒤 저절로).
    소환물: u.clk = 'chair' | 'intern' | 'wig' (eAI 감쌈). 상태: D.ch2 = {soap, chase, diag, fan}. */
 {
-const CHC={soap:'200,140,255',dash:'255,64,110',ray:'255,90,210',graft:'255,150,60',diag:'80,225,255'};
+const CHC={mir:'255,110,230',soap:'200,140,255',dash:'255,64,110',ray:'255,90,210',graft:'255,150,60',diag:'80,225,255'};
 const chB=()=>D&&D.units.find(u=>u.on&&u.hp>0&&(u.type==='hboss'||u.type==='hboss2'));
 const chAl=()=>onMap('a').filter(a=>a.hp>0);
 const chS=()=>D.ch2||(D.ch2={soap:new Map,chase:0,diag:null,fan:null,fx:[]});
@@ -16995,6 +16995,23 @@ const CHP={
    for(const a of L){a.clWh=a===D.lead?D.turn+99:D.turn+4;dpop(a.id,'가발 착용!','crit')}
    if(L.length){const S2=chS();if(!S2.fan){const p=chFanSpot();if(p){S2.fan={x:p[0],y:p[1]};dlog('구석에 선풍기가 돌아가요 · 선풍기 옆으로 가면 가발이 날아가요','gold')}}}}})}};
 
+/* 08 두피 난반사(2026-12-29 사용자 그림·지시): 원장 둘레 네 모서리에 거울을 세움 → 3턴 뒤 원장 머리 빛이 거울 사이(네 변)와 원장을 지나는 대각선 두 줄로 반사.
+   줄 위에 있으면 최대 체력 50% 피해(방어 무시). 줄이 없는 칸이 안전지대. 쏜 뒤 거울은 깨져 사라짐. 그림 assets/clinic/mirror.webp(4×4 칸 192×128: 1줄 대기 반짝임 · 2줄 빛 받아 번쩍 · 3줄 깨짐 · 4줄 떨어져 세워짐) */
+function chLine(x0,y0,x1,y1){const t=[],dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx-dy,x=x0,y=y0;for(let i=0;i<99;i++){t.push([x,y]);if(x===x1&&y===y1)break;const e2=2*e;if(e2>-dy){e-=dy;x+=sx}if(e2<dx){e+=dx;y+=sy}}return t}
+CHP.mirror=function(b){const [fx,fy]=bCen(b),cx=Math.round(fx),cy=Math.round(fy);let C=null;
+ const near=(x,y)=>{for(let r=0;r<=2;r++)for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const X=x+i*Math.sign(cx-x||1),Y=y+j*Math.sign(cy-y||1);if(dWalk(X,Y))return[X,Y]}return null};
+ const RS=[[6,4],[5,4],[6,3],[5,3],[4,3],[4,2],[3,2]],box=(rx,ry)=>[[cx-rx,cy-ry],[cx+rx,cy-ry],[cx+rx,cy+ry],[cx-rx,cy+ry]];
+ for(const [rx,ry] of RS){const c=box(rx,ry);if(c.every(([x,y])=>dWalk(x,y))){C=c;break}}
+ if(!C)for(const [rx,ry] of RS){const c=box(rx,ry).map(([x,y])=>near(x,y));if(c.every(Boolean)){C=c;break}}
+ if(!C)return false;const segs=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]].map(([i,j])=>[C[i][0],C[i][1],C[j][0],C[j][1]]);
+ const B=b.big||1,t=[],k=new Set;for(const g of segs)for(const [x,y] of chLine(...g)){const q=x+','+y;if(k.has(q)||!dWalk(x,y))continue;if(x>=b.x&&x<b.x+B&&y>=b.y&&y<b.y+B)continue;k.add(q);t.push([x,y])}
+ chS().mir={c:C,at:performance.now(),fire:0};
+ chFirst(b,'mirror','거울 설치 완료. 내 두피의 광채를 사방으로 나눠 드림.','거울 사이 빛줄기(네 변·대각선) 위는 최대 체력 50% 피해 · 줄 없는 칸으로!');
+ dlog(`${b.name}이(가) 네 모서리에 거울을 세웠어요! 3턴 뒤 두피 난반사 · 빛줄기 위에 있으면 최대 체력 50% 피해`,'red');SFX.play('warn');
+ return bWarn(b,{k:'ch_mir',ch:'mir',nm:'두피 난반사',stop:'no',cd:3,t,segs,res(b,W){const L=bHitList(b,W.t);
+   if(L.length){dlog(`${b.name}: 두피 난반사!`,'red');for(const a of L){const v=Math.max(1,Math.round(a.maxhp*.5));a.hp=Math.max(0,a.hp-v);dpop(a.id,'-'+v,'crit');if(a.hp<=0){a.st={};dlog(`${a.name}이(가) 두피 난반사에 쓰러졌어요`,'bad')}}try{reap()}catch(e){}}else dlog('두피 난반사를 모두 피했어요!','ok');
+   chFx({k:'beam',segs:W.segs,dur:800});const M=chS().mir;if(M)M.fire=performance.now();SFX.play('boom');D.shake={at:performance.now(),amp:8};
+   setTimeout(()=>{if(D&&D.ch2&&D.ch2.mir===M)D.ch2.mir=null},1700)}})};
 /* 돌진 길: 원장 2×2 몸이 dir 쪽으로 벽에 막힐 때까지 (동료는 지나감, 가발에 닿으면 멈춤) */
 function chDashPath(b,dir,w,pre){const B=b.big||1,t=[],s=new Set;let x=b.x,y=b.y,n=0,end='wall';
  for(;n<16;n++){const nx=x+dir[0],ny=y+dir[1];let ok=true,wig=false;for(let i=0;i<B;i++)for(let j=0;j<B;j++){const X=nx+i,Y=ny+j;if(!dWalk(X,Y)){ok=false;continue}const o=occAt(X,Y);if(o&&o!==b&&o.side!=='a'){if(o===w)wig=true;else ok=false}}
@@ -17014,7 +17031,7 @@ function chRays(b,dirs,n){const B=b.big||1,t=[],s=new Set,segs=[];for(const [dx,
  return{t,segs}}
 function chFanSpot(){const L=D.lead;if(!L)return null;const b=chB()||L;for(let i=0;i<300;i++){const [cx,cy]=bCen(b),x=Math.round(cx+(Math.random()*2-1)*9),y=Math.round(cy+(Math.random()*2-1)*9);if(!dWalk(x,y)||occAt(x,y))continue;const d=Math.max(Math.abs(x-L.x),Math.abs(y-L.y));if(d<5||d>9)continue;return[x,y]}return null}
 
-const CHORD={1:['chair','soap','intern','diag'],2:['dash','ray','dash','graft']};
+const CHORD={1:['chair','soap','intern','diag'],2:['dash','ray','dash','mirror','graft']};
 BPAT.hboss={cd:[4,3],
  init(u){u.marks=[];u.chI=0;D.ch2=null},
  tick(b){const S2=chS();
@@ -17079,6 +17096,7 @@ function chWarnDraw(x,T,now,W){const rgb=CHC[W.ch]||'255,80,120',b=D.units.find(
   if(b){const [vx,vy]=vpos(b),B=b.big||1;chBadge(x,(vx+B/2)*T,vy*T-T*.9,W.cd,rgb)}}
  else if(W.ch==='ray'){chBase(x,T,W.t,rgb,now,.14);for(const s of W.segs)chBeam(x,T,s,rgb,now,1,true);if(b){const [vx,vy]=vpos(b),B=b.big||1,cx=(vx+B/2)*T,cy=vy*T+T*.25,r=T*(1.1+.25*Math.sin(now/80));if(GIMG('assets/clinic/fx.webp?v=1').naturalWidth){chBadge(x,cx,vy*T-T*.9,W.cd,rgb)}else{x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(.4,`rgba(${rgb},.35)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
    /* 반짝이는 별 */for(let i=0;i<4;i++){const a=now/400+i*Math.PI/2,s=T*.35*(.6+.4*Math.sin(now/120+i));x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.beginPath();x.moveTo(cx+Math.cos(a)*r*.7-s,cy+Math.sin(a)*r*.5);x.lineTo(cx+Math.cos(a)*r*.7+s,cy+Math.sin(a)*r*.5);x.moveTo(cx+Math.cos(a)*r*.7,cy+Math.sin(a)*r*.5-s);x.lineTo(cx+Math.cos(a)*r*.7,cy+Math.sin(a)*r*.5+s);x.stroke()}x.restore();chBadge(x,cx,vy*T-T*.9,W.cd,rgb)}}}
+ else if(W.ch==='mir'){chBase(x,T,W.t,rgb,now,.16);for(const s of W.segs)chBeam(x,T,s,rgb,now,1,true);if(b){const [vx,vy]=vpos(b);chBadge(x,(vx+1)*T,vy*T-T*.9,W.cd,rgb)}}
  else if(W.ch==='graft'){chBase(x,T,W.t,rgb,now,.2);const e=W.t[W.t.length-1],[dx,dy]=W.dir,k=.5+.5*Math.sin(now/110),cx=e[0]*T+T/2,cy=e[1]*T+T/2;x.strokeStyle='rgba(255,236,200,.95)';x.lineWidth=4;x.lineCap='round';
   /* 벌어졌다 오므라드는 집게 */if(chPF(x,'props',3,k<.33?2:k<.66?1:0,cx,cy-dy*T*.2,T*3,{r:Math.atan2(dy,dx)-Math.PI/2})){}else for(const sg of [-1,1]){x.beginPath();x.moveTo(cx-dx*T*1.2,cy-dy*T*1.2);x.lineTo(cx+(dy?sg*T*(.3+.5*k):0),cy+(dx?sg*T*(.3+.5*k):0));x.lineTo(cx+dx*T*.6+(dy?sg*T*.15:0),cy+dy*T*.6+(dx?sg*T*.15:0));x.stroke()}
   chBadge(x,cx,cy-T*.9,W.cd,rgb)}
@@ -17097,7 +17115,10 @@ function chTop(x,T,now){if(!D)return;const S2=D.ch2,b=chB();x.save();
   if(!chPF(x,'props',2,1+Math.floor(now/90)%3,cx,cy-T*.15,T*1.9)){x.fillStyle='#5a6a8a';x.fillRect(cx-3,cy-T*.1,6,T*.5);}
   if(false){x.save();x.translate(cx,cy-T*.25);x.strokeStyle='#8aa0c0';x.lineWidth=2;x.beginPath();x.arc(0,0,T*.42,0,7);x.stroke();for(let i=0;i<3;i++){x.rotate(a+i*2.094);x.fillStyle='rgba(200,235,255,.9)';x.beginPath();x.ellipse(T*.18,0,T*.2,T*.09,0,0,7);x.fill();x.rotate(-(a+i*2.094))}x.fillStyle='#ff7ab8';x.beginPath();x.arc(0,0,T*.08,0,7);x.fill();x.restore()}
   /* 바람 줄 */x.strokeStyle='rgba(220,245,255,.7)';x.lineWidth=1.6;for(let i=0;i<3;i++){const p=((now/700+i/3)%1),yy=cy-T*.5+i*T*.25;x.beginPath();x.moveTo(cx+T*(.5+p),yy);x.quadraticCurveTo(cx+T*(.8+p),yy-6,cx+T*(1.1+p),yy);x.stroke()}}
- /* 반사광 예고: 원장 머리 반짝임(원장 그림 위) */{const W=D.warn;if(W&&W.ch==='ray'&&b){const [vx,vy]=vpos(b);chPF(x,'fx',0,W.second||W.cd<=1?2:[0,1,3][Math.floor(now/160)%3],(vx+1)*T,(vy+2)*T-T*4.5,T*3.4)}}
+ /* 반사광 예고: 원장 머리 반짝임(원장 그림 위) */{const W=D.warn;if(W&&(W.ch==='ray'||W.ch==='mir')&&b){const [vx,vy]=vpos(b);chPF(x,'fx',0,W.second||W.cd<=1?2:[0,1,3][Math.floor(now/160)%3],(vx+1)*T,(vy+2)*T-T*4.5,T*3.4)}}
+ /* 두피 난반사 거울 */if(S2&&S2.mir){const M=S2.mir,e=now-M.at,W=D.warn,hot=W&&W.ch==='mir'&&W.cd<=1;for(const [i,[X,Y]] of M.c.entries()){let r=0,c=0;
+   if(M.fire){const f=now-M.fire;r=f<350?1:2;c=f<350?2:f<700?0:f<1050?1:f<1400?2:3}else if(e<700){r=3;c=Math.min(3,Math.floor(e/175))}else if(hot){r=1;c=[0,1,2,1][Math.floor(now/140)%4]}else c=Math.floor(now/260)%4;
+   const im=GIMG('assets/clinic/mirror.webp?v=1');if(!im.complete||!im.naturalWidth)continue;const w=T*2.4,h=w*128/192;x.save();x.translate(X*T+T/2,Y*T+T*.85);if(i===1||i===2)x.scale(-1,1);x.drawImage(im,c*192,r*128,192,128,-w*.52,-h*.86,w,h);x.restore()}}
  /* 가발 쓴 동료 */for(const a of D.units)if(a.side==='a'&&a.on&&a.clWh){const [vx,vy]=vpos(a);chSpr(x,'hwigm',Math.floor(now/180)%4,vx*T+T/2,vy*T+T*.32+Math.sin(now/200)*1.5,T*1.25)}
  /* 진단 중: 원장 옆 모니터 */if(S2&&S2.diag&&b&&D.turn<S2.diag.recEnd){const [vx,vy]=vpos(b);chSpr(x,'hmon',Math.floor(now/200)%4,(vx-.4)*T,(vy+.2)*T,T*1.3);if(Math.floor(now/400)%2){x.fillStyle='#ff4a6a';x.beginPath();x.arc((vx-.75)*T,(vy-.95)*T,5,0,7);x.fill();x.fillStyle='#fff';x.font=`900 11px ${BFONT}`;x.fillText('REC',(vx-.55)*T,(vy-.92)*T)}}
  /* 주사 맞은 원장: 머리카락 폭발 */if(b&&b.chHair&&b.down>0){const [vx,vy]=vpos(b),B=b.big||1,cx=(vx+B/2)*T,cy=vy*T+T*.1,e=Math.min(1,(now-b.chHair)/600);if(chPF(x,'fx',2,Math.min(3,Math.floor(e*4)),cx,(vy+2)*T-T*3.4,T*2.6)){}else{x.strokeStyle='#7a3aa8';x.lineWidth=3;x.lineCap='round';for(let i=0;i<16;i++){const an=-Math.PI+i*Math.PI/15,L=T*(.6+1.3*e)*(.7+.3*Math.sin(i*3.1+now/150));x.beginPath();x.moveTo(cx+Math.cos(an)*T*.35,cy+Math.sin(an)*T*.25);x.quadraticCurveTo(cx+Math.cos(an+.3)*L*.7,cy+Math.sin(an+.3)*L*.7,cx+Math.cos(an)*L,cy+Math.sin(an)*L*.8);x.stroke()}}}
