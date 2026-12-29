@@ -48,7 +48,7 @@ function bAdjFoe(L){let best=null;for(const e of D.units){if(!e.on||e.hp<=0||e.s
 // 예고가 뜰 때 끊을 수 없으면 로그
 {const _b=bossStart;bossStart=function(u,k){const r=_b.apply(this,arguments);if(r&&D.warn&&D.warn.u===u.id&&bStop(D.warn)==='no'&&!D.warn.tb)dlog('이 기술은 끊을 수 없어요 · 붉은 칸 밖으로 피하세요','red');return r}}
 // 카운트다운 로그 (박치기는 원래 문구 그대로)
-function bCdLog(u){const W=D.warn;if(W.k==='headbutt'){dpop(u.id,`박치기 ${W.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${W.cd}턴 뒤 박치기!`,'red');return}dpop(u.id,`${W.nm||'대기술'} ${W.cd}`,'crit');dlog(`${u.name}의 ${W.nm||'대기술'}까지 ${W.cd}턴!${bStop(W)==='hit'?` · 끊기 ${W.hits||0}/${bNeed(W)}`:''}`,'red')}
+function bCdLog(u){const W=D.warn;if(W.k==='headbutt'){dpop(u.id,`박치기 ${W.cd}`,'crit');dlog(`${u.name}이(가) 머리를 들이밀어요… ${W.cd}턴 뒤 박치기!`,'red');return}/* 2026-12-29 다시 점검: 머리 위 큰 이름표(기술 이름+남은 턴)와 같은 글자가 한 번 더 떠서 겹쳐 보였음 → 이름표가 있으면 떠오르는 글자는 안 띄움 */if(!(W.cd>1))dpop(u.id,`${W.nm||'대기술'} ${W.cd}`,'crit');dlog(`${u.name}의 ${W.nm||'대기술'}까지 ${W.cd}턴!${bStop(W)==='hit'?` · 끊기 ${W.hits||0}/${bNeed(W)}`:''}`,'red')}
 // 끊었을 때 보스별 반응 (뒤에서 채움)
 function bCut(u,W){if(W&&W.onCut)W.onCut(u)}
 /* ===== 예고 칸 그리기: 칸마다 빨간 네모 대신 한 덩어리 구역 + 패턴별 무늬 (돌진=화살표, 내려찍기=퍼지는 원, 낙하=그림자, 그 밖=움직이는 사선) ===== */
