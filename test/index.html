@@ -2071,39 +2071,43 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 /* 슈가 실시간 패턴(28z-cafegame.js) 동안: 바닥 틈·재료가 가려지지 않게 아래쪽 창을 흐리게 */
 body.sggon .dlogw,body.sggon .dbot{opacity:.12!important;transition:opacity .25s;pointer-events:none}
 body.sggon .u2act{opacity:.35!important;transition:opacity .25s}
-/* 비밀상인 대머리 상점 창(28v-smer.js) — 그림 창이 오기 전까지 CSS. 16:9 창, 글자는 창 폭 기준 cqw */
+/* 비밀상인 대머리 상점 창(28v-smer.js) — 그림 assets/npc/smer/win.webp(1672×941). 자리는 smP()가 그림 픽셀 → %, 글자는 창 폭 기준 cqw */
 #smov{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:rgba(10,4,16,.62);font-family:GameKR,"Nanum Gothic","Malgun Gothic",sans-serif}
-#smov .smwin{position:relative;width:min(96vw,170vh);aspect-ratio:16/9;container-type:inline-size;display:flex;gap:1.2cqw;padding:1.6cqw;box-sizing:border-box;border-radius:1.6cqw;
- background:radial-gradient(120% 90% at 20% 30%,#4a2a55 0%,#2a1533 55%,#1a0c22 100%);box-shadow:0 0 0 .3cqw #d9a441,0 0 0 .6cqw #3a1d18,0 1.2cqw 3cqw rgba(0,0,0,.6);color:#f4e6ff}
-#smov .smleft{position:relative;width:28%;flex:none;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border-radius:1.2cqw;background:radial-gradient(70% 55% at 50% 60%,rgba(255,200,120,.22),rgba(0,0,0,0) 70%),linear-gradient(#3b1f45,#24112c);box-shadow:inset 0 0 0 .18cqw #a9783a}
-#smov .smfull{position:absolute;left:50%;bottom:10%;height:84%;max-width:104%;object-fit:contain;object-position:bottom;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.5))}
-#smov .smname{position:relative;z-index:1;margin-bottom:1.4cqw;padding:.55cqw 1.8cqw;border-radius:2cqw;background:linear-gradient(#7a3a5a,#4e2040);box-shadow:0 0 0 .16cqw #e0b062;font-size:1.55cqw;font-weight:900;color:#ffe9b8;text-align:center;white-space:nowrap;text-shadow:0 .1cqw 0 #2a0f1f}
-#smov .smright{flex:1;min-width:0;display:flex;flex-direction:column;gap:1cqw}
-#smov .smtop{display:flex;align-items:center;gap:1cqw}
-#smov .smtop h3{margin:0;flex:1;font-size:2.2cqw;font-weight:900;color:#ffd98a;text-shadow:0 .12cqw 0 #3a1430,0 0 .8cqw rgba(255,190,90,.35);letter-spacing:.05cqw}
-#smov .smgold{display:flex;align-items:center;gap:.5cqw;padding:.45cqw 1.2cqw;border-radius:2cqw;background:rgba(20,6,26,.7);box-shadow:inset 0 0 0 .14cqw #c9973f;font-size:1.5cqw}
-#smov .smgold img{width:1.9cqw;height:1.9cqw}#smov .smgold b{color:#ffe07a;font-size:1.7cqw}#smov .smgold small{font-size:1.05cqw;color:#e2cfa0}
-#smov .smx{width:3.2cqw;height:3.2cqw;min-height:0;padding:0;border-radius:50%;border:0;background:radial-gradient(#7a3048,#4a1830);box-shadow:0 0 0 .16cqw #d9a441;color:#ffe9c0;font-size:1.6cqw;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
-#smov .smsay{display:flex;align-items:center;gap:1cqw;padding:.6cqw 1.2cqw .6cqw .6cqw;border-radius:1.2cqw;background:rgba(255,246,232,.95);color:#4a2234;box-shadow:inset 0 0 0 .15cqw #c99a55}
-#smov .smsay img{width:5cqw;height:5cqw;flex:none;border-radius:50%;background:#f1dcc8;box-shadow:0 0 0 .15cqw #b9884a;object-fit:cover}
-#smov .smsay p{margin:0;font-size:1.45cqw;font-weight:800;line-height:1.45}
-#smov .smgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:.9cqw}
-#smov .smcard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.7cqw .7cqw .8cqw;border-radius:1cqw;background:linear-gradient(#3e2148,#2b1533);box-shadow:inset 0 0 0 .14cqw #8a5e8f;text-align:center;min-width:0}
-#smov .smcard.rare{background:linear-gradient(#4f2a2a,#331a22);box-shadow:inset 0 0 0 .16cqw #e0b062,0 0 .9cqw rgba(255,200,100,.25)}
-#smov .smcard.out{opacity:.5}
-#smov .smic{position:relative;width:5.6cqw;height:5.6cqw;flex:none}
-#smov .smic img{width:100%;height:100%;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.45))}
-#smov .smrar,#smov .smsale{position:absolute;top:-.3cqw;font-style:normal;font-size:.95cqw;font-weight:900;padding:.08cqw .5cqw;border-radius:1cqw;white-space:nowrap}
-#smov .smrar{left:-1.6cqw;background:#e0b062;color:#4a2200}
-#smov .smsale{right:-1.8cqw;background:#e2445c;color:#fff}
-#smov .smnm{font-size:1.35cqw;font-weight:900;color:#ffe2b0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#smov .smds{font-size:1.02cqw;color:#e8d6f2;line-height:1.3;word-break:keep-all;opacity:.92}
-#smov .smpr{display:flex;align-items:center;justify-content:center;gap:.35cqw;font-size:1.4cqw}
-#smov .smpr img{width:1.5cqw;height:1.5cqw}#smov .smpr b{color:#ffe07a}#smov .smpr s{color:#b9a0c2;font-size:1.05cqw;margin-right:.3cqw}
-#smov .smbuy{width:86%;min-height:0;height:2.7cqw;padding:0 .4cqw;border:0;border-radius:1.5cqw;background:linear-gradient(#f07ab0,#c44a86);box-shadow:0 .22cqw 0 #7a2550,inset 0 .12cqw 0 rgba(255,255,255,.4);color:#fff;font-family:inherit;font-size:1.3cqw;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-shadow:0 .1cqw 0 #6a1d42}
-#smov .smbuy:active:not(:disabled){transform:translateY(.15cqw);box-shadow:0 .07cqw 0 #7a2550}
-#smov .smbuy:disabled{background:linear-gradient(#6a5a72,#4a3e52);box-shadow:0 .2cqw 0 #2a2030;color:#d6c8dc;font-size:1.05cqw;cursor:default;text-shadow:none}
-#smov .smfoot{font-size:1cqw;color:#c9b2d4;text-align:center}
+#smov .smwin{position:relative;width:min(98vw,calc(98vh*1672/941));aspect-ratio:1672/941;container-type:inline-size;color:#f4e6ff;filter:drop-shadow(0 1.2cqw 2.4cqw rgba(0,0,0,.55))}
+#smov .smwin>*{position:absolute;box-sizing:border-box;margin:0}
+#smov .smbg{left:0;top:0;width:100%;height:100%;pointer-events:none}
+#smov .smpic{display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}
+#smov .smfull{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.5))}
+#smov .smname,#smov .smttl,#smov .smnm,#smov .smbuy,#smov .smgold,#smov .smsay{display:flex;align-items:center;justify-content:center;text-align:center}
+#smov .smname span{font-size:1.55cqw;font-weight:900;color:#ffe9b8;white-space:nowrap;text-shadow:0 .12cqw 0 #2a0f1f}
+#smov .smttl span{font-size:2.15cqw;font-weight:900;color:#ffe7a8;white-space:nowrap;letter-spacing:.06cqw;text-shadow:0 .14cqw 0 #3a1430,0 0 .8cqw rgba(255,190,90,.35)}
+#smov .smgold{gap:.45cqw;font-size:1.45cqw}
+#smov .smgold img{width:1.75cqw;height:1.75cqw}#smov .smgold b{color:#ffe07a;font-size:1.6cqw}#smov .smgold small{font-size:1cqw;color:#e2cfa0}
+#smov .smx{padding:0;min-height:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+#smov .smx:active{background:rgba(255,255,255,.12)}
+#smov .smface{border-radius:50%;object-fit:cover;pointer-events:none}
+#smov .smsay{justify-content:flex-start;text-align:left}
+#smov .smsay p{margin:0;font-size:1.32cqw;font-weight:800;line-height:1.5;color:#4a2234;word-break:keep-all}
+#smov .smhit{cursor:help;border-radius:1cqw}
+#smov .smhit:hover{background:rgba(255,220,150,.05)}
+#smov .smic{display:flex;align-items:center;justify-content:center;pointer-events:none}
+#smov .smic img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.45))}
+#smov .smic.out img{opacity:.35;filter:grayscale(1)}
+#smov .smrar,#smov .smsale{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.95cqw;font-weight:900;border-radius:1.2cqw;white-space:nowrap;pointer-events:none}
+#smov .smrar{background:linear-gradient(#f1c46a,#c98d2f);color:#4a2200;box-shadow:0 0 .6cqw rgba(255,200,100,.45)}
+#smov .smsale{background:#e2445c;color:#fff}
+#smov .smold{display:flex;align-items:center;justify-content:center;font-size:.95cqw;color:#c9b0d2;pointer-events:none}
+#smov .smnm{pointer-events:none}
+#smov .smnm span{font-size:1.3cqw;font-weight:900;color:#ffe2b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#smov .smnm.out span{color:#9f8aa8}
+#smov .smbuy{gap:.4cqw;padding:0 .5cqw;min-height:0;border:0;border-radius:1.4cqw;background:transparent;color:#fff;font-family:inherit;line-height:1;cursor:pointer;text-shadow:0 .1cqw 0 #3a0f30}
+#smov .smbuy img{width:1.45cqw;height:1.45cqw}
+#smov .smbuy span{font-size:1.32cqw;font-weight:900;color:#ffe07a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#smov .smbuy em{font-style:normal;font-size:1.25cqw;font-weight:900;margin-left:.3cqw}
+#smov .smbuy:hover:not(:disabled){background:rgba(255,255,255,.1)}
+#smov .smbuy:active:not(:disabled){background:rgba(0,0,0,.2)}
+#smov .smbuy:disabled{background:rgba(20,6,26,.55);cursor:default}
+#smov .smbuy:disabled span{color:#d6c8dc;font-size:1.05cqw}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -16140,7 +16144,7 @@ Object.assign(TR2,{
    효과는 산 순간 바로: 「이번 탐험」은 D.party 유닛 능력치를 바로 바꿈(탐험이 끝나면 원래대로), 「이번 층」은 지금 층 몹만. */
 const SMP=.05;
 const SMA='assets/npc/smer/';
-const SMIM={sh:SMA+'smer.webp?v=1',full:SMA+'full.webp?v=1',f:i=>SMA+`f${i}.webp?v=1`,it:i=>SMA+`it${String(i).padStart(2,'0')}.webp?v=1`};
+const SMIM={win:SMA+'win.webp?v=1',sh:SMA+'smer.webp?v=1',full:SMA+'full.webp?v=1',f:i=>SMA+`f${i}.webp?v=1`,it:i=>SMA+`it${String(i).padStart(2,'0')}.webp?v=1`};
 /* 도트 칸: 0 정면A 1 옆 2 뒤 3 정면B 4~9 정면 걷기 10~15 뒤 걷기 16 인사 17 동전 18 두 팔 */
 const SMC={cw:210,ch:180,ft:176,vis:156};
 const smOk=()=>!!D&&!D.raid&&!D.novice&&SCREEN==='dungeon';
@@ -16205,26 +16209,37 @@ const smAdj=m=>D.lead&&Math.max(Math.abs(D.lead.x-m.c.x),Math.abs(D.lead.y-m.c.y
  x.font=`800 ${Math.round(7.5*(T/32)*(D.mart?1.4:1))}px GameKR,"Nanum Gothic",sans-serif`;x.lineWidth=2.4;x.strokeStyle='#2a0f33';x.fillStyle='#f1d8ff';const ny=by+9*(T/32)*(D.mart?1.4:1);x.strokeText('비밀상인 대머리',cx,ny);x.fillText('비밀상인 대머리',cx,ny);
  x.restore()}}
 /* ===== 상점 창 ===== 그림 창이 오기 전까지 CSS 창(#smov, 16:9, 글자는 창 폭 기준 cqw) */
-const SML={hi:[['흐흐… 운 좋은 손님이군. 나를 만나는 건 흔한 일이 아니야.',0],['쉿. 여기서 본 건 비밀이야. 대신 물건은 진짜지.',5],['이 층을 떠나면 난 없어. 살 거면 지금 사.',2]],
+const SML={hi:[['반갑대머리. 저 물건팜. 귀한 물건임. 님 삼? 님 삼?',0]],
  buy:[['거래 성립~! 좋은 눈을 가졌군.',1],['흐흐, 단골 해도 돼. 만날 수 있다면 말이지.',5],['잘 골랐어. 그건 나도 아끼던 거야.',1]],
  poor:[['골드가 모자라잖아. 외상은 안 받아.',4]],why:[['지금은 쓸모가 없을걸? 다음에 사.',2]],out:[['그건 이미 팔렸어.',2]],
  bye:[['다음에 또 만날 수 있을지는… 운에 맡기라고.',0]]};
 function smSay(k,txt){const m=smHere(),L=SML[k],q=L[Math.floor(Math.random()*L.length)];if(m)m.say=[txt||q[0],q[1]];return q}
 function smOpen(){const m=smHere();if(!m)return;if(inCombat&&inCombat()){toast('싸우는 중엔 거래할 수 없어요');return}
- m.emo={f:16,at:performance.now(),d:1100};if(!m.talk){m.talk=1;smSay('hi')}else smSay('hi');try{SFX.play('open')}catch(e){}smDraw()}
+ m.emo={f:16,at:performance.now(),d:1100};if(!m.talk){m.talk=1;smSay('hi');}else smSay('hi');try{SFX.play('open')}catch(e){}smDraw()}
+const SMW=[1672,941],smP=(x,y,w,h)=>`left:${(x/16.72).toFixed(3)}%;top:${(y/9.41).toFixed(3)}%;width:${(w/16.72).toFixed(3)}%;height:${(h/9.41).toFixed(3)}%`;
+/* 그림 창 assets/npc/smer/win.webp(1672×941) 칸 자리: 카드 3열 x 0·337·675 / 2줄 y 0·246 — 아이콘 칸 709,366 104×100 · 이름 칸 626,468 273×50 · 단추 630,524 260×48 */
 function smDraw(){const m=smHere();if(!m)return smClose();let ov=$('#smov');if(!ov){ov=document.createElement('div');ov.id='smov';document.body.appendChild(ov);
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(e.target===ov)return smClose();if(!b)return;const v=b.dataset.sm;if(v==='x')return smClose();smBuy(+v)})}
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(e.target===ov)return smClose();if(b){const v=b.dataset.sm;if(v==='x')return smClose();return smBuy(+v)}
+   const c=e.target.closest('[data-smi]');if(c){smInfo(+c.dataset.smi)}});
+  ov.addEventListener('pointerover',e=>{const c=e.target.closest('[data-smi]');if(c&&e.pointerType==='mouse')smInfo(+c.dataset.smi,1)})}
  const say=m.say||['흐흐…',0];
  const cards=m.stock.map((s,j)=>{const r=SMIBY(s.n),why=s.left?r[5]():'',poor=S.gold<s.p,st=!s.left?'out':why?'why':poor?'poor':'ok';
-  return`<div class="smcard ${r[4]?'rare':''} ${st}"><div class="smic"><img src="${SMIM.it(s.n)}" alt="">${r[4]?'<i class="smrar">귀함</i>':''}${s.sale?'<i class="smsale">−30%</i>':''}</div>
-  <b class="smnm">${r[1]}</b><span class="smds">${r[2]}</span>
-  <div class="smpr">${s.sale?`<s>${numF(s.o)}</s>`:''}<img src="assets/casino/coin.webp" alt=""><b>${numF(s.p)}</b></div>
-  <button class="smbuy" data-sm="${j}" ${st==='ok'?'':'disabled'}>${st==='out'?'팔림':st==='why'?esc(why):st==='poor'?'골드 부족':'사기'}</button></div>`}).join('');
- ov.innerHTML=`<div class="smwin"><div class="smleft"><img class="smfull" src="${SMIM.full}" alt=""><div class="smname">비밀상인 대머리</div></div>
- <div class="smright"><div class="smtop"><h3>수상한 보따리</h3><div class="smgold"><img src="assets/casino/coin.webp" alt=""><b>${numF(S.gold)}</b><small>골드</small></div><button class="smx" data-sm="x" aria-label="닫기">✕</button></div>
- <div class="smsay"><img src="${SMIM.f(say[1])}" alt=""><p>${esc(say[0])}</p></div>
- <div class="smgrid">${cards}</div>
- <div class="smfoot">이 층을 떠나면 상인도 사라져요 · 한 번 만난 탐험에서는 다시 나타나지 않아요</div></div></div>`}
+  const cx=[0,337,675][j%3],cy=[0,246][j/3|0];
+  return`<div class="smhit" data-smi="${j}" style="${smP(600+cx,356+cy,312,222)}"></div>
+  <div class="smic ${st}" style="${smP(709+cx,366+cy,104,100)}"><img src="${SMIM.it(s.n)}" alt=""></div>
+  ${r[4]?`<i class="smrar" style="${smP(612+cx,372+cy,88,30)}">희귀</i>`:''}${s.sale?`<i class="smsale" style="${smP(822+cx,372+cy,84,30)}">−30%</i><s class="smold" style="${smP(822+cx,408+cy,84,26)}">${numF(s.o)}</s>`:''}
+  <b class="smnm ${st}" style="${smP(634+cx,472+cy,258,42)}"><span>${r[1]}</span></b>
+  <button class="smbuy ${st}" data-sm="${j}" style="${smP(638+cx,527+cy,244,42)}" ${st==='ok'?'':'disabled'}>${st==='ok'?`<img src="assets/casino/coin.webp" alt=""><span>${numF(s.p)}</span><em>사기</em>`:`<span>${st==='out'?'팔림':st==='why'?esc(why):'골드 부족 · '+numF(s.p)}</span>`}</button>`}).join('');
+ ov.innerHTML=`<div class="smwin"><img class="smbg" src="${SMIM.win}" alt="">
+ <div class="smpic" style="${smP(125,100,372,650)}"><img class="smfull" src="${SMIM.full}" alt=""></div>
+ <div class="smname" style="${smP(100,778,416,58)}"><span>비밀상인 대머리</span></div>
+ <h3 class="smttl" style="${smP(695,30,386,56)}"><span>수상한 보따리</span></h3>
+ <div class="smgold" style="${smP(1268,64,250,50)}"><img src="assets/casino/coin.webp" alt=""><b>${numF(S.gold)}</b><small>골드</small></div>
+ <button class="smx" data-sm="x" aria-label="닫기" style="${smP(1545,49,76,76)}"></button>
+ <img class="smface" src="${SMIM.f(say[1])}" alt="" style="${smP(600,160,140,140)}">
+ <div class="smsay" style="${smP(806,176,756,108)}"><p>${esc(say[0])}</p></div>
+ ${cards}</div>`}
+function smInfo(j,hov){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;const r=SMIBY(s.n);const t=`${r[1]} — ${r[2]}`;if(m.say&&m.say[0]===t)return;m.say=[t,2];const p=$('#smov .smsay p'),f=$('#smov .smface');if(p&&f){p.textContent=t;f.src=SMIM.f(2)}else smDraw()}
 function smBuy(j){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;const r=SMIBY(s.n);
  if(!s.left){smSay('out');return smDraw()}const why=r[5]();if(why){smSay('why',why+'.');return smDraw()}
  if(S.gold<s.p){smSay('poor');try{SFX.play('miss')}catch(e){}return smDraw()}
