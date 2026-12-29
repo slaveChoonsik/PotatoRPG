@@ -36,7 +36,7 @@ const SGG={
 /* ---------- 주문하신 디저트 나왔습니다 ---------- */
 order(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return false;/* 슈가가 화면에 보이게 리더 옆으로 */{let q=null;for(let X=L.x-9;X<=L.x+9;X++)for(let Y=L.y-4;Y<=L.y+3;Y++){if(!bigFree(X,Y,2,b))continue;const dx=Math.abs(X+.5-L.x),dy=Math.abs(Y+.5-L.y+1);if(dx<3)continue;const d=Math.abs(dx-5.5)+dy*1.2;if(!q||d<q.d)q={X,Y,d}}if(q&&(cheb(b,L)>6||Math.abs(b.x+.5-L.x)<3||Math.abs(b.y-L.y)>3))stepUnit(b,q.X,q.Y)}
  const kinds=[...SGING].sort(()=>Math.random()-.5),seq=kinds.slice(0,3),all=kinds.slice(0,3+SGODEC),C=[];
- /* 위쪽 주문서·슈가 그림 뒤에 숨는 칸은 뺌 */for(let i=-7;i<=7;i++)for(let j=-2;j<=5;j++){const X=L.x+i,Y=L.y+j;if(Math.abs(i)+Math.abs(j)<2||!dWalk(X,Y)||occAt(X,Y)&&occAt(X,Y).side==='e'||D.ch.some(c=>c.x===X&&c.y===Y)||(b.x-1<=X&&X<=b.x+2&&b.y-3<=Y&&Y<=b.y+2))continue;C.push([X,Y])}
+ /* 위쪽 주문서·슈가 그림 뒤에 숨는 칸은 뺌 */for(let i=-7;i<=7;i++)for(let j=-2;j<=5;j++){const X=L.x+i,Y=L.y+j;if(Math.abs(i)+Math.abs(j)<2||!dWalk(X,Y)||occAt(X,Y)/* 2026-12-29 점검: 동료가 선 칸에도 놓지 않음 */||D.ch.some(c=>c.x===X&&c.y===Y)||(b.x-1<=X&&X<=b.x+2&&b.y-3<=Y&&Y<=b.y+2))continue;C.push([X,Y])}
  let best=null,bs=1e9;for(let n=0;n<70;n++){const P=[];for(let k=0;k<60&&P.length<all.length;k++){const c=pick(C);if(c&&!P.some(p=>Math.max(Math.abs(p[0]-c[0]),Math.abs(p[1]-c[1]))<3))P.push(c)}if(P.length<all.length)continue;
   let at=[L.x,L.y],tot=0;for(let i=0;i<3;i++){const bl=new Set(P.filter((_,j)=>j!==i&&j>=i||j>2).map(p=>p+''));const d=sggDist(at,P[i],bl);if(d==null){tot=null;break}tot+=d;at=P[i]}if(tot==null)continue;const s=Math.abs(tot-15);if(s<bs){bs=s;best=P}}
  if(!best)return false;const its=best.map((p,i)=>({x:p[0],y:p[1],k:all[i],at:performance.now()+i*110}));
@@ -47,7 +47,7 @@ order(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return f
 /* ---------- 마카롱 샌드위치 ---------- */
 mac(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return false;const home=b.sgHome||[b.x,b.y];let best=null;
  for(let cx=SGMR+1;cx<D.W-SGMR-1;cx++)for(let cy=SGMH+3;cy<D.H-SGMH-3;cy++){let ok=true;for(let i=-SGMR;i<=SGMR&&ok;i++)for(let j=-SGMH-2;j<=SGMH+2;j++)if(!dWalk(cx+i,cy+j)){ok=false;break}if(!ok)continue;const d=Math.abs(cx-L.x)+Math.abs(cy-L.y);if(!best||d<best.d)best={cx,cy,d}}
- if(!best)return false;const {cx,cy}=best;let bp=null;for(let X=1;X<D.W-2;X++)for(let Y=1;Y<D.H-2;Y++){if(!bigFree(X,Y,2,b)||(X>cx-SGMR-6&&X<cx+SGMR+5&&Y>cy-SGMH-5&&Y<cy+SGMH+4))continue;const d=Math.hypot(X-home[0],Y-home[1])+Math.abs(X-cx)*.3;if(!bp||d<bp.d)bp={X,Y,d}}
+ if(!best)return false;const {cx,cy}=best;let bp=null;for(let X=1;X<D.W-2;X++)for(let Y=1;Y<D.H-2;Y++){if(!bigFree(X,Y,2,b)||(X>cx-SGMR-6&&X<cx+SGMR+5&&Y>cy-SGMH-5&&Y<cy+SGMH+4))continue;const d=Math.hypot(X-home[0],Y-home[1])+Math.abs(X-cx)*.3+(Y>cy?40:0)/* 2026-12-29 점검: 아래쪽에 서면 큰 그림이 아래 틈을 가려서 위쪽을 먼저 */;if(!bp||d<bp.d)bp={X,Y,d}}
  if(!bp)return false;stepUnit(b,bp.X,bp.Y);
  const g=()=>cx-3+Math.floor(Math.random()*5),gu=g();let gd=g();if(gd===gu)gd=gu>cx-1?gu-2:gu+2;
  const G={k:'mac',cx,cy,gu,gd,p:0,tip:'위아래 틈으로 빠져나가세요!',
