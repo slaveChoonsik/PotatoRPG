@@ -90,7 +90,7 @@ function smDraw(){const m=smHere();if(!m)return smClose();let ov=$('#smov');if(!
   const cx=[0,337,675][j%3],cy=[0,246][j/3|0];
   return`<div class="smhit" data-smi="${j}" style="${smP(600+cx,356+cy,312,222)}"></div>
   <div class="smic ${st}" style="${smP(709+cx,366+cy,104,100)}"><img src="${SMIM.it(s.n)}" alt=""></div>
-  ${r[4]?`<i class="smrar" style="${smP(612+cx,372+cy,88,30)}">귀한 물건</i>`:''}${s.sale?`<i class="smsale" style="${smP(822+cx,372+cy,84,30)}">−30%</i><s class="smold" style="${smP(822+cx,408+cy,84,26)}">${numF(s.o)}</s>`:''}
+  ${r[4]?`<i class="smrar" style="${smP(612+cx,372+cy,88,30)}">희귀</i>`:''}${s.sale?`<i class="smsale" style="${smP(822+cx,372+cy,84,30)}">−30%</i><s class="smold" style="${smP(822+cx,408+cy,84,26)}">${numF(s.o)}</s>`:''}
   <b class="smnm ${st}" style="${smP(634+cx,472+cy,258,42)}"><span>${r[1]}</span></b>
   <button class="smbuy ${st}" data-sm="${j}" style="${smP(638+cx,527+cy,244,42)}" ${st==='ok'?'':'disabled'}>${st==='ok'?`<img src="assets/casino/coin.webp" alt=""><span>${numF(s.p)}</span><em>사기</em>`:`<span>${st==='out'?'팔림':st==='why'?esc(why):'골드 부족 · '+numF(s.p)}</span>`}</button>`}).join('');
  ov.innerHTML=`<div class="smwin"><img class="smbg" src="${SMIM.win}" alt="">
