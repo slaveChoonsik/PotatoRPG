@@ -1,0 +1,3 @@
+/* 보스 등장 화면(28zf-bossintro.js)이 나오는 2.2초 동안 전투 화면 글자·단추를 잠깐 숨김 */
+.dgn>.dhud,.dgn>.vpad,.dgn>.u2{transition:opacity .25s}
+body.bintro .dgn>.dhud,body.bintro .dgn>.vpad,body.bintro .dgn>.u2,body.bintro>#joy,body.bintro>#joyt,body.bintro>.tutor{opacity:0!important}
