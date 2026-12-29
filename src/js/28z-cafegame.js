@@ -114,3 +114,6 @@ function sggHud(x,cv){const now=performance.now(),W=cv.width,H=cv.height,s=Math.
  x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
 {const _s=bossScreen;bossScreen=function(x,cv){_s.apply(this,arguments);if(!D||(!D.sgg&&!D.sgcap))return;try{sggHud(x,cv)}catch(e){console.error(e)}}}
 for(const k of [...SGING,'plate','sheet','parfait','mac','boom'])GIMG('assets/boss/sg_'+k+'.webp?v='+BPV);
+/* 2026-12-29 점검: 미니게임 동안 시야(반지름 약 6칸) 밖에 선 슈가가 안 보였음 → 미니게임 동안만 시야를 넓히고 끝나면 되돌림 */
+{const _b=sggBegin;sggBegin=function(b,G){if(D&&G&&!('vis0' in G)){G.vis0=D.visOv;D.visOv=Math.max(D.visOv||0,2000)}return _b.apply(this,arguments)}}
+{const _e=sggEnd;sggEnd=function(G){if(D&&G&&'vis0' in G){D.visOv=G.vis0;delete G.vis0}return _e.apply(this,arguments)}}
