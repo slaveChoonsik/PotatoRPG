@@ -25,3 +25,5 @@ EN.hboss2.pose=function(u,now){
 /* 원장 2막 얼굴 8개(2026-12-29 사용자 시트, assets/clinic/f2/0~7: 기본·웃음·크게 웃음·놀람·화남·당황·비웃음·아파함). 전투 중 대사는 내용에 따라 고름 */
 BFACE.hboss2='assets/clinic/f2/0.png?v=1';
 {const F2=k=>'assets/clinic/f2/'+k+'.png?v=1',_bs=bSay;bSay=function(u,t){if(u&&u.type==='hboss2'){const k=/가발.*어디|아파|으악|기절/.test(t)?7:/가발|거기 서|!!!/.test(t)?4:/광택|반사/.test(t)?2:/모발|이식|환자분/.test(t)?6:/들킴|비밀|보지 마/.test(t)?5:0;BFACE.hboss2=F2(k);setTimeout(()=>{BFACE.hboss2=F2(0)},(arguments[2]??600)+50)}return _bs.apply(this,arguments)}}
+/* 1막 그로기 대사: 아직 가발을 쓰고 있어서 「가발 어디 감」은 2막에만 */
+BGRG.hboss='으윽… 치료가… 나한테 들어옴…';
