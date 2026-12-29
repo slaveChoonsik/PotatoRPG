@@ -31,6 +31,8 @@ GRID = None
 if sys.argv[5].startswith('g'):
     g, lst = sys.argv[5][1:].split(':'); gc, gr = map(int, g.split('x')); GRID = (gc, gr)
     pick = [(int(t) // gc, int(t) % gc) for t in lst.split(',')]
+elif sys.argv[5].startswith('b'):
+    BOX = [tuple(map(int, t.split(','))) for t in sys.argv[5][1:].split(';')]; pick = [(-1, i) for i in range(len(BOX))]
 else: pick = [tuple(map(int, t.split(':'))) for t in sys.argv[5].split(',')]
 def piece(b):
     m = (l[b['y0']:b['y1'], b['x0']:b['x1']] == b['i']) & al[b['y0']:b['y1'], b['x0']:b['x1']]
@@ -49,7 +51,10 @@ def piece(b):
     lb, k_ = nd.label(m); big = np.argmax(nd.sum(m, lb, range(1, k_ + 1))) + 1; mb = lb == big
     ys, xs = np.where(mb); low = xs[ys > ys.max() - (ys.max() - ys.min()) * .4]
     return p, (np.percentile(low, 5) + np.percentile(low, 95)) / 2, ys.max()
-get = (lambda r, c: cellb(r, c)) if GRID else (lambda r, c: rows[r][c])
+def boxb(i):
+    x0, y0, x1, y1 = BOX[i]; m = np.zeros(al.shape, bool); m[y0:y1, x0:x1] = al[y0:y1, x0:x1]; ys, xs = np.where(m)
+    return dict(y0=ys.min(), y1=ys.max() + 1, x0=xs.min(), x1=xs.max() + 1, m=m)
+get = (lambda r, c: cellb(r, c)) if GRID else (lambda r, c: boxb(c)) if sys.argv[5].startswith('b') else (lambda r, c: rows[r][c])
 first = get(*pick[0]); p0, _, yb = piece(first)
 if len(sys.argv) > 7: k = float(sys.argv[7])
 if len(sys.argv) <= 7: k = H / (np.ptp(np.where(p0[..., 3] > 20)[0]) + 1)
@@ -60,4 +65,6 @@ for i, (r, c) in enumerate(pick):
     if ox < 0 or oy < 0 or ox + q.width > S: cut += 1
     cell = Image.new('RGBA', (S, S)); cell.alpha_composite(q, (0, 0), (max(0, -ox), max(0, -oy))) if False else None
     tmp = Image.new('RGBA', (S * 3, S * 3)); tmp.alpha_composite(q, (ox + S, oy + S)); strip.alpha_composite(tmp.crop((S, S, 2 * S, 2 * S)), (i * S, 0))
+if os.environ.get('FLIP'):
+    for i in range(len(pick)): c_ = strip.crop((i * S, 0, (i + 1) * S, S)).transpose(Image.FLIP_LEFT_RIGHT); strip.paste(c_, (i * S, 0))
 strip.save(out); print(out, strip.size, 'cut', cut, 'k', round(k, 4))

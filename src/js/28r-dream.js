@@ -8,13 +8,28 @@
    - 적 능력치는 층마다 직접 정함(drFoe): 기준 = 그 층과 같은 꿈 레벨 + 중상 장비 파티. 몹 종류끼리의 차이만 원래 값 비율로 남김.
    - 잠금 S.unlock.dream / dreamUnlock() (새 맵은 잠가 둠 — 열리는 때 미정). TEST 메뉴 「꿈결 정원 …」. 보상·난이도 수치는 Claude 제안(임시). */
 const DRF=50,DRMAX=60,DRNM=f=>(DRMAPS[f-1]||DRMAPS[0])[0];
-const DRBOSS={10:'mr_golem',20:'bboss',30:'iboss',40:'kboss',50:'ros'};
-const DRP=[['fairy','shroom','islime','ibud'],['fairy','ibunny','mr_turf','ibud','iwisp'],['ifairy','ibat','shroom','iwisp','ghost'],['ifairy','ifox','icrys','cgrim','iwisp'],['ifairy','ifox','igolem','ghost','ispike']];
+const DRBOSS={10:'mr_golem',20:'dr_mb1',30:'iboss',40:'dr_mb2',50:'dr_god'}; /* 20·40층 중간보스·50층 최종 보스 = 2026-12-29 사용자 그림(전용), 10·30층은 옛 보스의 환영 */
+/* 꿈결 정원 전용 몹 18종(2026-12-29 사용자 시트 3장, tools/mob10cut.py → assets/dream/m/). 칸 0~3 대기·걷기 · 4~7 공격 · 8 맞음, 오른쪽을 봄 */
+const DRMOB=[['wisp','등불 물방울 요정',2.2,2.6,'ess'],['moth','달빛 나방',2.1,2.8,'ess'],['turtle','꽃등 거북',3.6,2,'hide'],['cake','산딸기 케이크',3,2.3,'hide'],['berry','블루베리 새',2.2,2.6,'hide'],['snail','크림 달팽이',3.2,2.1,'hide'],
+ ['cfox','구름 별여우',2.5,2.8,'hide'],['owl','등불 부엉이',2.4,2.9,'ess'],['clock','태엽 시계',3.2,2.4,'metal'],['mask','축제 가면',2.3,3,'ess'],['cshroom','수정 버섯',3,2.4,'metal'],['train','꿈 기차',3.6,2.4,'metal'],
+ ['jelly','별 해파리',2.5,2.8,'ess'],['goat','밤하늘 염소',3,2.8,'hide'],['crys','후광 수정',3.2,2.6,'metal'],['knight','초승달 기사',3.6,2.7,'metal'],['galaxy','은하 구슬',2.7,3.1,'ess'],['seraph','천공의 눈',3,3.1,'ess']];
+for(const [k,n,h,a,mt] of DRMOB){EN['dr_'+k]={...EN.slime,n,hp:Math.round(EN.slime.hp*h),atk:Math.round(EN.slime.atk*a),def:Math.round(EN.slime.def*1.8),xp:Math.round(EN.slime.xp*2.6),gd:[10,18],grid:null,ws:'assets/dream/m/'+k+'.png?v=1',S:120,lf:1,wf:{d:[0,1,2,3],u:[0,1,2,3],l:[0,1,2,3],a:[4,5,6,7]},hurt:8,src:'assets/dream/m/'+k+'_full.png?v=1',atk2:1};ENMAT['dr_'+k]=mt}
+
+/* 전용 보스(2026-12-29 사용자 시트, tools/bosscut.py FLIP=1 → 300칸, 모두 왼쪽을 봄). 이름은 임시. 패턴은 기본 보스 패턴(BINFO.dream) */
+const DRB='assets/dream/boss/';
+EN.dr_mb1={...EN.slime,n:'꿈거울의 마녀',big:2,hp:EN.slime.hp*30,atk:Math.round(EN.slime.atk*3.5),def:EN.slime.def*3.5,xp:EN.slime.xp*24,gd:[240,320],boss:1,grid:null,ws:DRB+'mb1.webp?v=1',S:300,lf:0,wf:{d:[0,1,2,3],u:[4,5,6,7,8,9],l:[4,5,6,7,8,9],a:[22,23,24,25]},hf:[30],pc:'#5a2a8a',pc2:'rgba(200,150,255,.35)',bc:['#c890ff','#ffd0f8','#a0e0ff','#ffffff'],full:DRB+'mb1_full.png?v=1',src:DRB+'mb1_full.png?v=1',drReal:1};
+EN.dr_mb2={...EN.slime,n:'꿈실의 거미술사',big:2,hp:EN.slime.hp*32,atk:Math.round(EN.slime.atk*3.6),def:EN.slime.def*3.7,xp:EN.slime.xp*26,gd:[260,340],boss:1,grid:null,ws:DRB+'mb2.webp?v=1',S:300,lf:0,wf:{d:[0,1,2,3],u:[10,11,10,11],l:[4,5,6,7,8,9],a:[19,20,21,22]},hf:[25,26],pc:'#3a2a5a',pc2:'rgba(180,140,255,.35)',bc:['#b090ff','#e0d0ff','#8060c0','#ffffff'],full:DRB+'mb2_full.png?v=1',src:DRB+'mb2_full.png?v=1',drReal:1};
+EN.dr_god={...EN.slime,n:'꿈의 주인',big:2,hp:EN.slime.hp*36,atk:Math.round(EN.slime.atk*3.9),def:EN.slime.def*3.9,xp:EN.slime.xp*32,gd:[320,420],boss:1,grid:null,ws:DRB+'god.webp?v=1',S:300,lf:0,wf:{d:[0,1,2,3],u:[8,9,8,9],l:[4,5,6,7],a:[10,10,11,11]},hf:[12,13],pc:'#8a6a20',pc2:'rgba(255,230,150,.4)',bc:['#ffe27a','#fff4c8','#ffffff','#d8c0ff'],full:DRB+'god_full.png?v=1',src:DRB+'god_full.png?v=1',drReal:1};
+for(const k of ['dr_mb1','dr_mb2','dr_god'])ENMAT[k]='ess';
+Object.assign(BNAME,{dr_mb1:'꿈거울의 마녀',dr_mb2:'꿈실의 거미술사',dr_god:'꿈의 주인'});Object.assign(BFACE,{dr_mb1:DRB+'mb1_f.png?v=1',dr_mb2:DRB+'mb2_f.png?v=1',dr_god:DRB+'god_f.png?v=1'});Object.assign(BCAP,{dr_mb1:.45,dr_mb2:.45,dr_god:.45});
+{const _bs=bossScale;bossScale=function(u){const r=_bs.apply(this,arguments);return u&&(u.type==='dr_mb1'||u.type==='dr_mb2')?3:u&&u.type==='dr_god'?2.8:r}}
+/* 10층씩: 숲·버섯 / 과일 동산·수몰 도시 / 네온·바다 / 가면 축제·붉은 폐허 / 달·별·천공 */
+const DRP=[['wisp','moth','turtle','berry','cshroom'],['cake','snail','berry','jelly','turtle'],['train','clock','jelly','cfox','owl'],['mask','goat','owl','crys','clock'],['knight','galaxy','seraph','crys','cfox']].map(L=>L.map(k=>'dr_'+k));
 const DRGR={},DRPOOL={};PZONE.dream={};
 {const row=h=>{const n=BigInt('0x'+h).toString(2);return'0'.repeat(53-n.length)+n};DRMAPS.forEach((q,i)=>{const f=i+1;DRGR[f]={W:53,H:30,g:q[4].split('.').map(row),st:q[1],ex:q[2]};DRPOOL[f]=DRP[Math.min(4,Math.floor(i/10))];if(f<DRF)PZONE.dream[f]=q[3]})}
 DTH.dream={n:'꿈결 정원',hn:'꿈결',ic:'🌙',F:DRF,G:()=>DRGR,img:f=>`assets/dream/f${f}.webp?v=1`,P:()=>DRPOOL,CH:{},bz:'dream',clear:u=>dreamClear(u),n0:f=>f%10===0?1:3,fl:f=>`${f}층 · ${DRNM(f)}`,
  get boss(){return DRBOSS[DRF]},get mid(){const f=D&&D.floor;return f&&f<DRF&&DRBOSS[f]?f:-1},get midBoss(){return DRBOSS[D&&D.floor]||DRBOSS[10]}};
-BINFO.dream={t:'꿈에 나타난 환영',c:'#9ab8ff',min:['fairy','iwisp'],pats:['slam','charge','curse','charge']};
+BINFO.dream={t:'꿈에 나타난 환영',c:'#9ab8ff',min:['dr_wisp','dr_moth'],pats:['slam','charge','curse','charge']};
 WCAP_TH.dream=4;if(!DSORD.includes('dream'))DSORD.push('dream');
 const drOn=()=>!!(D&&D.th==='dream'&&D.dr),dreamOpen=()=>!!(S&&S.unlock&&S.unlock.dream),drS=()=>S.dream=S.dream||{best:0,rw:{}};
 function dreamUnlock(){S.unlock=S.unlock||{};S.unlock.dream=1;save()}
@@ -30,11 +45,11 @@ function dreamKill(u){if(!drOn())return false;const R0=D.dr;if(u.boss)R0.xp+=120
  return true}
 /* ----- 적 능력치 ----- */
 const drAvg=(()=>{let M=null;return()=>{if(M)return M;const L=[...new Set(DRP.flat())].map(k=>EN[k]);M={};for(const k of ['hp','atk'])M[k]=L.reduce((a,e)=>a+e[k],0)/L.length;return M}})();
-const DRBK={iboss:[.9,.8],kboss:[.9,.72],ros:[1.35,1.5]}; /* 보스마다 패턴 세기가 달라 맞추는 배율 [체력,공격] */
+const DRBK={iboss:[.9,.8],kboss:[.9,.72],ros:[1.35,1.5],dr_mb1:[1,1],dr_mb2:[1.05,1.05],dr_god:[1.4,1.5]}; /* 보스마다 패턴 세기가 달라 맞추는 배율 [체력,공격] */
 function drFoe(e){const f=D.floor,d=EN[e.type],hit=136+3.7*f,bh=690+11.2*f,bd=104+.95*f,df=dif(),Q=(v,a,b)=>Math.max(a,Math.min(b,v));
  let h,a,def;if(d.boss){const K=DRBK[e.type]||[1,1];def=hit*.3;h=hit*.82*(42+1.4*f)*K[0];a=(bh*(.16+.0075*f)+.6*bd)*K[1]}
  else{const A=drAvg();def=hit*.25;h=hit*.85*(2.2+.075*f)*Q(d.hp/A.hp,.75,1.35);a=(bh*(.055+.005*f)+.6*bd)*Q(d.atk/A.atk,.88,1.12)}
- e.maxhp=e.hp=Math.max(1,Math.round(h*df.hp));e.atk=Math.max(1,Math.round(a*df.atk));e.def=Math.round(def);e.spd=Math.round(8+f*.35);if(d.boss)e.name='환영의 '+d.n;return e}
+ e.maxhp=e.hp=Math.max(1,Math.round(h*df.hp));e.atk=Math.max(1,Math.round(a*df.atk));e.def=Math.round(def);e.spd=Math.round(8+f*.35);if(d.boss&&!d.drReal)e.name='환영의 '+d.n;return e}
 {const _m=mkFoe0;mkFoe0=function(){const e=_m.apply(this,arguments);return drOn()?drFoe(e):e}}
 {const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);if(D&&D.th==='dream'&&D.floor<DRF&&D.bossFloor){const b=D.units.find(u=>u.side==='e'&&u.boss),q=DRMAPS[D.floor-1][2];if(b){b.x=q[0]+3;b.y=q[1]+3;delete b.vx;delete b.vy;delete b.ax;delete b.ay}} /* 보스는 포탈 앞이 아니라 넓은 터 한가운데 */
  if(drOn()){const E=D.units.filter(u=>u.side==='e'&&!u.boss);for(const u of E)u._dx=102/E.length;const q=drS();if(D.floor>q.best){q.best=D.floor;save()}}return r}}
