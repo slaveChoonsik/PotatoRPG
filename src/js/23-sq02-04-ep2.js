@@ -263,7 +263,7 @@ Object.assign(ENMAT,{hbaby:'hide',hpump:'ess',hwigm:'hide',hmon:'metal',hdryer:'
 const CLINP={1:['hbaby','hpump','hwigm'],2:['hbaby','hpump','hmon','hwigm'],3:['hmon','hdryer','hwigm','hdrip'],4:['hdryer','hcap','hdrip','hmon'],5:['hbaby','hcap']};
 DTH.clinic={n:'연세탈모의원',ic:'💈',F:5,G:()=>CLING,img:f=>'assets/clinic/f'+f+'.jpg?v=1',P:()=>CLINP,CH:{},boss:'hboss',bz:'clinic',clear:u=>clinicClear(u),n0:f=>f===5?2:4+f};
 BINFO.clinic={t:'탈모 전문 병원 원장',c:'#c890ff',min:['hbaby','hbaby'],pats:['slam','charge','rock','slam']};
-const HB=(t,i=0)=>({n:'병원 원장',f:['assets/clinic/hboss_face.png?v=1','assets/clinic/hboss_face2.png?v=1','assets/clinic/hboss2_face.png?v=1','assets/clinic/hboss2_face2.png?v=1'][i],t});
+const HB=(t,i=0)=>({n:'병원 원장',f:['assets/clinic/hboss_face.png?v=1','assets/clinic/hboss_face2.png?v=1','assets/clinic/f2/0.png?v=1','assets/clinic/f2/5.png?v=1',...[0,1,2,3,4,5,6,7].map(k=>'assets/clinic/f2/'+k+'.png?v=1')][i],t});
 const MU=(t,i=0)=>({n:'머쉬',f:'assets/mush/face'+i+'.png?v=10',t});
 EPA.mush={im:'assets/mush/mush.png?v=2',cw:200,ch:200,ref:170,foot:8,runR:0,F:{idle:[3,4,5,6,7],stand:[0],back:[1],sideL:[2],sideR:[49],fw:[14,15,16,17,18,19],bw:[20,21,22,23,24,25],run:[8,9,10,11,12,13],bow:[26,27,28,29,30,31],give:[32,33,34,35],cast:[36,37,38,39,40,41],vanish:[42,43,44,45,46,47,48]}};
 WALKERS.mush=1;
@@ -287,7 +287,7 @@ function clinicClear(u){const first=!S.clinClear;S.clinClear=(S.clinClear||0)+1;
 function hRage(u){try{SFX.play('roar')}catch(_){}const d=document.createElement('div');d.id='hrage';d.innerHTML='<div class="hb"></div><img alt=""><b>원장 폭주!</b>';document.body.appendChild(d);const im=d.querySelector('img');let k=0;const tk=()=>{im.src='assets/clinic/hrage'+(k%4)+'.png?v=1';k++};tk();const iv=setInterval(tk,260);requestAnimationFrame(()=>d.classList.add('on'));if(D)D.shake={at:performance.now(),amp:8};try{dlog(`${u.name}이(가) 폭주해요! 공격력이 올라가요`,'red')}catch(_){}u.atk=Math.round(u.atk*1.12);setTimeout(()=>{d.classList.remove('on');setTimeout(()=>{clearInterval(iv);d.remove()},400)},1900)}
 async function ep2Phase(){const story=S.ep2&&S.ep2.temp&&!S.ep2.open;sqBgm('');try{SFX.play('drop')}catch(e){}
  await cutCG('assets/clinic/cg_wigoff.jpg?v=1',{ms:500});cutShake(400);await wait(2000);
- await cutCG('assets/clinic/cg_head.jpg?v=1',{ms:300});await epSay(HB('대머리인거 들킴 뭐임!!!!!',3));
+ await cutCG('assets/clinic/cg_head.jpg?v=1',{ms:300});await epSay(HB('대머리인거 들킴 뭐임!!!!!',3));await epSay(HB('보지 마!!! 이건 치료 과정의 일부라고!!!',8));
  if(story){await epSay(IN('탈모 전문 병원 원장이 대머리잖아.'),IN('광고지에 원장님이 직접 증명한다며…….'));S.ep2.st='07';save()}
  await cutCGHide(200);sqFlash(500,'#e0a0ff');cutShake(700);sqBgm(undefined);await sqCard('BOSS — 탈모 전문 병원 원장','PHASE 2','');if(D)D.dlgLock=false}
 /* 층 이동 훅: 5층 최초 입장 (EP.02 진행 중) */
