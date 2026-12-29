@@ -6595,6 +6595,8 @@ function bossScreen(x,cv){if(!D)return;const now=performance.now(),W=cv.width,H=
   /* 2026-12-27 휴대폰: 체력바가 왼쪽 파티 패널·오른쪽 층 표시와 겹치지 않게 폭을 줄이고, 보스와 겹치면 반투명하게 (자리는 늘 위쪽 그대로) */
   if(document.documentElement.classList.contains('mob')){const cr=cv.getBoundingClientRect();if(cr.width&&cr.height){const kx=W/cr.width,ky=H/cr.height;let L=0,R=W;for(const c of document.querySelectorAll('.dgn .pcards,.dgn .dfl,.dgn .dmmw')){const z=c.getBoundingClientRect();if(!z.height||(z.top-cr.top)*ky>by+bh+38*s)continue;const zl=(z.left-cr.left)*kx,zr=(z.right-cr.left)*kx;if((zl+zr)/2<W/2)L=Math.max(L,zr+10*s);else R=Math.min(R,zl-10*s)}const half=Math.min(W/2-L,R-W/2);if(half>0&&bw/2>half){bw=Math.max(W*.22,half*2);bx=(W-bw)/2}
    const [vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-2.5)*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B)*32)).y;if(T1>by-6*s&&T0<by+bh+38*s)x.globalAlpha=.5}}
+  /* 2026-12-29 점검: PC에서도 보스 머리가 체력바 밑에 들어가면 체력바를 반투명하게 */if(!document.documentElement.classList.contains('mob')){const [vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-(B>1?3.5:1))*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B)*32)).y;if(T1>by-6*s&&T0<by+bh+38*s)x.globalAlpha=.5}
+  D.bbR=[bx-8*s,by-6*s,bw+16*s,bh+38*s,now];
   x.fillStyle='rgba(0,0,0,.65)';x.fillRect(bx-8*s,by-6*s,bw+16*s,bh+38*s);
   x.font=`bold ${Math.round(13*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.fillStyle='#ffe0d0';x.fillText(`${b.name}${b.down?' · 그로기!':b.guard>0?' · 방어 태세':''}`,W/2,by+bh+16*s);
   x.fillStyle='#3a0a0a';x.fillRect(bx,by,bw,bh);const g=x.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#ff4a3a');g.addColorStop(1,'#ff9a5a');x.fillStyle=g;x.fillRect(bx,by,bw*r,bh);
@@ -6857,7 +6859,9 @@ function bMid(b){const [vx,vy]=vpos(b),B=b.big||1;return[(vx+B/2)*32,vy*32]}
 function bPill(x,cx,cy,txt,bg,fg){x.font=`bold 12px ${BFONT}`;const w=x.measureText(txt).width+14,h=18;x.fillStyle=bg;x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,cy-h/2,w,h,9);else x.rect(cx-w/2,cy-h/2,w,h);x.fill();x.strokeStyle='#000a';x.lineWidth=1.5;x.stroke();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+1);return w}
 // 월드 좌표 네모가 화면 위 UI(대장 카드·파티 카드·미니맵·층 표시)에 가리는지
 function bUiHit(x,l,t,r,b){try{const c=x.canvas,cr=c.getBoundingClientRect();if(!cr.width||!cr.height)return false;const m=x.getTransform(),kx=cr.width/c.width,ky=cr.height/c.height,P=(X,Y)=>[cr.left+(m.a*X+m.c*Y+m.e)*kx,cr.top+(m.b*X+m.d*Y+m.f)*ky],[L,Tp]=P(l,t),[R,B]=P(r,b);if(L<cr.left||R>cr.right||Tp<cr.top||B>cr.bottom)return true;/* 화면 밖도 가린 것으로 */
- for(const el of document.querySelectorAll('.dlead,.pcards,.dmmw,.dfl')){for(const z of [el,...el.children]){const q=z.getBoundingClientRect();if(q.width&&q.height&&q.left<R&&q.right>L&&q.top<B&&q.bottom>Tp)return true}}}catch(e){}return false}
+ /* 2026-12-29 점검: 위쪽 보스 체력바(캔버스에 그림, D.bbR)와 아래 단추줄·기록창·기술 단추도 가린 것으로 */
+ if(D&&D.bbR&&performance.now()-D.bbR[4]<600){const [bx,by,bw,bh]=D.bbR,ql=cr.left+bx*kx,qt=cr.top+by*ky,qr=ql+bw*kx,qb=qt+bh*ky;if(ql<R&&qr>L&&qt<B&&qb>Tp)return true}
+ for(const el of document.querySelectorAll('.dlead,.pcards,.dmmw,.dfl,.dgn .dbot,.dgn .dlogw,.dgn .u2act,.dgn .u2pad')){for(const z of [el,...el.children]){const q=z.getBoundingClientRect();if(q.width&&q.height&&q.left<R&&q.right>L&&q.top<B&&q.bottom>Tp)return true}}}catch(e){}return false}
 // 배지 글자 줄 높이: 위(보스 머리 위)에 두되 UI에 가리면 보스 발밑으로
 function bBadgeY(x,b,cx,top,w){const B=b.big||1,[vx,vy]=vpos(b),foot=(vy+B)*32,up=top-22,ok=(X,Y)=>!bUiHit(x,X-w/2,Y-40,X+w/2,Y+24);if(ok(cx,up))return [cx,up];/* 위가 가리면 보스 옆(오른쪽 → 왼쪽) → 발밑 순 */const my=(vy+B*.4)*32,R=(vx+B)*32+w/2+6,L=vx*32-w/2-6;if(ok(R,my))return [R,my];if(ok(L,my))return [L,my];const dn=foot+44;return ok(cx,dn)?[cx,dn]:[cx,up]}
 // 보스 머리 위 배지 (dBadges 안에서 그려짐)
@@ -6876,7 +6880,7 @@ function bBadge(x,T){if(D&&D.wave&&D.wave.cd>0){const o=D.units.find(z=>z.id===D
 // 바닥: 큰 보스 실제 칸 테두리 · 붙은 면 「공격 가능」 · 그로기 깜빡임 (dOverlay = 유닛 아래 층)
 function bCells(x,T,now){if(!D)return;for(const b of D.units){if(!b.boss||!b.on||b.hp<=0||!b.intro||b.surf)continue;const B=b.big||1;if(B<2&&!b.down)continue;const [vx,vy]=vpos(b),X=vx*T,Y=vy*T;
   x.save();const gl=b.down?.55+.45*Math.sin(now/110):.55;x.strokeStyle=b.down?`rgba(255,214,80,${gl})`:'rgba(255,214,110,.55)';x.lineWidth=b.down?3:1.5;x.setLineDash(b.down?[]:[6,4]);x.strokeRect(X+1.5,Y+1.5,B*T-3,B*T-3);x.setLineDash([]);
-  if(b.down){x.fillStyle=`rgba(255,214,80,${.10+.08*Math.sin(now/110)})`;x.fillRect(X,Y,B*T,B*T);x.font=`bold 12px ${BFONT}`;x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.strokeText('지금 때리세요',X+B*T/2,Y+B*T+12);x.fillStyle='#ffe07a';x.fillText('지금 때리세요',X+B*T/2,Y+B*T+12)}
+  if(b.down){x.fillStyle=`rgba(255,214,80,${.10+.08*Math.sin(now/110)})`;x.fillRect(X,Y,B*T,B*T);x.font=`bold 12px ${BFONT}`;x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';/* 2026-12-29 점검: 발밑 동료와 겹치지 않게 보스 칸 안쪽 아래에 */x.strokeText('지금 때리세요',X+B*T/2,Y+B*T-7);x.fillStyle='#ffe07a';x.fillText('지금 때리세요',X+B*T/2,Y+B*T-7)}
   const L=D.lead;if(L&&L.hp>0){const s=bSide(L,b);if(s>=0){const [dx,dy]=D4[s],lx=L.x*T+16,ly=L.y*T+16,ax=lx+dx*13,ay=ly+dy*13,k=.6+.4*Math.sin(now/160);x.fillStyle=`rgba(255,230,120,${.18*k})`;x.fillRect(L.x*T+1,L.y*T+1,T-2,T-2);x.fillStyle=`rgba(255,220,90,${.9*k})`;x.beginPath();x.moveTo(ax+dx*7,ay+dy*7);x.lineTo(ax-dy*6,ay+dx*6);x.lineTo(ax+dy*6,ay-dx*6);x.fill()}}
   x.restore()}}
 // u가 보스 b 칸에 붙어 있으면 b 쪽 방향(D4 인덱스), 아니면 -1
@@ -15378,7 +15382,7 @@ EN.lt_drum={...EN.slime,n:'퍼레이드 드러머',hp:Math.round(EN.slime.hp*3.2
 const LTP={1:['lt_dancer','cotton','icecream'],2:['lt_dancer','lt_drum','gift','teacup'],3:['lt_dancer','teacup','cotton','clockrab'],4:['lt_drum','card','sdia','gift'],5:['lt_drum','sclub','clockrab','marsh'],6:['lt_dancer','icecream','sundae','teacup'],7:['lt_dancer','lt_drum','crown','knight'],8:['lt_drum','parfait','clockrab','cotton'],9:['lt_dancer','lt_drum','crown','gift'],10:['lt_dancer','lt_drum']};
 /* 보스 */
 const LTB='assets/lotte/boss/';
-EN.ros={...EN.slime,n:'로젤리아',big:2,hp:EN.slime.hp*30,atk:Math.round(EN.slime.atk*3.6),def:EN.slime.def*3.6,xp:EN.slime.xp*26,gd:[260,340],boss:1,grid:null,ws:LTB+'ros.webp?v=1',S:200,lf:0,wf:{d:[0,1,2,3,4,5],u:[6,7,8,9,10,11],l:[6,7,8,9,10,11],a:[28,29,30,31]},pc:'#a0306a',pc2:'rgba(255,150,220,.35)',bc:['#ff7ad0','#ffd0f0','#ffe9a0','#ffffff'],full:LTB+'ros_full.png?v=1',src:LTB+'ros_full.png?v=1'};
+EN.ros={...EN.slime,n:'로젤리아',big:2,hp:EN.slime.hp*30,atk:Math.round(EN.slime.atk*3.6),def:EN.slime.def*3.6,xp:EN.slime.xp*26,gd:[260,340],boss:1,grid:null,ws:LTB+'ros.webp?v=1',S:200,lf:0,wf:{d:[0,1,2,3,4,5],u:[6,7,8,9,10,11],l:[6,7,8,9,10,11],a:[28,29,30,31]},pc:'#a0306a',pc2:'rgba(255,150,220,.35)',bc:['#ff7ad0','#ffd0f0','#ffe9a0','#ffffff'],full:LTB+'ros_full.png?v=2',src:LTB+'ros_full.png?v=2'};
 ENMAT.ros='ess';
 Object.assign(BNAME,{ros:'로젤리아'});Object.assign(BFACE,{ros:LTB+'f0.png?v=1'});Object.assign(BCAP,{ros:.45});
 const ROSK=1.25; /* 칸 200(이펙트가 칸 밖으로 안 나가게 키움) → 160칸 보스와 같은 크기로 보이게 */
@@ -15439,11 +15443,11 @@ BPAT.ros={cd:[4,3],
 /* 그리기 */
 function ltImg(x,im,cx,cy,w,a=1,rot=0,flip=false){if(!im.complete||!im.naturalWidth)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();x.globalAlpha=Math.max(0,Math.min(1,a));x.translate(cx,cy);if(rot)x.rotate(rot);if(flip)x.scale(-1,1);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
 function ltFloor(x,T,now){if(!D||D.th!=='lotte')return;const W=D.warn;
- if(D.ltBig){const b=D.units.find(z=>z.id===D.ltBig.u&&z.on);if(b){const [cx,cy]=bCen(b);x.save();x.globalCompositeOperation='lighter';ltImg(x,LTX('bigc'),(cx+.5)*T,(cy+.5)*T,T*13.5,.45+.25*Math.sin(now/170),now/4000);x.restore()}}
+ if(D.ltBig){const b=D.units.find(z=>z.id===D.ltBig.u&&z.on);if(b){const [cx,cy]=bCen(b);/* 2026-12-29 점검: 원래 'lighter'+옅은 투명이라 빨간 칸 위에서 마법진이 안 보였음 → 보통 합성으로 또렷하게, 위험 범위(13칸)에 맞춰 둥글게, 안전한 바로 옆 칸은 초록 테두리 */const im=LTX('bigc'),B=b.big||1,R=(B/2+6)*T,X0=(cx+.5)*T,Y0=(cy+.5)*T;if(im.complete&&im.naturalWidth){x.save();x.globalAlpha=.62+.2*Math.sin(now/170);x.translate(X0,Y0);x.rotate(now/4000);x.drawImage(im,-R,-R,R*2,R*2);x.restore()}x.save();x.strokeStyle='rgba(255,90,190,.9)';x.lineWidth=3;x.setLineDash([8,6]);x.lineDashOffset=-now/40;x.strokeRect(X0-R,Y0-R,R*2,R*2);const r=(B/2+1)*T;x.strokeStyle='rgba(120,255,160,.95)';x.lineWidth=3;x.setLineDash([]);x.strokeRect(X0-r,Y0-r,r*2,r*2);x.restore()}}
  if(D.ltRib){const b=D.units.find(z=>z.id===D.ltRib.u&&z.on);if(b){const [cx,cy]=bCen(b);for(let i=0;i<3;i++)ltImg(x,LTX('swirl'),(cx+.5)*T,(cy+.5)*T,T*(6+i*1.2),.55,now/600+i*2.1)}}
  if(W&&W.k==='ltstar'&&D.ltStar)for(const [X,Y] of D.ltStar.c)ltImg(x,LTX('circle'),X*T+T/2,Y*T+T/2+T*.15,T*1.6,.7+.3*Math.sin(now/140+X));
  if(W&&W.k==='ltfire'&&D.ltFire)for(const [X,Y] of D.ltFire.c){x.save();x.globalCompositeOperation='lighter';ltImg(x,LTX('circle'),X*T+T/2,Y*T+T/2,T*3.2,.45+.2*Math.sin(now/150+Y));x.restore()}
- if(W&&W.k==='lthorse'&&D.ltHorse){const h=D.ltHorse,pul=.35+.2*Math.sin(now/120);x.save();x.fillStyle=`rgba(255,170,230,${pul*.5})`;if(h.vert)x.fillRect(h.line*T,0,T*2,T*32);else x.fillRect(0,h.line*T,T*48,T*2);x.restore()}}
+ if(W&&W.k==='lthorse'&&D.ltHorse){/* 2026-12-29 점검: 원래 얇고 흐려서 안 보였음 → 진한 칠 + 흰 점선 테두리 + 목마가 달려올 길에 희미한 목마 */const h=D.ltHorse,pul=.5+.2*Math.sin(now/120);x.save();x.fillStyle=`rgba(255,80,190,${pul*.55})`;const R=h.vert?[h.line*T,0,T*2,T*32]:[0,h.line*T,T*48,T*2];x.fillRect(...R);x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.setLineDash([10,6]);x.lineDashOffset=-now/30;x.strokeRect(R[0]+1,R[1]+1,R[2]-2,R[3]-2);x.restore();const n=h.vert?6:9;for(let i=0;i<n;i++){const p=((now/2600+i/n)%1);if(h.vert)ltImg(x,LTX('horse'),(h.line+1)*T,p*32*T,T*2,.35,Math.PI/2);else ltImg(x,LTX('horse'),p*48*T,(h.line+1)*T-T*.2,T*2,.35)}}}
 function ltTop(x,T,now){if(!D||D.th!=='lotte')return;const W=D.warn;
  /* 떨어지기 전 하늘의 별 */
  if(W&&W.k==='ltstar'&&D.ltStar){const e=(now-D.ltStar.at)/1000;for(const [X,Y] of D.ltStar.c){const k=(Math.sin(e*3+X)+1)/2;ltImg(x,LTX('star2'),X*T+T/2+T*.6,Y*T-T*(2.2+k*.4),T*1.7,.85,-.5)}}
