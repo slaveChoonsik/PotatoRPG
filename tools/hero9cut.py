@@ -36,8 +36,13 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'banana':('hero4ban','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바나나 대머리
  'ramen':('hero4ram','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 라면 대머리
  'windsw':('hero4wind','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50),   # 2026-12-27 바람검사 대머리(공격 줄이 큰 그림 아래까지 옴)
+ 'sonnet':('h5_sonnet','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.40),   # 2026-12-29 ★5 소넷
+ 'bfairy':('h3_bfairy','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 나비 요정 대머리
+ 'scholarb':('h3_scholarb','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 학자 대머리(금테 안경)
+ 'duke':('h3_duke','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 북부대공 대머리
+ 'techw':('h3_techw','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 테크웨어 대머리
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
-SKIN={'a20','pierrot','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
+SKIN={'bfairy','scholarb','duke','techw','a20','pierrot','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
@@ -54,7 +59,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'a20','pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
+BARCLR={'sonnet','bfairy','scholarb','duke','techw','a20','pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -256,6 +261,7 @@ def strip(F,out,s):
     Wd.save(O+out);return w,h,len(G)
 HITROW={'pierrot':0,'a20':0}
 DOMEROW={'a20':2}   # 보호막 돔으로 쓸 이펙트 시트 줄(기본 2줄)   # 명중 이펙트로 쓸 이펙트 시트 줄(기본 4줄)
+HIT3={'bfairy','scholarb','duke','techw'}   # 2026-12-29 ★3: 이펙트 시트 1줄을 명중 이펙트로도
 def fx(k):
     d,sh,acq,fxs,ult,fr=H[k];M={}
     if ult:
@@ -272,6 +278,7 @@ def fx(k):
             b=rowbase(S,l,C,r,ch);F+=[cell(S,l,C,r,c,ch,cw,b+8,312,262,50) for c in range(4)]
         M[k]=strip(F,f'fx/circ/{k}.png',.86)
         b=rowbase(S,l,C,2,ch);M[k+'_dome']=strip([cell(S,l,C,2,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_dome.png',.8)
+        if k in HIT3: b=rowbase(S,l,C,0,ch);M[k+'_hit']=strip([cell(S,l,C,0,c,ch,cw,b+8,300,250,40) for c in range(4)],f'fx/circ/{k}_hit.png',.8)
     print(k,M)
 if __name__=='__main__':
     import sys
