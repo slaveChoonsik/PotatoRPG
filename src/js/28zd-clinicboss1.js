@@ -12,8 +12,7 @@ EN.hboss.pose=function(u,now){
  return null};
 /* 치료 의자·인턴·진단처럼 예고 없이 바로 쓰는 패턴은 손가락 튕기기 */
 {const _s=BPAT.hboss.start;BPAT.hboss.start=function(u){const r=_s.apply(this,arguments);try{if(r&&u.type==='hboss'&&!(D.warn&&D.warn.u===u.id))u.snapAt=performance.now()}catch(e){}return r}}
-/* 50%에서 2막으로 넘어갈 때: 장면 전에 전장에서 가발이 날아가는 동작을 먼저 보여 줌(1막 그림으로) */
-{const _e=ep2Phase;ep2Phase=async function(){try{const b=D&&D.units.find(z=>z.on&&z.type==='hboss2');if(b){try{sqBgm('')}catch(e){}b.wigAt=performance.now();try{SFX.play('warn')}catch(e){}await wait(1700);b.wigAt=0}}catch(e){}return _e.apply(this,arguments)}}
+/* 2026-12-30 사용자 「넘어졌을 때 가발 표현 별로, 그 가발 에셋은 쓰지 말 것」 → 전장에서 가발이 날아가는 동작(28~31칸 wigAt)은 안 씀. 바로 원래 전환 장면 */
 {const _bd=bigDraw;bigDraw=function(x,u){if(u&&u.type==='hboss2'&&u.wigAt){u.type='hboss';try{return _bd.apply(this,arguments)}finally{u.type='hboss2'}}return _bd.apply(this,arguments)}}
 /* 원장 2막 특수 동작(2026-12-29 사용자 시트 4×4 → boss2.webp 24~39칸): 24~27 샴푸(지금 패턴엔 안 씀) · 28~31 머리 광내기 → 번쩍(반사광 예고) · 32~35 집게(모발 이식 예고) · 36~39 벽에 부딪혀 넘어짐(그로기) */
 EN.hboss2.pose=function(u,now){

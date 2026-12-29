@@ -12,10 +12,10 @@ function ateTick(){const b=S.buff;if(b&&!b.ct){b.ct=1;ateN();S.rec.ate=(S.rec.at
 const SQ35P=[.592,.735],SQ35M=[.655,.765];
 function sq35Npc(){return cutAct('sb35','baldB',SQ35P[0],SQ35P[1],'sit',{ms:900,free:1,mark:1,seq:[26,26,26,27]})}
 function sqAsk2(q,L,auto){return new Promise(res=>{const d=cutOv('sq11c'),t0=performance.now();try{SFX.play('open')}catch(e){}
- d.innerHTML=`<div class="bx" role="dialog" aria-label="선택"><p>${q}</p>${L.map((t,i)=>`<button data-c="${i+1}"><b>${i+1}</b><span>${t}</span></button>`).join('')}</div>`;
- const go=v=>{if(d._gone||performance.now()-t0<350)return;d._gone=1;removeEventListener('keydown',kd,true);try{SFX.play('event')}catch(e){}d.classList.add('out');setTimeout(()=>{d.remove();res(+v)},220)};
+ d.innerHTML=`<div class="bx" role="dialog" aria-label="선택"><p>${q}</p>${L.map((t,i)=>{const o=typeof t==='object'&&t?t:{t};return `<button data-c="${i+1}"${o.off?' disabled':''}><b>${i+1}</b><span>${o.t}</span></button>`}).join('')}</div>`;
+ const off=i=>{const o=L[i-1];return !!(o&&typeof o==='object'&&o.off)},go=v=>{if(d._gone||off(+v)||performance.now()-t0<350)return;d._gone=1;removeEventListener('keydown',kd,true);try{SFX.play('event')}catch(e){}d.classList.add('out');setTimeout(()=>{d.remove();res(+v)},220)};
  const kd=e=>{const n=+e.key;if(n>=1&&n<=L.length)go(n);if(!['Tab','Enter',' '].includes(e.key)){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',kd,true);
- d.onclick=e=>{const b=e.target.closest('[data-c]');if(b)go(b.dataset.c)};if(window.SQ11AUTO)setTimeout(()=>go(window.SQASKPICK||auto||1),700)})}
+ d.onclick=e=>{const b=e.target.closest('[data-c]');if(b)go(b.dataset.c)};if(window.SQ11AUTO)setTimeout(()=>{let v=window.SQASKPICK||auto||1;if(off(v))v=L.findIndex((o,i)=>!off(i+1))+1;go(v)},700)})}
 async function sq35Set(){e4Cut();T2.goal=null;await imgReady(EPA.baldB.im,3000);if(!CUT.acts.sb35)sq35Npc();CUT.acts.sb35.mark=0;const q=cutSnap(T2P.rest,...SQ35M);if(Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.02)await cutWalk('me',q[0],q[1],{spd:.2});cutFace('me',3)}
 /* ---------- 소개팅 자리 ---------- */
 async function sq35a(){sq35St('STARTED');await sq35Set();
