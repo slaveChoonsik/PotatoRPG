@@ -27,6 +27,11 @@ function chStun(b,why){if(!b||b.hp<=0)return;b.down=2;b.brk=0;if(D.warn&&D.warn.
 /* 원장·동료와 떨어진 빈 칸 */
 function chSpot(b,minB,minA,R=9){const [cx,cy]=bCen(b);for(let i=0;i<300;i++){const x=Math.round(cx+(Math.random()*2-1)*R),y=Math.round(cy+(Math.random()*2-1)*R);if(!dWalk(x,y)||occAt(x,y))continue;if(Math.hypot(x-cx,y-cy)<minB)continue;if(chAl().some(a=>Math.max(Math.abs(a.x-x),Math.abs(a.y-y))<minA))continue;return[x,y]}return null}
 /* 2026-12-29 점검: 칸이 화면 UI(파티 카드·체력바·아래 단추)에 가리는지 — 마지막 그리기 때의 변환으로 */
+/* 2026-12-29 다시 점검: 샴푸 뒤 추격이 한 칸씩 곧장만 다가가서 기둥·침대에 막히면 그 자리에 멈췄음 → 큰 몸 그대로 길 찾기(가까운 길의 첫 칸) */
+function chChase(u,L){const B=u.big||2,K=(x,y)=>x+','+y,ok=(x,y)=>typeof bigFree==='function'?bigFree(x,y,B,u):dWalk(x,y),near=(x,y)=>{const dx=L.x<x?x-L.x:L.x>x+B-1?L.x-x-B+1:0,dy=L.y<y?y-L.y:L.y>y+B-1?L.y-y-B+1:0;return dx+dy};
+ if(near(u.x,u.y)<=1)return;const seen=new Map([[K(u.x,u.y),null]]);let q=[[u.x,u.y]],best=null,bd=near(u.x,u.y);
+ for(let d=0;d<24&&q.length&&seen.size<3000;d++){const nq=[];for(const [x,y] of q)for(const [dx,dy] of D4){const nx=x+dx,ny=y+dy,k=K(nx,ny);if(seen.has(k)||!ok(nx,ny))continue;seen.set(k,K(x,y));const n=near(nx,ny);if(n<bd){bd=n;best=k}if(n<=1){q=[];nq.length=0;break}nq.push([nx,ny])}if(bd<=1)break;q=nq}
+ if(!best)return bigChase(u,L);let k=best,st=K(u.x,u.y);while(seen.get(k)&&seen.get(k)!==st)k=seen.get(k);const [nx,ny]=k.split(',').map(Number);stepUnit(u,nx,ny)}
 function chUi(X,Y){try{const m=D&&D._m;if(!m||typeof bUiHit!=='function')return false;const x={canvas:D._cv,getTransform:()=>m};return bUiHit(x,X*32-16,Y*32-40,X*32+48,Y*32+32)}catch(e){return false}}
 function chGone(u,msg){u.on=false;u.hp=0;chFx({k:'puff',x:u.x,y:u.y,dur:500});if(msg)dlog(msg)}
 function chSum(b,t,n,o,minB,minA){let k=0;for(let i=0;i<n;i++){const p=chSpot(b,minB,minA);if(!p)continue;const f=bSpawn(t,p[0],p[1],Object.assign({},o));if(!f)continue;f.aware=true;if(o.hpk){f.maxhp=Math.max(1,Math.round(f.maxhp*o.hpk));f.hp=f.maxhp}k++}return k}
@@ -146,7 +151,7 @@ function wigAI(u,b){if(Math.random()<.5)return;const ds=D4.slice().sort(()=>Math
  for(const [dx,dy] of ds.slice(0,3)){if(dWalk(u.x+dx,u.y+dy)&&!occAt(u.x+dx,u.y+dy)){stepUnit(u,u.x+dx,u.y+dy);break}}}
 {const _e=eAI;eAI=function(u){if(u&&u.clk&&D){const b=chB();try{if(u.clk==='chair')chairAI(u,b);else if(u.clk==='intern')internAI(u,b);else if(u.clk==='wig')wigAI(u,b)}catch(e){console.error(e)}return}
  /* 샴푸 뒤 4턴: 원장이 치료기를 휘두르며 쫓아옴(멀어도) */
- if(u&&(u.type==='hboss')&&D&&D.ch2&&D.ch2.chase>=D.turn&&!(D.warn&&D.warn.u===u.id)&&!(u.down>0)&&D.lead&&man(u,D.lead)!==1&&!(u.binv&&D.turn<=u.binv)){/* 2026-12-29 점검: 옆 동료를 때리느라 제자리에 서 있지 않게 리더 쪽으로 먼저 움직임 */const x0=u.x,y0=u.y;bigChase(u,D.lead);if(u.x===x0&&u.y===y0&&bossTurn(u))return;return}
+ if(u&&(u.type==='hboss')&&D&&D.ch2&&D.ch2.chase>=D.turn&&!(D.warn&&D.warn.u===u.id)&&!(u.down>0)&&D.lead&&man(u,D.lead)!==1&&!(u.binv&&D.turn<=u.binv)){/* 2026-12-29 점검: 옆 동료를 때리느라 제자리에 서 있지 않게 리더 쪽으로 먼저 움직임 */const x0=u.x,y0=u.y;chChase(u,D.lead);if(u.x===x0&&u.y===y0&&bossTurn(u))return;return}
  return _e.apply(this,arguments)}}
 /* 가발은 맞으면 밀려남(피해 없음) */
 {const _h=hit;hit=function(u,t,m,o){if(t&&t.clk==='wig'&&u&&u.side==='a'){const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);let n=0;if(t._pT!==D.turn||!t._pN){for(let i=0;i<2;i++){const X=t.x+dx,Y=t.y+dy;if(!(dx||dy)||!dWalk(X,Y)||occAt(X,Y))break;t.ax=t.x;t.ay=t.y;t.at=performance.now();t.x=X;t.y=Y;n++}t._pT=D.turn;t._pN=1}if(n)dpop(t.id,'튕겨남!','skill');return 0}return _h.apply(this,arguments)}}
