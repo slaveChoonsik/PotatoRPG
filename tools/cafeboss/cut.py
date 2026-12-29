@@ -1,4 +1,4 @@
-# 사용자 그림(2026-12-29) → assets/boss/sg_*.webp   사용: cut.py 원본폴더 출력폴더   (ing·sheet·plate·parfait·boom.png)
+# 사용자 그림(2026-12-29) → assets/boss/sg_*.webp   사용: cut.py 원본폴더 출력폴더   (ing·sheet·plate·parfait·boom·mac.png)
 import sys,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -46,3 +46,5 @@ for f in range(8):
     ids=[j+1 for j,(cy,cx) in enumerate(cm) if int(cy//H)*4+min(3,int((cx+(6 if cy>H else 0))//W))==f];m=np.isin(lab,ids);b=a.copy();b[...,3]*=m;ox=int((f%4)*W+W/2);oy=int((f//4)*H+H/2-(0 if f<4 else 0));R=244
     c=np.zeros((2*R,2*R,4));ys=slice(max(0,oy-R),min(a.shape[0],oy+R));xs=slice(max(0,ox-R),min(a.shape[1],ox+R));c[ys.start-(oy-R):ys.stop-(oy-R),xs.start-(ox-R):xs.stop-(ox-R)]=b[ys,xs];print('boom',f,bb(c));P.paste(shrink(c,300,300),(f*300,0))
 P.save(f'{O}/sg_boom.webp',quality=90)
+# 마카롱 벽(왼쪽 것) — 높이 720
+a=clean(load('mac'));x0,y0,x1,y1=bb(a);print('mac',(x0,y0,x1,y1));shrink(a[y0:y1,x0:x1],round(720*(x1-x0)/(y1-y0)),720).save(f'{O}/sg_mac.webp',quality=92)

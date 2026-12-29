@@ -9,7 +9,7 @@ def grid(n):
 def put(a,m,c,al=255): a[m]=[*c,al]
 def outline(a,c=(70,16,40),w=1):
     m=a[...,3]>0;e=nd.binary_dilation(m,iterations=w)&~m;a[e]=[*c,255];return a
-USER={'sg_berry','sg_choco','sg_cherry','sg_whip','sg_lemon','sg_blue','sg_plate','sg_sheet','sg_parfait'}   # 사용자 그림으로 바뀐 것(cut.py) — 덮어쓰지 않음
+USER={'sg_berry','sg_choco','sg_cherry','sg_whip','sg_lemon','sg_blue','sg_plate','sg_sheet','sg_parfait','sg_mac'}   # 사용자 그림으로 바뀐 것(cut.py) — 덮어쓰지 않음
 def save(a,n):
     if n in USER:return
     return save0(a,n)

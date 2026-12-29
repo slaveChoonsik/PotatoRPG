@@ -3,7 +3,7 @@
    「주문하신 디저트 나왔습니다」 : 2페이지 체력 절반(전체 25%)에 한 번. 주문서 순서대로 재료 3개를 밟기(10초). 성공 = 슈가가 먹느라 3턴 무방비(그로기 u.down 재사용) / 틀리거나 시간 초과 = 광역 폭발.
    - 하는 동안 D.sgg 가 켜져 있고 턴이 멈춤(move·pAct·worldTurn 을 감쌈): 슈가는 무적이고 때리지 않음, 다른 몹은 잠깐 치워 둠(G.hid). 리더만 턴 없이 걸어 다니고 동료는 발자국을 따라옴.
    - 시간은 대사창·메뉴가 열려 있거나 화면을 떠나면 멈춤.
-   - 그림: 재료 6개·접시·주문서·파르페·크림 폭발은 사용자 그림(2026-12-29, tools/cafeboss/cut.py 원본폴더 assets/boss), 마카롱 벽 sg_mac 은 임시(art.py) → 사용자 그림이 오면 같은 이름으로 교체. */
+   - 그림: 재료 6개·접시·주문서·파르페·크림 폭발·마카롱 벽은 사용자 그림(2026-12-29, tools/cafeboss/cut.py 원본폴더 assets/boss). */
 const SGOSEC=10,SGODEC=2;                                      // 주문서: 제한 시간(초)·가짜 재료 수
 const SGMR=7,SGMH=3,SGMMS=700;                                 // 마카롱: 가운데에서 벽까지 칸 수·위아래 칸 수·한 칸 좁혀 오는 시간(ms)
 const SGING=['berry','choco','cherry','whip','lemon','blue'],SGINGN={berry:'딸기',choco:'초콜릿',cherry:'체리',whip:'생크림',lemon:'레몬',blue:'블루베리'};
@@ -82,7 +82,7 @@ function sggFloor(x,T,now){const G=D.sgg;if(!G)return;x.save();
  x.restore()}
 /* 벽 위치(칸, 소수) — 한 칸씩 쿵쿵 밀려옴 */
 function sggWall(G){if(G.st!=='run'){const k=G.st==='ready'?Math.min(1,G.t/700):0;return -(1-k)*(1-k)*7}const f=(G.t-G.p*SGMMS)/200;return G.p?G.p-1+Math.min(1,f*f*(3-2*Math.min(1,f)))||G.p:0}
-function sggMacDraw(x,T,cx,cy,q,a){const im=sgIm('mac');if(!im)return;const w=T*122/32,h=T*272/32,Y=(cy+.5)*T-h/2;x.save();x.imageSmoothingEnabled=false;if(a!=null)x.globalAlpha=a;const l=(cx-SGMR+q)*T+5,r=(cx+SGMR+1-q)*T-5;x.fillStyle='rgba(60,6,30,.25)';x.fillRect(l-w*.8,Y+h-T*.5,w*.7,T*.35);x.fillRect(r+w*.1,Y+h-T*.5,w*.7,T*.35);x.drawImage(im,l-w,Y,w,h);x.save();x.translate(r+w,Y);x.scale(-1,1);x.drawImage(im,0,0,w,h);x.restore();x.restore()}
+function sggMacDraw(x,T,cx,cy,q,a){const im=sgIm('mac');if(!im)return;const h=T*8.7,w=h*im.naturalWidth/im.naturalHeight,Y=(cy+.5)*T-h/2;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(a!=null)x.globalAlpha=a;const l=(cx-SGMR+q)*T+4,r=(cx+SGMR+1-q)*T-4;x.fillStyle='rgba(60,6,30,.25)';x.fillRect(l-w*.8,Y+h-T*.5,w*.7,T*.35);x.fillRect(r+w*.1,Y+h-T*.5,w*.7,T*.35);x.drawImage(im,l-w,Y,w,h);x.save();x.translate(r+w,Y);x.scale(-1,1);x.drawImage(im,0,0,w,h);x.restore();x.restore()}
 /* ----- 그리기: 캐릭터 위 ----- */
 function sggTop(x,T,now){const G=D.sgg;if(G){x.save();
   if(G.k==='order'){for(const [i,z] of G.its.entries()){const cx=z.x*T+T/2,cy=z.y*T+T/2;if(z.got)continue;const e=Math.min(1,Math.max(0,(now-z.at)/260));if(e<=0)continue;const on=D.lead&&D.lead.x===z.x&&D.lead.y===z.y;sgPut(x,z.k,cx,cy-T*.12-(1-e)*T*2+Math.sin(now/240+i)*2.4,T*1.12,{a:on?.5:e})}}
