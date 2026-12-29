@@ -16738,6 +16738,8 @@ Object.assign(TR2,{
  scholarb:{n:'검증된 가설',d:k=>`방어력 감소인 적에게 주는 피해 +${tr2P(20,k)}%`,atk(u,t,c){return t.st&&t.st.armBreak?{m:1+.2*c}:null}},
  duke:{n:'대공의 품격',d:k=>`주는 피해 +${tr2P(10,k)}%, 공격력이 오른 동안 치명타 확률 +${tr2P(10,k)}%`,atk(u,t,c){return{m:1+.1*c,c:u.st&&u.st.atkUp?.1*c:0}}},
  techw:{n:'오버클럭',d:k=>`공격력이 오른 동안 주는 피해 +${tr2P(18,k)}%`,atk(u,t,c){return u.st&&u.st.atkUp?{m:1+.18*c}:null}}})}
+/* 연세탈모의원 몹 새 그림(2026-12-29 사용자 시트 A, tools/mob10cut.py N9=1) — 6종. 두피 광선 캡(hcap)은 시트 B 대기, 그 전엔 옛 그림 */
+for(const k of ['hbaby','hpump','hwigm','hmon','hdryer','hdrip'])if(EN[k])Object.assign(EN[k],{ws:'assets/clinic/m/'+k+'.png?v=1',S:120,lf:1,wf:{d:[0,1,2,3],u:[0,1,2,3],l:[0,1,2,3],a:[4,5,6,7]},hurt:8,src:'assets/clinic/m/'+k+'_full.png?v=1',full:'assets/clinic/m/'+k+'_full.png?v=1',atk2:1});
 /* ===== 모바일 가로 화면 ===== */
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
