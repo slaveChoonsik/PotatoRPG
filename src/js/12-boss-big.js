@@ -253,6 +253,7 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  const land=e>=380&&e<760?(e-380)/380:1,squash=land<1?1+.28*Math.sin(land*Math.PI)*(1-land):1+.04*Math.sin(now/260);let sx=squash,sy=2-squash;
  let fr=0;const L=(rage?{d:[q.rage]}:q.wf).d;const mv=u.ax!=null&&(now-(u.at||0))/STEP<1;fr=L[Math.floor(now/(mv?140:420))%L.length];
  if(q.hf&&u.hitAt&&now-u.hitAt<330)fr=q.hf[Math.min(q.hf.length-1,Math.floor((now-u.hitAt)/110))];
+ /* 공격 동작이 있는 보스(af): 패턴이 터질 때 0.6초, 예고 중엔 준비 자세 */if(q.af){const e3=u.atkAt?now-u.atkAt:9e9;if(e3<600)fr=q.af[Math.min(q.af.length-1,Math.floor(e3/110))];else if(D.warn&&D.warn.u===u.id&&D.warn.cd<=1)fr=q.af[0]}
  if(u.type==='hboss2'&&!u.rgShown&&u.hp>0&&u.hp/u.maxhp<.35){u.rgShown=1;hRage(u)}
  if(u.hitAt&&now-u.hitAt<200&&Math.floor(now/50)%2)x.globalAlpha=.6;
  {let im2=im,S2=q.S||120,fr2=fr,fl=u.face===1;if(u.type==='octo'){const hb=GIMG('assets/mart/octo_hb.png?v=1'),W_=D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt',e2=u.hbAt?now-u.hbAt:9e9;if(hb.complete&&hb.naturalWidth&&(W_||e2<1300)){im2=hb;S2=200;fl=u.face===3;fr2=e2<1300?[5,6,7,7,8,9,10,11,12][Math.min(8,Math.floor(e2/145))]:4;if(e2>=1300){sx=1;sy=1}}}

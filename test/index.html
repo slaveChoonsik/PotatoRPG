@@ -2068,6 +2068,9 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 #pkov .pkmyr i{font-size:12px;font-style:normal;color:#fff;background:#7a2030;border-radius:8px;padding:0 6px;text-shadow:none}
 /* 내 자리는 카드가 아래로 빠져 낮으니 족보·딴 칩을 위아래로 나눔 */
 #pkov .pks.p0 .pkhand{top:auto;bottom:50%}#pkov .pks.p0 .pkwon{top:50%}
+/* 슈가 실시간 패턴(28z-cafegame.js) 동안: 바닥 틈·재료가 가려지지 않게 아래쪽 창을 흐리게 */
+body.sggon .dlogw,body.sggon .dbot{opacity:.12!important;transition:opacity .25s;pointer-events:none}
+body.sggon .u2act{opacity:.35!important;transition:opacity .25s}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -5300,6 +5303,7 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  const land=e>=380&&e<760?(e-380)/380:1,squash=land<1?1+.28*Math.sin(land*Math.PI)*(1-land):1+.04*Math.sin(now/260);let sx=squash,sy=2-squash;
  let fr=0;const L=(rage?{d:[q.rage]}:q.wf).d;const mv=u.ax!=null&&(now-(u.at||0))/STEP<1;fr=L[Math.floor(now/(mv?140:420))%L.length];
  if(q.hf&&u.hitAt&&now-u.hitAt<330)fr=q.hf[Math.min(q.hf.length-1,Math.floor((now-u.hitAt)/110))];
+ /* 공격 동작이 있는 보스(af): 패턴이 터질 때 0.6초, 예고 중엔 준비 자세 */if(q.af){const e3=u.atkAt?now-u.atkAt:9e9;if(e3<600)fr=q.af[Math.min(q.af.length-1,Math.floor(e3/110))];else if(D.warn&&D.warn.u===u.id&&D.warn.cd<=1)fr=q.af[0]}
  if(u.type==='hboss2'&&!u.rgShown&&u.hp>0&&u.hp/u.maxhp<.35){u.rgShown=1;hRage(u)}
  if(u.hitAt&&now-u.hitAt<200&&Math.floor(now/50)%2)x.globalAlpha=.6;
  {let im2=im,S2=q.S||120,fr2=fr,fl=u.face===1;if(u.type==='octo'){const hb=GIMG('assets/mart/octo_hb.png?v=1'),W_=D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt',e2=u.hbAt?now-u.hbAt:9e9;if(hb.complete&&hb.naturalWidth&&(W_||e2<1300)){im2=hb;S2=200;fl=u.face===3;fr2=e2<1300?[5,6,7,7,8,9,10,11,12][Math.min(8,Math.floor(e2/145))]:4;if(e2>=1300){sx=1;sy=1}}}
@@ -16325,6 +16329,248 @@ CIRK.a20boost=1;CIRC.a20=[268,268,16,.84,.92];CIRC.a20_dome=[240,232,4,.86,.9];H
 ACQL.a20='A20 라이트 장비 착용 완료! 오늘도 최신형으로 파티를 서포트합니다! …이 장비 얘기 좀 더 들어 볼래요?';
 BFXJ.a20porter={pr:'cm_p',h:'smi_hit',c:'burst_star'};
 TR2.a20={n:'풀 충전 모드',d:k=>`보호막이 있는 아군에게 주는 회복량 +${tr2P(20,k)}%`,heal(u,t,amt,c){return t.st&&t.st.shield&&t.st.shield.v>0?1+.2*c:1}}}
+/* ===================== 디저트카페 「파티시에 슈가」 패턴 리마스터 (2026-12-29 사용자) =====================
+   17c 의 BPAT.cboss 를 덮어씀(컨베이어·디저트 굽기·설탕 폭발은 안 씀). 배달 졸개·오븐·믹서는 그대로 이어 씀.
+   - 1막 「오늘의 코스」(4턴 간격): 롤케이크 굴리기(두 줄) → 도넛 링(가운데 구멍이 안전) → 생크림 짜기(부채꼴 — 3번 때리거나 궁극기로 끊을 수 있는 유일한 패턴)
+   - 2막 「디저트 폭주」(체력 50%, 3턴 간격): 케이크 커팅(상하좌우 조각 → 대각선 조각) → 딸기 토핑(발밑 십자) → 롤케이크 두 개(가로+세로) → 도넛 링 + 가운데
+   - 피할 시간은 원장(27k)과 같은 기준: 한 칸이면 2턴, 두 칸 넘게 움직여야 하면 3턴.
+   - 그림: assets/boss/sg_{roll,donut,cake,berry,cream}.webp (tools/cafeboss/art.py 가 만듦, berry 는 사용자 그림 cut.py). 도넛·케이크는 반지름 5.1칸·4.9칸 기준.
+   - 굴러오고 떨어지는 것이 "닿는 순간"에 피해 숫자·맞는 번쩍임이 뜨도록 sgHit 가 시각을 늦춤(계산은 바로). */
+EN.cboss.af=[7,8,9,10,11];                                    // 포크 공격 동작(12-boss-big bigDraw: u.atkAt 뒤 0.6초, 예고 중엔 첫 장)
+const SGC={cream:'206,20,104',roll:'206,16,70',donut:'214,20,112',cut:'200,8,70',berry:'206,8,46'};
+const SGR=5.1,SGCR=4.9;                                       // 도넛·케이크 반지름(칸)
+const sgAl=()=>onMap('a').filter(a=>a.hp>0);
+const sgIm=k=>bpI('sg_'+k);
+function sgPut(x,k,cx,cy,w,o={}){const im=sgIm(k);if(!im)return;const h=w*im.naturalHeight/im.naturalWidth;x.save();if(o.a!=null)x.globalAlpha*=Math.max(0,Math.min(1,o.a));x.imageSmoothingEnabled=im.naturalWidth===128;/* 128px = 사용자 그림(줄여 그림) */x.imageSmoothingQuality='high';x.translate(cx,cy);if(o.r)x.rotate(o.r);x.scale(o.sx||1,o.sy||1);x.drawImage(im,-w/2,o.b?-h:-h/2,w,h);x.restore()}
+function sgFx(o){(D.sgfx=D.sgfx||[]).push(Object.assign({at:performance.now(),dur:900},o))}
+function sgFirst(u,k,line,hint){D.sgSeen=D.sgSeen||{};if(D.sgSeen[k])return;D.sgSeen[k]=1;if(hint)setTimeout(()=>{if(D)bHint('💡 '+hint)},line?1400:200);if(line)bSay(u,line,250)}
+/* 맞은 아군에게 피해 — delay(a): 그림이 그 칸에 닿기까지 걸리는 시간(ms) */
+function sgHit(u,t,m,nm,delay,after){const L=bHitList(u,t),now=performance.now();if(!L.length){dlog(`${nm}을(를) 피했어요!`.replace('을(를)',(c=>c>=0&&c<11172&&c%28?'을':'를')(nm.charCodeAt(nm.length-1)-0xAC00)),'ok');return 0}
+ const n0=(D.pops||[]).length,h0=(D.hsp||[]).length,f0=(D.fx2||[]).length,H=new Map(L.map(a=>[a,a.hp]));withB(u,9,0,2,()=>{log(`${u.name}: ${nm}!`);for(const a of L){hit(u,a,m);if(after)after(a)}});if(!D)return L.length;
+ /* 체력바·깜빡임은 28i 의 _vh(보이는 체력 미루기), 숫자는 그 아군 것만 늦춤 */
+ if(delay)for(const a of L){const dl=Math.max(0,delay(a));if(dl<40)continue;if(a.hp<H.get(a))a._vh={hp:H.get(a),until:now+dl};for(const p of (D.pops||[]).slice(n0))if(p.uid===a.id)p.at+=dl;const [hx,hy]=C32(a);for(const p of [...(D.hsp||[]).slice(h0),...(D.fx2||[]).slice(f0)])if(p.x===hx&&p.y===hy)p.at+=dl}
+ return L.length}
+function sgBoom(ms,amp,fx){const W=D;setTimeout(()=>{if(D!==W)return;SFX.play('boom');D.shake={at:performance.now(),amp};if(fx)fx()},ms)}
+const SGCOL=['#ff7ab8','#fff4fa','#ffe07a','#8ae0ff','#b8ffb0'];
+/* 슈가 가운데에서 잰 거리로 고른 칸 */
+function sgCells(u,g){const [cx,cy]=bCen(u),B=u.big||1,t=[];for(let X=Math.floor(cx-6);X<=Math.ceil(cx+6);X++)for(let Y=Math.floor(cy-6);Y<=Math.ceil(cy+6);Y++){if(!dWalk(X,Y)||(X>=u.x&&X<u.x+B&&Y>=u.y&&Y<u.y+B))continue;const dx=X-cx,dy=Y-cy;if(g(Math.hypot(dx,dy),Math.atan2(dy,dx)))t.push([X,Y])}return t}
+/* 롤케이크가 지나갈 두 줄. o: 'h' 가로 / 'v' 세로 */
+function sgLane(u,a,o){const [bx,by]=bCen(u),c=o==='h'?a.y:a.x,cn=o==='h'?by:bx,c2=c+(cn>c?1:-1),k=[Math.min(c,c2),Math.max(c,c2)],m=o==='h'?a.x:a.y,t=[];let lo=1e9,hi=-1e9;
+ for(const q of k)for(let i=m-9;i<=m+9;i++){const X=o==='h'?i:q,Y=o==='h'?q:i;if(X<0||Y<0||X>=D.W||Y>=D.H||!dWalk(X,Y))continue;t.push([X,Y]);lo=Math.min(lo,i);hi=Math.max(hi,i)}
+ return t.length>3?{o,k:k[0],lo,hi,dir:Math.random()<.5?1:-1,t}:null}
+const SGRT=620;                                               // 롤케이크가 끝에서 끝까지 굴러가는 시간
+const sgLaneMs=(L,a)=>{const p=L.o==='h'?a.x:a.y,n=Math.max(1,L.hi-L.lo);return 60+SGRT*(L.dir>0?p-L.lo:L.hi-p)/n};
+const SGP={
+ cream(u){const a=bNearA(u);if(!a)return false;const fi=bFaceTo(u,a),t=bFan(u,fi,4,.6);if(!t.length)return false;
+  sgFirst(u,'cream',null,'생크림은 2턴 안에 3번 때리거나 궁극기를 맞히면 끊을 수 있어요');
+  dlog(`${u.name}이(가) 짤주머니를 들어요! 2턴 뒤 앞쪽 부채꼴에 생크림 · 3번 때리면(궁극기는 한 방) 끊어요`,'red');
+  return bWarn(u,{k:'sg_cream',sg:'cream',nm:'생크림 짜기',t,onCut(u){dlog('짤주머니가 터졌어요! 생크림 짜기를 막았어요','gold');sgFx({k:'splat',t:[[u.x,u.y+1],[u.x+1,u.y+1]]})},
+   res(u,W){const [cx,cy]=bCen(u),ms=q=>120+45*Math.hypot(q.x-cx,q.y-cy);u.atkAt=performance.now();sgHit(u,W.t,.8,'생크림 짜기',ms,z=>{z.st.slow=Math.max(z.st.slow||0,2);dpop(z.id,'둔화','crit')});sgFx({k:'cream',t:W.t,c:[cx,cy],dur:1500});sgBoom(260,4)}})},
+ roll(u,act){const A=sgAl().filter(a=>cheb(a,u)<=10).sort(()=>Math.random()-.5);if(!A.length)return false;const L=[sgLane(u,A[0],act>=2||Math.random()<.65?'h':'v')];if(act>=2)L.push(sgLane(u,A[1]||A[0],'v'));const lanes=L.filter(Boolean);if(!lanes.length)return false;
+  const t=[],s=new Set;for(const l of lanes)for(const c of l.t){const k=c+'';if(!s.has(k)){s.add(k);t.push(c)}}const cd=act>=2?3:2;
+  sgFirst(u,'roll','갓 구운 롤케이크 나갑니다~ 비켜 주세요♪','화살표 줄 위로 롤케이크가 굴러와요 · 줄 밖으로 비켜 서세요');
+  dlog(`${u.name}이(가) 롤케이크를 굴릴 준비를 해요! ${cd}턴 뒤 화살표 줄로 ${lanes.length>1?'두 개가 ':''}굴러와요 · 끊을 수 없어요`,'red');
+  return bWarn(u,{k:'sg_roll',sg:'roll',nm:'롤케이크 굴리기',stop:'no',cd,t,lanes,res(u,W){u.atkAt=performance.now();sgHit(u,W.t,.85,'롤케이크 굴리기',a=>Math.min(...W.lanes.filter(l=>l.t.some(([x,y])=>x===a.x&&y===a.y)).map(l=>sgLaneMs(l,a))));sgFx({k:'roll',lanes:W.lanes,dur:SGRT+260});sgBoom(80,4);sgBoom(SGRT,4)}})},
+ donut(u,act){const t=sgCells(u,d=>d>2.3&&d<=SGR);if(!t.length)return false;
+  sgFirst(u,'donut','도넛은 가운데가 제일 맛있는 거 아시죠?','도넛 구멍(슈가 바로 옆)이나 도넛 바깥으로 피하세요');
+  dlog(`${u.name} 둘레에 커다란 도넛이 떨어져요! 3턴 뒤 · 슈가 바로 옆이나 도넛 바깥이 안전 · 끊을 수 없어요`,'red');
+  const drop=(u,W)=>{u.atkAt=performance.now();sgHit(u,W.t,.85,W.hole?'도넛 구멍':'도넛 링',()=>300);sgFx({k:W.hole?'hole':'donut',c:W.c,dur:950});sgBoom(300,6,()=>sgBurst(W.t,.3));
+   if(act>=2&&!W.hole&&u.hp>0&&u.on){const h=sgCells(u,d=>d<=2.3);if(h.length){dlog('이번엔 도넛 구멍! 2턴 뒤 슈가 바로 옆 칸이 터져요 · 한 칸 물러서세요','red');bWarn(u,{k:'sg_donut',sg:'donut',nm:'도넛 구멍',stop:'no',cd:2,t:h,c:bCen(u),hole:1,res:drop})}}};
+  return bWarn(u,{k:'sg_donut',sg:'donut',nm:'도넛 링',stop:'no',cd:3,t,c:bCen(u),res:drop})},
+ cut(u){const Q=p=>(d,an)=>d<=SGCR&&((Math.floor((an+Math.PI/8+Math.PI*2)/(Math.PI/4))%2)===p),T=[sgCells(u,Q(0)),sgCells(u,Q(1))];if(!T[0].length||!T[1].length)return false;
+  sgFirst(u,'cut','특제 케이크, 인원수대로 잘라 드릴게요♪','상하좌우 조각이 먼저, 이어서 대각선 조각이 터져요 · 터진 조각 쪽으로 옮겨 서세요');
+  dlog(`${u.name}이(가) 케이크를 잘라요! 3턴 뒤 상하좌우 조각 → 이어서 대각선 조각 · 끊을 수 없어요`,'red');
+  const go=(u,W)=>{u.atkAt=performance.now();sgHit(u,W.t,.9,W.p?'남은 조각':'케이크 커팅',()=>180);sgFx({k:'cut',c:W.c,p:W.p,dur:900});sgBoom(180,6,()=>sgBurst(W.t,.35));
+   if(!W.p&&u.hp>0&&u.on){dlog('남은 대각선 조각 차례예요! 2턴 뒤 · 방금 터진 상하좌우 조각으로 옮기세요','red');bWarn(u,{k:'sg_cut',sg:'cut',nm:'남은 조각',stop:'no',cd:2,t:sgCells(u,Q(1)),c:bCen(u),p:1,res:go})}};
+  return bWarn(u,{k:'sg_cut',sg:'cut',nm:'케이크 커팅',stop:'no',cd:3,t:T[0],c:bCen(u),p:0,res:go})},
+ berry(u){const A=sgAl();if(!A.length)return false;const marks=A.map(a=>[a.x,a.y]),t=[],s=new Set;for(const [x,y] of marks)for(const [i,j] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+i)+','+(y+j);if(!s.has(k)&&dWalk(x+i,y+j)){s.add(k);t.push([x+i,y+j])}}
+  sgFirst(u,'berry','마무리는 역시 딸기죠! 듬뿍 올려 드릴게요♪','발밑 십자 칸에 딸기가 떨어져요 · 두 칸 비켜 서고, 동료와 흩어지면 편해요');
+  dlog(`${u.name}이(가) 딸기를 던져 올려요! 3턴 뒤 발밑 십자 칸에 떨어져요 · 끊을 수 없어요`,'red');
+  return bWarn(u,{k:'sg_berry',sg:'berry',nm:'딸기 토핑',stop:'no',cd:3,t,marks,res(u,W){u.atkAt=performance.now();sgHit(u,W.t,.8,'딸기 토핑',()=>280);sgFx({k:'berry',marks:W.marks,dur:1300});sgBoom(280,5,()=>{for(const [x,y] of W.marks)fxBurst(x*32+16,y*32+16,['#ff4a6a','#ffb0c0','#fff'],10,70,520)})}})}};
+function sgBurst(t,p){for(const [x,y] of t)if(Math.random()<p)fxBurst(x*32+16,y*32+16,SGCOL,4,60,520)}
+const SGORD={1:['roll','donut','cream'],2:['cut','berry','roll','donut']};   // 처음 만날 땐 이 순서, 한 번 완주한 뒤로는 시작 자리를 무작위로(늘 같은 두세 개만 보고 끝나지 않게)
+const sgStart=n=>S.cafeClear?Math.floor(Math.random()*n):0;
+const SGMENU=[['마카롱 2',['macaron','macaron']],['컵케이크 2',['cupcake','cupcake']],['마카롱 1 · 컵케이크 1',['macaron','cupcake']],['도넛 1 · 푸딩 1',['donut','pudding']]];
+BPAT.cboss={cd:[4,3],
+ init(u){u.marks=[.5];u.sgI=sgStart(3);u.lastW=D.turn-3;/* 첫 패턴은 등장 바로 다음 턴 */D.bst2={st:cStations(u),ordT:D.turn+2,n:0}},
+ tick(b){const s=D.bst2||(D.bst2={st:cStations(b),ordT:D.turn+2,n:0});
+  if(b.act===1&&b.hp/b.maxhp<=.5){b.sgI=sgStart(4);s.ordT=D.turn+6;bActGo(b,2,'디저트 폭주','대량 생산 들어갑니다~ 전부 맛보고 가셔야 해요♪');b.lastW=D.turn-1;/* 막 전환 무적이 풀리면 곧바로 첫 패턴 */sgFx({k:'rain',dur:3200});return}
+  if(D.turn>=s.ordT&&s.st&&s.st.length&&!D.units.some(z=>z.deliv===b.id&&z.on&&z.hp>0)){s.ordT=D.turn+(b.act===2?7:5);s.n++;const [menu,L]=pick(SGMENU);D.bnote={t:`주문서 · ${menu}`,at:performance.now()};dpop(b.id,'주문!','crit');
+   let k=0;s.st.forEach((st,i)=>{const f=bSpawn(L[i%2],st.x,st.y,{deliv:b.id,dt:0});if(f){f.hp=f.maxhp=1;f.atk=0;f.name='배달 '+f.name;k++}});
+   if(s.n===1){bHint('배달 졸개가 슈가에게 닿으면 슈가가 회복해요 · 한 대만 때려도 쓰러져요');bSay(b,'주문 들어왔어요~ 오늘의 메뉴는… 손님이에요♪',300)}else dlog(`${b.name}이(가) 주문서를 띄웠어요 · 배달 졸개 ${k}마리`,'red')}},
+ start(u){const act=u.act===2?2:1,L=SGORD[act];for(let i=0;i<L.length;i++){const k=L[(u.sgI||0)%L.length];u.sgI=(u.sgI||0)+1;let ok=false;try{ok=SGP[k](u,act)}catch(e){console.error('sugar',k,e)}if(ok)return true}return false}};
+
+/* ----- 바닥 예고: 산딸기색 칸 + 생크림 방울 테두리 ----- */
+function sgBase(x,T,t,rgb,now,a0,urgent){const S=new Set(t.map(([a,b])=>a+','+b)),pul=.5+.5*Math.sin(now/(urgent?70:160));x.beginPath();for(const [X,Y] of t)x.rect(X*T,Y*T,T,T);x.fillStyle=`rgba(${rgb},${a0+(urgent?.18:.07)*pul})`;x.fill();
+ x.beginPath();for(const [X,Y] of t){const L=X*T,Q=Y*T;if(!S.has((X-1)+','+Y)){x.moveTo(L,Q);x.lineTo(L,Q+T)}if(!S.has((X+1)+','+Y)){x.moveTo(L+T,Q);x.lineTo(L+T,Q+T)}if(!S.has(X+','+(Y-1))){x.moveTo(L,Q);x.lineTo(L+T,Q)}if(!S.has(X+','+(Y+1))){x.moveTo(L,Q+T);x.lineTo(L+T,Q+T)}}
+ x.save();x.lineCap='round';x.setLineDash([.01,8]);x.strokeStyle='rgba(120,16,64,.85)';x.lineWidth=7;x.stroke();x.strokeStyle='#fff6fa';x.lineWidth=5;x.stroke();x.restore()}
+function sgBadge(x,cx,cy,n,rgb){x.save();x.fillStyle='rgba(60,8,34,.92)';x.beginPath();x.arc(cx,cy,12,0,7);x.fill();x.strokeStyle='#fff6fa';x.lineWidth=2.4;x.stroke();x.strokeStyle=`rgb(${rgb})`;x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,14,0,7);x.stroke();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`900 15px ${BFONT}`;x.fillText(n,cx,cy+1);x.restore()}
+/* 조각(p=0 상하좌우, 1 대각선) 모양으로 자르기 */
+function sgWedge(x,cx,cy,r,p,i){const c=(i*2+p)*Math.PI/4;x.moveTo(cx,cy);x.arc(cx,cy,r,c-Math.PI/8,c+Math.PI/8);x.closePath();return c}
+/* 굴러가는 롤케이크: 몸통(두 줄 굵기) + 앞면 소용돌이. ph = 굴러간 거리(px) */
+function sgRoll(x,T,l,pos,ph,a){x.save();x.globalAlpha*=a==null?1:a;x.imageSmoothingEnabled=false;const R=T*.78;
+ if(l.o==='h'){const cx=pos*T+T/2,top=l.k*T-T*.35,bot=(l.k+2)*T-R-2;x.fillStyle='rgba(70,10,30,.28)';x.beginPath();x.ellipse(cx,(l.k+2)*T-3,R*1.1,T*.24,0,0,7);x.fill();
+  x.save();x.beginPath();if(x.roundRect)x.roundRect(cx-R,top,R*2,bot-top+R,[R*.7,R*.7,0,0]);else x.rect(cx-R,top,R*2,bot-top+R);x.fillStyle='#ff8fbc';x.fill();x.clip();
+  /* 겉빵 무늬가 굴러가는 만큼 흐름 */for(let i=-1;i<5;i++){const q=((ph*l.dir/(R*Math.PI)*4+i)%4+4)%4,sx=cx-R*Math.cos(q/4*Math.PI);if(i%2){x.fillStyle='rgba(206,52,112,.75)';x.fillRect(sx-2.5,top,5,bot-top+R)}else{x.fillStyle='#fff6fa';for(let y=top+3,n=0;y<bot+R;y+=7,n++)x.fillRect(sx-2+(n%2?2.5:-2.5),y,4,5)}}
+  {const g=x.createLinearGradient(cx-R,0,cx+R,0);g.addColorStop(0,'rgba(120,10,60,.45)');g.addColorStop(.3,'rgba(255,255,255,.35)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(120,10,60,.5)');x.fillStyle=g;x.fillRect(cx-R,top,R*2,bot-top+R)}x.restore();x.strokeStyle='#461028';x.lineWidth=2;x.beginPath();if(x.roundRect)x.roundRect(cx-R,top,R*2,bot-top+R,[R*.7,R*.7,0,0]);else x.rect(cx-R,top,R*2,bot-top+R);x.stroke();
+  sgPut(x,'roll',cx,bot,R*2.12,{r:ph*l.dir/R})}
+ else{const cy=pos*T+T/2-R*.35,L=l.k*T+2,Wd=T*2-4;x.fillStyle='rgba(70,10,30,.28)';x.beginPath();x.ellipse(L+Wd/2,pos*T+T/2+R*.62,Wd*.54,T*.24,0,0,7);x.fill();
+  x.save();x.beginPath();if(x.roundRect)x.roundRect(L,cy-R,Wd,R*2,[13,13,16,16]);else x.rect(L,cy-R,Wd,R*2);x.fillStyle='#ff8fbc';x.fill();x.clip();for(let i=-1;i<5;i++){const q=((ph*l.dir/(R*Math.PI)*4+i)%4+4)%4,sy=cy-R*Math.cos(q/4*Math.PI);if(i%2){x.fillStyle='rgba(206,52,112,.75)';x.fillRect(L,sy-2.5,Wd,5)}else{x.fillStyle='#fff6fa';for(let q2=L+3,n=0;q2<L+Wd;q2+=7,n++)x.fillRect(q2,sy-2+(n%2?2.5:-2.5),5,4)}}
+  x.fillStyle='#ffe2a8';x.fillRect(L,cy-R,4,R*2);x.fillRect(L+Wd-4,cy-R,4,R*2);{const g=x.createLinearGradient(0,cy-R,0,cy+R);g.addColorStop(0,'rgba(120,10,60,.3)');g.addColorStop(.25,'rgba(255,255,255,.4)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(110,6,54,.62)');x.fillStyle=g;x.fillRect(L,cy-R,Wd,R*2)}x.restore();x.strokeStyle='#461028';x.lineWidth=2;x.beginPath();if(x.roundRect)x.roundRect(L,cy-R,Wd,R*2,[13,13,16,16]);else x.rect(L,cy-R,Wd,R*2);x.stroke()}
+ x.restore()}
+function sgFloor(x,T,now,W){const rgb=SGC[W.sg],urg=W.cd<=1;x.save();
+ if(W.sg==='cut'){const cx=W.c[0]*T+T/2,cy=W.c[1]*T+T/2,r=SGCR*T;x.save();x.beginPath();for(let i=0;i<4;i++)sgWedge(x,cx,cy,r,W.p,i);x.clip();sgPut(x,'cake',cx,cy,r*2.06,{a:.8});x.restore();sgBase(x,T,W.t,rgb,now,.36,urg);
+  /* 자를 자리 칼금 */x.strokeStyle=`rgba(${rgb},.9)`;x.lineWidth=2.4;x.setLineDash([7,5]);x.lineDashOffset=-now/40;for(let i=0;i<8;i++){const c=i*Math.PI/4+Math.PI/8;x.beginPath();x.moveTo(cx+Math.cos(c)*T*1.4,cy+Math.sin(c)*T*1.4);x.lineTo(cx+Math.cos(c)*r,cy+Math.sin(c)*r);x.stroke()}x.setLineDash([]);
+  for(let i=0;i<4;i++){const c=(i*2+W.p)*Math.PI/4;sgPut(x,'berry',cx+Math.cos(c)*r*.7,cy+Math.sin(c)*r*.7+Math.sin(now/170+i)*1.5,T*.8,{a:.95})}}
+ else if(W.sg==='donut'){const cx=W.c[0]*T+T/2,cy=W.c[1]*T+T/2,tot=W.hole?2:3,k=1-(W.cd-1)/tot;if(!W.hole){/* 떨어지는 도넛 그림자 + 흐린 도넛 */sgPut(x,'donut',cx,cy,SGR*2*T*(.9+.08*k),{a:.3+.3*k,r:now/9000})}else{x.fillStyle='rgba(255,246,250,.4)';x.beginPath();x.arc(cx,cy,2.3*T,0,7);x.fill()}
+  sgBase(x,T,W.t,rgb,now,W.hole?.42:.24,urg)}
+ else if(W.sg==='roll'){sgBase(x,T,W.t,rgb,now,.38,urg);for(const l of W.lanes){/* 굴러올 방향 화살표 */x.save();x.beginPath();for(const [X,Y] of l.t)x.rect(X*T,Y*T,T,T);x.clip();x.strokeStyle='rgba(255,250,252,.85)';x.lineWidth=5;x.lineJoin='round';x.lineCap='round';const st=T*2.2,off=(now/14)%st,m=(l.k+1)*T;for(let p=(l.lo-3)*T;p<(l.hi+4)*T;p+=st){const q=l.dir>0?p+off:p-off+st;x.beginPath();if(l.o==='h'){x.moveTo(q-l.dir*8,m-13);x.lineTo(q+l.dir*6,m);x.lineTo(q-l.dir*8,m+13)}else{x.moveTo(m-13,q-l.dir*8);x.lineTo(m,q+l.dir*6);x.lineTo(m+13,q-l.dir*8)}x.stroke()}x.restore()}}
+ else if(W.sg==='berry'){sgBase(x,T,W.t,rgb,now,.4,urg);const k=1-(W.cd-1)/3;for(const [X,Y] of W.marks){/* 떨어질 딸기 그림자: 가까울수록 커지고 진해짐 */x.fillStyle=`rgba(70,4,24,${.25+.35*k})`;x.beginPath();x.ellipse(X*T+T/2,Y*T+T*.62,T*(.28+.42*k),T*(.15+.24*k),0,0,7);x.fill()}}
+ else if(W.sg==='cream'){sgBase(x,T,W.t,rgb,now,.38,urg);x.save();x.globalAlpha=.55;for(const [X,Y] of W.t)if((X*5+Y*3)%4===0)bpD(x,'cafe_cream',X*T+T/2,Y*T+T/2,T*(.9+.08*Math.sin(now/200+X)),{c:1});x.restore()}
+ x.restore()}
+/* 캐릭터보다 위에 그리는 예고: 대기 중인 롤케이크·떠 있는 딸기·남은 턴 */
+function sgTop(x,T,now,W){const rgb=SGC[W.sg],b=D.units.find(z=>z.id===W.u);if(!b)return;const [vx,vy]=vpos(b),B=b.big||1;x.save();
+ if(W.sg==='roll'){for(const l of W.lanes){const p=l.dir>0?l.lo-.2:l.hi+.2,wob=Math.sin(now/(W.cd<=1?45:110))*.08;sgRoll(x,T,l,p+wob,wob*T*3,.97);const q=p-l.dir*.1;if(l.o==='h')sgBadge(x,q*T+T/2,l.k*T-T*.75,W.cd,rgb);else sgBadge(x,(l.k+1)*T,q*T-T*.75,W.cd,rgb)}}
+ else if(W.sg==='berry'){for(const [i,[X,Y]] of W.marks.entries()){const h=T*(1.6+.8*W.cd)+Math.sin(now/180+i)*3;sgPut(x,'berry',X*T+T/2,Y*T-h+T*.6,T*1.15,{a:.55+.15*(3-W.cd),r:Math.sin(now/260+i)*.18});sgBadge(x,X*T+T/2,Y*T-h-T*.35,W.cd,rgb)}}
+ else if(W.sg==='cream'){const m=W.t[Math.floor(W.t.length/2)];sgBadge(x,m[0]*T+T/2,m[1]*T+T/2,W.cd,rgb)}
+ else{const y=(W.c[1]+(W.hole?2:W.sg==='cut'?3.4:3.6))*T+T/2;if(W.sg==='donut')sgBadge(x,W.c[0]*T+T/2,W.hole?y+2:y,W.cd,rgb);else for(let i=0;i<4;i++){const c=(i*2+W.p)*Math.PI/4;sgBadge(x,W.c[0]*T+T/2+Math.cos(c)*T*2.3,W.c[1]*T+T/2+Math.sin(c)*T*2.3,W.cd,rgb)}}
+ x.restore()}
+{const _w=bWarnDraw;bWarnDraw=function(x,T,now,W){if(!W||!W.sg)return _w.apply(this,arguments);try{sgFloor(x,T,now,W)}catch(e){console.error(e);return _w.apply(this,arguments)}}}
+
+/* ----- 터질 때 연출 (바닥층 / 위층) ----- */
+function sgFxFloor(x,T,now){if(!D||!D.sgfx)return;D.sgfx=D.sgfx.filter(f=>now-f.at<f.dur);for(const f of D.sgfx){const t=now-f.at,e=t/f.dur;x.save();
+ if(f.k==='cream'||f.k==='splat'){/* 생크림이 바닥에 튀어 남았다가 사라짐 */for(const [X,Y] of f.t){const d=f.c?120+45*Math.hypot(X-f.c[0],Y-f.c[1]):0;if(t<d)continue;const g=Math.min(1,(t-d)/140);bpD(x,'cafe_cream',X*T+T/2,Y*T+T/2,T*1.25*g,{c:1,a:e>.65?(1-e)/.35:.95})}}
+ else if(f.k==='berry'&&t>280){for(const [X,Y] of f.marks){const g=Math.min(1,(t-280)/120),a=e>.6?(1-e)/.4:1;x.fillStyle=`rgba(224,24,60,${.75*a})`;for(const [i,j,r] of [[0,0,.62],[.75,.1,.3],[-.8,-.05,.32],[.1,.7,.28],[-.1,-.7,.26],[.5,-.5,.18],[-.55,.5,.2]]){x.beginPath();x.ellipse((X+i*g)*T+T/2,(Y+j*g)*T+T/2,r*T*g,r*T*.72*g,0,0,7);x.fill()}x.fillStyle=`rgba(255,150,170,${.7*a})`;x.beginPath();x.ellipse(X*T+T*.38,Y*T+T*.4,T*.16*g,T*.1*g,-.4,0,7);x.fill()}}
+ else if(f.k==='hole'&&t>=0){const g=Math.min(1,t/300),a=1-e;x.fillStyle=`rgba(255,250,252,${.8*a})`;x.beginPath();x.arc(f.c[0]*T+T/2,f.c[1]*T+T/2,2.4*T*g,0,7);x.fill();x.strokeStyle=`rgba(${SGC.donut},${a})`;x.lineWidth=5;x.stroke()}
+ else if(f.k==='donut'){const g=Math.min(1,t/300),s=1+(1-g)*(1-g)*.55,sq=t>300?1-.06*Math.sin(Math.min(1,(t-300)/260)*Math.PI):1;sgPut(x,'donut',f.c[0]*T+T/2,f.c[1]*T+T/2-(1-g)*T*2.2,SGR*2*T*s,{a:t<300?.35+.65*g:e>.6?(1-e)/.4:1,sx:2-sq,sy:sq})}
+ else if(f.k==='cut'){/* 잘린 조각이 바깥으로 튕겨 나가며 사라짐 */const cx=f.c[0]*T+T/2,cy=f.c[1]*T+T/2,r=SGCR*T,q=Math.max(0,(t-180)/(f.dur-180)),o=t<180?0:(1-(1-q)*(1-q))*T*1.1;for(let i=0;i<4;i++){const c=(i*2+f.p)*Math.PI/4;x.save();x.translate(Math.cos(c)*o,Math.sin(c)*o);x.beginPath();sgWedge(x,cx,cy,r,f.p,i);x.clip();sgPut(x,'cake',cx,cy,r*2.06,{a:1-q});x.restore();x.save();x.globalAlpha=1-q;sgPut(x,'berry',cx+Math.cos(c)*(r*.7+o*1.6),cy+Math.sin(c)*(r*.7+o*1.6)-Math.sin(Math.min(1,q)*Math.PI)*T*.9,T*.9,{r:q*2.4});x.restore()}
+  /* 칼금 번쩍 */if(t<360){x.globalCompositeOperation='lighter';x.strokeStyle=`rgba(255,250,240,${1-t/360})`;x.lineWidth=6*(1-t/360)+1;x.lineCap='round';for(let i=0;i<4;i++){const c=i*Math.PI/4+Math.PI/8;x.beginPath();x.moveTo(cx-Math.cos(c)*r,cy-Math.sin(c)*r);x.lineTo(cx+Math.cos(c)*r,cy+Math.sin(c)*r);x.stroke()}}}
+ x.restore()}}
+function sgFxTop(x,T,now){if(!D||!D.sgfx)return;for(const f of D.sgfx){const t=now-f.at,e=t/f.dur;if(e<0||e>=1)continue;x.save();
+ if(f.k==='roll'){for(const l of f.lanes){const n=l.hi-l.lo,g=Math.min(1.12,Math.max(0,(t-60)/SGRT)),p=l.dir>0?l.lo+n*g:l.hi-n*g;sgRoll(x,T,l,p,n*g*T,g>1?Math.max(0,1-(g-1)/.12):1);/* 뒤로 날리는 부스러기 */if(g>0&&g<1)for(let i=1;i<7;i++){const q=p-l.dir*(i*.55+.6),z=Math.abs(Math.sin(i*2.1+t/50))*T*.5;x.fillStyle=['#ffe0b0','#ff9ac0','#fff'][i%3];const r=3.4-i*.35;if(l.o==='h')x.fillRect(q*T+T/2,(l.k+.6+(i*.37)%1.3)*T-z,r,r);else x.fillRect((l.k+.3+(i*.37)%1.4)*T,q*T+T/2-z,r,r)}}}
+ else if(f.k==='cream'){/* 짤주머니에서 날아가는 크림 덩이 */const [cx,cy]=f.c;for(const [i,[X,Y]] of f.t.entries()){const d=120+45*Math.hypot(X-cx,Y-cy),k=t/d;if(k<=0||k>=1)continue;const px=cx+(X-cx)*k,py=cy+(Y-cy)*k;sgPut(x,'cream',px*T+T/2,py*T+T/2-Math.sin(k*Math.PI)*T*.9,T*.62,{r:i+t/90})}}
+ else if(f.k==='berry'&&t<280){const k=t/280;for(const [X,Y] of f.marks)sgPut(x,'berry',X*T+T/2,Y*T+T/2-(1-k*k)*T*2.6,T*1.35,{})}
+ else if(f.k==='rain'){/* 막 전환: 디저트 비 */const m=x.getTransform().inverse(),a=m.transformPoint(new DOMPoint(0,0)),b=m.transformPoint(new DOMPoint(x.canvas.width,x.canvas.height)),w=b.x-a.x,h=b.y-a.y,al=Math.min(1,t/250)*(e>.75?(1-e)/.25:1);for(let i=0;i<34;i++){const u1=(i*.618034)%1,u2=(i*.7548777)%1,sp=.75+.6*u2,k=((t/1500*sp+u2*1.3)%1.3)-.15,ks=['berry','cream','roll','berry','cream'][i%5],z=T*(.5+.5*u1);sgPut(x,ks,a.x+w*(u1+Math.sin(t/600+i)*.012),a.y+h*k,z,{a:al*.95,r:t/420*(i%2?1:-1)+i})}}
+ x.restore()}}
+{const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{const s=D&&D.bst2,b=D&&D.bk&&D.units.find(z=>z.id===D.bk.u&&z.on);if(b&&b.type==='cboss'&&b.act===2&&s&&s.st)for(const st of s.st)bStation(x,st.x*T+T/2,st.y*T+T/2,st.nm,now);sgFxFloor(x,T,now)}catch(e){}return r}}
+{const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);if(!D)return;try{const now=performance.now();if(D.warn&&D.warn.sg)sgTop(x,T,now,D.warn);sgFxTop(x,T,now)}catch(e){console.error(e)}}}
+for(const k of ['roll','donut','cake','berry','cream'])GIMG('assets/boss/sg_'+k+'.webp?v='+BPV);
+/* ===================== 슈가 실시간 패턴 2개 (2026-12-29 사용자) =====================
+   「마카롱 샌드위치」 : 1페이지 체력 절반(전체 75%)에 한 번. 양쪽에서 마카롱 벽이 좁혀 오고, 위·아래 크림 울타리의 틈으로 빠져나가야 함.
+   「주문하신 디저트 나왔습니다」 : 2페이지 체력 절반(전체 25%)에 한 번. 주문서 순서대로 재료 3개를 밟기(10초). 성공 = 슈가가 먹느라 3턴 무방비(그로기 u.down 재사용) / 틀리거나 시간 초과 = 광역 폭발.
+   - 하는 동안 D.sgg 가 켜져 있고 턴이 멈춤(move·pAct·worldTurn 을 감쌈): 슈가는 무적이고 때리지 않음, 다른 몹은 잠깐 치워 둠(G.hid). 리더만 턴 없이 걸어 다니고 동료는 발자국을 따라옴.
+   - 시간은 대사창·메뉴가 열려 있거나 화면을 떠나면 멈춤.
+   - 그림: 재료 6개·접시·주문서·파르페·크림 폭발은 사용자 그림(2026-12-29, tools/cafeboss/cut.py 원본폴더 assets/boss), 마카롱 벽 sg_mac 은 임시(art.py) → 사용자 그림이 오면 같은 이름으로 교체. */
+const SGOSEC=10,SGODEC=2;                                      // 주문서: 제한 시간(초)·가짜 재료 수
+const SGMR=7,SGMH=3,SGMMS=700;                                 // 마카롱: 가운데에서 벽까지 칸 수·위아래 칸 수·한 칸 좁혀 오는 시간(ms)
+const SGING=['berry','choco','cherry','whip','lemon','blue'],SGINGN={berry:'딸기',choco:'초콜릿',cherry:'체리',whip:'생크림',lemon:'레몬',blue:'블루베리'};
+const sggParty=()=>(D.party||[]).filter(u=>u.on&&u.hp>0&&u!==D.lead);
+function sggBegin(b,G,line){if(D.warn&&D.warn.u===b.id)D.warn=null;D.tq=null;const c=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:onMap('a')[0];if(c){D.lead=c;syncLead(false)}for(const u of D.party||[]){u._pre=false;u._held=false}
+ for(const k in HELD)delete HELD[k];D.bhint=null;D.bnote=null;b.inv=1;G.b=b;G.st='intro';G.t=0;G.trail=[];G.hid=D.units.filter(z=>z.side==='e'&&z!==b&&z.on&&z.hp>0);for(const z of G.hid)z.on=false;D.sgg=G;document.body.classList.add('sggon');SFX.play('warn');bSay(b,line,300);
+ const W=D;let last=performance.now();G.iv=setInterval(()=>{const now=performance.now(),dt=Math.min(120,now-last);last=now;if(D!==W||!D.sgg||D.sgg!==G){clearInterval(G.iv);if(!D||!D.sgg)document.body.classList.remove('sggon');return}
+  try{b.inv=1;if(SCREEN!=='dungeon'||D.busy||D.dlgLock||$('#dlg')||!$('#modal').hidden||document.hidden)return;
+   G.t+=dt;if(G.st==='intro'){if(G.t>250){G.st='ready';G.t=0}}else if(G.st==='ready'){if(G.t>1100){G.st='run';G.t=0;SFX.play('roar')}}else if(G.st==='run')G.tick(G)}catch(e){console.error('sgg',e);sggEnd(G)}},40);return true}
+function sggEnd(G){clearInterval(G.iv);document.body.classList.remove('sggon');if(!D||D.sgg!==G)return;D.sgg=null;const b=G.b;b.inv=0;b.lastW=D.turn;for(const k in HELD)delete HELD[k];
+ for(const z of G.hid)if(z.hp>0){const q=freeNear(z.x,z.y,5);if(q){z.x=q[0];z.y=q[1];z.ax=null}z.on=true;if(!D.units.includes(z))D.units.push(z)}}
+/* 폭발·압착 뒤: 쓰러진 용병 정리, 전멸 확인 */
+function sggSettle(ms){const W=D;setTimeout(()=>{if(D!==W)return;reap();if(!D)return;if(!onMap('a').length){dSync();return wipe()}dSync();hud();draw()},ms)}
+const sggBlock=(x,y)=>{const G=D.sgg;return !!(G&&G.block&&G.block(x,y))};
+function sggMove(dx,dy){const G=D.sgg,L=D.lead;if(!L||D.busy||D.dlgLock||$('#dlg')||!$('#modal').hidden||pMoving())return;const f=D4.findIndex(o=>o[0]===dx&&o[1]===dy);if(f>=0)L.face=f;if(G.st!=='run')return;
+ const nx=L.x+dx,ny=L.y+dy,o=occAt(nx,ny);if(!dWalk(nx,ny)||sggBlock(nx,ny)||(o&&o.side==='e')){D.bump={x:nx,y:ny,at:performance.now()};lunge(L,L.face);draw();return}
+ const ox=L.x,oy=L.y;stepUnit(L,nx,ny);if(f>=0)L.face=f;syncLead(true);SFX.play('step');G.trail.unshift([ox,oy]);if(G.trail.length>12)G.trail.pop();
+ /* 동료: 리더 발자국을 한 칸씩 뒤따름 */const used=new Set([nx+','+ny]),P=[];for(const [x,y] of G.trail){const k=x+','+y;if(used.has(k)||sggBlock(x,y))continue;used.add(k);P.push([x,y])}
+ sggParty().forEach((u,i)=>{const p=P[i];if(p){if(u.x!==p[0]||u.y!==p[1])stepUnit(u,p[0],p[1])}else if(u.x===nx&&u.y===ny)stepUnit(u,ox,oy)});
+ if(G.step)G.step(G,nx,ny);draw()}
+{const _m=move;move=function(dx,dy){if(D&&D.sgg)return sggMove(dx,dy);return _m.apply(this,arguments)}}
+{const _p=pAct;pAct=function(fn){if(D&&D.sgg){if(D.sgg.st==='run')dpop(D.sgg.b.id,'무적','skill');return}return _p.apply(this,arguments)}}
+{const _p=pAllySkill;pAllySkill=function(){if(D&&D.sgg)return;return _p.apply(this,arguments)}}
+{const _p=pSwitch;pSwitch=function(){if(D&&D.sgg)return;return _p.apply(this,arguments)}}
+{const _w=worldTurn;worldTurn=function(){if(D&&D.sgg)return;return _w.apply(this,arguments)}}
+/* 리더 → 목표까지 걸음 수(막힌 칸 bl 피함), 못 가면 null */
+function sggDist(a,b,bl){const k=(x,y)=>x+','+y,m=new Map([[k(a[0],a[1]),0]]),q=[a];while(q.length){const [x,y]=q.shift(),d=m.get(k(x,y));if(x===b[0]&&y===b[1])return d;if(d>24)return null;for(const [i,j] of D4){const X=x+i,Y=y+j,K=k(X,Y);if(m.has(K)||!dWalk(X,Y)||bl.has(K))continue;const o=occAt(X,Y);if(o&&o.side==='e')continue;m.set(K,d+1);q.push([X,Y])}}return null}
+
+const SGG={
+/* ---------- 주문하신 디저트 나왔습니다 ---------- */
+order(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return false;/* 슈가가 화면에 보이게 리더 옆으로 */{let q=null;for(let X=L.x-9;X<=L.x+9;X++)for(let Y=L.y-4;Y<=L.y+3;Y++){if(!bigFree(X,Y,2,b))continue;const dx=Math.abs(X+.5-L.x),dy=Math.abs(Y+.5-L.y+1);if(dx<3)continue;const d=Math.abs(dx-5.5)+dy*1.2;if(!q||d<q.d)q={X,Y,d}}if(q&&(cheb(b,L)>6||Math.abs(b.x+.5-L.x)<3||Math.abs(b.y-L.y)>3))stepUnit(b,q.X,q.Y)}
+ const kinds=[...SGING].sort(()=>Math.random()-.5),seq=kinds.slice(0,3),all=kinds.slice(0,3+SGODEC),C=[];
+ /* 위쪽 주문서·슈가 그림 뒤에 숨는 칸은 뺌 */for(let i=-7;i<=7;i++)for(let j=-2;j<=5;j++){const X=L.x+i,Y=L.y+j;if(Math.abs(i)+Math.abs(j)<2||!dWalk(X,Y)||occAt(X,Y)&&occAt(X,Y).side==='e'||D.ch.some(c=>c.x===X&&c.y===Y)||(b.x-1<=X&&X<=b.x+2&&b.y-3<=Y&&Y<=b.y+2))continue;C.push([X,Y])}
+ let best=null,bs=1e9;for(let n=0;n<70;n++){const P=[];for(let k=0;k<60&&P.length<all.length;k++){const c=pick(C);if(c&&!P.some(p=>Math.max(Math.abs(p[0]-c[0]),Math.abs(p[1]-c[1]))<3))P.push(c)}if(P.length<all.length)continue;
+  let at=[L.x,L.y],tot=0;for(let i=0;i<3;i++){const bl=new Set(P.filter((_,j)=>j!==i&&j>=i||j>2).map(p=>p+''));const d=sggDist(at,P[i],bl);if(d==null){tot=null;break}tot+=d;at=P[i]}if(tot==null)continue;const s=Math.abs(tot-15);if(s<bs){bs=s;best=P}}
+ if(!best)return false;const its=best.map((p,i)=>({x:p[0],y:p[1],k:all[i],at:performance.now()+i*110}));
+ dlog('특별 주문! 주문서에 적힌 순서대로 재료를 밟으세요 · 그동안 슈가는 무적이고 공격하지 않아요','red');
+ return sggBegin(b,{k:'order',seq,its,i:0,tip:'주문서 순서대로 재료를 밟으세요!',
+  tick(G){const left=SGOSEC*1000-G.t,s=Math.ceil(left/1000);if(s<=3&&s!==G.sec&&s>0){G.sec=s;SFX.play('ui')}if(left<=0)sggOrderEnd(G,'time')},
+  step(G,x,y){const z=G.its.find(z=>!z.got&&z.x===x&&z.y===y);if(!z)return;if(z.k!==G.seq[G.i]){z.bad=1;return sggOrderEnd(G,'wrong')}z.got=performance.now();G.i++;SFX.play('coin');fxBurst(x*32+16,y*32+10,['#ffe07a','#fff','#ff9ac0'],14,70,520);if(G.i>=3)sggOrderEnd(G,'ok')}},'특별 주문이에요! 이 순서대로 재료 좀 가져다주세요~ 늦으면 손님이 디저트♪')},
+/* ---------- 마카롱 샌드위치 ---------- */
+mac(b){const L=D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;if(!L)return false;const home=b.sgHome||[b.x,b.y];let best=null;
+ for(let cx=SGMR+1;cx<D.W-SGMR-1;cx++)for(let cy=SGMH+3;cy<D.H-SGMH-3;cy++){let ok=true;for(let i=-SGMR;i<=SGMR&&ok;i++)for(let j=-SGMH-2;j<=SGMH+2;j++)if(!dWalk(cx+i,cy+j)){ok=false;break}if(!ok)continue;const d=Math.abs(cx-L.x)+Math.abs(cy-L.y);if(!best||d<best.d)best={cx,cy,d}}
+ if(!best)return false;const {cx,cy}=best;let bp=null;for(let X=1;X<D.W-2;X++)for(let Y=1;Y<D.H-2;Y++){if(!bigFree(X,Y,2,b)||(X>cx-SGMR-6&&X<cx+SGMR+5&&Y>cy-SGMH-5&&Y<cy+SGMH+4))continue;const d=Math.hypot(X-home[0],Y-home[1])+Math.abs(X-cx)*.3;if(!bp||d<bp.d)bp={X,Y,d}}
+ if(!bp)return false;stepUnit(b,bp.X,bp.Y);
+ const g=()=>cx-3+Math.floor(Math.random()*5),gu=g();let gd=g();if(gd===gu)gd=gu>cx-1?gu-2:gu+2;
+ const G={k:'mac',cx,cy,gu,gd,p:0,tip:'위아래 틈으로 빠져나가세요!',
+  block(x,y){if(Math.abs(y-cy)<=SGMH)return x<cx-SGMR+G.p||x>cx+SGMR-G.p;if(Math.abs(y-cy)===SGMH+1&&Math.abs(x-cx)<=SGMR){const q=y<cy?gu:gd;return !(x===q||x===q+1)}return false},
+  tick(G){const p=Math.floor(G.t/SGMMS);if(p>G.p&&p<=SGMR){G.p=p;SFX.play('step');D.shake={at:performance.now(),amp:2};
+    for(const a of onMap('a')){if(Math.abs(a.y-cy)>SGMH)continue;const lo=cx-SGMR+p,hi=cx+SGMR-p,tx=Math.max(lo,Math.min(hi,a.x));if(tx===a.x)continue;let q=null;for(const j of [0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6]){const Y=a.y+j;if(Math.abs(Y-cy)<=SGMH&&!occAt(tx,Y)){q=[tx,Y];break}}const fc=a.face;stepUnit(a,...(q||[tx,a.y]));a.face=fc;if(a===D.lead){syncLead(true);G.trail=[]}}}
+   if(G.t>=(SGMR+1)*SGMMS)sggMacEnd(G)}};
+ dlog('마카롱 샌드위치! 양쪽 벽이 다가와요 · 위아래 틈으로 빠져나가세요 · 그동안 슈가는 무적이고 공격하지 않아요','red');
+ const r=sggBegin(b,G,'오늘의 신메뉴, 마카롱 샌드위치! 속 재료는… 손님이에요♪');
+ /* 파티를 식탁 가운데로 */const S0=[[0,0],[-1,0],[1,0],[0,1]];[D.lead,...sggParty()].forEach((u,i)=>{const o=S0[i]||[0,0];stepUnit(u,cx+o[0],cy+o[1])});syncLead(true);return r}};
+function sggOrderEnd(G,why){const b=G.b,its=G.its;sggEnd(G);if(!D)return;
+ if(why==='ok'){b.down=3;b.brk=0;b.sgEat=1;D.sgcap={t:'주문하신 디저트 나왔습니다!',at:performance.now()};SFX.play('lvup');setTimeout(()=>SFX.play('eat'),700);const [cx,cy]=bCen(b);fxBurst(cx*32+16,cy*32,SGCOL,30,130,900);dlog(`주문 성공! ${b.name}가 디저트를 먹느라 3턴 동안 무방비예요 · 받는 피해 1.5배`,'gold');bSay(b,'어머, 완벽해요! 이건 제가 먼저 한 입만… 냠♪',1100);hud();draw();return}
+ const [cx,cy]=bCen(b);dlog(why==='wrong'?'순서가 틀렸어요! 디저트가 폭발해요':'시간이 다 됐어요! 디저트가 폭발해요','red');b.atkAt=performance.now();
+ sgHit(b,onMap('a').map(a=>[a.x,a.y]),1.35,'디저트 폭발',a=>200+30*Math.hypot(a.x-cx,a.y-cy));sgFx({k:'bigboom',c:[cx,cy],its:its.filter(z=>!z.got),dur:1500});sgBoom(200,11,()=>{for(let i=0;i<5;i++)fxBurst(cx*32+16+(Math.random()-.5)*260,cy*32+16+(Math.random()-.5)*200,SGCOL,14,120,800)});
+ bSay(b,why==='wrong'?'주문이랑 다르잖아요! 전부 다시 만들 거예요!':'너무 늦었어요~ 그럼 손님을 디저트로 할게요♪',1300);sggSettle(700)}
+function sggMacEnd(G){const b=G.b,{cx,cy}=G;const V=onMap('a').filter(a=>Math.abs(a.y-cy)<=SGMH&&Math.abs(a.x-cx)<=SGMR);sggEnd(G);if(!D)return;sgFx({k:'macend',cx,cy,dur:1300,n:V.length});sgBoom(130,V.length?10:6,()=>{for(let j=-3;j<=3;j++)fxBurst(cx*32+16,(cy+j)*32+16,['#ff8fbc','#fff6fa','#f0385f'],7,110,650)});
+ if(V.length){sgHit(b,V.map(a=>[a.x,a.y]),1.6,'마카롱 샌드위치',()=>130);dlog(`${V.length}명이 마카롱 속 재료가 됐어요!`,'red');bSay(b,'음~ 손님 맛 마카롱, 대성공♪',1200);sggSettle(500)}
+ else{dlog('모두 마카롱 사이를 빠져나왔어요!','ok');SFX.play('heal');bSay(b,'에이, 속 재료가 다 도망갔잖아요…',1200)}hud();draw()}
+
+/* 언제 나오나: 슈가 매 턴 끝(BPAT.cboss.tick) 앞에서 검사. 체력이 한 번에 많이 깎여 막 전환 선을 넘어도 마카롱을 먼저 보여 줌 */
+{const _i=BPAT.cboss.init;BPAT.cboss.init=function(u){_i(u);u.marks=[.75,.5,.25];u.sgHome=[u.x,u.y]}}
+{const _t=BPAT.cboss.tick;BPAT.cboss.tick=function(b){if(D.sgg)return;const r=b.hp/b.maxhp;if(b.sgEat&&!(b.down>0))b.sgEat=0;
+ if(!b.binv&&!(b.down>0)&&!D.busy){if(b.act===1&&!b.sgM&&r<=.75){b.sgM=1;if(SGG.mac(b))return}if(b.act===2&&!b.sgO&&r<=.25){b.sgO=1;if(SGG.order(b))return}}
+ return _t(b)}}
+
+/* ----- 그리기: 바닥(캐릭터 아래) ----- */
+function sggPlate(x,cx,cy,w,on){const im=sgIm('plate');if(!im)return;const h=w*150/240;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,on?240:0,0,240,150,cx-w/2,cy-h/2,w,h);x.restore()}
+function sggFloor(x,T,now){const G=D.sgg;if(!G)return;x.save();
+ if(G.k==='order'){for(const z of G.its){if(z.got)continue;const e=Math.min(1,Math.max(0,(now-z.at)/260));if(e<=0)continue;const cx=z.x*T+T/2,cy=z.y*T+T/2;x.fillStyle=`rgba(255,240,170,${.22+.1*Math.sin(now/220)})`;x.beginPath();x.ellipse(cx,cy+T*.2,T*.95*e,T*.55*e,0,0,7);x.fill();sggPlate(x,cx,cy+T*.2,T*1.75*e,Math.floor(now/420)%2)}}
+ else{const {cx,cy,p}=G,t=[];for(let i=cx-SGMR+p;i<=cx+SGMR-p;i++)for(let j=cy-SGMH;j<=cy+SGMH;j++)t.push([i,j]);sgBase(x,T,t,'206,16,70',now,.16+.03*p,p>=5);
+  /* 틈: 밝은 바닥 + 바깥쪽 화살표 */for(const [g,y,d] of [[G.gu,cy-SGMH-1,-1],[G.gd,cy+SGMH+1,1]]){x.fillStyle=`rgba(170,255,190,${.4+.2*Math.sin(now/140)})`;x.fillRect(g*T,y*T,T*2,T);x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';x.lineJoin='round';const m=(g+1)*T,o=((now/9)%T)*d;for(const k of [0,1]){const Y=y*T+T/2+(k-.5)*T*d*.9+o*.35;x.beginPath();x.moveTo(m-11,Y-d*5);x.lineTo(m,Y+d*6);x.lineTo(m+11,Y-d*5);x.stroke()}}}
+ x.restore()}
+/* 벽 위치(칸, 소수) — 한 칸씩 쿵쿵 밀려옴 */
+function sggWall(G){if(G.st!=='run'){const k=G.st==='ready'?Math.min(1,G.t/700):0;return -(1-k)*(1-k)*7}const f=(G.t-G.p*SGMMS)/200;return G.p?G.p-1+Math.min(1,f*f*(3-2*Math.min(1,f)))||G.p:0}
+function sggMacDraw(x,T,cx,cy,q,a){const im=sgIm('mac');if(!im)return;const w=T*122/32,h=T*272/32,Y=(cy+.5)*T-h/2;x.save();x.imageSmoothingEnabled=false;if(a!=null)x.globalAlpha=a;const l=(cx-SGMR+q)*T+5,r=(cx+SGMR+1-q)*T-5;x.fillStyle='rgba(60,6,30,.25)';x.fillRect(l-w*.8,Y+h-T*.5,w*.7,T*.35);x.fillRect(r+w*.1,Y+h-T*.5,w*.7,T*.35);x.drawImage(im,l-w,Y,w,h);x.save();x.translate(r+w,Y);x.scale(-1,1);x.drawImage(im,0,0,w,h);x.restore();x.restore()}
+/* ----- 그리기: 캐릭터 위 ----- */
+function sggTop(x,T,now){const G=D.sgg;if(G){x.save();
+  if(G.k==='order'){for(const [i,z] of G.its.entries()){const cx=z.x*T+T/2,cy=z.y*T+T/2;if(z.got)continue;const e=Math.min(1,Math.max(0,(now-z.at)/260));if(e<=0)continue;const on=D.lead&&D.lead.x===z.x&&D.lead.y===z.y;sgPut(x,z.k,cx,cy-T*.12-(1-e)*T*2+Math.sin(now/240+i)*2.4,T*1.12,{a:on?.5:e})}}
+  else{const {cx,cy}=G,k=G.st==='run'?1:G.st==='ready'?Math.min(1,G.t/500):0;for(const [g,y] of [[G.gu,cy-SGMH-1],[G.gd,cy+SGMH+1]])for(let i=cx-SGMR;i<=cx+SGMR;i++){if(i===g||i===g+1)continue;sgPut(x,'whip',i*T+T/2,y*T+T*.95,T*1.12*Math.max(.01,k),{b:1,sy:1+.04*Math.sin(now/200+i)})}
+   const q=sggWall(G),jit=G.st==='run'&&G.p>=5?Math.sin(now/22)*1.4:0;x.translate(0,jit);sggMacDraw(x,T,cx,cy,q)}
+  x.restore();const b=G.b,[vx,vy]=vpos(b);x.save();bPill(x,(vx+1)*T,vy*T-T*1.7,'무적','rgba(120,80,200,.95)','#fff');x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
+ /* 먹는 중: 슈가 앞에 파르페(남은 턴에 따라 줄어듦) */
+ for(const b of D.units)if(b.sgEat&&b.on&&b.hp>0&&b.down>0){const im=sgIm('parfait');if(!im)continue;const [vx,vy]=vpos(b),fr=Math.max(0,Math.min(2,3-b.down)),w=T*1.55,h=w*360/220;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate((vx+1)*T,(vy+2)*T-3);x.rotate(Math.sin(now/170)*.04);x.drawImage(im,fr*220,0,220,360,-w/2,-h,w,h);x.restore();if(Math.floor(now/500)%2){x.save();x.font=`900 15px ${BFONT}`;x.textAlign='center';x.lineWidth=4;x.strokeStyle='#5a1030';x.strokeText('냠냠',(vx+2.4)*T,vy*T-T*.4);x.fillStyle='#ffd0e4';x.fillText('냠냠',(vx+2.4)*T,vy*T-T*.4);x.restore();x.textAlign='start'}}
+ for(const f of D.sgfx||[]){const t=now-f.at,e=t/f.dur;if(e<0||e>=1)continue;
+  if(f.k==='macend'){const s=t<130?t/130:1,q=SGMR+s*.5+.02,a=e>.55?Math.max(0,1-(e-.55)/.45):1;x.save();if(t>130)x.translate(Math.sin(t/18)*4*Math.max(0,1-(t-130)/300),0);sggMacDraw(x,T,f.cx,f.cy,q,a);x.restore()}
+  else if(f.k==='bigboom'){const cx=f.c[0]*T+T/2,cy=f.c[1]*T+T/2;x.save();if(t<200){const k=t/200;x.fillStyle=`rgba(255,250,252,${.9*k})`;x.beginPath();x.arc(cx,cy,T*(.6+1.4*k),0,7);x.fill()}
+   else{const k=Math.min(1,(t-200)/520),R=T*13*(1-(1-k)*(1-k)),a=1-e;x.globalAlpha=a;const g=x.createRadialGradient(cx,cy,R*.2,cx,cy,Math.max(1,R));g.addColorStop(0,'rgba(255,240,248,.85)');g.addColorStop(.7,'rgba(255,130,180,.6)');g.addColorStop(1,'rgba(214,20,100,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=8*(1-k)+1;x.beginPath();x.arc(cx,cy,R*.93,0,7);x.stroke();
+    x.globalAlpha=1;const im=sgIm('boom');if(im){const fr=Math.min(7,Math.floor((t-200)/((f.dur-200)/8))),w=T*17,k2=((t-200)/((f.dur-200)/8))%1;x.imageSmoothingEnabled=true;x.globalAlpha=fr===7?1-k2:1;x.drawImage(im,fr*300,0,300,300,cx-w/2,cy-w/2,w,w)}for(let i=0;i<14;i++){const an=i*2.4,d=R*(.35+.6*((i*.618)%1)),w=T*(.8+.5*((i*.37)%1));sgPut(x,['berry','whip','choco','cherry'][i%4],cx+Math.cos(an)*d,cy+Math.sin(an)*d*.85-Math.sin(k*Math.PI)*T,w,{r:an+t/200,a})}}x.restore()}}}
+{const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{if(D)sggFloor(x,T,now)}catch(e){console.error(e)}return r}}
+{const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);if(!D)return;try{sggTop(x,T,performance.now())}catch(e){console.error(e)}}}
+
+/* ----- 화면 고정: 주문서·남은 시간·안내 글 ----- */
+function sggHud(x,cv){const now=performance.now(),W=cv.width,H=cv.height,s=Math.min(W,H)/720,G=D.sgg;x.save();x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='middle';
+ const txt=(t,X,Y,px,c,o)=>{x.font=`900 ${Math.round(px)}px ${BFONT}`;x.lineJoin='round';x.lineWidth=px*.28;x.strokeStyle=o||'#4a0c28';x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y)};
+ if(G){const top=H*.105;let y=top;
+  if(G.k==='order'){const im=sgIm('sheet'),h=H*.2,w=h*720/497,k=G.st==='intro'?Math.min(1,G.t/200):1,X=W/2-w/2,Y=H*.085-(1-k)*h*1.4,u=w/720;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(im)x.drawImage(im,X,Y,w,h);
+   G.seq.forEach((q,i)=>{const cx=X+[154,358,561][i]*u,cy=Y+288*u,done=i<G.i,cur=i===G.i&&G.st==='run';if(cur){x.fillStyle=`rgba(255,222,120,${.35+.25*Math.sin(now/110)})`;x.beginPath();x.arc(cx,cy,84*u,0,7);x.fill();x.strokeStyle=`rgba(255,190,40,${.7+.3*Math.sin(now/110)})`;x.lineWidth=9*u;x.beginPath();x.arc(cx,cy,(91+4*Math.sin(now/110))*u,0,7);x.stroke()}
+     sgPut(x,q,cx,cy,138*u*(cur?1.05+.05*Math.sin(now/110):1),{a:done?.3:1});if(done)txt('✔',cx,cy+4*u,110*u,'#7aff9a','#0c4a20')});
+   const left=G.st==='run'?Math.max(0,SGOSEC-G.t/1000):SGOSEC,hot=left<=3&&G.st==='run',bx=X+130*u,bw=460*u,by=Y+404*u,bh=22*u;x.fillStyle='#8a1048';x.fillRect(bx-4*u,by-4*u,bw+8*u,bh+8*u);x.fillStyle='#ffe3ee';x.fillRect(bx,by,bw,bh);x.fillStyle=hot?(Math.floor(now/120)%2?'#ffb0b8':'#ff2a40'):'#ff6aa4';x.fillRect(bx,by,bw*left/SGOSEC,bh);
+   const pop=hot?1+.35*(1-(G.t%1000)/1000):1;txt(String(Math.ceil(left)),X+w+40*s,Y+h*.56,54*s*pop,hot?'#ff5a5a':'#fff');y=Y+h+16*s}
+  else y=H*.31;
+  if(G.st!=='intro'){const a=G.st==='ready'?1:Math.max(0,1-(G.t-2200)/500);if(a>0){x.globalAlpha=a;txt(G.tip,W/2,y,25*s*(G.st==='ready'?1+.05*Math.sin(now/90):1),'#fff2a8');x.globalAlpha=1}}}
+ const c=D.sgcap;if(c){const e=(now-c.at)/2200;if(e>=1)D.sgcap=null;else{x.globalAlpha=e>.8?(1-e)/.2:1;const k=Math.min(1,e*9),z=k<1?1.6-.6*k:1;txt(c.t,W/2,H*.2,40*s*z,'#fff2a8','#8a1048');x.globalAlpha=1}}
+ x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
+{const _s=bossScreen;bossScreen=function(x,cv){_s.apply(this,arguments);if(!D||(!D.sgg&&!D.sgcap))return;try{sggHud(x,cv)}catch(e){console.error(e)}}}
+for(const k of [...SGING,'plate','sheet','parfait','mac','boom'])GIMG('assets/boss/sg_'+k+'.webp?v='+BPV);
 /* ===== 모바일 가로 화면 ===== */
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;

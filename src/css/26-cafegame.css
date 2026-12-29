@@ -1,0 +1,3 @@
+/* 슈가 실시간 패턴(28z-cafegame.js) 동안: 바닥 틈·재료가 가려지지 않게 아래쪽 창을 흐리게 */
+body.sggon .dlogw,body.sggon .dbot{opacity:.12!important;transition:opacity .25s;pointer-events:none}
+body.sggon .u2act{opacity:.35!important;transition:opacity .25s}
