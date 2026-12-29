@@ -50,6 +50,8 @@ function bossScreen(x,cv){if(!D)return;const now=performance.now(),W=cv.width,H=
   /* 2026-12-27 휴대폰: 체력바가 왼쪽 파티 패널·오른쪽 층 표시와 겹치지 않게 폭을 줄이고, 보스와 겹치면 반투명하게 (자리는 늘 위쪽 그대로) */
   if(document.documentElement.classList.contains('mob')){const cr=cv.getBoundingClientRect();if(cr.width&&cr.height){const kx=W/cr.width,ky=H/cr.height;let L=0,R=W;for(const c of document.querySelectorAll('.dgn .pcards,.dgn .dfl,.dgn .dmmw')){const z=c.getBoundingClientRect();if(!z.height||(z.top-cr.top)*ky>by+bh+38*s)continue;const zl=(z.left-cr.left)*kx,zr=(z.right-cr.left)*kx;if((zl+zr)/2<W/2)L=Math.max(L,zr+10*s);else R=Math.min(R,zl-10*s)}const half=Math.min(W/2-L,R-W/2);if(half>0&&bw/2>half){bw=Math.max(W*.22,half*2);bx=(W-bw)/2}
    const [vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-2.5)*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B)*32)).y;if(T1>by-6*s&&T0<by+bh+38*s)x.globalAlpha=.5}}
+  /* 2026-12-29 점검: PC에서도 보스 머리가 체력바 밑에 들어가면 체력바를 반투명하게 */if(!document.documentElement.classList.contains('mob')){const [vx,vy]=vpos(b),B=b.big||1,T0=M0.transformPoint(new DOMPoint(vx*32,(vy-(B>1?3.5:1))*32)).y,T1=M0.transformPoint(new DOMPoint(vx*32,(vy+B)*32)).y;if(T1>by-6*s&&T0<by+bh+38*s)x.globalAlpha=.5}
+  D.bbR=[bx-8*s,by-6*s,bw+16*s,bh+38*s,now];
   x.fillStyle='rgba(0,0,0,.65)';x.fillRect(bx-8*s,by-6*s,bw+16*s,bh+38*s);
   x.font=`bold ${Math.round(13*s)}px "Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif`;x.textAlign='center';x.fillStyle='#ffe0d0';x.fillText(`${b.name}${b.down?' · 그로기!':b.guard>0?' · 방어 태세':''}`,W/2,by+bh+16*s);
   x.fillStyle='#3a0a0a';x.fillRect(bx,by,bw,bh);const g=x.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#ff4a3a');g.addColorStop(1,'#ff9a5a');x.fillStyle=g;x.fillRect(bx,by,bw*r,bh);

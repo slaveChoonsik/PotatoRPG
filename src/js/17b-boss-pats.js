@@ -9,7 +9,9 @@ function bMid(b){const [vx,vy]=vpos(b),B=b.big||1;return[(vx+B/2)*32,vy*32]}
 function bPill(x,cx,cy,txt,bg,fg){x.font=`bold 12px ${BFONT}`;const w=x.measureText(txt).width+14,h=18;x.fillStyle=bg;x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,cy-h/2,w,h,9);else x.rect(cx-w/2,cy-h/2,w,h);x.fill();x.strokeStyle='#000a';x.lineWidth=1.5;x.stroke();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+1);return w}
 // 월드 좌표 네모가 화면 위 UI(대장 카드·파티 카드·미니맵·층 표시)에 가리는지
 function bUiHit(x,l,t,r,b){try{const c=x.canvas,cr=c.getBoundingClientRect();if(!cr.width||!cr.height)return false;const m=x.getTransform(),kx=cr.width/c.width,ky=cr.height/c.height,P=(X,Y)=>[cr.left+(m.a*X+m.c*Y+m.e)*kx,cr.top+(m.b*X+m.d*Y+m.f)*ky],[L,Tp]=P(l,t),[R,B]=P(r,b);if(L<cr.left||R>cr.right||Tp<cr.top||B>cr.bottom)return true;/* 화면 밖도 가린 것으로 */
- for(const el of document.querySelectorAll('.dlead,.pcards,.dmmw,.dfl')){for(const z of [el,...el.children]){const q=z.getBoundingClientRect();if(q.width&&q.height&&q.left<R&&q.right>L&&q.top<B&&q.bottom>Tp)return true}}}catch(e){}return false}
+ /* 2026-12-29 점검: 위쪽 보스 체력바(캔버스에 그림, D.bbR)와 아래 단추줄·기록창·기술 단추도 가린 것으로 */
+ if(D&&D.bbR&&performance.now()-D.bbR[4]<600){const [bx,by,bw,bh]=D.bbR,ql=cr.left+bx*kx,qt=cr.top+by*ky,qr=ql+bw*kx,qb=qt+bh*ky;if(ql<R&&qr>L&&qt<B&&qb>Tp)return true}
+ for(const el of document.querySelectorAll('.dlead,.pcards,.dmmw,.dfl,.dgn .dbot,.dgn .dlogw,.dgn .u2act,.dgn .u2pad')){for(const z of [el,...el.children]){const q=z.getBoundingClientRect();if(q.width&&q.height&&q.left<R&&q.right>L&&q.top<B&&q.bottom>Tp)return true}}}catch(e){}return false}
 // 배지 글자 줄 높이: 위(보스 머리 위)에 두되 UI에 가리면 보스 발밑으로
 function bBadgeY(x,b,cx,top,w){const B=b.big||1,[vx,vy]=vpos(b),foot=(vy+B)*32,up=top-22,ok=(X,Y)=>!bUiHit(x,X-w/2,Y-40,X+w/2,Y+24);if(ok(cx,up))return [cx,up];/* 위가 가리면 보스 옆(오른쪽 → 왼쪽) → 발밑 순 */const my=(vy+B*.4)*32,R=(vx+B)*32+w/2+6,L=vx*32-w/2-6;if(ok(R,my))return [R,my];if(ok(L,my))return [L,my];const dn=foot+44;return ok(cx,dn)?[cx,dn]:[cx,up]}
 // 보스 머리 위 배지 (dBadges 안에서 그려짐)
@@ -28,7 +30,7 @@ function bBadge(x,T){if(D&&D.wave&&D.wave.cd>0){const o=D.units.find(z=>z.id===D
 // 바닥: 큰 보스 실제 칸 테두리 · 붙은 면 「공격 가능」 · 그로기 깜빡임 (dOverlay = 유닛 아래 층)
 function bCells(x,T,now){if(!D)return;for(const b of D.units){if(!b.boss||!b.on||b.hp<=0||!b.intro||b.surf)continue;const B=b.big||1;if(B<2&&!b.down)continue;const [vx,vy]=vpos(b),X=vx*T,Y=vy*T;
   x.save();const gl=b.down?.55+.45*Math.sin(now/110):.55;x.strokeStyle=b.down?`rgba(255,214,80,${gl})`:'rgba(255,214,110,.55)';x.lineWidth=b.down?3:1.5;x.setLineDash(b.down?[]:[6,4]);x.strokeRect(X+1.5,Y+1.5,B*T-3,B*T-3);x.setLineDash([]);
-  if(b.down){x.fillStyle=`rgba(255,214,80,${.10+.08*Math.sin(now/110)})`;x.fillRect(X,Y,B*T,B*T);x.font=`bold 12px ${BFONT}`;x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.strokeText('지금 때리세요',X+B*T/2,Y+B*T+12);x.fillStyle='#ffe07a';x.fillText('지금 때리세요',X+B*T/2,Y+B*T+12)}
+  if(b.down){x.fillStyle=`rgba(255,214,80,${.10+.08*Math.sin(now/110)})`;x.fillRect(X,Y,B*T,B*T);x.font=`bold 12px ${BFONT}`;x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';/* 2026-12-29 점검: 발밑 동료와 겹치지 않게 보스 칸 안쪽 아래에 */x.strokeText('지금 때리세요',X+B*T/2,Y+B*T-7);x.fillStyle='#ffe07a';x.fillText('지금 때리세요',X+B*T/2,Y+B*T-7)}
   const L=D.lead;if(L&&L.hp>0){const s=bSide(L,b);if(s>=0){const [dx,dy]=D4[s],lx=L.x*T+16,ly=L.y*T+16,ax=lx+dx*13,ay=ly+dy*13,k=.6+.4*Math.sin(now/160);x.fillStyle=`rgba(255,230,120,${.18*k})`;x.fillRect(L.x*T+1,L.y*T+1,T-2,T-2);x.fillStyle=`rgba(255,220,90,${.9*k})`;x.beginPath();x.moveTo(ax+dx*7,ay+dy*7);x.lineTo(ax-dy*6,ay+dx*6);x.lineTo(ax+dy*6,ay-dx*6);x.fill()}}
   x.restore()}}
 // u가 보스 b 칸에 붙어 있으면 b 쪽 방향(D4 인덱스), 아니면 -1
