@@ -7,7 +7,7 @@
    효과는 산 순간 바로: 「이번 탐험」은 D.party 유닛 능력치를 바로 바꿈(탐험이 끝나면 원래대로), 「이번 층」은 지금 층 몹만. */
 const SMP=.05;
 const SMA='assets/npc/smer/';
-const SMIM={sh:SMA+'smer.webp?v=1',full:SMA+'full.webp?v=1',f:i=>SMA+`f${i}.webp?v=1`,it:i=>SMA+`it${String(i).padStart(2,'0')}.webp?v=1`};
+const SMIM={win:SMA+'win.webp?v=1',sh:SMA+'smer.webp?v=1',full:SMA+'full.webp?v=1',f:i=>SMA+`f${i}.webp?v=1`,it:i=>SMA+`it${String(i).padStart(2,'0')}.webp?v=1`};
 /* 도트 칸: 0 정면A 1 옆 2 뒤 3 정면B 4~9 정면 걷기 10~15 뒤 걷기 16 인사 17 동전 18 두 팔 */
 const SMC={cw:210,ch:180,ft:176,vis:156};
 const smOk=()=>!!D&&!D.raid&&!D.novice&&SCREEN==='dungeon';
@@ -72,26 +72,37 @@ const smAdj=m=>D.lead&&Math.max(Math.abs(D.lead.x-m.c.x),Math.abs(D.lead.y-m.c.y
  x.font=`800 ${Math.round(7.5*(T/32)*(D.mart?1.4:1))}px GameKR,"Nanum Gothic",sans-serif`;x.lineWidth=2.4;x.strokeStyle='#2a0f33';x.fillStyle='#f1d8ff';const ny=by+9*(T/32)*(D.mart?1.4:1);x.strokeText('비밀상인 대머리',cx,ny);x.fillText('비밀상인 대머리',cx,ny);
  x.restore()}}
 /* ===== 상점 창 ===== 그림 창이 오기 전까지 CSS 창(#smov, 16:9, 글자는 창 폭 기준 cqw) */
-const SML={hi:[['흐흐… 운 좋은 손님이군. 나를 만나는 건 흔한 일이 아니야.',0],['쉿. 여기서 본 건 비밀이야. 대신 물건은 진짜지.',5],['이 층을 떠나면 난 없어. 살 거면 지금 사.',2]],
+const SML={hi:[['반갑대머리. 저 물건팜. 귀한 물건임. 님 삼? 님 삼?',0]],
  buy:[['거래 성립~! 좋은 눈을 가졌군.',1],['흐흐, 단골 해도 돼. 만날 수 있다면 말이지.',5],['잘 골랐어. 그건 나도 아끼던 거야.',1]],
  poor:[['골드가 모자라잖아. 외상은 안 받아.',4]],why:[['지금은 쓸모가 없을걸? 다음에 사.',2]],out:[['그건 이미 팔렸어.',2]],
  bye:[['다음에 또 만날 수 있을지는… 운에 맡기라고.',0]]};
 function smSay(k,txt){const m=smHere(),L=SML[k],q=L[Math.floor(Math.random()*L.length)];if(m)m.say=[txt||q[0],q[1]];return q}
 function smOpen(){const m=smHere();if(!m)return;if(inCombat&&inCombat()){toast('싸우는 중엔 거래할 수 없어요');return}
- m.emo={f:16,at:performance.now(),d:1100};if(!m.talk){m.talk=1;smSay('hi')}else smSay('hi');try{SFX.play('open')}catch(e){}smDraw()}
+ m.emo={f:16,at:performance.now(),d:1100};if(!m.talk){m.talk=1;smSay('hi');}else smSay('hi');try{SFX.play('open')}catch(e){}smDraw()}
+const SMW=[1672,941],smP=(x,y,w,h)=>`left:${(x/16.72).toFixed(3)}%;top:${(y/9.41).toFixed(3)}%;width:${(w/16.72).toFixed(3)}%;height:${(h/9.41).toFixed(3)}%`;
+/* 그림 창 assets/npc/smer/win.webp(1672×941) 칸 자리: 카드 3열 x 0·337·675 / 2줄 y 0·246 — 아이콘 칸 709,366 104×100 · 이름 칸 626,468 273×50 · 단추 630,524 260×48 */
 function smDraw(){const m=smHere();if(!m)return smClose();let ov=$('#smov');if(!ov){ov=document.createElement('div');ov.id='smov';document.body.appendChild(ov);
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(e.target===ov)return smClose();if(!b)return;const v=b.dataset.sm;if(v==='x')return smClose();smBuy(+v)})}
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(e.target===ov)return smClose();if(b){const v=b.dataset.sm;if(v==='x')return smClose();return smBuy(+v)}
+   const c=e.target.closest('[data-smi]');if(c){smInfo(+c.dataset.smi)}});
+  ov.addEventListener('pointerover',e=>{const c=e.target.closest('[data-smi]');if(c&&e.pointerType==='mouse')smInfo(+c.dataset.smi,1)})}
  const say=m.say||['흐흐…',0];
  const cards=m.stock.map((s,j)=>{const r=SMIBY(s.n),why=s.left?r[5]():'',poor=S.gold<s.p,st=!s.left?'out':why?'why':poor?'poor':'ok';
-  return`<div class="smcard ${r[4]?'rare':''} ${st}"><div class="smic"><img src="${SMIM.it(s.n)}" alt="">${r[4]?'<i class="smrar">귀함</i>':''}${s.sale?'<i class="smsale">−30%</i>':''}</div>
-  <b class="smnm">${r[1]}</b><span class="smds">${r[2]}</span>
-  <div class="smpr">${s.sale?`<s>${numF(s.o)}</s>`:''}<img src="assets/casino/coin.webp" alt=""><b>${numF(s.p)}</b></div>
-  <button class="smbuy" data-sm="${j}" ${st==='ok'?'':'disabled'}>${st==='out'?'팔림':st==='why'?esc(why):st==='poor'?'골드 부족':'사기'}</button></div>`}).join('');
- ov.innerHTML=`<div class="smwin"><div class="smleft"><img class="smfull" src="${SMIM.full}" alt=""><div class="smname">비밀상인 대머리</div></div>
- <div class="smright"><div class="smtop"><h3>수상한 보따리</h3><div class="smgold"><img src="assets/casino/coin.webp" alt=""><b>${numF(S.gold)}</b><small>골드</small></div><button class="smx" data-sm="x" aria-label="닫기">✕</button></div>
- <div class="smsay"><img src="${SMIM.f(say[1])}" alt=""><p>${esc(say[0])}</p></div>
- <div class="smgrid">${cards}</div>
- <div class="smfoot">이 층을 떠나면 상인도 사라져요 · 한 번 만난 탐험에서는 다시 나타나지 않아요</div></div></div>`}
+  const cx=[0,337,675][j%3],cy=[0,246][j/3|0];
+  return`<div class="smhit" data-smi="${j}" style="${smP(600+cx,356+cy,312,222)}"></div>
+  <div class="smic ${st}" style="${smP(709+cx,366+cy,104,100)}"><img src="${SMIM.it(s.n)}" alt=""></div>
+  ${r[4]?`<i class="smrar" style="${smP(612+cx,372+cy,88,30)}">희귀</i>`:''}${s.sale?`<i class="smsale" style="${smP(822+cx,372+cy,84,30)}">−30%</i><s class="smold" style="${smP(822+cx,408+cy,84,26)}">${numF(s.o)}</s>`:''}
+  <b class="smnm ${st}" style="${smP(634+cx,472+cy,258,42)}"><span>${r[1]}</span></b>
+  <button class="smbuy ${st}" data-sm="${j}" style="${smP(638+cx,527+cy,244,42)}" ${st==='ok'?'':'disabled'}>${st==='ok'?`<img src="assets/casino/coin.webp" alt=""><span>${numF(s.p)}</span><em>사기</em>`:`<span>${st==='out'?'팔림':st==='why'?esc(why):'골드 부족 · '+numF(s.p)}</span>`}</button>`}).join('');
+ ov.innerHTML=`<div class="smwin"><img class="smbg" src="${SMIM.win}" alt="">
+ <div class="smpic" style="${smP(125,100,372,650)}"><img class="smfull" src="${SMIM.full}" alt=""></div>
+ <div class="smname" style="${smP(100,778,416,58)}"><span>비밀상인 대머리</span></div>
+ <h3 class="smttl" style="${smP(664,11,456,70)}"><span>수상한 보따리</span></h3>
+ <div class="smgold" style="${smP(1268,64,250,50)}"><img src="assets/casino/coin.webp" alt=""><b>${numF(S.gold)}</b><small>골드</small></div>
+ <button class="smx" data-sm="x" aria-label="닫기" style="${smP(1545,49,76,76)}"></button>
+ <img class="smface" src="${SMIM.f(say[1])}" alt="" style="${smP(600,160,140,140)}">
+ <div class="smsay" style="${smP(806,176,756,108)}"><p>${esc(say[0])}</p></div>
+ ${cards}</div>`}
+function smInfo(j,hov){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;const r=SMIBY(s.n);const t=`${r[1]} — ${r[2]}`;if(m.say&&m.say[0]===t)return;m.say=[t,2];const p=$('#smov .smsay p'),f=$('#smov .smface');if(p&&f){p.textContent=t;f.src=SMIM.f(2)}else smDraw()}
 function smBuy(j){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;const r=SMIBY(s.n);
  if(!s.left){smSay('out');return smDraw()}const why=r[5]();if(why){smSay('why',why+'.');return smDraw()}
  if(S.gold<s.p){smSay('poor');try{SFX.play('miss')}catch(e){}return smDraw()}

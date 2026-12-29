@@ -261,7 +261,7 @@ function bookClear(u){const first=!S.bookClear;S.bookClear=(S.bookClear||0)+1;co
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+5;lines.push('회복약 5개');
   if(S.items.length<storeCap()){const it=mkWpn2();S.items.push(it);lines.push(`전리품: ${it.name}`)}}
  else{D.runGold+=280;lines.push('완주 보상: 골드 +280')}
- const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'백장미 왕자',f:'assets/book/bboss_face.png?v=2',t:'…이런 결말은, 쓰여 있지 않았는데.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('책속세계 완주!','왕자는 장미 꽃잎이 되어 책장 사이로 흩어졌어요.',lines)})},1300)}
+ const W=D;D.dlgLock=true;setTimeout(()=>{if(D!==W)return;dlgShow([{n:'알폰소',f:'assets/book/bboss_face.png?v=2',t:'…이런 결말은, 쓰여 있지 않았는데.'}]).then(()=>{if(D!==W)return;D.px=D.stx;D.py=D.sty;retreat();clearRw('책속세계 완주!','알폰소는 장미 꽃잎이 되어 책장 사이로 흩어졌어요.',lines)})},1300)}
 function cafeClear(u){const first=!S.cafeClear;S.cafeClear=(S.cafeClear||0)+1;const lines=[];
  if(first){D.runGold+=900;lines.push('첫 완주 보상: 골드 +900');S.titles=S.titles||[];if(!S.titles.includes('디저트 정복자')){S.titles.push('디저트 정복자');addFame(35);lines.push('칭호 「디저트 정복자」 · 명성 +35')}
   S.pots=S.pots||{};S.pots.heal=(S.pots.heal||0)+4;lines.push('회복약 4개');
