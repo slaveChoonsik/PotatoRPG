@@ -253,14 +253,14 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  const land=e>=380&&e<760?(e-380)/380:1,squash=land<1?1+.28*Math.sin(land*Math.PI)*(1-land):1+.04*Math.sin(now/260);let sx=squash,sy=2-squash;
  let fr=0;const L=(rage?{d:[q.rage]}:q.wf).d;const mv=u.ax!=null&&(now-(u.at||0))/STEP<1;fr=L[Math.floor(now/(mv?140:420))%L.length];
  if(q.hf&&u.hitAt&&now-u.hitAt<330)fr=q.hf[Math.min(q.hf.length-1,Math.floor((now-u.hitAt)/110))];
- /* 공격 동작이 있는 보스(af): 패턴이 터질 때 0.6초, 예고 중엔 준비 자세 */if(q.af){const e3=u.atkAt?now-u.atkAt:9e9;if(e3<600)fr=q.af[Math.min(q.af.length-1,Math.floor(e3/110))];else if(D.warn&&D.warn.u===u.id&&D.warn.cd<=1)fr=q.af[0]}
+ if(q.pose){const f=q.pose(u,now);if(f!=null)fr=f}/* 상황별 동작을 직접 고르는 보스(28z 슈가) */
  if(u.type==='hboss2'&&!u.rgShown&&u.hp>0&&u.hp/u.maxhp<.35){u.rgShown=1;hRage(u)}
  if(u.hitAt&&now-u.hitAt<200&&Math.floor(now/50)%2)x.globalAlpha=.6;
  {let im2=im,S2=q.S||120,fr2=fr,fl=u.face===1;if(u.type==='octo'){const hb=GIMG('assets/mart/octo_hb.png?v=1'),W_=D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt',e2=u.hbAt?now-u.hbAt:9e9;if(hb.complete&&hb.naturalWidth&&(W_||e2<1300)){im2=hb;S2=200;fl=u.face===3;fr2=e2<1300?[5,6,7,7,8,9,10,11,12][Math.min(8,Math.floor(e2/145))]:4;if(e2>=1300){sx=1;sy=1}}}
  if(im2.complete&&im2.naturalWidth){const w=T*2.7*(D&&D.mart?1.15:1)*bossScale(u)*S2/(q.S||120),h=w;x.save();/* 화면에서 1.5배 넘게 키울 때는 도트를 또렷하게(다른 유닛과 같게), 줄일 때만 부드럽게 */x.imageSmoothingEnabled=!!q.hd||(w/S2)*Math.abs(x.getTransform().a||1)<1.5;if(q.hd)x.imageSmoothingQuality='high';x.translate(cx,by+yOff);if(fl)x.scale(-1,1);x.scale(sx,sy);x.drawImage(im2,fr2*S2,0,S2,S2,-w/2,-h+4,w,h);x.restore()}}
  x.globalAlpha=1;
  if(u.st.shield){x.save();x.globalAlpha=.3;x.strokeStyle='#9ad0ff';x.lineWidth=2;x.beginPath();x.ellipse(cx,by-T*.9,T*1.2,T*1.1,0,0,7);x.stroke();x.restore()}
- const sts=Object.keys(u.st).filter(k=>STN[k]);if(sts.length)stIcons(x,sts,cx,vy*T-T*.5)}
+ const sts=Object.keys(u.st).filter(k=>STN[k]);if(sts.length)stIcons(x,sts,cx,vy*T-T*(q.sty||.5))}
 
 function drawUnit(x,u,T){
  if(D&&D.ufx&&D.ufx.uid===u.id&&SHEETU[D.ufx.k]&&!window.__um&&performance.now()-D.ufx.at>=UCUT)return;const now=performance.now();if(u.big){bigDraw(x,u,T,now);if(u.hp<u.maxhp&&u.intro){}return}let [vx,vy]=vpos(u);if(D.harp&&D.harp.u===u.id)vy-=.42;if(u.lt&&now-u.lt<160){const k=(now-u.lt)/160,m=k<.5?k*2:(1-k)*2,[dx,dy]=D4[u.ld]||[0,0];vx+=dx*.3*m;vy+=dy*.3*m}

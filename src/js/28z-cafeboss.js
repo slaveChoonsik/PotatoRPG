@@ -5,7 +5,18 @@
    - 피할 시간은 원장(27k)과 같은 기준: 한 칸이면 2턴, 두 칸 넘게 움직여야 하면 3턴.
    - 그림: assets/boss/sg_{roll,donut,cake,berry,cream}.webp (tools/cafeboss/art.py 가 만듦, berry 는 사용자 그림 cut.py). 도넛·케이크는 반지름 5.1칸·4.9칸 기준.
    - 굴러오고 떨어지는 것이 "닿는 순간"에 피해 숫자·맞는 번쩍임이 뜨도록 sgHit 가 시각을 늦춤(계산은 바로). */
-EN.cboss.af=[7,8,9,10,11];                                    // 포크 공격 동작(12-boss-big bigDraw: u.atkAt 뒤 0.6초, 예고 중엔 첫 장)
+/* 슈가 새 도트(2026-12-29 사용자 시트 3장, tools/cafeboss/sugar.py): 420칸 16개, 키 390px → 크게 그려도 안 흐림
+   0·1 서기 / 2·3 왼쪽 걷기 / 4~9 공격(4 준비 5 뒤로 6 위로 7 머리 위 8 내려오는 중 9 내려찍음) / 10·11 주문서 / 12~14 앉아 먹기 / 15 화남 */
+Object.assign(EN.cboss,{ws:'assets/cafe/sugar.webp?v=1',S:420,hd:1,wf:{d:[0,1],u:[0,1],l:[2,3]},rage:null,sty:2.7,pose(u,now){
+ if(D.sgg&&D.sgg.b===u)return [10,11][Math.floor(now/620)%2];
+ if(u.down>0){if(!u.sgEat)return 1;return now-(u.sgEatAt||0)<900?12:[13,14][Math.floor(now/520)%2]}
+ const e=u.atkAt?now-u.atkAt:9e9;if(e<80)return 8;if(e<650)return 9;if(u.sgMad&&now<u.sgMad)return 15;
+ if(D.warn&&D.warn.u===u.id&&D.warn.cd<=1){if(!u._wu)u._wu=now;return [4,5,6,7][Math.min(3,Math.floor((now-u._wu)/90))]}u._wu=0;
+ if(u.binv&&D.turn<=u.binv)return 11;
+ if(u.ax!=null&&now-(u.at||0)<340)return [2,3][Math.floor(now/150)%2];
+ return now%1500<1000?0:1}});
+{const _bs=bossScale;bossScale=function(u){const r=_bs.apply(this,arguments);return u&&u.type==='cboss'?1.5:r}}
+{const _m=bMid;bMid=function(b){const r=_m.apply(this,arguments);if(b&&b.type==='cboss')r[1]-=62;return r}}/* 이름표·배지를 머리 위로 */
 const SGC={cream:'206,20,104',roll:'206,16,70',donut:'214,20,112',cut:'200,8,70',berry:'206,8,46'};
 const SGR=5.1,SGCR=4.9;                                       // 도넛·케이크 반지름(칸)
 const sgAl=()=>onMap('a').filter(a=>a.hp>0);

@@ -3,7 +3,6 @@
  원래 시트 주소 → 고해상도 주소·배율. 고해상도 그림이 아직 안 불러졌거나 없으면 원래 시트 그대로.
  문어(octo)는 박치기 시트 크기를 기본 시트 대비로 계산해서 뺐음. 새 보스 시트를 키우면 여기에 한 줄 추가(?v= 는 그림을 다시 만들 때 올림). */
 const BHD={
- 'assets/cafe/cboss.png':'assets/cafe/cboss_hd.webp?v=1',
  'assets/clinic/hboss_c.png':'assets/clinic/hboss_hd.webp?v=1',
  'assets/castle/joker_c.png':'assets/castle/joker_hd.webp?v=1',
  'assets/fox/fmid_c.png':'assets/fox/fmid_hd.webp?v=1',
