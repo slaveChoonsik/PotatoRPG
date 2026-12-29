@@ -2,7 +2,7 @@
    배경을 지운 전신 그림 assets/boss/intro/*.webp 를 왼쪽 아래에 크게 세우고, 이름은 오른쪽에. 17-boss-octo bossScreen 이 부른다.
    BIN[보스]=[그림, 화면 높이 대비 크기, 아래로 내리는 정도(크기 비율), 가로 가운데] — 새 보스는 한 줄 추가(없으면 옛 화면) */
 const BINP='assets/boss/intro/',BINV='.webp?v=1';
-const BIN={cboss:['cafe',1.32,.24],bboss:['book',1.4,.32],iboss:['ice',1.1,.03],kboss:['kboss',.86,-.02,.3],fmid:['fmid',.98,.04],joker:['joker',.86,0],pboss:['pboss',1.05,.1],octo:['octo',1.2,.22],
+const BIN={cboss:['cafe',1.32,.24],bboss:['book',1.4,.32],iboss:['ice',1.1,.03],kboss:['kboss',.86,-.02,.3],fmid:['fmid',.98,.04],joker:['joker2',1.42,.3],pboss:['pboss',1.05,.1],octo:['octo',1.2,.22],
  hboss:['hb',1.05,.0,.3],hboss2:['hb2',.98,0,.3],mr_golem:['golem',1.02,.04,.28],mushb:['mush',1.25,.24],sc_teach:['teach',1.2,.22],cau_boss:['teach',1.2,.22],sev_boss:['teach',1.2,.22],ros:['ros',1.25,.22],
  dr_mb1:['mb1',1.25,.2],dr_mb2:['mb2',1.25,.2],dr_god:['god',1.12,.1,.28],lover:['rose',1.45,.34]};
 const binImg=t=>BIN[t]&&GIMG(BINP+BIN[t][0]+BINV);
