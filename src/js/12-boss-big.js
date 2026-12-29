@@ -171,7 +171,7 @@ function dSync(){if(!D||!D.party)return;for(const u of D.party)if(S.roster.inclu
 function worldTurn(eo){
  D.turn++;reap();
  const order=D.units.filter(u=>u.on&&u.hp>0&&u!==D.lead&&(!eo||u.side==='e')).sort((a,b)=>b.spd-a.spd);
- for(const u of order){if(u.boss&&u.on&&u.hp>0&&D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt'){u.skipT=false;startAct(u);if(u.hp>0)bossTurn(u);reap();continue}if(u.skipT){u.skipT=false;if(u.on&&u.hp>0){startAct(u);reap()}continue}if(!u.on||u.hp<=0||!onMap('a').length)continue;if(startAct(u)){reap();continue}if(D.chained&&D.chained.has(u))continue;if(u.side==='a'&&u.swT===D.turn&&!onMap('e').some(e=>man(e,u)===1))continue;u.side==='a'?aAI(u):eAI(u);reap()}
+ for(const u of order){if(u.boss&&u.on&&u.hp>0&&D.warn&&D.warn.u===u.id&&D.warn.k==='headbutt'){u.skipT=false;startAct(u);if(u.hp>0)bossTurn(u);reap();continue}if(u.skipT){u.skipT=false;if(u.on&&u.hp>0){startAct(u);reap()}continue}if(!u.on||u.hp<=0||!onMap('a').length)continue;if(startAct(u)){reap();continue}if(D.chained&&D.chained.has(u))continue;if(u.side==='a'&&u.swT===D.turn&&!inTele(u.x,u.y)&&!onMap('e').some(e=>man(e,u)===1))continue;u.side==='a'?aAI(u):eAI(u);reap()}
  D.chained=null;
  if(!onMap('a').length){dSync();return wipe()}
  dSync();
