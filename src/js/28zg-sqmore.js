@@ -170,30 +170,42 @@ Object.assign(QLH,{SQ_048:[['ep1'],'펫과 세금 납부에 익숙해진 뒤, �
 /* ===================== #49 「대머리 공명회」 (마을광장, 공용 대머리 6명) =====================
    개방: 15일 차 + 마을광장 누적 방문 20회(S.rec.plazaN, 다른 장소에서 광장으로 들어올 때 1, 이 기능 이후부터 셈).
    다른 장면이 없는 날 광장에 6명이 둥글게 서 있음 → 가까이 가면 자동 시작. 관람비 최대 500골드(가진 만큼) 강제 차감 Q.paid 1회 → ★3 방어구 〈공명의 머리띠〉(투구 helm, 희귀, 그림은 아직 없어 기존 투구 아이콘).
-   정수리 반짝임은 기존 반짝 이모트(e:shine), 단체 번쩍임은 #07 sqFlash(약하게), 정수리를 잇는 금빛 줄은 SQ49.beam 동안 t2Draw 위에 그림. */
+   공명 장면은 사용자 포즈 시트(pr0~5: 기본·팔 벌림·번쩍)와 반짝임 이펙트(육각형 → 채움 → 마법진 → 흩어짐, SQ49.fx)로 그림, 걷는 장면만 걷는 시트(pb)로 바꿈. */
 const SQ49T='대머리 공명회',SQ49G=500,SQ49C=[.56,.60];
-const G49A=t=>({n:'대머리 전원',f:'assets/npc/pb/f0_1.png?v=1',t}),G49=(t,e=0,i=3)=>PBF(i,t,e,i===3?'대머리':'대머리 '+(i+1)),sq49=()=>sqQ('SQ_049'),SQ49={pan:null,t:0,beam:0,run:0};
+const G49A=t=>({n:'대머리 전원',f:'assets/npc/pb/f0_1.png?v=1',t}),G49=(t,e=0,i=3)=>PBF(i,t,e,i===3?'대머리':'대머리 '+(i+1)),sq49=()=>sqQ('SQ_049'),SQ49={pan:null,t:0,fx:null,run:0};
+/* 2026-12-30 사용자 그림: 공명회 포즈 시트(기본·팔 벌림+반짝·크게 번쩍, tools/pb49cut.py) + 반짝임 이펙트(tools/sq49fx.py, 256칸 4×3) */
+for(let k=0;k<6;k++)EPA['pr'+k]={im:'assets/npc/pb/r'+k+'.webp?v=1',cw:260,ch:260,ref:172,foot:6,runR:0,F:{idle:[0],stand:[0],open:[1],shine:[2]}};
+const S49FX='assets/sq/sq49/fx.webp?v=1',S49BAND='assets/sq/sq49/band.png?v=1';
+/* 그릴 것: SQ49.fx={hex:[칸,알파],star:[칸,알파],big:알파} — 육각형은 정수리 여섯 점에 꼭짓점을 맞춤 */
+function s49Fx(x,k,cx,cy,w,h,al){const im=GIMG(S49FX);if(!im.complete||!im.naturalWidth||al<=0)return;x.save();x.globalAlpha=Math.min(1,al);x.drawImage(im,(k%4)*256,Math.floor(k/4)*256,256,256,cx-w/2,cy-h/2,w,h);x.restore()}
 const sq49Pos=()=>Array.from({length:6},(_,i)=>{const a=i/6*Math.PI*2-Math.PI/2;return cutSnap(T2P.plaza,SQ49C[0]+Math.cos(a)*.045,SQ49C[1]+Math.sin(a)*.06)});
-function sq49Npc(){sq49Pos().forEach((p,i)=>{if(!CUT.acts['g49_'+i]){const a=cutAct('g49_'+i,'pb'+i,p[0],p[1],'idle',{free:1,ms:700});a.flip=p[0]>SQ49C[0]?1:0;if(i===0)a.mark=1}})}
+function sq49Npc(){sq49Pos().forEach((p,i)=>{if(!CUT.acts['g49_'+i]){const a=cutAct('g49_'+i,'pr'+i,p[0],p[1],'idle',{free:1,ms:700});a.flip=p[0]>SQ49C[0]?1:0;if(i===0)a.mark=1}})}
 const sq49Clear=()=>{for(let i=0;i<6;i++)delete CUT.acts['g49_'+i]};
-{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{if(SQ49.beam&&T2.pan==='plaza'){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect();if(x&&r){const P=[];for(let i=0;i<6;i++){const a=CUT.acts['g49_'+i];if(a)P.push([r.ox+a.x*r.w,r.oy+a.y*r.h-r.h*.085])}
-  const e=SQ49.beam,now=performance.now();x.save();x.globalCompositeOperation='lighter';x.lineCap='round';
-  for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];x.strokeStyle=`rgba(255,215,90,${.35*e})`;x.lineWidth=10;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();x.strokeStyle=`rgba(255,250,210,${.8*e})`;x.lineWidth=3;x.stroke()}
-  for(const p of P){const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],28+6*Math.sin(now/120));g.addColorStop(0,`rgba(255,240,170,${.9*e})`);g.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],34,0,7);x.fill()}x.restore()}}}catch(e){}return r0}}
-async function sq49a(){const Q=sq49();SQ49.run=1;e4Cut();T2.goal=null;sqSet('SQ_049',{st:'STARTED'});for(let i=0;i<6;i++)await imgReady(EPA['pb'+i].im,2000);sq49Npc();CUT.acts.g49_0.mark=0;
+/* 육각형·마법진은 바닥(발밑)에 깔고 사람 뒤로(cutDraw 아래층), 정수리 별은 사람 위로(t2Draw 뒤) */
+function s49Pts(r){const ids=SQ49.ids||['g49_0','g49_1','g49_2','g49_3','g49_4','g49_5'],P=[];for(const id of ids){const a=CUT.acts[id];if(a)P.push([r.ox+a.x*r.w,r.oy+a.y*r.h])}return P}
+{const _c=cutDraw;cutDraw=function(x,r,t,layer){try{const F=SQ49.fx;if(layer!==1&&F&&F.hex&&T2.pan==='plaza'){const P=s49Pts(r);if(P.length===6){
+  const cx=P.reduce((s,p)=>s+p[0],0)/6,cy=P.reduce((s,p)=>s+p[1],0)/6,rx=Math.max(...P.map(p=>Math.abs(p[0]-cx))),ry=(P[3][1]-P[0][1])/2,big=F.hex[0]===10?1.3:1;
+  s49Fx(x,F.hex[0],cx,cy,256*(2*rx)/115*big,256*(2*ry)/106*big,F.hex[1])}}}catch(e){}return _c.apply(this,arguments)}}
+{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{const F=SQ49.fx;if(F&&F.star&&T2.pan==='plaza'){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect();if(x&&r){
+  const P=s49Pts(r),hy=r.h*.085;x.save();x.globalCompositeOperation='lighter';
+  for(const p of P)s49Fx(x,F.star[0],p[0],p[1]-hy*1.05,r.h*.07,r.h*.07,F.star[1]*(.8+.2*Math.sin(performance.now()/140+p[0])));
+  x.restore()}}}catch(e){}return r0}}
+async function sq49a(){const Q=sq49();SQ49.run=1;e4Cut();T2.goal=null;sqSet('SQ_049',{st:'STARTED'});for(let i=0;i<6;i++){await imgReady(EPA['pr'+i].im,2000);await imgReady(EPA['pb'+i].im,2000)}await imgReady(S49FX,2000);sq49Npc();CUT.acts.g49_0.mark=0;
  const q=cutSnap(T2P.plaza,SQ49C[0],SQ49C[1]+.13);if(Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.03)await cutWalk('me',q[0],q[1],{spd:.2});cutFace('me',0);await cutCam(SQ49C[0],SQ49C[1],600);
  if(!Q.paid&&!Q.got){await epSay(NAR('대머리 여섯 명이 서로를 바라보며 둥글게 모여 있다. 걸음을 멈추고 지켜본다.'));
   await sqCard('SUB QUEST #49',SQ49T,'서브퀘스트 발생!');
-  await epSay(G49('반짝.',0,0),G49('반짝.',0,1),G49('번쩍.',0,2),G49('번쩍.',0,3),G49('반짝번쩍.',1,4),G49('공명 시작함.',0,5));
+  const OP=i=>()=>{cutAnim('g49_'+i,'open');try{SFX.play('ui')}catch(e){}};
+  await epSay(Object.assign(G49('반짝.',0,0),{on:OP(0)}),Object.assign(G49('반짝.',0,1),{on:OP(1)}),Object.assign(G49('번쩍.',0,2),{on:OP(2)}),Object.assign(G49('번쩍.',0,3),{on:OP(3)}),Object.assign(G49('반짝번쩍.',1,4),{on:OP(4)}),Object.assign(G49('공명 시작함.',0,5),{on:OP(5)}));
   await epSay(NAR('대머리들이 동시에 눈을 감는다.'));
-  for(let i=0;i<6;i++){cutEmo('g49_'+i,'e:shine',2600);await wait(260)}
-  for(let k=0;k<=20;k++){SQ49.beam=k/20;await wait(40)}await wait(500);
-  await epSay(G49A('반짝!!!!!!!! 번쩍!!!!!!!!'));
-  try{SFX.play('genesis')}catch(e){}sqFlash(700,'rgba(255,215,90,.55)');D_shake();await wait(700);
-  for(let k=20;k>=0;k--){SQ49.beam=k/20;await wait(40)}SQ49.beam=0;
+  SQ49.fx={star:[1,0]};for(let k=0;k<=12;k++){SQ49.fx.star[1]=k/12;await wait(40)}
+  SQ49.fx.hex=[8,0];for(let k=0;k<=15;k++){SQ49.fx.hex[1]=k/15;await wait(45)}await wait(400);
+  SQ49.fx.hex=[9,1];try{SFX.play('ui')}catch(e){}await wait(700);
+  await epSay(Object.assign(G49A('반짝!!!!!!!! 번쩍!!!!!!!!'),{on:()=>{for(let i=0;i<6;i++)cutAnim('g49_'+i,'shine');SQ49.fx={hex:[10,1],star:[2,1]};try{SFX.play('genesis')}catch(e){}sqFlash(700,'rgba(255,215,90,.55)');D_shake()}}));
+  await wait(300);SQ49.fx={hex:[11,1],star:[3,1]};for(let k=14;k>=0;k--){SQ49.fx.hex[1]=SQ49.fx.star[1]=k/14;await wait(60)}SQ49.fx=null;
+  for(let i=0;i<6;i++)cutAnim('g49_'+i,'idle');
   cutEmo('me','dots',1400);await wait(500);await epSay(ME('……뭐 하는 거지?'));
   /* SCENE 02 */
-  const a=CUT.acts.g49_3,p=cutSnap(T2P.plaza,T2.x+.06,T2.y-.01);await cutWalk('g49_3',p[0],p[1],{spd:.12});cutFace('g49_3',0);cutFace('me',3);
+  const a=CUT.acts.g49_3;a.k='pb3';const p=cutSnap(T2P.plaza,T2.x+.06,T2.y-.01);await cutWalk('g49_3',p[0],p[1],{spd:.12});cutFace('g49_3',0);cutFace('me',3);
   await epSay(G49('님 잘봤음?',1),ME('뭘 본 건데요?'),G49('대머리 공명회임.',0),G49('관람비 500골드임.',0),ME('제가 보고 싶어서 본 게 아닌데요?'),G49('봤잖음.',0));
   await epSay(NAR('대머리는 관람비 명목으로 골드를 가져갔다.'));
   Q.paid=goldTake(SQ49G);Q.paidSet=1;save();await sqCommit(sv=>sv.sq&&sv.sq.SQ_049&&sv.sq.SQ_049.paidSet);try{SFX.play('coin')}catch(e){}
@@ -201,15 +213,15 @@ async function sq49a(){const Q=sq49();SQ49.run=1;e4Cut();T2.goal=null;sqSet('SQ_
  if(!CUT.acts.g49_3){sq49Npc()}
  /* SCENE 03 */
  await epSay(G49('아 맞다. 관람객 특전 드림.',1));
- if(!Q.got){const it=sqGear('helm','공명의 머리띠','',2);delete it.pic;Q.got=it.id;save();await sqCommit(sv=>sv.sq&&sv.sq.SQ_049&&sv.sq.SQ_049.got);
-  await sqItemAcq({top:'NEW EQUIPMENT',title:'★3 방어구 〈공명의 머리띠〉 획득!',name:'공명의 머리띠',html:aIcon(S.items.find(x=>x.id===Q.got),'big'),desc:'대머리 공명회 관람객 특전. 정수리의 공명을 조금 나눠 받은 듯한 머리띠.',eq:1,saved:1})}
+ if(!Q.got){const it=sqGear('helm','공명의 머리띠',S49BAND,2);Q.got=it.id;save();await sqCommit(sv=>sv.sq&&sv.sq.SQ_049&&sv.sq.SQ_049.got);
+  await sqItemAcq({top:'NEW EQUIPMENT',title:'★3 방어구 〈공명의 머리띠〉 획득!',name:'공명의 머리띠',img:S49BAND,desc:'대머리 공명회 관람객 특전. 정수리의 공명을 조금 나눠 받은 듯한 머리띠.',eq:1,saved:1})}
  await epSay(G49('다음 공연도 보러오셈.',1));
- T2.camX=T2.camY=null;await Promise.all(sq49Pos().map((p,i)=>{const id='g49_'+i,a=CUT.acts[id];if(!a)return;const ang=i/6*Math.PI*2-Math.PI/2;return spotLeave(id,Math.cos(ang)*.3,.1)}));
+ T2.camX=T2.camY=null;await Promise.all(sq49Pos().map((p,i)=>{const id='g49_'+i,a=CUT.acts[id];if(!a)return;a.k='pb'+i;const ang=i/6*Math.PI*2-Math.PI/2;return spotLeave(id,Math.cos(ang)*.3,.1)}));
  cutEmo('me','dots',1400);await wait(600);await epSay(ME('…….'));
- sq49Clear();await cutFade(1,500);Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day});await sqCommit(sv=>sv.sq&&sv.sq.SQ_049&&sv.sq.SQ_049.done);epClear();cutEnd();try{render()}catch(e){}
- await sqDone('49',SQ49T,`<span>결과</span><p>💸 관람비 ${numF(Q.paid|0)}골드</p><p>🎀 ★3 공명의 머리띠 × 1</p>`,'보고 싶어서 본 게 아니었다. 그래도 봤다.');toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,500)}
+ SQ49.fx=null;sq49Clear();await cutFade(1,500);Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day});await sqCommit(sv=>sv.sq&&sv.sq.SQ_049&&sv.sq.SQ_049.done);epClear();cutEnd();try{render()}catch(e){}
+ await sqDone('49',SQ49T,`<span>결과</span><p>💸 관람비 ${numF(Q.paid|0)}골드</p><p><img src="${S49BAND}" alt="">★3 공명의 머리띠 × 1</p>`,'보고 싶어서 본 게 아니었다. 그래도 봤다.');toast('자동 저장 완료 ✔');try{epHudUpd()}catch(e){}await cutFade(0,500)}
 function D_shake(){try{const cv=$('#town2');if(!cv)return;cv.animate([{transform:'translate(0,0)'},{transform:'translate(5px,-3px)'},{transform:'translate(-4px,3px)'},{transform:'translate(0,0)'}],{duration:380})}catch(e){}}
-QLOG.push({id:'SQ_049',no:'49',t:SQ49T,ic:'assets/npc/pb/f3_1.png?v=1',im:'assets/npc/pb/f0_1.png?v=1',fit:1,d:'마을광장에 둥글게 모인 대머리 여섯 명이 정수리를 빛내며 공명회를 열었다. 끝나자 관람비 500골드를 가져가더니, 관람객 특전이라며 머리띠를 주고 흩어졌다.',r:()=>['관람비 최대 500골드','★3 방어구 〈공명의 머리띠〉']});
+QLOG.push({id:'SQ_049',no:'49',t:SQ49T,ic:'assets/npc/pb/f3_1.png?v=1',im:S49BAND,fit:1,d:'마을광장에 둥글게 모인 대머리 여섯 명이 정수리를 빛내며 공명회를 열었다. 끝나자 관람비 500골드를 가져가더니, 관람객 특전이라며 머리띠를 주고 흩어졌다.',r:()=>['관람비 최대 500골드','★3 방어구 〈공명의 머리띠〉']});
 Object.assign(QLH,{SQ_049:[[],'15일 차가 지나고 마을광장을 자주 오가다 보면 이상한 모임을 보게 될지도 몰라요']});
 
 /* ---------- #46·#48·#49 발동(장소에 들어올 때) ---------- */
