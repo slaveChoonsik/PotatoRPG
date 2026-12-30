@@ -41,9 +41,10 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'scholarb':('h3_scholarb','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 학자 대머리(금테 안경)
  'duke':('h3_duke','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 북부대공 대머리
  'techw':('h3_techw','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 테크웨어 대머리
+ 'bubblem':('h3_bubble','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-30 ★3 거품 마법사 대머리
  'cyber':('h4_cyber','sheet','acq','fx1','fx2',.50),   # 2026-12-30 ★4 사이버 탱커 대머리(서브퀘 #55 동료)
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
-SKIN={'bfairy','scholarb','duke','techw','a20','pierrot','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
+SKIN={'bubblem','bfairy','scholarb','duke','techw','a20','pierrot','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
 rd=lambda p:np.array(Image.open(p).convert('RGBA')).astype('float32')
 im=lambda p:Image.fromarray(np.clip(p,0,255).round().astype('uint8'))
@@ -60,7 +61,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'cyber','sonnet','bfairy','scholarb','duke','techw','a20','pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
+BARCLR={'bubblem','cyber','sonnet','bfairy','scholarb','duke','techw','a20','pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -195,7 +196,7 @@ def sheet(k):
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
     return len(F)
-FACEBOX={'cyber':(.12,-.01,.62),'a20':(.04,.13,.8),'pierrot':(-.03,-.02,.74),'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
+FACEBOX={'bubblem':(.08,-.02,.72),'cyber':(.12,-.01,.62),'a20':(.04,.13,.8),'pierrot':(-.03,-.02,.74),'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
 FACECUT={'pierrot':.7,'a20':(.78,.16,.1)}
 FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
 def face(k,B,fr):
@@ -268,7 +269,7 @@ def strip(F,out,s):
     Wd.save(O+out);return w,h,len(G)
 HITROW={'pierrot':0,'a20':0}
 DOMEROW={'a20':2}   # 보호막 돔으로 쓸 이펙트 시트 줄(기본 2줄)   # 명중 이펙트로 쓸 이펙트 시트 줄(기본 4줄)
-HIT3={'bfairy','scholarb','duke','techw'}   # 2026-12-29 ★3: 이펙트 시트 1줄을 명중 이펙트로도
+HIT3={'bubblem','bfairy','scholarb','duke','techw'}   # 2026-12-29 ★3: 이펙트 시트 1줄을 명중 이펙트로도
 def fx(k):
     d,sh,acq,fxs,ult,fr=H[k];M={}
     if ult:
