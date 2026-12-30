@@ -6,15 +6,15 @@
 {const bs=t=>!!(t.boss||(EN[t.type]&&EN[t.type].boss)),
  snd=(a,b,c)=>{try{SFX.play(a);setTimeout(()=>SFX.play(b),350);if(c)setTimeout(()=>SFX.play(c),900)}catch(e){}};
 Object.assign(SK,{
- fullreflect:{n:'완전 반사!',cd:4,tg:'ae',r:3,k:'buff',d:'반사 장벽·미러 가드·완전 반사. 주변 3칸 적을 3턴 도발하고 반사 광선으로 112% 피해. 아군 전체에 김반사 최대 체력 15% 보호막(3턴), 자신은 3턴간 받는 피해 40% 감소',
-  f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,3);u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('fullreflect',u,fs[0],h6XY(fs));
-   fs.forEach(t=>{if(t.hp>0)hit(u,t,.7,{});if(t.hp>0&&D)dpop(t.id,'도발','crit');t.aware=true});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.15,'reflect',3));snd('shield','slash','heavy')}},
+ fullreflect:{n:'완전 반사!',cd:4,tg:'ae',r:3,k:'buff',d:'반사 장벽·미러 가드·완전 반사. 주변 3칸 적을 3턴 도발하고 반사 광선으로 112% 피해. 아군 전체에 김반사 최대 체력 12% 보호막(3턴), 자신은 2턴간 받는 피해 40% 감소',
+  f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,2);u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('fullreflect',u,fs[0],h6XY(fs));
+   fs.forEach(t=>{if(t.hp>0)hit(u,t,.7,{});if(t.hp>0&&D)dpop(t.id,'도발','crit');t.aware=true});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.12,'reflect',3));snd('shield','slash','heavy')}},
  sharkrush:{n:'상어 돌진!',cd:4,tg:'ae',r:3,k:'buff',d:'상어의 물기·상어 방벽·상어 돌진. 주변 3칸 적을 3턴 도발하고 128% 피해 + 2턴 방어력 감소, 가장 강한 적 하나는 한 번 더 물어 144% 추가 피해. 아군 전체에 임상어 최대 체력 12% 보호막(3턴), 자신은 2턴간 받는 피해 40% 감소',
   f:u=>{u.st.taunt=3;u.st.wall=Math.max(u.st.wall||0,2);u.defending=true;const fs=h6Fo(u,3);if(D)ufxStart('sharkrush',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.8,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});
    const b=fs.filter(t=>t.hp>0).sort((a,b)=>(bs(b)-bs(a))||b.hp-a.hp)[0];if(b)hit(u,b,.9,{});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.12,'aqua',3));snd('heavy','slash','shield')}},
- eternalvow:{n:'영원의 서약',cd:4,tg:'aa',k:'heal',d:'반지의 서약과 꽃다발 축복. 아군 전체를 공격력 220%만큼 회복하고 나쁜 상태를 하나씩 해제, 3턴 지속 회복(공격력 40%) + 공격력 100% 보호막(3턴)',
-  f:u=>{if(D)ufxStart('eternalvow',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*2.2);a.st.regen={t:3,v:Math.round(u.atk*.4)};h6Sh(a,u.atk,'angel4',3)});snd('harp','buff','genesis')}}});
+ eternalvow:{n:'영원의 서약',cd:4,tg:'aa',k:'heal',d:'반지의 서약과 꽃다발 축복. 아군 전체를 공격력 220%만큼 회복하고 나쁜 상태를 하나씩 해제, 3턴 지속 회복(공격력 20%)',
+  f:u=>{if(D)ufxStart('eternalvow',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*2.2);a.st.regen={t:3,v:Math.round(u.atk*.2)}});snd('harp','buff','genesis')}}});
 const C=(n,who,c,col,c2)=>({n,who,gen:1,c,dur:UCUT+3600,d0:UCUT+1700,dt:60,col,c2});
 Object.assign(UFX,{fullreflect:C('완전 반사!','reflect',[184,185,186],'#b89cff','#f4eeff'),sharkrush:C('상어 돌진!','shark',[181,182,183],'#4aa8ff','#e8f6ff'),eternalvow:C('영원의 서약','wbride',[174,175,170],'#ff9ad0','#fff0f8')});
 CIRK.fullreflect=1;CIRK.sharkrush=1;CIRK.eternalvow=1;
