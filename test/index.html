@@ -19586,7 +19586,7 @@ function fmNear(u){return fmAl().filter(a=>cheb(a,u)<=2)}
 function fmSwing(u){const N=fmNear(u);if(!N.length)return false;const a=N.sort((p,q)=>cheb(p,u)-cheb(q,u))[0],fi=bFaceTo(u,a),t=bFan(u,fi,3,1);if(!t.length)return false;
  fmSeen(u,'swing','지팡이를 뒤로 당기면 앞쪽을 크게 휘둘러요 · 옆이나 뒤로 피한 뒤, 빈틈에 때리세요','가까이 오면… 아프다?');
  dlog(`${u.name}이(가) 금륜 지팡이를 뒤로 당겨요! 다음 턴 앞쪽 부채꼴을 휘둘러요`,'red');
- return bWarn(u,{k:'fm_swing',fm:'swing',nm:'금륜 휘두르기',stop:'no',cd:1,t,fi,res(u,W){fmAct(u,[26,27,27,28,29],95);(D.fmfx=D.fmfx||[]).push({k:'arc',u:u.id,fi:W.fi,at:performance.now()+60,dur:520});SFX.play('slash');
+ return bWarn(u,{k:'fm_swing',fm:'swing',nm:'금륜 휘두르기',stop:'no',cd:1,t,fi,res(u,W){fmAct(u,[26,27,27,28,29],95);(D.fmfx=D.fmfx||[]).push({k:'arc',u:u.id,fi:W.fi,at:performance.now()+60,dur:520});SFX.play('slash');{const W0=D;setTimeout(()=>{if(D===W0)SFX.play('heavy')},140)}
    sgHit(u,W.t,FMM.swing,'금륜 휘두르기',()=>140);if(!D)return;fmRestGo(u,'swing')}})}
 /* ===== ④ 여우불 개화 ===== */
 function fmBloom(u){const [cx,cy]=bCen(u),a0=Math.random()*Math.PI/3,R=[0,1,2,3,4,5].map(i=>a0+i*Math.PI/3);
