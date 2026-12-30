@@ -1,6 +1,8 @@
 /* =============== #02 =============== */
 const sq2=()=>sqQ('SQ_002');
 const SQ2MINE={plaza:[.72,.89],north:[.70,.46],south:[.71,.36],east:[.18,.89],camp:[.5,.88],ghq1:[.5,.95],cvs:[.52,.92],rest:[.5,.92],smithy:[.5,.9]};
+/* 2026-12-30 QA: 광산 안에서는 화살표가 없던 것 → 가장 가까운 남은 광맥을 가리킴(광맥 자리는 날마다 바뀌어 그때그때 계산) */
+Object.defineProperty(SQ2MINE,'mine',{enumerable:true,get(){try{if(typeof T2==='undefined'||T2.pan!=='mine')return [.5,.5];let b=null,bd=9;for(const o of mineNodes()){if(o.done)continue;const d=Math.hypot((o.x-T2.x)*1.33,o.y-T2.y);if(d<bd){bd=d;b=o}}return b?[b.x,b.y+.02]:null}catch(e){return null}}});
 const SQ2FORGE={plaza:[.03,.52],west:[.43,.26],ghq1:[.5,.95],camp:[.5,.88],north:[.5,.98],south:[.5,.03],east:[.04,.5],mine:[.53,.88],cvs:[.52,.92],rest:[.5,.92]};
 const SQ2DOC=['오 잘 캠.','재능 있는 듯.','조금만 더 캐셈.','역시 내 동료임.','광부 해도 될 듯.','난 여기서 정신적으로 도와주고 있음.','님아 땀 많이 남.','완드 예쁘게 만들어주셈.','나 응원 열심히 하고 있음.','노력하는 모습 보기 좋음.'];
 const SQ2AFTER=['님이 만들어준 완드 잘 쓰고 있음.','이거 내 보물임.','환자들도 완드 예쁘다고 함.','님 덕분에 치료할 맛 남.','이거 돈 줘도 안 팖.','동료한테 받은 거라 소중함.','님 생각하면서 매일 완드 닦고 있음.','이제 완드에서 이상한 소리 안 남.','님아 나 요즘 방어구도 갖고 싶음.'];
@@ -17,7 +19,7 @@ async function sq2Flash(slot,idx){const o=$('#fgov');if(o)o.remove();epClear();c
  const sl=fgS();if(sl[idx]===slot){const it=slot.it;it.id=++S.uid;S.items.push(it);sl[idx]=null;sq2Crafted(it);save();render();
   await sqItemAcq({top:'CRAFT COMPLETE',title:'제작 완료!',html:'<img src="assets/sq/newwand.png?v=2" alt="">',name:'의사맨을 위한 완드',desc:'직접 캔 철광석으로 만든 완드. 의사맨에게 선물하자.'})}
  await sq2Give()}
-function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,SQ2MINE],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],SMELT:['대장간 용광로에서 철광석을 철괴로 만들기',{...SQ2FORGE,smithy:[.50,.50]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',SQ2FORGE],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
+function sq2Obj(){const Q=sq2();if(!Q)return;const m={TRAVEL_MINE:['의사맨과 함께 지하철 타고 광산 가기 (던전 입구 → 탄광)',SQ2MINE],MINING:[`광산에서 직접 광석 캐기 ${Math.min(Q.mined||0,SQ2NEED)}/${SQ2NEED}`,SQ2MINE],RETURN_TOWN:['지하철 타고 마을로 돌아가기',{mine:[.53,.88]}],SMELT:['대장간 용광로에서 철광석을 철괴로 만들기',{...SQ2FORGE,smithy:[.50,.50]}],CRAFT_WAND:[fgS().some(x=>x&&x.sq===2)?'대장간에서 완드 제작 완료 기다리기':'대장간 제작 메뉴에서 완드 만들기',{...SQ2FORGE,smithy:[.18,.58]}],GIVE_WAND:['직접 만든 완드를 의사맨에게 선물하기 (의사맨에게 말 걸기)',null]}[Q.st];if(m)sqObjOf('SQ_002',m[0],m[1])}
 async function sq2Start(){const Q=sq2();if(!Q||Q.st!=='AVAILABLE')return;epClear();cutStart();
  const P=T2P.camp,q=cutSnap(P,.66,.45);cutAct('doc','doc',q[0],q[1],'idle');if(T2.pan!=='camp'||Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.15)await cutGo('camp',q[0]-.06,q[1]+.01,1);cutFace('me',T2.x<q[0]?1:3);
  await epSay(DO('님아.'),ME('네?'),DO('나 요즘 갖고 싶은 거 있음.'),ME('뭔데요?'),DO('새 완드.'));
@@ -79,6 +81,8 @@ async function sq2Give(){const Q=sq2();const w=S.items.find(x=>x.sq2);if(!w){Q.s
   S.items.push(sw);Q.swordId=sw.id;Q.rewarded=1;Q.st='COMPLETED';Q.done=1;Q.doneDay=S.day;Q.obj=null;Q.arw=null}
  else sw=S.items.find(x=>x.id===Q.swordId);
  const ok=await sqCommit(sv=>sv.sq&&sv.sq.SQ_002&&sv.sq.SQ_002.rewarded);
+ /* 2026-12-30 QA: 완료 뒤에도 대장간 화살표가 남던 것 → 다음 할 일 화살표로 바꿈 */
+ if(!epCur())CUT.arrow=objArw();try{epHudUpd()}catch(e){}
  await epSay(ME('…이게 뭐예요?'),DO('전에 얻은 검임.'),DO('좋은 거라고 들었음.'),DO('님 쓰셈.'),ME('이렇게 좋은 걸 그냥 줘도 돼요?'),DO('ㅇㅇ.'));
  await sqZoom('assets/u/doctor_full.png?v=1','doc docfull');await epSay(DO('동료임.'));await sqZoomHide();cutEmo('doc','e:heart',1600);
  await epSay(ME('…고마워요.'),DO('ㅇㅇ 다음에 방어구도 만들어주셈.'),ME('싫어요.'));await wait(900);sqBgm(undefined);
