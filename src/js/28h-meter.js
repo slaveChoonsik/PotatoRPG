@@ -37,7 +37,7 @@ function openMeter(){const R=MTR;$('#mtrov')&&$('#mtrov').remove();
  draw();
  o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-ms]');if(!b){if(e.target===o)o.remove();return}const a=b.dataset.ms;if(a==='x')return o.remove();MTRTAB=a;draw()})}
 /* 보상창에 단추 */
-{const _c=clearRw;clearRw=function(){const r=_c.apply(this,arguments);try{const st=$('#rwov');if(st&&MTR&&Object.keys(MTR.u).length&&!st.querySelector('[data-msb]')){const W=1670,H=941,b=document.createElement('button');b.className='mtr-btn';b.dataset.msb=1;b.setAttribute('style',PX(1040,808,250,56,W,H));b.textContent='📊 전투 기록';(st.querySelector('.rwok')||st.firstChild).parentNode.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();openMeter()})}}catch(e){console.error('meter',e)}return r}}
+{const _c=clearRw;clearRw=function(){const r=_c.apply(this,arguments);try{const st=$('#rwov');if(st&&MTR&&Object.keys(MTR.u).length&&!st.querySelector('[data-msb]')){const W=1670,H=941,b=document.createElement('button');b.className='mtr-btn';b.dataset.msb=1;b.setAttribute('style',PX(1062,794,330,78,W,H));b.innerHTML='<span>전투 분석</span>';(st.querySelector('.rwok')||st.firstChild).parentNode.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();openMeter()})}}catch(e){console.error('meter',e)}return r}}
 /* 춘식이워치 메뉴 */
 {const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="ms"]')){const x=d.querySelector('[data-w="x"]');if(x){const b=document.createElement('button');b.dataset.w='ms';b.textContent='📊 전투 기록';x.parentNode.insertBefore(b,x);b.addEventListener('click',()=>setTimeout(openMeter,0))}}return r}}
 {const st=document.createElement('style');st.textContent=`#mtrov{position:fixed;inset:0;z-index:9300;background:#0009;display:flex;align-items:center;justify-content:center;animation:acqPop .2s both}
@@ -56,5 +56,8 @@ function openMeter(){const R=MTR;$('#mtrov')&&$('#mtrov').remove();
 #mtrov .mtr-t span{font-weight:800;white-space:nowrap}#mtrov .mtr-t em{font-style:normal;opacity:.7;font-size:12px;margin-left:6px}
 #mtrov .mtr-bar{height:8px;border-radius:4px;background:#ffffff14;margin:3px 0;overflow:hidden}#mtrov .mtr-bar i{display:block;height:100%;border-radius:4px}
 #mtrov .mtr-r small{opacity:.65;font-size:11px}#mtrov .mtr-note{margin:8px 0 0;font-size:11px;opacity:.6;text-align:center}
-#rwov .mtr-btn{position:absolute;border-radius:12px;border:2px solid #c9a35a;background:linear-gradient(#5a2f7a,#3a1a52);color:#ffe9b0;font-weight:900;font-size:clamp(11px,1.3vw,18px);cursor:pointer;box-shadow:0 3px 8px #0008}
-#rwov .mtr-btn:hover{filter:brightness(1.15)}`;document.head.appendChild(st)}
+#rwov .mtr-btn{position:absolute;border:0;padding:0;cursor:pointer;background:url(assets/ui/win/mbtn_n.webp?v=1) center/100% 100% no-repeat;container-type:size}
+#rwov .mtr-btn span{position:absolute;left:29%;right:6%;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#ffeec4;font-weight:900;font-size:36cqh;letter-spacing:.04em;text-shadow:0 2px 0 #3a0f4a,0 0 6px rgba(60,0,80,.6);white-space:nowrap}
+#rwov .mtr-btn:hover{background-image:url(assets/ui/win/mbtn_h.webp?v=1)}
+#rwov .mtr-btn:active{background-image:url(assets/ui/win/mbtn_p.webp?v=1)}#rwov .mtr-btn:active span{transform:translateY(3%)}
+@media(hover:none){#rwov .mtr-btn:hover{background-image:url(assets/ui/win/mbtn_n.webp?v=1)}}`;document.head.appendChild(st)}

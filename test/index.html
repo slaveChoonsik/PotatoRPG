@@ -1943,6 +1943,11 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .awst .dim,#ledov .ldy .dim{font-size:inherit}
 .stinfo small,.awst .shinfo small{white-space:normal;word-break:keep-all;overflow-wrap:break-word}
 
+/* 원정지 도트 그림(2026-12-31) */
+#exov .exic .exim{width:92%;height:92%;object-fit:contain;image-rendering:auto}
+#exov .exill .exim{width:9.5cqw;height:9.5cqw;object-fit:contain}
+.exw .exi .exim{width:1.6em;height:1.6em;object-fit:contain;vertical-align:middle}
+
 /* 코드로 아이템 받기 (28m-code.js, 2026-12-27 사용자): 우편함 창의 탭 */
 .mltabs{scrollbar-width:none}.mltabs::-webkit-scrollbar{display:none}.mltabs button{flex:none}
 .cdbox{display:flex;flex-direction:column;gap:10px;padding:14px 4px 6px}.cdbox>label{font-size:16px;font-weight:800;color:#ffd98a}
@@ -1955,6 +1960,54 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .mlform .cdrow input{font-size:16px;padding:8px 10px}.cdlist{margin-top:16px;padding-top:12px;border-top:2px solid #e8b65a44}.cdlist .mlilab{margin-bottom:8px}
 .cdcode{letter-spacing:.04em;user-select:text;-webkit-user-select:text}
 @media (max-width:480px){.mlhead{flex-wrap:wrap}.mltabs{order:3;flex-basis:100%}}
+/* 🐾 펫 도감 (28x-petdex.js) */
+#pdov .awt b{font-size:2.2cqw}
+#pdov .pdtabbg{pointer-events:none}
+#pdov .pdtab{border:0;background:none;color:#fff;font-size:1.35cqw;font-weight:900;cursor:pointer;border-radius:2cqw;text-shadow:0 .12cqw 0 #4a1050}
+#pdov .pdtab:not(.on){opacity:.82}#pdov .pdtab:hover{filter:brightness(1.15)}
+#pdov .pdg{border-radius:3cqw;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding-right:1.2cqw}
+#pdov .pdg i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff8ad0,#ffd86a);border-radius:3cqw}
+#pdov .pdg b{position:relative;font-size:1.15cqw;text-shadow:0 0 .3cqw #000,0 0 .3cqw #000}
+#pdov .pdmk{pointer-events:none;filter:grayscale(.6) brightness(.85)}#pdov .pdmk.can{filter:drop-shadow(0 0 .5cqw #ffe28a)}#pdov .pdmk.done{filter:none}
+#pdov .pdmkt{text-align:center;font-size:.8cqw;font-weight:800;color:#ffe9b0;pointer-events:none;text-shadow:0 0 .25cqw #000}
+#pdov .pdgift{border:0;background:none;border-radius:50%;cursor:pointer}#pdov .pdgift:hover{background:#ffffff1c}
+#pdov .pdgift.can{animation:pdgl 1.2s ease-in-out infinite}
+@keyframes pdgl{50%{box-shadow:0 0 1.4cqw .3cqw #ffd86a}}
+#pdov .pdgift em{position:absolute;right:2%;top:2%;min-width:1.5cqw;height:1.5cqw;border-radius:1cqw;background:#ff4a8a;color:#fff;font-style:normal;font-size:.95cqw;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .12cqw #fff}
+#pdov .pdc{border:0;background:none;cursor:pointer;padding:0;border-radius:1.2cqw}
+#pdov .pdc>*{position:absolute;pointer-events:none}
+#pdov .pdc:hover{background:#ffffff0d}
+#pdov .pdc .pdic{left:10%;top:6%;width:80%;height:58%;object-fit:contain}
+#pdov .pdc .pdov{left:-3%;top:-3%;width:106%;height:106%}
+#pdov .pdc .pdov.sel{left:-8%;top:-9%;width:116%;height:118%}
+#pdov .pdc .pdstar{left:15%;right:15%;bottom:9%;height:12%;display:flex;justify-content:center;gap:2%}
+#pdov .pdc .pdstar i,#pdov .pdbig i{display:block;height:100%;aspect-ratio:1;background:url(assets/ui/pdex/star0.webp?v=1) center/contain no-repeat;opacity:.55}
+#pdov .pdc .pdstar i.on,#pdov .pdbig i.on{background-image:url(assets/ui/pdex/star.webp?v=1);opacity:1}
+#pdov .pdc .pdheart{right:1%;top:-3%;width:23%}
+#pdov .pdc .pdnm{left:6%;right:6%;top:64%;text-align:center;font-size:.95cqw;color:#fff;text-shadow:0 0 .3cqw #000,0 0 .3cqw #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdov .pdc.lock{cursor:default}#pdov .pdc.lock .pdnm{color:#b8a8c8;top:62%}
+#pdov .pdpg{border:0;background:none;border-radius:50%;cursor:pointer}#pdov .pdpg:hover{background:#ffffff26}#pdov .pdpg:disabled{opacity:.35;cursor:default;background:#0006}
+#pdov .pdthumb{border-radius:1cqw;background:#ffb8e8aa;pointer-events:none}
+#pdov .pdspr{background-repeat:no-repeat;background-size:1000% 100%;image-rendering:pixelated;animation:pdidle .8s steps(1) infinite}
+@keyframes pdidle{0%{background-position:0 0}25%{background-position:11.111% 0}50%{background-position:22.222% 0}75%{background-position:33.333% 0}}
+#pdov .pdname{display:flex;align-items:center;justify-content:center;gap:.6cqw;font-size:1.55cqw;font-weight:900;color:#ffe9b0;text-shadow:0 .12cqw 0 #3a0e44;white-space:nowrap}
+#pdov .pdname small{font-size:.9cqw;padding:.1cqw .6cqw;border-radius:1cqw;background:#ff6ab0;color:#fff}
+#pdov .pdbig{display:flex;justify-content:center;gap:4%}
+#pdov .pdbox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.2cqw}
+#pdov .pdbox small{font-size:.95cqw;opacity:.85}#pdov .pdbox b{font-size:1.5cqw;color:#ffe28a}
+#pdov .pdbox.sm{flex-direction:row;gap:1cqw}#pdov .pdbox.sm b{font-size:1.2cqw}
+#pdov .pdgo{border:0;background:none;border-radius:4cqw;color:#fff;font-size:1.5cqw;font-weight:900;cursor:pointer;text-shadow:0 .15cqw 0 #a02a6a}
+#pdov .pdgo:not(:disabled):hover{background:#ffffff22}#pdov .pdgo:disabled{filter:grayscale(.8);opacity:.6;cursor:default}
+/* 수집 보상 창 */
+#pdov .pdrwbg{left:0;top:0;width:100%;height:100%;background:#0008;border-radius:1cqw}
+#pdov .pdrw{left:50%;top:50%;width:70%;aspect-ratio:1572/1001;transform:translate(-50%,-50%);background-size:100% 100%;container-type:inline-size}
+#pdov .pdrw>*{position:absolute;box-sizing:border-box}
+#pdov .pdrw .awt b{font-size:3cqw}#pdov .pdrw .awt small{font-size:1.4cqw}#pdov .pdrw .awx{font-size:3cqw}
+#pdov .pdrp{display:flex;align-items:center;justify-content:center;font-size:2.4cqw;font-weight:900;color:#ffe28a;text-shadow:0 .15cqw 0 #3a0e44}
+#pdov .pdri{display:flex;align-items:center;justify-content:center}#pdov .pdri img{width:78%;height:78%;object-fit:contain}
+#pdov .pdrt{display:flex;flex-direction:column;justify-content:center;gap:.4cqw}#pdov .pdrt b{font-size:2.1cqw}#pdov .pdrt small{font-size:1.4cqw;opacity:.88}
+#pdov .pdrb{border:0;background:none;border-radius:3cqw;color:#fff;font-size:2cqw;font-weight:900;cursor:pointer;text-shadow:0 .15cqw 0 #a02a6a}
+#pdov .pdrb:not(:disabled):hover{background:#ffffff26}#pdov .pdrb:disabled{filter:grayscale(.85);opacity:.65;cursor:default}#pdov .pdrb.done{filter:grayscale(.3);opacity:.85}
 /* --- 카드 테이블(블랙잭·하이로우) 그림 바탕 (2026-12-27 사용자 그림 assets/casino/cardtab.webp 1672×941) ---
    자리는 그림 픽셀 기준 %: 제목판 145~530×28~110 · 숫자 칸 1130~1280 / 1302~1455 × 38~100 · 닫기 1478~1570×25~118
    딜러 자리 가운데 (835,281) · 플레이어 자리 가운데 (835,578) · 아래 띠 75~1590×790~910 */
@@ -14766,6 +14819,9 @@ const EXPD=[
  {k:'fox',  n:'여우 신사 참배객 안내',    ic:'⛩️',lv:45,d:3,xp:.50,g:600, p:5, tix:6, w4:2, t:'신사에 찾아온 참배객을 안내하고 부적을 팝니다.'},
  {k:'ice',  n:'겨울궁전 얼음 운반',       ic:'❄️',lv:60,d:3,xp:.55,g:800, p:5, tix:8, w4:3, t:'궁전 지하에서 거대한 얼음 덩어리를 옮깁니다.'},
  {k:'mush', n:'뒤틀린 버섯숲 포자 채집',  ic:'🍄',lv:75,d:3,xp:.60,g:1050,p:6, tix:10,w4:4, t:'위험한 숲 깊은 곳에서 희귀한 포자를 모읍니다.'}];
+/* 원정지 그림(2026-12-31 사용자 도트 7장, assets/ui/exp/키.webp) — 그림이 없는 원정지는 이모지 */
+const EXPIC={farm:1,mart:1,clinic:1,mir:1,fox:1,ice:1,mush:1};
+const exIc=d=>EXPIC[d.k]?`<img class="exim" src="assets/ui/exp/${d.k}.webp?v=1" alt="" draggable="false">`:d.ic;
 const expS=()=>{S.exp=S.exp||{log:[]};S.exp.log=S.exp.log||[];return S.exp};
 const expBusy=()=>S.roster.filter(m=>m.exped);
 const expFree=()=>S.roster.filter(m=>!m.exped&&!S.party.includes(m.id)&&canSortie(m));
@@ -14785,7 +14841,7 @@ function expOpen(){const E=expS();if(E.on)return expNow();EXSEL=[];EXTO=null;
  modal(`<div class="mhead"><h2>🧭 원정대</h2><div class="row"><button data-act="desk0">뒤로</button><button data-act="close">닫기</button></div></div>
  <div class="mc"><small>지금 파티에 없는 용병만 보낼 수 있어요 (최대 4명). 레벨이 가장 높은 용병이 <b>원정대장</b>이 되고, 원정대장 레벨이 높을수록 더 먼 곳에 갈 수 있어요.<br>보낼 수 있는 용병 <b>${free.length}명</b>${best?` · 가장 높은 레벨 Lv.${bl}`:''}</small></div>
  <div class="exlist">${EXPD.map(d=>{const ok=bl>=d.lv;return `<button class="exd ${ok?'':'off'}" data-act="expto" data-v="${d.k}" ${ok&&free.length?'':'aria-disabled="true"'}>
-  <span class="exi">${d.ic}</span><span class="ext"><b>${esc(d.n)} ${ok?'':'🔒'}</b><small>${esc(d.t)}</small>
+  <span class="exi">${exIc(d)}</span><span class="ext"><b>${esc(d.n)} ${ok?'':'🔒'}</b><small>${esc(d.t)}</small>
   <small>원정대장 Lv.${d.lv} 이상 · ${d.d}일 · 💰 약 ${numF(d.g*d.d)} · 🥔 ${d.p*d.d}개/명 · 특별 보상 ${d.tix+d.w4}%</small></span></button>`}).join('')}</div>`,'exw')}
 ACT.desk0=()=>deskMenu();
 ACT.expto=v=>{const d=EXPD.find(x=>x.k===v);if(!d)return;const free=expFree();if(!free.length)return toast('보낼 수 있는 용병이 없어요 (파티에 없는 용병만 갈 수 있어요)');
@@ -15118,7 +15174,7 @@ function openMeter(){const R=MTR;$('#mtrov')&&$('#mtrov').remove();
  draw();
  o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-ms]');if(!b){if(e.target===o)o.remove();return}const a=b.dataset.ms;if(a==='x')return o.remove();MTRTAB=a;draw()})}
 /* 보상창에 단추 */
-{const _c=clearRw;clearRw=function(){const r=_c.apply(this,arguments);try{const st=$('#rwov');if(st&&MTR&&Object.keys(MTR.u).length&&!st.querySelector('[data-msb]')){const W=1670,H=941,b=document.createElement('button');b.className='mtr-btn';b.dataset.msb=1;b.setAttribute('style',PX(1040,808,250,56,W,H));b.textContent='📊 전투 기록';(st.querySelector('.rwok')||st.firstChild).parentNode.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();openMeter()})}}catch(e){console.error('meter',e)}return r}}
+{const _c=clearRw;clearRw=function(){const r=_c.apply(this,arguments);try{const st=$('#rwov');if(st&&MTR&&Object.keys(MTR.u).length&&!st.querySelector('[data-msb]')){const W=1670,H=941,b=document.createElement('button');b.className='mtr-btn';b.dataset.msb=1;b.setAttribute('style',PX(1062,794,330,78,W,H));b.innerHTML='<span>전투 분석</span>';(st.querySelector('.rwok')||st.firstChild).parentNode.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();openMeter()})}}catch(e){console.error('meter',e)}return r}}
 /* 춘식이워치 메뉴 */
 {const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="ms"]')){const x=d.querySelector('[data-w="x"]');if(x){const b=document.createElement('button');b.dataset.w='ms';b.textContent='📊 전투 기록';x.parentNode.insertBefore(b,x);b.addEventListener('click',()=>setTimeout(openMeter,0))}}return r}}
 {const st=document.createElement('style');st.textContent=`#mtrov{position:fixed;inset:0;z-index:9300;background:#0009;display:flex;align-items:center;justify-content:center;animation:acqPop .2s both}
@@ -15137,8 +15193,11 @@ function openMeter(){const R=MTR;$('#mtrov')&&$('#mtrov').remove();
 #mtrov .mtr-t span{font-weight:800;white-space:nowrap}#mtrov .mtr-t em{font-style:normal;opacity:.7;font-size:12px;margin-left:6px}
 #mtrov .mtr-bar{height:8px;border-radius:4px;background:#ffffff14;margin:3px 0;overflow:hidden}#mtrov .mtr-bar i{display:block;height:100%;border-radius:4px}
 #mtrov .mtr-r small{opacity:.65;font-size:11px}#mtrov .mtr-note{margin:8px 0 0;font-size:11px;opacity:.6;text-align:center}
-#rwov .mtr-btn{position:absolute;border-radius:12px;border:2px solid #c9a35a;background:linear-gradient(#5a2f7a,#3a1a52);color:#ffe9b0;font-weight:900;font-size:clamp(11px,1.3vw,18px);cursor:pointer;box-shadow:0 3px 8px #0008}
-#rwov .mtr-btn:hover{filter:brightness(1.15)}`;document.head.appendChild(st)}
+#rwov .mtr-btn{position:absolute;border:0;padding:0;cursor:pointer;background:url(assets/ui/win/mbtn_n.webp?v=1) center/100% 100% no-repeat;container-type:size}
+#rwov .mtr-btn span{position:absolute;left:29%;right:6%;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#ffeec4;font-weight:900;font-size:36cqh;letter-spacing:.04em;text-shadow:0 2px 0 #3a0f4a,0 0 6px rgba(60,0,80,.6);white-space:nowrap}
+#rwov .mtr-btn:hover{background-image:url(assets/ui/win/mbtn_h.webp?v=1)}
+#rwov .mtr-btn:active{background-image:url(assets/ui/win/mbtn_p.webp?v=1)}#rwov .mtr-btn:active span{transform:translateY(3%)}
+@media(hover:none){#rwov .mtr-btn:hover{background-image:url(assets/ui/win/mbtn_n.webp?v=1)}}`;document.head.appendChild(st)}
 /* ===== 궁극기: 먼저 시전 → 그다음 몬스터가 맞음 (2026-12-26 사용자 「진행을 대부분 A가 먼저 스킬을 쓰고 몬스터에게 타격 효과가 들어가는 느낌으로」) =====
    궁극기 피해 계산은 쓰는 순간 그대로 하고(게임 규칙·저장·처치 판정은 안 바뀜), 맞은 쪽이 「보이는 것」만 그 궁극기의 타격 시각까지 미룬다.
    - 타격 시각 = 그 타격의 첫 피해 숫자가 뜨는 시각(궁극기 UFX: at+d0+n·dt, 도야 운석: DRG_IMP, 제네시스: 빛기둥이 떨어지는 시각). 원래 바로 뜨던 숫자(제네시스)도 그 시각으로 미룸
@@ -16366,14 +16425,14 @@ function expArt(){const E=expS(),on=E.on,P=AWP(1672,941),st=AW('exov','assets/ui
    <div class="exrt" style="${P(258,iy-2,690,th+2)}"><b>${esc(m.name)}${lead?' <i class="tag">원정대장</i>':''}${s?' ✔':''}</b><small>Lv.${m.lv}${c==='hurt'?' · 부상':c==='tired'?' · 피곤':''}</small></div>
    <div class="exrb" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,m.lv/MAX_LV*100)}%"></i></div>`}
   else{const g=x,can=bl>=g.lv,cur=g.k===EXTO;
-   h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${g.ic}</span>
+   h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${exIc(g)}</span>
    <div class="exrt${can?'':' off'}" style="${P(258,iy-2,690,th+2)}"><b>${esc(g.n)} ${can?'':'🔒'}</b><small>원정대장 Lv.${g.lv} 이상 · ${g.d}일 · 💰 약 ${numF(g.g*g.d)} · 🥔 ${g.p*g.d}개/명 · 특별 보상 ${g.tix+g.w4}%</small></div>
    <div class="exrb lv" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,bl/g.lv*100)}%"></i><small>${can?'갈 수 있어요':`원정대장 Lv.${g.lv}까지 ${g.lv-bl}`}</small></div>`}});
  if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}"><span class="awpill">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></span></p>`;
  if(pages>1)h+=`<button class="expg" data-ex="pg" data-v="-1" style="${P(994,146,40,355)}" ${EXPG?'':'disabled'}>▲</button><button class="expg" data-ex="pg" data-v="1" style="${P(994,505,40,355)}" ${EXPG<pages-1?'':'disabled'}>▼</button>
   <i class="expgt" style="${P(1004,150+EXPG*(710/pages),20,710/pages)}"></i>`;
  /* 오른쪽 양피지 */
- h+=`<div class="exill" style="${P(1100,192,422,222)}"><span>${d.ic}</span><b>${esc(d.n)}</b></div>
+ h+=`<div class="exill" style="${P(1100,192,422,222)}"><span>${exIc(d)}</span><b>${esc(d.n)}</b></div>
   <div class="exdesc" style="${P(1098,436,436,124)}">${esc(d.t)}<br><small>${d.d}일 · 원정대장 Lv.${d.lv} 이상 · 대원 ${sel.length}/4${L?` · 대장 <b>${esc(L.name)}</b> Lv.${L.lv}`:''}${!on&&L&&L.lv<d.lv?' <b class="bad">(레벨 부족)</b>':''}</small><br><small>예상 보상: 💰 ${numF(expEst(d,sel).g)} · 🥔 ${numF(expEst(d,sel).p)} · 경험치 · 특별 ${d.tix+d.w4}%</small></div>`;
  [1096,1213,1330,1444].forEach((x,i)=>{const m=sel[i];h+=`<button class="exslot" data-ex="slot" style="${P(x+4,605,90,80)}" ${on?'disabled':''}>${m?`<img src="${faceOf(m)}" alt=""><small>${esc(m.name)}</small>`:'<i>＋</i>'}</button>`});
  h+=on?`<button class="exgo" disabled style="${P(1098,766,440,82)}">${Math.max(0,on.ret-(S.day|0))>0?`${on.ret-(S.day|0)}일 뒤 돌아와요`:'곧 도착해요'}</button>`
@@ -16526,6 +16585,70 @@ P.record=function(){closeModal();const P_=AWP(1672,941),st=AW('setov','assets/ui
   [310,585,860,1135].forEach((x,i)=>{const m=pm[i];if(m)h+=`<img class="awface rnd wpf" src="${faceOf(m)}" alt="" style="${P_(x+20,262,186,186)}"><small class="wpn" style="${P_(x,452,226,30)}">${esc(m.name)}</small>`});
   h+=`<p class="wpmsg" style="${P_(225,500,1220,128)}">${esc(msg)}</p><button class="wpgo" data-wp="x" style="${P_(570,806,520,100)}">마을로 돌아가기</button>`;
   st.innerHTML=h;st.onclick=e=>{const b=e.target.closest('[data-wp]');if(!b)return;e.stopPropagation();$('#wpov').remove()}}catch(e){console.error('wipe art',e)}return r}}
+/* ===== 🐾 펫 도감 (2026-12-31 사용자 그림) — 그림 assets/ui/pdex/ =====
+   춘식이워치 → 🐾 펫(ACT.pets)을 이 그림 창으로 바꿈. 고르기 ACT.petsel·데려가기 ACT.petset 은 원래 것 그대로 부름.
+   main.webp 1602×981: 탭 4개 · 수집 게이지(그림에 있던 표시점 4개는 지우고 보상 %자리에 mark.webp를 다시 올림) · 선물 단추 ·
+   카드 4×3(쪽 넘김) · 오른쪽 둥근 무대(걷는 도트 4칸 대기 동작) · 이름판 · 별 5칸 · 버프 칸 · 기록 칸 · 분홍 단추.
+   수집 보상 PDRW = [수집률 %, 골드, 노예소환권] — 수치는 Claude 제안·임시, 기록 S.pdex.rw. */
+const PDRW=[[10,300,0],[30,1000,1],[50,2000,2],[70,4000,4]];
+let PDT='all',PDPG=0,PDRWO=0;
+const pdKeys=()=>Object.keys(PETS),pdHas=k=>(S.pets||[]).includes(k),pdG=k=>PETG[k]||1;
+const pdSt=()=>{S.pdex=S.pdex||{};if(!Array.isArray(S.pdex.rw))S.pdex.rw=[];return S.pdex};
+const pdNeed=p=>Math.ceil(pdKeys().length*p/100),pdGot=()=>pdKeys().filter(pdHas).length;
+const pdRwGot=p=>pdSt().rw.includes(p),pdRwCan=p=>!pdRwGot(p)&&pdGot()>=pdNeed(p),pdRwN=()=>PDRW.filter(r=>pdRwCan(r[0])).length;
+function pdClaim(p){const r=PDRW.find(x=>x[0]===+p);if(!r||!pdRwCan(r[0]))return;pdSt().rw.push(r[0]);S.gold=(S.gold||0)+r[1];S.tix=(S.tix||0)+r[2];save();try{hud()}catch(e){}
+ try{SFX.play('coin')}catch(e){}toast(`펫 도감 ${r[0]}% 보상! 골드 ${numF(r[1])}${r[2]?` · 노예소환권 ${r[2]}장`:''}`)}
+function pdList(){const L=pdKeys();if(PDT==='all')return L;if(PDT==='4')return L.filter(k=>pdG(k)>=4);if(PDT==='3')return L.filter(k=>pdG(k)===3);return L.filter(k=>pdG(k)<=2)}
+const pdStars=(n,cls)=>Array.from({length:5},(_,i)=>`<i class="${cls}${i<n?' on':''}"></i>`).join('');
+function pdOpen(){S.pets=S.pets||[];if(S.petNew){S.petNew=0;save()}closeModal();
+ const P_=AWP(1602,981),st=AW('pdov','assets/ui/pdex/main.webp?v=1',1602,981);
+ const all=pdKeys(),got=pdGot(),pct=got/all.length,L=pdList(),pages=Math.max(1,Math.ceil(L.length/12));PDPG=Math.min(PDPG,pages-1);
+ let k=PETSEL.k&&pdHas(PETSEL.k)?PETSEL.k:(S.petOn&&pdHas(S.petOn)?S.petOn:null);
+ let h=`<div class="awt" style="${P_(578,48,450,70)}"><b>🐾 펫 도감</b></div><button class="awx" data-pd="x" style="${P_(1432,92,72,72)}" aria-label="닫기">✕</button>`;
+ [['all','전체'],['4','★4'],['3','★3'],['12','★1·2']].forEach(([t,n],i)=>{const x=[124,266,404,543][i],on=PDT===t;
+  h+=`<img class="pdtabbg" src="assets/ui/pdex/${on?'tab_on':'tab'}.webp?v=1" alt="" style="${P_(x-6,176,on?140:136,77)}"><button class="pdtab${on?' on':''}" data-pd="t" data-v="${t}" style="${P_(x,182,[128,124,124,124][i],65)}">${n}</button>`});
+ /* 수집 게이지: 홈 안쪽 x840~1382 · y202~246 꽉 차게 */
+ h+=`<div class="pdg" style="${P_(840,202,542,44)}"><i style="width:${(pct*100).toFixed(1)}%"></i><b>${got} / ${all.length} · ${Math.floor(pct*100)}%</b></div>`;
+ PDRW.forEach(([p])=>{const x=840+542*p/100;h+=`<img class="pdmk${pdRwGot(p)?' done':pdRwCan(p)?' can':''}" src="assets/ui/pdex/mark.webp?v=1" alt="" style="${P_(x-16,188,33,38)}"><small class="pdmkt" style="${P_(x-30,250,60,24)}">${p}%</small>`});
+ h+=`<button class="pdgift${pdRwN()?' can':''}" data-pd="rw" style="${P_(1410,181,84,84)}" aria-label="수집 보상">${pdRwN()?`<em>${pdRwN()}</em>`:''}</button>`;
+ /* 카드 4×3 */
+ const cx=[120,342,562,782],cy=[294,490,687];
+ L.slice(PDPG*12,PDPG*12+12).forEach((p,i)=>{const c=i%4,r=(i/4)|0,x=cx[c],y=cy[r],has=pdHas(p),sel=k===p,on=S.petOn===p;
+  h+=`<button class="pdc${has?'':' lock'}" data-pd="sel" data-v="${p}" style="${P_(x,y,190,165)}" ${has?'':'aria-disabled="true"'}>
+   ${!has?`<img class="pdov" src="assets/ui/pdex/card_lock.webp?v=1" alt="">`:sel?`<img class="pdov sel" src="assets/ui/pdex/card_on.webp?v=1" alt="">`:''}
+   ${has?`<img class="pdic" src="assets/pet/${p}_ic.png?v=2" alt="">`:''}
+   ${has?`<span class="pdstar">${pdStars(pdG(p),'s')}</span><img class="pdheart" src="assets/ui/pdex/${on?'heart':'heart0'}.webp?v=1" alt="">`:''}
+   <b class="pdnm">${has?esc(PETS[p]):'???'}</b></button>`});
+ if(pages>1)h+=`<button class="pdpg" data-pd="pg" data-v="-1" style="${P_(1015,285,50,50)}" ${PDPG?'':'disabled'} aria-label="위로"></button><button class="pdpg" data-pd="pg" data-v="1" style="${P_(1015,818,50,50)}" ${PDPG<pages-1?'':'disabled'} aria-label="아래로"></button>
+  <i class="pdthumb" style="${P_(1028,345+PDPG*(462/pages),24,462/pages)}"></i>`;
+ /* 오른쪽 자세히 */
+ if(k){const b=PETB[k],cl=(S.petClr||{})[k]||0;
+  h+=`<span class="pdspr" style="${P_(1215,330,190,190)};background-image:url(assets/pet/${k}.png?v=2)"></span>
+  <div class="pdname" style="${P_(1142,538,338,48)}">${esc(PETS[k])}${S.petOn===k?' <small>동행 중</small>':''}</div>
+  <span class="pdbig" style="${P_(1228,598,170,30)}">${pdStars(pdG(k),'b')}</span>
+  <div class="pdbox" style="${P_(1132,644,354,84)}"><small>동행 버프</small><b>${b?`${b[2]} +${Math.round(b[1]*100)}%`:'특별한 버프 없음'}</b></div>
+  <div class="pdbox sm" style="${P_(1132,750,354,46)}"><small>함께 끝낸 던전</small><b>${cl}번</b></div>
+  <button class="pdgo" data-pd="${S.petOn===k?'rest':'go'}" style="${P_(1186,818,246,70)}">${S.petOn===k?'쉬게 하기':'데리고 가기'}</button>`}
+ else h+=`<div class="pdbox" style="${P_(1132,644,354,84)}"><small>펫을 누르면 여기에 자세히 나와요</small><b>${got?'':'아직 펫이 없어요'}</b></div><div class="pdbox sm" style="${P_(1132,750,354,46)}"><small>펫은 보스를 쓰러뜨리면 가끔 떨어뜨려요</small></div><button class="pdgo" disabled style="${P_(1186,818,246,70)}">데리고 가기</button>`;
+ if(PDRWO)h+=pdRwHtml();
+ st.innerHTML=h;
+ st.onclick=e=>{const b=e.target.closest('[data-pd]');if(!b||b.disabled)return;e.stopPropagation();const a=b.dataset.pd,v=b.dataset.v;
+  if(a==='x'){PDRWO=0;return $('#pdov').remove()}
+  if(a==='t'){PDT=v;PDPG=0;return pdOpen()}if(a==='pg'){PDPG+=+v;return pdOpen()}
+  if(a==='sel'){if(!pdHas(v))return toast('아직 못 만난 펫이에요');PETSEL.k=v;try{SFX.play('ui')}catch(_){}return pdOpen()}
+  if(a==='go'&&k){S.petOn=k;T2.pet=null;save();toast(`${PETS[k]}와(과) 함께 다녀요!`);return pdOpen()}
+  if(a==='rest'){S.petOn=null;T2.pet=null;save();return pdOpen()}
+  if(a==='rw'){PDRWO=1;return pdOpen()}if(a==='rwx'){PDRWO=0;return pdOpen()}if(a==='claim'){pdClaim(v);return pdOpen()}};
+ st.onwheel=e=>{if(PDRWO||pages<2)return;e.preventDefault();const n=Math.max(0,Math.min(pages-1,PDPG+(e.deltaY>0?1:-1)));if(n!==PDPG){PDPG=n;pdOpen()}}}
+/* 수집 보상 창 (reward.webp 1572×1001) — 펫 도감 위에 겹침 */
+function pdRwHtml(){const P_=AWP(1572,1001),ry=[226,400,575,748];
+ return `<div class="pdrwbg" data-pd="rwx"></div><div class="pdrw" style="background-image:url(assets/ui/pdex/reward.webp?v=1)"><div class="awt" style="${P_(520,58,530,86)}"><b>🎁 펫 도감 보상</b></div>
+ <button class="awx" data-pd="rwx" style="${P_(1292,73,100,100)}" aria-label="닫기">✕</button>
+ ${PDRW.map(([p,G,T],i)=>{const y=ry[i],ok=pdRwGot(p),can=pdRwCan(p),n=pdNeed(p);return`<span class="pdrp" style="${P_(256,y+20,114,114)}">${p}%</span>
+  <span class="pdri" style="${P_(404,y+16,132,124)}"><img src="assets/casino/coins.webp?v=1" alt=""></span>
+  <div class="pdrt" style="${P_(560,y+14,510,128)}"><b>펫 ${n}마리 모으기</b><small>골드 ${numF(G)}${T?` · 노예소환권 ${T}장`:''} · 지금 ${Math.min(pdGot(),n)} / ${n}</small></div>
+  <button class="pdrb${ok?' done':''}" data-pd="claim" data-v="${p}" style="${P_(1090,y+36,226,86)}" ${can?'':'disabled'}>${ok?'받았어요':can?'받기':'아직'}</button>`}).join('')}</div>`}
+queueMicrotask(()=>{ACT.pets=()=>{pdOpen()};const _ps=ACT.petsel;ACT.petsel=v=>{PETSEL.k=v;pdOpen()};const _pt=ACT.petset;ACT.petset=v=>{S.petOn=v||null;T2.pet=null;save();if(v)toast(`${PETS[v]}와(과) 함께 다녀요!`);pdOpen()}});
 /* ===== 한건실(마술 삐에로 대머리) pierrot ★4 원거리 딜러·어둠 (2026-12-28 사용자 그림·이름) =====
  이름 한건실 · 칭호 건실한삐청년(사용자 지정). 일반 영웅(소환권·연성).
  설정 스킬(카드 트릭·환영의 재주·광대의 피날레)은 궁극기 「광대의 피날레」 하나로. 수치·2초월·대사는 Claude 제안(임시). 설명의 피해 %는 코드 배율 × 1.6.
@@ -19462,7 +19585,7 @@ Object.assign(QLH,{SQ_063:[[],'지하철을 자주 타고 날짜가 꽤 지난 �
 const BGMF={chrome:[5.230113,43.627075],neon:[12.463265,49.659456],hope:[13.266349,50.203628],spark:[5.955215,50.958617],veil:[4.233537,52.242789],dreamr:[7.758186,55.768118],banner:[16.105873,48.839478],valor:[12.233311,36.233356],kings:[10.860000,39.640771],qquest:[8.253265,22.646780],qpath:[3.420930,24.292268],morning:[6.102517,50.538027],meadow:[10.783016,58.762880],village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4.800975,37.173220],guild:[14.921542,54.923265],deep:[15.432585,50.567868],mart:[11.395556,43.397007],cafe:[4.374739,57.716281],boss:[3.961905,48.109161],clinic:[14.871565,53.206621],book:[16.256531,51.254717],castle:[5.446735,53.440068],ice:[8.965782,41.889365],forest:[10.050272,54.884512],fox:[16.282948,51.841814],mir:[14.415488,48.196893],memory:[9.032154,41.027891],sterile:[5.791859,53.714082],still:[13.892585,55.895578],sky:[6.366553,46.365556],god:[13.506054,56.354898],iron:[6.371814,33.039478],hex:[5.374875,30.830476]},BGMFV=1;
 /* 던전 → 곡. tmp 는 전용 곡이 없어 분위기가 비슷한 곡을 빌려 쓰는 곳(새 곡이 오면 여기만 바꿈) */
 const BGMTH={clinic:'clinic',cafe:'cafe',book:'book',castle:'castle',mir:'mir',fox:'fox',ice:'ice',mushw:'forest',school:'hope',sev:'sterile',dream:'sky',
- /* 2026-12-31 사용자 남은 곡으로 채움 */cau:'memory',lotte:'spark',rose:'veil',incheon:'chrome',sea:'dreamr'};
+ /* 2026-12-31 사용자 남은 곡으로 채움 */cau:'memory',lotte:'book',rose:'veil',incheon:'chrome',sea:'dreamr'};
 const BGMPAN={casino:'neon',mshop:'qquest',lab:'still',camp:'qpath',mine:'deep',pfarm:'farm',cvs:'mart',rest:'cafe',ghq1:'guild',ghq2:'guild',ghq3:'guild',br1:'hex',br2:'hex',br3:'hex',br4:'hex',br5:'hex'};
 /* 컷신이 정하는 곡(__bgmForce). 전용 곡이 없는 자리는 있는 곡으로 채움(2026-12-30 사용자): 웃긴 장면 = 카페 곡, 설레는 장면 = 달밤 곡 */
 const BGMFORCE={ep0silly:()=>'cafe'/* spark 는 의사맨 등장 곡(사용자 지정)이라 의사맨이 없을 땐 카페 곡 */,ep0love:()=>'meadow',rage:()=>'valor',book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'morning',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
