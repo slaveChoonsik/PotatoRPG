@@ -19551,7 +19551,7 @@ function fmIllu(u){const L=fmLead();if(!L)return false;const [cx,cy]=bCen(u),a=M
 function fmCloneTick(){if(!D)return;const now=performance.now();D.fmCL=D.fmCL||{};
  for(const z of D.units){if(!z.fmcl)continue;if(z.on&&z.hp>0&&D.turn>=z.fmT){z.on=false;z.hp=0}if(z.on&&z.hp>0)D.fmCL[z.id]=[z.x,z.y]}
  /* 쓰러지거나(목록에서 빠져도) 사라진 분신 → 그 자리에 연기 한 번 */
- for(const id in D.fmCL){const z=D.units.find(q=>q.id==id);if(z&&z.on&&z.hp>0)continue;const [x,y]=D.fmCL[id];delete D.fmCL[id];(D.fmfx=D.fmfx||[]).push({k:'smoke',x,y,at:now,dur:900});dlog('여우무녀 환영이 연기처럼 사라졌어요','ok')}}
+ for(const id in D.fmCL){const z=D.units.find(q=>q.id==id);if(z&&z.on&&z.hp>0)continue;const [x,y]=D.fmCL[id];delete D.fmCL[id];(D.fmfx=D.fmfx||[]).push({k:'smoke',x,y,at:now,dur:1100});dlog('여우무녀 환영이 연기처럼 사라졌어요','ok')}}
 {const _w=walkDraw;walkDraw=function(x,u,q,vx,vy,T,now){if(!u||u.type!=='fm_clone')return _w.apply(this,arguments);const b=D.units.find(z=>z.id===u.fmcl),im=GIMG(EN.fmid.ws);if(!im.complete||!im.naturalWidth)return true;
   const S=312,w=T*2.7*bossScale(b||u)*S/312,L=fmLead();let fr=[0,1,2,1][Math.floor(now/480)%4];const W=D.warn;if(W&&W.fm==='shot'&&W.C&&W.C.some(c=>c.id===u.id))fr=44+Math.floor(now/170)%4;if(u.fmShotAt&&now-u.fmShotAt<660)fr=[48,49,49,50,50,51][Math.floor((now-u.fmShotAt)/110)];
   const born=Math.min(1,(now-(u.fmBorn||0))/400),cx=(vx+.5)*T,by=(vy+1)*T;x.save();x.globalAlpha*=(.6+.08*Math.sin(now/180))*born;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(cx,by);if(L&&L.x<u.x)x.scale(-1,1);
@@ -19630,7 +19630,7 @@ function fmTop(x,T,now){fmCloneTick();const W=D.warn;
  /* 터짐·불기둥·궤적 */
  D.fmfx=(D.fmfx||[]).filter(f=>now-f.at<f.dur);for(const f of D.fmfx){const t=now-f.at,e=t/f.dur;if(t<0)continue;
   if(f.k==='seal')continue;
-  if(f.k==='smoke'){fmSpr(x,'smoke',Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T-T*.7,T*3.4,{a:e>.8?(1-e)*5:1});continue}
+  if(f.k==='smoke'){const W2=T*2.7*(f.bs||1.83)*1.05,fr=Math.min(3,Math.floor(e*4)),al=e>.8?(1-e)*5:1;fmSpr(x,'smoke',fr,(f.x+.5)*T,(f.y+1)*T-W2*.42,W2,{a:al});if(fr<2)fmSpr(x,'smoke',fr,(f.x+.5)*T,(f.y+1)*T-W2*.42,W2,{a:al*.5});continue}
   if(f.k==='orb')fmSpr(x,'orb',4+Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T,T*2,{r:f.r});
   else if(f.k==='pillar')fmSpr(x,'tal',4+Math.min(3,Math.floor(e*4)),f.x*T+T/2,f.y*T+T*.95,T*1.9,{bot:1});
   else if(f.k==='ring')fmSpr(x,'ring',6+Math.min(1,Math.floor(e*2)),(f.x+.5)*T,(f.y+.5)*T,T*(4+2.5*e),{a:1-e*.5});
