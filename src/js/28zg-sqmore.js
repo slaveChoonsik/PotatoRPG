@@ -186,7 +186,7 @@ function s49Pts(r){const ids=SQ49.ids||['g49_0','g49_1','g49_2','g49_3','g49_4',
 {const _c=cutDraw;cutDraw=function(x,r,t,layer){try{const F=SQ49.fx;if(layer!==1&&F&&F.hex&&T2.pan==='plaza'){const P=s49Pts(r);if(P.length===6){
   const cx=P.reduce((s,p)=>s+p[0],0)/6,cy=P.reduce((s,p)=>s+p[1],0)/6,rx=Math.max(...P.map(p=>Math.abs(p[0]-cx))),ry=(P[3][1]-P[0][1])/2,big=F.hex[0]===10?1.3:1;
   s49Fx(x,F.hex[0],cx,cy,256*(2*rx)/115*big,256*(2*ry)/106*big,F.hex[1])}}}catch(e){}return _c.apply(this,arguments)}}
-{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{const F=SQ49.fx;if(F&&F.star&&T2.pan==='plaza'){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect();if(x&&r){
+{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{const F=SQ49.fx;if(F&&F.star&&(T2.pan==='plaza'||SQ49.any)){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect();if(x&&r){
   const P=s49Pts(r),hy=r.h*.085;x.save();x.globalCompositeOperation='lighter';
   for(const p of P)s49Fx(x,F.star[0],p[0],p[1]-hy*1.05,r.h*.07,r.h*.07,F.star[1]*(.8+.2*Math.sin(performance.now()/140+p[0])));
   x.restore()}}}catch(e){}return r0}}

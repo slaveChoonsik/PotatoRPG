@@ -23,7 +23,7 @@ function bSpawn(t,x,y,o={}){const q=freeNear(x,y,3);if(!q||!EN[t])return null;co
 function bActInit(u){if(u.bact)return;u.bact=1;u.act=1;const m=BMUL[u.type];if(m){u.maxhp=Math.round(u.maxhp*m[0]);u.hp=Math.round(u.hp*m[0]);u.atk=Math.round(u.atk*m[1])}const P=BPAT[u.type];if(P&&P.init)P.init(u)}
 function bActGo(b,n,title,line){b.act=n;if(D.warn&&D.warn.u===b.id)D.warn=null;phaseFx(b,`${n}막 · ${title}`);b.inv=1;b.binv=D.turn+1;b.lastW=D.turn;dlog(`${n}막 「${title}」${(c=>c>=0&&c<11172&&c%28?'이':'가')(title.charCodeAt(title.length-1)-0xAC00)} 시작됐어요`,'red');if(line)bSay(b,line,900)}
 function bClear(){D.visOv=0;D.bk=null;D.rail=null;D.bomb=null;D.bst2=null;for(const u of D.units)if(u.deliv||u.bobj)u.on=false}
-function bWarn(u,o){D.warn=Object.assign({u:u.id,t:[],cd:2,need:3,stop:'hit'},o);SFX.play('warn');try{tut('warn')}catch(e){}if(D.warn.cd>1)dpop(u.id,`${o.nm} ${D.warn.cd}`,'crit');return true}
+function bWarn(u,o){D.warn=Object.assign({u:u.id,t:[],cd:2,need:3,stop:'hit'},o);SFX.play('warn');try{tut('warn')}catch(e){}/* 머리 위 이름표(bBadge)와 같은 글자가 겹쳐 떠서 떠오르는 글자는 뺌 */return true}
 function bHitList(u,tiles){return onMap('a').filter(a=>a.hp>0&&tiles.some(([x,y])=>x===a.x&&y===a.y))}
 
 // 보스 차례: 막 규칙 → 예고 시작 (예고 진행·그로기·파도는 원래 처리)

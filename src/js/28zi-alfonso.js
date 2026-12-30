@@ -159,12 +159,14 @@ function alPetal(c,k,fi){if(!D)return;const A=[-Math.PI/2,0,Math.PI/2,Math.PI],P
  sgFx({k:'al_petal',P,f:fi===3,dur:1050})}
 /* 평타: 때리는 순간 칼끝에서 */
 {const _l=lunge;lunge=function(u,d){_l.apply(this,arguments);try{if(u&&u.type==='bboss'&&u.alP2&&D)alPetal(bCen(u),'basic',u.face===1?1:3)}catch(e){}}}
+/* 2026-12-30: 왕의 명령은 화면 위 큰 글자에 이름·남은 턴이 이미 있어 머리 위 이름표를 안 그림(겹침), 왕의 처형은 떨어지는 성검보다 위에 그림 */
+let alBdg=0;{const _g=bBadge;bBadge=function(x,T){const W=D&&D.warn;if(W&&!alBdg&&(W.al==='order'||W.al==='exec'))return;return _g.apply(this,arguments)}}
 function alTop(x,T,now){const W=D.warn,b=D.units.find(z=>z.type==='bboss'&&z.on&&z.hp>0);if(!b)return;const [vx,vy]=vpos(b);
  /* 근위대 → 왕 보호막 */const L=alGuards(b);if(L.length&&b.intro){x.save();x.globalCompositeOperation='lighter';const cx=(vx+1)*T,cy=(vy+2)*T-T*1.9;for(const g of L){const [gx,gy]=vpos(g);x.strokeStyle=`rgba(255,220,120,${.35+.2*Math.sin(now/160)})`;x.lineWidth=3;x.setLineDash([8,7]);x.lineDashOffset=-now/22;x.beginPath();x.moveTo(gx*T+T/2,gy*T);x.quadraticCurveTo((gx*T+cx)/2,Math.min(gy*T,cy)-T*1.2,cx,cy);x.stroke()}x.setLineDash([]);const r=T*2.35,gr=x.createRadialGradient(cx,cy,r*.55,cx,cy,r);gr.addColorStop(0,'rgba(255,220,120,0)');gr.addColorStop(.85,`rgba(255,220,120,${.2+.07*Math.sin(now/200)})`);gr.addColorStop(1,'rgba(255,240,190,0)');x.fillStyle=gr;x.beginPath();x.ellipse(cx,cy,r*.86,r*1.08,0,0,7);x.fill();x.restore()}
  if(W&&W.al==='waltz'&&W.t.length){const m=W.w==='side'||W.w==='spin'?[W.c[0]+.5-.5,W.c[1]+2.6]:W.t.reduce((a,c)=>[a[0]+c[0]/W.t.length,a[1]+c[1]/W.t.length],[0,0]);alBadge(x,m[0]*T+T/2,m[1]*T+T/2,W.cd)}
  if(W&&W.al==='garden')alBadge(x,(vx+1)*T,(vy+2)*T+T*.55,W.cd);
  if(W&&W.al==='order'&&W.o==='stop'&&W.cd<=1&&D.lead){const [lx,ly]=vpos(D.lead);alMark(x,0,lx*T+T/2,ly*T-T*1.35+Math.sin(now/90)*2,T*1.7,.95)}
- alSword(x,T,now);
+ alSword(x,T,now);if(W&&W.al==='exec'){alBdg=1;try{bBadge(x,T)}finally{alBdg=0}}
  const G=D.sgg;if(G&&G.k==='kneel'&&D.lead){const p=G.st==='run'?G.ph:'go',e=G.t-G.pt,[lx,ly]=vpos(D.lead);let up=p==='warn'?1-Math.min(1,e/ALKW):p==='hold'?0:Math.min(1,e/250);if(G.st!=='run')up=1;
   /* 짓누르는 왕관: 리더와 동료 위 */if(up<1||p==='hold')for(const a of onMap('a')){const [ax,ay]=vpos(a);alMark(x,4,ax*T+T/2,ay*T-T*(.9+2.4*up),T*(a===D.lead?2:1.5),p==='hold'?1:.35+.6*(1-up))}
   if(G.t<G.stun&&G.st==='run'){x.save();x.font=`900 14px ${BFONT}`;x.textAlign='center';x.lineWidth=4;x.strokeStyle='#3a0a10';x.strokeText('짓눌림',lx*T+T/2,ly*T+T*1.6);x.fillStyle='#ff9a9a';x.fillText('짓눌림',lx*T+T/2,ly*T+T*1.6);x.restore()}
