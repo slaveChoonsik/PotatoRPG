@@ -3392,7 +3392,7 @@ function chefSt(m){let h=0;for(const ch of String(m.id)+(m.name||''))h=(h*31+ch.
 function ckTeam(){const c=ckS(),ms=c.ch.map(id=>S.roster.find(m=>m.id===id)).filter(Boolean);const t={n:ms.length,pw:0,sp:0,cr:0};for(const m of ms){const s=chefSt(m);t.pw+=s.pw;t.sp+=s.sp;t.cr+=s.cr}t.sp=Math.min(60,t.sp);t.cr=Math.min(50,t.cr);return t}
 const kitLv=()=>Math.max(1,fl('kitchen')||0);
 const ckDur=o=>Math.round((15+o.lv*12)*(1-ckTeam().sp/100))*1000;
-const ndTxt=o=>Object.entries(mealNeed(o)).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':RES[k]} ${v}${foodHave(k)<v?'<b class="bad">(보유 '+foodHave(k)+')</b>':''}`).join(' · ');
+const ndTxt=o=>Object.entries(mealNeed(o)).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':k.startsWith('i_')?ingNm(k):RES[k]} ${v}${foodHave(k)<v?'<b class="bad">(보유 '+foodHave(k)+')</b>':''}`).join(' · ');
 const CK={tab:'r',off:0,sel:null};
 function ckTick(){const c=ckS();let ch=false;c.q.forEach((q,i)=>{if(q&&Date.now()>=q.t0+q.dur){const o=MEAL.find(x=>x.id===q.id);const cr=Math.random()<q.cr/100,n=cr?2:1;(c.st[q.id]=c.st[q.id]||[]);for(let k=0;k<n;k++)c.st[q.id].push(q.mul);c.q[i]=null;ch=true;toast(cr?`대성공! ${o.n} 2개 완성!`:`${o.n} 완성! 요리 목록에서 먹을 수 있어요`)}});if(ch){save();if($('#cook'))cookR()}}
 setInterval(()=>{if(typeof S!=='undefined'&&S&&S.cook)ckTick();if(typeof S!=='undefined'&&S&&S.alc)alTick()},1000);
@@ -3557,7 +3557,7 @@ function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H
  for(let j=0;j<12;j++){const o=L[j];if(!o)continue;const i=CVS.indexOf(o);h+=`<button class="cvsl ${j===CV.sel?'on':''}" style="${X(CX[j%4],CY[Math.floor(j/4)],114,142)}" data-cv="s" data-v="${j}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}<small>${numF(o.g)}G</small></button>`}
  if(!L.length)h+=`<div class="cvemp" style="${X(557,520,486,60)}">준비 중인 상품이에요</div>`;
  const o=L[CV.sel];if(o){const i=CVS.indexOf(o),mx=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)));CV.n=Math.max(1,Math.min(CV.n,mx));
-  h+=`<div class="cvic" style="${X(1166,306,112,120)}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}</div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.have?o.gr:o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${o.have?o.have():(S.cvi||{})[o.id]||0}</div>
+  h+=`<div class="cvic" style="${X(1166,306,112,120)}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}</div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.have?(o.ty||o.gr):o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${o.have?o.have():(S.cvi||{})[o.id]||0}</div>
   <div class="cvnm" style="${X(1270,440,300,30)}">${esc(o.n)}</div><div class="cvd" style="${X(1118,480,460,82)}">${o.d}</div>
   <button class="cvb" style="${X(1286,586,50,46)}" data-cv="n" data-v="-1"></button><div class="cvn" style="${X(1340,586,76,46)}">${CV.n}</div><button class="cvb" style="${X(1420,586,50,46)}" data-cv="n" data-v="1"></button><button class="cvb" style="${X(1484,586,98,46)}" data-cv="max"></button>
   <div class="cvtot" style="${X(1390,650,190,42)}">${numF(o.g*CV.n)}</div><button class="cvbuy ${S.gold<o.g*CV.n?'off':''}" style="${X(1132,718,432,94)}" data-cv="buy"></button>`}
@@ -5749,8 +5749,8 @@ const MEAL=[
  {id:'gnocchi',n:'감자 뇨끼',need:{p:3,wheat:2},b:{atk:.1},d:'공격 +10%',lv:4},{id:'stew',n:'감자 스튜',need:{p:3,carrot:2},b:{hp:.08,def:.08},d:'체력·방어 +8% · 피로 회복',lv:5,fat:1},
  {id:'cheese',n:'치즈 베이컨 감자',need:{p:3,s:2,wheat:1},b:{atk:.1,hp:.06},d:'공격 +10% · 체력 +6%',lv:5},{id:'tornado',n:'회오리 감자',need:{p:4,s:1,wheat:2,carrot:2},b:{hp:.08,atk:.08,def:.08,spd:.05},d:'모든 능력치 대폭 상승 · 피로 회복',lv:5,fat:1}];
 const mealNeed=(o)=>{const n=Math.max(1,Math.ceil(S.roster.length/3));const c={};for(const [k,v] of Object.entries(o.need))c[k]=v*n;return c};
-const foodHave=k=>k==='p'||k==='s'?S.food[k]:(S.res[k]||0);
-const foodTake=(k,v)=>{if(k==='p'||k==='s')S.food[k]-=v;else S.res[k]-=v};
+const foodHave=k=>k==='p'||k==='s'?S.food[k]:k.startsWith('i_')?((S.ing||{})[k.slice(2)]||0):(S.res[k]||0);
+const foodTake=(k,v)=>{if(k==='p'||k==='s')S.food[k]-=v;else if(k.startsWith('i_')){S.ing=S.ing||{};S.ing[k.slice(2)]=Math.max(0,(S.ing[k.slice(2)]||0)-v)}else S.res[k]-=v};/* i_재료id = 편의점 요리 재료(28zk-ing.js) */
 const mealOk=o=>Object.entries(mealNeed(o)).every(([k,v])=>foodHave(k)>=v);
 const BUFF=()=>S.buff&&S.buff.day===S.day?S.buff:null;
 /* 하루 시간 눈금 (연금 대기열용) */
@@ -5801,7 +5801,7 @@ Object.assign(P,{
   modal(`<div class="mhead"><h2>식당 <small class="dim">Lv.${l}</small></h2><button data-act="close">닫기</button></div>
   <p class="dim">용병단 전체에 식사를 차려 오늘 하루 버프를 줘요. 양은 용병 수에 따라 늘어요 (3명당 1인분). 버프 효과 +${(l-1)*10}%.</p>${b?`<p>오늘의 식사: <b>${b.n}</b> · ${b.d}</p>`:''}
   <div class="row">${['p','s','wheat','carrot'].map(k=>`<span class="tag">${k==='p'?'감자':k==='s'?'고구마':RES[k]} ${foodHave(k)}</span>`).join('')}</div>
-  <div class="cards">${MEAL.map(o=>{const lock=o.lv>l,c=mealNeed(o);return`<div class="mc">${II('m_'+o.id,'big')}<b>${o.n}</b><small>${o.d}</small><small>${Object.entries(c).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':RES[k]} ${v}${foodHave(k)<v?' <span class="bad">(부족)</span>':''}`).join(' · ')}</small><button class="pri" data-act="meal" data-v="${o.id}" ${lock||b||!mealOk(o)?'disabled':''}>${lock?`식당 Lv.${o.lv} 필요`:b?'오늘은 이미 먹었어요':'차리기'}</button></div>`}).join('')}</div>`)},
+  <div class="cards">${MEAL.map(o=>{const lock=o.lv>l,c=mealNeed(o);return`<div class="mc">${II('m_'+o.id,'big')}<b>${o.n}</b><small>${o.d}</small><small>${Object.entries(c).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':k.startsWith('i_')?ingNm(k):RES[k]} ${v}${foodHave(k)<v?' <span class="bad">(부족)</span>':''}`).join(' · ')}</small><button class="pri" data-act="meal" data-v="${o.id}" ${lock||b||!mealOk(o)?'disabled':''}>${lock?`식당 Lv.${o.lv} 필요`:b?'오늘은 이미 먹었어요':'차리기'}</button></div>`}).join('')}</div>`)},
  store(){P.bag('wpn')}
 });
 Object.assign(ACT,{
@@ -18209,6 +18209,33 @@ function ep10Poll(){try{if(typeof S==='undefined'||!S||typeof T2==='undefined')r
  if(E.st==='19'&&!E.s19&&pan==='plaza'&&vil&&!SQ.busy&&!CUT.on&&!modalOpen())return sqRun(ep10s19);
  }catch(e){console.error('ep10Poll',e)}}
 setInterval(ep10Poll,600);
+/* ===================== 편의점 요리 재료 64종 (2026-12-30 사용자 그림 4장 · 「요리에 쓸 거고, 편의점에서 사는 거고, 매일매일 올라오는 재료가 바뀌어」) =====================
+   - 그림 assets/food/ing/00~63.webp (tools/ingcut.py 시트4장, 128px 투명). 순서 = 시트 순서(채소 16 · 양념·곡물 16 · 고기·해산물 16 · 기타 16).
+   - 보유 S.ing[재료id]=개수. 요리 재료로 쓸 때 MEAL need 키는 'i_'+재료id (예: need:{p:2,i_onion:1}) — foodHave/foodTake(14)·ndTxt(05)가 읽음.
+   - 편의점 「음식」 칸에 그날 재료 ING_DAY=8종만 나옴(채소·양념·고기·기타 2종씩). 날짜 + 세이브마다 다른 씨앗 S.ingSalt로 정해서 같은 날엔 그대로, 다음 날 바뀜.
+   - 이름·값은 Claude 제안(임시). 기존 요리·새 요리에 어떤 재료를 쓸지는 사용자 레시피 대기. 가방 「작물·재료」 칸(farm)에 보유 재료가 나옴. */
+const ING=[
+ ['scal','대파',14],['onion','양파',12],['garlic','마늘',12],['cabb','양배추',16],['nap','배추',18],['lett','상추',12],['broc','브로콜리',18],['pepp','피망',14],
+ ['tom','토마토',14],['cuc','오이',12],['pump','단호박',20],['eggp','가지',14],['shii','표고버섯',18],['enoki','팽이버섯',12],['sprout','숙주',10],['tofu','두부',16],
+ ['gochu','고추장',24],['doen','된장',22],['sesoil','참기름',30],['oil','식용유',18],['pep','후추',16],['herb','허브 가루',22],['chili','고춧가루',20],['sesame','깨',16],
+ ['rice','쌀',25],['pasta','스파게티면',22],['nood','라면 사리',12],['tteok','떡볶이 떡',18],['crumb','빵가루',14],['curry','카레 가루',20],['gim','김',14],['stock','육수 큐브',16],
+ ['chbr','닭가슴살',35],['pork','삼겹살',45],['beef','소고기',60],['mince','다진 고기',38],['drum','닭다리',35],['ham','햄',30],['tuna','참치 캔',25],['spam','스팸',30],
+ ['shrimp','새우',42],['squid','오징어',36],['salmon','연어',55],['whfish','흰살생선',40],['crab','게맛살',18],['odeng','어묵 꼬치',20],['fcake','사각 어묵',16],['clam','조개',34],
+ ['bacon','베이컨',32],['egg','달걀',14],['milk','우유',16],['udon','우동면',16],['tempura','튀김가루',14],['flour','밀가루',12],['osauce','굴소스',26],['ketch','케첩',14],
+ ['butter','버터',22],['cheese','슬라이스 치즈',20],['olive','올리브유',32],['soy','간장',18],['mayo','마요네즈',16],['sugar','설탕',12],['salt','소금',10],['saus','소시지',24]
+].map(([id,n,g],i)=>({id,n,g,i,c:Math.floor(i/16)}));
+const INGC=['채소','양념·곡물','고기·해산물','기타 재료'],ING_DAY=8;
+const ingOf=k=>ING.find(o=>o.id===String(k).replace(/^i_/,''));
+const ingNm=k=>{const o=ingOf(k);return o?o.n:String(k)};
+const ingImg=o=>`assets/food/ing/${String(o.i).padStart(2,'0')}.webp?v=1`;
+const ingHave=id=>(S.ing||{})[id]||0;
+/* 오늘 편의점에 올라온 재료 (같은 날·같은 세이브면 늘 같음) */
+function ingToday(){if(typeof S==='undefined'||!S)return[];if(S.ingSalt==null)S.ingSalt=Math.floor(Math.random()*1e9);let h=(S.ingSalt^(S.day*2654435761))>>>0;const rnd=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+ const out=[];for(let c=0;c<4;c++){const L=ING.filter(o=>o.c===c).slice();for(let k=0;k<ING_DAY/4;k++)out.push(L.splice(Math.floor(rnd()*L.length),1)[0].id)}return out}
+CVS.push(...ING.map(o=>({id:'ing_'+o.id,n:o.n,cat:'food',t:'sp',g:o.g,gr:'일반',ty:'요리 재료',img:ingImg(o),have:()=>ingHave(o.id),buy:n=>{S.ing=S.ing||{};S.ing[o.id]=(S.ing[o.id]||0)+n},hide:()=>!ingToday().includes(o.id),
+ d:`요리 재료 · ${INGC[o.c]}. 춘식이 식당 요리실에서 요리할 때 써요. 편의점에 올라오는 재료는 매일 바뀌어요.`})));
+/* 가방 「작물·재료」 칸 */
+{const _b=bgItems;bgItems=function(t){const L=_b.apply(this,arguments);if(t==='farm')ING.forEach(o=>{const q=ingHave(o.id);if(q>0)L.push({ic:`<img src="${ingImg(o)}" alt="" style="width:100%;height:100%;object-fit:contain">`,n:o.n,q,l2:`보유 ${q}개 · ${INGC[o.c]}`,d:`요리 재료<br>사용: 춘식이 식당 요리실<br>살 곳: 편의점 「음식」 (매일 바뀜)`})});return L}}
 /* ===== 모바일 가로 화면 ===== */
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
