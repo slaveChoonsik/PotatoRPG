@@ -43,7 +43,9 @@ function qlCard(q,st){const Q=qlQ(q)||{},hid=st==='no'||st==='on'&&Q.wait; // �
  return`<li class="frc qlc ${st==='on'?'on':''} ${st==='no'?'no':''}"><span class="frfa">${hid?'<b class="qlq">?</b>':`<img src="${q.ic}" alt="">`}</span><div class="frtx"><p><small>${qlTag(q)}</small><b>${hid?'???':esc(q.t)}</b></p><span>${esc(sub)}</span></div>${st==='done'?`<span class="frbt"><button data-act="qlsee" data-v="${q.id}" aria-label="${esc(q.t)} 다시 보기">보기</button></span>`:''}</li>`}
 function qlView(q){const Q=qlQ(q)||{},r=(q.r?q.r(Q):[]).filter(Boolean);
  return`<div class="qlv"><div class="qlim ${q.fit?'fit':''}"><img src="${q.im}" alt=""></div><div class="qltx"><small>${qlTag(q)}${qlDay(Q)?' · '+qlDay(Q):''}</small><h3>${esc(q.t)}</h3><p>${esc(q.d)}</p>${r.length?`<ul>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button data-act="qlsee" data-v="">목록으로</button></div></div>`}
-function qlDraw(){const b=$('#qlbody');if(!b)return;const G={on:[],done:[],no:[]};for(const q of QLOG)G[qlSt(q)].push(q);const L=G[QL.tab],v=QL.tab==='done'&&L.find(q=>q.id===QL.id);
+/* 2026-12-31 점검: 퀘스트가 파일마다 따로 붙어서 #27이 #36 뒤, #47이 #41 앞, #63이 #62 앞에 나왔음 → 메인 먼저, 그다음 번호 순 */
+const qlOrd=()=>QLOG.slice().sort((a,b)=>((a.id[0]==='e'?0:1)-(b.id[0]==='e'?0:1))||((parseInt(a.no,10)||0)-(parseInt(b.no,10)||0)));
+function qlDraw(){const b=$('#qlbody');if(!b)return;const G={on:[],done:[],no:[]};for(const q of qlOrd())G[qlSt(q)].push(q);const L=G[QL.tab],v=QL.tab==='done'&&L.find(q=>q.id===QL.id);
  document.querySelectorAll('#qlov .frtabs button').forEach(x=>{const k=x.dataset.v;x.setAttribute('aria-selected',k===QL.tab);x.firstElementChild.textContent=`${{on:'진행중',done:'완료',no:'???'}[k]} ${G[k].length}`});
  const ob=epObjT();$('#qlbar').innerHTML=QL.tab==='on'?`<span><b>${ob?'지금 할 일':'지금은 따로 할 일이 없어요'}</b><small>${ob?esc(ob.replace(/^\[서브\] /,'')):'마을을 돌아다니면 새로운 이야기를 만날 수 있어요'}</small></span>`
   :QL.tab==='done'?`<span><b>완료한 퀘스트 ${L.length} / ${QLOG.length}</b><small>지나온 이야기를 다시 볼 수 있어요</small></span>`:`<span><b>아직 만나지 못한 퀘스트 ${L.length}개</b><small>${!L.length?'모든 이야기를 만났어요':mainOn()?'메인 퀘스트 중에는 서브 퀘스트가 시작되지 않아요':'힌트를 따라 새로운 이야기를 찾아보세요'}</small></span>`;

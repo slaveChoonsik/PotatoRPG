@@ -2,11 +2,13 @@
    완료한 퀘스트를 열면(qlView) 「📜 스크립트 보기」 → #qlbody 안에 그 퀘스트 대사 전체(이름·얼굴·대사, 장면 사이 구분선).
    데이터 STORY·말하는 이 STSP 는 27y-storydata.js(tools/storyscr.js 자동 생성). 줄의 말하는 이 함수(DY·M4·I4·WA…)를 지금 불러서
    이름·얼굴·속마음 여부를 얻음 → 주인공 이름은 지금 고른 카일/리나로 나옴. 선택지가 있는 퀘스트는 모든 갈래 대사가 함께 나옴. */
+/* 2026-12-31 점검: 퀘스트 안에서만 만드는 말하는 이(#42·#47 광장 대머리, #60 타임캡슐 대머리)는 스크립트 창에서 못 불러 대사가 빠졌음 → 이름·퀘스트 얼굴로 보여 줌 */
+const STFB={P42:'대머리',P47:'대머리',B60:'대머리'};
 function stLines(id){const R=[];for(const [k,t] of (STORY[id]||[])){let o=null;
  if(k==='-'){if(R.length&&!R[R.length-1].sep)R.push({sep:1});continue}
  if(k==='W'){const f=STSP.WA;o=(f&&f(t))||{n:'춘식이워치',t};o=Object.assign({},o,{w:1})}
  else if(k[0]==='@')o={n:k.slice(1),t};
- else{const f=STSP[k];o=f&&f(t);if(!o||typeof o!=='object'||typeof o.t!=='string')continue}
+ else{const f=STSP[k];try{o=f&&f(t)}catch(e){o=null}if((!o||typeof o!=='object'||typeof o.t!=='string')&&STFB[k]){const q=QLOG.find(x=>x.id===id);o={n:STFB[k],f:q&&q.ic||'',t}}if(!o||typeof o!=='object'||typeof o.t!=='string')continue}
  const L={n:o.n||'',f:o.f||'',t:String(o.t).replace(/<[^>]+>/g,''),inn:o.k==='in'||/속마음/.test(o.n||''),nar:o.k==='nar'||!o.n,w:o.w||o.k==='w'};
  const p=R[R.length-1];if(p&&!p.sep&&p.n===L.n&&p.t===L.t)continue;R.push(L)}
  while(R.length&&R[R.length-1].sep)R.pop();return R}
