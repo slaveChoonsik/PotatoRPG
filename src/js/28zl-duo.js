@@ -99,7 +99,7 @@ const DUP={
   dzGlide(P,[p.st[0],p.st[1]]);dzGlide(B,[q.st[0],q.st[1]]);sgFirst(P,'dz_cross','베타, 호흡 맞춰! 하나, 둘~','①번 길이 먼저, ②번 길이 다음이에요 · 두 길이 안 지나는 빈 곳에 서세요');dlog('엇갈린 파드되! 3턴 뒤 알파가 ①, 이어서 베타가 ② 길로 지나가요 · 끊을 수 없어요','red');
   const t1=dzLane(p.c0,p.a,p.len),t2=dzLane(q.c0,q.a,q.len);
   return bWarn(P,{k:'dz_cross',dz:'cross',nm:'엇갈린 파드되',stop:'no',cd:3,t:t1,t2,ang:p.a,ang2:q.a,c:p.c0,c2:q.c0,len:p.len,len2:q.len,res(u,W){dzDash(u,p.S,W.t,1,'엇갈린 파드되 ①',560);if(!D||u.hp<=0||!B.on)return;
-   bWarn(B,{k:'dz_cross',dz:'cross',nm:'이어서 ②',stop:'no',cd:1,n:2,t:t2,ang:q.a,c:q.c0,len:q.len,res(b,W){dzDash(b,q.S,W.t,1,'엇갈린 파드되 ②',560);if(!D||b.hp<=0)return;dlog('둘이 함께 마무리 포즈를 잡아요 · 지금이 때릴 차례예요!','gold');dzDone(2,'both')}})}})},
+   bWarn(B,{k:'dz_cross',dz:'cross',nm:'이어서 ②',stop:'no',cd:1,n:2,at:D.turn,t:t2,ang:q.a,c:q.c0,len:q.len,res(b,W){dzDash(b,q.S,W.t,1,'엇갈린 파드되 ②',560);if(!D||b.hp<=0)return;dlog('둘이 함께 마무리 포즈를 잡아요 · 지금이 때릴 차례예요!','gold');dzDone(2,'both')}})}})},
  clash:()=>SGG.clash(duoB())};
 function dzLightAdd(Z){const L=D.lead;if(!L||Z.ln<=0)return;Z.L.push({x:L.x,y:L.y,t:3,n:4-Z.ln,at:performance.now()});Z.ln--;SFX.play('coin')}
 const dzLC=z=>lCells((x,y)=>Math.hypot(x-z.x,y-z.y)<=1.5);
@@ -127,6 +127,8 @@ BPAT.pboss={cd:[2,2],
  danger(x,y){const Z=D.dz,W=D.warn;if(Z&&Z.L)for(const z of Z.L)if(Math.hypot(x-z.x,y-z.y)<=1.5)return true;return !!(W&&W.dz&&(W.t2&&W.t2.some(c=>c[0]===x&&c[1]===y)||W.t.some(c=>c[0]===x&&c[1]===y)))},
  info(){return ''}};
 BPAT.bboss2=Object.assign({},BPAT.pboss,{init(){},tick:BPAT.pboss.tick,start:()=>false});
+/* ①이 끝난 그 턴에 베타 차례가 이어서 와도 ②는 다음 턴에 터지게(같은 턴에 겹쳐 나가면 피할 틈이 없음) */
+{const _t=bossTurn;bossTurn=function(u){if(D&&D.warn&&D.warn.at===D.turn&&u&&D.warn.u===u.id)return true;return _t.apply(this,arguments)}}
 /* 짝이 공연하거나 둘이 쉬는 동안에는 때리지도 따라가지도 않음 */
 {const _e=eAI;eAI=function(u){if(D&&u&&u.dzS){if(D.sgg)return;const Z=dzDz(),own=D.warn&&D.warn.u===u.id;if(!own&&!(u.down>0)&&!(u.binv&&D.turn<=u.binv)&&(D.warn||Z.L.length||Z.ln>0||D.turn<=Z.hold))return}return _e.apply(this,arguments)}}
 
