@@ -28,13 +28,14 @@ addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&D&&SCREEN==='dunge
    const im=GIMG(O.img);if(im.complete&&im.naturalWidth){const w=T*(O.w||1.2)*(D.mart?1.6:1),cx=c.x*T+T/2,by=c.y*T+T+2;x.save();x.globalAlpha=a;
     if(O.glow){x.globalCompositeOperation='lighter';const G=x.createRadialGradient(cx,by-w*.4,0,cx,by-w*.4,w*.8);G.addColorStop(0,`rgba(255,215,110,${.32+.12*Math.sin(t/300)})`);G.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=G;x.fillRect(cx-w,by-w*1.3,w*2,w*1.6);x.globalCompositeOperation='source-over'}
     x.drawImage(im,cx-w/2,by-w,w,w);x.restore();if(!P.talked)qdMark(x,cx,by-w,T,t)}return}
-  if(c.qf){const F=D&&D.qf;if(!F||F.o!==c)return;const E=EPA[F.E],t=performance.now(),an=typeof F.an==='function'?F.an(t):F.an;const fr=(E.F[an]||E.F.idle||[0]);qdDraw(x,E,fr[Math.floor(t/(F.ms||180))%fr.length],c.x,c.y,T,{flip:F.flip,h:F.h,bob:F.shake?Math.sin(t/40)*1.2:0,dx:F.shake?Math.sin(t/33)*.02:0});return}
+  if(c.qf){const F=D&&D.qf;if(!F||F.o!==c)return;const t=performance.now(),E=EPA[typeof F.E==='function'?F.E(t):F.E],an=typeof F.an==='function'?F.an(t):F.an;const fr=(E.F[an]||E.F.idle||[0]);qdDraw(x,E,fr[Math.floor(t/(F.ms||180))%fr.length],c.x,c.y,T,{flip:F.flip,h:F.h,bob:F.shake?Math.sin(t/40)*1.2:0,dx:F.shake?Math.sin(t/33)*.02:0});return}
   return _d.apply(this,arguments)}}
+const qfSpot=()=>{const L=D.lead,x=L?L.x:D.px,y=L?L.y:D.py;for(const [a,b] of [[-1,0],[1,0],[0,1],[0,-1],[-1,1],[1,1]])if(dWalk(x+a,y+b)&&!occAt(x+a,y+b))return[x+a,y+b];return[x,y]};
 /* 동행 NPC: 리더가 지나간 칸을 세 칸 늦게 따라옴 */
-function dunFollow(E,o={}){if(!D||!D.lead)return;const c={x:D.lead.x,y:D.lead.y,open:true,qf:1};D.ch.push(c);D.qf=Object.assign({E,an:'idle',o:c,trail:[]},o);return D.qf}
-{const _m=move;move=function(dx,dy){const W=D,F=W&&W.qf,p0=W&&W.lead?[W.lead.x,W.lead.y]:null;const r=_m.apply(this,arguments);try{if(D===W&&F&&W.lead&&p0&&(W.lead.x!==p0[0]||W.lead.y!==p0[1])){F.trail.push(p0);if(F.trail.length>2){const q=F.trail.shift();F.flip=q[0]>F.o.x?0:q[0]<F.o.x?1:F.flip;F.o.x=q[0];F.o.y=q[1]}}}catch(e){}return r}}
+function dunFollow(E,o={}){if(!D||!D.lead)return;const q=qfSpot();const c={x:q[0],y:q[1],open:true,qf:1};D.ch.push(c);D.qf=Object.assign({E,an:'idle',o:c,trail:[]},o);return D.qf}
+{const _m=move;move=function(dx,dy){const W=D,F=W&&W.qf,p0=W&&W.lead?[W.lead.x,W.lead.y]:null;const r=_m.apply(this,arguments);try{if(D===W&&F&&W.lead&&p0&&(W.lead.x!==p0[0]||W.lead.y!==p0[1])){F.trail.push(p0);if(F.trail.length>Math.max(2,(W.party||[]).length)){const q=F.trail.shift();F.flip=q[0]>F.o.x?0:q[0]<F.o.x?1:F.flip;F.up=q[1]<F.o.y?1:q[1]>F.o.y?0:F.up;F.mv=performance.now();F.o.x=q[0];F.o.y=q[1]}}}catch(e){}return r}}
 /* 층이 바뀌면 동행 NPC를 리더 옆에 다시 세움 */
-{const _x=dExtra;dExtra=function(){const r=_x.apply(this,arguments);try{if(D&&D.qf){const F=D.qf;D.ch=D.ch||[];const c={x:D.lead?D.lead.x:D.px,y:D.lead?D.lead.y:D.py,open:true,qf:1};D.ch.push(c);F.o=c;F.trail=[]}}catch(e){}return r}}
+{const _x=dExtra;dExtra=function(){const r=_x.apply(this,arguments);try{if(D&&D.qf){const F=D.qf;D.ch=D.ch||[];const q=qfSpot();const c={x:q[0],y:q[1],open:true,qf:1};D.ch.push(c);F.o=c;F.trail=[]}}catch(e){}return r}}
 /* 공용: 장면 안 대사 얼굴 */
 const QF=(n,dir)=>(t,e=0)=>({n,f:dir+'f'+e+'.png?v=1',t});
 /* TEST 메뉴: 서브퀘 준비 (테스트서버 전용 단추가 부름) */

@@ -71,7 +71,8 @@ elif sys.argv[1]=='items':
     _,_,src,out,C,R,names=sys.argv[:7]; size=int(sys.argv[7]) if len(sys.argv)>7 else 256; os.makedirs(out,exist_ok=True)
     cells=grid(src,int(C),int(R))
     for i,nm in enumerate(names.split(',')):
-        if nm and i<len(cells): sq(Image.fromarray(keep(cells[i])),size).save(f'{out}/{nm}.png')
+        nm,_,md=nm.partition(':')   # 이름:a = 떨어진 조각 모두 남김(칸 테두리에 닿은 것만 지움)
+        if nm and i<len(cells): sq(Image.fromarray(keep(cells[i],md)),size,bottom=not md).save(f'{out}/{nm}.png')
 elif sys.argv[1]=='one':
     src,dst=sys.argv[2],sys.argv[3]; size=int(sys.argv[4]) if len(sys.argv)>4 else 256
     a=unfringe(np.array(Image.open(src).convert('RGBA'))); os.makedirs(os.path.dirname(dst),exist_ok=True); sq(Image.fromarray(keep(a)),size).save(dst)
