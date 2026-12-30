@@ -1,0 +1,2 @@
+/* 실시간 패턴 중에는 「이번 턴 …」 요약 띠를 숨김(가운데 아래 안내 글과 겹침) */
+body.sggon .tsum{display:none!important}
