@@ -7,7 +7,7 @@ const BGMTH={clinic:'clinic',cafe:'cafe',book:'book',castle:'castle',mir:'mir',f
  /* tmp */cau:'memory',lotte:'book',dream:'ice',rose:'castle',incheon:'sterile',sea:'fox'};
 const BGMPAN={mine:'deep',pfarm:'farm',cvs:'mart',rest:'cafe',ghq1:'guild',ghq2:'guild',ghq3:'guild',br1:'still',br2:'still',br3:'still',br4:'still',br5:'still'};
 /* 컷신이 정하는 곡(__bgmForce). ep0silly·ep0love·rage 는 곡이 없어 합성 음악 그대로 */
-const BGMFORCE={village:()=>bgmTown(),ep0calm:()=>'memory',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
+const BGMFORCE={book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'memory',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
 const bgmTown=()=>'village'+(((S&&S.day)||1)%2?1:2);/* 광장 곡 두 개는 하루씩 번갈아 */
 const bgmFoe=()=>D&&D.units&&D.units.find(u=>u.boss&&u.on);
 function bgmPick(sc){if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
