@@ -5,14 +5,14 @@ const BGMF={village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4
 /* 던전 → 곡. tmp 는 전용 곡이 없어 분위기가 비슷한 곡을 빌려 쓰는 곳(새 곡이 오면 여기만 바꿈) */
 const BGMTH={clinic:'clinic',cafe:'cafe',book:'book',castle:'castle',mir:'mir',fox:'fox',ice:'ice',mushw:'forest',school:'memory',sev:'sterile',
  /* tmp */cau:'memory',lotte:'book',dream:'ice',rose:'castle',incheon:'sterile',sea:'fox'};
-const BGMPAN={mine:'deep',pfarm:'farm',cvs:'mart',rest:'cafe',ghq1:'guild',ghq2:'guild',ghq3:'guild',br1:'still',br2:'still',br3:'still',br4:'still',br5:'still'};
-/* 컷신이 정하는 곡(__bgmForce). ep0silly·ep0love·rage 는 곡이 없어 합성 음악 그대로 */
-const BGMFORCE={book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'memory',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
+const BGMPAN={casino:'castle',mshop:'book',lab:'still',camp:'guild',mine:'deep',pfarm:'farm',cvs:'mart',rest:'cafe',ghq1:'guild',ghq2:'guild',ghq3:'guild',br1:'still',br2:'still',br3:'still',br4:'still',br5:'still'};
+/* 컷신이 정하는 곡(__bgmForce). 전용 곡이 없는 자리는 있는 곡으로 채움(2026-12-30 사용자): 웃긴 장면 = 카페 곡, 설레는 장면 = 달밤 곡 */
+const BGMFORCE={ep0silly:()=>'cafe',ep0love:()=>'fox',rage:()=>'boss',book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'memory',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
 const bgmTown=()=>'village'+(((S&&S.day)||1)%2?1:2);/* 광장 곡 두 개는 하루씩 번갈아 */
 const bgmFoe=()=>D&&D.units&&D.units.find(u=>u.boss&&u.on);
 function bgmPick(sc){if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
  if(SCREEN==='farm')return'farm';
- if(SCREEN==='dungeon'&&D){if(sc==='rage')return null;if(sc==='boss'||D.sgg)return'boss';if(D.th)return BGMTH[D.th]||'deep';if(D.mart)return'mart';return sc==='forest'?'forest':'deep'}
+ if(SCREEN==='dungeon'&&D){if(sc==='rage'||sc==='boss'||D.sgg)return'boss';if(D.th)return BGMTH[D.th]||'deep';if(D.mart)return'mart';return sc==='forest'?'forest':'deep'}
  return(typeof T2!=='undefined'&&T2&&BGMPAN[T2.pan])||bgmTown()}
 const BGMP={cur:null,node:null,want:null,since:0,pos:{},buf:new Map(),load:{},bad:{},bus:null};
 function bgmLoad(k,ac){if(BGMP.buf.has(k)){const b=BGMP.buf.get(k);BGMP.buf.delete(k);BGMP.buf.set(k,b);return b}
@@ -26,6 +26,7 @@ function bgmFile(sc){const C=SFX.audio();if(!C)return false;const ac=C.ac,now=pe
  let k=null;if(sc)try{k=bgmPick(sc)}catch(e){}
  if(k&&BGMP.bad[k]){if(Date.now()-BGMP.bad[k]<30000)k=null;else delete BGMP.bad[k]}
  if(!k){if(BGMP.node)bgmStop(ac,.35);BGMP.want=null;return false}
+ /* 원장 2막(rage): 같은 보스 곡을 조금 빠르고 높게 */if(BGMP.node&&BGMP.node.k==='boss'){const v=sc==='rage'?1.07:1,p=BGMP.node.s.playbackRate;if(p.value!==v&&BGMP.node.rt!==v){BGMP.node.rt=v;p.setTargetAtTime(v,ac.currentTime,.25)}}
  if(k===BGMP.cur){BGMP.want=null;if(k!=='boss'&&SCREEN==='dungeon'&&bgmFoe())bgmLoad('boss',ac);return true}
  if(BGMP.want!==k){BGMP.want=k;BGMP.since=now}
  const b=bgmLoad(k,ac),w=now-BGMP.since;
