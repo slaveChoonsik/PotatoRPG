@@ -11,7 +11,7 @@ function qdDraw(x,E,fr,tx,ty,T,o={}){const im=GIMG(E.im);if(!im.complete||!im.na
 function qdMark(x,cx,top,T,t){const y=top-T*.32+Math.sin(t/260)*2;x.save();x.font=`900 ${Math.round(T*.7)}px GameKR,sans-serif`;x.textAlign='center';x.lineWidth=4;x.strokeStyle='#3a2200';x.strokeText('!',cx,y);x.fillStyle='#ffd84a';x.fillText('!',cx,y);x.restore()}
 function qdGlow(x,cx,top,s,t){const g=GIMG('assets/sq/sq63/glow'+[0,1,2,1][Math.floor(t/150)%4]+'.png?v=1');if(!g.complete||!g.naturalWidth)return;const w=70*s;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.6+.4*Math.abs(Math.sin(t/200));x.drawImage(g,cx-w/2,top+10*s-w/2,w,w);x.restore()}
 const QPOST=[];
-function dunPost(c){QPOST.push(c);const _c=c.get();c.set(function(u){try{if(D&&!D.qpost&&c.when()&&!Object.keys(D).some(k=>/^(ep\d+|sq3|sq10|sq55|sq59)$/.test(k)&&D[k])){
+function dunPost(c){QPOST.push(c);const _c=c.get();c.set(function(u){try{if(D&&(!D.qpost||D.qpost.done)&&c.when()&&!Object.keys(D).some(k=>/^(ep\d+|sq3|sq10|sq55|sq59)$/.test(k)&&D[k])){
    const W=D,p=freeNear(u.x+2,u.y,4)||freeNear(u.x,u.y+2,4)||freeNear(W.lead.x+1,W.lead.y,3);if(p){const o={x:p[0],y:p[1],open:true,qp:c.id,at:performance.now(),g0:W.g[p[1]][p[0]]};W.g[p[1]][p[0]]=4;W.ch.push(o);
     W.qpost={c,o,u,args:[...arguments],orig:_c,done:0};try{SFX.play('event')}catch(e){}dlog(c.obj.log||'보스방 한쪽에 무언가 나타났어요…','gold');return}}}catch(e){console.error('dunPost',e)}return _c.apply(this,arguments)})}
 const qpFinish=W=>{const P=W&&W.qpost;if(!P||P.done)return;P.done=1;try{W.g[P.o.y][P.o.x]=P.o.g0||0;const i=W.ch.indexOf(P.o);if(i>=0&&!P.keep)W.ch.splice(i,1)}catch(e){}if(D===W)P.orig.apply(null,P.args)};
