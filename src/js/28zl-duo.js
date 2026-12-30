@@ -47,7 +47,19 @@ for(const [k,f,pc,pc2,bc] of [['pboss','alpha','#5a1a3c','rgba(255,150,210,.3)',
   if(u.dash&&n-u.dash.at<u.dash.dur)dx=u.dash.b[0]-u.dash.a[0];else if(u.ax!=null&&n-(u.at||0)<420)dx=u.x-u.ax;else if(W&&W.ang!=null)dx=Math.cos(W.ang);else if(u.dzA||D.dz&&D.dz.hold>=D.turn&&D.dz.pose)dx=0;else dx=D.lead.x-(u.x+.5);
   if(Math.abs(dx)>.3)u.dF=dx<0?1:3;if(u.dF)u.face=u.dF;
   if(u.type==='pboss'&&u.dash){const [vx,vy]=vpos(u);dzSpr(x,1,(vx+1)*T,(vy+1.1)*T,T*3.9,{r:Math.sin(n/90)*.12,a:.55})}
-  try{return _d.apply(this,arguments)}finally{u.face=f}}}
+  dzRoses(x,u,T,n,0);
+  try{return _d.apply(this,arguments)}finally{u.face=f;dzRoses(x,u,T,n,1)}}}
+/* 돌 때 주변을 같이 도는 작은 장미(2026-12-30 사용자 그림): 알파 붉은·베타 푸른. 몸 뒤쪽 절반을 먼저, 앞쪽 절반을 나중에 그림
+   칸 0~2 장미 3~7 꽃잎 8 별 9 회오리 10 터짐 (assets/boss/dz_rose.webp, tools/duo/rose.py) */
+const DZR=[[0,0,1.12],[3,.55,.58],[6,1.05,.46],[2,1.6,.95],[4,2.2,.58],[8,2.7,.34],[1,3.15,1.05],[5,3.75,.58],[7,4.25,.46],[0,4.75,.92],[3,5.3,.54],[8,5.8,.32]];
+function dzRose(x,row,k,cx,cy,w,r,a){const im=bpI('dz_rose');if(!im||a<=.01)return;x.save();x.globalAlpha*=Math.min(1,a);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(cx,cy);if(r)x.rotate(r);x.drawImage(im,k*240,row*240,240,240,-w/2,-w/2,w,w);x.restore()}
+/* 도는 세기: 돌진 중 1 · 돌기 직전 .75 · 준비 .4 */
+function dzSpin(u,n){const W=D.warn&&D.warn.dz&&D.warn.u===u.id?D.warn:null,G=D.sgg&&D.sgg.k==='clash'?D.sgg:null,A=u.type==='pboss';if(u.dash&&n-u.dash.at<u.dash.dur)return 1;if(u.down>0||u.dzCr)return 0;if(A&&G&&G.st==='run')return G.ph==='aim'?.4:1;if(W&&(W.dz==='piro'||W.dz==='cross'))return A&&W.cd<=1?.75:A?.4:.3;return 0}
+function dzRoses(x,u,T,n,front){const s=u.dzR=u.dzR||{L:0,a:0,t:n},g=dzSpin(u,n);if(!front){const dt=Math.min(80,Math.max(0,n-s.t));s.t=n;s.L+=(g-s.L)*(1-Math.exp(-dt/(g>s.L?110:260)));s.a+=dt*(.0022+.0095*s.L)}if(s.L<.03)return;
+ const [vx,vy]=vpos(u),X=(vx+1)*T,Y=(vy+1.45)*T,row=u.type==='pboss'?0:1,R=1.25+.9*s.L,vis=Math.min(1,s.L*1.9);
+ DZR.forEach(([k,o,w],i)=>{const hi=i%2,a=o+s.a*(hi?1.12:1),sn=Math.sin(a);if((sn>=0?1:0)!==front)return;const d=.8+.2*sn,rr=R*(hi?.88:1.08),cy=Y-(hi?1.05:.1)*T+Math.sin(n/260+i*1.7)*T*.12;
+  /* 잔상 두 겹 */if(s.L>.6)for(const q of [2,1]){const b=a-q*.17;dzRose(x,row,k,X+Math.cos(b)*rr*T,cy+Math.sin(b)*rr*.36*T,w*T*d*(1-.12*q),k<3?Math.cos(b)*.25:b*1.6,vis*(.3-.1*q)*(s.L-.5)*2)}
+  dzRose(x,row,k,X+Math.cos(a)*rr*T,cy+sn*rr*.36*T,w*T*d,k<3?Math.cos(a)*.25:a*1.6,vis)})}
 
 /* ---------- 체력 나눠 쓰기: 누가 맞든 같은 체력에서 깎임 ---------- */
 function dzSync(){if(!D||!D.units)return;const A=D.units.find(z=>z.type==='pboss'&&z.on),B=D.units.find(z=>z.type==='bboss2'&&z.on);if(!A||!B||!A.dzS||!B.dzS)return;const h=Math.max(0,Math.min(A.maxhp,A._dh+(A.hp-A._dh)+(B.hp-B._dh)));A.hp=B.hp=A._dh=B._dh=h}
@@ -65,7 +77,7 @@ function dzLane(c,ang,len){const cs=Math.cos(ang),sn=Math.sin(ang);return lCells
 /* 돌진: 길 끝에서 가장 가까운 빈자리에 서고, 끝에 서 있던 아군은 옆으로 밀림 */
 function dzDash(u,S,t,m,nm,dur){const c=dzC(u),sp=a=>dur*Math.min(1,Math.hypot(a.x-c[0],a.y-c[1])/Math.max(1,S[S.length-1][2]));sgHit(u,t,m,nm,sp);if(!D||!u.on)return;let q=null;
  for(let i=S.length-1;i>0&&!q;i--){const [X,Y]=S[i];for(const a of onMap('a'))if(a.x>=X&&a.x<X+2&&a.y>=Y&&a.y<Y+2){let f=null;for(let k=1;k<=4&&!f;k++)for(let i=-k;i<=k&&!f;i++)for(let j=-k;j<=k&&!f;j++){const x=a.x+i,y=a.y+j;if(Math.max(Math.abs(i),Math.abs(j))===k&&dWalk(x,y)&&!occAt(x,y)&&!(x>=X&&x<X+2&&y>=Y&&y<Y+2))f=[x,y]}if(f){stepUnit(a,f[0],f[1]);if(a===D.lead)syncLead(true)}}if(bigFree(X,Y,2,u))q=[X,Y]}
- if(q){u.dash={a:[u.x,u.y],b:q,at:performance.now(),dur};u.x=q[0];u.y=q[1];u.ax=null}SFX.play('slash');sgBoom(dur*.5,5)}
+ if(q){u.dash={a:[u.x,u.y],b:q,at:performance.now(),dur};sgFx({k:'dz_petal',c:[u.x+.5,u.y+.5],a:[u.x,u.y],b:q,row:u.type==='pboss'?0:1,go:dur,dur:dur+1100});u.x=q[0];u.y=q[1];u.ax=null}SFX.play('slash');sgBoom(dur*.5,5)}
 function dzGlide(u,q,dur=520){u.dash={a:[u.x,u.y],b:q,at:performance.now(),dur};u.x=q[0];u.y=q[1];u.ax=null}
 /* 기술 끝: 둘 다 h턴 쉼 */
 function dzDone(h,pose,pk){const Z=dzDz(),P=duoP();Z.hold=D.turn+h;Z.pose=pose||null;Z.pk=pk||null;if(P)P.lastW=D.turn+h-1}
@@ -191,6 +203,8 @@ function dzTop(x,T,now){const Z=D.dz,G=D.sgg&&D.sgg.k==='clash'?D.sgg:null;
  if(G)for(const u of [G.A,G.B]){const [vx,vy]=vpos(u);x.save();bPill(x,(vx+1)*T,(vy+2)*T+T*.42,'무적','rgba(120,80,200,.95)','#fff');x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
  for(const f of D.sgfx||[]){const t=now-f.at,e=t/f.dur;if(e<0||e>=1)continue;const X=f.c&&f.c[0]*T+T/2,Y=f.c&&f.c[1]*T+T/2;
   if(f.k==='dz_cres')for(const a of f.A){const d=1+8.6*Math.min(1,e*1.15);dzSpr(x,0,X+Math.cos(a)*d*T,Y+Math.sin(a)*d*T,T*2.5,{r:a,a:e<.75?1:1-(e-.75)/.25})}
+  else if(f.k==='dz_petal'){const N=Math.max(6,Math.round(Math.hypot(f.b[0]-f.a[0],f.b[1]-f.a[1])*2.2));for(let i=0;i<N;i++){const p=(i+.5)/N,q=(t-f.go*p)/950;if(q<0||q>=1)continue;const h=i*2.399,sd=(i%2?1:-1)*(.35+.5*((i*.618)%1)),dx=f.b[0]-f.a[0],dy=f.b[1]-f.a[1],l=Math.hypot(dx,dy)||1,px=f.a[0]+dx*p+1-dy/l*sd*(1+q),py=f.a[1]+dy*p+1.1+dx/l*sd*(1+q)*.8-.9*Math.sin(Math.min(1,q*1.4)*Math.PI)*.6+q*.35;dzRose(x,f.row,[3,6,4,8,7,5][i%6],px*T,py*T,T*(.42+.18*((i*.37)%1)),h+q*3.2,q<.12?q/.12:1-Math.max(0,(q-.45)/.55))}
+   const z=(t-f.go)/520;if(z>=0&&z<1)dzRose(x,f.row,10,(f.b[0]+1)*T,(f.b[1]+1.45)*T,T*(1.5+1.7*(1-(1-z)*(1-z))),0,z<.25?.85:.85*(1-(z-.25)/.75))}
   else if(f.k==='dz_blast'){const k=Math.min(1,e*3);dzSpr(x,3,X,Y,T*4.1*(.75+.3*k),{oy:.65,a:e<.5?1:1-(e-.5)/.5})}
   else if(f.k==='dz_clash'){const k=Math.min(1,e*5);dzSpr(x,4,X,Y-T*.7,T*6*(.4+.65*k-.05*Math.max(0,e-.2)),{a:e<.6?1:1-(e-.6)/.4,r:.05*Math.sin(now/40)*(1-e)})}
   else if(f.k==='dz_wave')for(const o of [-.5,0,.5]){const d=1.6+5.2*(1-(1-e)*(1-e)),a=f.ang+o;dzSpr(x,5,X+Math.cos(a)*d*T,Y+Math.sin(a)*d*T,T*4.6,{r:a+.6,a:e<.55?1:1-(e-.55)/.45})}}}
