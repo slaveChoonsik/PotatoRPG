@@ -3,6 +3,7 @@ SQIDS.push('SQ_041','SQ_044','SQ_045','SQ_046','SQ_048','SQ_049');
 /* 퀘스트 보상 방어구·장신구: rollItem과 같은 공식, 등급(rar)만 정해서 */
 function sqGear(rid,name,pic,rar){const rc=RECIPE.find(r=>r.id===rid),lv=Math.max(1,Math.min(10,Math.ceil(Math.max(1,...S.roster.map(m=>m.lv))/4))),m=RAR[rar].m,R2=x=>Math.round(x*m),
  it={id:++S.uid,rc:rid,slot:rc.slot,cls:rc.cls.slice(),lv,rar,req:reqLv(lv),name,opt:[],pic,sqg:1};
+ if(rid==='heavy'){it.def=R2(2+lv*3);it.hp=R2(10+lv*14)}if(rid==='light'){it.def=R2(1+lv*2);it.hp=R2(6+lv*9);it.spd=R2(lv*.6)}if(rid==='robe'){it.def=R2(1+lv*1.5);it.hp=R2(5+lv*8);it.atk=R2(lv*1.5)}/* 2026-12-31 몸 방어구(#68·#70) */
  if(rid==='helm'){it.def=R2(1+lv*1.5);it.hp=R2(4+lv*6)}if(rid==='neck'){it.hp=R2(5+lv*7);it.atk=R2(lv)}if(rid==='cape'){it.def=R2(1+lv);it.hp=R2(4+lv*5);it.spd=R2(lv*.3)}
  if(rid==='ring'){it.spd=R2(1+lv*.8);it.hp=R2(lv*5);it.crit=+(lv*.01*m).toFixed(3)}
  const ks=Object.keys(OPT);for(let i=0;i<[0,1,1,2,3][rar];i++){const k=pick(ks.filter(k=>!it.opt.some(o=>o[0]===k)));it.opt.push([k,OPT[k].v(lv)])}

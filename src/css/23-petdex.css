@@ -1,0 +1,48 @@
+/* 🐾 펫 도감 (28x-petdex.js) */
+#pdov .awt b{font-size:2.2cqw}
+#pdov .pdtabbg{pointer-events:none}
+#pdov .pdtab{border:0;background:none;color:#fff;font-size:1.35cqw;font-weight:900;cursor:pointer;border-radius:2cqw;text-shadow:0 .12cqw 0 #4a1050}
+#pdov .pdtab:not(.on){opacity:.82}#pdov .pdtab:hover{filter:brightness(1.15)}
+#pdov .pdg{border-radius:3cqw;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding-right:1.2cqw}
+#pdov .pdg i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff8ad0,#ffd86a);border-radius:3cqw}
+#pdov .pdg b{position:relative;font-size:1.15cqw;text-shadow:0 0 .3cqw #000,0 0 .3cqw #000}
+#pdov .pdmk{pointer-events:none;filter:grayscale(.6) brightness(.85)}#pdov .pdmk.can{filter:drop-shadow(0 0 .5cqw #ffe28a)}#pdov .pdmk.done{filter:none}
+#pdov .pdmkt{text-align:center;font-size:.8cqw;font-weight:800;color:#ffe9b0;pointer-events:none;text-shadow:0 0 .25cqw #000}
+#pdov .pdgift{border:0;background:none;border-radius:50%;cursor:pointer}#pdov .pdgift:hover{background:#ffffff1c}
+#pdov .pdgift.can{animation:pdgl 1.2s ease-in-out infinite}
+@keyframes pdgl{50%{box-shadow:0 0 1.4cqw .3cqw #ffd86a}}
+#pdov .pdgift em{position:absolute;right:2%;top:2%;min-width:1.5cqw;height:1.5cqw;border-radius:1cqw;background:#ff4a8a;color:#fff;font-style:normal;font-size:.95cqw;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .12cqw #fff}
+#pdov .pdc{border:0;background:none;cursor:pointer;padding:0;border-radius:1.2cqw}
+#pdov .pdc>*{position:absolute;pointer-events:none}
+#pdov .pdc:hover{background:#ffffff0d}
+#pdov .pdc .pdic{left:10%;top:6%;width:80%;height:58%;object-fit:contain}
+#pdov .pdc .pdov{left:-3%;top:-3%;width:106%;height:106%}
+#pdov .pdc .pdov.sel{left:-8%;top:-9%;width:116%;height:118%}
+#pdov .pdc .pdstar{left:15%;right:15%;bottom:9%;height:12%;display:flex;justify-content:center;gap:2%}
+#pdov .pdc .pdstar i,#pdov .pdbig i{display:block;height:100%;aspect-ratio:1;background:url(assets/ui/pdex/star0.webp?v=1) center/contain no-repeat;opacity:.55}
+#pdov .pdc .pdstar i.on,#pdov .pdbig i.on{background-image:url(assets/ui/pdex/star.webp?v=1);opacity:1}
+#pdov .pdc .pdheart{right:1%;top:-3%;width:23%}
+#pdov .pdc .pdnm{left:6%;right:6%;top:64%;text-align:center;font-size:.95cqw;color:#fff;text-shadow:0 0 .3cqw #000,0 0 .3cqw #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdov .pdc.lock{cursor:default}#pdov .pdc.lock .pdnm{color:#b8a8c8;top:62%}
+#pdov .pdpg{border:0;background:none;border-radius:50%;cursor:pointer}#pdov .pdpg:hover{background:#ffffff26}#pdov .pdpg:disabled{opacity:.35;cursor:default;background:#0006}
+#pdov .pdthumb{border-radius:1cqw;background:#ffb8e8aa;pointer-events:none}
+#pdov .pdspr{background-repeat:no-repeat;background-size:1000% 100%;image-rendering:pixelated;animation:pdidle .8s steps(1) infinite}
+@keyframes pdidle{0%{background-position:0 0}25%{background-position:11.111% 0}50%{background-position:22.222% 0}75%{background-position:33.333% 0}}
+#pdov .pdname{display:flex;align-items:center;justify-content:center;gap:.6cqw;font-size:1.55cqw;font-weight:900;color:#ffe9b0;text-shadow:0 .12cqw 0 #3a0e44;white-space:nowrap}
+#pdov .pdname small{font-size:.9cqw;padding:.1cqw .6cqw;border-radius:1cqw;background:#ff6ab0;color:#fff}
+#pdov .pdbig{display:flex;justify-content:center;gap:4%}
+#pdov .pdbox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.2cqw}
+#pdov .pdbox small{font-size:.95cqw;opacity:.85}#pdov .pdbox b{font-size:1.5cqw;color:#ffe28a}
+#pdov .pdbox.sm{flex-direction:row;gap:1cqw}#pdov .pdbox.sm b{font-size:1.2cqw}
+#pdov .pdgo{border:0;background:none;border-radius:4cqw;color:#fff;font-size:1.5cqw;font-weight:900;cursor:pointer;text-shadow:0 .15cqw 0 #a02a6a}
+#pdov .pdgo:not(:disabled):hover{background:#ffffff22}#pdov .pdgo:disabled{filter:grayscale(.8);opacity:.6;cursor:default}
+/* 수집 보상 창 */
+#pdov .pdrwbg{left:0;top:0;width:100%;height:100%;background:#0008;border-radius:1cqw}
+#pdov .pdrw{left:50%;top:50%;width:70%;aspect-ratio:1572/1001;transform:translate(-50%,-50%);background-size:100% 100%;container-type:inline-size}
+#pdov .pdrw>*{position:absolute;box-sizing:border-box}
+#pdov .pdrw .awt b{font-size:3cqw}#pdov .pdrw .awt small{font-size:1.4cqw}#pdov .pdrw .awx{font-size:3cqw}
+#pdov .pdrp{display:flex;align-items:center;justify-content:center;font-size:2.4cqw;font-weight:900;color:#ffe28a;text-shadow:0 .15cqw 0 #3a0e44}
+#pdov .pdri{display:flex;align-items:center;justify-content:center}#pdov .pdri img{width:78%;height:78%;object-fit:contain}
+#pdov .pdrt{display:flex;flex-direction:column;justify-content:center;gap:.4cqw}#pdov .pdrt b{font-size:2.1cqw}#pdov .pdrt small{font-size:1.4cqw;opacity:.88}
+#pdov .pdrb{border:0;background:none;border-radius:3cqw;color:#fff;font-size:2cqw;font-weight:900;cursor:pointer;text-shadow:0 .15cqw 0 #a02a6a}
+#pdov .pdrb:not(:disabled):hover{background:#ffffff26}#pdov .pdrb:disabled{filter:grayscale(.85);opacity:.65;cursor:default}#pdov .pdrb.done{filter:grayscale(.3);opacity:.85}
