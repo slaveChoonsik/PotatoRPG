@@ -9,7 +9,7 @@
    ⑤ 여우 환영 (2026-12-30 사용자): 무녀 양옆에 반투명 분신 2개(체력 1, 한 대 맞으면 사라짐, 9턴 뒤 저절로 사라짐) → 셋이 같이 여우불 발사.
       분신이 살아 있는 동안은 무녀가 여우불을 쏠 때마다 분신도 같이 쏨(분신 여우불 피해 ×0.65). 예고 중에 분신을 없애면 그 분신은 못 쏨.
    ⑥ 부적 결계 (2026-12-30 사용자 그림): 무녀 둘레 반지름 FMSR(4)칸 큰 부적 원 → 2턴 뒤 원 안 전체가 터짐(원 밖으로 도망).
-   수치는 Claude 제안·임시. 그림: tools/foxmid/{fx,pack}.py → assets/fox/fmid3.webp(312칸 52개)·fmid_f0~3.png, assets/boss/fm_{orb,tal,ring}.webp(256칸 8개)·fm_seal.webp(384칸 8개, tools/foxmid/seal.py) */
+   수치는 Claude 제안·임시. 그림: tools/foxmid/{fx,pack}.py → assets/fox/fmid3.webp(312칸 52개)·fmid_f0~3.png, assets/boss/fm_{orb,tal,ring}.webp(256칸 8개)·fm_seal.webp(384칸 8개, tools/foxmid/seal.py)·fm_smoke.webp(256칸 4개 = 분신 사라짐, tools/foxmid/smoke.py) */
 /* 칸: 0~23 예전 동작(0~2 대기·6~11 걷기) · 24~31 휘두르기 · 32~39 개화 · 40·41 맞음 42·43 쓰러짐 · 44~51 여우불 발사 */
 Object.assign(EN.fmid,{ws:'assets/fox/fmid3.webp?v=1',S:312,hd:1,rf:1,wf:{d:[0,1,2,1],u:[0,1,2,1],l:[6,7,8,9,10,11],a:[44,45]},hf:[40,41],rage:null,pose(u,now){
  const z=u.fmA;if(z){const k=Math.floor((now-z.at)/z.dt);if(k<z.L.length)return z.L[k];u.fmA=null}
@@ -59,7 +59,10 @@ function fmIllu(u){const L=fmLead();if(!L)return false;const [cx,cy]=bCen(u),a=M
  fmSeen(u,'illu','반투명한 쪽은 분신 · 한 대 맞으면 사라져요 · 분신이 있는 동안은 여우불을 같이 쏴요','후후… 어느 쪽이 진짜일까?');
  return fmShot(u,'여우 환영')}
 /* 분신: 9턴 뒤 사라짐 · 쓰러지면 연기 */
-function fmCloneTick(){for(const z of D.units){if(!z.fmcl)continue;if(z.on&&z.hp>0&&D.turn>=z.fmT){z.on=false;z.hp=0}if((!z.on||z.hp<=0)&&!z.fmGone){z.fmGone=1;(D.fmfx=D.fmfx||[]).push({k:'orb',x:z.x,y:z.y,at:performance.now(),dur:460,r:0});dlog('여우무녀 환영이 연기처럼 사라졌어요','ok')}}}
+function fmCloneTick(){if(!D)return;const now=performance.now();D.fmCL=D.fmCL||{};
+ for(const z of D.units){if(!z.fmcl)continue;if(z.on&&z.hp>0&&D.turn>=z.fmT){z.on=false;z.hp=0}if(z.on&&z.hp>0)D.fmCL[z.id]=[z.x,z.y]}
+ /* 쓰러지거나(목록에서 빠져도) 사라진 분신 → 그 자리에 연기 한 번 */
+ for(const id in D.fmCL){const z=D.units.find(q=>q.id==id);if(z&&z.on&&z.hp>0)continue;const [x,y]=D.fmCL[id];delete D.fmCL[id];(D.fmfx=D.fmfx||[]).push({k:'smoke',x,y,at:now,dur:900});dlog('여우무녀 환영이 연기처럼 사라졌어요','ok')}}
 {const _w=walkDraw;walkDraw=function(x,u,q,vx,vy,T,now){if(!u||u.type!=='fm_clone')return _w.apply(this,arguments);const b=D.units.find(z=>z.id===u.fmcl),im=GIMG(EN.fmid.ws);if(!im.complete||!im.naturalWidth)return true;
   const S=312,w=T*2.7*bossScale(b||u)*S/312,L=fmLead();let fr=[0,1,2,1][Math.floor(now/480)%4];const W=D.warn;if(W&&W.fm==='shot'&&W.C&&W.C.some(c=>c.id===u.id))fr=44+Math.floor(now/170)%4;if(u.fmShotAt&&now-u.fmShotAt<660)fr=[48,49,49,50,50,51][Math.floor((now-u.fmShotAt)/110)];
   const born=Math.min(1,(now-(u.fmBorn||0))/400),cx=(vx+.5)*T,by=(vy+1)*T;x.save();x.globalAlpha*=(.6+.08*Math.sin(now/180))*born;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(cx,by);if(L&&L.x<u.x)x.scale(-1,1);
@@ -127,7 +130,7 @@ function fmFloor(x,T,now){for(const f of D.fmfx||[]){if(f.k!=='seal')continue;co
  x.restore()}
 {const _o=dOverlay;dOverlay=function(x,T,now){const r=_o.apply(this,arguments);try{if(D)fmFloor(x,T,now)}catch(e){console.error(e)}return r}}
 {const _w=bWarnDraw;bWarnDraw=function(x,T,now,W){if(!W||!W.fm)return _w.apply(this,arguments);try{fmWarn(x,T,now,W)}catch(e){console.error(e);return _w.apply(this,arguments)}}}
-function fmTop(x,T,now){const W=D.warn;
+function fmTop(x,T,now){fmCloneTick();const W=D.warn;
  /* 개화 예고: 무녀 둘레에 모이는 여우불 고리 */
  if(W&&W.fm==='bloom'){const b=D.units.find(z=>z.id===W.u);if(b){const [cx,cy]=bCen(b);alBadge(x,(cx+.5)*T,(cy+.5)*T+T*1.55,W.cd)}}
  if(W&&W.fm==='seal'){alBadge(x,(W.c[0]+.5)*T,(W.c[1]+.5)*T-T*(FMSR+.6),W.cd)}
@@ -138,6 +141,7 @@ function fmTop(x,T,now){const W=D.warn;
  /* 터짐·불기둥·궤적 */
  D.fmfx=(D.fmfx||[]).filter(f=>now-f.at<f.dur);for(const f of D.fmfx){const t=now-f.at,e=t/f.dur;if(t<0)continue;
   if(f.k==='seal')continue;
+  if(f.k==='smoke'){fmSpr(x,'smoke',Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T-T*.7,T*3.4,{a:e>.8?(1-e)*5:1});continue}
   if(f.k==='orb')fmSpr(x,'orb',4+Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T,T*2,{r:f.r});
   else if(f.k==='pillar')fmSpr(x,'tal',4+Math.min(3,Math.floor(e*4)),f.x*T+T/2,f.y*T+T*.95,T*1.9,{bot:1});
   else if(f.k==='ring')fmSpr(x,'ring',6+Math.min(1,Math.floor(e*2)),(f.x+.5)*T,(f.y+.5)*T,T*(4+2.5*e),{a:1-e*.5});
@@ -145,4 +149,4 @@ function fmTop(x,T,now){const W=D.warn;
  /* 빈틈 */
  const b=D.units.find(z=>z.type==='fmid'&&z.on&&z.hp>0);if(b&&b.fmRest>D.turn){const [vx,vy]=vpos(b);bPill(x,(vx+1)*T,(vy+2)*T+T*.42,'빈틈! 피해 ×1.3','rgba(200,60,90,.95)','#fff');x.textAlign='start';x.textBaseline='alphabetic'}}
 {const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);if(!D)return;try{fmTop(x,T,performance.now())}catch(e){console.error(e)}}}
-{const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D){D.fmo=[];D.fmfx=[];if(D.units.some(u=>u.type==='fmid')){for(const k of['orb','tal','ring','seal'])fmIm(k);GIMG(EN.fmid.ws)}}}catch(e){}return r}}
+{const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D){D.fmo=[];D.fmfx=[];if(D.units.some(u=>u.type==='fmid')){for(const k of['orb','tal','ring','seal','smoke'])fmIm(k);GIMG(EN.fmid.ws)}}}catch(e){}return r}}
