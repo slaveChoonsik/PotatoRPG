@@ -20,7 +20,11 @@ def unfringe(s):
     s[...,3]=np.where(kill,0,s[...,3]); return s
 def keep(s, mode=''):
     m=s[...,3]>0; lab,n=nd.label(nd.binary_dilation(m,iterations=2))
-    if n<=1 or 'a' in mode: return s
+    if n<=1: return s
+    if 'a' in mode:   # 모두 남기되 칸 테두리에 닿은 조각(옆 그림 조각)은 지움
+        H,W=m.shape; edge=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+        sz=nd.sum(m,lab,range(1,n+1)); big=int(np.argmax(sz))+1; edge.discard(big)
+        s=s.copy(); s[...,3]=np.where(np.isin(lab,list(edge)),0,s[...,3]); return s
     sz=nd.sum(m,lab,range(1,n+1)); big=int(np.argmax(sz))+1; H=s.shape[0]
     ys,xs=np.where(lab==big); by0,by1,bx0,bx1=ys.min(),ys.max(),xs.min(),xs.max()
     ok=np.zeros(n+1,bool); ok[big]=True
