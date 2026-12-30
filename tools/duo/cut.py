@@ -13,3 +13,22 @@ def clean(k):
 for k,o,f in(('p_illust','alpha',(296,140,636,480)),('b_illust','beta',(392,118,740,466))):
     p=clean(k);g=p.crop(f).resize((256,256),Image.LANCZOS);g.save(A+f'castle/{o}_face.webp',quality=92,method=6)
     p=p.crop(p.getbbox());h=1240;p=p.resize((round(p.width*h/p.height),h),Image.LANCZOS);p.save(A+f'boss/intro/{o}.webp',quality=90,method=6);print(o,p.size,os.path.getsize(A+f'boss/intro/{o}.webp')//1024,'KB')
+# 도트(2026-12-30): {p,b}_base(서기 2·한 팔·두 팔·인사 2) {p,b}_walk(걷기 6) → assets/castle/{alpha,beta}.webp 405칸 12개, 오른쪽을 봄
+#   가로 자리: 모자 가운데 기준(걷는 동안 몸이 앞뒤로 안 흔들리게), 인사 두 칸만 발 기준
+C,FY,K=405,392,.72
+def cells(k):
+    a=np.array(Image.open(f'{S}/{k}.png').convert('RGBA'));m=(a[...,3]>170).astype(np.uint8);n,l,s,c=cv2.connectedComponentsWithStats(m)
+    for i in range(6):
+        t=[j for j in range(1,n) if s[j,4]>=60 and int(c[j][0]//512)==i%3 and int(c[j][1]//512)==i//3];b=np.isin(l,t);y,x=np.where(b);q=a.copy();q[...,3]=b*255;yield q[y.min():y.max()+1,x.min():x.max()+1]
+def shrink(a,w,h):
+    p=a.astype(np.float32);al=p[...,3:]/255;q=cv2.resize(np.dstack([p[...,:3]*al,p[...,3]]),(w,h),interpolation=cv2.INTER_AREA);z=np.maximum(q[...,3:]/255,1e-3)
+    return Image.fromarray(np.dstack([np.clip(q[...,:3]/z,0,255),q[...,3]]).astype(np.uint8))
+def hat(q):x=np.where(q[60:110,:,3]>0)[1];return (x.min()+x.max())/2
+def foot(q):x=np.where(q[-30:,:,3]>0)[1];return (x.min()+x.max())/2
+for p,o in(('p','alpha'),('b','beta')):
+    F=list(cells(p+'_base'))+list(cells(p+'_walk'));d=foot(F[0])-hat(F[0]);P=Image.new('RGBA',(C*len(F),C))
+    for i,q in enumerate(F):
+        ax=foot(q) if i in(4,5) else hat(q)+d;h,w=q.shape[:2];t=shrink(q,round(w*K),round(h*K));X=round(C/2-ax*K);Y=FY-t.height
+        if X<0 or Y<0 or X+t.width>C:print('넘침',o,i,X,Y,X+t.width)
+        P.paste(t,(i*C+X,Y))
+    P.save(A+f'castle/{o}.webp',quality=92,method=6);print(o,P.size,os.path.getsize(A+f'castle/{o}.webp')//1024,'KB')
