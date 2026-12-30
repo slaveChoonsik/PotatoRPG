@@ -5832,7 +5832,7 @@ Object.assign(ACT,{
  facup:v=>{const t=fl(v)+1,c=facCost(v,t);if(t>facMax(v)||!canCost(c)||(v==='guild'&&S.guild.lv<guildNeed(t)))return;payCost(c);S.fac[v]=t;syncBLD();save();render();P.build();toast(`${BDEF[v].n} Lv.${t}! ${FAC[v].eff(t)}`)},
  facdel:v=>{if(BDEF[v].core)return;modal(`<div class="mhead"><h2>${BDEF[v].n} 철거</h2><button data-act="open" data-v="build">취소</button></div><p>정말 철거할까요? 건설·업그레이드 비용의 절반(골드)을 돌려받아요.${v==='train'?' 훈련 중인 용병은 훈련이 끝나요.':''}${v==='store'&&S.items.length>30?' 장비가 보관 한도를 넘으면 새 장비를 만들 수 없어요.':''}</p><button class="pri" data-act="facdel2" data-v="${v}">철거하기</button>`)},
  facdel2:v=>{let g=0;for(let t=1;t<=fl(v);t++)g+=facCost(v,t).gold;S.gold+=Math.round(g/2);delete S.fac[v];delete S.pos[v];if(v==='train')S.train=[];syncBLD();save();render();P.build();toast(`철거했어요. ${Math.round(g/2)}골드를 돌려받았어요`)},
- shopbuy:v=>{const sh=shopStock(),o=sh.items[+v],pr=Math.round(o.p*(1-.05*(Math.max(1,fl('shop'))-1)));if(!o||o.left<1||S.gold<pr)return;if(o.it&&S.items.length>=storeCap())return toast('창고가 가득 찼어요');S.gold-=pr;o.left--;if(o.it){const it={...o.it,id:++S.uid};S.items.push(it)}else SHOPPOOL.find(x=>x.k===o.k).f();save();render();P.shop();toast(`${o.n} 구입!`)},
+ shopbuy:v=>{const sh=shopStock(),o=sh.items[+v],pr=Math.round(o.p*(1-.05*(Math.max(1,fl('shop'))-1)));if(!o||o.left<1||S.gold<pr)return;if(o.it&&S.items.length>=storeCap())return toast('창고가 가득 찼어요');S.gold-=pr;o.left--;if(o.it){const it={...o.it,id:++S.uid};S.items.push(it)}else SHOPPOOL.find(x=>x.k===o.k).f();save();render();try{SFX.play('buy')}catch(e){}P.shop();toast(`${o.n} 구입!`)},
  trtog:v=>{const id=+v;S.train=S.train||[];const i=S.train.indexOf(id);if(i>=0)S.train.splice(i,1);else if(S.train.length<fl('train')&&!S.party.includes(id))S.train.push(id);save();P.train()},
  trfoc:v=>{const [id,k]=v.split('|'),m=byId(+id);if(m){m.tf=m.tf===k?null:k;save();P.train()}},
  meal:v=>{const o=MEAL.find(x=>x.id===v);if(!o||BUFF()||!mealOk(o)||o.lv>fl('kitchen'))return;for(const [k,n] of Object.entries(mealNeed(o)))foodTake(k,n);const mul=1+.1*(fl('kitchen')-1),b={};for(const [k,x] of Object.entries(o.b))b[k]=+(x*mul).toFixed(3);S.buff={day:S.day,n:o.n,d:o.d,b};S.roster.forEach(m=>{if(o.id==='bread'||o.id==='feast')m.fat=Math.max(0,(m.fat||0)-1)});save();render();P.kitchen();toast(`${o.n}! 오늘 하루 ${o.d}`)},
@@ -6086,10 +6086,11 @@ const SFX=(()=>{let ac=null,master=null,last={},nm=1;
   shield:(a,b,c)=>{tone(90,c-a+.2,'sine',.12,1,a);tone(200,c-a,'triangle',.05,3,a);tone(N(b[0]),.9,'sine',.18,.98,c);tone(N(b[0]+7),.9,'sine',.1,.98,c+.02);noise(.3,.12,2500,c,8000);noise(.5,.15,60,c,600)}
  };
  const UT={bubbleburst:['harp',[72,76,79,84]],overdrive:['holy',[60,64,67,72]],lifebloom:['harp',[67,71,74,79]],fairyfest:['star',[72,76,79,84]],grandtheory:['holy',[60,64,67,72]],dukedance:['slash',[62,67,71,74]],lockon:['bolt',[64,67,71,76]],a20boost:['holy',[72,76,79,84]],clownfinale:['star',[67,71,74,79]],culprit:['cut',[67,72,76,79]],trotfest:['harp',[64,67,69,72]],gameover:['bolt',[60,67,72,79]],chefblast:['fire',[55,62,67,71]],arrowrain:['slash',[69,72,76,81]],moonsong:['harp',[72,76,79,84]],fakeheart:['fire',[64,69,72,76]],tuxvolley:['cut',[60,60,67,67]],fullreflect:['holy',[64,67,71,76]],sharkrush:['slash',[55,60,64,67]],eternalvow:['harp',[67,71,74,79]],stormflash:['slash',[67,71,74,79]],bananatime:['star',[72,76,79,84]],ramenpower:['holy',[60,64,67,72]],frostblizzard:['star',[62,67,71,74]],bigdeduce:['holy',[64,67,71,76]],dinofriends:['star',[72,76,79,84]],ironapprove:['shield',[55,60,64]],stagepeak:['cut',[57,60,64]],groundfist:['fire',[48,55,60]],curtaincall:['star',[69,72,76,81]],thundergrind:['bolt',[60,67,72]],starsword:['holy',[55,62,67,74]],lilyblade:['star',[64,69,74,79]],starlive:['star',[67,71,74,79]],paradefinale:['shield',[55,60,64]],balloonparty:['heal',[72,76,79]],dreamcastle:['star',[64,68,71]],campusfest:['heal',[67,71,74]],fulltackle:['shield',[48,53,55]],sanctuary:['heal',[69,72,76,81]],showtime:['slash',[62,66,69]],moonfeast:['star',[65,69,72]],starfall:['star',[64,68,71,76]],nursecare:['heal',[67,71,74,79]],barricade:['shield',[50,55,57]],warmcheer:['heal',[72,76,79]],photonslash:['slash',[69]],studylog:['star',[60,64,69]],song:['music',[67,71,74,79]],firestorm:['fire',[57,60,64]],vow:['holy',[60,64,67,72]],pompom:['cheer',[72,76,79]],ishtar:['star',[64,68,71]],samdo:['dark',[45,48,52]],hwaryeon:['fire',[62,65,69]],kafheal:['heal',[67,71,74]],icefort:['ice',[71,74,78]],broadside:['gun',[50]],holyguard:['holy',[62,66,69,74]],leafrain:['wind',[67,71,74]],whirlpool:['water',[60,63,67]],encorest:['music',[72,76,79]],lotusfan:['petal',[69,72,76]],dragonfist:['fire',[50,53,57]],tideguard:['water',[57,60,64]],rinacut:['slash',[69]],heartshot:['gun',[64]],gentleward:['shield',[55,59,62]],bearward:['shield',[52,55,59]],allbless:['heal',[67,72,76,79]],teddyhug:['shield',[50,54,57]],supplydrop:['shield',[55,58,62]],holysmash:['earth',[43]],sproutward:['heal',[62,66,69]],moonstrike:['star',[60,64,67,71]],crimsonwave:['earth',[43]],labinvent:['star',[67,71,74]],aquaspear:['water',[62,66,69]],specialcheer:['cheer',[74,78,81]],lazynap:['sleep',[60]],lazywake:['heal',[64,67,71,76]],shadowfinale:['dark',[46,49,53]],rainbowcanvas:['star',[67,71,74]],summerwave:['water',[62,66,69]],fandance:['petal',[67,70,74]],foxwind:['wind',[62,65,69]],sakurablessing:['petal',[72,76,79]],lilyoath:['holy',[67,71,74,79]],foxfan:['fire',[66,69,73]],rapidshot:['gun',[72]],shadowmark:['dark',[52,55,58]],angelbless:['holy',[72,76,79,84]],spadeace:['dark',[57,60,64]],goldmelody:['music',[67,71,74]],doccure:['heal',[60,64,67]],kailcut:['slash',[64]],raindrops:['water',[72,76,79]],pollyheal:['heal',[65,69,72]],rosebloom:['petal',[64,67,71]],groundpound:['earth',[45]]};
+ /* 궁극기 소리도 같은 기준으로(2026-12-31 사용자 「튀지 않게 적당한 데시벨」): 종류별 실제 크기를 재서 큰 것만 낮춤 */const ULTN={star:.59,slash:.6,ice:.57,gun:.64,wind:.69,fire:.77,water:.8,earth:.87,shield:.9};
  function ult(k){if(!on())return;const T=UT[k];if(!T)return;const a=ctx();if(!a)return;const F=(typeof UFX!=='undefined'&&UFX[k])||{},b=T[1],t0=window.__noCut?0:(typeof UCUT!=='undefined'?UCUT:760)/1000,ti=Math.max(t0+.5,((F.d0||1600)-(window.__noCut?(typeof UCUT!=='undefined'?UCUT:760):0))/1000);
   // cut-in sting: whoosh + rising arpeggio in the hero's key
-  noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
-  try{EL[T[0]](t0,b,ti)}catch(e){}}
+  nm=ULTN[T[0]]||1;noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
+  try{EL[T[0]](t0,b,ti)}catch(e){}nm=1}
  return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;nm=SFXN[k]||1;try{P[k]()}catch(e){}nm=1},unlock(){ctx()}}})();
 document.addEventListener('pointerdown',()=>SFX.unlock(),{once:true});
 document.addEventListener('keydown',()=>SFX.unlock(),{once:true});
@@ -8599,7 +8600,7 @@ function openMShop(){const W=1672,H=941,st=uiOv('msov','assets/ui/mshop.jpg?v=1'
   const o=msList()[MS.sel];
   if(a==='q-')MS.qty=Math.max(1,MS.qty-(e.shiftKey?10:1));
   if(a==='q+'&&o)MS.qty=Math.min(99,MS.qty+(e.shiftKey?10:1));
-  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('coin')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
+  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('buy')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
   openMShop()}}
 
 /* 길드 2층 회의실 안쪽 바닥 열기 (테이블 제외) */
@@ -15375,7 +15376,7 @@ function tcKeyDraw(x){const t=tcHere(),q=t&&t.dr;if(!q)return;const e=performanc
  else if(e<TKT[1]){const k=(e-TKT[0])/(TKT[1]-TKT[0]);X=q.x+L*(.7+.22*k);Y=q.y-12-Math.sin(k*Math.PI)*17*W;rot=q.s*(.5-.35*k)}
  else if(e<TKT[2]){const k=(e-TKT[1])/(TKT[2]-TKT[1]);X=q.x+L*(.92+.08*k);Y=q.y-12-Math.sin(k*Math.PI)*6*W;rot=q.s*.15*(1-k)}
  else{const k=Math.min(1,(e-TKT[2])/420);X=q.x+L;Y=q.y-12-14*W*k*(2-k)-Math.sin((e-TKT[2])/260)*2.2*k}
- const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;try{SFX.play(q.snd===1?'coin':'ui')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
+ const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;if(q.snd===1)try{SFX.play('drop')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
  const up=Math.max(0,Math.min(1,(e-TKT[2])/300)),out=Math.max(0,Math.min(1,(TKT[3]-e)/200)),gy=q.y;
  x.save();x.globalAlpha=1;x.fillStyle='rgba(20,8,24,.35)';x.beginPath();x.ellipse(X,gy,9*W,3*W,0,0,7);x.fill();
  if(up>0){x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,gy-92*W,0,gy);g.addColorStop(0,'rgba(255,220,120,0)');g.addColorStop(1,`rgba(255,214,110,${.55*up*out})`);x.fillStyle=g;x.beginPath();x.moveTo(X-7*W,gy-92*W);x.lineTo(X+7*W,gy-92*W);x.lineTo(X+15*W,gy);x.lineTo(X-15*W,gy);x.fill();
@@ -16300,7 +16301,7 @@ function smBuy(j){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;
  smBuy1(s,r,m)}
 function smBuy1(s,r,m){S.gold-=s.p;s.left=0;let res='';try{res=r[6](s.p)||''}catch(e){console.error('smer buy',e)}
  const q=smSay('buy');if(res)m.say=[res+(r[0]===21?'':' — '+q[0]),r[0]===21&&/꽝/.test(res)?4:1];
- m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('coin')}catch(e){}
+ m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('buy')}catch(e){}
  dlog(`비밀상인: ${r[1]} 구입 (골드 −${numF(s.p)})${res?' · '+res:''}`,'gold');save();hud();draw();smDraw()}
 function smClose(){const ov=$('#smov');if(!ov)return;const m=smHere();if(m)smSay('bye');ov.remove();try{SFX.play('close')}catch(e){}if(D)hud()}
 /* 층이 바뀌면 창 닫기 */
@@ -19471,13 +19472,16 @@ Object.assign(QLH,{SQ_063:[[],'지하철을 자주 타고 날짜가 꽤 지난 �
 const BGMF={chrome:[5.230113,43.627075],neon:[12.463265,49.659456],hope:[13.266349,50.203628],spark:[5.955215,50.958617],veil:[4.233537,52.242789],dreamr:[7.758186,55.768118],banner:[16.105873,48.839478],valor:[12.233311,36.233356],kings:[10.860000,39.640771],qquest:[8.253265,22.646780],qpath:[3.420930,24.292268],morning:[6.102517,50.538027],meadow:[10.783016,58.762880],village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4.800975,37.173220],guild:[14.921542,54.923265],deep:[15.432585,50.567868],mart:[11.395556,43.397007],cafe:[4.374739,57.716281],boss:[3.961905,48.109161],clinic:[14.871565,53.206621],book:[16.256531,51.254717],castle:[5.446735,53.440068],ice:[8.965782,41.889365],forest:[10.050272,54.884512],fox:[16.282948,51.841814],mir:[14.415488,48.196893],memory:[9.032154,41.027891],sterile:[5.791859,53.714082],still:[13.892585,55.895578],sky:[6.366553,46.365556],god:[13.506054,56.354898],iron:[6.371814,33.039478],hex:[5.374875,30.830476]},BGMFV=1;
 /* 던전 → 곡. tmp 는 전용 곡이 없어 분위기가 비슷한 곡을 빌려 쓰는 곳(새 곡이 오면 여기만 바꿈) */
 const BGMTH={clinic:'clinic',cafe:'cafe',book:'book',castle:'castle',mir:'mir',fox:'fox',ice:'ice',mushw:'forest',school:'hope',sev:'sterile',dream:'sky',
- /* 2026-12-31 사용자 남은 곡으로 채움 */cau:'memory',lotte:'spark',rose:'veil',incheon:'chrome',sea:'dreamr'};
+ /* 2026-12-31 사용자 남은 곡으로 채움 */cau:'memory',lotte:'book',rose:'veil',incheon:'chrome',sea:'dreamr'};
 const BGMPAN={casino:'neon',mshop:'qquest',lab:'still',camp:'qpath',mine:'deep',pfarm:'farm',cvs:'mart',rest:'cafe',ghq1:'guild',ghq2:'guild',ghq3:'guild',br1:'hex',br2:'hex',br3:'hex',br4:'hex',br5:'hex'};
 /* 컷신이 정하는 곡(__bgmForce). 전용 곡이 없는 자리는 있는 곡으로 채움(2026-12-30 사용자): 웃긴 장면 = 카페 곡, 설레는 장면 = 달밤 곡 */
-const BGMFORCE={ep0silly:()=>'spark',ep0love:()=>'meadow',rage:()=>'valor',book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'morning',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
+const BGMFORCE={ep0silly:()=>'cafe'/* spark 는 의사맨 등장 곡(사용자 지정)이라 의사맨이 없을 땐 카페 곡 */,ep0love:()=>'meadow',rage:()=>'valor',book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'morning',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
 const bgmTown=()=>'village'+(((S&&S.day)||1)%2?1:2);/* 광장 곡 두 개는 하루씩 번갈아 */
 const bgmFoe=()=>D&&D.units&&D.units.find(u=>u.boss&&u.on);
-function bgmPick(sc){if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
+/* 의사맨 등장 곡(2026-12-31 사용자 지정: Playful Spark = spark): 이야기 장면에 의사맨이 서 있는 동안. 가벼운 곡 자리에서만 바꾸고, 슬픈·무서운·설레는 장면처럼 장면이 정한 분위기 곡과 일부러 조용한 곳은 그대로 */
+const BGMDOC={undefined:1,ep0silly:1,village:1};
+const bgmDoc=()=>SCREEN==='village'&&CUT.on&&BGMDOC[window.__bgmForce]&&Object.values(CUT.acts||{}).some(a=>a&&/^doc\d?$/.test(a.k)&&(!a.pan||a.pan===T2.pan)&&a.vis!==0);
+function bgmPick(sc){if(bgmDoc())return'spark';if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
  if(SCREEN==='farm')return'farm';
  if(SCREEN==='dungeon'&&D){if(sc==='rage')return'valor';if(sc==='boss'||D.sgg)return bgmBoss();if(D.th)return BGMTH[D.th]||'deep';if(D.mart)return'mart';return sc==='forest'?'forest':'deep'}
  return(typeof T2!=='undefined'&&T2&&BGMPAN[T2.pan])||bgmTown()}
@@ -19661,14 +19665,123 @@ function fmTop(x,T,now){fmCloneTick();const W=D.warn;
  const b=D.units.find(z=>z.type==='fmid'&&z.on&&z.hp>0);if(b&&b.fmRest>D.turn){const [vx,vy]=vpos(b);bPill(x,(vx+1)*T,(vy+2)*T+T*.42,'빈틈! 피해 ×1.3','rgba(200,60,90,.95)','#fff');x.textAlign='start';x.textBaseline='alphabetic'}}
 {const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);if(!D)return;try{fmTop(x,T,performance.now())}catch(e){console.error(e)}}}
 {const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D){D.fmo=[];D.fmfx=[];if(D.units.some(u=>u.type==='fmid')){for(const k of['orb','tal','ring','seal','smoke'])fmIm(k);GIMG(EN.fmid.ws)}}}catch(e){}return r}}
-/* 묵직한 근접 타격 효과음(2026-12-31 사용자 파일 → assets/sfx/heavy.mp3, 앞 무음 0.16초 잘라 냄).
-   예전엔 SFX.play('heavy')를 불러도 소리가 없었음(SFX의 P에 heavy가 없어서) → 이 파일을 틂.
-   부르는 곳: 대검·주먹 계열 궁극기·스킬(11-combat-core), 궁극기 연출(18-fx), 서브퀘 장면(22), 대장간 제작 시작(06), 여우무녀 금륜 휘두르기가 닿는 순간.
-   크기: 100ms 최대 −7.9dB 파일 → 카드 소리(보통 효과음) 기준보다 3dB 크게(큰 순간), 음소거·효과음 크기 설정 따름. */
-const HEAVYA={pool:[],i:0,v:.05,last:0,play(){if(S&&S.opt&&S.opt.mute)return;const n=performance.now();if(n-this.last<45)return;this.last=n;
- try{if(!this.pool.length)for(let k=0;k<4;k++){const a=new Audio('assets/sfx/heavy.mp3?v=1');a.preload='auto';this.pool.push(a)}
-  const a=this.pool[this.i++%this.pool.length];a.volume=Math.max(0,Math.min(1,this.v*sfxV()));a.currentTime=0;a.play().catch(()=>{})}catch(e){}}};
-{const _p=SFX.play;SFX.play=function(k){if(k==='heavy')return HEAVYA.play();return _p.apply(this,arguments)}}
+/* ===== 효과음 파일(2026-12-31 사용자 파일 7개: 칼 휘두르기·묵직한 타격·아이템 떨어짐·버튼·상점 구매·마법 폭발·레벨업) =====
+   assets/sfx/f_이름(번호).mp3 는 tools/sfxcut.py 가 만듦. 표의 v = 그 도구가 찍어 주는 크기(다른 효과음과 음량을 맞춘 값), 여러 개면 번갈아 씀.
+   SFX.play(이름)을 감싸 파일이 있으면 파일, 아직 안 불러졌거나 실패하면 원래 합성음(없는 이름은 조용함). 새 파일은 SFF 에 한 줄. gap = 같은 소리를 다시 내기까지 최소 시간(ms) */
+const SFF={slash:{v:[.1272,.1641,.146,.1121,.1149]},heavy:{v:[.1095],gap:70},drop:{v:[.2478]},click:{v:[.1271,.1771,.1267]},boom:{v:[.0973],gap:90},lvup:{v:[.0859],gap:200},buy:{v:[.1525],gap:120}},SFFV=1,SFFAS={ui:'click'};/* 버튼 누르는 소리(ui)도 나무 버튼 소리로 */
+const SFFS={buf:{},at:{},i:{},on:0};
+function sffLoad(){if(SFFS.on)return;const C=SFX.audio();if(!C)return;SFFS.on=1;
+ for(const k in SFF)SFF[k].v.forEach((_,i)=>{const n=k+(SFF[k].v.length>1?i+1:'');fetch('assets/sfx/f_'+n+'.mp3?v='+SFFV).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>C.ac.decodeAudioData(a,ok,no))).then(b=>{(SFFS.buf[k]=SFFS.buf[k]||[])[i]=b}).catch(()=>{})})}
+addEventListener('pointerdown',()=>{try{sffLoad()}catch(e){}},{once:true,capture:true});addEventListener('keydown',()=>{try{sffLoad()}catch(e){}},{once:true,capture:true});
+{const _p=SFX.play;SFX.play=function(k){const q=SFFAS[k]||k,F=SFF[q];if(!F)return _p.apply(this,arguments);if(S&&S.opt&&S.opt.mute)return;
+ sffLoad();const L=(SFFS.buf[q]||[]).map((b,i)=>b?i:-1).filter(i=>i>=0);if(!L.length)return _p.apply(this,arguments);
+ const n=performance.now();if(n-(SFFS.at[q]||-1e9)<(F.gap||45))return;SFFS.at[q]=n;
+ let i=L[Math.random()*L.length|0];if(L.length>1&&i===SFFS.i[q])i=L[(L.indexOf(i)+1)%L.length];SFFS.i[q]=i;/* 같은 소리가 두 번 이어지지 않게 */
+ const C=SFX.audio();if(!C)return;const s=C.ac.createBufferSource(),g=C.ac.createGain();s.buffer=SFFS.buf[q][i];g.gain.value=F.v[i]/.35*sfxV();/* .35 = 전체 크기(master) */s.connect(g);g.connect(C.master);s.start()}}
+/* ===================== 서브퀘 #62~#71 공용 장치 (2026-12-31) =====================
+   1) qdDraw(x,E,fr,tx,ty,T,o) — 던전 칸 위에 EPA 시트(cw×ch, ref=사람 키 픽셀) 한 칸을 그림. 사람 키 ≈ 26/32칸(테마 던전은 1.6배).
+   2) dunPost(c) — 그 던전의 최종 보스를 쓰러뜨린 뒤, 원래 완주 처리(보상·귀환)를 미루고 보스 옆에 퀘스트 오브젝트/NPC를 세움.
+      c = {id, get:()=>xxxClear, set:f=>xxxClear=f, when:()=>참이면 이번 판에 세움, obj:{E:EPA키|img:그림, fr, w, nm}, talk:async(W,o)=>{}}
+      다가가면(옆 칸) talk → 끝나면 원래 완주 처리. 말을 걸기 전에 「귀환」하면 원래 완주 처리만(퀘스트 진행 없음 = 다시 탐사).
+      다른 메인·서브 스토리 판(D.ep*·D.sq*)에서는 세우지 않음.
+   3) dunFollow(id) — 이번 판 동안 리더 뒤를 따라오는 퀘스트 동행 NPC(전투·충돌 없음). D.qf={k,E,an,trail}. */
+function qdDraw(x,E,fr,tx,ty,T,o={}){const im=GIMG(E.im);if(!im.complete||!im.naturalWidth)return;const s=(o.h||26)/E.ref*(T/32)*(D&&D.mart?1.6:1),w=E.cw*s,h=E.ch*s,cx=tx*T+T/2+(o.dx||0)*T,by=ty*T+T+1+(o.dy||0)*T;
+ x.save();if(o.a!=null)x.globalAlpha=o.a;x.fillStyle='rgba(20,10,30,.3)';x.beginPath();x.ellipse(cx,by-2,w*.16,w*.05,0,0,7);x.fill();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ if(o.flip){x.translate(cx,0);x.scale(-1,1);x.translate(-cx,0)}x.drawImage(im,fr*E.cw,0,E.cw,E.ch,cx-w/2,by-(E.ch-(E.foot||6))*s+(o.bob||0),w,h);x.restore();return{cx,top:by-E.ref*s,s}}
+function qdMark(x,cx,top,T,t){const y=top-T*.32+Math.sin(t/260)*2;x.save();x.font=`900 ${Math.round(T*.7)}px GameKR,sans-serif`;x.textAlign='center';x.lineWidth=4;x.strokeStyle='#3a2200';x.strokeText('!',cx,y);x.fillStyle='#ffd84a';x.fillText('!',cx,y);x.restore()}
+const QPOST=[];
+function dunPost(c){QPOST.push(c);const _c=c.get();c.set(function(u){try{if(D&&!D.qpost&&c.when()&&!Object.keys(D).some(k=>/^(ep\d+|sq\d+)$/.test(k)&&D[k])){
+   const W=D,p=freeNear(u.x+2,u.y,4)||freeNear(u.x,u.y+2,4)||freeNear(W.lead.x+1,W.lead.y,3);if(p){const o={x:p[0],y:p[1],open:true,qp:c.id,at:performance.now(),g0:W.g[p[1]][p[0]]};W.g[p[1]][p[0]]=4;W.ch.push(o);
+    W.qpost={c,o,u,args:[...arguments],orig:_c,done:0};try{SFX.play('event')}catch(e){}dlog(c.obj.log||'보스방 한쪽에 무언가 나타났어요…','gold');return}}}catch(e){console.error('dunPost',e)}return _c.apply(this,arguments)})}
+const qpFinish=W=>{const P=W&&W.qpost;if(!P||P.done)return;P.done=1;try{W.g[P.o.y][P.o.x]=P.o.g0||0;const i=W.ch.indexOf(P.o);if(i>=0&&!P.keep)W.ch.splice(i,1)}catch(e){}if(D===W)P.orig.apply(null,P.args)};
+async function qpTalk(W){const P=W.qpost;if(!P||P.done||P.busy)return;P.busy=1;W.dlgLock=true;try{await P.c.talk(W,P.o)}catch(e){console.error('qpTalk',e)}finally{if(D===W){W.dlgLock=false;qpFinish(W)}}}
+const qpAdj=W=>{const P=W.qpost;return P&&!P.done&&W.lead&&Math.max(Math.abs(W.lead.x-P.o.x),Math.abs(W.lead.y-P.o.y))<=1};
+{const _m=move;move=function(dx,dy){const W=D,P=W&&W.qpost;if(P&&!P.done&&W.lead&&!P.busy&&W.lead.x+dx===P.o.x&&W.lead.y+dy===P.o.y){sqRun(()=>qpTalk(W));return}
+ const r=_m.apply(this,arguments);try{if(D===W&&qpAdj(W)&&!P.busy)setTimeout(()=>{if(D===W&&qpAdj(W)&&!W.qpost.busy&&!$('#dlg')&&!(inCombat&&inCombat()))sqRun(()=>qpTalk(W))},260)}catch(e){}return r}}
+addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&D&&SCREEN==='dungeon'&&qpAdj(D)&&!$('#dlg'))sqRun(()=>qpTalk(D))});
+/* 말 걸기 전에 귀환하면: 원래 완주 처리(보상 + 귀환)만 */
+{const _r=retreat;retreat=function(){const W=D,P=W&&W.qpost;if(P&&!P.done&&!P.busy){qpFinish(W);return}return _r.apply(this,arguments)}}
+{const _d=chestDraw;chestDraw=function(x,c,T){if(c.qp){const P=D&&D.qpost;if(!P||P.o!==c)return;const t=performance.now(),O=P.c.obj,a=Math.min(1,(t-c.at)/700);
+   if(O.drawFn){O.drawFn(x,c,T,t,a);return}
+   if(O.E){const E=EPA[O.E],fr=typeof O.fr==='function'?O.fr(t):O.fr||0,r=qdDraw(x,E,fr,c.x,c.y,T,{a,flip:O.flip,h:O.h});if(r&&!P.talked)qdMark(x,r.cx,r.top,T,t);return}
+   const im=GIMG(O.img);if(im.complete&&im.naturalWidth){const w=T*(O.w||1.2)*(D.mart?1.6:1),cx=c.x*T+T/2,by=c.y*T+T+2;x.save();x.globalAlpha=a;
+    if(O.glow){x.globalCompositeOperation='lighter';const G=x.createRadialGradient(cx,by-w*.4,0,cx,by-w*.4,w*.8);G.addColorStop(0,`rgba(255,215,110,${.32+.12*Math.sin(t/300)})`);G.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=G;x.fillRect(cx-w,by-w*1.3,w*2,w*1.6);x.globalCompositeOperation='source-over'}
+    x.drawImage(im,cx-w/2,by-w,w,w);x.restore();if(!P.talked)qdMark(x,cx,by-w,T,t)}return}
+  if(c.qf){const F=D&&D.qf;if(!F||F.o!==c)return;const E=EPA[F.E],t=performance.now(),an=typeof F.an==='function'?F.an(t):F.an;const fr=(E.F[an]||E.F.idle||[0]);qdDraw(x,E,fr[Math.floor(t/(F.ms||180))%fr.length],c.x,c.y,T,{flip:F.flip,h:F.h,bob:F.shake?Math.sin(t/40)*1.2:0,dx:F.shake?Math.sin(t/33)*.02:0});return}
+  return _d.apply(this,arguments)}}
+/* 동행 NPC: 리더가 지나간 칸을 세 칸 늦게 따라옴 */
+function dunFollow(E,o={}){if(!D||!D.lead)return;const c={x:D.lead.x,y:D.lead.y,open:true,qf:1};D.ch.push(c);D.qf=Object.assign({E,an:'idle',o:c,trail:[]},o);return D.qf}
+{const _m=move;move=function(dx,dy){const W=D,F=W&&W.qf,p0=W&&W.lead?[W.lead.x,W.lead.y]:null;const r=_m.apply(this,arguments);try{if(D===W&&F&&W.lead&&p0&&(W.lead.x!==p0[0]||W.lead.y!==p0[1])){F.trail.push(p0);if(F.trail.length>2){const q=F.trail.shift();F.flip=q[0]>F.o.x?0:q[0]<F.o.x?1:F.flip;F.o.x=q[0];F.o.y=q[1]}}}catch(e){}return r}}
+/* 층이 바뀌면 동행 NPC를 리더 옆에 다시 세움 */
+{const _x=dExtra;dExtra=function(){const r=_x.apply(this,arguments);try{if(D&&D.qf){const F=D.qf;D.ch=D.ch||[];const c={x:D.lead?D.lead.x:D.px,y:D.lead?D.lead.y:D.py,open:true,qf:1};D.ch.push(c);F.o=c;F.trail=[]}}catch(e){}return r}}
+/* 공용: 장면 안 대사 얼굴 */
+const QF=(n,dir)=>(t,e=0)=>({n,f:dir+'f'+e+'.png?v=1',t});
+/* TEST 메뉴: 서브퀘 준비 (테스트서버 전용 단추가 부름) */
+const SQTEST={};
+function sqTestRun(n){const f=SQTEST[n];if(!f)return toast('준비 함수 없음');if(SCREEN!=='village'||D)return toast('마을에서 눌러 주세요');closeModal();S.rec=S.rec||{};S.sq=S.sq||{};const id='SQ_0'+n;delete S.sq[id];if(S.sqBlk)delete S.sqBlk[id];try{f()}catch(e){console.error(e)}save();render()}
+/* ===================== SUB QUEST #62 「대머리의 광합성」 (2026-12-31 사용자 기획서·묻힌 대머리 시트·흙/물 이펙트 시트) =====================
+   개방: 7일 차 이상 + 마을광장 누적 방문 15회(S.rec.plazaN — 28zg #49가 셈, 그 기능 이후부터). 시작: 다른 장면이 없는 날 광장 한쪽(S62P)에
+   머리만 내놓고 묻힌 대머리(sqSpot, act bu62) 말 걸기. S.sq.SQ_062 = {st AVAILABLE→STARTED→COMPLETED, gold}. 농사 시스템과 무관, 물 주기는 자동 연출.
+   대사는 기획서 원문 그대로. 보상 300골드(gold 1회). 그림: tools/sq62/cut.py → assets/sq/sq62/ (bald.webp 240×200 16칸, f0·f1, hole0~3, water0~3). */
+const sq62=()=>sqQ('SQ_062'),SQ62T='대머리의 광합성',S62A='assets/sq/sq62/',SQ62G=300;SQIDS.push('SQ_062');
+EPA.bu62={im:S62A+'bald.webp?v=1',cw:240,ch:200,ref:157,foot:8,runR:1,
+ F:{idle:[0],bury:[0],oh:[1],hungry:[2],wet:[3],shine:[4],crawl:[5],squat:[6],stand:[7],walkL:[8],wave:[9],run:[10,11,12,13],fw:[10,11,12,13],bw:[10,11,12,13],bob:[14,15]}};
+WALKERS.bu62=1;
+const B62=(t,e=0)=>({n:'대머리',f:S62A+'f'+e+'.png?v=1',t});
+const S62P=[.64,.655];
+/* 연출: SQ62.fx = {hole:구덩이 그림 번호, water:[물 그림 번호, 시작 시각], glow:1} */
+const SQ62={fx:null,hx:null,hy:null};
+const SQ62C=sqSpot({id:'SQ_062',act:'bu62',sheet:()=>'bu62',pan:'plaza',pos:()=>cutSnap(T2P.plaza,S62P[0],S62P[1]),nm:'대머리',anim:'bury',
+ open:()=>(S.day|0)>=7&&((S.rec&&S.rec.plazaN)|0)>=15,here:Q=>!Q.done,talk:Q=>sq62a(Q)});
+/* 구덩이는 사람 밑(cutDraw 아래층), 물·반짝임은 사람 위(t2Draw 뒤) */
+{const _c=cutDraw;cutDraw=function(x,r,t,layer){try{const F=SQ62.fx;if(layer!==1&&F&&F.hole!=null&&T2.pan==='plaza'&&SQ62.hx!=null){const im=GIMG(S62A+'hole'+F.hole+'.png?v=1');
+ if(im.complete&&im.naturalWidth){const w=s62H()*1.0;x.drawImage(im,r.ox+SQ62.hx*r.w-w/2,r.oy+SQ62.hy*r.h-w*.86,w,w)}}}catch(e){}return _c.apply(this,arguments)}}
+{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{const F=SQ62.fx,a=CUT.acts.bu62;if(F&&a&&T2.pan==='plaza'&&(F.water||F.glow)){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect();if(x&&r){
+  const k=s62H()/EPA.bu62.ref,fx=r.ox+a.x*r.w,fy=r.oy+a.y*r.h,hx=fx,hy=fy-(200-8-118)*k,now=performance.now();
+  if(F.water){const[n,t0]=F.water,im=GIMG(S62A+'water'+n+'.png?v=1');if(im.complete&&im.naturalWidth){const w=s62H()*(n===1?.95:.7),age=now-t0;
+   x.save();x.globalAlpha=n===3?Math.max(0,1-age/1600):1;
+   if(n===1)x.drawImage(im,hx-w*.62,hy-w*.92,w,w);else if(n===0)x.drawImage(im,hx-w/2,hy-w*.9+Math.min(1,age/700)*w*.15,w,w);else x.drawImage(im,hx-w/2,hy-w*.62,w,w);x.restore()}}
+  if(F.glow){const g=GIMG('assets/sq/sq63/glow'+[0,1,2,1][Math.floor(now/150)%4]+'.png?v=1');if(g.complete&&g.naturalWidth){const w=s62H()*.5;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.6+.4*Math.abs(Math.sin(now/200));x.drawImage(g,hx-w/2,hy-(20*k)-w/2,w,w);x.restore()}}}}}catch(e){}return r0}}
+const s62H=()=>{const r=t2Rect(),P=T2P[T2.pan]||{};return r?r.h*(P.cs||.07)*1.6*102/120:80};
+async function sq62a(Q){Q.st='STARTED';save();spotCut(SQ62C);T2.goal=null;for(const f of ['bald.webp','hole0.png','water0.png','water1.png','water2.png','water3.png'])await imgReady(S62A+f+'?v=1',2000);
+ const a=CUT.acts.bu62;if(a){a.mark=0;a.flip=0;SQ62.hx=a.x;SQ62.hy=a.y}
+ const q=cutSnap(T2P.plaza,a.x-.07,a.y+.01);if(Math.hypot((T2.x-q[0])*1.33,T2.y-q[1])>.03)await cutWalk('me',q[0],q[1],{spd:.2});cutFace('me',1);await cutCam(a.x-.03,a.y-.03,500);sqBgm('ep0silly');
+ try{if(!Q.gold){
+  /* SCENE 01 광합성 */
+  await epSay(NAR('주인공은 마을광장 한쪽에 머리만 내놓고 땅에 묻혀 있는 대머리를 발견한다.'),ME('……?'));
+  cutAnim('bu62','oh');await epSay(B62('반갑대머리.'));
+  await sqCard('SUB QUEST #62',SQ62T,'서브퀘스트 발생!');cutAnim('bu62','bury');
+  await epSay(ME('거기서 뭐 하세요?'),B62('광합성중임.'),ME('사람이 어떻게 광합성을 해요?'),B62('정수리로 햇빛 흡수중임.'),B62('식비 절약하려고 연구중임.'),ME('효과는 있어요?'));
+  cutAnim('bu62','hungry');await epSay(B62('지금 6시간째인데 개배고픔.',1),ME('그럼 실패한 거잖아요.'));cutAnim('bu62','bury');
+  await epSay(B62('아직 물을 안줘서 그런듯.'),B62('님 물좀 주셈.'));
+  /* SCENE 02 대머리 재배 */
+  await epSay(NAR('주인공은 대머리의 정수리 위로 물을 부어준다.'));
+  SQ62.fx={water:[0,performance.now()]};await wait(600);
+  SQ62.fx={water:[1,performance.now()]};try{SFX.play('heal')}catch(e){}await wait(1100);
+  SQ62.fx={water:[2,performance.now()]};cutAnim('bu62','wet');await wait(500);
+  SQ62.fx={water:[3,performance.now()]};await wait(700);SQ62.fx=null;
+  await epSay(B62('오 시원함.',1));
+  await epSay(NAR('잠시 후 대머리의 정수리가 황금빛으로 반짝인다.'));
+  cutAnim('bu62','shine');SQ62.fx={glow:1};try{SFX.play('buff')}catch(e){}cutShake&&cutShake(6,400);await wait(700);
+  await epSay(B62('번쩍!!!!!!!',1));SQ62.fx=null;cutAnim('bu62','wet');
+  await epSay(ME('뭐가 달라졌어요?'),B62('배고프고 축축해졌음.',1),ME('…….'),B62('광합성 개구림.',1));
+  await epSay(NAR('대머리는 스스로 땅에서 빠져나온다.'));
+  SQ62.fx={hole:0};cutAnim('bu62','crawl');await wait(500);cutAnim('bu62','squat');await wait(500);cutAnim('bu62','stand');await wait(350);
+  await epSay(B62('역시 밥먹는게 나은듯.'),B62('물값 드림.'));
+  goldPay(SQ62G);Q.gold=SQ62G;save();await sqCommit(sv=>sv.sq&&sv.sq.SQ_062&&sv.sq.SQ_062.gold);await sqPop(SQ62G+' 골드 획득!','물값','#ffd84a')}
+  if(!SQ62.fx||SQ62.fx.hole==null)SQ62.fx={hole:0};cutAnim('bu62','stand');
+  await epSay(ME('근데 여기 땅은 누가 파놓은 거예요?'),B62('저임.'),ME('다시 메우고 가셔야죠.'));cutAnim('bu62','wave');
+  await epSay(B62('아 귀찮음. 돈까스 먹으러감.',1));
+  await epSay(NAR('대머리는 흙투성이인 상태로 춘식이식당을 향해 걸어간다.'));
+  {const b=CUT.acts.bu62;if(b){T2.camX=T2.camY=null;const d=t3Door('kitchen'),ex=cutSnap(T2P.plaza,d[0]+.02,d[1]-.01);await cutWalk('bu62',ex[0],ex[1],{spd:.12});for(let i=1;i<=10;i++){b.alpha=1-i/10;await wait(45)}delete CUT.acts.bu62}}
+  await epSay(ME('…….'))}
+ catch(e){console.error('sq62',e)}
+ finally{SQ62.fx=null}
+ await spotEnd(SQ62C,'62',SQ62T,`<span>획득 보상</span><p>💰 ${SQ62G.toLocaleString()} 골드</p>`)}
+setInterval(()=>{try{const Q=S&&S.sq&&S.sq.SQ_062;if(Q&&!Q.done&&Q.st==='STARTED'&&!Q.gold&&!SQ.busy&&!CUT.on){Q.st='AVAILABLE';save()}if(!CUT.on&&SQ62.fx&&!SQ.busy)SQ62.fx=null}catch(e){}},1500);
+QLOG.push({id:'SQ_062',no:'62',t:SQ62T,ic:S62A+'f0.png?v=1',im:S62A+'f1.png?v=1',fit:1,d:'광장 한쪽에 머리만 내놓고 묻혀 정수리로 광합성을 하던 대머리. 물을 부어 주자 번쩍였지만 배고프고 축축해졌을 뿐이었다. 구덩이는 그대로 두고 돈까스를 먹으러 갔다.',r:()=>[SQ62G.toLocaleString()+' 골드']});
+Object.assign(QLH,{SQ_062:[[],'광장을 자주 오가다 보면 땅에서 이상한 것이 보일지도 몰라요']});
+SQTEST[62]=()=>{S.day=Math.max(7,S.day|0);S.rec.plazaN=Math.max(15,S.rec.plazaN|0);T2.pan='camp';toast('광장에 가면 땅에 묻힌 대머리가 있어요')};
 /* ===================== 새 보스 점검 고침 (2026-12-30 사용자 「네 가지 다 고치기」) =====================
    ① 알파·베타: 그로기·예고 중에 체력이 75%·50% 선을 넘어 「주인공은 나야!」·2막을 건너뛰던 것 → 그 장면이 나올 때까지 체력이 그 선 밑으로 안 내려감
    ② 알파·베타: 보스전 전에 베타만 따로 맞아 쓰러지던 것(보상 한 번 더) → 보스전 전 베타는 피해를 안 받고, 건드리면 알파도 깨어남
@@ -19764,7 +19877,7 @@ window.__x={rngTarget:u=>rngTarget(u),clearLine:(a,b)=>clearLine(a,b),JOBS,advRe
 <button data-t="copy">본 서버 세이브 복사해 오기</button>
 <button data-t="skip0">프롤로그 건너뛰기 (바로 마을로)</button>
 <button data-t="gold">골드 +10,000</button>
-<button data-t="fm0">홍련 여우무녀 앞으로 (여우 신사 5층)</button><button data-t="fm1">여우무녀 여우불 개화 바로 보기</button><button data-t="jk0">조커 앞으로 (궁성 3층)</button><button data-t="jk1">조커 카드 뽑기 바로 보기</button><button data-t="jk2">조커 가짜 안전지대 바로 보기</button><button data-t="jk3">조커 마지막 장난 바로 보기</button><button data-t="du0">알파·베타 앞으로 (궁성 6층)</button><button data-t="du1">알파·베타 「주인공은 나야!」 바로 보기</button><button data-t="du2">알파·베타 2막 직전 (체력 51%)</button><button data-t="alf0">알폰소 앞으로 (책속세계 6층)</button><button data-t="alf1">알폰소 결투 직전 (체력 76%)</button><button data-t="alf2">알폰소 왕관 직전 (체력 51%)</button><button data-t="alf3">알폰소 「무릎을 꿇어라」 직전 (체력 26%)</button><button data-t="hero10">얼음마법사 대머리 받기 (Lv.30)</button><button data-t="hero11">바람검사·바나나·라면 대머리 받기 (Lv.30)</button><button data-t="hero12">리플렉트·샤크·신부 대머리 받기 (Lv.30)</button><button data-t="hero13">새 ★3 대머리 8명 받기 (Lv.30)</button><button data-t="hero14">한건실(마술 삐에로) 받기 (Lv.30)</button><button data-t="hero16">소넷·새 ★3 대머리 4명 받기 (Lv.30)</button><button data-t="hero15">곽덕구(A20) 받기 (Lv.30)</button><button data-t="dream">꿈결 정원(50층) 해금</button><button data-t="dreamf">꿈결 정원 층 바로가기 (꿈 레벨 = 층)</button><button data-t="hero5">카일·리나 ★5 켜기/끄기 (승급 연출)</button><button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="hero7">새 용병 ★4 7명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="hero9">새 용병 9명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="tchest">던전: 보물상자를 내 옆에 (열쇠는 가까운 몹)</button><button data-t="smer">던전: 비밀상인 대머리를 내 옆에</button><button data-t="dex70">도감 70% 채우기 (보상 확인용)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="sq34">서브퀘 #34 (낯선대머리)</button><button data-t="sq35">서브퀘 #35 대머리의 소개팅</button><button data-t="sq36">서브퀘 #36 백룸 (노란 문)</button><button data-t="broom">백룸 바로 들어가기</button><button data-t="lotte">롯데월드 해금만</button><button data-t="ep9a">EP.09 시작 조건 맞추기 (EP.08 완료·3일·LV80)</button><button data-t="ep9b">EP.09 건대부고 조사 단계로</button><button data-t="ep9c">EP.09 롯데월드 단계로</button><button data-t="ep9d">EP.09 매개체 전달 직전으로</button><button data-t="ep10a">EP.10 시작 조건 맞추기 (EP.09 완료·7일·LV90·★5)</button><button data-t="ep10b">EP.10 신의 던전 해금 단계로</button><button data-t="ep10c">EP.10 신의 던전 49층으로</button><button data-t="lottef">롯데월드 층 바로가기</button><button data-t="rose">연모의 저택 해금만</button><button data-t="rosef">연모의 저택 층 바로가기</button><button data-t="sq38">서브퀘 #38 준비(마법상점 주인에게 말 걸기)</button><button data-t="pk7">세븐포커 열기 (컴퓨터 상대)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button><button data-t="hero17">사이버 탱커 대머리 받기 (Lv.30)</button><button data-t="sq55">서브퀘 #55 준비 (EP.01 완료 2일 뒤, 광장)</button><button data-t="hero18">거품 마법사 대머리 받기 (Lv.30)</button><button data-t="sq63">서브퀘 #63 준비</button><button data-t="sq61">서브퀘 #61 준비</button><button data-t="sq60">서브퀘 #60 준비</button><button data-t="sq60b">타임캡슐 11개로</button><button data-t="sq59">서브퀘 #59 준비</button><button data-t="seaun">몽환의 바다 해금만</button><button data-t="seaf">몽환의 바다 층 바로가기</button><button data-t="inch">인천광역시 해금만</button>
+<button data-t="fm0">홍련 여우무녀 앞으로 (여우 신사 5층)</button><button data-t="fm1">여우무녀 여우불 개화 바로 보기</button><button data-t="jk0">조커 앞으로 (궁성 3층)</button><button data-t="jk1">조커 카드 뽑기 바로 보기</button><button data-t="jk2">조커 가짜 안전지대 바로 보기</button><button data-t="jk3">조커 마지막 장난 바로 보기</button><button data-t="du0">알파·베타 앞으로 (궁성 6층)</button><button data-t="du1">알파·베타 「주인공은 나야!」 바로 보기</button><button data-t="du2">알파·베타 2막 직전 (체력 51%)</button><button data-t="alf0">알폰소 앞으로 (책속세계 6층)</button><button data-t="alf1">알폰소 결투 직전 (체력 76%)</button><button data-t="alf2">알폰소 왕관 직전 (체력 51%)</button><button data-t="alf3">알폰소 「무릎을 꿇어라」 직전 (체력 26%)</button><button data-t="hero10">얼음마법사 대머리 받기 (Lv.30)</button><button data-t="hero11">바람검사·바나나·라면 대머리 받기 (Lv.30)</button><button data-t="hero12">리플렉트·샤크·신부 대머리 받기 (Lv.30)</button><button data-t="hero13">새 ★3 대머리 8명 받기 (Lv.30)</button><button data-t="hero14">한건실(마술 삐에로) 받기 (Lv.30)</button><button data-t="hero16">소넷·새 ★3 대머리 4명 받기 (Lv.30)</button><button data-t="hero15">곽덕구(A20) 받기 (Lv.30)</button><button data-t="dream">꿈결 정원(50층) 해금</button><button data-t="dreamf">꿈결 정원 층 바로가기 (꿈 레벨 = 층)</button><button data-t="hero5">카일·리나 ★5 켜기/끄기 (승급 연출)</button><button data-t="hero6">새 용병 6명 받기 (라파엘·간호사 등 Lv.30)</button><button data-t="hero7">새 용병 ★4 7명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="hero9">새 용병 9명 받기 (아이·퍼레이드 등 Lv.30)</button><button data-t="tchest">던전: 보물상자를 내 옆에 (열쇠는 가까운 몹)</button><button data-t="smer">던전: 비밀상인 대머리를 내 옆에</button><button data-t="dex70">도감 70% 채우기 (보상 확인용)</button><button data-t="doya">길드마스터 도야 받기 (★5)</button><button data-t="hero4">내 카일·리나·의사맨 ★4 켜기/끄기</button><button data-t="sq9">서브퀘 #09 처음부터 보기</button><button data-t="sq9n">서브퀘 #09 병원 완주 +1</button><button data-t="sq28">서브퀘 #28 감자 좀 주셈 (감자 수확 100 채우기)</button><button data-t="sq29">서브퀘 #29 (편의점 괴담)</button><button data-t="sq30">서브퀘 #30 (펫 자랑 대회)</button><button data-t="sq31">서브퀘 #31 (펫의 파업)</button><button data-t="alc10">감자 10연성 준비 (용병 고용 Lv3·감자 300)</button><button data-t="sq32">서브퀘 #32 (퇴사하고싶음)</button><button data-t="expok">원정대 지금 돌아오게</button><button data-t="sq33">서브퀘 #33 (당근인줄알았음)</button><button data-t="sq34">서브퀘 #34 (낯선대머리)</button><button data-t="sq35">서브퀘 #35 대머리의 소개팅</button><button data-t="sq36">서브퀘 #36 백룸 (노란 문)</button><button data-t="broom">백룸 바로 들어가기</button><button data-t="lotte">롯데월드 해금만</button><button data-t="ep9a">EP.09 시작 조건 맞추기 (EP.08 완료·3일·LV80)</button><button data-t="ep9b">EP.09 건대부고 조사 단계로</button><button data-t="ep9c">EP.09 롯데월드 단계로</button><button data-t="ep9d">EP.09 매개체 전달 직전으로</button><button data-t="ep10a">EP.10 시작 조건 맞추기 (EP.09 완료·7일·LV90·★5)</button><button data-t="ep10b">EP.10 신의 던전 해금 단계로</button><button data-t="ep10c">EP.10 신의 던전 49층으로</button><button data-t="lottef">롯데월드 층 바로가기</button><button data-t="rose">연모의 저택 해금만</button><button data-t="rosef">연모의 저택 층 바로가기</button><button data-t="sq38">서브퀘 #38 준비(마법상점 주인에게 말 걸기)</button><button data-t="pk7">세븐포커 열기 (컴퓨터 상대)</button><button data-t="sq11">서브퀘 #11 처음부터 보기</button><button data-t="sq10">서브퀘 #10 처음부터 보기</button><button data-t="sq12">서브퀘 #12 처음부터 보기 (광장 진입)</button><button data-t="sq13">서브퀘 #13 처음부터 보기 (아침·감자·당근 받기)</button><button data-t="sq14">서브퀘 #14 처음부터 보기 (책속세계 3회)</button><button data-t="tissue">휴대용티슈 받기 (★5)</button><button data-t="tisp">휴대용티슈 파티에 넣기/빼기</button><button data-t="ber">베르 받기 (★5 · 서브퀘 #17)</button><button data-t="gomaster">길드 3층 마스터실로 이동</button><button data-t="gorest">춘식이 식당 문 앞으로 이동</button><button data-t="cookdone">요리 바로 완성</button><button data-t="sq15">서브퀘 #15 처음부터 보기 (삼도천춘식 받기)</button><button data-t="sq16">서브퀘 #16 처음부터 보기 (블화 받기 · 광장)</button><button data-t="shushu">슈슈 받기 (서브퀘 #16 완료 조건)</button><button data-t="sq10f5">서브퀘 #10 여우신의 숲 5층(무녀)</button><button data-t="sq10f9">서브퀘 #10 여우신의 숲 9층(여우신)</button><button data-t="ep5pre">EP.05 조건 맞추기 (EP.04·#10 완료 · 파티장 LV.40)</button><button data-t="ep5hint">EP.05 편의점 힌트 상태로 (#10 미완료)</button><button data-t="ep5weak">EP.05 파티장 LV.39로 (약하다 대사)</button><button data-t="ep5ice">EP.05 겨울궁전 6층(겨울마녀) 바로 가기</button><button data-t="hero17">사이버 탱커 대머리 받기 (Lv.30)</button><button data-t="sq55">서브퀘 #55 준비 (EP.01 완료 2일 뒤, 광장)</button><button data-t="hero18">거품 마법사 대머리 받기 (Lv.30)</button><button data-t="sqt71">서브퀘 #71 준비</button><button data-t="sqt70">서브퀘 #70 준비</button><button data-t="sqt69">서브퀘 #69 준비</button><button data-t="sqt68">서브퀘 #68 준비</button><button data-t="sqt67">서브퀘 #67 준비</button><button data-t="sqt66">서브퀘 #66 준비</button><button data-t="sqt65">서브퀘 #65 준비</button><button data-t="sqt64">서브퀘 #64 준비</button><button data-t="sqt62">서브퀘 #62 준비</button><button data-t="sq63">서브퀘 #63 준비</button><button data-t="sq61">서브퀘 #61 준비</button><button data-t="sq60">서브퀘 #60 준비</button><button data-t="sq60b">타임캡슐 11개로</button><button data-t="sq59">서브퀘 #59 준비</button><button data-t="seaun">몽환의 바다 해금만</button><button data-t="seaf">몽환의 바다 층 바로가기</button><button data-t="inch">인천광역시 해금만</button>
 <button data-t="ep6pre">EP.06 조건 맞추기 (EP.05 완료 3일 뒤 · 파티장 LV.50)</button>
 <button data-t="ep6wait">EP.06 EP.05 막 끝난 상태로 (수색 중 대사)</button>
 <button data-t="ep6weak">EP.06 3일 지남 · 파티장 LV.49 (강해지고 와 대사)</button>
@@ -19890,6 +20003,7 @@ M.onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;const G=
  else if(t==='hero13'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else{closeModal();const N=[];for(const k of ['sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun']){if(S.roster.some(m=>m.uq===k))continue;const u=UNIQ[k],m=mk(u.base,30);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);N.push(m)}save();render();if(!N.length)toast('이미 있어요');else{(S.acqQ=S.acqQ||[]).push(...N.map(m=>({id:m.id,uq:m.uq})));save()}}")}catch(e){alert(e)}}
  else if(t==='hero14'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else if(S.ep0&&!S.ep0.done)toast('프롤로그가 끝난 뒤에 받을 수 있어요');else{closeModal();const N=[];for(const k of ['pierrot']){if(S.roster.some(m=>m.uq===k))continue;const u=UNIQ[k],m=mk(u.base,30);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);N.push(m)}save();render();if(!N.length)toast('이미 있어요');else{(S.acqQ=S.acqQ||[]).push(...N.map(m=>({id:m.id,uq:m.uq})));save()}}")}catch(e){alert(e)}}
  else if(t==='hero17'){try{M.hidden=true;__ev("if(SCREEN!=='village'||D)toast('마을에서 눌러 주세요');else{closeModal();const N=[];for(const k of ['cyber']){if(S.roster.some(m=>m.uq===k))continue;const u=UNIQ[k],m=mk(u.base,30);Object.assign(m,{name:u.name,job:u.job,uq:k,qk:(UQQK[k]||[]).slice(),gr:u.gr});m.hp=stats(m).hp;S.roster.push(m);N.push(m)}save();render();if(!N.length)toast('이미 있어요');else{(S.acqQ=S.acqQ||[]).push(...N.map(m=>({id:m.id,uq:m.uq})));save()}}")}catch(e){alert(e)}}
+ else if(t.startsWith('sqt')){try{M.hidden=true;__ev("sqTestRun("+(+t.slice(3))+")")}catch(e){}}
  else if(t==='sq63'){try{M.hidden=true;__ev("(()=>{if(SCREEN!=='village'||D)return toast('마을에서 눌러 주세요');closeModal();S.day=Math.max(12,S.day|0);S.rec=S.rec||{};subN();S.rec.sub=Math.max(10,S.rec.sub|0);S.sq=S.sq||{};delete S.sq.SQ_063;if(S.sqBlk)delete S.sqBlk.SQ_063;save();T2.pan='camp';render();toast('광장에 가면 가로등 옆에 대머리가 있어요')})()")}catch(e){alert(e)}}
  else if(t==='sq61'){try{M.hidden=true;__ev("(()=>{if(SCREEN!=='village'||D)return toast('마을에서 눌러 주세요');closeModal();S.rec=S.rec||{};S.rec.cookN=Math.max(15,S.rec.cookN|0);S.sq=S.sq||{};delete S.sq.SQ_061;if(S.sqBlk)delete S.sqBlk.SQ_061;if(S.qitems){delete S.qitems.d61k;delete S.qitems.d61s;delete S.qitems.d61t}save();T2.pan='camp';render();toast('춘식이식당에 가면 배달원 대머리가 기다려요')})()")}catch(e){alert(e)}}
  else if(t==='sq60'){try{M.hidden=true;__ev("(()=>{if(SCREEN!=='village'||D)return toast('마을에서 눌러 주세요');closeModal();S.ep5=Object.assign(S.ep5||{},{done:1,st:'COMPLETE',doneDay:S.ep5&&S.ep5.doneDay||1});if(dunClears()<50)S.martClear=(S.martClear|0)+50-dunClears();S.sq=S.sq||{};delete S.sq.SQ_060;if(S.sqBlk)delete S.sqBlk.SQ_060;save();T2.pan='camp';render();toast('광장에 가면 대머리가 기다려요')})()")}catch(e){alert(e)}}
