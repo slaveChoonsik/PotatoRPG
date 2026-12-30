@@ -3,7 +3,7 @@
    2) dunPost(c) — 그 던전의 최종 보스를 쓰러뜨린 뒤, 원래 완주 처리(보상·귀환)를 미루고 보스 옆에 퀘스트 오브젝트/NPC를 세움.
       c = {id, get:()=>xxxClear, set:f=>xxxClear=f, when:()=>참이면 이번 판에 세움, obj:{E:EPA키|img:그림, fr, w, nm}, talk:async(W,o)=>{}}
       다가가면(옆 칸) talk → 끝나면 원래 완주 처리. 말을 걸기 전에 「귀환」하면 원래 완주 처리만(퀘스트 진행 없음 = 다시 탐사).
-      다른 메인·서브 스토리 판(D.ep*·D.sq*)에서는 세우지 않음.
+      다른 메인·서브 스토리 판(D.ep*·D.sq3·sq10·sq55·sq59)에서는 세우지 않음.
    3) dunFollow(id) — 이번 판 동안 리더 뒤를 따라오는 퀘스트 동행 NPC(전투·충돌 없음). D.qf={k,E,an,trail}. */
 function qdDraw(x,E,fr,tx,ty,T,o={}){const im=GIMG(E.im);if(!im.complete||!im.naturalWidth)return;const s=(o.h||26)/E.ref*(T/32)*(D&&D.mart?1.6:1),w=E.cw*s,h=E.ch*s,cx=tx*T+T/2+(o.dx||0)*T,by=ty*T+T+1+(o.dy||0)*T;
  x.save();if(o.a!=null)x.globalAlpha=o.a;x.fillStyle='rgba(20,10,30,.3)';x.beginPath();x.ellipse(cx,by-2,w*.16,w*.05,0,0,7);x.fill();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
@@ -11,7 +11,7 @@ function qdDraw(x,E,fr,tx,ty,T,o={}){const im=GIMG(E.im);if(!im.complete||!im.na
 function qdMark(x,cx,top,T,t){const y=top-T*.32+Math.sin(t/260)*2;x.save();x.font=`900 ${Math.round(T*.7)}px GameKR,sans-serif`;x.textAlign='center';x.lineWidth=4;x.strokeStyle='#3a2200';x.strokeText('!',cx,y);x.fillStyle='#ffd84a';x.fillText('!',cx,y);x.restore()}
 function qdGlow(x,cx,top,s,t){const g=GIMG('assets/sq/sq63/glow'+[0,1,2,1][Math.floor(t/150)%4]+'.png?v=1');if(!g.complete||!g.naturalWidth)return;const w=70*s;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.6+.4*Math.abs(Math.sin(t/200));x.drawImage(g,cx-w/2,top+10*s-w/2,w,w);x.restore()}
 const QPOST=[];
-function dunPost(c){QPOST.push(c);const _c=c.get();c.set(function(u){try{if(D&&!D.qpost&&c.when()&&!Object.keys(D).some(k=>/^(ep\d+|sq\d+)$/.test(k)&&D[k])){
+function dunPost(c){QPOST.push(c);const _c=c.get();c.set(function(u){try{if(D&&!D.qpost&&c.when()&&!Object.keys(D).some(k=>/^(ep\d+|sq3|sq10|sq55|sq59)$/.test(k)&&D[k])){
    const W=D,p=freeNear(u.x+2,u.y,4)||freeNear(u.x,u.y+2,4)||freeNear(W.lead.x+1,W.lead.y,3);if(p){const o={x:p[0],y:p[1],open:true,qp:c.id,at:performance.now(),g0:W.g[p[1]][p[0]]};W.g[p[1]][p[0]]=4;W.ch.push(o);
     W.qpost={c,o,u,args:[...arguments],orig:_c,done:0};try{SFX.play('event')}catch(e){}dlog(c.obj.log||'보스방 한쪽에 무언가 나타났어요…','gold');return}}}catch(e){console.error('dunPost',e)}return _c.apply(this,arguments)})}
 const qpFinish=W=>{const P=W&&W.qpost;if(!P||P.done)return;P.done=1;try{W.g[P.o.y][P.o.x]=P.o.g0||0;const i=W.ch.indexOf(P.o);if(i>=0&&!P.keep)W.ch.splice(i,1)}catch(e){}if(D===W)P.orig.apply(null,P.args)};
@@ -25,7 +25,7 @@ addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&D&&SCREEN==='dunge
 {const _d=chestDraw;chestDraw=function(x,c,T){if(c.qp){const P=D&&D.qpost;if(!P||P.o!==c)return;const t=performance.now(),O=P.c.obj,a=Math.min(1,(t-c.at)/700);
    if(O.drawFn){O.drawFn(x,c,T,t,a);return}
    if(O.E){const E=EPA[O.E],fr=c.fr!=null?c.fr:typeof O.fr==='function'?O.fr(t):O.fr||0,r=qdDraw(x,E,fr,c.x,c.y,T,{a,flip:c.flip!=null?c.flip:O.flip,h:O.h});if(r&&!P.talked)qdMark(x,r.cx,r.top,T,t);if(r&&c.glow)qdGlow(x,r.cx,r.top,r.s,t);return}
-   const im=GIMG(O.img);if(im.complete&&im.naturalWidth){const w=T*(O.w||1.2)*(D.mart?1.6:1),cx=c.x*T+T/2,by=c.y*T+T+2;x.save();x.globalAlpha=a;
+   const im=GIMG(c.img||O.img);if(im.complete&&im.naturalWidth){const w=T*(O.w||1.2)*(D.mart?1.6:1),cx=c.x*T+T/2,by=c.y*T+T+2;x.save();x.globalAlpha=a;
     if(O.glow){x.globalCompositeOperation='lighter';const G=x.createRadialGradient(cx,by-w*.4,0,cx,by-w*.4,w*.8);G.addColorStop(0,`rgba(255,215,110,${.32+.12*Math.sin(t/300)})`);G.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=G;x.fillRect(cx-w,by-w*1.3,w*2,w*1.6);x.globalCompositeOperation='source-over'}
     x.drawImage(im,cx-w/2,by-w,w,w);x.restore();if(!P.talked)qdMark(x,cx,by-w,T,t)}return}
   if(c.qf){const F=D&&D.qf;if(!F||F.o!==c)return;const t=performance.now(),E=EPA[typeof F.E==='function'?F.E(t):F.E],an=typeof F.an==='function'?F.an(t):F.an;const fr=(E.F[an]||E.F.idle||[0]);qdDraw(x,E,fr[Math.floor(t/(F.ms||180))%fr.length],c.x,c.y,T,{flip:F.flip,h:F.h,bob:F.shake?Math.sin(t/40)*1.2:0,dx:F.shake?Math.sin(t/33)*.02:0});return}
