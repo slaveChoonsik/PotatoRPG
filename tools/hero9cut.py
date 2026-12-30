@@ -41,6 +41,7 @@ H={ # 키: (폴더, 시트, 획득, 스킬 이펙트, 궁극기 이펙트, 얼�
  'scholarb':('h3_scholarb','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 학자 대머리(금테 안경)
  'duke':('h3_duke','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 북부대공 대머리
  'techw':('h3_techw','03_sheet','02_acquire','04_fx',None,.50),   # 2026-12-29 ★3 테크웨어 대머리
+ 'cyber':('h4_cyber','sheet','acq','fx1','fx2',.50),   # 2026-12-30 ★4 사이버 탱커 대머리(서브퀘 #55 동료)
  'icemage':('hero4ice','03_sheet','02_acquire','04_fx_skills','05_fx_ult',.50)}   # 2026-12-27 얼음마법사 대머리(1줄 대기 4+앞/뒤라 6칸)
 SKIN={'bfairy','scholarb','duke','techw','a20','pierrot','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}   # hero7cut 에서 씀
 SOFT=set();WPN=set()
@@ -59,7 +60,7 @@ def labels(S):
         if h<60 and w>2.2*h and dark>.35: l[q][z]=0;continue   # 이름표 띠
         keep.append(i+1)
     return l,o
-BARCLR={'sonnet','bfairy','scholarb','duke','techw','a20','pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
+BARCLR={'cyber','sonnet','bfairy','scholarb','duke','techw','a20','pierrot','icemage','windsw','banana','ramen','reflect','wbride','shark','sherlock','trot','gamer','chefb','archb','moonmg','cupid','tuxgun'}
 def barclr(S):
     """보라 이름표 띠(진보라 바탕+금테+흰 글자)를 통째로 지움 — 띠가 바로 옆 도트에 붙어 한 덩어리가 되는 시트.
     띠 안쪽(진보라)을 찾고, 그것과 이어진 불투명 덩어리(테두리·글자 포함)가 가로로 긴 상자 모양이면 전부 지움"""
@@ -183,12 +184,18 @@ def sheet(k):
             ys_=np.where((l4==j).any(1))[0]
             if ys_.min()>H4*.8: B[...,3][ni.binary_dilation(l4==j,iterations=3)]=0
         if k=='cupid': B=B[:int(H4*.872)].copy()   # 그림자에 붙은 별 배지(시트 y 565부터)
+        if k=='cyber':   # 발밑·오른쪽에 붙은 별 배지의 금테 조각(금색)만 지움
+            R_,G_,B_=B[...,0],B[...,1],B[...,2];gd=(R_>150)&(G_>100)&(B_<90)&(R_-B_>90);yy0=np.arange(H4)[:,None]>H4*.82
+            l6,n6=ni.label(ni.binary_dilation(gd,iterations=2)&(B[...,3]>0),E8)
+            for j in range(1,n6+1):
+                z6=l6==j
+                if (gd&z6).sum()>.25*z6.sum() and (z6&yy0).any() or (gd&z6).sum()>.5*z6.sum() or (z6.sum()<600 and (gd&z6).sum()>.2*z6.sum()): B[...,3][ni.binary_dilation(z6,iterations=1)]=0
         yy,xx=np.where(B[...,3]>0);B=B[yy.min():yy.max()+1,xx.min():xx.max()+1]
     im(rs(B,520/B.shape[0])).save(O+f'u/{k}_full.png')
     face(k,B,fr)
     Image.open(f'/home/claude/{d}/src/{acq}.png').convert('RGB').resize((1280,720),Image.LANCZOS).save(O+f'acq/{k}.jpg',quality=88)
     return len(F)
-FACEBOX={'a20':(.04,.13,.8),'pierrot':(-.03,-.02,.74),'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
+FACEBOX={'cyber':(.12,-.01,.62),'a20':(.04,.13,.8),'pierrot':(-.03,-.02,.74),'sherlock':(.2,.06,.72),'trot':(.2,.03,.62),'gamer':(.1,.02,.72),'chefb':(.1,.02,.7),'archb':(.08,.05,.66),'moonmg':(.18,.03,.6),'cupid':(.18,.06,.64),'tuxgun':(.02,.03,.76),'banana':(.14,.0,.82),'shark':(.02,.02,.9),'reflect':(.0,.0,.96),'wbride':(.14,.02,.74)}
 FACECUT={'pierrot':.7,'a20':(.78,.16,.1)}
 FX={'ai':.55,'parade':.5}   # 머리 둘레 여유(머리카락이 긴 용병은 넓게)
 def face(k,B,fr):
