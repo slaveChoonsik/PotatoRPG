@@ -1,7 +1,7 @@
-/* ===== 배경음악 파일(2026-12-30 사용자 음악 18곡 + 12-31 4곡) =====
+/* ===== 배경음악 파일(2026-12-30 사용자 음악 18곡 + 12-31 5곡) =====
    16-farm2 BGM.tick 이 장면마다 bgmFile(장면)을 먼저 부른다. 곡이 있으면 파일로 틀고 true, 없으면 false → 예전 합성 음악.
    assets/bgm/키.mp3 는 tools/bgm/loop.py 가 만듦(끝이 사라지는 원곡을 이음매 없이 돌게 다듬고 음량 통일). 표의 두 수 = 도는 구간(초), 도구가 찍어 주는 값 그대로. */
-const BGMF={village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4.800975,37.173220],guild:[14.921542,54.923265],deep:[15.432585,50.567868],mart:[11.395556,43.397007],cafe:[4.374739,57.716281],boss:[3.961905,48.109161],clinic:[14.871565,53.206621],book:[16.256531,51.254717],castle:[5.446735,53.440068],ice:[8.965782,41.889365],forest:[10.050272,54.884512],fox:[16.282948,51.841814],mir:[14.415488,48.196893],memory:[9.032154,41.027891],sterile:[5.791859,53.714082],still:[13.892585,55.895578],sky:[6.366553,46.365556],god:[13.506054,56.354898],iron:[6.371814,33.039478],hex:[5.374875,30.830476]},BGMFV=1;
+const BGMF={village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4.800975,37.173220],guild:[14.921542,54.923265],deep:[15.432585,50.567868],mart:[11.395556,43.397007],cafe:[4.374739,57.716281],boss:[3.961905,48.109161],clinic:[14.871565,53.206621],book:[16.256531,51.254717],castle:[5.446735,53.440068],ice:[8.965782,41.889365],forest:[10.050272,54.884512],fox:[16.282948,51.841814],mir:[14.415488,48.196893],memory:[9.032154,41.027891],sterile:[5.791859,53.714082],still:[13.892585,55.895578],sky:[6.366553,46.365556],god:[13.506054,56.354898],iron:[6.371814,33.039478],hex:[5.374875,30.830476],doc:[5.955215,50.958617]},BGMFV=1;
 /* 던전 → 곡. tmp 는 전용 곡이 없어 분위기가 비슷한 곡을 빌려 쓰는 곳(새 곡이 오면 여기만 바꿈) */
 const BGMTH={clinic:'clinic',cafe:'cafe',book:'book',castle:'castle',mir:'mir',fox:'fox',ice:'ice',mushw:'forest',school:'memory',sev:'sterile',dream:'sky',
  /* tmp */cau:'memory',lotte:'book',rose:'castle',incheon:'sterile',sea:'fox'};
@@ -10,7 +10,10 @@ const BGMPAN={casino:'castle',mshop:'book',lab:'still',camp:'guild',mine:'deep',
 const BGMFORCE={ep0silly:()=>'cafe',ep0love:()=>'fox',rage:()=>'boss',book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'memory',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
 const bgmTown=()=>'village'+(((S&&S.day)||1)%2?1:2);/* 광장 곡 두 개는 하루씩 번갈아 */
 const bgmFoe=()=>D&&D.units&&D.units.find(u=>u.boss&&u.on);
-function bgmPick(sc){if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
+/* 의사맨 등장 곡(2026-12-31 사용자 Playful Spark): 이야기 장면에 의사맨이 서 있는 동안. 가벼운 곡 자리에서만 바꾸고, 슬픈·무서운·설레는 장면처럼 장면이 정한 분위기 곡과 일부러 조용한 곳은 그대로 */
+const BGMDOC={undefined:1,ep0silly:1,village:1};
+const bgmDoc=()=>SCREEN==='village'&&CUT.on&&BGMDOC[window.__bgmForce]&&Object.values(CUT.acts||{}).some(a=>a&&/^doc\d?$/.test(a.k)&&(!a.pan||a.pan===T2.pan)&&a.vis!==0);
+function bgmPick(sc){if(bgmDoc())return'doc';if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
  if(SCREEN==='farm')return'farm';
  if(SCREEN==='dungeon'&&D){if(sc==='rage'||sc==='boss'||D.sgg)return bgmBoss();if(D.th)return BGMTH[D.th]||'deep';if(D.mart)return'mart';return sc==='forest'?'forest':'deep'}
  return(typeof T2!=='undefined'&&T2&&BGMPAN[T2.pan])||bgmTown()}

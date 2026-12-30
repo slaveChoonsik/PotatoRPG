@@ -36,7 +36,7 @@ function tcKeyDraw(x){const t=tcHere(),q=t&&t.dr;if(!q)return;const e=performanc
  else if(e<TKT[1]){const k=(e-TKT[0])/(TKT[1]-TKT[0]);X=q.x+L*(.7+.22*k);Y=q.y-12-Math.sin(k*Math.PI)*17*W;rot=q.s*(.5-.35*k)}
  else if(e<TKT[2]){const k=(e-TKT[1])/(TKT[2]-TKT[1]);X=q.x+L*(.92+.08*k);Y=q.y-12-Math.sin(k*Math.PI)*6*W;rot=q.s*.15*(1-k)}
  else{const k=Math.min(1,(e-TKT[2])/420);X=q.x+L;Y=q.y-12-14*W*k*(2-k)-Math.sin((e-TKT[2])/260)*2.2*k}
- const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;try{SFX.play(q.snd===1?'coin':'ui')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
+ const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;if(q.snd===1)try{SFX.play('drop')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
  const up=Math.max(0,Math.min(1,(e-TKT[2])/300)),out=Math.max(0,Math.min(1,(TKT[3]-e)/200)),gy=q.y;
  x.save();x.globalAlpha=1;x.fillStyle='rgba(20,8,24,.35)';x.beginPath();x.ellipse(X,gy,9*W,3*W,0,0,7);x.fill();
  if(up>0){x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,gy-92*W,0,gy);g.addColorStop(0,'rgba(255,220,120,0)');g.addColorStop(1,`rgba(255,214,110,${.55*up*out})`);x.fillStyle=g;x.beginPath();x.moveTo(X-7*W,gy-92*W);x.lineTo(X+7*W,gy-92*W);x.lineTo(X+15*W,gy);x.lineTo(X-15*W,gy);x.fill();

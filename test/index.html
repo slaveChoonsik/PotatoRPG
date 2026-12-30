@@ -5827,7 +5827,7 @@ Object.assign(ACT,{
  facup:v=>{const t=fl(v)+1,c=facCost(v,t);if(t>facMax(v)||!canCost(c)||(v==='guild'&&S.guild.lv<guildNeed(t)))return;payCost(c);S.fac[v]=t;syncBLD();save();render();P.build();toast(`${BDEF[v].n} Lv.${t}! ${FAC[v].eff(t)}`)},
  facdel:v=>{if(BDEF[v].core)return;modal(`<div class="mhead"><h2>${BDEF[v].n} 철거</h2><button data-act="open" data-v="build">취소</button></div><p>정말 철거할까요? 건설·업그레이드 비용의 절반(골드)을 돌려받아요.${v==='train'?' 훈련 중인 용병은 훈련이 끝나요.':''}${v==='store'&&S.items.length>30?' 장비가 보관 한도를 넘으면 새 장비를 만들 수 없어요.':''}</p><button class="pri" data-act="facdel2" data-v="${v}">철거하기</button>`)},
  facdel2:v=>{let g=0;for(let t=1;t<=fl(v);t++)g+=facCost(v,t).gold;S.gold+=Math.round(g/2);delete S.fac[v];delete S.pos[v];if(v==='train')S.train=[];syncBLD();save();render();P.build();toast(`철거했어요. ${Math.round(g/2)}골드를 돌려받았어요`)},
- shopbuy:v=>{const sh=shopStock(),o=sh.items[+v],pr=Math.round(o.p*(1-.05*(Math.max(1,fl('shop'))-1)));if(!o||o.left<1||S.gold<pr)return;if(o.it&&S.items.length>=storeCap())return toast('창고가 가득 찼어요');S.gold-=pr;o.left--;if(o.it){const it={...o.it,id:++S.uid};S.items.push(it)}else SHOPPOOL.find(x=>x.k===o.k).f();save();render();P.shop();toast(`${o.n} 구입!`)},
+ shopbuy:v=>{const sh=shopStock(),o=sh.items[+v],pr=Math.round(o.p*(1-.05*(Math.max(1,fl('shop'))-1)));if(!o||o.left<1||S.gold<pr)return;if(o.it&&S.items.length>=storeCap())return toast('창고가 가득 찼어요');S.gold-=pr;o.left--;if(o.it){const it={...o.it,id:++S.uid};S.items.push(it)}else SHOPPOOL.find(x=>x.k===o.k).f();save();render();try{SFX.play('buy')}catch(e){}P.shop();toast(`${o.n} 구입!`)},
  trtog:v=>{const id=+v;S.train=S.train||[];const i=S.train.indexOf(id);if(i>=0)S.train.splice(i,1);else if(S.train.length<fl('train')&&!S.party.includes(id))S.train.push(id);save();P.train()},
  trfoc:v=>{const [id,k]=v.split('|'),m=byId(+id);if(m){m.tf=m.tf===k?null:k;save();P.train()}},
  meal:v=>{const o=MEAL.find(x=>x.id===v);if(!o||BUFF()||!mealOk(o)||o.lv>fl('kitchen'))return;for(const [k,n] of Object.entries(mealNeed(o)))foodTake(k,n);const mul=1+.1*(fl('kitchen')-1),b={};for(const [k,x] of Object.entries(o.b))b[k]=+(x*mul).toFixed(3);S.buff={day:S.day,n:o.n,d:o.d,b};S.roster.forEach(m=>{if(o.id==='bread'||o.id==='feast')m.fat=Math.max(0,(m.fat||0)-1)});save();render();P.kitchen();toast(`${o.n}! 오늘 하루 ${o.d}`)},
@@ -6081,10 +6081,11 @@ const SFX=(()=>{let ac=null,master=null,last={},nm=1;
   shield:(a,b,c)=>{tone(90,c-a+.2,'sine',.12,1,a);tone(200,c-a,'triangle',.05,3,a);tone(N(b[0]),.9,'sine',.18,.98,c);tone(N(b[0]+7),.9,'sine',.1,.98,c+.02);noise(.3,.12,2500,c,8000);noise(.5,.15,60,c,600)}
  };
  const UT={bubbleburst:['harp',[72,76,79,84]],overdrive:['holy',[60,64,67,72]],lifebloom:['harp',[67,71,74,79]],fairyfest:['star',[72,76,79,84]],grandtheory:['holy',[60,64,67,72]],dukedance:['slash',[62,67,71,74]],lockon:['bolt',[64,67,71,76]],a20boost:['holy',[72,76,79,84]],clownfinale:['star',[67,71,74,79]],culprit:['cut',[67,72,76,79]],trotfest:['harp',[64,67,69,72]],gameover:['bolt',[60,67,72,79]],chefblast:['fire',[55,62,67,71]],arrowrain:['slash',[69,72,76,81]],moonsong:['harp',[72,76,79,84]],fakeheart:['fire',[64,69,72,76]],tuxvolley:['cut',[60,60,67,67]],fullreflect:['holy',[64,67,71,76]],sharkrush:['slash',[55,60,64,67]],eternalvow:['harp',[67,71,74,79]],stormflash:['slash',[67,71,74,79]],bananatime:['star',[72,76,79,84]],ramenpower:['holy',[60,64,67,72]],frostblizzard:['star',[62,67,71,74]],bigdeduce:['holy',[64,67,71,76]],dinofriends:['star',[72,76,79,84]],ironapprove:['shield',[55,60,64]],stagepeak:['cut',[57,60,64]],groundfist:['fire',[48,55,60]],curtaincall:['star',[69,72,76,81]],thundergrind:['bolt',[60,67,72]],starsword:['holy',[55,62,67,74]],lilyblade:['star',[64,69,74,79]],starlive:['star',[67,71,74,79]],paradefinale:['shield',[55,60,64]],balloonparty:['heal',[72,76,79]],dreamcastle:['star',[64,68,71]],campusfest:['heal',[67,71,74]],fulltackle:['shield',[48,53,55]],sanctuary:['heal',[69,72,76,81]],showtime:['slash',[62,66,69]],moonfeast:['star',[65,69,72]],starfall:['star',[64,68,71,76]],nursecare:['heal',[67,71,74,79]],barricade:['shield',[50,55,57]],warmcheer:['heal',[72,76,79]],photonslash:['slash',[69]],studylog:['star',[60,64,69]],song:['music',[67,71,74,79]],firestorm:['fire',[57,60,64]],vow:['holy',[60,64,67,72]],pompom:['cheer',[72,76,79]],ishtar:['star',[64,68,71]],samdo:['dark',[45,48,52]],hwaryeon:['fire',[62,65,69]],kafheal:['heal',[67,71,74]],icefort:['ice',[71,74,78]],broadside:['gun',[50]],holyguard:['holy',[62,66,69,74]],leafrain:['wind',[67,71,74]],whirlpool:['water',[60,63,67]],encorest:['music',[72,76,79]],lotusfan:['petal',[69,72,76]],dragonfist:['fire',[50,53,57]],tideguard:['water',[57,60,64]],rinacut:['slash',[69]],heartshot:['gun',[64]],gentleward:['shield',[55,59,62]],bearward:['shield',[52,55,59]],allbless:['heal',[67,72,76,79]],teddyhug:['shield',[50,54,57]],supplydrop:['shield',[55,58,62]],holysmash:['earth',[43]],sproutward:['heal',[62,66,69]],moonstrike:['star',[60,64,67,71]],crimsonwave:['earth',[43]],labinvent:['star',[67,71,74]],aquaspear:['water',[62,66,69]],specialcheer:['cheer',[74,78,81]],lazynap:['sleep',[60]],lazywake:['heal',[64,67,71,76]],shadowfinale:['dark',[46,49,53]],rainbowcanvas:['star',[67,71,74]],summerwave:['water',[62,66,69]],fandance:['petal',[67,70,74]],foxwind:['wind',[62,65,69]],sakurablessing:['petal',[72,76,79]],lilyoath:['holy',[67,71,74,79]],foxfan:['fire',[66,69,73]],rapidshot:['gun',[72]],shadowmark:['dark',[52,55,58]],angelbless:['holy',[72,76,79,84]],spadeace:['dark',[57,60,64]],goldmelody:['music',[67,71,74]],doccure:['heal',[60,64,67]],kailcut:['slash',[64]],raindrops:['water',[72,76,79]],pollyheal:['heal',[65,69,72]],rosebloom:['petal',[64,67,71]],groundpound:['earth',[45]]};
+ /* 궁극기 소리도 같은 기준으로(2026-12-31 사용자 「튀지 않게 적당한 데시벨」): 종류별 실제 크기를 재서 큰 것만 낮춤 */const ULTN={star:.59,slash:.6,ice:.57,gun:.64,wind:.69,fire:.77,water:.8,earth:.87,shield:.9};
  function ult(k){if(!on())return;const T=UT[k];if(!T)return;const a=ctx();if(!a)return;const F=(typeof UFX!=='undefined'&&UFX[k])||{},b=T[1],t0=window.__noCut?0:(typeof UCUT!=='undefined'?UCUT:760)/1000,ti=Math.max(t0+.5,((F.d0||1600)-(window.__noCut?(typeof UCUT!=='undefined'?UCUT:760):0))/1000);
   // cut-in sting: whoosh + rising arpeggio in the hero's key
-  noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
-  try{EL[T[0]](t0,b,ti)}catch(e){}}
+  nm=ULTN[T[0]]||1;noise(.45,.16,900,0,7000);tone(300,.4,'sine',.05,3,0);b.forEach((m,i)=>{tone(N(m+12),.35,'triangle',.06,1,.05+i*.07);tone(N(m),.35,'square',.025,1,.05+i*.07)});tone(N(b[0]+24),.5,'sine',.04,1,.05+b.length*.07);
+  try{EL[T[0]](t0,b,ti)}catch(e){}nm=1}
  return{audio(){const a=ctx();return a?{ac:a,master}:null},ult,play(k){if(!on()||!P[k])return;const n=performance.now();if(last[k]&&n-last[k]<45)return;last[k]=n;nm=SFXN[k]||1;try{P[k]()}catch(e){}nm=1},unlock(){ctx()}}})();
 document.addEventListener('pointerdown',()=>SFX.unlock(),{once:true});
 document.addEventListener('keydown',()=>SFX.unlock(),{once:true});
@@ -8594,7 +8595,7 @@ function openMShop(){const W=1672,H=941,st=uiOv('msov','assets/ui/mshop.jpg?v=1'
   const o=msList()[MS.sel];
   if(a==='q-')MS.qty=Math.max(1,MS.qty-(e.shiftKey?10:1));
   if(a==='q+'&&o)MS.qty=Math.min(99,MS.qty+(e.shiftKey?10:1));
-  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('coin')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
+  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('buy')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
   openMShop()}}
 
 /* 길드 2층 회의실 안쪽 바닥 열기 (테이블 제외) */
@@ -15364,7 +15365,7 @@ function tcKeyDraw(x){const t=tcHere(),q=t&&t.dr;if(!q)return;const e=performanc
  else if(e<TKT[1]){const k=(e-TKT[0])/(TKT[1]-TKT[0]);X=q.x+L*(.7+.22*k);Y=q.y-12-Math.sin(k*Math.PI)*17*W;rot=q.s*(.5-.35*k)}
  else if(e<TKT[2]){const k=(e-TKT[1])/(TKT[2]-TKT[1]);X=q.x+L*(.92+.08*k);Y=q.y-12-Math.sin(k*Math.PI)*6*W;rot=q.s*.15*(1-k)}
  else{const k=Math.min(1,(e-TKT[2])/420);X=q.x+L;Y=q.y-12-14*W*k*(2-k)-Math.sin((e-TKT[2])/260)*2.2*k}
- const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;try{SFX.play(q.snd===1?'coin':'ui')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
+ const S1=[TKT[0],TKT[1],TKT[2]];if(q.snd<3&&e>=S1[q.snd]){q.snd++;if(q.snd===1)try{SFX.play('drop')}catch(_){}if(q.snd===1)fxBurst(q.x+L*.7,q.y-4,PAL.gold,14,60,520)}
  const up=Math.max(0,Math.min(1,(e-TKT[2])/300)),out=Math.max(0,Math.min(1,(TKT[3]-e)/200)),gy=q.y;
  x.save();x.globalAlpha=1;x.fillStyle='rgba(20,8,24,.35)';x.beginPath();x.ellipse(X,gy,9*W,3*W,0,0,7);x.fill();
  if(up>0){x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,gy-92*W,0,gy);g.addColorStop(0,'rgba(255,220,120,0)');g.addColorStop(1,`rgba(255,214,110,${.55*up*out})`);x.fillStyle=g;x.beginPath();x.moveTo(X-7*W,gy-92*W);x.lineTo(X+7*W,gy-92*W);x.lineTo(X+15*W,gy);x.lineTo(X-15*W,gy);x.fill();
@@ -16289,7 +16290,7 @@ function smBuy(j){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;
  smBuy1(s,r,m)}
 function smBuy1(s,r,m){S.gold-=s.p;s.left=0;let res='';try{res=r[6](s.p)||''}catch(e){console.error('smer buy',e)}
  const q=smSay('buy');if(res)m.say=[res+(r[0]===21?'':' — '+q[0]),r[0]===21&&/꽝/.test(res)?4:1];
- m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('coin')}catch(e){}
+ m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('buy')}catch(e){}
  dlog(`비밀상인: ${r[1]} 구입 (골드 −${numF(s.p)})${res?' · '+res:''}`,'gold');save();hud();draw();smDraw()}
 function smClose(){const ov=$('#smov');if(!ov)return;const m=smHere();if(m)smSay('bye');ov.remove();try{SFX.play('close')}catch(e){}if(D)hud()}
 /* 층이 바뀌면 창 닫기 */
@@ -19454,10 +19455,10 @@ async function sq63a(Q){Q.st='STARTED';save();spotCut(SQ63C);T2.goal=null;for(co
 setInterval(()=>{try{const Q=S&&S.sq&&S.sq.SQ_063;if(Q&&!Q.done&&Q.st==='STARTED'&&!Q.got&&!SQ.busy&&!CUT.on){Q.st='AVAILABLE';save()}if(!CUT.on&&SQ63.fx&&!SQ.busy)SQ63.fx=null}catch(e){}},1500);
 QLOG.push({id:'SQ_063',no:'63',t:SQ63T,ic:S63A+'f0.png?v=1',im:S63A+'powerbank.png?v=1',fit:1,d:'광장 가로등에 정수리를 대고 충전 중이라던 대머리는 4시간 만에 자신이 무선충전을 지원하지 않는다는 사실을 깨달았다. 자기한테는 충전단자가 없다며 보조배터리를 주고 자러 갔다.',r:()=>['3성 장신구 〈휴대용 보조배터리〉']});
 Object.assign(QLH,{SQ_063:[[],'지하철을 자주 타고 날짜가 꽤 지난 뒤 마을광장의 가로등을 살펴보세요']});
-/* ===== 배경음악 파일(2026-12-30 사용자 음악 18곡 + 12-31 4곡) =====
+/* ===== 배경음악 파일(2026-12-30 사용자 음악 18곡 + 12-31 5곡) =====
    16-farm2 BGM.tick 이 장면마다 bgmFile(장면)을 먼저 부른다. 곡이 있으면 파일로 틀고 true, 없으면 false → 예전 합성 음악.
    assets/bgm/키.mp3 는 tools/bgm/loop.py 가 만듦(끝이 사라지는 원곡을 이음매 없이 돌게 다듬고 음량 통일). 표의 두 수 = 도는 구간(초), 도구가 찍어 주는 값 그대로. */
-const BGMF={village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4.800975,37.173220],guild:[14.921542,54.923265],deep:[15.432585,50.567868],mart:[11.395556,43.397007],cafe:[4.374739,57.716281],boss:[3.961905,48.109161],clinic:[14.871565,53.206621],book:[16.256531,51.254717],castle:[5.446735,53.440068],ice:[8.965782,41.889365],forest:[10.050272,54.884512],fox:[16.282948,51.841814],mir:[14.415488,48.196893],memory:[9.032154,41.027891],sterile:[5.791859,53.714082],still:[13.892585,55.895578],sky:[6.366553,46.365556],god:[13.506054,56.354898],iron:[6.371814,33.039478],hex:[5.374875,30.830476]},BGMFV=1;
+const BGMF={village1:[15.937029,50.380794],village2:[7.032608,55.604535],farm:[4.800975,37.173220],guild:[14.921542,54.923265],deep:[15.432585,50.567868],mart:[11.395556,43.397007],cafe:[4.374739,57.716281],boss:[3.961905,48.109161],clinic:[14.871565,53.206621],book:[16.256531,51.254717],castle:[5.446735,53.440068],ice:[8.965782,41.889365],forest:[10.050272,54.884512],fox:[16.282948,51.841814],mir:[14.415488,48.196893],memory:[9.032154,41.027891],sterile:[5.791859,53.714082],still:[13.892585,55.895578],sky:[6.366553,46.365556],god:[13.506054,56.354898],iron:[6.371814,33.039478],hex:[5.374875,30.830476],doc:[5.955215,50.958617]},BGMFV=1;
 /* 던전 → 곡. tmp 는 전용 곡이 없어 분위기가 비슷한 곡을 빌려 쓰는 곳(새 곡이 오면 여기만 바꿈) */
 const BGMTH={clinic:'clinic',cafe:'cafe',book:'book',castle:'castle',mir:'mir',fox:'fox',ice:'ice',mushw:'forest',school:'memory',sev:'sterile',dream:'sky',
  /* tmp */cau:'memory',lotte:'book',rose:'castle',incheon:'sterile',sea:'fox'};
@@ -19466,7 +19467,10 @@ const BGMPAN={casino:'castle',mshop:'book',lab:'still',camp:'guild',mine:'deep',
 const BGMFORCE={ep0silly:()=>'cafe',ep0love:()=>'fox',rage:()=>'boss',book:()=>'book',castle:()=>'castle',village:()=>bgmTown(),ep0calm:()=>'memory',boss:()=>'boss',farm:()=>'farm',forest:()=>'forest',cave:()=>'deep'};
 const bgmTown=()=>'village'+(((S&&S.day)||1)%2?1:2);/* 광장 곡 두 개는 하루씩 번갈아 */
 const bgmFoe=()=>D&&D.units&&D.units.find(u=>u.boss&&u.on);
-function bgmPick(sc){if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
+/* 의사맨 등장 곡(2026-12-31 사용자 Playful Spark): 이야기 장면에 의사맨이 서 있는 동안. 가벼운 곡 자리에서만 바꾸고, 슬픈·무서운·설레는 장면처럼 장면이 정한 분위기 곡과 일부러 조용한 곳은 그대로 */
+const BGMDOC={undefined:1,ep0silly:1,village:1};
+const bgmDoc=()=>SCREEN==='village'&&CUT.on&&BGMDOC[window.__bgmForce]&&Object.values(CUT.acts||{}).some(a=>a&&/^doc\d?$/.test(a.k)&&(!a.pan||a.pan===T2.pan)&&a.vis!==0);
+function bgmPick(sc){if(bgmDoc())return'doc';if(window.__bgmForce!==undefined)return BGMFORCE[sc]?BGMFORCE[sc]():null;
  if(SCREEN==='farm')return'farm';
  if(SCREEN==='dungeon'&&D){if(sc==='rage'||sc==='boss'||D.sgg)return bgmBoss();if(D.th)return BGMTH[D.th]||'deep';if(D.mart)return'mart';return sc==='forest'?'forest':'deep'}
  return(typeof T2!=='undefined'&&T2&&BGMPAN[T2.pan])||bgmTown()}
@@ -19648,6 +19652,19 @@ function fmTop(x,T,now){fmCloneTick();const W=D.warn;
  const b=D.units.find(z=>z.type==='fmid'&&z.on&&z.hp>0);if(b&&b.fmRest>D.turn){const [vx,vy]=vpos(b);bPill(x,(vx+1)*T,(vy+2)*T+T*.42,'빈틈! 피해 ×1.3','rgba(200,60,90,.95)','#fff');x.textAlign='start';x.textBaseline='alphabetic'}}
 {const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);if(!D)return;try{fmTop(x,T,performance.now())}catch(e){console.error(e)}}}
 {const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D){D.fmo=[];D.fmfx=[];if(D.units.some(u=>u.type==='fmid')){for(const k of['orb','tal','ring','seal','smoke'])fmIm(k);GIMG(EN.fmid.ws)}}}catch(e){}return r}}
+/* ===== 효과음 파일(2026-12-31 사용자 파일 7개: 칼 휘두르기·묵직한 타격·아이템 떨어짐·버튼·상점 구매·마법 폭발·레벨업) =====
+   assets/sfx/f_이름(번호).mp3 는 tools/sfxcut.py 가 만듦. 표의 v = 그 도구가 찍어 주는 크기(다른 효과음과 음량을 맞춘 값), 여러 개면 번갈아 씀.
+   SFX.play(이름)을 감싸 파일이 있으면 파일, 아직 안 불러졌거나 실패하면 원래 합성음(없는 이름은 조용함). 새 파일은 SFF 에 한 줄. gap = 같은 소리를 다시 내기까지 최소 시간(ms) */
+const SFF={slash:{v:[.1272,.1641,.146,.1121,.1149]},heavy:{v:[.1095],gap:70},drop:{v:[.2478]},click:{v:[.1271,.1771,.1267]},boom:{v:[.0973],gap:90},lvup:{v:[.0859],gap:200},buy:{v:[.1525],gap:120}},SFFV=1,SFFAS={ui:'click'};/* 버튼 누르는 소리(ui)도 나무 버튼 소리로 */
+const SFFS={buf:{},at:{},i:{},on:0};
+function sffLoad(){if(SFFS.on)return;const C=SFX.audio();if(!C)return;SFFS.on=1;
+ for(const k in SFF)SFF[k].v.forEach((_,i)=>{const n=k+(SFF[k].v.length>1?i+1:'');fetch('assets/sfx/f_'+n+'.mp3?v='+SFFV).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>C.ac.decodeAudioData(a,ok,no))).then(b=>{(SFFS.buf[k]=SFFS.buf[k]||[])[i]=b}).catch(()=>{})})}
+addEventListener('pointerdown',()=>{try{sffLoad()}catch(e){}},{once:true,capture:true});addEventListener('keydown',()=>{try{sffLoad()}catch(e){}},{once:true,capture:true});
+{const _p=SFX.play;SFX.play=function(k){const q=SFFAS[k]||k,F=SFF[q];if(!F)return _p.apply(this,arguments);if(S&&S.opt&&S.opt.mute)return;
+ sffLoad();const L=(SFFS.buf[q]||[]).map((b,i)=>b?i:-1).filter(i=>i>=0);if(!L.length)return _p.apply(this,arguments);
+ const n=performance.now();if(n-(SFFS.at[q]||-1e9)<(F.gap||45))return;SFFS.at[q]=n;
+ let i=L[Math.random()*L.length|0];if(L.length>1&&i===SFFS.i[q])i=L[(L.indexOf(i)+1)%L.length];SFFS.i[q]=i;/* 같은 소리가 두 번 이어지지 않게 */
+ const C=SFX.audio();if(!C)return;const s=C.ac.createBufferSource(),g=C.ac.createGain();s.buffer=SFFS.buf[q][i];g.gain.value=F.v[i]/.35*sfxV();/* .35 = 전체 크기(master) */s.connect(g);g.connect(C.master);s.start()}}
 /* ===================== 새 보스 점검 고침 (2026-12-30 사용자 「네 가지 다 고치기」) =====================
    ① 알파·베타: 그로기·예고 중에 체력이 75%·50% 선을 넘어 「주인공은 나야!」·2막을 건너뛰던 것 → 그 장면이 나올 때까지 체력이 그 선 밑으로 안 내려감
    ② 알파·베타: 보스전 전에 베타만 따로 맞아 쓰러지던 것(보상 한 번 더) → 보스전 전 베타는 피해를 안 받고, 건드리면 알파도 깨어남

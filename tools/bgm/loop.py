@@ -4,7 +4,7 @@
 import sys,glob,subprocess,re,os,numpy as np
 from scipy.signal import stft
 S=sys.argv[1];O=__file__.rsplit('/tools/',1)[0]+'/assets/bgm/';SR=44100
-N={'village1':'Quiet_Starting_Village','village2':'Quiet_Village_Path','farm':'Quiet_Village_Morning','guild':'Village_Dawn','deep':'Keepers_of_the_Deep','mart':'Calm_Aisle','cafe':'Sweet_Caf','boss':'Arcade_Boss_Rush','clinic':'Quiet_Recovery','book':'Map_of_Wonder','castle':'Map_of_the_Hidden_Court','ice':'Winter_Palace','forest':'Woodland_Reverie','fox':'Moonlit_Remembrance','mir':'Stadium_Triumph','memory':'Fading_Memory','sterile':'Sterile_Drift','still':'Still_Map','sky':'Judgment_of_the_Sky','god':'Crown_of_Thunder','iron':'Ironfall','hex':'Toxic_Hex'}
+N={'village1':'Quiet_Starting_Village','village2':'Quiet_Village_Path','farm':'Quiet_Village_Morning','guild':'Village_Dawn','deep':'Keepers_of_the_Deep','mart':'Calm_Aisle','cafe':'Sweet_Caf','boss':'Arcade_Boss_Rush','clinic':'Quiet_Recovery','book':'Map_of_Wonder','castle':'Map_of_the_Hidden_Court','ice':'Winter_Palace','forest':'Woodland_Reverie','fox':'Moonlit_Remembrance','mir':'Stadium_Triumph','memory':'Fading_Memory','sterile':'Sterile_Drift','still':'Still_Map','sky':'Judgment_of_the_Sky','god':'Crown_of_Thunder','iron':'Ironfall','hex':'Toxic_Hex','doc':'Playful_Spark'}
 # 원곡 일부만 쓰는 곡: (쓸 구간 시작, 끝, 도는 길이 최소, 음량) — Ironfall 은 앞쪽에 소리가 끊기는 자리가 있고 Toxic Hex 는 33초쯤 한 번 사라짐
 CUT={'iron':(17.8,52.4,22,-18),'hex':(0,33.4,22,-21)}
 only=sys.argv[2:]
