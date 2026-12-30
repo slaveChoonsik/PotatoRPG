@@ -141,7 +141,9 @@ function fmTop(x,T,now){fmCloneTick();const W=D.warn;
  /* 터짐·불기둥·궤적 */
  D.fmfx=(D.fmfx||[]).filter(f=>now-f.at<f.dur);for(const f of D.fmfx){const t=now-f.at,e=t/f.dur;if(t<0)continue;
   if(f.k==='seal')continue;
-  if(f.k==='smoke'){const W2=T*2.7*(f.bs||1.83)*1.05,fr=Math.min(3,Math.floor(e*4)),al=e>.8?(1-e)*5:1;fmSpr(x,'smoke',fr,(f.x+.5)*T,(f.y+1)*T-W2*.42,W2,{a:al});if(fr<2)fmSpr(x,'smoke',fr,(f.x+.5)*T,(f.y+1)*T-W2*.42,W2,{a:al*.5});continue}
+  if(f.k==='smoke'){/* 4장뿐이라 장면 사이를 섞고(앞 장 사라짐·다음 장 나타남) 크기·높이를 매끄럽게 이어 끊김 없이 보이게 */
+   const W0=T*2.7*(f.bs||1.83)*1.05,q=Math.min(2.999,e*3),i0=Math.floor(q),t=q-i0,ss=t*t*(3-2*t),gw=W0*(.86+.3*Math.sqrt(e)),cx=(f.x+.5)*T,cy=(f.y+1)*T-W0*.42-T*.5*e,al=e>.82?(1-e)/.18:1,bo=Math.max(0,1-q/2)*.5;
+   for(const [fr,a] of [[i0,1-ss],[i0+1,ss]]){if(a<=.01)continue;fmSpr(x,'smoke',fr,cx,cy,gw*(fr===i0?1:.97+.03*ss),{a:al*a});if(bo>0&&fr<2)fmSpr(x,'smoke',fr,cx,cy,gw,{a:al*a*bo})}continue}
   if(f.k==='orb')fmSpr(x,'orb',4+Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T,T*2,{r:f.r});
   else if(f.k==='pillar')fmSpr(x,'tal',4+Math.min(3,Math.floor(e*4)),f.x*T+T/2,f.y*T+T*.95,T*1.9,{bot:1});
   else if(f.k==='ring')fmSpr(x,'ring',6+Math.min(1,Math.floor(e*2)),(f.x+.5)*T,(f.y+.5)*T,T*(4+2.5*e),{a:1-e*.5});
