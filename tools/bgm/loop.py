@@ -31,4 +31,7 @@ for k,n in N.items():
     t=O+k+'.wav';p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-',t],stdin=subprocess.PIPE);p.communicate(y.astype(np.float32).tobytes())
     I=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',t,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
     subprocess.run(['ffmpeg','-y','-v','error','-i',t,'-af',f'volume={-18-I:.2f}dB,alimiter=limit=0.9:level=0','-c:a','libmp3lame','-b:a','128k','-ar',str(SR),O+k+'.mp3'],check=True);os.remove(t)
-    print(f"{k}:[{a/SR+.2:.4f},{b/SR+.2:.4f}],  // {n} 비슷함 {sim:.2f} 음량차 {lv[ia+L]-lv[ia]:+.1f} 길이 {(b-a)/SR:.1f}초 원래음량 {I}",flush=True)
+    # 압축한 파일에서 두 자리의 값·기울기가 가장 가까운 곳으로 조금 옮김(틱 소리 방지)
+    v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',O+k+'.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32);a+=int(.2*SR);b+=int(.2*SR);i=np.arange(-6000,6000)
+    e=np.abs(v[a+i]-v[b+i])+np.abs((v[a+i+1]-v[a+i])-(v[b+i]-v[b+i-1]))+np.abs(v[a+i])*.05;i=int(i[e.argmin()]);a+=i;b+=i
+    print(f"{k}:[{a/SR:.6f},{b/SR:.6f}],  // {n} 비슷함 {sim:.2f} 음량차 {lv[ia+L]-lv[ia]:+.1f} 길이 {(b-a)/SR:.1f}초 원래음량 {I}",flush=True)
