@@ -85,8 +85,8 @@ const MEAL=[
  {id:'gnocchi',n:'감자 뇨끼',need:{p:3,wheat:2},b:{atk:.1},d:'공격 +10%',lv:4},{id:'stew',n:'감자 스튜',need:{p:3,carrot:2},b:{hp:.08,def:.08},d:'체력·방어 +8% · 피로 회복',lv:5,fat:1},
  {id:'cheese',n:'치즈 베이컨 감자',need:{p:3,s:2,wheat:1},b:{atk:.1,hp:.06},d:'공격 +10% · 체력 +6%',lv:5},{id:'tornado',n:'회오리 감자',need:{p:4,s:1,wheat:2,carrot:2},b:{hp:.08,atk:.08,def:.08,spd:.05},d:'모든 능력치 대폭 상승 · 피로 회복',lv:5,fat:1}];
 const mealNeed=(o)=>{const n=Math.max(1,Math.ceil(S.roster.length/3));const c={};for(const [k,v] of Object.entries(o.need))c[k]=v*n;return c};
-const foodHave=k=>k==='p'||k==='s'?S.food[k]:(S.res[k]||0);
-const foodTake=(k,v)=>{if(k==='p'||k==='s')S.food[k]-=v;else S.res[k]-=v};
+const foodHave=k=>k==='p'||k==='s'?S.food[k]:k.startsWith('i_')?((S.ing||{})[k.slice(2)]||0):(S.res[k]||0);
+const foodTake=(k,v)=>{if(k==='p'||k==='s')S.food[k]-=v;else if(k.startsWith('i_')){S.ing=S.ing||{};S.ing[k.slice(2)]=Math.max(0,(S.ing[k.slice(2)]||0)-v)}else S.res[k]-=v};/* i_재료id = 편의점 요리 재료(28zk-ing.js) */
 const mealOk=o=>Object.entries(mealNeed(o)).every(([k,v])=>foodHave(k)>=v);
 const BUFF=()=>S.buff&&S.buff.day===S.day?S.buff:null;
 /* 하루 시간 눈금 (연금 대기열용) */
@@ -137,7 +137,7 @@ Object.assign(P,{
   modal(`<div class="mhead"><h2>식당 <small class="dim">Lv.${l}</small></h2><button data-act="close">닫기</button></div>
   <p class="dim">용병단 전체에 식사를 차려 오늘 하루 버프를 줘요. 양은 용병 수에 따라 늘어요 (3명당 1인분). 버프 효과 +${(l-1)*10}%.</p>${b?`<p>오늘의 식사: <b>${b.n}</b> · ${b.d}</p>`:''}
   <div class="row">${['p','s','wheat','carrot'].map(k=>`<span class="tag">${k==='p'?'감자':k==='s'?'고구마':RES[k]} ${foodHave(k)}</span>`).join('')}</div>
-  <div class="cards">${MEAL.map(o=>{const lock=o.lv>l,c=mealNeed(o);return`<div class="mc">${II('m_'+o.id,'big')}<b>${o.n}</b><small>${o.d}</small><small>${Object.entries(c).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':RES[k]} ${v}${foodHave(k)<v?' <span class="bad">(부족)</span>':''}`).join(' · ')}</small><button class="pri" data-act="meal" data-v="${o.id}" ${lock||b||!mealOk(o)?'disabled':''}>${lock?`식당 Lv.${o.lv} 필요`:b?'오늘은 이미 먹었어요':'차리기'}</button></div>`}).join('')}</div>`)},
+  <div class="cards">${MEAL.map(o=>{const lock=o.lv>l,c=mealNeed(o);return`<div class="mc">${II('m_'+o.id,'big')}<b>${o.n}</b><small>${o.d}</small><small>${Object.entries(c).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':k.startsWith('i_')?ingNm(k):RES[k]} ${v}${foodHave(k)<v?' <span class="bad">(부족)</span>':''}`).join(' · ')}</small><button class="pri" data-act="meal" data-v="${o.id}" ${lock||b||!mealOk(o)?'disabled':''}>${lock?`식당 Lv.${o.lv} 필요`:b?'오늘은 이미 먹었어요':'차리기'}</button></div>`}).join('')}</div>`)},
  store(){P.bag('wpn')}
 });
 Object.assign(ACT,{

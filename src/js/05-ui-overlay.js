@@ -80,7 +80,7 @@ function chefSt(m){let h=0;for(const ch of String(m.id)+(m.name||''))h=(h*31+ch.
 function ckTeam(){const c=ckS(),ms=c.ch.map(id=>S.roster.find(m=>m.id===id)).filter(Boolean);const t={n:ms.length,pw:0,sp:0,cr:0};for(const m of ms){const s=chefSt(m);t.pw+=s.pw;t.sp+=s.sp;t.cr+=s.cr}t.sp=Math.min(60,t.sp);t.cr=Math.min(50,t.cr);return t}
 const kitLv=()=>Math.max(1,fl('kitchen')||0);
 const ckDur=o=>Math.round((15+o.lv*12)*(1-ckTeam().sp/100))*1000;
-const ndTxt=o=>Object.entries(mealNeed(o)).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':RES[k]} ${v}${foodHave(k)<v?'<b class="bad">(보유 '+foodHave(k)+')</b>':''}`).join(' · ');
+const ndTxt=o=>Object.entries(mealNeed(o)).map(([k,v])=>`${k==='p'?'감자':k==='s'?'고구마':k.startsWith('i_')?ingNm(k):RES[k]} ${v}${foodHave(k)<v?'<b class="bad">(보유 '+foodHave(k)+')</b>':''}`).join(' · ');
 const CK={tab:'r',off:0,sel:null};
 function ckTick(){const c=ckS();let ch=false;c.q.forEach((q,i)=>{if(q&&Date.now()>=q.t0+q.dur){const o=MEAL.find(x=>x.id===q.id);const cr=Math.random()<q.cr/100,n=cr?2:1;(c.st[q.id]=c.st[q.id]||[]);for(let k=0;k<n;k++)c.st[q.id].push(q.mul);c.q[i]=null;ch=true;toast(cr?`대성공! ${o.n} 2개 완성!`:`${o.n} 완성! 요리 목록에서 먹을 수 있어요`)}});if(ch){save();if($('#cook'))cookR()}}
 setInterval(()=>{if(typeof S!=='undefined'&&S&&S.cook)ckTick();if(typeof S!=='undefined'&&S&&S.alc)alTick()},1000);
@@ -245,7 +245,7 @@ function openCvs(){const W=1672,H=941,st=uiOv('cvov','assets/ui/cvs.jpg?v=4',W,H
  for(let j=0;j<12;j++){const o=L[j];if(!o)continue;const i=CVS.indexOf(o);h+=`<button class="cvsl ${j===CV.sel?'on':''}" style="${X(CX[j%4],CY[Math.floor(j/4)],114,142)}" data-cv="s" data-v="${j}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}<small>${numF(o.g)}G</small></button>`}
  if(!L.length)h+=`<div class="cvemp" style="${X(557,520,486,60)}">준비 중인 상품이에요</div>`;
  const o=L[CV.sel];if(o){const i=CVS.indexOf(o),mx=Math.max(1,Math.min(99,Math.floor(S.gold/o.g)));CV.n=Math.max(1,Math.min(CV.n,mx));
-  h+=`<div class="cvic" style="${X(1166,306,112,120)}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}</div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.have?o.gr:o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${o.have?o.have():(S.cvi||{})[o.id]||0}</div>
+  h+=`<div class="cvic" style="${X(1166,306,112,120)}">${o.img?`<img class="cvim" src="${o.img}" alt="">`:`<i style="background-position:${i*100/7}% 0"></i>`}</div><div class="cvv" style="${X(1450,300,110,34)}">${o.gr}</div><div class="cvv" style="${X(1450,348,110,34)}">${o.have?(o.ty||o.gr):o.t==='heal'?'회복':'버프'}</div><div class="cvv" style="${X(1450,397,110,34)}">${o.have?o.have():(S.cvi||{})[o.id]||0}</div>
   <div class="cvnm" style="${X(1270,440,300,30)}">${esc(o.n)}</div><div class="cvd" style="${X(1118,480,460,82)}">${o.d}</div>
   <button class="cvb" style="${X(1286,586,50,46)}" data-cv="n" data-v="-1"></button><div class="cvn" style="${X(1340,586,76,46)}">${CV.n}</div><button class="cvb" style="${X(1420,586,50,46)}" data-cv="n" data-v="1"></button><button class="cvb" style="${X(1484,586,98,46)}" data-cv="max"></button>
   <div class="cvtot" style="${X(1390,650,190,42)}">${numF(o.g*CV.n)}</div><button class="cvbuy ${S.gold<o.g*CV.n?'off':''}" style="${X(1132,718,432,94)}" data-cv="buy"></button>`}
