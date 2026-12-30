@@ -371,6 +371,7 @@
 
 ## 사용자 그림 창 (2026-12-27) `28w-artwin.js` + `src/css/22-artwin.css`, 그림 `assets/ui/win/`
 - `AW(id,img,W,H)` = 그림 창(바깥 누르면 닫힘), 좌표는 그림 원본 픽셀 `AWP(W,H)(x,y,w,h)`, 글자는 창 폭 기준 cqw.
+- 원정지 도트 아이콘 7개(2026-12-31 사용자) `assets/ui/exp/키.webp`(256칸, `EXPIC`·`exIc(d)` 28b — 그림 없는 원정지는 이모지). 보상창 「전투 분석」 단추(28h `.mtr-btn`, 원래 이름 「전투 기록」)는 사용자 그림 `assets/ui/win/mbtn_{n,h,p}.webp`(보통·올림·누름, 677×160), 글자는 오른쪽 판 가운데에 코드로.
 - 화면만 바꾼 창(계산·저장 로직은 원래 파일 그대로): 전투 기록 `openMeter`(meter) · 가계부 `openLedger/ledR`(ledger) · 원정대 `expOpen/expPick/expNow`→`expArt`(exp, 왼쪽 6줄 쪽 넘김·오른쪽 양피지) · 길드 본부 `P.guild`(guild) · 길드 기록 `P.ginfo`(ginfo, 업적 12칸 쪽 넘김) · 길드 창고 `P.stash`(stash, 6×4칸·잠그기·판매) · 무기·방어구 상점 `P.shop`(wshop, 9칸·수량) · 저장·설정 `P.record`(settings) · 파티 전멸 `wipe` 감쌈(wipe).
 - 던전 소모품 5칸 바 `itembar.webp`(칸 자리 % 17-dbot.css), 눌릴 때 `slot_on.webp`, 전투 기록창 틀 `logpanel9.webp`(위 가운데 보석을 지운 9조각) + `logdia.webp`.
 - 그림 손질: `tools/defringe.py`(반투명 가장자리 흰 테두리 제거) → `tools/unline.py`(그림 속 '글자 자리 표시 막대'를 주변 색으로 지움, 끝에 d = 어두운 막대). 설정 그림의 슬라이더 손잡이도 지움(진짜 슬라이더를 올림).

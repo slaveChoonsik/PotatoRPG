@@ -67,14 +67,14 @@ function expArt(){const E=expS(),on=E.on,P=AWP(1672,941),st=AW('exov','assets/ui
    <div class="exrt" style="${P(258,iy-2,690,th+2)}"><b>${esc(m.name)}${lead?' <i class="tag">원정대장</i>':''}${s?' ✔':''}</b><small>Lv.${m.lv}${c==='hurt'?' · 부상':c==='tired'?' · 피곤':''}</small></div>
    <div class="exrb" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,m.lv/MAX_LV*100)}%"></i></div>`}
   else{const g=x,can=bl>=g.lv,cur=g.k===EXTO;
-   h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${g.ic}</span>
+   h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${exIc(g)}</span>
    <div class="exrt${can?'':' off'}" style="${P(258,iy-2,690,th+2)}"><b>${esc(g.n)} ${can?'':'🔒'}</b><small>원정대장 Lv.${g.lv} 이상 · ${g.d}일 · 💰 약 ${numF(g.g*g.d)} · 🥔 ${g.p*g.d}개/명 · 특별 보상 ${g.tix+g.w4}%</small></div>
    <div class="exrb lv" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,bl/g.lv*100)}%"></i><small>${can?'갈 수 있어요':`원정대장 Lv.${g.lv}까지 ${g.lv-bl}`}</small></div>`}});
  if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}"><span class="awpill">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></span></p>`;
  if(pages>1)h+=`<button class="expg" data-ex="pg" data-v="-1" style="${P(994,146,40,355)}" ${EXPG?'':'disabled'}>▲</button><button class="expg" data-ex="pg" data-v="1" style="${P(994,505,40,355)}" ${EXPG<pages-1?'':'disabled'}>▼</button>
   <i class="expgt" style="${P(1004,150+EXPG*(710/pages),20,710/pages)}"></i>`;
  /* 오른쪽 양피지 */
- h+=`<div class="exill" style="${P(1100,192,422,222)}"><span>${d.ic}</span><b>${esc(d.n)}</b></div>
+ h+=`<div class="exill" style="${P(1100,192,422,222)}"><span>${exIc(d)}</span><b>${esc(d.n)}</b></div>
   <div class="exdesc" style="${P(1098,436,436,124)}">${esc(d.t)}<br><small>${d.d}일 · 원정대장 Lv.${d.lv} 이상 · 대원 ${sel.length}/4${L?` · 대장 <b>${esc(L.name)}</b> Lv.${L.lv}`:''}${!on&&L&&L.lv<d.lv?' <b class="bad">(레벨 부족)</b>':''}</small><br><small>예상 보상: 💰 ${numF(expEst(d,sel).g)} · 🥔 ${numF(expEst(d,sel).p)} · 경험치 · 특별 ${d.tix+d.w4}%</small></div>`;
  [1096,1213,1330,1444].forEach((x,i)=>{const m=sel[i];h+=`<button class="exslot" data-ex="slot" style="${P(x+4,605,90,80)}" ${on?'disabled':''}>${m?`<img src="${faceOf(m)}" alt=""><small>${esc(m.name)}</small>`:'<i>＋</i>'}</button>`});
  h+=on?`<button class="exgo" disabled style="${P(1098,766,440,82)}">${Math.max(0,on.ret-(S.day|0))>0?`${on.ret-(S.day|0)}일 뒤 돌아와요`:'곧 도착해요'}</button>`

@@ -1943,6 +1943,11 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .awst .dim,#ledov .ldy .dim{font-size:inherit}
 .stinfo small,.awst .shinfo small{white-space:normal;word-break:keep-all;overflow-wrap:break-word}
 
+/* 원정지 도트 그림(2026-12-31) */
+#exov .exic .exim{width:92%;height:92%;object-fit:contain;image-rendering:auto}
+#exov .exill .exim{width:9.5cqw;height:9.5cqw;object-fit:contain}
+.exw .exi .exim{width:1.6em;height:1.6em;object-fit:contain;vertical-align:middle}
+
 /* 코드로 아이템 받기 (28m-code.js, 2026-12-27 사용자): 우편함 창의 탭 */
 .mltabs{scrollbar-width:none}.mltabs::-webkit-scrollbar{display:none}.mltabs button{flex:none}
 .cdbox{display:flex;flex-direction:column;gap:10px;padding:14px 4px 6px}.cdbox>label{font-size:16px;font-weight:800;color:#ffd98a}
@@ -14765,6 +14770,9 @@ const EXPD=[
  {k:'fox',  n:'여우 신사 참배객 안내',    ic:'⛩️',lv:45,d:3,xp:.50,g:600, p:5, tix:6, w4:2, t:'신사에 찾아온 참배객을 안내하고 부적을 팝니다.'},
  {k:'ice',  n:'겨울궁전 얼음 운반',       ic:'❄️',lv:60,d:3,xp:.55,g:800, p:5, tix:8, w4:3, t:'궁전 지하에서 거대한 얼음 덩어리를 옮깁니다.'},
  {k:'mush', n:'뒤틀린 버섯숲 포자 채집',  ic:'🍄',lv:75,d:3,xp:.60,g:1050,p:6, tix:10,w4:4, t:'위험한 숲 깊은 곳에서 희귀한 포자를 모읍니다.'}];
+/* 원정지 그림(2026-12-31 사용자 도트 7장, assets/ui/exp/키.webp) — 그림이 없는 원정지는 이모지 */
+const EXPIC={farm:1,mart:1,clinic:1,mir:1,fox:1,ice:1,mush:1};
+const exIc=d=>EXPIC[d.k]?`<img class="exim" src="assets/ui/exp/${d.k}.webp?v=1" alt="" draggable="false">`:d.ic;
 const expS=()=>{S.exp=S.exp||{log:[]};S.exp.log=S.exp.log||[];return S.exp};
 const expBusy=()=>S.roster.filter(m=>m.exped);
 const expFree=()=>S.roster.filter(m=>!m.exped&&!S.party.includes(m.id)&&canSortie(m));
@@ -14784,7 +14792,7 @@ function expOpen(){const E=expS();if(E.on)return expNow();EXSEL=[];EXTO=null;
  modal(`<div class="mhead"><h2>🧭 원정대</h2><div class="row"><button data-act="desk0">뒤로</button><button data-act="close">닫기</button></div></div>
  <div class="mc"><small>지금 파티에 없는 용병만 보낼 수 있어요 (최대 4명). 레벨이 가장 높은 용병이 <b>원정대장</b>이 되고, 원정대장 레벨이 높을수록 더 먼 곳에 갈 수 있어요.<br>보낼 수 있는 용병 <b>${free.length}명</b>${best?` · 가장 높은 레벨 Lv.${bl}`:''}</small></div>
  <div class="exlist">${EXPD.map(d=>{const ok=bl>=d.lv;return `<button class="exd ${ok?'':'off'}" data-act="expto" data-v="${d.k}" ${ok&&free.length?'':'aria-disabled="true"'}>
-  <span class="exi">${d.ic}</span><span class="ext"><b>${esc(d.n)} ${ok?'':'🔒'}</b><small>${esc(d.t)}</small>
+  <span class="exi">${exIc(d)}</span><span class="ext"><b>${esc(d.n)} ${ok?'':'🔒'}</b><small>${esc(d.t)}</small>
   <small>원정대장 Lv.${d.lv} 이상 · ${d.d}일 · 💰 약 ${numF(d.g*d.d)} · 🥔 ${d.p*d.d}개/명 · 특별 보상 ${d.tix+d.w4}%</small></span></button>`}).join('')}</div>`,'exw')}
 ACT.desk0=()=>deskMenu();
 ACT.expto=v=>{const d=EXPD.find(x=>x.k===v);if(!d)return;const free=expFree();if(!free.length)return toast('보낼 수 있는 용병이 없어요 (파티에 없는 용병만 갈 수 있어요)');
@@ -15117,7 +15125,7 @@ function openMeter(){const R=MTR;$('#mtrov')&&$('#mtrov').remove();
  draw();
  o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-ms]');if(!b){if(e.target===o)o.remove();return}const a=b.dataset.ms;if(a==='x')return o.remove();MTRTAB=a;draw()})}
 /* 보상창에 단추 */
-{const _c=clearRw;clearRw=function(){const r=_c.apply(this,arguments);try{const st=$('#rwov');if(st&&MTR&&Object.keys(MTR.u).length&&!st.querySelector('[data-msb]')){const W=1670,H=941,b=document.createElement('button');b.className='mtr-btn';b.dataset.msb=1;b.setAttribute('style',PX(1040,808,250,56,W,H));b.textContent='📊 전투 기록';(st.querySelector('.rwok')||st.firstChild).parentNode.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();openMeter()})}}catch(e){console.error('meter',e)}return r}}
+{const _c=clearRw;clearRw=function(){const r=_c.apply(this,arguments);try{const st=$('#rwov');if(st&&MTR&&Object.keys(MTR.u).length&&!st.querySelector('[data-msb]')){const W=1670,H=941,b=document.createElement('button');b.className='mtr-btn';b.dataset.msb=1;b.setAttribute('style',PX(1062,794,330,78,W,H));b.innerHTML='<span>전투 분석</span>';(st.querySelector('.rwok')||st.firstChild).parentNode.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();openMeter()})}}catch(e){console.error('meter',e)}return r}}
 /* 춘식이워치 메뉴 */
 {const _w=wmenuOpen;wmenuOpen=function(){const r=_w.apply(this,arguments);const d=$('#wmenu');if(d&&!d.querySelector('[data-w="ms"]')){const x=d.querySelector('[data-w="x"]');if(x){const b=document.createElement('button');b.dataset.w='ms';b.textContent='📊 전투 기록';x.parentNode.insertBefore(b,x);b.addEventListener('click',()=>setTimeout(openMeter,0))}}return r}}
 {const st=document.createElement('style');st.textContent=`#mtrov{position:fixed;inset:0;z-index:9300;background:#0009;display:flex;align-items:center;justify-content:center;animation:acqPop .2s both}
@@ -15136,8 +15144,11 @@ function openMeter(){const R=MTR;$('#mtrov')&&$('#mtrov').remove();
 #mtrov .mtr-t span{font-weight:800;white-space:nowrap}#mtrov .mtr-t em{font-style:normal;opacity:.7;font-size:12px;margin-left:6px}
 #mtrov .mtr-bar{height:8px;border-radius:4px;background:#ffffff14;margin:3px 0;overflow:hidden}#mtrov .mtr-bar i{display:block;height:100%;border-radius:4px}
 #mtrov .mtr-r small{opacity:.65;font-size:11px}#mtrov .mtr-note{margin:8px 0 0;font-size:11px;opacity:.6;text-align:center}
-#rwov .mtr-btn{position:absolute;border-radius:12px;border:2px solid #c9a35a;background:linear-gradient(#5a2f7a,#3a1a52);color:#ffe9b0;font-weight:900;font-size:clamp(11px,1.3vw,18px);cursor:pointer;box-shadow:0 3px 8px #0008}
-#rwov .mtr-btn:hover{filter:brightness(1.15)}`;document.head.appendChild(st)}
+#rwov .mtr-btn{position:absolute;border:0;padding:0;cursor:pointer;background:url(assets/ui/win/mbtn_n.webp?v=1) center/100% 100% no-repeat;container-type:size}
+#rwov .mtr-btn span{position:absolute;left:29%;right:6%;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#ffeec4;font-weight:900;font-size:36cqh;letter-spacing:.04em;text-shadow:0 2px 0 #3a0f4a,0 0 6px rgba(60,0,80,.6);white-space:nowrap}
+#rwov .mtr-btn:hover{background-image:url(assets/ui/win/mbtn_h.webp?v=1)}
+#rwov .mtr-btn:active{background-image:url(assets/ui/win/mbtn_p.webp?v=1)}#rwov .mtr-btn:active span{transform:translateY(3%)}
+@media(hover:none){#rwov .mtr-btn:hover{background-image:url(assets/ui/win/mbtn_n.webp?v=1)}}`;document.head.appendChild(st)}
 /* ===== 궁극기: 먼저 시전 → 그다음 몬스터가 맞음 (2026-12-26 사용자 「진행을 대부분 A가 먼저 스킬을 쓰고 몬스터에게 타격 효과가 들어가는 느낌으로」) =====
    궁극기 피해 계산은 쓰는 순간 그대로 하고(게임 규칙·저장·처치 판정은 안 바뀜), 맞은 쪽이 「보이는 것」만 그 궁극기의 타격 시각까지 미룬다.
    - 타격 시각 = 그 타격의 첫 피해 숫자가 뜨는 시각(궁극기 UFX: at+d0+n·dt, 도야 운석: DRG_IMP, 제네시스: 빛기둥이 떨어지는 시각). 원래 바로 뜨던 숫자(제네시스)도 그 시각으로 미룸
@@ -16365,14 +16376,14 @@ function expArt(){const E=expS(),on=E.on,P=AWP(1672,941),st=AW('exov','assets/ui
    <div class="exrt" style="${P(258,iy-2,690,th+2)}"><b>${esc(m.name)}${lead?' <i class="tag">원정대장</i>':''}${s?' ✔':''}</b><small>Lv.${m.lv}${c==='hurt'?' · 부상':c==='tired'?' · 피곤':''}</small></div>
    <div class="exrb" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,m.lv/MAX_LV*100)}%"></i></div>`}
   else{const g=x,can=bl>=g.lv,cur=g.k===EXTO;
-   h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${g.ic}</span>
+   h+=`<button class="exrow${cur?' on':''}${can?'':' off'}" data-ex="to" data-v="${g.k}" style="${P(97,y0+2,876,y1-y0-4)}"></button><span class="exic${can?'':' off'}" style="${P(176-ih/2,iy,ih,ih)}">${exIc(g)}</span>
    <div class="exrt${can?'':' off'}" style="${P(258,iy-2,690,th+2)}"><b>${esc(g.n)} ${can?'':'🔒'}</b><small>원정대장 Lv.${g.lv} 이상 · ${g.d}일 · 💰 약 ${numF(g.g*g.d)} · 🥔 ${g.p*g.d}개/명 · 특별 보상 ${g.tix+g.w4}%</small></div>
    <div class="exrb lv" style="${P(256,g0+1,686,g1-g0-2)}"><i style="width:${Math.min(100,bl/g.lv*100)}%"></i><small>${can?'갈 수 있어요':`원정대장 Lv.${g.lv}까지 ${g.lv-bl}`}</small></div>`}});
  if(!items.length)h+=`<p class="awemp" style="${P(100,150,870,700)}"><span class="awpill">보낼 수 있는 용병이 없어요.<br><small>파티에 없는 용병만 원정을 갈 수 있어요.</small></span></p>`;
  if(pages>1)h+=`<button class="expg" data-ex="pg" data-v="-1" style="${P(994,146,40,355)}" ${EXPG?'':'disabled'}>▲</button><button class="expg" data-ex="pg" data-v="1" style="${P(994,505,40,355)}" ${EXPG<pages-1?'':'disabled'}>▼</button>
   <i class="expgt" style="${P(1004,150+EXPG*(710/pages),20,710/pages)}"></i>`;
  /* 오른쪽 양피지 */
- h+=`<div class="exill" style="${P(1100,192,422,222)}"><span>${d.ic}</span><b>${esc(d.n)}</b></div>
+ h+=`<div class="exill" style="${P(1100,192,422,222)}"><span>${exIc(d)}</span><b>${esc(d.n)}</b></div>
   <div class="exdesc" style="${P(1098,436,436,124)}">${esc(d.t)}<br><small>${d.d}일 · 원정대장 Lv.${d.lv} 이상 · 대원 ${sel.length}/4${L?` · 대장 <b>${esc(L.name)}</b> Lv.${L.lv}`:''}${!on&&L&&L.lv<d.lv?' <b class="bad">(레벨 부족)</b>':''}</small><br><small>예상 보상: 💰 ${numF(expEst(d,sel).g)} · 🥔 ${numF(expEst(d,sel).p)} · 경험치 · 특별 ${d.tix+d.w4}%</small></div>`;
  [1096,1213,1330,1444].forEach((x,i)=>{const m=sel[i];h+=`<button class="exslot" data-ex="slot" style="${P(x+4,605,90,80)}" ${on?'disabled':''}>${m?`<img src="${faceOf(m)}" alt=""><small>${esc(m.name)}</small>`:'<i>＋</i>'}</button>`});
  h+=on?`<button class="exgo" disabled style="${P(1098,766,440,82)}">${Math.max(0,on.ret-(S.day|0))>0?`${on.ret-(S.day|0)}일 뒤 돌아와요`:'곧 도착해요'}</button>`

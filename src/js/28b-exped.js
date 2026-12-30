@@ -18,6 +18,9 @@ const EXPD=[
  {k:'fox',  n:'여우 신사 참배객 안내',    ic:'⛩️',lv:45,d:3,xp:.50,g:600, p:5, tix:6, w4:2, t:'신사에 찾아온 참배객을 안내하고 부적을 팝니다.'},
  {k:'ice',  n:'겨울궁전 얼음 운반',       ic:'❄️',lv:60,d:3,xp:.55,g:800, p:5, tix:8, w4:3, t:'궁전 지하에서 거대한 얼음 덩어리를 옮깁니다.'},
  {k:'mush', n:'뒤틀린 버섯숲 포자 채집',  ic:'🍄',lv:75,d:3,xp:.60,g:1050,p:6, tix:10,w4:4, t:'위험한 숲 깊은 곳에서 희귀한 포자를 모읍니다.'}];
+/* 원정지 그림(2026-12-31 사용자 도트 7장, assets/ui/exp/키.webp) — 그림이 없는 원정지는 이모지 */
+const EXPIC={farm:1,mart:1,clinic:1,mir:1,fox:1,ice:1,mush:1};
+const exIc=d=>EXPIC[d.k]?`<img class="exim" src="assets/ui/exp/${d.k}.webp?v=1" alt="" draggable="false">`:d.ic;
 const expS=()=>{S.exp=S.exp||{log:[]};S.exp.log=S.exp.log||[];return S.exp};
 const expBusy=()=>S.roster.filter(m=>m.exped);
 const expFree=()=>S.roster.filter(m=>!m.exped&&!S.party.includes(m.id)&&canSortie(m));
@@ -37,7 +40,7 @@ function expOpen(){const E=expS();if(E.on)return expNow();EXSEL=[];EXTO=null;
  modal(`<div class="mhead"><h2>🧭 원정대</h2><div class="row"><button data-act="desk0">뒤로</button><button data-act="close">닫기</button></div></div>
  <div class="mc"><small>지금 파티에 없는 용병만 보낼 수 있어요 (최대 4명). 레벨이 가장 높은 용병이 <b>원정대장</b>이 되고, 원정대장 레벨이 높을수록 더 먼 곳에 갈 수 있어요.<br>보낼 수 있는 용병 <b>${free.length}명</b>${best?` · 가장 높은 레벨 Lv.${bl}`:''}</small></div>
  <div class="exlist">${EXPD.map(d=>{const ok=bl>=d.lv;return `<button class="exd ${ok?'':'off'}" data-act="expto" data-v="${d.k}" ${ok&&free.length?'':'aria-disabled="true"'}>
-  <span class="exi">${d.ic}</span><span class="ext"><b>${esc(d.n)} ${ok?'':'🔒'}</b><small>${esc(d.t)}</small>
+  <span class="exi">${exIc(d)}</span><span class="ext"><b>${esc(d.n)} ${ok?'':'🔒'}</b><small>${esc(d.t)}</small>
   <small>원정대장 Lv.${d.lv} 이상 · ${d.d}일 · 💰 약 ${numF(d.g*d.d)} · 🥔 ${d.p*d.d}개/명 · 특별 보상 ${d.tix+d.w4}%</small></span></button>`}).join('')}</div>`,'exw')}
 ACT.desk0=()=>deskMenu();
 ACT.expto=v=>{const d=EXPD.find(x=>x.k===v);if(!d)return;const free=expFree();if(!free.length)return toast('보낼 수 있는 용병이 없어요 (파티에 없는 용병만 갈 수 있어요)');
