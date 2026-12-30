@@ -4,9 +4,11 @@
 import sys,glob,subprocess,re,os,numpy as np
 from scipy.signal import stft
 S=sys.argv[1];O=__file__.rsplit('/tools/',1)[0]+'/assets/bgm/';SR=44100
-N={'village1':'Quiet_Starting_Village','village2':'Quiet_Village_Path','farm':'Quiet_Village_Morning','guild':'Village_Dawn','deep':'Keepers_of_the_Deep','mart':'Calm_Aisle','cafe':'Sweet_Caf','boss':'Arcade_Boss_Rush','clinic':'Quiet_Recovery','book':'Map_of_Wonder','castle':'Map_of_the_Hidden_Court','ice':'Winter_Palace','forest':'Woodland_Reverie','fox':'Moonlit_Remembrance','mir':'Stadium_Triumph','memory':'Fading_Memory','sterile':'Sterile_Drift','still':'Still_Map','sky':'Judgment_of_the_Sky','god':'Crown_of_Thunder','iron':'Ironfall','hex':'Toxic_Hex'}
+N={'village1':'Quiet_Starting_Village','village2':'Quiet_Village_Path','farm':'Quiet_Village_Morning','guild':'Village_Dawn','deep':'Keepers_of_the_Deep','mart':'Calm_Aisle','cafe':'Sweet_Caf','boss':'Arcade_Boss_Rush','clinic':'Quiet_Recovery','book':'Map_of_Wonder','castle':'Map_of_the_Hidden_Court','ice':'Winter_Palace','forest':'Woodland_Reverie','fox':'Moonlit_Remembrance','mir':'Stadium_Triumph','memory':'Fading_Memory','sterile':'Sterile_Drift','still':'Still_Map','sky':'Judgment_of_the_Sky','god':'Crown_of_Thunder','iron':'Ironfall','hex':'Toxic_Hex',
+   # 2026-12-31 사용자 남은 곡(원본 이름이 겹쳐서 키_src.mp3 로 바꿔 둔 폴더에서 돌림)
+   'chrome':'chrome_src','neon':'neon_src','hope':'hope_src','spark':'spark_src','veil':'veil_src','dreamr':'dreamr_src','banner':'banner_src','valor':'valor_src','kings':'kings_src','qquest':'qquest_src','qpath':'qpath_src','morning':'morning_src','meadow':'meadow_src'}
 # 원곡 일부만 쓰는 곡: (쓸 구간 시작, 끝, 도는 길이 최소, 음량) — Ironfall 은 앞쪽에 소리가 끊기는 자리가 있고 Toxic Hex 는 33초쯤 한 번 사라짐
-CUT={'iron':(17.8,52.4,22,-18),'hex':(0,33.4,22,-21)}
+CUT={'iron':(17.8,52.4,22,-18),'hex':(0,33.4,22,-21),'valor':(16,58,24,-18),'kings':(16,57,24,-18),'qquest':(0,30.1,12,-18),'qpath':(0,30.1,12,-18)}  # Quiet Quest 두 곡은 30초짜리
 only=sys.argv[2:]
 for k,n in N.items():
     if only and k not in only:continue

@@ -36,7 +36,7 @@ function openMShop(){const W=1672,H=941,st=uiOv('msov','assets/ui/mshop.jpg?v=1'
   const o=msList()[MS.sel];
   if(a==='q-')MS.qty=Math.max(1,MS.qty-(e.shiftKey?10:1));
   if(a==='q+'&&o)MS.qty=Math.min(99,MS.qty+(e.shiftKey?10:1));
-  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('coin')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
+  if(a==='buy'&&o){const tot=o.g*MS.qty;if(S.gold<tot)return;S.gold-=tot;const [k1,k2]=o.k.split(':');if(k1==='pot'){S.pots=S.pots||{};S.pots[k2]=(S.pots[k2]||0)+MS.qty}else if(k1==='herb')S.herbs[k2]=(S.herbs[k2]||0)+MS.qty;else{S.res=S.res||{};S.res[k2]=(S.res[k2]||0)+MS.qty}save();try{SFX.play('buy')}catch(_){}toast(`마법상인: "${o.n} ${MS.qty}개, 좋은 선택이야."`);MS.qty=1}
   openMShop()}}
 
 /* 길드 2층 회의실 안쪽 바닥 열기 (테이블 제외) */

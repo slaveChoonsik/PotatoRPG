@@ -109,7 +109,7 @@ function smBuy(j){const m=smHere();if(!m)return;const s=m.stock[j];if(!s)return;
  smBuy1(s,r,m)}
 function smBuy1(s,r,m){S.gold-=s.p;s.left=0;let res='';try{res=r[6](s.p)||''}catch(e){console.error('smer buy',e)}
  const q=smSay('buy');if(res)m.say=[res+(r[0]===21?'':' — '+q[0]),r[0]===21&&/꽝/.test(res)?4:1];
- m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('coin')}catch(e){}
+ m.emo={f:18,at:performance.now(),d:1300};try{SFX.play('buy')}catch(e){}
  dlog(`비밀상인: ${r[1]} 구입 (골드 −${numF(s.p)})${res?' · '+res:''}`,'gold');save();hud();draw();smDraw()}
 function smClose(){const ov=$('#smov');if(!ov)return;const m=smHere();if(m)smSay('bye');ov.remove();try{SFX.play('close')}catch(e){}if(D)hud()}
 /* 층이 바뀌면 창 닫기 */
