@@ -28,7 +28,7 @@ addEventListener('keydown',e=>{if((e.key==='z'||e.key==='Z')&&D&&SCREEN==='dunge
    const im=GIMG(c.img||O.img);if(im.complete&&im.naturalWidth){const w=T*(O.w||1.2)*(D.mart?1.6:1),cx=c.x*T+T/2,by=c.y*T+T+2;x.save();x.globalAlpha=a;
     if(O.glow){x.globalCompositeOperation='lighter';const G=x.createRadialGradient(cx,by-w*.4,0,cx,by-w*.4,w*.8);G.addColorStop(0,`rgba(255,215,110,${.32+.12*Math.sin(t/300)})`);G.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=G;x.fillRect(cx-w,by-w*1.3,w*2,w*1.6);x.globalCompositeOperation='source-over'}
     x.drawImage(im,cx-w/2,by-w,w,w);x.restore();if(!P.talked)qdMark(x,cx,by-w,T,t)}return}
-  if(c.qf){const F=D&&D.qf;if(!F||F.o!==c)return;const t=performance.now(),E=EPA[typeof F.E==='function'?F.E(t):F.E],an=typeof F.an==='function'?F.an(t):F.an;const fr=(E.F[an]||E.F.idle||[0]);qdDraw(x,E,fr[Math.floor(t/(F.ms||180))%fr.length],c.x,c.y,T,{flip:F.flip,h:F.h,bob:F.shake?Math.sin(t/40)*1.2:0,dx:F.shake?Math.sin(t/33)*.02:0});return}
+  if(c.qf){const F=D&&D.qf;if(!F||F.o!==c)return;const t=performance.now(),E=EPA[typeof F.E==='function'?F.E(t):F.E],an=typeof F.an==='function'?F.an(t):F.an;const fr=(E.F[an]||E.F.idle||[0]);qdDraw(x,E,fr[Math.floor(t/(F.ms||180))%fr.length],c.x,c.y,T,{a:F.a,flip:F.flip,h:F.h,bob:F.shake?Math.sin(t/40)*1.2:0,dx:F.shake?Math.sin(t/33)*.02:0});return}
   return _d.apply(this,arguments)}}
 const qfSpot=()=>{const L=D.lead,x=L?L.x:D.px,y=L?L.y:D.py;for(const [a,b] of [[-1,0],[1,0],[0,1],[0,-1],[-1,1],[1,1]])if(dWalk(x+a,y+b)&&!occAt(x+a,y+b))return[x+a,y+b];return[x,y]};
 /* 동행 NPC: 리더가 지나간 칸을 세 칸 늦게 따라옴 */
