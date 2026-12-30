@@ -1,0 +1,2 @@
+/* 실시간 패턴 중에는 도움말 창을 잠깐 숨김(외워야 할 카드·바닥을 가리지 않게, 끝나면 다시 보임) */
+body.sggon .tutor{display:none!important}

@@ -6,7 +6,8 @@
    - 보상: 심부름값 SQ32G골드(임시 500), Q.gold로 한 번만. 새 그림 없음.
    - 끊기면: 시작 장면 → 다음 2층 방문 때 처음부터 / 마스터실 장면 → 다음 마스터실 방문 때 / 마무리 → 다음 2층 방문 때(골드는 한 번만). */
 const sq32=()=>sqQ('SQ_032'),SQ32T='퇴사하고싶음',SQ32DAY=30,SQ32G=500;SQIDS.push('SQ_032');
-const SQ32ARW={office:{plaza:t3Door('guild'),ghq1:[.91,.32],ghq3:[.91,.31],v3:1},master:SQARW.master};
+/* 2026-12-30 QA: 사무실로 돌아가는 화살표가 1층·3층 엘리베이터만 가리켜 1층↔3층만 오가던 것 → 2층 계단(gup2·gdown2)과 2층 신입사원 자리 */
+const SQ32ARW={office:{plaza:t3Door('guild'),ghq1:[.79,.30],ghq3:[.79,.31],ghq2:[.30,.64],v3:1},master:SQARW.master};
 /* 신입사원 대머리 배우: 2층 상주 NPC가 있으면 그대로, 없으면 같은 자리(.30,.64)에 세움 */
 function sq32Rk(){if(CUT.acts.rookN)return 'rookN';if(!CUT.acts.rk32)cutAct('rk32','rookie',.30,.64,'idle',{free:1});return 'rk32'}
 async function sq32Office(){e4Cut();T2.goal=null;if(T2.pan!=='ghq2')await cutGo('ghq2',.40,.66,1);await imgReady(EPA.rookie.im,3000);

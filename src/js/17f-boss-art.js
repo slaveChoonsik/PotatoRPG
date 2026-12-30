@@ -26,6 +26,8 @@ function bpTop(x,T,now){if(!D)return;const W=D.warn,b=bpBoss();
  if(W&&b&&BPWH[W.k]){const [cx,top]=bMid(b),k=BPWH[W.k],s=bossScale?bossScale(b):1;
   if(W.k==='wipe'){x.save();x.setTransform(1,0,0,1,0,0);const cw=x.canvas.width,ch=x.canvas.height;bpD(x,k,cw/2,ch/2,Math.min(cw,ch)*.7,{c:1,a:.25+.15*Math.sin(now/160)});x.restore()}
   else if(W.k==='duel')bpD(x,k,cx+T*2.2,top+T*(b.big||1)+T*.4,T*2.2,{a:.75+.15*Math.sin(now/300)});
+  /* 2026-12-30 알폰소 점검: 페이지 넘기기 시계가 머리 위 기술 이름(「페이지 넘기기 3」)을 가렸음 → 기술 이름 오른쪽으로 */
+  else if(W.k==='page'&&W.cd>1)bpD(x,k,cx+T*3.4,top-T*.2+Math.sin(now/220)*3,T*1.1,{c:1});
   else bpD(x,k,cx,top-T*1.1*s+Math.sin(now/220)*3,T*(W.k==='glare'?1.2:1.1),{c:1,a:W.k==='glare'?.7+.3*Math.sin(now/90):1})}
  if(W&&W.tb&&BPWT[W.k]){const t=D.units.find(z=>z.id===W.tid&&z.on);if(t){const [vx,vy]=vpos(t);bpD(x,BPWT[W.k],vx*T+16,vy*T-T*1.55+Math.sin(now/200)*2,T*1.1,{c:1,r:Math.sin(now/300)*.15})}}
  if(D.jrev){const e=now-D.jrev.at;if(e>1200)D.jrev=null;else{const k='card_'+(D.jrev.k==='heart'?'heart':D.jrev.k==='spade'?'spade':'q'),s=e<200?e/200:1;bpD(x,k,D.jrev.x*T+16,D.jrev.y*T+T/2-e/40,T*1.3*s,{c:1,a:e>900?(1200-e)/300:1})}}

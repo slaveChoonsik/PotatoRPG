@@ -55,7 +55,7 @@ const lmOf=u=>u&&LMAIN[u.type];
 const lMainU=()=>D&&D.units.find(u=>u.on&&u.hp>0&&LMAIN[u.type]&&u.bact);
 function lWarn(u,o){const M=lmOf(u)||{};const W=Object.assign({u:u.id,t:[],cd:1,need:M.need||3,stop:'hit',hits:0},o);D.warn=W;try{SFX.play('warn');tut('warn')}catch(e){}
  const st=W.tb?'탱커가 도발로 받아야 해요':W.stop==='no'?'끊을 수 없어요 · 피하세요!':W.stop==='groggy'?'그로기로만 취소할 수 있어요':W.stop==='obj'?`${W.objN||'오브젝트'}을(를) 부수면 사라져요`:W.stop==='taunt'?'탱커가 도발해서 떼어 내세요':`${W.need}타(궁극기 ${Math.ceil(W.need/3)}방)로 끊을 수 있어요`;
- dlog(`${u.name}: ${W.nm}! ${W.cd>1?W.cd+'턴 뒤':'다음 차례에'} — ${st}`,'red');if(W.cd>1)dpop(u.id,`${W.nm} ${W.cd}`,'crit');
+ dlog(`${u.name}: ${W.nm}! ${W.cd>1?W.cd+'턴 뒤':'다음 차례에'} — ${st}`,'red');/* 2026-12-30 알폰소 점검: 머리 위 큰 이름표(기술 이름+남은 턴)와 같은 글자가 떠올라 두 번 겹쳐 보였음 → 떠오르는 글자 뺌 */
  if(W.say)lSay(Array.isArray(W.say)?W.say:[LBL(u.type,W.say)],500);return true}
 function lPick(u,P){const act=u.act||1,M=lmOf(u);const L=P.pats.filter(p=>(!p.act||p.act.includes(act))&&(!p.who||p.who===u.type)&&(!p.ok||p.ok(u)));
  for(const p of L.filter(p=>p.per)){const per=typeof p.per==='function'?p.per(u,act):p.per;u.pt=u.pt||{};if(u.pt[p.k]==null)u.pt[p.k]=p.first!=null?D.turn-per+p.first:D.turn;if(D.turn-u.pt[p.k]>=per){u.pt[p.k]=D.turn;return p}}
@@ -115,7 +115,7 @@ Object.assign(STN,{expo:'무방비',pump:'호박',dizzy:'어지러움',charm:'�
  if(W&&W.tb&&W.tid===u.id&&!tankU(u)){const tk=bAl().find(tankU);if(tk&&cheb(u,tk)>1){const s=safeStep(u,stepToward(u,tk.x,tk.y,400,true));if(s){stepUnit(u,...s);return}}}
  if(W&&b&&['groggy','obj'].includes(bStop(W))){const k=u.skills[0];if(k&&(u.gauge||0)>=100&&SK[k].k==='atk'){const tg=bStop(W)==='obj'?D.units.find(z=>z.on&&z.hp>0&&z.bobj===W.u&&man(z,u)===1):man(b,u)===1?b:null;if(tg){faceTo(u,tg);const p=plan(u,k);if(!p.err){doSkill(u,k,p);return}}}}}}catch(e){console.error('l aAI',e)}return _a(u)}}
 // 보스가 쓰러지면 맵·규칙 원래대로, 층을 옮기면 초기화
-{const _w=bossWin;bossWin=function(u){try{if(LMAIN[u.type]){lRestoreG();D.visOv=0;if(D.lb)D.lb.over=1;for(const z of D.units)if(z.bobj&&z.on){z.on=false;z.hp=0}}}catch(e){console.error(e)}return _w.apply(this,arguments)}}
+{const _w=bossWin;bossWin=function(u){try{if(LMAIN[u.type]){lRestoreG();D.visOv=0;if(D.lb)D.lb.over=1;/* 2026-12-30 알폰소 점검: 예고(페이지 넘기기 등) 중에 쓰러지면 빨간 구역이 남아 동료가 계속 피했음 */if(D.warn&&D.units.some(z=>z.id===D.warn.u&&LMAIN[z.type]))D.warn=null;for(const z of D.units)if(z.bobj&&z.on){z.on=false;z.hp=0}}}catch(e){console.error(e)}return _w.apply(this,arguments)}}
 {const _g=genFloor;genFloor=function(){if(D){D.bmap=null;D.lb=null}const r=_g.apply(this,arguments);try{const th=DT();if(th&&D.floor===th.F&&BTANK[th.boss]&&!partyM().some(m=>m.hp>0&&isTank(m)))dlog(BTANK[th.boss]==='soft'?'이 층의 보스는 탱커가 있으면 편해요.':'이 층 보스의 강한 공격은 탱커가 도발로 받아야 해요. 지금 파티엔 탱커가 없어요.','bad')}catch(e){}return r}}
 // 던전 선택: 탱커 없는 파티 경고 (막지는 않음)
 /* 던전 선택 카드의 노란 탱커 경고는 뺌 (2026-12-23 사용자: 칸을 넘쳐서 전부 안 나오게) — 층 입장 로그·보스 패턴 안내는 그대로 */
@@ -222,6 +222,17 @@ BPAT.bboss={cd:[1],cdf:()=>1,
  over(x,T,now,b){const e=D.lb.theEnd?now-D.lb.theEnd:9e9;if(e<2600){const [X,Y]=bMid(b);x.globalAlpha=e<200?e/200:e>2000?(2600-e)/600:1;lText(x,'THE END?',X,Y-T*5,34,'#fff4d0','#5a3a10');x.globalAlpha=1}
   const p=D.lb.pumpAt?now-D.lb.pumpAt:9e9;if(p<600){x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=(1-p/600)*.6;x.fillStyle='#ffa83a';x.fillRect(0,0,x.canvas.width,x.canvas.height);x.restore()}
   for(const a of bAl())if(a.st.pump){const [vx,vy]=vpos(a);lPumpkin(x,vx*T+16,vy*T+4+Math.sin(now/200)*1.5,10)}}};
+
+/* 2026-12-30 알폰소 점검: 동료 AI가 유리구두 칸을 몰라서 자정마다 4명 다 호박(1턴 행동 불가·받는 피해 +50%)이 됐음
+   → 자정까지 남은 턴이 그 칸까지 거리만큼 줄면 동료는 가장 가까운 빈 유리구두 칸으로 걸어감 (한 칸에 한 명, 조종하는 리더는 직접) */
+function slipGo(u){const B=D&&D.lb;if(!B||B.over||B.clock==null||!B.slip||!u||u===D.lead||u.hp<=0||u.side!=='a'||onSlip(u))return false;
+ if(u.st&&(u.st.pump||u.st.stun||u.st.freeze||u.st.sleep))return false;
+ const taken=new Set(bAl().filter(a=>a!==u&&a._slipT&&a._slipT.t===D.turn).map(a=>a._slipT.k));
+ let best=null;for(const z of B.slip)for(const [x,y] of z){const k=bKey(x,y);if(taken.has(k))continue;const o=occAt(x,y);if(o&&o!==u)continue;const d=bfs(D.g,x,y),n=d[u.y]&&d[u.y][u.x];if(n==null||n<0)continue;if(!best||n<best.n)best={x,y,k,n,d}}
+ if(!best||best.n+2<B.clock)return false;u._slipT={t:D.turn,k:best.k};
+ let st=null,sn=best.n;for(const [dx,dy] of D4){const X=u.x+dx,Y=u.y+dy,n=best.d[Y]&&best.d[Y][X];if(n==null||n<0||n>=sn||occAt(X,Y))continue;sn=n;st=[X,Y]}
+ if(!st)return false;stepUnit(u,st[0],st[1]);if(best.n<=1)dpop(u.id,'유리구두!','skill');return true}
+{const _a=aAI;aAI=function(u){try{if(D&&D.lb&&lMainU()&&lMainU().type==='bboss'&&slipGo(u))return}catch(e){console.error('slip',e)}return _a.apply(this,arguments)}}
 
 /* =================== 궁성 6층 발레 듀오 (후반) =================== */
 const duoP=()=>D.units.find(z=>z.type==='pboss'&&z.on&&z.hp>0),duoB=()=>D.units.find(z=>z.type==='bboss2'&&z.on&&z.hp>0);

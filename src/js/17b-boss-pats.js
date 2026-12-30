@@ -55,6 +55,8 @@ function bCut(u,W){if(W&&W.onCut)W.onCut(u)}
 const WST={_:['255,55,40','stripe'],charge:['255,105,40','arrow'],headbutt:['255,70,40','arrow'],slam:['255,55,40','ring'],rock:['190,130,80','drop'],icicle:['225,245,255','drop','255,90,110',.24],rain:['255,225,80','drop'],cream:['255,250,240','drop','235,70,120',.32],ffire:['255,140,50','stripe'],laser:['150,235,255','stripe','255,90,110',.2],glare:['255,248,180','stripe','255,160,40',.26],mark:['150,215,255','ring','255,90,110',.2],garden:['255,140,190','stripe'],piro:['255,120,220','ring'],sccirc:['255,80,120','ring'],sbomb:['255,120,180','ring','255,90,160',.12],ftalx:['255,70,120','ring','255,60,110',.13]};
 function bWarnDraw(x,T,now,W){const t=W.t||[];if(!t.length)return;const [rgb,mo,edge,fa]=WST[W.k]||WST._,ec=edge||rgb,S=new Set(t.map(([a,b])=>a+','+b)),big=t.length>40,pul=.5+.5*Math.sin(now/140);
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,mx=0,my=0;for(const [X,Y] of t){x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y);mx+=X;my+=Y}mx=mx/t.length*T+T/2;my=my/t.length*T+T/2;
+ /* 2026-12-30 알폰소 점검: 맵 절반 같은 넓은 구역은 가운데 숫자가 화면 밖·스킬 단추 밑에 떴음 → 리더에게 가장 가까운 구역 칸에 */
+ if(big&&D.lead){let bd=1e9;for(const [X,Y] of t){const d=Math.abs(X-D.lead.x)+Math.abs(Y-D.lead.y);if(d<bd){bd=d;mx=X*T+T/2;my=Y*T+T/2}}}
  x.save();x.beginPath();for(const [X,Y] of t)x.rect(X*T,Y*T,T,T);x.fillStyle=`rgba(${rgb},${(fa||(big?.1:.17))+(big?.05:.1)*pul})`;x.fill();
  x.save();x.clip();
  if(mo==='stripe'){const h=(y1-y0+1)*T,g=T*.75,o=(now/45)%g;x.strokeStyle=`rgba(${rgb},${big?.16:.3})`;x.lineWidth=T*.2;x.beginPath();for(let d=x0*T-h-g+o;d<(x1+1)*T;d+=g){x.moveTo(d,(y1+1)*T);x.lineTo(d+h,y0*T)}x.stroke()}
