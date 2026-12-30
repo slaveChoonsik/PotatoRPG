@@ -1,0 +1,4 @@
+/* 피해야 하는 예고 중 던전 대사창은 작게 (2026-12-30) — 28zz-bossfix1230.js 가 body.bwarn 을 붙임 */
+body.bwarn #dlg{width:min(58vw,430px);bottom:1.5%}
+body.bwarn #dlg .dt{font-size:clamp(11px,1.6vw,15px);line-height:1.45}
+body.bwarn #dlg .dn{font-size:clamp(10px,1.5vw,14px)}
