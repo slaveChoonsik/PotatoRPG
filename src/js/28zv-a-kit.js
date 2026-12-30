@@ -41,3 +41,8 @@ const QF=(n,dir)=>(t,e=0)=>({n,f:dir+'f'+e+'.png?v=1',t});
 /* TEST 메뉴: 서브퀘 준비 (테스트서버 전용 단추가 부름) */
 const SQTEST={};
 function sqTestRun(n){const f=SQTEST[n];if(!f)return toast('준비 함수 없음');if(SCREEN!=='village'||D)return toast('마을에서 눌러 주세요');closeModal();S.rec=S.rec||{};S.sq=S.sq||{};const id='SQ_0'+n;delete S.sq[id];if(S.sqBlk)delete S.sqBlk[id];try{f()}catch(e){console.error(e)}save();render()}
+/* 마을: 배우 정수리 반짝임(공용) — TGLOW[배우 id]=1 이면 그 배우 머리 위에 황금빛 (assets/sq/sq63/glow*) */
+const TGLOW={};
+{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{const ids=Object.keys(TGLOW).filter(k=>TGLOW[k]&&CUT.acts[k]);if(ids.length){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect(),P=T2P[T2.pan];if(x&&r){const sz=r.h*(P.cs||.07),chH=sz*1.6*102/120,now=performance.now();
+ for(const k of ids){const a=CUT.acts[k];if(a.pan!==T2.pan)continue;const v=TGLOW[k],g=GIMG('assets/sq/sq63/glow'+[0,1,2,1][Math.floor(now/150)%4]+'.png?v=1');if(!g.complete||!g.naturalWidth)continue;
+  const px=r.ox+a.x*r.w,py=r.oy+a.y*r.h,w=chH*(v.w||.55),hy=py-chH*(v.h||.9);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=(v.a||1)*(.6+.4*Math.abs(Math.sin(now/200)));x.drawImage(g,px-w/2,hy-w/2,w,w);x.restore()}}}}catch(e){}return r0}}

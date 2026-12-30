@@ -19710,6 +19710,11 @@ const QF=(n,dir)=>(t,e=0)=>({n,f:dir+'f'+e+'.png?v=1',t});
 /* TEST 메뉴: 서브퀘 준비 (테스트서버 전용 단추가 부름) */
 const SQTEST={};
 function sqTestRun(n){const f=SQTEST[n];if(!f)return toast('준비 함수 없음');if(SCREEN!=='village'||D)return toast('마을에서 눌러 주세요');closeModal();S.rec=S.rec||{};S.sq=S.sq||{};const id='SQ_0'+n;delete S.sq[id];if(S.sqBlk)delete S.sqBlk[id];try{f()}catch(e){console.error(e)}save();render()}
+/* 마을: 배우 정수리 반짝임(공용) — TGLOW[배우 id]=1 이면 그 배우 머리 위에 황금빛 (assets/sq/sq63/glow*) */
+const TGLOW={};
+{const _d=t2Draw;t2Draw=function(){const r0=_d.apply(this,arguments);try{const ids=Object.keys(TGLOW).filter(k=>TGLOW[k]&&CUT.acts[k]);if(ids.length){const cv=$('#town2'),x=cv&&cv.getContext('2d'),r=t2Rect(),P=T2P[T2.pan];if(x&&r){const sz=r.h*(P.cs||.07),chH=sz*1.6*102/120,now=performance.now();
+ for(const k of ids){const a=CUT.acts[k];if(a.pan!==T2.pan)continue;const v=TGLOW[k],g=GIMG('assets/sq/sq63/glow'+[0,1,2,1][Math.floor(now/150)%4]+'.png?v=1');if(!g.complete||!g.naturalWidth)continue;
+  const px=r.ox+a.x*r.w,py=r.oy+a.y*r.h,w=chH*(v.w||.55),hy=py-chH*(v.h||.9);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=(v.a||1)*(.6+.4*Math.abs(Math.sin(now/200)));x.drawImage(g,px-w/2,hy-w/2,w,w);x.restore()}}}}catch(e){}return r0}}
 /* ===================== SUB QUEST #62 「대머리의 광합성」 (2026-12-31 사용자 기획서·묻힌 대머리 시트·흙/물 이펙트 시트) =====================
    개방: 7일 차 이상 + 마을광장 누적 방문 15회(S.rec.plazaN — 28zg #49가 셈, 그 기능 이후부터). 시작: 다른 장면이 없는 날 광장 한쪽(S62P)에
    머리만 내놓고 묻힌 대머리(sqSpot, act bu62) 말 걸기. S.sq.SQ_062 = {st AVAILABLE→STARTED→COMPLETED, gold}. 농사 시스템과 무관, 물 주기는 자동 연출.
@@ -19977,6 +19982,36 @@ async function sq66c(){const Q=sq66();SQ66.run=1;let r;try{r=await s66Office();s
 QLOG.push({id:'SQ_066',no:'66',t:SQ66T,ic:'assets/sq/rookie_fc.png?v=3',im:S66A+'cert.png?v=1',fit:1,d:'일어나기 싫어서 결근한 신입사원 대머리가 병원에 다녀왔다고 거짓말을 했다. 연세탈모의원에서 진료확인서를 뽑아 왔지만 진료 날짜가 오늘이라 도야에게 들켰고, 신입사원은 회의실로 불려 갔다.',r:()=>['500 골드']});
 Object.assign(QLH,{SQ_066:[['ep2'],'연세탈모의원을 몇 번 완주한 뒤 길드 2층 사무실의 신입사원 대머리에게 말을 걸어 보세요']});
 SQTEST[66]=()=>{S.ep2=S.ep2||{};S.ep2.done=1;S.clinClear=Math.max(3,S.clinClear|0);T2.pan='ghq2';T2.x=.5;T2.y=.8;toast('사무실의 신입사원 대머리에게 말을 걸어 보세요')};
+/* ===================== 서브퀘 #67 「첫 번째 동료」 (2026-12-31 사용자 기획서·그림) =====================
+   개방: EP.02 완료 + 의사맨을 뺀 서로 다른 ★4 이상 영웅 3종 보유(s67N, 지금 보유 기준·같은 영웅은 한 번).
+   시작: 다른 장면이 없는 날 광장의 의사맨(sqSpot, act dc67, 그림 'doc' = 승급하면 자동으로 doc4)에게 말 걸기. 파티 편성과 무관.
+   S.sq.SQ_067 = {st AVAILABLE→STARTED→COMPLETED, got}. 보상 ★3 장신구 〈첫 모험의 기억〉(neck). 의사맨 승급 퀘스트(#09·#44·#45)와 무관. */
+const sq67=()=>sqQ('SQ_067'),SQ67T='첫 번째 동료',S67A='assets/sq/sq67/';SQIDS.push('SQ_067');
+const s67N=()=>new Set((S.roster||[]).filter(m=>m.uq&&m.uq!=='doctor'&&'EL'.includes(m.gup||m.gr||(UNIQ[m.uq]&&UNIQ[m.uq].gr)||'R')).map(m=>m.uq)).size;
+const S67P=[.55,.74];
+const SQ67C=sqSpot({id:'SQ_067',act:'dc67',sheet:()=>'doc',pan:'plaza',pos:()=>cutSnap(T2P.plaza,S67P[0],S67P[1]),nm:'의사맨',anim:'idle',
+ open:()=>!!(S.ep2&&S.ep2.done)&&s67N()>=3,here:Q=>!Q.done,talk:Q=>sq67a(Q)});
+async function sq67a(Q){Q.st='STARTED';save();spotCut(SQ67C);T2.goal=null;await spotGo(SQ67C);sqBgm('ep0calm');
+ try{await epSay(DO('반갑대머리.'));await sqCard('SUB QUEST #67',SQ67T,'서브퀘스트 발생!');
+  await epSay(DO('님 요즘 동료 개많아졌음.'),ME('그렇지.'),DO('처음에는 저랑 둘이서 다녔는데.'),DO('님 저 처음 만났을때 기억남?'),ME('식빵 물고 뛰어오다가 부딪혔잖아.'),DO('ㅇㅇ 그때 개아팠음.'),ME('나도 아팠어.'),DO('님 처음 던전갔을때도 저랑 갔음.'),ME('기억하지. 광진마트였잖아.'),DO('ㅇㅇ 그때는 둘다 개약했는데.'),ME('지금은 좀 강해졌지.'),DO('저도 나름 성장했음.'));
+  await epSay(NAR('잠시 침묵이 흐른다.'));await wait(700);
+  await epSay(NAR('의사맨은 주인공을 바라본다.'));
+  await epSay(DO('님 앞으로도 가끔 저 데리고 다니셈.'),DO('저 아직 더 강해질수있을거같음.'),ME('알겠어.'),DO('약속한거임????'),ME('그래.'),DO('역시 제 첫번째 친구임.'));
+  await epSay(NAR('의사맨은 평소처럼 웃으며 자신의 정수리를 반짝인다.'));TGLOW.dc67={w:.8};try{SFX.play('buff')}catch(e){}await wait(900);TGLOW.dc67=0;
+  await epSay(DO('아 맞다. 님 이거 드림.'));
+  await epSay(NAR('의사맨은 주인공에게 작은 펜던트를 건넨다.'),NAR('주인공이 펜던트를 확인하자 안에는 환하게 웃고 있는 의사맨의 사진이 들어 있다.'));
+  if(!Q.got){sqGear('neck','첫 모험의 기억',S67A+'locket.png?v=1',2);Q.got=1;save();await sqCommit(sv=>sv.sq&&sv.sq.SQ_067&&sv.sq.SQ_067.got)}
+  await sqItemAcq({top:'NEW EQUIPMENT',title:'★3 장신구 획득!',img:S67A+'locket.png?v=1',name:'첫 모험의 기억',desc:'첫 번째 동료의 사진이 담긴 작은 펜던트. 그가 처음 건넸던 인사를 기억하고 있다면, 한동안 잊어버릴 일은 없을 것이다.',eq:1,saved:1});
+  await epSay(ME('……왜 네 사진이 들어 있어?'),DO('님 저 잊어버리면 안되니까.'),ME('잊어버릴 일이 없잖아.'),DO('그래도 가지고다니셈.'),DO('사진 개잘나왔음.'),ME('……그러네.'),DO('팔지마셈.'),ME('안 팔게.'),DO('그럼 던전갈때 불러주셈.'),ME('알겠어.'));
+  TGLOW.dc67={w:1};try{SFX.play('buff')}catch(e){}await epSay(DO('반짝!'));
+  await epSay(NAR('의사맨의 정수리가 황금빛으로 반짝인다.'));TGLOW.dc67=0}
+ catch(e){console.error('sq67',e)}finally{TGLOW.dc67=0}
+ await spotEnd(SQ67C,'67',SQ67T,`<span>획득 보상</span><p>📿 ★3 장신구 〈첫 모험의 기억〉</p>`)}
+/* 중간에 끊기면 처음부터 (장신구는 got으로 한 번만) */
+setInterval(()=>{try{const Q=S&&S.sq&&S.sq.SQ_067;if(Q&&!Q.done&&Q.st==='STARTED'&&!SQ.busy&&!CUT.on){Q.st='AVAILABLE';save()}}catch(e){}},1500);
+QLOG.push({id:'SQ_067',no:'67',t:SQ67T,ic:DOCF,im:S67A+'locket.png?v=1',fit:1,d:'동료가 많아진 주인공에게 의사맨이 식빵을 물고 부딪혔던 첫 만남과 광진마트 이야기를 꺼냈다. 앞으로도 가끔 데리고 다니겠다는 약속을 받고, 자기 사진이 든 펜던트를 건넸다.',r:()=>['★3 장신구 〈첫 모험의 기억〉']});
+Object.assign(QLH,{SQ_067:[['ep2'],'새로운 ★4 동료를 여럿 모은 뒤 광장에서 오래된 친구를 찾아보세요']});
+SQTEST[67]=()=>{S.ep2=S.ep2||{};S.ep2.done=1;for(const k of ['kail','rina','tissue','polly','chunsam','chunbae','minsik','nurse']){if(s67N()>=3)break;const u=UNIQ[k];if(!u||S.roster.some(m=>m.uq===k))continue;const m=mk(u.base,{lv:10});Object.assign(m,{name:u.name,job:u.job,uq:k,qk:[],gr:'E',lv:10});m.hp=stats(m).hp;S.roster.push(m)}T2.pan='camp';toast('광장에 의사맨이 있어요')};
 /* ===================== 새 보스 점검 고침 (2026-12-30 사용자 「네 가지 다 고치기」) =====================
    ① 알파·베타: 그로기·예고 중에 체력이 75%·50% 선을 넘어 「주인공은 나야!」·2막을 건너뛰던 것 → 그 장면이 나올 때까지 체력이 그 선 밑으로 안 내려감
    ② 알파·베타: 보스전 전에 베타만 따로 맞아 쓰러지던 것(보상 한 번 더) → 보스전 전 베타는 피해를 안 받고, 건드리면 알파도 깨어남
