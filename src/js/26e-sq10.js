@@ -9,7 +9,7 @@ SQIDS.push('SQ_010');if(typeof DTH!=='undefined'&&DTH.fox)DTH.fox.n='여우신�
 const SQ10S=['AVAILABLE','STARTED','FOX_RUMOR','FOREST_UNLOCKED','FOREST_ENTERED','MID_BOSS_DIALOGUE','MID_BOSS_DEFEATED','FOX_ENCOUNTER','FOX_DEFEATED','HUMAN_TRANSFORMATION','CURSE_HISTORY','NORMALIZATION_REVEALED','FOX_ADVICE','STAFF_ACQUIRED','FORCED_RETURN','DUNGEON_CLEARED','COMPLETED'];
 const s10at=(Q,s)=>!!Q&&SQ10S.indexOf(Q.st)>=SQ10S.indexOf(s);
 const sq10St=st=>sqSet('SQ_010',{st});
-const FXH=(t,f='n')=>({n:'여우신',f:F10+'f_'+f+'.png?v=1',t}),FXK=t=>({n:'여우신',f:'assets/fox/kboss_face.png?v=1',t}),MIKO=t=>({n:'홍련 여우무녀',f:F10+'miko_f.png?v=1',t});
+const FXH=(t,f='n')=>({n:'여우신',f:F10+'f_'+f+'.png?v=1',t}),FXK=t=>({n:'여우신',f:'assets/fox/kboss_f0.png?v=1',t}),MIKO=t=>({n:'홍련 여우무녀',f:F10+'miko_f.png?v=1',t});
 
 /* ---------- 여우신의 숲 잠금 · 이름 ---------- */
 function foxLocked(){const Q=sq10();return !S.foxLegacy&&!s10at(Q,'FOREST_UNLOCKED')}
