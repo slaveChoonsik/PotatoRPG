@@ -106,7 +106,7 @@ const dzLC=z=>lCells((x,y)=>Math.hypot(x-z.x,y-z.y)<=1.5);
 const DUORD={1:['kick','toe','piro','light'],2:['cross','kick','light','clash','toe']};
 
 /* ---------- 막 틀 ---------- */
-Object.assign(LMAIN,{pboss:{tier:1,need:5,cd:[3,3,3]}});LMAIN.bboss2=LMAIN.pboss;delete BTANK.pboss;Object.assign(BMUL,{pboss:[1.7,1],bboss2:[1.7,1]});
+Object.assign(LMAIN,{pboss:{tier:1,need:5,cd:[3,3,3]}});LMAIN.bboss2=LMAIN.pboss;delete BTANK.pboss;Object.assign(BMUL,{pboss:[1.5,1],bboss2:[1.5,1]});
 BPAT.pboss={cd:[2,2],
  init(u){u.marks=[.75,.5];u.lastW=D.turn-1;D.lb=D.lb||{};D.dz={i:S.castleClear?Math.floor(Math.random()*4):0,hold:0,L:[],ln:0};
   /* 몸 반쪽이 벽에 걸쳐 있으면 옆 빈자리로 */if(!bigFree(u.x,u.y,2,u)){const q=bigNear(u.x,u.y,2,u,6);if(q){u.x=q[0];u.y=q[1];u.ax=null}}
