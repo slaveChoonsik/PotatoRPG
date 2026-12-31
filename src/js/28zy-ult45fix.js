@@ -12,6 +12,8 @@
  HITFX.shushu=[384,384,21,.74,1.1,'fox',1800,40];HGY.shushu=.74;   /* 21장면 × 0.04초 = 예전 길이 0.84초 */
  ga('assets/fx/circ/sonnet.png?v=5','assets/fx/circ/sonnet21.webp?v=1');   /* 소넷 「만개하는 생명의 나무」 새 그림(tools/newfx.py: 바닥 원 맞춤 + 21장면) */
  CIRC.sonnet=[384,384,21,.678,1.25];CGY.sonnet=.678;
- ['parade','angel4','shark','banana','ramen','ai','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
+ ga('assets/fx/circ/ai.png?v=5','assets/fx/circ/ai21.webp?v=1');   /* 아이 「스타라이트 라이브」 새 그림: 무대 윗면 가운데를 발밑에 */
+ CIRC.ai=[384,384,21,.685,1.4];CGY.ai=.685;
+ ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
