@@ -5,8 +5,18 @@
    - 그림 칸 끝에서 잘려 직선으로 끊기던 장면은 가장자리를 투명하게 흐림(tools/edgefade.py) → 주소 ?v 올림
    - 소리: 치어 빵빠레 → 별, ★3 6명의 제네시스(★5 소리) → 다른 소리 (각 파일 줄에서 직접 바꿈) */
 {const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im};
- ['butler','allr','lazy','lazy2','beach'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}_hd.webp?v=1`));
- ['agent','spear'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit_hd.webp?v=1`));
+ ['lazy','lazy2'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}_hd.webp?v=1`));
+ ga('assets/fx/circ/agent_hit.png?v=2','assets/fx/circ/agent6_hit.webp?v=1');   /* 요원 명중: 조준선→총알→폭발 새 그림, 아랫줄은 조준선 가운데를 윗줄에 맞춰 36px 내림 */
+ HITFX.agent=[512,512,6,.663,1.13,'fox',1300,150];HGY.agent=.663;          /* 조준선 가운데가 몸통(발밑 0.5칸 위)에 오게, 6장면 × 0.15초 */
+ /* 2026-12-31 사용자가 새로 뽑은 그림(6장면 512칸)으로 교체 */
+ ga('assets/fx/circ/butler.png?v=5','assets/fx/circ/butler6.webp?v=1');   /* 집사 「신사의 방호」 원: 검은 바탕 → tools/unblack.py 누끼 */
+ CIRC.butler=[512,512,6,.71,1.3];CGY.butler=.71;                          /* 바닥 원 가운데(칸 높이 71%)를 발밑에, 원 폭 약 2.8칸 */
+ ga('assets/fx/circ/spear_hit.png?v=2','assets/fx/circ/spear6_hit.webp?v=1');  /* 창병 돌진: 장면마다 세로 가운데를 맞춰 512×256 띠로 자름 */
+ HITFX.spear=[512,256,6,.5,.9,'dash',1900,120];
+ ga('assets/fx/circ/allr.png?v=5','assets/fx/circ/allr6.webp?v=1');      /* 만능 「만능의 축복」: 윗줄 3장면은 바닥 원 높이를 아랫줄에 맞춰 33px 내림 */
+ CIRC.allr=[512,512,6,.746,1.3];CGY.allr=.746;
+ ga('assets/fx/circ/beach.png?v=5','assets/fx/circ/beach6.webp?v=1');     /* 서핑 「썸머 웨이브」: 윗줄 바닥 원을 16px 내려 아랫줄과 맞춤 */
+ CIRC.beach=[512,512,6,.684,1.15];CGY.beach=.684;                           /* 6장면 × 0.12초 = 예전 돌진 길이 0.72초 */
  ga('assets/fx/hit8.png?v=1','assets/fx/hit8_hd.webp?v=1');
  ['assn','balloon','bfairy','duke','chefb','fixer','scholarb'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['bfairy','scholarb'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
