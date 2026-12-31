@@ -18,8 +18,8 @@
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
- ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber21s.webp?v=1');   /* 베르 「천화난무」: 사용자가 새로 준 칼 + ) 베기 그림(21장면), 앞에서 위·아래 번갈아 5번 베기(swingFx). 예전 바닥 원 지움 */
- HITFX.ber=[384,384,21,.5,1,'swing',200,420,5,370];delete CIRC.ber;
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword.webp?v=1');   /* 베르 「천화난무」: 칼(ber_sword)을 ±75° 호로 6번 계속 휘두름 + 잔상 + ) 베기 물결(ber_arc) + 장미 꽃잎(swingFx). 예전 바닥 원 지움 */
+ HITFX.ber=[360,284,1,.5,1,'swing',180,330,6,335];delete CIRC.ber;
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
