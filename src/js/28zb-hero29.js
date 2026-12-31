@@ -9,7 +9,7 @@
  go=(k,u,r)=>{const fs=h6Fo(u,r);if(D)ufxStart(k,u,fs[0],h6XY(fs));return fs};
 Object.assign(SK,{
  lifebloom:{n:'만개하는 생명의 나무',cd:4,tg:'aa',k:'heal',d:'씨앗·덩굴·생명의 나무. 아군 전체를 공격력 220%만큼 회복하고 나쁜 상태를 모두 해제, 공격력 100% 꽃잎 보호막(3턴) + 3턴간 공격력 증가',
-  f:u=>{if(D)ufxStart('lifebloom',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);h6Cl(a);heal(a,u.atk*2.2);h6Sh(a,u.atk*1,'sonnet',3);a.st.atkUp=Math.max(a.st.atkUp||0,3)});snd('harp','holy','genesis')}},
+  f:u=>{if(D)ufxStart('lifebloom',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);h6Cl(a);heal(a,u.atk*2.2);h6Sh(a,u.atk*1,'sonnet',3);if(a.st.shield&&a.st.shield.src==='sonnet')a.st.shield.at=performance.now()+LBHIT-UCUT;a.st.atkUp=Math.max(a.st.atkUp||0,3)});try{SFX.play('harp');setTimeout(()=>SFX.play('holy'),1300);setTimeout(()=>SFX.play('genesis'),LBHIT-UCUT)}catch(e){}}/* 2026-12-31 사용자 「나무가 다 자란 뒤 타격」: 회복 숫자·보호막·명중 그림·큰 소리를 나무가 다 자란 때(LBHIT)로 */},
  fairyfest:{n:'나비의 향연!',cd:4,tg:'ae',r:4,k:'atk',d:'나비 날개·요정의 가호·나비의 향연. 주변 4칸 적 전체에 112% 피해, 일반 몹은 25% 확률로 1턴 매혹(행동 불가). 체력이 가장 낮은 아군을 공격력 90%만큼 회복하고 2턴간 공격력 증가',
   f:u=>{const fs=go('fairyfest',u,4);fs.forEach(t=>{if(t.hp>0)hit(u,t,.7,{});stn(t,.25);t.aware=true});const lo=h6Al(u).filter(a=>a.hp>0).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];if(lo){heal(lo,u.atk*.9);lo.st.atkUp=Math.max(lo.st.atkUp||0,2)}snd('star','harp','buff')}},
  grandtheory:{n:'완성된 이론!',cd:4,tg:'ae',r:4,k:'atk',d:'지식의 탄환·연구 노트·완성된 이론. 주변 4칸 적 전체에 120% 피해, 50% 확률로 2턴 방어력 감소. 아군 전체 2턴간 공격력 증가',
@@ -18,12 +18,14 @@ Object.assign(SK,{
   f:u=>{const fs=go('dukedance',u,3);fs.forEach(t=>{for(let i=0;i<3&&t.hp>0;i++)hit(u,t,.35,{});if(Math.random()<.3)t.st.armBreak=Math.max(t.st.armBreak||0,2);t.aware=true});h6Al(u).forEach(a=>{a.st.atkUp=Math.max(a.st.atkUp||0,2)});snd('slash','slash','holy')}},
  lockon:{n:'타겟 락온!',cd:4,tg:'ae',r:4,k:'atk',d:'고속 절단·오버클럭·타겟 락온. 3턴간 자신의 공격력을 올리고, 주변 4칸 적 전체를 표식(3턴 방어력 감소)한 뒤 64%씩 2번 피해. 가장 강한 적에게 96% 추가 피해',
   f:u=>{u.st.atkUp=Math.max(u.st.atkUp||0,3);const fs=go('lockon',u,4);fs.forEach(t=>{t.st.armBreak=Math.max(t.st.armBreak||0,3);for(let i=0;i<2&&t.hp>0;i++)hit(u,t,.4,{});t.aware=true});const b=big(fs);if(b&&b.hp>0)hit(u,b,.6,{crit:.15});snd('bolt','cut','slash')}}});
+/* 소넷 나무가 다 자라는 때: 원 그림 21장면 중 16번째(새 그림 5번째 장면). ultCirc는 (길이-0.52초)를 장면 수로 나눠 넘기므로 길이 4.2초 → 약 2.94초 */
+var LBHIT=UCUT+2950;
 const C=(n,who,c,col,c2,o={})=>Object.assign({n,who,gen:1,c,dur:UCUT+3600,d0:UCUT+1700,dt:60,col,c2},o);
-Object.assign(UFX,{lifebloom:C('만개하는 생명의 나무','sonnet',[174,175,170],'#ff8ac8','#f4ffe8',{ally:1,d0:UCUT+1500,dt:50}),
+Object.assign(UFX,{lifebloom:C('만개하는 생명의 나무','sonnet',[174,175,170],'#ff8ac8','#f4ffe8',{ally:1,dur:UCUT+4200,d0:LBHIT,dt:50}),
  fairyfest:C('나비의 향연!','bfairy',[174,175,170],'#c8a0ff','#fff4ff'),grandtheory:C('완성된 이론!','scholarb',[184,185,186],'#a070ff','#f4eaff'),
  dukedance:C('대공의 검무!','duke',[160,167,169],'#6aa0ff','#eef4ff'),lockon:C('타겟 락온!','techw',[184,185,186],'#c070ff','#f8eaff')});
 for(const k of ['lifebloom','fairyfest','grandtheory','dukedance','lockon'])CIRK[k]=1;
-CIRC.sonnet=[268,268,16,.84,.92];CIRC.sonnet_dome=[240,232,4,.86,.9];HITFX.sonnet=[240,232,4,.86,.9,'fox',1300,130];FV.sonnet='?v=1';ACQIMG.sonnet=1;
+CIRC.sonnet=[268,268,16,.84,.92];CIRC.sonnet_dome=[240,232,4,.86,.9];HITFX.sonnet=[240,232,4,.86,.9,'fox',2950,130];FV.sonnet='?v=1';ACQIMG.sonnet=1;
 for(const k of ['bfairy','scholarb','duke','techw']){CIRC[k]=[268,268,12,.84,.92];CIRC[k+'_dome']=[240,232,4,.86,.9];HITFX[k]=[240,232,4,.86,.9,'fox',1300,130];FV[k]='?v=1';ACQIMG[k]=1;SQ7UQ.push(k)}
 Object.assign(ACQL,{sonnet:'정원이 조금 쓸쓸했거든요. …이제부터 여기에도 꽃을 피워 볼게요.',
  bfairy:'안녕하세요! 나비 친구들이 여기가 좋은 곳이래요! 저도 같이 날아다녀도 돼요?',
