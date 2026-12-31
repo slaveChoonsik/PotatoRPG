@@ -80,8 +80,8 @@ ultUse=function(uid){if(!D||!D.lead||D.dlgLock||$('#dlg')||ultLock())return;cons
 
 /* ---------- 타격감: 0.1초 멈춤 · 흔들림 · 흰 번쩍임 ---------- */
 {const _d=draw;draw=function(){if(!D)return _d();const n=performance.now();if(D.hs&&n<D.hs)return;
- for(const p of D.pops||[])if(p.big&&!p.hit&&p.at<=n){p.hit=1;(D.u5b=D.u5b||[]).push({x:p.x,y:p.y,at:n,cfg:p.cfg,P:p5Seeds(14),cr:p.cr});
-  if(!D.hsLast||n-D.hsLast>190){D.hsLast=n;D.hs=n+100;D.wf=n;D.shake={at:n+100,amp:p.cr?9:6};try{SFX.play(p.cr?'boom':'hit')}catch(e){}}}
+ for(const p of D.pops||[])if(p.big&&!p.hit&&p.at<=n){p.hit=1;const BS=D.ufx&&D.ufx.k==='hwaryeon';/* 2026-12-31 베르 베기 중엔 흰 번쩍임·입자 폭발 빼서 베기 그림이 보이게 */if(!BS)(D.u5b=D.u5b||[]).push({x:p.x,y:p.y,at:n,cfg:p.cfg,P:p5Seeds(14),cr:p.cr});
+  if(!D.hsLast||n-D.hsLast>190){D.hsLast=n;D.hs=n+(BS?50:100);if(!BS)D.wf=n;D.shake={at:n+100,amp:p.cr?9:6};try{SFX.play(p.cr?'boom':'hit')}catch(e){}}}
  _d();
  if(D.wf){const e=n-D.wf,a=e<100?.42:.42*(1-(e-100)/130);if(a<=0)D.wf=0;else{const cv=$('#map');if(cv){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.restore()}}}}}
 
