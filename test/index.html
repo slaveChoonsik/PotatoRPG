@@ -856,7 +856,7 @@ body.cutmode .rankb{opacity:0!important;pointer-events:none!important}
 #rkov .rkmsg button,#rkov .rknick button{background:linear-gradient(#c04ab8,#8a2a94);border:.17cqw solid #f0c04a;border-radius:.9cqw;padding:.7cqw 1.8cqw;font-weight:900;font-size:1.45cqw;white-space:nowrap}
 #rkov .rknick{background:#3d1457;font-size:1.3cqw;gap:.6cqw;padding:1cqw;margin-bottom:.8cqw;border-radius:1cqw}#rkov .rknick .row{display:flex;gap:.8cqw}#rkov .rknick input{font-size:max(16px,1.4cqw);padding:.6cqw 1cqw;user-select:text}#rkov .rknick small{font-size:1.15cqw}
 
-#c5cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;pointer-events:none}body.c5on #toast,body.c5on .tutor{opacity:0!important}
+#c5cv,#c5cvOut{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;pointer-events:none}body.c5on #toast,body.c5on .tutor{opacity:0!important}
 /* ===== EP.04 ===== */
 #cutcg.e4inv img{filter:invert(1) saturate(1.1) brightness(.85)!important}
 #e4route{position:fixed;inset:0;z-index:8780;display:flex;align-items:center;justify-content:center;background:rgba(10,4,24,.55);animation:acqPop .25s both}
@@ -7896,7 +7896,7 @@ function jeoArrow(x,u,g,t,dur,e,T){if(!(u&&u.m&&u.m.uq==='jeogyeok'))return;
   x.lineWidth=6;for(const [a,b] of [[0,-1],[0,1],[-1,0],[1,0]]){x.beginPath();x.moveTo(cx+a*rr*.72,cy+b*rr*.72);x.lineTo(cx+a*rr*1.28,cy+b*rr*1.28);x.stroke()}
   if(lock>0){x.globalAlpha=vis*out*lock;x.fillStyle=col;x.font=`900 ${Math.round(R*.09)}px "Nanum Gothic",sans-serif`;x.textAlign='center';x.fillText('LOCK ON',cx,cy-rr-R*.1)}
   x.restore()}
- if(q>=0&&q<200){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';x.globalAlpha=(1-q/200)*.8;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore()}
+ if(q>=0&&q<320){x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';x.globalAlpha=(q<60?uSS(q/60):1-uSS((q-60)/260))*.6;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore()}/* 2027-01-01 저격 명중 번쩍임: 한 번에 하얘지지 않게 0.06초에 올라 0.26초에 빠짐 */
  if(hq>=0&&hq<380){const k=hq/380;x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';x.globalAlpha=(1-k)*(1-k)*.45;x.fillStyle='#ff5a8a';x.fillRect(0,0,W,H);x.restore()}}
 /* 이펙트 그림 장면 사이를 이어 그리기: i번째 → j번째 그림을 k(0~1)만큼 섞어요. 그냥 겹치면 중간에 어두워지므로 작은 캔버스에서 더해(lighter) 만든 뒤 한 번에 그려요.
    gy = 바닥(발밑) 세로 비율. 주면 두 그림의 폭 차이만큼 바닥을 기준으로 크기도 이어져요(커지는 마법진이 툭 커지지 않게) */
@@ -7942,7 +7942,7 @@ function swingFx(x,g,t,dur,e,T,c){const s0=c[6],q=t-s0,out=uSS((dur-e)/600);if(q
   x.save();x.globalAlpha=out*fade*al;x.translate(tx,tipY-lift);x.rotate(Math.PI/2);x.imageSmoothingEnabled=true;x.drawImage(sim,-SLs*.98,-SHs/2,SLs,SHs);
   const glow=q<APP?.35+.25*Math.sin(q/60):q<HIT?.6:q<HIT+500?.9*(1-(q-HIT)/500)+.15:.15+.12*Math.sin(q/120);x.globalCompositeOperation='lighter';x.globalAlpha=out*fade*al*glow;x.drawImage(sim,-SLs*.98,-SHs/2,SLs,SHs);x.restore()}
  // 꽂힘
- const k=q-HIT;if(k>=0){if(!g.dpH){g.dpH=1;try{D.shake={at:now,amp:16};D.hs=now+120;D.wf=now;(D.hsp=D.hsp||[]).push({x:tx,y:ty-T*.2,at:now,row:2,s:2.2,r:0});fxBurst(tx,ty-T*.2,['#ffd070','#ff5030','#ffffff'],14,T*2,600,0,90,3);SFX.play('boom');setTimeout(()=>{try{SFX.play('heavy')}catch(_){}},90)}catch(_){}}
+ const k=q-HIT;if(k>=0){if(!g.dpH){g.dpH=1;try{D.shake={at:now,amp:16};D.hs=now+120;D.wf=now+120;(D.hsp=D.hsp||[]).push({x:tx,y:ty-T*.2,at:now,row:2,s:2.2,r:0});fxBurst(tx,ty-T*.2,['#ffd070','#ff5030','#ffffff'],14,T*2,600,0,90,3);SFX.play('boom');setTimeout(()=>{try{SFX.play('heavy')}catch(_){}},90)}catch(_){}}
   // 바닥에 꽂힐 때 터지는 그림(33번 ber_imp21: 장면마다 원 가운데=칼끝 자리를 칸 (50%,73%)에 맞춤)
   const iim=GIMG('assets/fx/circ/ber_imp21.webp?v=2');if(iim.complete&&iim.naturalWidth){const IN=21,f=k/42;if(f<IN){const fi=Math.floor(f),cw=T*4.4;x.save();x.globalAlpha=out*(f>IN-4?(IN-f)/4:1);fxMix(x,iim,IN,fi,Math.min(IN-1,fi+1),f-fi,tx-cw*.5,ty-cw*.734,cw,cw);x.globalCompositeOperation='lighter';x.globalAlpha*=k<200?.5*(1-k/200):0;if(k<200)fxMix(x,iim,IN,fi,Math.min(IN-1,fi+1),f-fi,tx-cw*.5,ty-cw*.734,cw,cw);x.restore()}}}}
 /* 2026-12-31 요원대머리 「섀도우 피날레」 = 데드아이: 발밑 조준원(CIRC) + 적마다 해골 표식이 차오름(22번) → 차례로 총구 섬광(24번)·탄선 → 해골 깨짐 */
@@ -7961,7 +7961,7 @@ function deadFx(x,g,t,dur,e,T,c){const SHOT=c[6],GAP=c[7]||90,q=t,out=uSS((dur-e
   if(!g['de'+i]){g['de'+i]=1;try{(D.hsp=D.hsp||[]).push({x:tx,y:ty-T*.4,at:now,row:6,s:1.5,r:0});fxBurst(tx,hy,['#d070ff','#f4e0ff','#ffffff'],8,T*1.1,420);uShake(i?2:3.2);SFX.play(i%2?'hit':'crit')}catch(_){}}})}
 function hitGif(x,u,g,t,dur,e,T){const k=u&&u.m&&(uq5(u.m)?uqK(u.m):u.m.uq),c=k&&HITFX[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'_hit.png?v=2');if(!im.complete||!im.naturalWidth)return;if(c[5]==='drop'){try{swingFx(x,g,t,dur,e,T,c)}catch(_){}return}if(c[5]==='deadeye'){try{deadFx(x,g,t,dur,e,T,c)}catch(_){}return}const [fw,fh,n,cy0,cf]=c,cy=HGY[k]||cy0,sw=im.naturalWidth/n,L=g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]],out0=uSS((dur-e)/600);
  const md=c[5],s0=c[6],ft=c[7],RP=md==='rapid',LL=RP?Array.from({length:c[8]||8},()=>L[0]):L;/* 2026-12-31 'rapid': 대상 하나에 검격을 c[8]번 연달아(베르) */LL.forEach(([px,py],i)=>{const st=s0+i*(md==='place'||md==='fox'?0:md==='dash'?140:RP?170:160),q=t-st;if(q<0)return;let fi=Math.floor(q/ft),tl=1;if(fi>=n){const z=(q-n*ft)/420;if(z>=1)return;tl=1-uSS(z);fi=n-1}const fj=Math.min(n-1,fi+1),fk=tl<1?0:q/ft-fi,out=out0*tl;const dw=(md==='place'?T*2.6:T*3.4)/cf,dh=dw*fh/fw;x.save();x.imageSmoothingEnabled=true;x.globalAlpha=out*Math.min(1,q/120);if(md==='dash'||RP){if(RP){const pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1'),qh=q-n*ft*.62,PN=29,PF=18;if(qh>=0&&qh<PN*PF&&pim.complete&&pim.naturalWidth){const pf=Math.floor(qh/PF),pw=T*2.2;x.save();x.globalAlpha=out0*.9;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),qh/PF-pf,px*T+16+(i%2?-1:1)*T*.15-pw/2,py*T+10+(i%3-1)*T*.2-pw/2,pw,pw);x.restore()}}/* 베르 검격이 대상에 닿을 때마다 장미 꽃잎 터짐 */const DU=n*ft,k=Math.min(1,q/DU),sx=(g.ux!=null?g.ux:px)*T+16,sy=(g.uy!=null?g.uy:py)*T+24-(RP?T*1.1:0),tx=px*T+16,ty=py*T+24+(RP?(i%3-1)*T*.22:0),dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy)||1,ox=sx-dx/L*T*.6,oy=sy-dy/L*T*.6,ex=tx+dx/L*T*(RP?(L/T+.6)*.61:1.8),ey=ty+dy/L*T*(RP?(L/T+.6)*.61:1.8),cx=ox+(ex-ox)*k,cy=oy+(ey-oy)*k,W2=dw*1.25,H2=dh*1.25;x.globalAlpha=out*Math.min(1,q/100)*(k>.85?(1-k)/.15:1);x.translate(cx,cy);if(dx<0)x.scale(-1,1);if(RP)x.rotate(Math.atan2(dy,Math.abs(dx)));fxMix(x,im,n,fi,fj,fk,-W2*.7,-H2*.75,W2,H2);x.globalCompositeOperation='lighter';x.globalAlpha*=.35;fxMix(x,im,n,fi,fj,fk,-W2*.7,-H2*.75,W2,H2);if(!g['dk'+i]&&Math.abs(k-.5)<.08){g['dk'+i]=1;try{fxBurst(tx,ty-T*.3,['#90ffb0','#e8fff0','#ffc0e0'],10,T*1.4,500);uShake(1.6)}catch(_){}}x.restore();return}if(md==='fox'){x.translate(px*T+16,py*T+30);fxMix(x,im,n,fi,fj,fk,-dw*1.1/2,-dh*1.1*cy,dw*1.1,dh*1.1);x.globalCompositeOperation='lighter';x.globalAlpha*=.3;fxMix(x,im,n,fi,fj,fk,-dw*1.1/2,-dh*1.1*cy,dw*1.1,dh*1.1);x.restore();return}if(md==='place'){const big=i===0?1.75:1.2,W2=dw*big,H2=dh*big,cx=px*T+16,fy=py*T+30;x.translate(cx,fy);
- const imp=q-500;if(imp>-60&&imp<900){const k=Math.max(0,imp)/900,R=T*(1.2+3.2*Math.sqrt(k))*big;const gr=x.createRadialGradient(0,-T*.4,0,0,-T*.4,R);gr.addColorStop(0,'rgba(255,240,180,.95)');gr.addColorStop(.35,'rgba(255,120,40,.6)');gr.addColorStop(1,'rgba(160,10,10,0)');x.globalCompositeOperation='lighter';x.globalAlpha=out*(1-k)*.9;x.fillStyle=gr;x.beginPath();x.ellipse(0,-T*.4,R,R*.75,0,0,7);x.fill();
+ const imp=q-500;if(imp>-60&&imp<900){const k=Math.max(0,imp)/900,R=T*(1.2+3.2*Math.sqrt(k))*big;const gr=x.createRadialGradient(0,-T*.4,0,0,-T*.4,R);gr.addColorStop(0,'rgba(255,240,180,.95)');gr.addColorStop(.35,'rgba(255,120,40,.6)');gr.addColorStop(1,'rgba(160,10,10,0)');x.globalCompositeOperation='lighter';x.globalAlpha=out*(1-k)*.9*uSS((imp+60)/160);x.fillStyle=gr;x.beginPath();x.ellipse(0,-T*.4,R,R*.75,0,0,7);x.fill();
   x.globalAlpha=out*(1-k);x.strokeStyle='rgba(255,170,80,.9)';x.lineWidth=4*(1-k)+1;x.beginPath();x.ellipse(0,0,R*1.1,R*.38,0,0,7);x.stroke();
   for(let j=0;j<18;j++){const an=j/18*6.283+i,v=T*(1+3.5*k)*big*(.6+.4*((j*37%10)/10));x.fillStyle=j%2?'#ffd070':'#ff5a20';x.fillRect(Math.cos(an)*v-2,-T*.5+Math.sin(an)*v*.55-k*k*T*1.5-2,4,4)}
   x.globalCompositeOperation='source-over'}
@@ -7970,7 +7970,7 @@ function hitGif(x,u,g,t,dur,e,T){const k=u&&u.m&&(uq5(u.m)?uqK(u.m):u.m.uq),c=k&
 /* 2026-12-31 그림 속 원이 칸 가운데서 옆으로 쏠린 시트 보정(칸 폭 비율, 시트 기준 오른쪽 +) */
 const CXO={wbride:.09};
 function ultCirc(x,u,t,e,dur,T,ux,uy,fl){const k=u&&u.m&&(u.m.uq==='lazy'&&(u.m.tr||0)>=3?'lazy2':uq5(u.m)?uqK(u.m):u.m.uq),c=k&&CIRC[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'.png?v='+(k==='dancer'?4:k==='detect'?6:5));if(!im.complete||!im.naturalWidth)return;const [fw,fh,n,cy0,cf]=c,cy=CGY[k]||cy0;
- const a=Math.min(1,t/250)*uSS((dur-e)/900),span=dur-(e-t),ff=Math.min(n-1,Math.max(0,k==='doya'?(t<1260?t/105:12+(t-1260)/380):t/Math.max(90,(span-520)/n)*(n-1)/n)),fi=Math.floor(ff),dw=T*5/cf,dh=dw*fh/fw,sw=im.naturalWidth/n;
+ const a=Math.min(1,t/250)*uSS((dur-e)/900),span=dur-(e-t),ff=Math.min(n-1,Math.max(0,k==='doya'?(t<1260?t/105:12+(t-1260)/380)*(n-1)/15:t/Math.max(90,(span-520)/n)*(n-1)/n)),fi=Math.floor(ff),dw=T*5/cf,dh=dw*fh/fw,sw=im.naturalWidth/n;
  x.save();x.imageSmoothingEnabled=true;x.globalAlpha=a;x.translate(ux,uy+4);if(!!CFLIP[k]!==!!fl)x.scale(-1,1);if(CXO[k])x.translate(CXO[k]*dw,0);fxMix(x,im,n,fi,Math.min(n-1,fi+1),ff-fi,-dw/2,-dh*cy,dw,dh,cy);if(k==='dancer'){x.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const ph=((t/1700)+i/14)%1,px=Math.sin(i*2.3)*dw*.36+Math.sin(t/400+i)*T*.25,py=-ph*dh*1.25,r=T*(.09+.05*((i*7)%3));x.globalAlpha=a*(ph<.15?ph/.15:1-ph)*.9;x.fillStyle=i%2?'#ffc8e0':'#fff0f6';x.save();x.translate(px,py);x.rotate(t/300+i);x.beginPath();x.ellipse(0,0,r,r*.55,0,0,7);x.fill();x.restore()}}x.restore()}
 function circOnly(x,u,e,DUR){if(!u)return;const M=x.getTransform(),W=x.canvas.width,H=x.canvas.height,fade=e<200?e/200:e>DUR-800?uSS((DUR-e)/800):1;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*.66;x.fillStyle='#090712';x.fillRect(0,0,W,H);x.restore();x.save();x.setTransform(M);const [vx,vy]=vpos(u);ultCirc(x,u,e,e,DUR,32,vx*32+16,vy*32+28);drawUnit(x,u,32);x.restore()}
 /* 코쿄 보호막: 아군 몸에 방패 돔(png 시트) — 0~7 생성, 8~11 유지 반복 */
@@ -13795,7 +13795,7 @@ function c5Start(u,k){const m=u.m,q=uqOf(m)||UNIQ[m.uq]||{},n=performance.now();
  document.body.classList.add('ulting','c5on');try{SFX.play('lvup')}catch(e){}setTimeout(()=>{if(D&&D.c5)try{SFX.play('boom')}catch(e){}},420);
  D.c5.T=setTimeout(c5Go,CUT5)}
 function c5Skip(){const c=D&&D.c5;if(!c||c.out)return;c.out=performance.now();clearTimeout(c.T);c.T=setTimeout(c5Go,170)}
-function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;D._cutAt=n;{const cv=document.getElementById('c5cv');if(cv){cv.id='c5cvOut';cv.style.transition='opacity .3s ease-out';requestAnimationFrame(()=>{cv.style.opacity='0'});setTimeout(()=>cv.remove(),340)}}/* 2026-12-25: 컷인 그림이 한 번에 사라지지 않고 0.3초에 걸쳐 흐려짐 */c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
+function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;D._cutAt=n;{const cv=document.getElementById('c5cv');if(cv){cv.id='c5cvOut';cv.style.transition='opacity .45s cubic-bezier(.4,0,.2,1)';requestAnimationFrame(()=>{cv.style.opacity='0'});setTimeout(()=>cv.remove(),500)}}/* 2026-12-25: 컷인 그림이 한 번에 사라지지 않고 흐려짐. 2027-01-01: 이름을 c5cvOut으로 바꾸면 #c5cv 화면 고정 CSS가 빠져 그 자리에서 바로 사라지던 것 → CSS에 c5cvOut도 넣음, 0.45초 */c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
  D.u5={uid:c.uid,cfg:c.cfg,at:n,P:p5Seeds(26)};setTimeout(()=>{if(!D||!D.ufx)document.body.classList.remove('ulting')},3200);
  D.u5run=c.uid;try{if(c.lead&&D.lead&&D.lead.id===c.uid)pSkill(0);else pAllySkill(c.uid,0)}finally{if(D)D.u5run=0}}
 let C5CLICK=0;
@@ -13823,9 +13823,9 @@ ultUse=function(uid){if(!D||!D.lead||D.dlgLock||$('#dlg')||ultLock())return;cons
 /* ---------- 타격감: 0.1초 멈춤 · 흔들림 · 흰 번쩍임 ---------- */
 {const _d=draw;draw=function(){if(!D)return _d();const n=performance.now();if(D.hs&&n<D.hs)return;
  for(const p of D.pops||[])if(p.big&&!p.hit&&p.at<=n){p.hit=1;const BS=D.ufx&&D.ufx.k==='hwaryeon';/* 2026-12-31 베르 베기 중엔 흰 번쩍임·입자 폭발 빼서 베기 그림이 보이게 */if(!BS)(D.u5b=D.u5b||[]).push({x:p.x,y:p.y,at:n,cfg:p.cfg,P:p5Seeds(14),cr:p.cr});
-  if(!D.hsLast||n-D.hsLast>190){D.hsLast=n;D.hs=n+(BS?50:100);if(!BS)D.wf=n;D.shake={at:n+100,amp:p.cr?9:6};try{SFX.play(p.cr?'boom':'hit')}catch(e){}}}
+  if(!D.hsLast||n-D.hsLast>190){D.hsLast=n;D.hs=n+(BS?50:100);if(!BS)D.wf=n+100;/* 2027-01-01 번쩍임은 멈춤(0.1초)이 끝난 뒤에 올라옴 — 멈춘 동안 다 밝아져 있다가 한 번에 튀던 것 */D.shake={at:n+100,amp:p.cr?9:6};try{SFX.play(p.cr?'boom':'hit')}catch(e){}}}
  _d();
- if(D.wf){const e=n-D.wf,a=e<100?.42:.42*(1-(e-100)/130);if(a<=0)D.wf=0;else{const cv=$('#map');if(cv){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.restore()}}}}}
+ if(D.wf){const e=n-D.wf,a=e<60?.42*uSS(e/60):e<110?.42:.42*(1-uSS((e-110)/200));/* 2027-01-01 흰 번쩍임 부드럽게 */if(e>=310)D.wf=0;else if(a>0){const cv=$('#map');if(cv){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.restore()}}}}}
 
 /* ---------- 컷인 그리기 + 지도 위 입자 ---------- */
 {const _c=cutFx;cutFx=function(x,cv){_c(x,cv);if(!D)return;const n=performance.now();
@@ -13841,7 +13841,7 @@ function c5Paint(n){let cv=document.getElementById('c5cv');if(!D||!D.c5||SCREEN!
 const c5Ease=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3),c5In=t=>Math.pow(Math.max(0,Math.min(1,t)),3);
 function c5Draw(x,W,H,c,n){const e=n-c.at,cf=c.cfg,s=Math.min(W,H)/700,out=c.out?Math.min(1,(n-c.out)/170):0,ex=c5In((e-1260)/240),A=1-out,t=e/1000;
  // 1) 화면 어둡게
- x.globalAlpha=A*Math.min(1,e/160)*.86;x.fillStyle='#07040e';x.fillRect(0,0,W,H);
+ x.globalAlpha=A*Math.min(1,e/160)*.86*(1-ex*.25);x.fillStyle='#07040e';x.fillRect(0,0,W,H);
  // 2) 뒤쪽 빛줄기 (캐릭터 색)
  const ox=W*.6,oy=H*.5;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=A*Math.min(1,e/250)*.55*(1-ex);x.translate(ox,oy);x.rotate(t*.35);for(let i=0;i<18;i++){x.rotate(Math.PI*2/18);const g=x.createLinearGradient(0,0,Math.max(W,H),0);g.addColorStop(0,hexA(cf.c2,.6));g.addColorStop(1,hexA(cf.col,0));x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(Math.max(W,H),-Math.max(W,H)*.06);x.lineTo(Math.max(W,H),Math.max(W,H)*.06);x.fill()}x.restore();
  // 3) 대각선 띠
@@ -13875,7 +13875,7 @@ function c5Draw(x,W,H,c,n){const e=n-c.at,cf=c.cfg,s=Math.min(W,H)/700,out=c.out
  // 8) 건너뛰기 안내
  if(e>350&&!c.out){x.save();x.globalAlpha=A*Math.min(1,(e-350)/200)*.75*(1-ex);x.font=`700 ${Math.round(Math.max(11,13*s))}px "Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='right';x.textBaseline='bottom';x.fillStyle='#fff';x.fillText(MOBQ()?'화면을 누르면 건너뛰기':'Z · 클릭으로 건너뛰기',W-14*s,H-10*s);x.restore()}
  // 9) 빠져나갈 때 흰 번쩍임
- const wf=e>1240?Math.max(0,1-(e-1240)/220):0,of=out?Math.max(0,1-out):0;if(wf||c.out){x.globalAlpha=Math.max(wf*.75,c.out?of*.45:0);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
+ const wf=e<1220?0:e<1300?uSS((e-1220)/80)*.8:Math.max(0,1-uSS((e-1300)/300))*.8,/* 2027-01-01 끝 번쩍임: 한 번에 하얘지지 않고 0.08초에 올라 0.3초에 걸쳐 빠짐 */of=out?Math.max(0,1-out):0;if(wf||c.out){x.globalAlpha=Math.max(wf*.75,c.out?of*.45:0);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
  x.globalAlpha=1}
 /* ===== 2초월 고유 특성 (2026-12-23 사용자 확정) =====
  - 용병마다 2초월부터 고유 특성 하나. 2초월의 【선제의 기운】은 그대로 두고 그 위에 더함.
@@ -21476,6 +21476,24 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  }
+/* ===== 2027-01-01 ★5 궁극기 장면 수 늘리기 (사용자 「프레임 끊겨 보이는 거 자연스럽게 못 이어?」) =====
+   tools/tween.py(움직임 흐름으로 사이 장면 만들기)로
+   - 16장 원(휴대용티슈·블화·삼도천춘식·코쿄·청월·블러프·라파엘·도야·뮤디) → 46장
+   - 16장 명중(청월·블러프·도야) → 46장, 라파엘 8 → 22, 소넷 4 → 13
+   - 21장(도트·카프네·저격·슈슈·석주·아이·소넷, 슈슈 명중) → 41장
+   원은 궁극기 길이에 맞춰 퍼지므로 장면 수만 바꾸면 되고, 명중은 전체 길이가 같게 장면 시간(c[7])을 줄임.
+   도야 원은 18-fx ultCirc의 시간표(16장 기준)를 (n-1)/15배로. */
+{const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im},C='assets/fx/circ/';
+ const c46=['tissue','noel','chunsik','kokyo','gumiho','bluff','raphael','doya','mudi'];
+ c46.forEach(k=>{if(!CIRC[k])return;ga(C+k+'.png?v=5',C+k+'46.webp?v=1');CIRC[k]=[CIRC[k][0],CIRC[k][1],46,CIRC[k][3],CIRC[k][4]]});
+ ga(C+'chunsik.png?v=6',C+'chunsik46.webp?v=1');
+ const c41=['gungsung','kafne','jeogyeok','shushu','seokju','ai','sonnet'];
+ c41.forEach(k=>{if(!CIRC[k]||CIRC[k][2]!==21)return;ga(C+k+'.png?v=5',C+k+'41.webp?v=1');CIRC[k]=[CIRC[k][0],CIRC[k][1],41,CIRC[k][3],CIRC[k][4]]});
+ const hs=(k,file,n)=>{const h=HITFX[k];if(!h||typeof h[7]!=='number')return;ga(C+k+'_hit.png?v=2',C+file+'?v=1');const n0=h[2],o=h.slice();o[2]=n;o[7]=h[7]*n0/n;HITFX[k]=o};
+ hs('gumiho','gumiho46_hit.webp',46);hs('bluff','bluff46_hit.webp',46);hs('doya','doya46_hit.webp',46);
+ hs('raphael','raphael22_hit.webp',22);hs('shushu','shushu41_hit.webp',41);
+ {const h=HITFX.sonnet;if(h){const o=h.slice();o[7]=h[7]*h[2]/13;o[2]=13;HITFX.sonnet=o;ga(C+'sonnet_hit.png?v=2',C+'sonnet13_hit.webp?v=1')}}
+}
 /* ===================== 새 보스 점검 고침 (2026-12-30 사용자 「네 가지 다 고치기」) =====================
    ① 알파·베타: 그로기·예고 중에 체력이 75%·50% 선을 넘어 「주인공은 나야!」·2막을 건너뛰던 것 → 그 장면이 나올 때까지 체력이 그 선 밑으로 안 내려감
    ② 알파·베타: 보스전 전에 베타만 따로 맞아 쓰러지던 것(보상 한 번 더) → 보스전 전 베타는 피해를 안 받고, 건드리면 알파도 깨어남

@@ -53,7 +53,7 @@ function c5Start(u,k){const m=u.m,q=uqOf(m)||UNIQ[m.uq]||{},n=performance.now();
  document.body.classList.add('ulting','c5on');try{SFX.play('lvup')}catch(e){}setTimeout(()=>{if(D&&D.c5)try{SFX.play('boom')}catch(e){}},420);
  D.c5.T=setTimeout(c5Go,CUT5)}
 function c5Skip(){const c=D&&D.c5;if(!c||c.out)return;c.out=performance.now();clearTimeout(c.T);c.T=setTimeout(c5Go,170)}
-function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;D._cutAt=n;{const cv=document.getElementById('c5cv');if(cv){cv.id='c5cvOut';cv.style.transition='opacity .3s ease-out';requestAnimationFrame(()=>{cv.style.opacity='0'});setTimeout(()=>cv.remove(),340)}}/* 2026-12-25: 컷인 그림이 한 번에 사라지지 않고 0.3초에 걸쳐 흐려짐 */c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
+function c5Go(){if(!D||!D.c5)return;const c=D.c5,n=performance.now();clearTimeout(c.T);D.c5=null;D._cutAt=n;{const cv=document.getElementById('c5cv');if(cv){cv.id='c5cvOut';cv.style.transition='opacity .45s cubic-bezier(.4,0,.2,1)';requestAnimationFrame(()=>{cv.style.opacity='0'});setTimeout(()=>cv.remove(),500)}}/* 2026-12-25: 컷인 그림이 한 번에 사라지지 않고 흐려짐. 2027-01-01: 이름을 c5cvOut으로 바꾸면 #c5cv 화면 고정 CSS가 빠져 그 자리에서 바로 사라지던 것 → CSS에 c5cvOut도 넣음, 0.45초 */c5Paint();D.busy=false;document.body.classList.remove('c5on');C5CLICK=n;
  D.u5={uid:c.uid,cfg:c.cfg,at:n,P:p5Seeds(26)};setTimeout(()=>{if(!D||!D.ufx)document.body.classList.remove('ulting')},3200);
  D.u5run=c.uid;try{if(c.lead&&D.lead&&D.lead.id===c.uid)pSkill(0);else pAllySkill(c.uid,0)}finally{if(D)D.u5run=0}}
 let C5CLICK=0;
@@ -81,9 +81,9 @@ ultUse=function(uid){if(!D||!D.lead||D.dlgLock||$('#dlg')||ultLock())return;cons
 /* ---------- 타격감: 0.1초 멈춤 · 흔들림 · 흰 번쩍임 ---------- */
 {const _d=draw;draw=function(){if(!D)return _d();const n=performance.now();if(D.hs&&n<D.hs)return;
  for(const p of D.pops||[])if(p.big&&!p.hit&&p.at<=n){p.hit=1;const BS=D.ufx&&D.ufx.k==='hwaryeon';/* 2026-12-31 베르 베기 중엔 흰 번쩍임·입자 폭발 빼서 베기 그림이 보이게 */if(!BS)(D.u5b=D.u5b||[]).push({x:p.x,y:p.y,at:n,cfg:p.cfg,P:p5Seeds(14),cr:p.cr});
-  if(!D.hsLast||n-D.hsLast>190){D.hsLast=n;D.hs=n+(BS?50:100);if(!BS)D.wf=n;D.shake={at:n+100,amp:p.cr?9:6};try{SFX.play(p.cr?'boom':'hit')}catch(e){}}}
+  if(!D.hsLast||n-D.hsLast>190){D.hsLast=n;D.hs=n+(BS?50:100);if(!BS)D.wf=n+100;/* 2027-01-01 번쩍임은 멈춤(0.1초)이 끝난 뒤에 올라옴 — 멈춘 동안 다 밝아져 있다가 한 번에 튀던 것 */D.shake={at:n+100,amp:p.cr?9:6};try{SFX.play(p.cr?'boom':'hit')}catch(e){}}}
  _d();
- if(D.wf){const e=n-D.wf,a=e<100?.42:.42*(1-(e-100)/130);if(a<=0)D.wf=0;else{const cv=$('#map');if(cv){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.restore()}}}}}
+ if(D.wf){const e=n-D.wf,a=e<60?.42*uSS(e/60):e<110?.42:.42*(1-uSS((e-110)/200));/* 2027-01-01 흰 번쩍임 부드럽게 */if(e>=310)D.wf=0;else if(a>0){const cv=$('#map');if(cv){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.restore()}}}}}
 
 /* ---------- 컷인 그리기 + 지도 위 입자 ---------- */
 {const _c=cutFx;cutFx=function(x,cv){_c(x,cv);if(!D)return;const n=performance.now();
@@ -99,7 +99,7 @@ function c5Paint(n){let cv=document.getElementById('c5cv');if(!D||!D.c5||SCREEN!
 const c5Ease=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3),c5In=t=>Math.pow(Math.max(0,Math.min(1,t)),3);
 function c5Draw(x,W,H,c,n){const e=n-c.at,cf=c.cfg,s=Math.min(W,H)/700,out=c.out?Math.min(1,(n-c.out)/170):0,ex=c5In((e-1260)/240),A=1-out,t=e/1000;
  // 1) 화면 어둡게
- x.globalAlpha=A*Math.min(1,e/160)*.86;x.fillStyle='#07040e';x.fillRect(0,0,W,H);
+ x.globalAlpha=A*Math.min(1,e/160)*.86*(1-ex*.25);x.fillStyle='#07040e';x.fillRect(0,0,W,H);
  // 2) 뒤쪽 빛줄기 (캐릭터 색)
  const ox=W*.6,oy=H*.5;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=A*Math.min(1,e/250)*.55*(1-ex);x.translate(ox,oy);x.rotate(t*.35);for(let i=0;i<18;i++){x.rotate(Math.PI*2/18);const g=x.createLinearGradient(0,0,Math.max(W,H),0);g.addColorStop(0,hexA(cf.c2,.6));g.addColorStop(1,hexA(cf.col,0));x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(Math.max(W,H),-Math.max(W,H)*.06);x.lineTo(Math.max(W,H),Math.max(W,H)*.06);x.fill()}x.restore();
  // 3) 대각선 띠
@@ -133,5 +133,5 @@ function c5Draw(x,W,H,c,n){const e=n-c.at,cf=c.cfg,s=Math.min(W,H)/700,out=c.out
  // 8) 건너뛰기 안내
  if(e>350&&!c.out){x.save();x.globalAlpha=A*Math.min(1,(e-350)/200)*.75*(1-ex);x.font=`700 ${Math.round(Math.max(11,13*s))}px "Nanum Gothic","Malgun Gothic",sans-serif`;x.textAlign='right';x.textBaseline='bottom';x.fillStyle='#fff';x.fillText(MOBQ()?'화면을 누르면 건너뛰기':'Z · 클릭으로 건너뛰기',W-14*s,H-10*s);x.restore()}
  // 9) 빠져나갈 때 흰 번쩍임
- const wf=e>1240?Math.max(0,1-(e-1240)/220):0,of=out?Math.max(0,1-out):0;if(wf||c.out){x.globalAlpha=Math.max(wf*.75,c.out?of*.45:0);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
+ const wf=e<1220?0:e<1300?uSS((e-1220)/80)*.8:Math.max(0,1-uSS((e-1300)/300))*.8,/* 2027-01-01 끝 번쩍임: 한 번에 하얘지지 않고 0.08초에 올라 0.3초에 걸쳐 빠짐 */of=out?Math.max(0,1-out):0;if(wf||c.out){x.globalAlpha=Math.max(wf*.75,c.out?of*.45:0);x.fillStyle='#fff';x.fillRect(0,0,W,H)}
  x.globalAlpha=1}
