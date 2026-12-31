@@ -101,7 +101,7 @@ function kbIllu(u){const L=kbLead();if(!L)return false;const b0=Math.random()*7,
       동료 AI는 의식 동안 여우신 대신 구슬을 노림(aAI 감쌈).
    ② 강림(실시간 KBDS ms, 28z-cafegame sggBegin 틀): 하늘이 갈라지고 거대한 천호가 내려옴 → 결계 안으로 → 맵 전체 폭발, 결계 안만 무사. 결계 둘레 1칸 동료는 마지막에 뛰어듦.
    ③ 3턴 탈진. 그림 assets/boss/kb_{orb,dome,desc,sky}.webp (tools/kboss/fx2.py) */
-const KBDS=5000,KBRT=5,KBON=3,KBOH=.025,KBPULL=1;
+const KBDS=7000,KBIMP=2400,KBRT=5,KBON=3,KBOH=.025,KBPULL=1;
 const kbIm2=k=>{const im=GIMG('assets/boss/kb_'+k+'.webp?v=1');return im.complete&&im.naturalWidth?im:null};
 const KB2N={orb:12,dome:12,desc:6};
 function kbS2(x,k,fr,cx,cy,w,o={}){const im=kbIm2(k);if(!im)return false;const n=KB2N[k]||1,fw=im.width/n,fh=im.height,h=w*fh/fw;x.save();if(o.a!=null)x.globalAlpha*=Math.max(0,Math.min(1,o.a));if(o.add)x.globalCompositeOperation='lighter';
@@ -119,7 +119,7 @@ function kbDescend(u){if(D.warn&&D.warn.u===u.id)D.warn=null;u.kbGh=null;const P
  dlog(`${u.name}이(가) 천호강림 의식을 시작했어요! 여우구슬 ${P.length}개를 부수면 수호 결계가 생겨요 · ${KBRT}턴 뒤 강림`,'red');return true}
 /* 의식 진행: 구슬이 부서지면 결계 · 턴이 다 되면 강림 */
 function kbRiteTick(b){const R=D.kbRite;if(!R||R.b!==b.id||D.sgg)return;const now=performance.now();
- for(const z of D.kbOrbs||[]){if(z.kbGone)continue;if(z.hp<=0||!z.on||!D.units.includes(z)){z.kbGone=1;D.kbZ.push({x:z.x,y:z.y,at:now});kbFx({k:'orbx2',x:z.x,y:z.y,at:now,dur:900});SFX.play('boom');dlog('여우구슬이 부서지고 수호 결계가 생겼어요!','ok')}}
+ for(const z of D.kbOrbs||[]){if(z.kbGone)continue;if(z.hp<=0||!z.on||!D.units.includes(z)){z.kbGone=1;D.kbZ.push({x:z.x,y:z.y,at:now});kbFx({k:'orbx2',x:z.x,y:z.y,at:now,dur:1600});SFX.play('boom');kbCap('수호 결계 생성!','#bff3ff',`남은 구슬 ${(D.kbOrbs||[]).filter(o=>!o.kbGone).length}개`);dlog('여우구슬이 부서지고 수호 결계가 생겼어요!','ok')}}
  if(D.turn>=R.end&&!(D.warn&&D.warn.u===b.id)){for(const z of D.kbOrbs||[])if(!z.kbGone&&z.on&&z.hp>0){z.on=false;z.hp=0;z.kbGone=1;kbFx({k:'orbfade',x:z.x,y:z.y,at:now,dur:700})}D.kbRite=null;b.kbRiteOn=0;b.kbFallT=D.turn;kbFall(b)}}
 function kbFall(u){const safe=D.kbZ.flatMap(z=>kbZoneCells(z.x,z.y));
  dlog(D.kbZ.length?`하늘이 갈라져요! ${KBDS/1000}초 안에 수호 결계 안으로 들어가세요`:'수호 결계가 하나도 없어요! 버티는 수밖에 없어요','red');
@@ -127,12 +127,24 @@ function kbFall(u){const safe=D.kbZ.flatMap(z=>kbZoneCells(z.x,z.y));
   tick(G){const left=KBDS-G.t,s=Math.ceil(left/1000);if(s!==G.sec&&s>0){G.sec=s;SFX.play(s<=2?'warn':'ui')}if(left<=0)kbDescBoom(G)}},'하늘이여, 열려라.')}
 function kbDescBoom(G){const b=G.b,S=G.safe,inS=(x,y)=>S.some(([a,c])=>a===x&&c===y);
  for(const a of onMap('a')){if(inS(a.x,a.y)||a===D.lead)continue;const z=D.kbZ.find(z=>Math.max(Math.abs(a.x-z.x),Math.abs(a.y-z.y))<=1+KBPULL);if(!z)continue;const q=kbZoneCells(z.x,z.y).find(([x,y])=>!occAt(x,y));if(q){const fc=a.face;stepUnit(a,q[0],q[1]);a.face=fc}}
- const V=onMap('a').filter(a=>!inS(a.x,a.y)),[cx,cy]=bCen(b),now=performance.now();sggEnd(G);if(!D)return;b.inv=0;
- D.kbImp=now;kbFx({k:'burst',x:cx,y:cy,at:now+120,dur:1400,big:1});D.kbFlash=now;for(const z of D.kbZ)z.hitAt=now;
- SFX.play('boom');SFX.play('boom');D.shake={at:now,amp:15};
- if(V.length){sgHit(b,V.map(a=>[a.x,a.y]),KBM.burst*(D.kbZ.length?1:.75),'천호강림',()=>160);dlog(`${V.length}명이 천호강림에 휩쓸렸어요!`,'red')}else{dlog('모두 수호 결계 안에서 버텼어요!','ok');SFX.play('heal')}
- if(!D)return;b.down=3;b.brk=0;b.lastW=D.turn+3;dpop(b.id,'탈진!','crit');dlog(`${b.name}이(가) 힘을 다 써서 쓰러졌어요! 3턴 동안 공격 기회 · 받는 피해 ×1.5`,'gold');
- {const W0=D;setTimeout(()=>{if(D===W0){D.kbZ=[];kbSay(b,'…이 정도는 인정해 주마.',3,100)}},2200)}if(V.length)sggSettle(600);hud();draw()}
+ const V=onMap('a').filter(a=>!inS(a.x,a.y)),[cx,cy]=bCen(b),now=performance.now();sggEnd(G);if(!D)return;
+ /* 1) 천호가 땅에 내려앉음 — 천천히 */
+ D.kbImp=now;D.busy=true;SFX.play('boom');D.shake={at:now,amp:8};kbCap('천호강림!!','#ffe27a','');
+ const W0=D,T1=900;
+ /* 2) 빛이 터짐 · 결계 밖 피해 */
+ setTimeout(()=>{if(D!==W0)return;const t=performance.now();kbFx({k:'burst',x:cx,y:cy,at:t,dur:2200,big:1});D.kbFlash=t;for(const z of D.kbZ)z.hitAt=t;SFX.play('boom');SFX.play('boom');D.shake={at:t,amp:16};
+  if(V.length){sgHit(b,V.map(a=>[a.x,a.y]),KBM.burst*(D.kbZ.length?1:.75),'천호강림',()=>200);dlog(`${V.length}명이 천호강림에 휩쓸렸어요!`,'red');kbCap(`${V.length}명이 휩쓸렸다!`,'#ff8a9a','수호 결계 밖에 있었어요')}
+  else{dlog('모두 수호 결계 안에서 버텼어요!','ok');SFX.play('heal');kbCap('결계가 막아냈다!','#bff3ff','모두 무사해요')}hud();draw()},T1);
+ /* 3) 여우신 탈진 */
+ setTimeout(()=>{if(D!==W0)return;b.inv=0;b.down=3;b.brk=0;b.lastW=D.turn+3;dpop(b.id,'탈진!','crit');dlog(`${b.name}이(가) 힘을 다 써서 쓰러졌어요! 3턴 동안 공격 기회 · 받는 피해 ×1.5`,'gold');kbCap('여우신 탈진!','#ffd36a','3턴 동안 받는 피해 ×1.5 — 지금 공격!');D.busy=false;hud();draw()},T1+KBIMP);
+ setTimeout(()=>{if(D===W0){D.kbZ=[];kbSay(b,'…이 정도는 인정해 주마.',3,100)}},T1+KBIMP+2400);
+ hud();draw()}
+/* 화면 가운데 큰 자막 — 무슨 일이 일어났는지 */
+function kbCap(t,c,sub){if(D)D.kbCap={t,c,sub,at:performance.now()}}
+function kbCapDraw(x,cv){const C=D.kbCap;if(!C)return;const e=performance.now()-C.at,L=2200;if(e>L){D.kbCap=null;return}const W=cv.width,H=cv.height,s=Math.min(W,H)/720,a=e<200?e/200:e>L-400?(L-e)/400:1,sc=e<200?1.25-.25*e/200:1;
+ x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.textAlign='center';x.textBaseline='middle';const y=H*.28;x.fillStyle='rgba(30,8,30,.55)';x.fillRect(0,y-46*s,W,(C.sub?100:76)*s);
+ const tx=(t,Y,px,col)=>{x.font=`900 ${Math.round(px)}px ${BFONT}`;x.lineJoin='round';x.lineWidth=px*.26;x.strokeStyle='#3a0820';x.strokeText(t,W/2,Y);x.fillStyle=col;x.fillText(t,W/2,Y)};
+ tx(C.t,y-8*s,44*s*sc,C.c);if(C.sub)tx(C.sub,y+34*s,20*s,'#fff');x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
 {const _r=reap;reap=function(){const r=_r.apply(this,arguments);try{if(D&&D.kbRite){const b=D.units.find(z=>z.id===D.kbRite.b);if(b)kbRiteTick(b)}}catch(e){console.error(e)}return r}}
 /* 의식 동안 여우신은 행동 안 함 · 동료는 구슬부터 */
 {const _t=bossTurn;bossTurn=function(u){if(u&&u.type==='kboss'&&D&&(D.sgg||u.kbFallT===D.turn))return true;if(u&&u.type==='kboss'&&D&&u.kbRiteOn){kbRiteTick(u);if(u.kbRiteOn){dpop(u.id,'의식 중','skill');return true}return true}return _t.apply(this,arguments)}}
@@ -143,7 +155,7 @@ function kbDescBoom(G){const b=G.b,S=G.safe,inS=(x,y)=>S.some(([a,c])=>a===x&&c=
  kbS2(x,'orb',fr,(vx+.5)*T+sh,(vy+.5)*T-T*.35+Math.sin(now/300)*3,T*2.1*born,{a:born});const R=D.kbRite;if(R)alBadge(x,(vx+.5)*T,(vy+.5)*T-T*1.7,Math.max(0,R.end-D.turn));return true}}
 /* 바닥: 결계 자리 · 위험 */
 function kbZoneDraw(x,T,now){for(const z of D.kbZ||[]){const e=now-z.at,cx=(z.x+.5)*T,cy=(z.y+.5)*T,w=T*3.9;let fr,a=1;
-  if(z.hitAt){const k=(now-z.hitAt)/1500;if(k>=1){a=Math.max(0,1-(k-1)*1.5);fr=7}else fr=8+Math.min(3,Math.floor(k*4))}else fr=e<600?Math.floor(e/150):4+Math.floor(now/200)%4;
+  if(z.hitAt){const k=(now-z.hitAt)/2800;if(k>=1){a=Math.max(0,1-(k-1)*1.5);fr=7}else fr=8+Math.min(3,Math.floor(k*4))}else fr=e<1000?Math.floor(e/250):4+Math.floor(now/240)%4;
   if(a>0)kbS2(x,'dome',fr,cx,cy+T*.35,w,{ay:.72,a:a*.92})}}
 function kbDescFloor(x,T,now,G){const p=G.st==='run'?Math.min(1,G.t/KBDS):0,L=D.lead,inS=(X,Y)=>G.safe.some(([a,c])=>a===X&&c===Y);
  if(!G.dz||G.dzAt!==L.x+','+L.y){G.dzAt=L.x+','+L.y;G.dz=[];for(let X=L.x-16;X<=L.x+16;X++)for(let Y=L.y-10;Y<=L.y+10;Y++)if(dWalk(X,Y)&&!inS(X,Y))G.dz.push([X,Y])}
@@ -151,16 +163,16 @@ function kbDescFloor(x,T,now,G){const p=G.st==='run'?Math.min(1,G.t/KBDS):0,L=D.
 /* 위: 내려오는 천호(바닥 = 여우신 발밑, 장면 0→4가 점점 가까워짐) */
 function kbDescTop(x,T,now,G){const b=G.b;if(!b)return;const p=G.st==='run'?Math.min(1,G.t/KBDS):0,[cx,cy]=bCen(b),X=kbCx(cx)*T,Y=(cy+1.6)*T,w=T*(6+3*p),q=Math.min(3.999,p*4),i=Math.floor(q),k=q-i;
  x.save();x.globalAlpha=Math.min(1,.4+p);kbS2(x,'desc',i,X,Y,w,{ay:1,a:1-k*.5});if(k>.05)kbS2(x,'desc',i+1,X,Y,w,{ay:1,a:k});x.restore()}
-function kbImpTop(x,T,now){const e=now-(D.kbImp||0);if(e<0||e>900)return;const b=D.units.find(z=>z.type==='kboss');if(!b)return;const [cx,cy]=bCen(b);kbS2(x,'desc',e<300?4:5,kbCx(cx)*T,(cy+1.6)*T,T*9,{ay:1,a:e<500?1:(900-e)/400})}
+function kbImpTop(x,T,now){const e=now-(D.kbImp||0),L=900+KBIMP;if(!D.kbImp||e<0||e>L)return;const b=D.units.find(z=>z.type==='kboss');if(!b)return;const [cx,cy]=bCen(b),fall=Math.min(1,e/900),ease=1-Math.pow(1-fall,3);kbS2(x,'desc',e<900?4:5,kbCx(cx)*T,(cy+1.6)*T-(1-ease)*T*2,T*(9+ease*1.5),{ay:1,a:e<L-700?1:(L-e)/700})}
 /* 화면: 하늘이 갈라짐 · 남은 시간 */
 function kbSkyDraw(x,cv,a){const im=kbIm2('sky');if(!im)return;const W=cv.width,h=W*im.height/im.width;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.imageSmoothingEnabled=true;x.drawImage(im,0,-h*.08,W,h);x.restore()}
 function kbDescHud(x,cv,G){const now=performance.now(),W=cv.width,H=cv.height,s=Math.min(W,H)/720,p=G.st==='run'?G.t/KBDS:0;
- x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(40,10,40,${.1+.2*p})`;x.fillRect(0,0,W,H);x.restore();kbSkyDraw(x,cv,Math.min(1,.3+G.t/600));
+ x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(40,10,40,${.1+.2*p})`;x.fillRect(0,0,W,H);x.restore();kbSkyDraw(x,cv,Math.min(1,.25+G.t/1600));
  x.save();x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='middle';const txt=(t,X,Y,px,c)=>{x.font=`900 ${Math.round(px)}px ${BFONT}`;x.lineJoin='round';x.lineWidth=px*.28;x.strokeStyle='#4a0c28';x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y)};
  if(G.st!=='intro'){txt(G.tip,W/2,H*.36,28*s*(1+.04*Math.sin(now/90)),'#fff2a8');if(G.st==='run'){const left=Math.max(0,(KBDS-G.t)/1000),hot=left<=2;txt(left.toFixed(1),W/2,H*.44,(hot?58:46)*s*(hot?1+.1*Math.sin(now/60):1),hot?'#ff6a7a':'#ffffff')}}
  x.restore();x.textAlign='start';x.textBaseline='alphabetic'}
-{const _s=bossScreen;bossScreen=function(x,cv){_s.apply(this,arguments);if(!D)return;try{const G=D.sgg;if(G&&G.k==='kbdesc')kbDescHud(x,cv,G);else if(D.kbRite)kbSkyDraw(x,cv,.22+.08*Math.sin(performance.now()/300));
-  if(D.kbFlash){const e=(performance.now()-D.kbFlash)/800;if(e>=1)D.kbFlash=0;else{x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(255,250,235,${.9*(1-e)})`;x.fillRect(0,0,cv.width,cv.height);x.restore()}}}catch(e){console.error(e)}}}
+{const _s=bossScreen;bossScreen=function(x,cv){_s.apply(this,arguments);if(!D)return;try{kbCapDraw(x,cv);const G=D.sgg;if(G&&G.k==='kbdesc')kbDescHud(x,cv,G);else if(D.kbRite)kbSkyDraw(x,cv,.22+.08*Math.sin(performance.now()/300));
+  if(D.kbFlash){const e=(performance.now()-D.kbFlash)/800;if(e>=1)D.kbFlash=0;else{x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(255,250,235,${.55*(1-e)})`;x.fillRect(0,0,cv.width,cv.height);x.restore()}}}catch(e){console.error(e)}}}
 
 /* ===== 막·순서 ===== */
 function kbActChk(u){if(D.warn&&D.warn.u===u.id)return;const r=u.hp/u.maxhp,n=r<=.35?3:r<=.7?2:1;if(n<=(u.act||1))return;u.act=n;u.kbI=0;u.kbCyc=0;
@@ -219,7 +231,7 @@ function kbTop(x,T,now){const W=D.warn,b=D.units.find(z=>z.type==='kboss'&&z.on&
   if(f.k==='orbx')kbS(x,1,6+Math.min(1,Math.floor(e*2)),kbCx(f.x)*T,kbCx(f.y)*T,T*2,{r:f.a-Math.PI,a:1-e*.3});
   else if(f.k==='slash'){const u=D.units.find(z=>z.id===f.u);if(!u)continue;const [cx,cy]=bCen(u),[dx,dy]=D4[f.fi];const r=f.fi===1?0:f.fi===3?0:f.fi===0?Math.PI/2:-Math.PI/2;kbS(x,2,Math.min(3,Math.floor(e*4)),kbCx(cx+dx*2.2)*T,kbCx(cy+dy*2.2)*T,T*4.2,{r,sx:f.fi===1||f.fi===0?-1:1})}
   else if(f.k==='sealx')kbS(x,4,Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T,T*3.6,{ay:.72});
-  else if(f.k==='orbx2')kbS2(x,'orb',8+Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T-T*.35,T*2.3);
+  else if(f.k==='orbx2')kbS2(x,'orb',e<.35?6+Math.floor(e/.175):8+Math.min(3,Math.floor((e-.35)/.65*4)),(f.x+.5)*T,(f.y+.5)*T-T*.35,T*2.3);
   else if(f.k==='orbfade')kbS2(x,'orb',0,(f.x+.5)*T,(f.y+.5)*T-T*.35,T*2.1,{a:1-e});
   else if(f.k==='rain')kbS(x,8,e<.45?1:e<.7?2:3,(f.x+.5)*T,(f.y+.5)*T,T*2.2,{ay:.74,a:e>.8?(1-e)*5:1});
   else if(f.k==='pillarx')kbS(x,8,1+Math.min(4,Math.floor(e*5)),(f.x+.5)*T,(f.y+.5)*T,T*3.2,{ay:.74});
