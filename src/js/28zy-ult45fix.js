@@ -18,8 +18,8 @@
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
- ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword2.webp?v=1');   /* 베르 「천화난무」: 받은 칼 그림(ber_sword2)으로 들기→내려치기→멈칫→따라 휘두르기 4번 + 초승달 자국(swingFx). 예전 바닥 원 지움 */
- HITFX.ber=[900,282,1,.5,1,'swing',160];delete CIRC.ber;
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_iai16.webp?v=1');   /* 베르 「천화난무」 최종안: 화면을 가르는 일섬(swingFx 'iai': 선 ber_iai16 + 베인 자국 ber_cut21 + 장미 꽃잎). 예전 바닥 원 지움 */
+ HITFX.ber=[1000,115,16,.5,1,'iai',0];if(UFX.hwaryeon){UFX.hwaryeon.d0=UCUT+620;UFX.hwaryeon.dt=18;UFX.hwaryeon.dur=UCUT+1800}   /* 숫자는 베는 순간 한꺼번에, 연출 길이 2.3→1.8초 */delete CIRC.ber;
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
