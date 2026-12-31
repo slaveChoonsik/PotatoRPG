@@ -6,10 +6,12 @@
    - ★4 6명(바나나·라면·신부·광대·빙결·A20)의 제네시스 소리 → 다른 소리 (각 파일에서 직접) */
 {const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im};
  /* 2026-12-31 슈슈 새 그림(사용자가 새로 뽑음): 6장면 512칸. 원 shushu6.webp, 명중 shushu6_hit.webp(흰 체크무늬 바탕 → tools/unwhite.py 누끼) */
- ga('assets/fx/circ/shushu.png?v=5','assets/fx/circ/shushu6.webp?v=1');
- ga('assets/fx/circ/shushu_hit.png?v=2','assets/fx/circ/shushu6_hit.webp?v=1');
- CIRC.shushu=[512,512,6,.684,1.1];CGY.shushu=.684;   /* 바닥 원 가운데(칸 높이 68%)를 발밑에, 원 폭 약 3칸 */
- HITFX.shushu=[512,512,6,.74,1.1,'fox',1800,140];HGY.shushu=.74;   /* 6장면 × 0.14초 = 예전 길이 0.84초 */
- ['parade','angel4','shark','banana','ramen','ai','uniform','rapper','fight','wbride','pierrot','icemage','sonnet','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
+ ga('assets/fx/circ/shushu.png?v=5','assets/fx/circ/shushu21.webp?v=1');
+ ga('assets/fx/circ/shushu_hit.png?v=2','assets/fx/circ/shushu21_hit.webp?v=1');
+ CIRC.shushu=[384,384,21,.684,1.1];CGY.shushu=.684;   /* 바닥 원 가운데(칸 높이 68%)를 발밑에, 원 폭 약 3칸 */
+ HITFX.shushu=[384,384,21,.74,1.1,'fox',1800,40];HGY.shushu=.74;   /* 21장면 × 0.04초 = 예전 길이 0.84초 */
+ ga('assets/fx/circ/sonnet.png?v=5','assets/fx/circ/sonnet21.webp?v=1');   /* 소넷 「만개하는 생명의 나무」 새 그림(tools/newfx.py: 바닥 원 맞춤 + 21장면) */
+ CIRC.sonnet=[384,384,21,.678,1.25];CGY.sonnet=.678;
+ ['parade','angel4','shark','banana','ramen','ai','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
