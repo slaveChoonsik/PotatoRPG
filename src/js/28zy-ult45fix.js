@@ -18,6 +18,14 @@
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
+ ga('assets/fx/circ/seokju.png?v=5','assets/fx/circ/seokju21.webp?v=1');   /* 석주 「황금 선율 협주곡」 새 그림: 금빛 원 가운데(칸 높이 74%)를 발밑에 */
+ CIRC.seokju=[384,384,21,.74,1.3];CGY.seokju=.74;
+ ga('assets/fx/circ/jeogyeok.png?v=5','assets/fx/circ/jeogyeok21.webp?v=2');   /* 저격 큐피드 활 새 그림 — 흐릿한 네모 안개는 밝기로 걸러 냄 */
+ CIRC.jeogyeok=[384,384,21,.645,1.15];CGY.jeogyeok=.645;
+ ga('assets/fx/circ/dancer.png?v=4','assets/fx/circ/dancer21.webp?v=1');   /* 부채킹 「화풍 부채 연무」 새 그림 */
+ CIRC.dancer=[384,384,21,.766,1.2];CGY.dancer=.766;
+ ga('assets/fx/circ/beach_hit.png?v=2','assets/fx/circ/beach21_hit.webp?v=1');   /* 서핑 명중 새 그림: 파도 밑동을 대상 발밑에, 21장면 × 0.04초 */
+ HITFX.beach=[384,384,21,.862,1.25,'fox',3000,40];HGY.beach=.862;
  ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword.webp?v=2');   /* 베르 「천화난무」: 하늘에서 거대한 칼이 떨어져 꽂힘(swingFx 'drop': 칼 ber_sword + 꼬리·충격선 ber_iai16 + 베인 자국 ber_cut21 + 장미 꽃잎). 예전 바닥 원 지움 */
  HITFX.ber=[1100,1,1,.5,1,'drop',0];if(UFX.hwaryeon){UFX.hwaryeon.d0=UCUT+600;UFX.hwaryeon.dt=18;UFX.hwaryeon.dur=UCUT+2000}   /* 숫자는 꽂히는 순간 한꺼번에 */
  /* 2026-12-31 사용자 「체력 높은 애를 먼저 타겟」: 천화난무는 베르 5칸 안 적 중 체력이 가장 높은 적에게 떨어짐(같으면 원래 대상) */
@@ -25,4 +33,4 @@
   SK.hwaryeon.f=(u,t)=>{try{const L=(D?onMap(u.side==='a'?'e':'a'):foes(u)).filter(e=>e.hp>0&&e.on!==false&&cheb(u,e)<=5);let b=t;for(const e of L)if(!b||e.hp>b.hp)b=e;if(b&&t&&b.hp<=t.hp)b=t;if(b){b.aware=true;return f0(u,b)}}catch(_){}return f0(u,t)}}delete CIRC.ber;
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
- if(CIRC.dancer)CIRC.dancer[4]=.85}
+ }

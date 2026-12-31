@@ -7,7 +7,14 @@
 {const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im};
  ['lazy','lazy2'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}_hd.webp?v=1`));
  ga('assets/fx/circ/agent_hit.png?v=2','assets/fx/circ/agent21_hit.webp?v=1');   /* 요원 명중: 조준선→총알→폭발 새 그림, 아랫줄은 조준선 가운데를 윗줄에 맞춰 36px 내림 */
- HITFX.agent=[384,384,21,.663,1.13,'fox',1300,43];HGY.agent=.663;          /* 조준선 가운데가 몸통(발밑 0.5칸 위)에 오게, 6장면 × 0.15초 */
+ HITFX.agent=[384,384,21,.663,1.13,'fox',1300,43];HGY.agent=.663;
+ /* 2026-12-31 요원 궁극기를 데드아이식으로: 조준원(23번)이 발밑에서 차오르고, 4칸 안 적 머리 위 해골(22번)이 다 차면 차례로 쏨(24번 총구 섬광).
+    맞고 체력 35% 이하로 남은 일반 적은 해골이 깨지며 처치 — 보스·정예는 처치 대신 피해만 */
+ ga('assets/fx/circ/agent.png?v=5','assets/fx/circ/agent_aim21.webp?v=1');CIRC.agent=[384,384,21,.646,1.35];CGY.agent=.646;
+ HITFX.agent=[1,1,1,.5,1,'deadeye',1900,110];
+ if(UFX.shadowfinale){UFX.shadowfinale.dur=UCUT+3000;UFX.shadowfinale.d0=UCUT+1900;UFX.shadowfinale.dt=110}
+ if(SK.shadowfinale){SK.shadowfinale.d='조준원을 펼치고 주변 4칸 적 머리 위에 해골 표식이 다 차면 한 명씩 차례로 쏨. 적마다 288% 피해(치명타 +15%) + 표식(2턴간 받는 피해 25% 증가). 맞고 체력 35% 이하로 남은 일반 적은 그대로 처치(보스·정예 제외)';
+  SK.shadowfinale.f=u=>{const fs=foes(u).filter(z=>z.hp>0&&(!D||cheb(z,u)<=4));if(D)ufxStart('shadowfinale',u,fs[0],{foes:fs.map(z=>[z.x,z.y])});fs.forEach(t=>{hit(u,t,1.8,{crit:.15});if(t.hp>0&&!t.boss&&!t.elite&&t.hp<=t.maxhp*.35){hit(u,t,99,{pierce:1});if(D&&t.hp<=0)try{dpop(t.id,'처치','crit')}catch(_){}}if(t.hp>0)t.st.mark=Math.max(t.st.mark||0,2);t.aware=true});try{SFX.play('arrow');fs.slice(0,6).forEach((_,i)=>setTimeout(()=>{try{SFX.play(i?'arrow':'boom')}catch(_){}},(D?UCUT+1900:0)+i*110))}catch(e){}}}          /* 조준선 가운데가 몸통(발밑 0.5칸 위)에 오게, 6장면 × 0.15초 */
  /* 2026-12-31 사용자가 새로 뽑은 그림(6장면 512칸)으로 교체. 사용자 「프레임이 이어지는 느낌이 없다」 → tools/tween.py로 장면 사이 3장씩 만들어 21장면(384칸)으로. 원본 6장면은 *6.webp로 남겨 둠 */
  ga('assets/fx/circ/butler.png?v=5','assets/fx/circ/butler21.webp?v=1');   /* 집사 「신사의 방호」 원: 검은 바탕 → tools/unblack.py 누끼 */
  CIRC.butler=[384,384,21,.71,1.3];CGY.butler=.71;                          /* 바닥 원 가운데(칸 높이 71%)를 발밑에, 원 폭 약 2.8칸 */
@@ -22,4 +29,7 @@
  ['bfairy','scholarb'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  ga('assets/fx/circ/butler_dome.png?v=3','assets/fx/circ/butler_dome.png?v=4');
  ['angel','knight3'].forEach(k=>{const u=UNIQ[k];if(u&&u.ws)u.ws=u.ws.replace(/\?v=(\d+)/,(m,n)=>'?v='+(+n+1))});
- if(CIRC.knight3)CIRC.knight3[4]=.7;if(CIRC.lazy)CIRC.lazy[4]=.85;if(CIRC.lazy2)CIRC.lazy2[4]=.95}
+ if(CIRC.knight3)CIRC.knight3[4]=.7;
+ /* 2026-12-31 잉여대머리 새 그림(낮잠 구름) · 3초월 잉여(보호막 돔) — 21장면 */
+ ga('assets/fx/circ/lazy.png?v=5','assets/fx/circ/lazy21.webp?v=1');ga('assets/fx/circ/lazy2.png?v=5','assets/fx/circ/lazy2_21.webp?v=1');
+ CIRC.lazy=[384,384,21,.739,1.3];CGY.lazy=.739;CIRC.lazy2=[384,384,21,.723,1.2];CGY.lazy2=.723;}
