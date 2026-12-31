@@ -14,10 +14,12 @@
  CIRC.sonnet=[384,384,21,.678,1.25];CGY.sonnet=.678;
  ga('assets/fx/circ/ai.png?v=5','assets/fx/circ/ai21.webp?v=1');   /* 아이 「스타라이트 라이브」 새 그림: 무대 윗면 가운데를 발밑에 */
  CIRC.ai=[384,384,21,.685,1.4];CGY.ai=.685;
- ga('assets/fx/circ/gungsung.png?v=5','assets/fx/circ/gungsung21.webp?v=1');   /* 도트 「이슈타르의 별비」 새 그림: 활이 칸 오른쪽·빛이 왼쪽으로 → 기존 CFLIP(대상이 오른쪽이면 뒤집기) 그대로 */
- CIRC.gungsung=[384,384,21,.723,1.25];CGY.gungsung=.723;
+ ga('assets/fx/circ/gungsung.png?v=5','assets/fx/circ/gungsung21.webp?v=2');   /* 도트 「이슈타르의 별비」 새 그림: 활이 칸 오른쪽·빛이 왼쪽으로 → 기존 CFLIP(대상이 오른쪽이면 뒤집기) 그대로. 사용자 「커지면서 뒤 이펙트를 가림」 → 크기 약 22% 줄이고 옅은 빛 안개 투명하게 */
+ CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber21_hit.webp?v=1');   /* 베르 「천화난무」 새 그림: 머리 위 칼에서 불꽃 검격 8번을 대상에게 빠르게 날림(hitGif 'rapid') */
+ HITFX.ber=[448,235,21,.5,1.8,'rapid',260,20,8];
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
