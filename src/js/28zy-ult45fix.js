@@ -18,8 +18,8 @@
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
- ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber21_hit.webp?v=1');   /* 베르 「천화난무」 새 그림: 머리 위 칼에서 불꽃 검격 8번을 대상에게 빠르게 날림(hitGif 'rapid') */
- HITFX.ber=[448,235,21,.5,1.8,'rapid',260,20,8];
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber13_hit.webp?v=1');   /* 베르 「천화난무」: 사용자 「예전 이펙트 지우고 3·4번이 칼」 → 새 그림 3·4번(칼 모양 검격)이 날아가 5·6번(터짐)으로, 13장면. 예전 바닥 원(ber.png) 지움 */
+ HITFX.ber=[448,235,13,.5,1.8,'rapid',260,30,8];delete CIRC.ber;
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
