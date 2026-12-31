@@ -7916,28 +7916,32 @@ function fxMix(x,im,n,i,j,k,dx,dy,dw,dh,gy){const sw=im.naturalWidth/n,sh=im.nat
    2026-12-28 사용자 「배경으로 깔리는 스킬 위치가 너무 높다」: 원의 아래 끝이 발에 맞춰져 있어 통째로 떠 보였음 */
 const CGY={cyber:0.64,allr:0.79,teddy:0.84,pack:0.85,crus:0.82,sprout:0.74,moon:0.85,crim:0.83,labd:0.84,aqua:0.74,cheer:0.82,lazy:0.87,lazy2:0.82,agent:0.76,shushu:0.845,beach:0.89,dancer:0.86,spear:0.83,miko:0.81,knight3:0.68,gumiho:0.84,ber:0.82,bluff:0.78,noel:0.75,chunsik:0.8,seokju:0.8,gungsung:0.76,mudi:0.76,kafne:0.8,kokyo:0.8,tissue:0.78,doya:0.8,butler:0.79,fairy:0.776,bear:0.78,raphael:0.79,ai:0.715,parade:0.715,balloon:0.74,lotteb:0.74,uniform:0.735,gym:0.695,angel4:0.72,rapper:0.645,hanbok:0.69,kail5:0.79,rina5:0.82,icemage:0.66,detect:0.68,dino:0.71,brief:0.675,san:0.72,fight:0.63,ballet:0.7,skate:0.67,windsw:0.705,banana:0.62,ramen:0.7,reflect:0.7,shark:0.685,wbride:0.72,sherlock:0.72,trot:0.585,gamer:0.73,chefb:0.72,archb:0.68,moonmg:0.62,cupid:0.64,tuxgun:0.64,pierrot:0.715,a20:0.6};
 const HGY={bluff:0.775,raphael:0.72,scholar:0.69,rapper:0.7,hanbok:0.75,kail5:0.74,rina5:0.74,icemage:0.74,detect:0.68,dino:0.7,san:0.74,ballet:0.74,skate:0.74,windsw:0.755,banana:0.64,ramen:0.73,reflect:0.755,shark:0.755,wbride:0.7,pierrot:0.72,a20:0.56,gumiho:0.84,agent:0.75,shushu:0.86,beach:0.9,dancer:0.85,crus:0.87,moon:0.86,crim:0.86,labd:0.89,aqua:0.87};
-/* 2026-12-31 베르 「천화난무」 최종안(사용자 고름): 화면을 가르는 일섬.
-   0~0.35초 화면이 더 어두워지며 조용 → 0.25초 베르 칼끝 반짝 → 0.35~0.6초 화면 끝에서 끝까지 붉은 선(ber_iai16: 새 그림 27번) →
-   0.62초 멈칫 + 크게 흔들림 + 대상에 베인 자국(ber_cut21: 28번) + 장미 꽃잎. 데미지 숫자도 0.62초에 한꺼번에(UFX.hwaryeon d0·dt).
-   c=[-,-,-,-,-,'iai',시작ms] */
+/* 2026-12-31 베르 「천화난무」 사용자 「검을 하늘에서 떨구는 느낌」:
+   0~0.3초 화면 어두워지고 대상 바닥에 붉은 표식 → 0.3~0.52초 거대한 칼(받은 칼 그림, 칼끝 아래)이 하늘에서 가속하며 떨어짐(위로 붉은 꼬리 = 27번 선 세로) →
+   0.52초 꽂힘: 멈칫 + 크게 흔들림 + 땅을 따라 퍼지는 충격 선(27번 가로) + 베인 자국(28번) + 장미 꽃잎 → 칼은 꽂힌 채 빛나다 위로 흩어지며 사라짐.
+   c=[-,-,-,-,-,'drop',시작ms] */
 function swingFx(x,g,t,dur,e,T,c){const s0=c[6],q=t-s0,out=uSS((dur-e)/600);if(q<0)return;
- const lim=GIMG('assets/fx/circ/ber_iai16.webp?v=1'),cim=GIMG('assets/fx/circ/ber_cut21.webp?v=1'),pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1');
- const M=x.getTransform(),cv=x.canvas,W=cv.width,H=cv.height;
- const bx=g.ux*T+16,by=g.uy*T+10,tx=g.tx*T+16,ty=g.ty*T+14,foes=(g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]]);
- const sp=M.transformPoint(new DOMPoint(tx,ty)),SL=-.12;   // 선이 지나는 화면 자리(대상), 살짝 기울임
- // 1) 고요: 화면을 조금 더 어둡게, 선 그어진 뒤 서서히 걷힘
- {const a=q<350?q/350:q<700?1:Math.max(0,1-(q-700)/500);if(a>0){x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=out*a*.38;x.fillStyle='#05030a';x.fillRect(0,0,W,H);x.restore()}}
- // 2) 칼끝 반짝(공통 타격 불꽃 금색)
- if(q>=230&&!g.iaG){g.iaG=1;try{(D.hsp=D.hsp||[]).push({x:bx+(tx>bx?1:-1)*T*.35,y:by,at:performance.now(),row:2,s:.9,r:0})}catch(_){}}
- // 3) 화면을 가르는 선
- if(lim.complete&&lim.naturalWidth){const LN=16,a=q-350,LD=750;if(a>=0&&a<LD){const f=Math.min(LN-1,a/LD*(LN-1)*(a<250?1:1)),fi=Math.floor(f),lw=W*1.15,lh=lw*lim.naturalHeight/(lim.naturalWidth/LN)*.7;
-   x.save();x.setTransform(1,0,0,1,0,0);x.translate(sp.x,sp.y);x.rotate(SL);x.globalCompositeOperation='lighter';x.globalAlpha=out*Math.min(1,a/40);fxMix(x,lim,LN,fi,Math.min(LN-1,fi+1),f-fi,-lw/2,-lh/2,lw,lh);x.restore()}}
- // 4) 베인 자국 + 꽃잎 + 멈칫·흔들림
- const k=q-620;if(k>=0){if(!g.iaH){g.iaH=1;try{D.shake={at:performance.now(),amp:10};D.hs=performance.now()+90}catch(_){}}
-  foes.forEach(([fx,fy],i)=>{const cx=fx*T+16,cy=fy*T+12,kk=k-i*40;if(kk<0)return;
-   if(cim.complete&&cim.naturalWidth){const CN=21,CF=30,f=kk/CF;if(f<CN){const fi=Math.floor(f),cw=T*2.6;x.save();x.globalAlpha=out;fxMix(x,cim,CN,fi,Math.min(CN-1,fi+1),f-fi,cx-cw/2,cy-cw/2,cw,cw);x.restore()}}
-   if(pim.complete&&pim.naturalWidth){const PN=29,PF=22,pf=Math.floor((kk-60)/PF);if(kk>=60&&pf<PN){const pw=T*2.4;x.save();x.globalAlpha=out*.95;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),(kk-60)/PF-pf,cx-pw/2,cy-pw/2,pw,pw);x.restore()}}})}}
-function hitGif(x,u,g,t,dur,e,T){const k=u&&u.m&&(uq5(u.m)?uqK(u.m):u.m.uq),c=k&&HITFX[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'_hit.png?v=2');if(!im.complete||!im.naturalWidth)return;if(c[5]==='iai'){try{swingFx(x,g,t,dur,e,T,c)}catch(_){}return}const [fw,fh,n,cy0,cf]=c,cy=HGY[k]||cy0,sw=im.naturalWidth/n,L=g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]],out0=uSS((dur-e)/600);
+ const sim=GIMG('assets/fx/circ/ber_sword.webp?v=1'),lim=GIMG('assets/fx/circ/ber_iai16.webp?v=1'),cim=GIMG('assets/fx/circ/ber_cut21.webp?v=1'),pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1');
+ const M=x.getTransform(),cv=x.canvas,W=cv.width,H=cv.height,tx=g.tx*T+16,ty=g.ty*T+26,FALL0=300,HIT=520,LN=16;
+ const SL=T*4.2,SH=sim.naturalWidth?SL*sim.naturalHeight/sim.naturalWidth:SL*.3;   // 칼 길이 4.2칸
+ // 1) 어두워짐 + 바닥 붉은 표식
+ {const a=q<300?q/300:q<900?1:Math.max(0,1-(q-900)/500);if(a>0){x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=out*a*.4;x.fillStyle='#07020a';x.fillRect(0,0,W,H);x.restore()}}
+ if(q<HIT+200){const k=Math.min(1,q/HIT),r=T*(1.6-0.7*k);x.save();x.globalCompositeOperation='lighter';x.globalAlpha=out*(q<HIT?.35+.5*k:Math.max(0,1-(q-HIT)/200));x.strokeStyle='#ff3040';x.lineWidth=2+2*k;x.beginPath();x.ellipse(tx,ty,r,r*.38,0,0,7);x.stroke();x.globalAlpha*=.5;x.beginPath();x.ellipse(tx,ty,r*.6,r*.23,0,0,7);x.stroke();x.restore()}
+ // 2) 떨어지는 칼: 화면 위 밖에서 가속(ein)
+ const topY=M.inverse().transformPoint(new DOMPoint(0,-SL*M.a*1.2)).y;
+ let tipY;if(q<FALL0)tipY=null;else if(q<HIT){const k=(q-FALL0)/(HIT-FALL0);tipY=topY+(ty+T*.25-topY)*k*k}else tipY=ty+T*.25;
+ if(tipY!=null&&sim.complete&&sim.naturalWidth){
+  // 꼬리: 27번 선(가장 밝은 장면)을 세로로
+  if(lim.complete&&lim.naturalWidth&&q<HIT+260){const fa=q<HIT?1:1-(q-HIT)/260,len=Math.max(0,tipY-topY)+SL,lw=lim.naturalWidth/LN,lh=lim.naturalHeight;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=out*fa*.9;x.translate(tx,tipY-SL*.4);x.rotate(Math.PI/2);x.drawImage(lim,6*lw,0,lw,lh,-len,-T*.55,len,T*1.1);x.restore()}
+  const fade=q<1300?1:Math.max(0,1-(q-1300)/350),lift=q<1300?0:(q-1300)/350*T*.8;
+  x.save();x.globalAlpha=out*fade;x.translate(tx,tipY-lift);x.rotate(Math.PI/2);x.imageSmoothingEnabled=true;x.drawImage(sim,-SL*.98,-SH/2,SL,SH);
+  if(q>=HIT&&q<HIT+400){x.globalCompositeOperation='lighter';x.globalAlpha=out*fade*(1-(q-HIT)/400)*.8;x.drawImage(sim,-SL*.98,-SH/2,SL,SH)}x.restore()}
+ // 3) 꽂힘
+ const k=q-HIT;if(k>=0){if(!g.dpH){g.dpH=1;try{D.shake={at:performance.now(),amp:12};D.hs=performance.now()+90;(D.hsp=D.hsp||[]).push({x:tx,y:ty-T*.2,at:performance.now(),row:2,s:1.8,r:0})}catch(_){}}
+  if(lim.complete&&lim.naturalWidth){const f=Math.min(LN-1,6+k/45),fi=Math.floor(f);if(f<LN-1){const lw=T*7,lh=lw*lim.naturalHeight/(lim.naturalWidth/LN)*.6;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=out;x.translate(tx,ty);fxMix(x,lim,LN,fi,Math.min(LN-1,fi+1),f-fi,-lw/2,-lh/2,lw,lh);x.restore()}}
+  if(cim.complete&&cim.naturalWidth){const CN=21,f=k/28;if(f<CN){const fi=Math.floor(f),cw=T*3.2;x.save();x.globalAlpha=out;fxMix(x,cim,CN,fi,Math.min(CN-1,fi+1),f-fi,tx-cw/2,ty-T*.6-cw/2,cw,cw);x.restore()}}
+  if(pim.complete&&pim.naturalWidth){const PN=29,PF=24,pf=Math.floor((k-50)/PF);if(k>=50&&pf<PN){const pw=T*3;x.save();x.globalAlpha=out*.95;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),(k-50)/PF-pf,tx-pw/2,ty-T*.5-pw/2,pw,pw);x.restore()}}}}
+function hitGif(x,u,g,t,dur,e,T){const k=u&&u.m&&(uq5(u.m)?uqK(u.m):u.m.uq),c=k&&HITFX[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'_hit.png?v=2');if(!im.complete||!im.naturalWidth)return;if(c[5]==='drop'){try{swingFx(x,g,t,dur,e,T,c)}catch(_){}return}const [fw,fh,n,cy0,cf]=c,cy=HGY[k]||cy0,sw=im.naturalWidth/n,L=g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]],out0=uSS((dur-e)/600);
  const md=c[5],s0=c[6],ft=c[7],RP=md==='rapid',LL=RP?Array.from({length:c[8]||8},()=>L[0]):L;/* 2026-12-31 'rapid': 대상 하나에 검격을 c[8]번 연달아(베르) */LL.forEach(([px,py],i)=>{const st=s0+i*(md==='place'||md==='fox'?0:md==='dash'?140:RP?170:160),q=t-st;if(q<0)return;let fi=Math.floor(q/ft),tl=1;if(fi>=n){const z=(q-n*ft)/420;if(z>=1)return;tl=1-uSS(z);fi=n-1}const fj=Math.min(n-1,fi+1),fk=tl<1?0:q/ft-fi,out=out0*tl;const dw=(md==='place'?T*2.6:T*3.4)/cf,dh=dw*fh/fw;x.save();x.imageSmoothingEnabled=true;x.globalAlpha=out*Math.min(1,q/120);if(md==='dash'||RP){if(RP){const pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1'),qh=q-n*ft*.62,PN=29,PF=18;if(qh>=0&&qh<PN*PF&&pim.complete&&pim.naturalWidth){const pf=Math.floor(qh/PF),pw=T*2.2;x.save();x.globalAlpha=out0*.9;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),qh/PF-pf,px*T+16+(i%2?-1:1)*T*.15-pw/2,py*T+10+(i%3-1)*T*.2-pw/2,pw,pw);x.restore()}}/* 베르 검격이 대상에 닿을 때마다 장미 꽃잎 터짐 */const DU=n*ft,k=Math.min(1,q/DU),sx=(g.ux!=null?g.ux:px)*T+16,sy=(g.uy!=null?g.uy:py)*T+24-(RP?T*1.1:0),tx=px*T+16,ty=py*T+24+(RP?(i%3-1)*T*.22:0),dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy)||1,ox=sx-dx/L*T*.6,oy=sy-dy/L*T*.6,ex=tx+dx/L*T*(RP?(L/T+.6)*.61:1.8),ey=ty+dy/L*T*(RP?(L/T+.6)*.61:1.8),cx=ox+(ex-ox)*k,cy=oy+(ey-oy)*k,W2=dw*1.25,H2=dh*1.25;x.globalAlpha=out*Math.min(1,q/100)*(k>.85?(1-k)/.15:1);x.translate(cx,cy);if(dx<0)x.scale(-1,1);if(RP)x.rotate(Math.atan2(dy,Math.abs(dx)));fxMix(x,im,n,fi,fj,fk,-W2*.7,-H2*.75,W2,H2);x.globalCompositeOperation='lighter';x.globalAlpha*=.35;fxMix(x,im,n,fi,fj,fk,-W2*.7,-H2*.75,W2,H2);if(!g['dk'+i]&&Math.abs(k-.5)<.08){g['dk'+i]=1;try{fxBurst(tx,ty-T*.3,['#90ffb0','#e8fff0','#ffc0e0'],10,T*1.4,500);uShake(1.6)}catch(_){}}x.restore();return}if(md==='fox'){x.translate(px*T+16,py*T+30);fxMix(x,im,n,fi,fj,fk,-dw*1.1/2,-dh*1.1*cy,dw*1.1,dh*1.1);x.globalCompositeOperation='lighter';x.globalAlpha*=.3;fxMix(x,im,n,fi,fj,fk,-dw*1.1/2,-dh*1.1*cy,dw*1.1,dh*1.1);x.restore();return}if(md==='place'){const big=i===0?1.75:1.2,W2=dw*big,H2=dh*big,cx=px*T+16,fy=py*T+30;x.translate(cx,fy);
  const imp=q-500;if(imp>-60&&imp<900){const k=Math.max(0,imp)/900,R=T*(1.2+3.2*Math.sqrt(k))*big;const gr=x.createRadialGradient(0,-T*.4,0,0,-T*.4,R);gr.addColorStop(0,'rgba(255,240,180,.95)');gr.addColorStop(.35,'rgba(255,120,40,.6)');gr.addColorStop(1,'rgba(160,10,10,0)');x.globalCompositeOperation='lighter';x.globalAlpha=out*(1-k)*.9;x.fillStyle=gr;x.beginPath();x.ellipse(0,-T*.4,R,R*.75,0,0,7);x.fill();
   x.globalAlpha=out*(1-k);x.strokeStyle='rgba(255,170,80,.9)';x.lineWidth=4*(1-k)+1;x.beginPath();x.ellipse(0,0,R*1.1,R*.38,0,0,7);x.stroke();
@@ -21428,8 +21432,8 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
- ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_iai16.webp?v=1');   /* 베르 「천화난무」 최종안: 화면을 가르는 일섬(swingFx 'iai': 선 ber_iai16 + 베인 자국 ber_cut21 + 장미 꽃잎). 예전 바닥 원 지움 */
- HITFX.ber=[1000,115,16,.5,1,'iai',0];if(UFX.hwaryeon){UFX.hwaryeon.d0=UCUT+620;UFX.hwaryeon.dt=18;UFX.hwaryeon.dur=UCUT+1800}   /* 숫자는 베는 순간 한꺼번에, 연출 길이 2.3→1.8초 */delete CIRC.ber;
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword.webp?v=1');   /* 베르 「천화난무」: 하늘에서 거대한 칼이 떨어져 꽂힘(swingFx 'drop': 칼 ber_sword + 꼬리·충격선 ber_iai16 + 베인 자국 ber_cut21 + 장미 꽃잎). 예전 바닥 원 지움 */
+ HITFX.ber=[1100,1,1,.5,1,'drop',0];if(UFX.hwaryeon){UFX.hwaryeon.d0=UCUT+520;UFX.hwaryeon.dt=18;UFX.hwaryeon.dur=UCUT+1900}   /* 숫자는 꽂히는 순간 한꺼번에 */delete CIRC.ber;
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
