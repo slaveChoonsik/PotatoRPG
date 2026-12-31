@@ -280,7 +280,7 @@ const HGY={bluff:0.775,raphael:0.72,scholar:0.69,rapper:0.7,hanbok:0.75,kail5:0.
    + 땅을 따라 퍼지는 충격 선(27번) + 베인 자국(28번) + 장미 꽃잎 → 칼은 꽂힌 채 숨 쉬듯 빛나다 위로 흩어짐. 데미지 숫자는 꽂히는 순간 한꺼번에.
    c=[-,-,-,-,-,'drop',시작ms] */
 function swingFx(x,g,t,dur,e,T,c){const s0=c[6],q=t-s0,out=uSS((dur-e)/600);if(q<0)return;
- const sim=GIMG('assets/fx/circ/ber_sword.webp?v=1'),lim=GIMG('assets/fx/circ/ber_iai16.webp?v=1'),cim=GIMG('assets/fx/circ/ber_cut21.webp?v=1'),pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1');
+ const sim=GIMG('assets/fx/circ/ber_sword.webp?v=2'),lim=GIMG('assets/fx/circ/ber_iai16.webp?v=1'),cim=GIMG('assets/fx/circ/ber_cut21.webp?v=1'),pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1');
  const cv=x.canvas,W=cv.width,H=cv.height,tx=g.tx*T+16,ty=g.ty*T+26,APP=480,HIT=600,LN=16,now=performance.now();
  const SL=T*4.4,SH=sim.naturalWidth?SL*sim.naturalHeight/sim.naturalWidth:SL*.3,topW=x.getTransform().inverse().transformPoint(new DOMPoint(0,H*.07)).y,hovY=Math.max(ty-T*4.6,topW+SL);   // 칼 4.4칸, 화면 안에 보이게 떠 있음   // 칼 4.4칸, 대상 4.6칸 위에 떠 있음
  if(!g.dpS){g.dpS=1;let s=11;g.cr=Array.from({length:8},(_,i)=>{s=(s*9301+49297)%233280;const r=s/233280;return{a:i/8*6.283+r*.5,l:.9+r*.9}})}

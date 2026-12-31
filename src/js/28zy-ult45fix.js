@@ -18,7 +18,7 @@
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
- ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword.webp?v=1');   /* 베르 「천화난무」: 하늘에서 거대한 칼이 떨어져 꽂힘(swingFx 'drop': 칼 ber_sword + 꼬리·충격선 ber_iai16 + 베인 자국 ber_cut21 + 장미 꽃잎). 예전 바닥 원 지움 */
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword.webp?v=2');   /* 베르 「천화난무」: 하늘에서 거대한 칼이 떨어져 꽂힘(swingFx 'drop': 칼 ber_sword + 꼬리·충격선 ber_iai16 + 베인 자국 ber_cut21 + 장미 꽃잎). 예전 바닥 원 지움 */
  HITFX.ber=[1100,1,1,.5,1,'drop',0];if(UFX.hwaryeon){UFX.hwaryeon.d0=UCUT+600;UFX.hwaryeon.dt=18;UFX.hwaryeon.dur=UCUT+2000}   /* 숫자는 꽂히는 순간 한꺼번에 */
  /* 2026-12-31 사용자 「체력 높은 애를 먼저 타겟」: 천화난무는 베르 5칸 안 적 중 체력이 가장 높은 적에게 떨어짐(같으면 원래 대상) */
  if(SK.hwaryeon){const f0=SK.hwaryeon.f;SK.hwaryeon.d='하늘에서 거대한 화염검을 떨어뜨려 5칸 안 체력이 가장 높은 적을 16번 베어 38%씩 피해 + 3턴 화상. [고유] 베르의 모든 공격은 수호자에게 피해 +40%';
