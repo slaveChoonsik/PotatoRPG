@@ -7916,23 +7916,36 @@ function fxMix(x,im,n,i,j,k,dx,dy,dw,dh,gy){const sw=im.naturalWidth/n,sh=im.nat
    2026-12-28 사용자 「배경으로 깔리는 스킬 위치가 너무 높다」: 원의 아래 끝이 발에 맞춰져 있어 통째로 떠 보였음 */
 const CGY={cyber:0.64,allr:0.79,teddy:0.84,pack:0.85,crus:0.82,sprout:0.74,moon:0.85,crim:0.83,labd:0.84,aqua:0.74,cheer:0.82,lazy:0.87,lazy2:0.82,agent:0.76,shushu:0.845,beach:0.89,dancer:0.86,spear:0.83,miko:0.81,knight3:0.68,gumiho:0.84,ber:0.82,bluff:0.78,noel:0.75,chunsik:0.8,seokju:0.8,gungsung:0.76,mudi:0.76,kafne:0.8,kokyo:0.8,tissue:0.78,doya:0.8,butler:0.79,fairy:0.776,bear:0.78,raphael:0.79,ai:0.715,parade:0.715,balloon:0.74,lotteb:0.74,uniform:0.735,gym:0.695,angel4:0.72,rapper:0.645,hanbok:0.69,kail5:0.79,rina5:0.82,icemage:0.66,detect:0.68,dino:0.71,brief:0.675,san:0.72,fight:0.63,ballet:0.7,skate:0.67,windsw:0.705,banana:0.62,ramen:0.7,reflect:0.7,shark:0.685,wbride:0.72,sherlock:0.72,trot:0.585,gamer:0.73,chefb:0.72,archb:0.68,moonmg:0.62,cupid:0.64,tuxgun:0.64,pierrot:0.715,a20:0.6};
 const HGY={bluff:0.775,raphael:0.72,scholar:0.69,rapper:0.7,hanbok:0.75,kail5:0.74,rina5:0.74,icemage:0.74,detect:0.68,dino:0.7,san:0.74,ballet:0.74,skate:0.74,windsw:0.755,banana:0.64,ramen:0.73,reflect:0.755,shark:0.755,wbride:0.7,pierrot:0.72,a20:0.56,gumiho:0.84,agent:0.75,shushu:0.86,beach:0.9,dancer:0.85,crus:0.87,moon:0.86,crim:0.86,labd:0.89,aqua:0.87};
-/* 2026-12-31 베르 「천화난무」 사용자 「검을 포물선 느낌으로 계속 휘두르라」:
-   새 그림에서 칼만 떼어(ber_sword) 베르 손잡이를 축으로 대상 쪽 ±75° 호를 오가며 계속 휘두름(가속→감속 곡선),
-   지나간 자리에 잔상 6장, 칼이 대상 방향을 지날 때 ) 모양 베기 물결(ber_arc, 새 그림 6번)이 대상 쪽으로 퍼지고 대상 자리 장미 꽃잎.
-   c=[-,-,-,-,-,'swing',시작ms,한 번 휘두르는 ms,횟수,간격ms] */
-function swingFx(x,g,t,dur,e,T,c){const s0=c[6],SW=c[7],N=c[8]||6,GAP=c[9]||SW,out=uSS((dur-e)/600);
- const sim=GIMG('assets/fx/circ/ber_sword.webp?v=1'),aim=GIMG('assets/fx/circ/ber_arc.webp?v=1'),pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1');if(!sim.complete||!sim.naturalWidth)return;
- const px=g.ux*T+16,py=g.uy*T+8,tx=g.tx*T+16,ty=g.ty*T+16,a0=Math.atan2(ty-py,tx-px)||0,Lr=Math.hypot(tx-px,ty-py),SWL=Math.max(T*1.7,Lr*1.05),W=SWL/.83,H=W*sim.naturalHeight/sim.naturalWidth,R=SWL,HA=1.3;
- const angAt=(p,d)=>a0+d*(-HA+2*HA*uSS(p));
- const drawSword=(an,a,d)=>{x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(an);if(d<0)x.scale(1,-1);x.drawImage(sim,-W*.17,-H/2,W,H);x.restore()};
- for(let i=0;i<N;i++){const q=t-(s0+i*GAP);if(q<0||q>SW+700)continue;const d=i%2?-1:1,p=Math.min(1,q/SW);
-  // 칼 + 잔상(휘두르는 동안만, 다음 칼과 겹치지 않게 마지막 칼은 조금 더 남김)
-  const last=i===N-1,show=q<=SW+(last?220:0);
-  if(show){const fa=out*Math.min(1,q/50)*(last&&q>SW?1-(q-SW)/220:1);x.save();x.globalCompositeOperation='lighter';for(let k=6;k>=1;k--){const pg=p-k*.055;if(pg<=0)continue;drawSword(angAt(pg,d),fa*.3*(1-k/7),d)}x.restore();drawSword(angAt(p,d),fa,d)}
-  // ) 베기 물결: 칼이 대상 방향을 지난 뒤 대상 쪽으로 퍼짐
-  const qw=q-SW*.5;if(qw>=0&&aim.complete&&aim.naturalWidth){const k=qw/300;if(k<1){const Ah=R*1.55*(1+.2*k),Aw=Ah*aim.naturalWidth/aim.naturalHeight;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=out*Math.pow(1-k,1.3)*Math.min(1,qw/40);x.translate(px,py);x.rotate(a0);if(d<0)x.scale(1,-1);x.drawImage(aim,R*(.25+.45*k)-Aw*.55,-Ah/2,Aw,Ah);x.restore()}
-   if(!g['bs'+i]&&qw>60){g['bs'+i]=1;try{uShake(1.6)}catch(_){}}}
-  const qh=qw-60;if(qh>=0&&pim.complete&&pim.naturalWidth){const PN=29,PF=16,pf=Math.floor(qh/PF);if(pf<PN){const pw=T*1.9;x.save();x.globalAlpha=out*.9;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),qh/PF-pf,tx+(i%2?-1:1)*T*.15-pw/2,ty-T*.15-pw/2,pw,pw);x.restore()}}}}
+/* 2026-12-31 베르 「천화난무」 다시(사용자 「짜쳐 보인다」 → 칼만 받은 그림 ber_sword2로):
+   손(몸 앞쪽)을 축으로 칼을 1.25칸 크기로 쥐고, 들어 올림(느림) → 내려치기(빠름) → 맞는 순간 멈칫 → 따라 휘두름(감속) 리듬.
+   3번 번갈아 베고 4번째는 크게. 칼끝이 지난 자리에 초승달 베기 자국(앞쪽 끝 하얗게, 안쪽 진홍으로 사라짐),
+   맞는 순간 대상 자리에 흰·금 타격 불꽃, 마지막 한 방에만 장미 꽃잎. 26번 베기 자국 그림이 오면 그림으로 바꿈.
+   c=[-,-,-,-,-,'swing',시작ms] */
+function swingFx(x,g,t,dur,e,T,c){const s0=c[6],out=uSS((dur-e)/600);
+ const sim=GIMG('assets/fx/circ/ber_sword2.webp?v=1'),pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1');if(!sim.complete||!sim.naturalWidth)return;
+ const bx=g.ux*T+16,by=g.uy*T+14,tx=g.tx*T+16,ty=g.ty*T+14,a0=Math.atan2(ty-by,tx-bx)||0,ca=Math.cos(a0),sa=Math.sin(a0);
+ // 동작표: [들기ms,내려치기ms,멈칫ms,따라ms, 크기배, 휘두르는 폭]
+ const ST=[[150,80,50,130,1,1],[130,75,45,120,1,1],[130,75,45,120,1,1],[230,95,90,200,1.3,1.15]];
+ let t0=s0;const L=[];for(const s of ST){L.push({t0,s});t0+=s[0]+s[1]+s[2]+s[3]}
+ const ease=v=>1-Math.pow(1-v,3),ein=v=>v*v;
+ L.forEach(({t0,s},i)=>{const q=t-t0;const total=s[0]+s[1]+s[2]+s[3];if(q<0||q>total+260)return;const d=i%2?-1:1,big=s[4],SPAN=1.0*s[5];
+  const W=T*1.25*big,H=W*sim.naturalHeight/sim.naturalWidth,R=W*.86,px=bx+ca*T*.22,py=by+sa*T*.22;   // 손: 몸 앞쪽
+  const aBack=a0-d*SPAN,aHit=a0+d*.15,aEnd=a0+d*SPAN*.95;let an,phase;
+  if(q<s[0]){an=a0-d*.35+(aBack-(a0-d*.35))*ease(q/s[0]);phase=0}
+  else if(q<s[0]+s[1]){an=aBack+(aHit-aBack)*ein((q-s[0])/s[1]);phase=1}
+  else if(q<s[0]+s[1]+s[2]){an=aHit;phase=2}
+  else if(q<total){an=aHit+(aEnd-aHit)*ease((q-s[0]-s[1]-s[2])/s[3]);phase=3}else{an=aEnd;phase=4}
+  // 초승달 베기 자국(26번 그림 ber_smear): 내려치기 0→2, 멈칫 3, 따라 휘두르기 3→4, 끝나며 4→5. ) 볼록한 쪽이 칼끝 궤적(R)에 오게
+  const smi=GIMG('assets/fx/circ/ber_smear.webp?v=1');
+  if(phase>=1&&smi.complete&&smi.naturalWidth){let f;if(phase===1)f=2*(q-s[0])/s[1];else if(phase===2)f=3;else if(phase===3)f=3+(q-s[0]-s[1]-s[2])/s[3];else f=4+Math.min(1,(q-total)/240);
+   const fa=phase===4?Math.max(0,1-(q-total)/300):1;if(fa>0){const fi=Math.min(5,Math.floor(f)),Hc=R*1.65*s[5],Wc=Hc*2;x.save();x.globalAlpha=out*fa*Math.min(1,(q-s[0])/30);x.translate(px,py);x.rotate(a0);if(d<0)x.scale(1,-1);x.imageSmoothingEnabled=true;fxMix(x,smi,6,fi,Math.min(5,fi+1),f-fi,R*1.04-Wc*.815,-Hc*.48,Wc,Hc);if(phase===2){x.globalCompositeOperation='lighter';x.globalAlpha*=.35;fxMix(x,smi,6,3,3,0,R*1.04-Wc*.815,-Hc*.48,Wc,Hc)}x.restore()}}
+  // 칼
+  const sa_=out*(phase===4?Math.max(0,1-(q-total)/140):1)*Math.min(1,q/60);
+  if(sa_>0){x.save();x.globalAlpha=sa_;x.translate(px,py);x.rotate(an);if(d<0)x.scale(1,-1);x.imageSmoothingEnabled=true;x.drawImage(sim,-W*.14,-H/2,W,H);
+   if(phase===2){x.globalCompositeOperation='lighter';x.globalAlpha=sa_*.55;x.drawImage(sim,-W*.14,-H/2,W,H)}x.restore()}
+  // 맞는 순간: 타격 불꽃 + 흔들림 (+ 마지막엔 꽃잎)
+  const qh=q-s[0]-s[1];if(qh>=0&&!g['bh'+i]){g['bh'+i]=1;try{(D.hsp=D.hsp||[]).push({x:tx,y:ty,at:performance.now(),row:i===3?2:0,s:1.25*big,r:Math.random()*6.28});uShake(i===3?5:2.2)}catch(_){}}
+  if(i===3&&qh>=0&&pim.complete&&pim.naturalWidth){const PN=29,PF=20,pf=Math.floor(qh/PF);if(pf<PN){const pw=T*2.4;x.save();x.globalAlpha=out*.95;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),qh/PF-pf,tx-pw/2,ty-pw/2,pw,pw);x.restore()}}})}
 function hitGif(x,u,g,t,dur,e,T){const k=u&&u.m&&(uq5(u.m)?uqK(u.m):u.m.uq),c=k&&HITFX[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'_hit.png?v=2');if(!im.complete||!im.naturalWidth)return;if(c[5]==='swing'){try{swingFx(x,g,t,dur,e,T,c)}catch(_){}return}const [fw,fh,n,cy0,cf]=c,cy=HGY[k]||cy0,sw=im.naturalWidth/n,L=g.foes&&g.foes.length?g.foes:[[g.tx,g.ty]],out0=uSS((dur-e)/600);
  const md=c[5],s0=c[6],ft=c[7],RP=md==='rapid',LL=RP?Array.from({length:c[8]||8},()=>L[0]):L;/* 2026-12-31 'rapid': 대상 하나에 검격을 c[8]번 연달아(베르) */LL.forEach(([px,py],i)=>{const st=s0+i*(md==='place'||md==='fox'?0:md==='dash'?140:RP?170:160),q=t-st;if(q<0)return;let fi=Math.floor(q/ft),tl=1;if(fi>=n){const z=(q-n*ft)/420;if(z>=1)return;tl=1-uSS(z);fi=n-1}const fj=Math.min(n-1,fi+1),fk=tl<1?0:q/ft-fi,out=out0*tl;const dw=(md==='place'?T*2.6:T*3.4)/cf,dh=dw*fh/fw;x.save();x.imageSmoothingEnabled=true;x.globalAlpha=out*Math.min(1,q/120);if(md==='dash'||RP){if(RP){const pim=GIMG('assets/fx/circ/ber_petal29.webp?v=1'),qh=q-n*ft*.62,PN=29,PF=18;if(qh>=0&&qh<PN*PF&&pim.complete&&pim.naturalWidth){const pf=Math.floor(qh/PF),pw=T*2.2;x.save();x.globalAlpha=out0*.9;fxMix(x,pim,PN,pf,Math.min(PN-1,pf+1),qh/PF-pf,px*T+16+(i%2?-1:1)*T*.15-pw/2,py*T+10+(i%3-1)*T*.2-pw/2,pw,pw);x.restore()}}/* 베르 검격이 대상에 닿을 때마다 장미 꽃잎 터짐 */const DU=n*ft,k=Math.min(1,q/DU),sx=(g.ux!=null?g.ux:px)*T+16,sy=(g.uy!=null?g.uy:py)*T+24-(RP?T*1.1:0),tx=px*T+16,ty=py*T+24+(RP?(i%3-1)*T*.22:0),dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy)||1,ox=sx-dx/L*T*.6,oy=sy-dy/L*T*.6,ex=tx+dx/L*T*(RP?(L/T+.6)*.61:1.8),ey=ty+dy/L*T*(RP?(L/T+.6)*.61:1.8),cx=ox+(ex-ox)*k,cy=oy+(ey-oy)*k,W2=dw*1.25,H2=dh*1.25;x.globalAlpha=out*Math.min(1,q/100)*(k>.85?(1-k)/.15:1);x.translate(cx,cy);if(dx<0)x.scale(-1,1);if(RP)x.rotate(Math.atan2(dy,Math.abs(dx)));fxMix(x,im,n,fi,fj,fk,-W2*.7,-H2*.75,W2,H2);x.globalCompositeOperation='lighter';x.globalAlpha*=.35;fxMix(x,im,n,fi,fj,fk,-W2*.7,-H2*.75,W2,H2);if(!g['dk'+i]&&Math.abs(k-.5)<.08){g['dk'+i]=1;try{fxBurst(tx,ty-T*.3,['#90ffb0','#e8fff0','#ffc0e0'],10,T*1.4,500);uShake(1.6)}catch(_){}}x.restore();return}if(md==='fox'){x.translate(px*T+16,py*T+30);fxMix(x,im,n,fi,fj,fk,-dw*1.1/2,-dh*1.1*cy,dw*1.1,dh*1.1);x.globalCompositeOperation='lighter';x.globalAlpha*=.3;fxMix(x,im,n,fi,fj,fk,-dw*1.1/2,-dh*1.1*cy,dw*1.1,dh*1.1);x.restore();return}if(md==='place'){const big=i===0?1.75:1.2,W2=dw*big,H2=dh*big,cx=px*T+16,fy=py*T+30;x.translate(cx,fy);
  const imp=q-500;if(imp>-60&&imp<900){const k=Math.max(0,imp)/900,R=T*(1.2+3.2*Math.sqrt(k))*big;const gr=x.createRadialGradient(0,-T*.4,0,0,-T*.4,R);gr.addColorStop(0,'rgba(255,240,180,.95)');gr.addColorStop(.35,'rgba(255,120,40,.6)');gr.addColorStop(1,'rgba(160,10,10,0)');x.globalCompositeOperation='lighter';x.globalAlpha=out*(1-k)*.9;x.fillStyle=gr;x.beginPath();x.ellipse(0,-T*.4,R,R*.75,0,0,7);x.fill();
@@ -21424,8 +21437,8 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
  CIRC.gungsung=[384,384,21,.723,1.6];CGY.gungsung=.723;
  ga('assets/fx/circ/kafne.png?v=5','assets/fx/circ/kafne21.webp?v=1');   /* 카프네 「새벽꽃 성역」 새 그림: 초록 원 가운데(칸 높이 61%)를 발밑에, 원 아래로 넘어온 아랫줄 빛줄기 조각 지움 */
  CIRC.kafne=[384,384,21,.61,1.15];CGY.kafne=.61;
- ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword.webp?v=1');   /* 베르 「천화난무」: 칼(ber_sword)을 ±75° 호로 6번 계속 휘두름 + 잔상 + ) 베기 물결(ber_arc) + 장미 꽃잎(swingFx). 예전 바닥 원 지움 */
- HITFX.ber=[360,284,1,.5,1,'swing',180,330,6,335];delete CIRC.ber;
+ ga('assets/fx/circ/ber_hit.png?v=2','assets/fx/circ/ber_sword2.webp?v=1');   /* 베르 「천화난무」: 받은 칼 그림(ber_sword2)으로 들기→내려치기→멈칫→따라 휘두르기 4번 + 초승달 자국(swingFx). 예전 바닥 원 지움 */
+ HITFX.ber=[900,282,1,.5,1,'swing',160];delete CIRC.ber;
  ['parade','angel4','shark','banana','ramen','uniform','rapper','fight','wbride','pierrot','icemage','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
  ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
  if(CIRC.dancer)CIRC.dancer[4]=.85}
