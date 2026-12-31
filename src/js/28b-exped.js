@@ -63,7 +63,7 @@ ACT.expsel=v=>{const id=+v,i=EXSEL.indexOf(id);if(i>=0)EXSEL.splice(i,1);else{if
 function expEst(d,ms){const n=ms.length||1;return{g:Math.round(d.g*d.d*(.85+.15*n)),p:Math.round(d.p*d.d*n)}}
 ACT.expdep=()=>{const d=EXPD.find(x=>x.k===EXTO),E=expS();if(!d||E.on)return;const free=expFree(),ms=free.filter(m=>EXSEL.includes(m.id));
  if(!ms.length)return toast('원정 보낼 용병을 골라 주세요');const L=expLead(ms);if(L.lv<d.lv)return toast(`원정대장이 Lv.${d.lv} 이상이어야 해요`);
- ms.forEach(m=>{m.exped=1});S.train=(S.train||[]).filter(id=>!ms.some(m=>m.id===id));
+ ms.forEach(m=>{m.exped=1});
  E.on={to:d.k,ids:ms.map(m=>m.id),day0:S.day|0,ret:(S.day|0)+d.d,lead:L.id};save();try{SFX.play('event')}catch(e){}
  closeModal();toast(`🧭 원정대 ${ms.length}명이 「${d.n}」(으)로 떠났어요 · ${d.d}일 뒤 돌아와요`);try{render()}catch(e){}};
 

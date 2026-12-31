@@ -122,7 +122,7 @@ function migrate(s){
  const fix=m=>{m.eq=m.eq||{};if(m.base==='rog'&&!m.lpc){m.lpc=1;if(m.qk&&Math.random()<.2&&!m.qk.includes('lockpick'))m.qk.push('lockpick')}if(!m.qk)m.qk=m.uq?(UQQK[m.uq]||[]):rollQuirks();if(m.uq&&UNIQ[m.uq]){m.gr=m.gup||UNIQ[m.uq].gr||'L';m.name=UNIQ[m.uq].name;if(m.uq==='bluff'&&m.base!=='rog'){m.base='rog';m.job='spadejack';m.bfx=1}}if(!m.gr)m.gr='N';if(!m.ps)m.ps=rollPers();if(!m.gt)m.gt=rollGT();m.fat=m.fat||0;m.inj=m.inj||0};
  s.roster.forEach(fix);if(s.scout)fix(s.scout);for(const m of s.roster)if(m.bfx){delete m.bfx;for(const sl in m.eq){const it=s.items.find(i=>i.id===m.eq[sl]);if(it&&it.cls&&!it.cls.includes('rog'))delete m.eq[sl]}} /* 블러프 도적 전환: 마법사 전용 장비는 벗겨서 창고로 */s.items.forEach(it=>{it.opt=it.opt||[]});
  if(!s.res)s.res={wood:12,stone:8};s.res=Object.assign({wood:0,stone:0,copper:0,cloth:0,dust:0,wheat:0,carrot:0,dried:0},s.res);
- s.fac=s.fac||{inn:1,tavern:1,forge:1,clinic:1,farm:1,guild:1,alchemy:1};s.pos=s.pos||{};s.opt=s.opt||{tac:true};if(!s.opt.diff)s.opt.diff='normal';s.train=s.train||[];s.brew=s.brew||[];s.dry=s.dry||[];s.chain=s.chain||0;if(s.keys==null)s.keys=1;
+ s.fac=s.fac||{inn:1,tavern:1,forge:1,clinic:1,farm:1,guild:1,alchemy:1};s.pos=s.pos||{};s.opt=s.opt||{tac:true};if(!s.opt.diff)s.opt.diff='normal';s.brew=s.brew||[];s.dry=s.dry||[];s.chain=s.chain||0;if(s.keys==null)s.keys=1;
  s.ver=SAVE_VER;return s}
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.trim())));
 /* 하루 진행 */
@@ -137,8 +137,6 @@ function endDay(mode){
   if(m.hp>0&&m.hp<mx&&mode!=='rest'){const k=.25*innB*(m.ps==='kind'?1.1:1)*(m.ps==='lazy'?1.2:1);m.hp=Math.min(mx,m.hp+Math.round(mx*k));rec++}
   if(mode==='rest'){m.fat=0;m.inj=0}else{if(!m.ran)m.fat=Math.max(0,(m.fat||0)-1-(fl('inn')>=4?1:0));if(m.inj>0)m.inj--}
   m.ran=0;m.rest=0});
- const tl=fl('train');if(tl)for(const id of (S.train||[]).slice()){const m=byId(id);if(!m||S.party.includes(id)){S.train=S.train.filter(x=>x!==id);continue}if(m.lv>=MAX_LV)continue;const g=Math.round(xpNeed(m.lv)*(.12+.04*tl));m.xp+=g;let up=0;while(m.lv<MAX_LV&&m.xp>=xpNeed(m.lv)){m.xp-=xpNeed(m.lv);m.lv++;up++}
-  if(m.tf&&tl>=3){m.tb=m.tb||{};if((m.tb[m.tf]||0)<15)m.tb[m.tf]=(m.tb[m.tf]||0)+1}log.push(`${m.name} 훈련: 경험치 +${g}${up?` · 레벨 업! Lv.${m.lv}`:''}${m.tf&&tl>=3?` · ${({hp:'체력',atk:'공격',def:'방어'})[m.tf]} 집중 훈련`:''}`)}
  S.day++;S.phase='morning';S.farmed=false;S.tavern=genTavern();S.nightLog=log;if(log.some(t=>t.includes('레벨 업')))setTimeout(()=>SFX.play('lvup'),300);save();return rec}
 function nightModal(mode,rec){const wk=Math.ceil(S.day/7),left=7-((S.day-1)%7);
  modal(`<div class="mhead"><h2>밤 · ${S.day-1}일차 정산</h2><button data-act="morning">아침 맞이하기</button></div>

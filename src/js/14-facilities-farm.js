@@ -1,4 +1,4 @@
-/* ===== 확장 ③ 시설 · 본거지 건설 · 자원 · 상점 · 농장/식량 · 훈련장 · 연금 대기열 · 의뢰 · 일일 이벤트 ===== */
+/* ===== 확장 ③ 시설 · 본거지 건설 · 자원 · 상점 · 농장/식량 · 연금 대기열 · 의뢰 · 일일 이벤트 ===== */
 const RES={iore:'철광석',wood:'목재',stone:'석재',copper:'구리광석',cloth:'천',dust:'마법 가루',wheat:'밀',carrot:'당근',dried:'건조 약초',g_gold:'금광석',g_silver:'은광석',cbar:'구리괴',sbar:'은괴',gbar:'금괴',g_blue:'사파이어',g_purple:'자수정',g_red:'루비',g_green:'에메랄드'};
 const RESD={g_gold:'탄광 금광맥. 대장간 제련소에서 금괴로',g_silver:'탄광 은광맥. 대장간 제련소에서 은괴로',cbar:'제련소에서 구리광석을 구운 것. 상위 시설 업그레이드 · 대장간 무기 제작(보조 금속)',sbar:'제련소에서 은광석을 구운 것. 대장간 무기 제작(보조 금속)',gbar:'제련소에서 금광석을 구운 것. 대장간 무기 제작(보조 금속)',g_blue:'탄광 사파이어 광맥',g_purple:'탄광 자수정 광맥',g_red:'탄광 루비 광맥',g_green:'탄광 에메랄드 광맥',wood:'숲 층 몬스터·보물상자·벌목 지점, 상점. 시설 건설·업그레이드',stone:'동굴 층 몬스터·광맥, 상점. 시설 건설·업그레이드',copper:'동굴 광맥. 대장간 제련소에서 구리괴로',cloth:'몬스터 드롭, 상점. 숙소·식당·상점 업그레이드',
  dust:'정수 부산물 분해·깊은 층. 마법·잡화점 가마솥 업그레이드',wheat:'농장. 식당 요리 재료',carrot:'농장. 식당 요리 재료',dried:'마법·잡화점 건조대. 정화제·강화 물약 재료'};
@@ -8,7 +8,6 @@ const BDEF={
  inn:{n:'숙소(여관)',core:1,...BLD.find(b=>b.id==='inn')},tavern:{n:'주점',core:1,...BLD.find(b=>b.id==='tavern')},forge:{n:'대장간',core:1,...BLD.find(b=>b.id==='forge')},
  clinic:{n:'편의점 24',core:1,...BLD.find(b=>b.id==='clinic')},farm:{n:'농장',core:1,fixed:1,...BLD.find(b=>b.id==='farm')},guild:{n:'길드 본부',core:1,...BLD.find(b=>b.id==='guild')},
  alchemy:{n:'마법·잡화점',core:1,...BLD.find(b=>b.id==='alchemy')},
- train:{n:'훈련장',id:'train',x:23,y:4,w:3,d:3,H:10,rh:7,wall:'#a8885a',wallD:'#7e6440',roof:'#8a3a2a',roofD:'#5e2618',mat:'wood',need:2},
  shop:{n:'상점',id:'shop',x:2,y:13,w:3,d:3,H:16,rh:10,wall:'#f0e0c0',wallD:'#c8b490',roof:'#2a8a6a',roofD:'#1c5e48',mat:'frame',need:1},
  kitchen:{n:'식당',id:'kitchen',x:22,y:9,w:3,d:3,H:16,rh:10,wall:'#e8d8b0',wallD:'#bfae86',roof:'#c0603a',roofD:'#8a3e22',mat:'frame',chim:1,need:2},
  store:{n:'창고',id:'store',x:12,y:22,w:3,d:3,H:14,rh:9,wall:'#8a6a4a',wallD:'#64482e',roof:'#5a6a3a',roofD:'#3e4a26',mat:'wood',need:4}};
@@ -20,7 +19,6 @@ const FAC={
  alchemy:{d:'약초 가공 · 물약 제작',eff:l=>`제작 대기열 ${l}칸 · 건조대 ${Math.ceil(l/2)+1}칸${l>=3?' · 제작 시간 1단계 단축':''}`},
  guild:{d:'길드 홀 · 시설 상한 · 부지',eff:l=>`다른 시설 최대 Lv.${Math.min(5,l+1)} · 부지 ${l}단계 · 경험치 +${(l-1)*3}%${l>=3?' · 특별 의뢰':''}`},
  farm:{d:'작물 재배',eff:l=>`밭 ${Math.min(9,5+Math.max(1,l))}칸 · 수확량 +${(l-1)*10}% · 황금 ${[0,1,3,5,7,7][Math.min(5,Math.max(1,l))]}%${l>=5?' · 왕감자·대왕감자':l>=3?' · 왕감자':''}`},
- train:{d:'용병 훈련',eff:l=>`훈련 ${l}명 · 밤마다 다음 레벨 경험치의 ${12+4*l}%${l>=3?' · 집중 훈련(능력치 특화)':''}`},
  shop:{d:'물건 사고팔기',eff:l=>`진열 ${4+l}종 · 할인 ${(l-1)*5}% · 3일마다 재고 갱신`},
  kitchen:{d:'요리 · 하루 버프 (춘식이 식당 요리실)',eff:l=>{const k=Math.max(1,l);return`요리 ${MEAL.filter(o=>o.lv<=k).length}종 · 요리 버프 +${(k-1)*10}%`}},
  store:{d:'장비 보관',eff:l=>`장비 보관 ${100+40*l}개 (기본 100)`}};
@@ -33,7 +31,7 @@ const canCost=c=>Object.entries(c).every(([k,v])=>haveRes(k)>=v);
 const lackTxt=c=>Object.entries(c).filter(([k,v])=>haveRes(k)<v).map(([k,v])=>`${k==='gold'?'골드':RES[k]} ${v-haveRes(k)} 부족`).join(', ');
 function payCost(c){for(const [k,v] of Object.entries(c)){if(k==='gold')S.gold-=v;else S.res[k]-=v}}
 const stageOf=()=>Math.max(1,fl('guild'));const RAD=[0,9,10,11.5,13,15];
-const STAGE=['','작은 농장','기본 용병 숙소','훈련장과 대장간','길드 본부','대규모 용병단 시설'];
+const STAGE=['','작은 농장','기본 용병 숙소','대장간','길드 본부','대규모 용병단 시설'];
 /* 건물 목록(BLD) 동기화: 위치 · 회전 · 레벨 외형 */
 function syncBLD(){setTimeout(syncTOBJ);BLD.length=0;for(const id of Object.keys(BDEF)){if(!fl(id))continue;const b={...BDEF[id],id},p=(S.pos||{})[id],lv=fl(id);
   if(p){b.x=p.x;b.y=p.y;if(p.r){const w=b.w;b.w=b.d;b.d=w}}
@@ -105,7 +103,6 @@ const QT=[
  {t:'crop',n:k=>`${k.c==='p'?'감자':k.c==='s'?'고구마':k.c==='wheat'?'밀':'당근'} ${k.n}개 납품`,mk:()=>{const c=pick(['p','p','s','wheat','carrot']),n=c==='p'?R(5,9):R(3,5);return{c,n,rw:20+n*9}},prog:q=>foodHave(q.c),need:q=>q.n,deliver:1},
  {t:'herb',n:k=>`${HERB[k.h]} ${k.n}개 납품`,mk:()=>{const h=Math.random()<.7?'r':'b',n=R(2,4);return{h,n,rw:30+n*(h==='r'?15:25)}},prog:q=>S.herbs[q.h]||0,need:q=>q.n,deliver:1},
  {t:'boss',sp:1,n:()=>`[특별] 수호자 1마리 처치`,mk:()=>({base:S.rec.bossKills,rw:300+(S.best||1)*20}),prog:q=>Math.min(1,S.rec.bossKills-q.base),need:()=>1},
- {t:'train',n:k=>`[훈련] 훈련장에서 용병 훈련시키기`,mk:()=>({rw:60}),prog:q=>(S.train||[]).length?1:0,need:()=>1,ok:()=>fl('train')>0},
  {t:'build',n:k=>`[시설] 아무 시설이나 1단계 발전시키기`,mk:()=>({base:Object.values(S.fac).reduce((a,b)=>a+b,0),rw:120}),prog:q=>Math.min(1,Object.values(S.fac).reduce((a,b)=>a+b,0)-q.base),need:()=>1}];
 function genQuests(){const pool=QT.filter(q=>(!q.sp||fl('guild')>=3)&&(!q.ok||q.ok())),out=[];const sh=pool.slice().sort(()=>Math.random()-.5);for(const q of sh){if(out.length>=5)break;const k=q.mk();out.push({t:q.t,...k,acc:false,done:false,stars:k.rw>=250?3:k.rw>=120?2:1})}
  if(fl('guild')>=3&&!out.some(q=>q.t==='boss')){const q=QT.find(x=>x.t==='boss');out.push({t:'boss',...q.mk(),acc:false,done:false,stars:3})}
@@ -125,14 +122,10 @@ Object.assign(P,{
   modal(`<div class="mhead"><h2>본거지 건설 <small class="dim">${st}단계 · ${STAGE[st]}</small></h2><button data-act="close">닫기</button></div>
   <div class="row">${Object.keys(RES).filter(k=>!['wheat','carrot','dried'].includes(k)).map(k=>`<span class="tag" title="${RESD[k]}">${RES[k]} ${S.res[k]||0}</span>`).join('')}<span class="tag">골드 ${S.gold}</span></div>
   <p class="dim">길드 본부 레벨이 곧 본거지 단계예요. 단계가 오르면 부지가 넓어지고, 다른 시설을 더 높이 올릴 수 있고, 새 시설을 지을 수 있어요. 시설 레벨이 오르면 건물이 커지고 2층·깃발·금빛 장식이 생겨요.</p>
-  <h2>시설</h2><div class="cards">${['guild','forge','alchemy','farm'].map(rowB).join('')}</div><h2>새 시설</h2><div class="cards">${['train','shop','kitchen','store'].map(rowB).join('')}</div>`,'wide')},
+  <h2>시설</h2><div class="cards">${['guild','forge','alchemy','farm'].map(rowB).join('')}</div><h2>새 시설</h2><div class="cards">${['shop','kitchen','store'].map(rowB).join('')}</div>`,'wide')},
  shop(){const sh=shopStock(),dc=1-.05*(Math.max(1,fl('shop'))-1),pr=o=>Math.round(o.p*dc);
   modal(`<div class="mhead"><h2>상점 <small class="dim">골드 ${S.gold}</small></h2><button data-act="close">닫기</button></div><p class="dim">재고는 3일마다 바뀌어요 (다음 갱신: ${sh.until}일차). 상점 레벨이 오르면 진열이 늘고 값이 싸져요. 파는 건 가방에서 할 수 있어요.</p>
   <div class="cards">${sh.items.map((o,i)=>`<div class="mc"><b>${esc(o.n)}</b>${o.it?`<small>${itStat(o.it)}</small>`:''}<small>남은 수량 ${o.left}</small><button class="pri" data-act="shopbuy" data-v="${i}" ${o.left<1||S.gold<pr(o)||(o.it&&S.items.length>=storeCap())?'disabled':''}>${pr(o)}골드</button></div>`).join('')}</div>`)},
- train(){const sl=fl('train'),T=S.train||[];
-  modal(`<div class="mhead"><h2>훈련장 <small class="dim">Lv.${sl} · ${T.length}/${sl}명</small></h2><button data-act="close">닫기</button></div><p class="dim">출전하지 않는 용병을 맡기면 밤마다 다음 레벨 경험치의 ${12+4*sl}%를 얻어요. 출전 편성에 넣으면 훈련에서 빠져요.${sl>=3?' 집중 훈련을 고르면 그 능력치가 조금씩 영구히 올라요.':''}</p>
-  <div class="cards">${S.roster.map(m=>{const on=T.includes(m.id),inP=S.party.includes(m.id);return`<div class="mc ${on?'on':''}"><b>${esc(m.name)}</b> <small>Lv.${m.lv} · ${JOBS[m.job].n} ${condHtml(m)}</small>${on&&sl>=3?`<div class="row">${[['hp','체력'],['atk','공격'],['def','방어']].map(([k,n])=>`<button data-act="trfoc" data-v="${m.id}|${k}" ${m.tf===k?'class="pri"':''}>${n} 집중</button>`).join('')}</div>`:''}${m.tb?`<small class="dim">집중 훈련 누적: ${Object.entries(m.tb).map(([k,v])=>({hp:'체력',atk:'공격',def:'방어'})[k]+' +'+v+'%').join(' · ')}</small>`:''}
-   <button ${on?'':'class="pri"'} data-act="trtog" data-v="${m.id}" ${!on&&(inP||T.length>=sl||m.hp<=0)?'disabled':''}>${on?'훈련 끝내기':inP?'출전 중':'훈련 맡기기'}</button></div>`}).join('')}</div>`)},
  kitchen(){const l=fl('kitchen'),menu=MEAL.filter(o=>o.lv<=Math.min(5,l+1)-1||o.lv<=l),b=BUFF();
   modal(`<div class="mhead"><h2>식당 <small class="dim">Lv.${l}</small></h2><button data-act="close">닫기</button></div>
   <p class="dim">용병단 전체에 식사를 차려 오늘 하루 버프를 줘요. 양은 용병 수에 따라 늘어요 (3명당 1인분). 버프 효과 +${(l-1)*10}%.</p>${b?`<p>오늘의 식사: <b>${b.n}</b> · ${b.d}</p>`:''}
@@ -146,11 +139,9 @@ Object.assign(ACT,{
  bmok:()=>{if(!BM||canPlace(BM.id,BM.x,BM.y,BM.r))return;const id=BM.id;if(BM.mode==='buy'){const c=facCost(id,1);if(!canCost(c))return toast(lackTxt(c));payCost(c);S.fac[id]=1;toast(`${BDEF[id].n}을(를) 지었어요!`)}
   S.pos[id]={x:BM.x,y:BM.y,r:BM.r};BM=null;bmBar();syncBLD();save();render()},
  facup:v=>{const t=fl(v)+1,c=facCost(v,t);if(t>facMax(v)||!canCost(c)||(v==='guild'&&S.guild.lv<guildNeed(t)))return;payCost(c);S.fac[v]=t;syncBLD();save();render();P.build();toast(`${BDEF[v].n} Lv.${t}! ${FAC[v].eff(t)}`)},
- facdel:v=>{if(BDEF[v].core)return;modal(`<div class="mhead"><h2>${BDEF[v].n} 철거</h2><button data-act="open" data-v="build">취소</button></div><p>정말 철거할까요? 건설·업그레이드 비용의 절반(골드)을 돌려받아요.${v==='train'?' 훈련 중인 용병은 훈련이 끝나요.':''}${v==='store'&&S.items.length>30?' 장비가 보관 한도를 넘으면 새 장비를 만들 수 없어요.':''}</p><button class="pri" data-act="facdel2" data-v="${v}">철거하기</button>`)},
- facdel2:v=>{let g=0;for(let t=1;t<=fl(v);t++)g+=facCost(v,t).gold;S.gold+=Math.round(g/2);delete S.fac[v];delete S.pos[v];if(v==='train')S.train=[];syncBLD();save();render();P.build();toast(`철거했어요. ${Math.round(g/2)}골드를 돌려받았어요`)},
+ facdel:v=>{if(BDEF[v].core)return;modal(`<div class="mhead"><h2>${BDEF[v].n} 철거</h2><button data-act="open" data-v="build">취소</button></div><p>정말 철거할까요? 건설·업그레이드 비용의 절반(골드)을 돌려받아요.${v==='store'&&S.items.length>30?' 장비가 보관 한도를 넘으면 새 장비를 만들 수 없어요.':''}</p><button class="pri" data-act="facdel2" data-v="${v}">철거하기</button>`)},
+ facdel2:v=>{let g=0;for(let t=1;t<=fl(v);t++)g+=facCost(v,t).gold;S.gold+=Math.round(g/2);delete S.fac[v];delete S.pos[v];syncBLD();save();render();P.build();toast(`철거했어요. ${Math.round(g/2)}골드를 돌려받았어요`)},
  shopbuy:v=>{const sh=shopStock(),o=sh.items[+v],pr=Math.round(o.p*(1-.05*(Math.max(1,fl('shop'))-1)));if(!o||o.left<1||S.gold<pr)return;if(o.it&&S.items.length>=storeCap())return toast('창고가 가득 찼어요');S.gold-=pr;o.left--;if(o.it){const it={...o.it,id:++S.uid};S.items.push(it)}else SHOPPOOL.find(x=>x.k===o.k).f();save();render();try{SFX.play('buy')}catch(e){}P.shop();toast(`${o.n} 구입!`)},
- trtog:v=>{const id=+v;S.train=S.train||[];const i=S.train.indexOf(id);if(i>=0)S.train.splice(i,1);else if(S.train.length<fl('train')&&!S.party.includes(id))S.train.push(id);save();P.train()},
- trfoc:v=>{const [id,k]=v.split('|'),m=byId(+id);if(m){m.tf=m.tf===k?null:k;save();P.train()}},
  meal:v=>{const o=MEAL.find(x=>x.id===v);if(!o||BUFF()||!mealOk(o)||o.lv>fl('kitchen'))return;for(const [k,n] of Object.entries(mealNeed(o)))foodTake(k,n);const mul=1+.1*(fl('kitchen')-1),b={};for(const [k,x] of Object.entries(o.b))b[k]=+(x*mul).toFixed(3);S.buff={day:S.day,n:o.n,d:o.d,b};S.roster.forEach(m=>{if(o.id==='bread'||o.id==='feast')m.fat=Math.max(0,(m.fat||0)-1)});save();render();P.kitchen();toast(`${o.n}! 오늘 하루 ${o.d}`)},
  qacc:v=>{const q=S.qb.list[+v];if(q){q.acc=true;save();P.quests()}},
  qdone:v=>{const q=S.qb.list[+v],T=q&&QOf(q);if(!q||q.done||!q.acc||T.prog(q)<T.need(q))return;
@@ -163,10 +154,9 @@ P.quests=function(){if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();const L=S.qb.lis
   ${q.done?'<small>완료!</small>':q.acc?`<button class="pri" data-act="qdone" data-v="${i}" ${ok?'':'disabled'}>${T.deliver?'납품하고 보상 받기':'보상 받기'}</button>`:`<button data-act="qacc" data-v="${i}">수주하기</button>`}</div>`};
  modal(`<div class="mhead"><h2>의뢰 게시판 <small class="dim">${S.day}일차</small></h2><button data-act="close">닫기</button></div><p class="dim">의뢰는 매일 바뀌어요. 별이 많을수록 어렵고 보상이 커요.${fl('guild')>=3?' 길드 본부 Lv.3부터 특별 의뢰가 붙어요.':''}</p><div class="cards">${L.map(qc).join('')}</div>
  <h2>연속 의뢰 · 길 잃은 탐험가 <small class="dim">${Math.min(c,CHAIN.length)}/${CHAIN.length}</small></h2>${c>=CHAIN.length?'<p class="dim">완료했어요. 탐험가는 무사히 고향으로 돌아갔어요.</p>':`<div class="mc"><b>${c+1}단계 · ${CHAIN[c].n}</b><small>${CHAIN[c].d}</small><button class="pri" data-act="chainnext" ${CHAIN[c].ok()?'':'disabled'}>${c===CHAIN.length-1?'선물 받기':'다음 단계로'}</button></div>`}`,'wide')};
-const BUILD0=[...BUILD,{id:'train',n:'훈련장',d:'용병 훈련'},{id:'shop',n:'상점',d:'물건 사고팔기'},{id:'kitchen',n:'식당',d:'식사 · 하루 버프'},{id:'store',n:'창고',d:'장비 보관'}];
-Object.assign(TNAME,{train:'훈련장',shop:'상점',kitchen:'식당',store:'창고'});
+const BUILD0=[...BUILD,{id:'shop',n:'상점',d:'물건 사고팔기'},{id:'kitchen',n:'식당',d:'식사 · 하루 버프'},{id:'store',n:'창고',d:'장비 보관'}];
+Object.assign(TNAME,{shop:'상점',kitchen:'식당',store:'창고'});
 Object.assign(ICG,{
- train:["","....kkkk....","..kkrrrrkk..",".krrwwwwrrk.",".krwrrrrwrk.","krwrrkkrrwrk","krwrrkkrrwrk",".krwrrrrwrk.",".krrwwwwrrk.","..kkrrrrkk..","....kkkk....",""],
  shop:["","...kkkkkk...","..k.....k...","..k.....k...","kkkkkkkkkkk.","kgggggggggk.","kgwgggggggk.","kgggggyyggk.","kggggyyyygk.","kggggggggggk","kkkkkkkkkkk.",""],
  kitchen:["....w..w....",".....w..w...","....w..w....","kkkkkkkkkkkk","kwwwwwwwwwwk",".kwwwwwwwwk.",".kllllllllk.","..kllllllk..","...kkkkkk...","","",""],
  store:["","kkkkkkkkkkk.","kbbbbbbbbbk.","kbdbbbbbdbk.","kbbdbbbdbbk.","kbbbdbdbbbk.","kbbbbdbbbbk.","kbbbdbdbbbk.","kbbdbbbdbbk.","kbdbbbbbdbk.","kkkkkkkkkkk.",""]});
@@ -208,7 +198,7 @@ const hHave=k=>HERB[k]?(S.herbs[k]||0):(S.res[k]||0);
 const hAdd=(k,n)=>{if(HERB[k])S.herbs[k]=(S.herbs[k]||0)+n;else S.res[k]=(S.res[k]||0)+n};
 ACH.push(
  {id:'forge3',n:'장인의 대장간',d:'대장간 Lv.3 달성',ok:()=>fl('forge')>=3,fame:20,gold:150},
- {id:'allfac',n:'모든 기본 시설',d:'훈련장·상점·식당·창고를 모두 건설',ok:()=>['train','shop','kitchen','store'].every(fl),fame:50,gold:300},
+ {id:'allfac',n:'모든 기본 시설',d:'상점·식당·창고를 모두 건설',ok:()=>['shop','kitchen','store'].every(fl),fame:50,gold:300},
  {id:'harv100',n:'부지런한 농부',d:'작물 100개 수확',ok:()=>(S.rec.harvest||0)>=100,fame:20,gold:100},
  {id:'q10',n:'믿음직한 길드',d:'의뢰 10건 완료',ok:()=>(S.rec.quests||0)>=10,fame:30,gold:200},
  {id:'fame500',n:'이름난 용병단',d:'길드 명성 500 달성',ok:()=>S.guild.fame>=500,fame:0,gold:500},
