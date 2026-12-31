@@ -31,6 +31,13 @@ print('desc frames',len(xs),xs)
 fr=[];
 for x0,x1 in xs:
     sub=A[:,x0:x1];ys=np.nonzero((sub[...,3]>20).any(1))[0];fr.append(sub[ys.min():ys.max()+1])
+# 빛기둥·분홍 안개가 원본 칸에서 곧게 잘려 네모로 보임(2026-12-31 사용자 「잘려 보여」) → 양옆·위 가장자리를 부드럽게 흐림
+def feather(f):
+    f=f.copy();h,w=f.shape[:2];x=np.arange(w);y=np.arange(h)
+    sm=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
+    mx=sm(np.minimum(x,w-1-x)/(w*.2));my=sm(y/(h*.18))
+    f[...,3]=(f[...,3]*mx[None,:]*my[:,None]).astype(np.uint8);return f
+fr=[feather(f) for f in fr]
 FW=max(f.shape[1] for f in fr);FH=max(f.shape[0] for f in fr);s=min(1,520/FH);FW2,FH2=round(FW*s),round(FH*s)
 st=Image.new('RGBA',(FW2*len(fr),FH2))
 for k,f in enumerate(fr):

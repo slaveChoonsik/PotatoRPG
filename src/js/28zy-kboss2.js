@@ -16,7 +16,7 @@ const KBF={1:8,2:4,3:8,4:4,5:6,6:6,7:4,8:6,9:6};
 const KBM={fire:.8,claw:2,seal:1.4,howl:1.3,judge:1.5,illu:1.2,pillar:1.4,burst:2.6};
 const KBORD={1:['fire','claw','seal'],2:['howl','fire','judge','claw','seal'],3:['illu','fire','seal','judge','descend']};
 const KBCD={1:3,2:2,3:2},KBNM={1:'신수의 경고',2:'황금 신륜의 개방',3:'천호의 마지막 신탁'};
-const kbIm=i=>{const im=GIMG('assets/boss/kb_fx0'+i+'.webp?v=1');return im.complete&&im.naturalWidth?im:null};
+const kbIm=i=>{const im=GIMG('assets/boss/kb_fx0'+i+'.webp?v=2');return im.complete&&im.naturalWidth?im:null};
 const kbAl=()=>onMap('a').filter(a=>a.hp>0);
 const kbLead=()=>D.chief&&D.chief.on&&D.chief.hp>0?D.chief:D.lead;
 const kbAct=(u,L,dt=120)=>{u.kbA={at:performance.now(),L,dt}};
@@ -102,7 +102,7 @@ function kbIllu(u){const L=kbLead();if(!L)return false;const b0=Math.random()*7,
    ② 강림(실시간 KBDS ms, 28z-cafegame sggBegin 틀): 하늘이 갈라지고 거대한 천호가 내려옴 → 결계 안으로 → 맵 전체 폭발, 결계 안만 무사. 결계 둘레 1칸 동료는 마지막에 뛰어듦.
    ③ 3턴 탈진. 그림 assets/boss/kb_{orb,dome,desc,sky}.webp (tools/kboss/fx2.py) */
 const KBDS=7000,KBIMP=2400,KBRT=5,KBON=3,KBOH=.025,KBPULL=1;
-const kbIm2=k=>{const im=GIMG('assets/boss/kb_'+k+'.webp?v=1');return im.complete&&im.naturalWidth?im:null};
+const kbIm2=k=>{const im=GIMG('assets/boss/kb_'+k+'.webp?v=2');return im.complete&&im.naturalWidth?im:null};
 const KB2N={orb:12,dome:12,desc:6};
 function kbS2(x,k,fr,cx,cy,w,o={}){const im=kbIm2(k);if(!im)return false;const n=KB2N[k]||1,fw=im.width/n,fh=im.height,h=w*fh/fw;x.save();if(o.a!=null)x.globalAlpha*=Math.max(0,Math.min(1,o.a));if(o.add)x.globalCompositeOperation='lighter';
  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(cx,cy);x.drawImage(im,Math.max(0,Math.min(n-1,fr|0))*fw,0,fw,fh,-w/2,-h*(o.ay==null?.5:o.ay),w,h);x.restore();return true}
@@ -206,7 +206,7 @@ const kbCx=c=>(c+.5);
 /* 바닥(유닛 아래): 위험 칸 · 봉인 원 · 기둥 원 · 고리 · 광선 길 · 돌진 길 */
 function kbFloor(x,T,now){if(D.sgg&&D.sgg.k==='kbdesc')kbDescFloor(x,T,now,D.sgg);const W=D.warn;if(W&&W.kb){const b=D.units.find(z=>z.id===W.u),urg=W.cd<=1;
   if(W.kb==='seal'){alBase(x,T,W.t,now,.22,urg);const e=now-W.at;for(const [X,Y] of W.C){const fr=W.cd>=2?(e<500?4:5):6+Math.floor(now/160)%2;kbS(x,3,fr,(X+.5)*T,(Y+.5)*T,T*3.4,{ay:.5})}}
-  else if(W.kb==='pillar'){alBase(x,T,W.t,now,.24,true);for(const [X,Y] of W.C)kbS(x,8,0,(X+.5)*T,(Y+.5)*T,T*3.2,{ay:.74,a:.75+.25*Math.sin(now/90)})}
+  else if(W.kb==='pillar'){alBase(x,T,W.t,now,.24,true);for(const [X,Y] of W.C)kbS(x,8,0,(X+.5)*T,(Y+.5)*T,T*4.07,{ay:.84,a:.75+.25*Math.sin(now/90)})}
   else if(W.kb==='burst'||W.kb==='howl'||W.kb==='claw'){alBase(x,T,W.t,now,W.kb==='burst'?.3:.24,urg)}
   else if(W.kb==='judge'||W.kb==='fire'||W.kb==='illu'){alBase(x,T,W.t,now,.14,urg,W.kb==='judge'?'255,200,60':'255,60,150');
    if(b&&W.R&&W.kb!=='illu'){const [cx,cy]=bCen(b),ox=kbCx(cx)*T,oy=kbCx(cy)*T;x.save();x.setLineDash([T*.32,T*.2]);x.lineDashOffset=-now/40;x.lineWidth=T*.18;x.lineCap='round';
@@ -230,12 +230,12 @@ function kbTop(x,T,now){const W=D.warn,b=D.units.find(z=>z.type==='kboss'&&z.on&
  D.kbfx=(D.kbfx||[]).filter(f=>now-f.at<f.dur);for(const f of D.kbfx){const t=now-f.at,e=t/f.dur;if(t<0)continue;
   if(f.k==='orbx')kbS(x,1,6+Math.min(1,Math.floor(e*2)),kbCx(f.x)*T,kbCx(f.y)*T,T*2,{r:f.a-Math.PI,a:1-e*.3});
   else if(f.k==='slash'){const u=D.units.find(z=>z.id===f.u);if(!u)continue;const [cx,cy]=bCen(u),[dx,dy]=D4[f.fi];const r=f.fi===1?0:f.fi===3?0:f.fi===0?Math.PI/2:-Math.PI/2;kbS(x,2,Math.min(3,Math.floor(e*4)),kbCx(cx+dx*2.2)*T,kbCx(cy+dy*2.2)*T,T*4.2,{r,sx:f.fi===1||f.fi===0?-1:1})}
-  else if(f.k==='sealx')kbS(x,4,Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T,T*3.6,{ay:.72});
+  else if(f.k==='sealx')kbS(x,4,Math.min(3,Math.floor(e*4)),(f.x+.5)*T,(f.y+.5)*T,T*4.03,{ay:.80});
   else if(f.k==='orbx2')kbS2(x,'orb',e<.35?6+Math.floor(e/.175):8+Math.min(3,Math.floor((e-.35)/.65*4)),(f.x+.5)*T,(f.y+.5)*T-T*.35,T*2.3);
   else if(f.k==='orbfade')kbS2(x,'orb',0,(f.x+.5)*T,(f.y+.5)*T-T*.35,T*2.1,{a:1-e});
-  else if(f.k==='rain')kbS(x,8,e<.45?1:e<.7?2:3,(f.x+.5)*T,(f.y+.5)*T,T*2.2,{ay:.74,a:e>.8?(1-e)*5:1});
-  else if(f.k==='pillarx')kbS(x,8,1+Math.min(4,Math.floor(e*5)),(f.x+.5)*T,(f.y+.5)*T,T*3.2,{ay:.74});
-  else if(f.k==='burst')kbS(x,9,f.big?2+Math.min(3,Math.floor(e*4)):Math.min(5,Math.floor(e*6)),kbCx(f.x)*T,kbCx(f.y)*T,T*(f.big?18:10.5),{a:e>.8?(1-e)*5:1});
+  else if(f.k==='rain')kbS(x,8,e<.45?1:e<.7?2:3,(f.x+.5)*T,(f.y+.5)*T,T*2.8,{ay:.84,a:e>.8?(1-e)*5:1});
+  else if(f.k==='pillarx')kbS(x,8,1+Math.min(4,Math.floor(e*5)),(f.x+.5)*T,(f.y+.5)*T,T*4.07,{ay:.84});
+  else if(f.k==='burst')kbS(x,9,f.big?2+Math.min(3,Math.floor(e*4)):Math.min(5,Math.floor(e*6)),kbCx(f.x)*T,kbCx(f.y)*T,T*(f.big?20:11.6),{a:e>.8?(1-e)*5:1});
   else if(f.k==='beam'){const u=D.units.find(z=>z.id===f.u);if(!u)continue;const [cx,cy]=bCen(u),X=kbCx(cx)*T,Y=kbCx(cy)*T,fr=Math.min(3,Math.floor(e*4));kbS(x,6,e<.5?3:4,X,Y-T*2.6,T*3.6);
    for(const a of f.R){const im=kbIm(7);if(!im)continue;const fw=im.width/4,fh=im.height,seg=T*2.4;x.save();x.translate(X,Y);x.rotate(a);for(let s=0;s<5;s++){x.drawImage(im,fr*fw,0,fw,fh,T*1.2+s*seg,-seg*fh/fw/2,seg+1,seg*fh/fw)}x.restore()}}
   else if(f.k==='dash'){const g=f.g,len=g.t.length-1,k=Math.min(1,e*1.2),px=g.x+Math.cos(g.a)*len*k,py=g.y+Math.sin(g.a)*len*k;kbGhostDraw(x,T,b,px,py,g.a,now,1,1)}
