@@ -14,7 +14,7 @@ Object.assign(SK,{
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.8,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});
    const b=fs.filter(t=>t.hp>0).sort((a,b)=>(bs(b)-bs(a))||b.hp-a.hp)[0];if(b)hit(u,b,.9,{});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.12,'aqua',3));snd('heavy','slash','shield')}},
  eternalvow:{n:'영원의 서약',cd:4,tg:'aa',k:'heal',d:'반지의 서약과 꽃다발 축복. 아군 전체를 공격력 220%만큼 회복하고 나쁜 상태를 하나씩 해제, 3턴 지속 회복(공격력 20%)',
-  f:u=>{if(D)ufxStart('eternalvow',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*2.2);a.st.regen={t:3,v:Math.round(u.atk*.2)}});snd('harp','buff','genesis')}}});
+  f:u=>{if(D)ufxStart('eternalvow',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*2.2);a.st.regen={t:3,v:Math.round(u.atk*.2)}});snd('harp','buff','star')}}});
 const C=(n,who,c,col,c2)=>({n,who,gen:1,c,dur:UCUT+3600,d0:UCUT+1700,dt:60,col,c2});
 Object.assign(UFX,{fullreflect:C('완전 반사!','reflect',[184,185,186],'#b89cff','#f4eeff'),sharkrush:C('상어 돌진!','shark',[181,182,183],'#4aa8ff','#e8f6ff'),eternalvow:C('영원의 서약','wbride',[174,175,170],'#ff9ad0','#fff0f8')});
 CIRK.fullreflect=1;CIRK.sharkrush=1;CIRK.eternalvow=1;

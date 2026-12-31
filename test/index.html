@@ -7936,9 +7936,11 @@ function hitGif(x,u,g,t,dur,e,T){const k=u&&u.m&&(uq5(u.m)?uqK(u.m):u.m.uq),c=k&
   x.globalCompositeOperation='source-over'}
  if(imp>=0&&!g['hb'+i]){g['hb'+i]=1;try{if(i===0){D.shake={at:performance.now(),amp:14};g.fla=performance.now()}else uShake(3)}catch(_){}}
  x.globalAlpha=out*Math.min(1,q/120);fxMix(x,im,n,fi,fj,fk,-W2/2,-H2*cy,W2,H2);x.globalCompositeOperation='lighter';x.globalAlpha=out*.35;fxMix(x,im,n,fi,fj,fk,-W2/2,-H2*cy,W2,H2);x.restore();return}const p=Math.min(1,q/560),dr=1-p*p;if(p>=1&&!g['hk'+i]){g['hk'+i]=1;try{uShake(2.4)}catch(_){}}x.translate(px*T+16-T*2.6*dr,py*T+30-T*3*dr);x.scale(-1,1);fxMix(x,im,n,fi,fj,fk,-dw/2,-dh*cy,dw,dh);x.restore()})}
+/* 2026-12-31 그림 속 원이 칸 가운데서 옆으로 쏠린 시트 보정(칸 폭 비율, 시트 기준 오른쪽 +) */
+const CXO={wbride:.09};
 function ultCirc(x,u,t,e,dur,T,ux,uy,fl){const k=u&&u.m&&(u.m.uq==='lazy'&&(u.m.tr||0)>=3?'lazy2':uq5(u.m)?uqK(u.m):u.m.uq),c=k&&CIRC[k];if(!c)return;const im=GIMG('assets/fx/circ/'+k+'.png?v='+(k==='dancer'?4:k==='detect'?6:5));if(!im.complete||!im.naturalWidth)return;const [fw,fh,n,cy0,cf]=c,cy=CGY[k]||cy0;
  const a=Math.min(1,t/250)*uSS((dur-e)/900),span=dur-(e-t),ff=Math.min(n-1,Math.max(0,k==='doya'?(t<1260?t/105:12+(t-1260)/380):t/Math.max(90,(span-520)/n)*(n-1)/n)),fi=Math.floor(ff),dw=T*5/cf,dh=dw*fh/fw,sw=im.naturalWidth/n;
- x.save();x.imageSmoothingEnabled=true;x.globalAlpha=a;x.translate(ux,uy+4);if(!!CFLIP[k]!==!!fl)x.scale(-1,1);fxMix(x,im,n,fi,Math.min(n-1,fi+1),ff-fi,-dw/2,-dh*cy,dw,dh,cy);if(k==='dancer'){x.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const ph=((t/1700)+i/14)%1,px=Math.sin(i*2.3)*dw*.36+Math.sin(t/400+i)*T*.25,py=-ph*dh*1.25,r=T*(.09+.05*((i*7)%3));x.globalAlpha=a*(ph<.15?ph/.15:1-ph)*.9;x.fillStyle=i%2?'#ffc8e0':'#fff0f6';x.save();x.translate(px,py);x.rotate(t/300+i);x.beginPath();x.ellipse(0,0,r,r*.55,0,0,7);x.fill();x.restore()}}x.restore()}
+ x.save();x.imageSmoothingEnabled=true;x.globalAlpha=a;x.translate(ux,uy+4);if(!!CFLIP[k]!==!!fl)x.scale(-1,1);if(CXO[k])x.translate(CXO[k]*dw,0);fxMix(x,im,n,fi,Math.min(n-1,fi+1),ff-fi,-dw/2,-dh*cy,dw,dh,cy);if(k==='dancer'){x.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const ph=((t/1700)+i/14)%1,px=Math.sin(i*2.3)*dw*.36+Math.sin(t/400+i)*T*.25,py=-ph*dh*1.25,r=T*(.09+.05*((i*7)%3));x.globalAlpha=a*(ph<.15?ph/.15:1-ph)*.9;x.fillStyle=i%2?'#ffc8e0':'#fff0f6';x.save();x.translate(px,py);x.rotate(t/300+i);x.beginPath();x.ellipse(0,0,r,r*.55,0,0,7);x.fill();x.restore()}}x.restore()}
 function circOnly(x,u,e,DUR){if(!u)return;const M=x.getTransform(),W=x.canvas.width,H=x.canvas.height,fade=e<200?e/200:e>DUR-800?uSS((DUR-e)/800):1;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=fade*.66;x.fillStyle='#090712';x.fillRect(0,0,W,H);x.restore();x.save();x.setTransform(M);const [vx,vy]=vpos(u);ultCirc(x,u,e,e,DUR,32,vx*32+16,vy*32+28);drawUnit(x,u,32);x.restore()}
 /* 코쿄 보호막: 아군 몸에 방패 돔(png 시트) — 0~7 생성, 8~11 유지 반복 */
 function domeDraw(x,u,cx,fy,T){const dk=(u.st.shield.src||'kokyo')+'_dome',im=GIMG('assets/fx/circ/'+dk+'.png?v=3');if(!im.complete||!im.naturalWidth)return;const [fw,fh,n,cy,cf]=CIRC[dk],sw=im.naturalWidth/n,el=Math.max(0,performance.now()-(u.st.shield.at||0)),DP={sonnet_dome:[3,3,1],bfairy_dome:[3,3,1],scholarb_dome:[3,3,1],duke_dome:[3,3,1],techw_dome:[3,3,1],a20_dome:[3,3,1],butler_dome:[4,4,3],lazy_dome:[7,6,3],teddy_dome:[4,3,3],pack_dome:[5,5,3],crus_dome:[4,4,3],sprout_dome:[4,4,3],moon_dome:[5,5,3],crim_dome:[4,4,3],aqua_dome:[5,5,3],labd_dome:[4,4,4],raphael_dome:[3,3,1],nurse_dome:[3,3,1],fixer_dome:[3,3,1],mech_dome:[3,3,1],ai_dome:[3,3,1],parade_dome:[3,3,1],balloon_dome:[3,3,1],angel4_dome:[3,3,1],hanbok_dome:[3,3,1],brief_dome:[3,3,1],cyber_dome:[3,3,1],bubblem_dome:[3,3,1],reflect_dome:[3,3,1]}[dk]||[8,8,4],ev=el-DP[0]*90,fi=ev<0?Math.floor(el/90):DP[1]+Math.floor(ev/140)%DP[2],fj=ev<0?(fi+1<DP[0]?fi+1:DP[1]):DP[1]+(Math.floor(ev/140)+1)%DP[2],fk=ev<0?el/90-fi:(ev/140)%1,dw=T*1.7/cf,dh=dw*fh/fw;
@@ -15972,7 +15974,7 @@ Object.assign(SK,{
   f:u=>{const fs=h6Fo(u,4);if(D)ufxStart('frostblizzard',u,fs[0],h6XY(fs));
    fs.forEach(t=>{for(let i=0;i<2&&t.hp>0;i++)hit(u,t,.5,{});if(t.hp>0)hit(u,t,1,{});
     if(t.hp>0){const B=t.boss||(EN[t.type]&&EN[t.type].boss);if(B)t.st.slow=Math.max(t.st.slow||0,2);else t.st.freeze=Math.max(t.st.freeze||0,1);if(D)dpop(t.id,B?'둔화':'빙결','crit')}t.aware=true});
-   try{SFX.play('buff');setTimeout(()=>SFX.play('slash'),350);setTimeout(()=>SFX.play('genesis'),900)}catch(e){}}}});
+   try{SFX.play('buff');setTimeout(()=>SFX.play('slash'),350);setTimeout(()=>SFX.play('ice'),900)/* 2026-12-31 ★5 느낌 제네시스 → 얼음 */}catch(e){}}}});
 Object.assign(UFX,{frostblizzard:{n:'극한의 눈보라',who:'icemage',gen:1,c:[181,182,183],dur:UCUT+3600,d0:UCUT+1700,dt:60,col:'#7ac8ff',c2:'#eef8ff'}});
 CIRK.frostblizzard=1;
 /* 궁극기 마법진 16장 · 명중 4장 (tools/hero9cut.py 출력 크기, 28o-hero9 와 같은 틀) */
@@ -16143,11 +16145,11 @@ Object.assign(SK,{
  bananatime:{n:'바나나 타임!',cd:4,tg:'ae',r:5,k:'atk',d:'바나나 부메랑으로 주변 5칸 적 전체에 112% 피해 + 바나나 선물(3턴간 매 턴 공격력 40% 지속 피해). 바나나 타임으로 자신은 3턴간 공격력 증가',
   f:u=>{const fs=h6Fo(u,5);if(D)ufxStart('bananatime',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.7,{});if(t.hp>0)t.st.burn={t:3,d:Math.round(u.atk*.4)};t.aware=true});
-   u.st.atkUp=Math.max(u.st.atkUp||0,3);snd('buff','slash','genesis')}},
+   u.st.atkUp=Math.max(u.st.atkUp||0,3);snd('buff','slash','star')}},
  ramenpower:{n:'라면 한 그릇의 힘!',cd:4,tg:'ae',r:4,k:'atk',d:'라면 투척! 주변 4칸 적 전체에 152% 화염 피해 + 끓는 국물(2턴 방어력 감소·3턴간 매 턴 공격력 40% 화상). 라면 한 그릇으로 아군 전체 3턴간 공격력 증가',
   f:u=>{const fs=h6Fo(u,4);if(D)ufxStart('ramenpower',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.95,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);t.st.burn={t:3,d:Math.round(u.atk*.4)}}t.aware=true});
-   h6Al(u).forEach(a=>{a.st.atkUp=Math.max(a.st.atkUp||0,3)});snd('buff','heavy','genesis')}}});
+   h6Al(u).forEach(a=>{a.st.atkUp=Math.max(a.st.atkUp||0,3)});snd('buff','heavy','lvup')}}});
 const C=(n,who,c,col,c2)=>({n,who,gen:1,c,dur:UCUT+3600,d0:UCUT+1700,dt:60,col,c2});
 Object.assign(UFX,{stormflash:C('폭풍의 일섬','windsw',[146,173,148],'#3ee8a8','#eafff6'),bananatime:C('바나나 타임!','banana',[175,171,162],'#ffd23a','#fff8d8'),ramenpower:C('라면 한 그릇의 힘!','ramen',[178,180,177],'#ff5a28','#fff0d0')});
 CIRK.stormflash=1;CIRK.bananatime=1;CIRK.ramenpower=1;
@@ -16176,7 +16178,7 @@ Object.assign(SK,{
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.8,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);if(D)dpop(t.id,'도발','crit')}t.aware=true});
    const b=fs.filter(t=>t.hp>0).sort((a,b)=>(bs(b)-bs(a))||b.hp-a.hp)[0];if(b)hit(u,b,.9,{});h6Al(u).forEach(a=>h6Sh(a,u.maxhp*.12,'aqua',3));snd('heavy','slash','shield')}},
  eternalvow:{n:'영원의 서약',cd:4,tg:'aa',k:'heal',d:'반지의 서약과 꽃다발 축복. 아군 전체를 공격력 220%만큼 회복하고 나쁜 상태를 하나씩 해제, 3턴 지속 회복(공격력 20%)',
-  f:u=>{if(D)ufxStart('eternalvow',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*2.2);a.st.regen={t:3,v:Math.round(u.atk*.2)}});snd('harp','buff','genesis')}}});
+  f:u=>{if(D)ufxStart('eternalvow',u,null,{});h6Al(u).forEach(a=>{h6Cl(a);heal(a,u.atk*2.2);a.st.regen={t:3,v:Math.round(u.atk*.2)}});snd('harp','buff','star')}}});
 const C=(n,who,c,col,c2)=>({n,who,gen:1,c,dur:UCUT+3600,d0:UCUT+1700,dt:60,col,c2});
 Object.assign(UFX,{fullreflect:C('완전 반사!','reflect',[184,185,186],'#b89cff','#f4eeff'),sharkrush:C('상어 돌진!','shark',[181,182,183],'#4aa8ff','#e8f6ff'),eternalvow:C('영원의 서약','wbride',[174,175,170],'#ff9ad0','#fff0f8')});
 CIRK.fullreflect=1;CIRK.sharkrush=1;CIRK.eternalvow=1;
@@ -16665,7 +16667,7 @@ queueMicrotask(()=>{ACT.pets=()=>{pdOpen()};const _ps=ACT.petsel;ACT.petsel=v=>{
 SK.clownfinale={n:'광대의 피날레',cd:4,tg:'ae',r:5,k:'atk',d:'카드 트릭·환영의 재주·광대의 피날레. 주변 5칸 적 전체에 카드 쇼로 120% 피해, 일반 몹은 30% 확률로 환영에 속아 1턴 행동 불가. 환영 둘이 가장 강한 적에게 64%씩 두 번 추가 피해',
  f:u=>{const fs=h6Fo(u,5);if(D)ufxStart('clownfinale',u,fs[0],h6XY(fs));
   fs.forEach(t=>{if(t.hp>0)hit(u,t,.75,{});if(t.hp>0&&!bs(t)&&Math.random()<.3){t.st.stun=Math.max(t.st.stun||0,1);if(D)dpop(t.id,'속음','crit')}t.aware=true});
-  const b=fs.filter(t=>t.hp>0).sort((a,b)=>(bs(b)-bs(a))||b.hp-a.hp)[0];if(b){hit(u,b,.4,{});if(b.hp>0)hit(u,b,.4,{})}snd('star','cut','genesis')}};
+  const b=fs.filter(t=>t.hp>0).sort((a,b)=>(bs(b)-bs(a))||b.hp-a.hp)[0];if(b){hit(u,b,.4,{});if(b.hp>0)hit(u,b,.4,{})}snd('star','cut','boom')}};
 UFX.clownfinale={n:'광대의 피날레',who:'pierrot',gen:1,c:[184,185,186],dur:UCUT+3600,d0:UCUT+1700,dt:60,col:'#b06bff',c2:'#ffe08a'};
 CIRK.clownfinale=1;CIRC.pierrot=[268,268,16,.84,.92];HITFX.pierrot=[240,232,4,.86,.9,'fox',1300,130];FV.pierrot='?v=1';ACQIMG.pierrot=1;SQ7UQ.push('pierrot');
 ACQL.pierrot='짜잔~! 이 카드 중에 하나 골라 보세요. …정답! 오늘부터 이 길드의 무대는 제가 맡겠습니다~';
@@ -16678,7 +16680,7 @@ TR2.pierrot={n:'반전의 쇼맨십',d:k=>`행동 불가인 적에게 주는 피
 {const snd=(a,b,c)=>{try{SFX.play(a);setTimeout(()=>SFX.play(b),350);if(c)setTimeout(()=>SFX.play(c),900)}catch(e){}};
 SK.a20boost={n:'A20 풀 부스트',cd:4,tg:'aa',k:'heal',d:'A20 부스트·오버실드·리코드 힐. 아군 전체를 공격력 160%만큼 회복하고 나쁜 상태를 하나씩 해제, 3턴간 공격력 증가. 체력이 가장 낮은 아군에게 공격력 180% 보호막(3턴)',
  f:u=>{if(D)ufxStart('a20boost',u,null,{});const al=h6Al(u);al.forEach(a=>{h6Cl(a);heal(a,u.atk*1.6);a.st.atkUp=Math.max(a.st.atkUp||0,3)});
-  const lo=al.filter(a=>a.hp>0).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];if(lo)h6Sh(lo,u.atk*1.8,'a20',3);snd('buff','holy','genesis')}};
+  const lo=al.filter(a=>a.hp>0).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];if(lo)h6Sh(lo,u.atk*1.8,'a20',3);snd('buff','holy','lvup')}};
 UFX.a20boost={n:'A20 풀 부스트',who:'a20',gen:1,ally:1,c:[136,137,138],dur:UCUT+3600,d0:UCUT+1500,dt:50,col:'#4ab8ff',c2:'#e8f8ff'};
 CIRK.a20boost=1;CIRC.a20=[268,268,16,.84,.92];CIRC.a20_dome=[240,232,4,.86,.9];HITFX.a20=[240,232,4,.86,.9,'fox',1300,130];FV.a20='?v=1';ACQIMG.a20=1;SQ7UQ.push('a20');
 ACQL.a20='A20 라이트 장비 착용 완료! 오늘도 최신형으로 파티를 서포트합니다! …이 장비 얘기 좀 더 들어 볼래요?';
@@ -21385,6 +21387,18 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
  ga('assets/fx/circ/butler_dome.png?v=3','assets/fx/circ/butler_dome.png?v=4');
  ['angel','knight3'].forEach(k=>{const u=UNIQ[k];if(u&&u.ws)u.ws=u.ws.replace(/\?v=(\d+)/,(m,n)=>'?v='+(+n+1))});
  if(CIRC.knight3)CIRC.knight3[4]=.7;if(CIRC.lazy)CIRC.lazy[4]=.85;if(CIRC.lazy2)CIRC.lazy2[4]=.95}
+/* ===== 2026-12-31 ★4·★5 궁극기 점검 반영 (사용자 「4,5성도 위에랑 똑같이」) =====
+   - 화면 밖으로 나가던 크기 줄임: 슈슈(shushu) 원 8.3칸→5.6칸, 부채킹(dancer) 8.3칸→5.9칸
+   - 많이 흐리던 슈슈 원(화면에서 7.6배)·명중(3.8배)은 2배 해상도(*_hd.webp)로
+   - 칸 끝에서 잘려 직선으로 끊기던 장면 가장자리 흐림(tools/edgefade.py) → 주소 ?v 올림
+   - 최신부(wbride) 원이 왼쪽으로 9% 쏠린 것은 18-fx.js CXO로 보정
+   - ★4 6명(바나나·라면·신부·광대·빙결·A20)의 제네시스 소리 → 다른 소리 (각 파일에서 직접) */
+{const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im};
+ ga('assets/fx/circ/shushu.png?v=5','assets/fx/circ/shushu_hd.webp?v=2');/* 옆 칸 조각 지움(tools/unfrag2.py) + 양옆 흐림 */
+ ga('assets/fx/circ/shushu_hit.png?v=2','assets/fx/circ/shushu_hit_hd.webp?v=1');
+ ['parade','angel4','shark','banana','ramen','ai','uniform','rapper','fight','wbride','pierrot','icemage','sonnet','gym','hanbok','reflect','windsw','a20','chunsik'].forEach(k=>ga(`assets/fx/circ/${k}.png?v=5`,`assets/fx/circ/${k}.png?v=6`));
+ ['detect','rapper','cyber','wbride','pierrot','sonnet','windsw','a20'].forEach(k=>ga(`assets/fx/circ/${k}_hit.png?v=2`,`assets/fx/circ/${k}_hit.png?v=3`));
+ if(CIRC.shushu)CIRC.shushu[4]=.9;if(CIRC.dancer)CIRC.dancer[4]=.85}
 /* ===================== 새 보스 점검 고침 (2026-12-30 사용자 「네 가지 다 고치기」) =====================
    ① 알파·베타: 그로기·예고 중에 체력이 75%·50% 선을 넘어 「주인공은 나야!」·2막을 건너뛰던 것 → 그 장면이 나올 때까지 체력이 그 선 밑으로 안 내려감
    ② 알파·베타: 보스전 전에 베타만 따로 맞아 쓰러지던 것(보상 한 번 더) → 보스전 전 베타는 피해를 안 받고, 건드리면 알파도 깨어남

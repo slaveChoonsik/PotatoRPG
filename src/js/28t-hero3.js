@@ -13,11 +13,11 @@ Object.assign(SK,{
  bananatime:{n:'바나나 타임!',cd:4,tg:'ae',r:5,k:'atk',d:'바나나 부메랑으로 주변 5칸 적 전체에 112% 피해 + 바나나 선물(3턴간 매 턴 공격력 40% 지속 피해). 바나나 타임으로 자신은 3턴간 공격력 증가',
   f:u=>{const fs=h6Fo(u,5);if(D)ufxStart('bananatime',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.7,{});if(t.hp>0)t.st.burn={t:3,d:Math.round(u.atk*.4)};t.aware=true});
-   u.st.atkUp=Math.max(u.st.atkUp||0,3);snd('buff','slash','genesis')}},
+   u.st.atkUp=Math.max(u.st.atkUp||0,3);snd('buff','slash','star')}},
  ramenpower:{n:'라면 한 그릇의 힘!',cd:4,tg:'ae',r:4,k:'atk',d:'라면 투척! 주변 4칸 적 전체에 152% 화염 피해 + 끓는 국물(2턴 방어력 감소·3턴간 매 턴 공격력 40% 화상). 라면 한 그릇으로 아군 전체 3턴간 공격력 증가',
   f:u=>{const fs=h6Fo(u,4);if(D)ufxStart('ramenpower',u,fs[0],h6XY(fs));
    fs.forEach(t=>{if(t.hp>0)hit(u,t,.95,{});if(t.hp>0){t.st.armBreak=Math.max(t.st.armBreak||0,2);t.st.burn={t:3,d:Math.round(u.atk*.4)}}t.aware=true});
-   h6Al(u).forEach(a=>{a.st.atkUp=Math.max(a.st.atkUp||0,3)});snd('buff','heavy','genesis')}}});
+   h6Al(u).forEach(a=>{a.st.atkUp=Math.max(a.st.atkUp||0,3)});snd('buff','heavy','lvup')}}});
 const C=(n,who,c,col,c2)=>({n,who,gen:1,c,dur:UCUT+3600,d0:UCUT+1700,dt:60,col,c2});
 Object.assign(UFX,{stormflash:C('폭풍의 일섬','windsw',[146,173,148],'#3ee8a8','#eafff6'),bananatime:C('바나나 타임!','banana',[175,171,162],'#ffd23a','#fff8d8'),ramenpower:C('라면 한 그릇의 힘!','ramen',[178,180,177],'#ff5a28','#fff0d0')});
 CIRK.stormflash=1;CIRK.bananatime=1;CIRK.ramenpower=1;

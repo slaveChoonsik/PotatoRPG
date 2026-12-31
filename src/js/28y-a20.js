@@ -5,7 +5,7 @@
 {const snd=(a,b,c)=>{try{SFX.play(a);setTimeout(()=>SFX.play(b),350);if(c)setTimeout(()=>SFX.play(c),900)}catch(e){}};
 SK.a20boost={n:'A20 풀 부스트',cd:4,tg:'aa',k:'heal',d:'A20 부스트·오버실드·리코드 힐. 아군 전체를 공격력 160%만큼 회복하고 나쁜 상태를 하나씩 해제, 3턴간 공격력 증가. 체력이 가장 낮은 아군에게 공격력 180% 보호막(3턴)',
  f:u=>{if(D)ufxStart('a20boost',u,null,{});const al=h6Al(u);al.forEach(a=>{h6Cl(a);heal(a,u.atk*1.6);a.st.atkUp=Math.max(a.st.atkUp||0,3)});
-  const lo=al.filter(a=>a.hp>0).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];if(lo)h6Sh(lo,u.atk*1.8,'a20',3);snd('buff','holy','genesis')}};
+  const lo=al.filter(a=>a.hp>0).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];if(lo)h6Sh(lo,u.atk*1.8,'a20',3);snd('buff','holy','lvup')}};
 UFX.a20boost={n:'A20 풀 부스트',who:'a20',gen:1,ally:1,c:[136,137,138],dur:UCUT+3600,d0:UCUT+1500,dt:50,col:'#4ab8ff',c2:'#e8f8ff'};
 CIRK.a20boost=1;CIRC.a20=[268,268,16,.84,.92];CIRC.a20_dome=[240,232,4,.86,.9];HITFX.a20=[240,232,4,.86,.9,'fox',1300,130];FV.a20='?v=1';ACQIMG.a20=1;SQ7UQ.push('a20');
 ACQL.a20='A20 라이트 장비 착용 완료! 오늘도 최신형으로 파티를 서포트합니다! …이 장비 얘기 좀 더 들어 볼래요?';

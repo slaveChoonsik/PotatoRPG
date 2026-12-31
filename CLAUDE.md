@@ -418,3 +418,5 @@
 - HD 그림: tools/bosshd.py (Real-ESRGAN 2배). 공통 타격 hit8은 칸 크기를 그림 폭/6으로 계산(12-boss-big.js)하므로 hit8_hd도 그대로 됨.
 - tools/edgefade.py: 칸 끝에서 잘린 장면을 가장자리 쪽으로 투명하게. 새 그림 오기 전 임시 처리.
 - 제네시스(★5 전용) 소리를 ★3이 쓰지 않게 바꿈. 치어 빵빠레 → 별.
+- ★4·★5 점검 반영 `src/js/28zy-ult45fix.js`: 슈슈·부채킹 크기, 슈슈 HD, 잘린 칸 흐림 시트 ?v 올림. 18-fx.js `CXO`(원이 옆으로 쏠린 시트 가로 보정, wbride .09). tools/unfrag2.py(칸 가장자리 옆 조각 지우기).
+- 궁극기 끝 사라짐: ufxFx 어두움·ultCirc 0.9초 uSS, hitGif 마지막 장면 0.42초 흐림, sheetUlt 단계 끝 0.35~0.6초, 화면 단추 body.ufxback 0.5초 복귀.

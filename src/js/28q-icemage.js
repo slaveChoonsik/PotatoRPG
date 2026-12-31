@@ -7,7 +7,7 @@ Object.assign(SK,{
   f:u=>{const fs=h6Fo(u,4);if(D)ufxStart('frostblizzard',u,fs[0],h6XY(fs));
    fs.forEach(t=>{for(let i=0;i<2&&t.hp>0;i++)hit(u,t,.5,{});if(t.hp>0)hit(u,t,1,{});
     if(t.hp>0){const B=t.boss||(EN[t.type]&&EN[t.type].boss);if(B)t.st.slow=Math.max(t.st.slow||0,2);else t.st.freeze=Math.max(t.st.freeze||0,1);if(D)dpop(t.id,B?'둔화':'빙결','crit')}t.aware=true});
-   try{SFX.play('buff');setTimeout(()=>SFX.play('slash'),350);setTimeout(()=>SFX.play('genesis'),900)}catch(e){}}}});
+   try{SFX.play('buff');setTimeout(()=>SFX.play('slash'),350);setTimeout(()=>SFX.play('ice'),900)/* 2026-12-31 ★5 느낌 제네시스 → 얼음 */}catch(e){}}}});
 Object.assign(UFX,{frostblizzard:{n:'극한의 눈보라',who:'icemage',gen:1,c:[181,182,183],dur:UCUT+3600,d0:UCUT+1700,dt:60,col:'#7ac8ff',c2:'#eef8ff'}});
 CIRK.frostblizzard=1;
 /* 궁극기 마법진 16장 · 명중 4장 (tools/hero9cut.py 출력 크기, 28o-hero9 와 같은 틀) */
