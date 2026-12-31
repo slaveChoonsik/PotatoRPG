@@ -6,7 +6,7 @@ Object.assign(SK,{
  bubbleburst:{n:'버블 버스트!',cd:4,tg:'ae',r:4,k:'atk',d:'버블 샷·버블 배리어·버블 버스트. 주변 4칸 적 전체에 터지는 거품으로 96% 피해, 40% 확률로 2턴 둔화. 가장 강한 적에게 버블 샷 64% 추가 피해. 체력이 가장 낮은 아군에게 공격력 120% 거품 보호막(3턴)',
   f:u=>{const fs=h6Fo(u,4);if(D)ufxStart('bubbleburst',u,fs[0],h6XY(fs));fs.forEach(t=>{if(t.hp>0)hit(u,t,.6,{});if(t.hp>0&&Math.random()<.4)t.st.slow=Math.max(t.st.slow||0,2);t.aware=true});
    const b=big(fs);if(b&&b.hp>0)hit(u,b,.4,{});const lo=h6Al(u).filter(a=>a.hp>0).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];if(lo)h6Sh(lo,u.atk*1.2,'bubblem',3);
-   try{SFX.play('harp');setTimeout(()=>SFX.play('star'),350);setTimeout(()=>SFX.play('genesis'),900)}catch(e){}}}});
+   try{SFX.play('harp');setTimeout(()=>SFX.play('star'),350);setTimeout(()=>SFX.play('ice'),900)}catch(e){}}}});
 UFX.bubbleburst=Object.assign({n:'버블 버스트!',who:'bubblem',gen:1,c:[174,175,170],dur:UCUT+3600,d0:UCUT+1700,dt:60,col:'#9ad8ff',c2:'#f4eaff'});CIRK.bubbleburst=1;
 CIRC.bubblem=[268,268,12,.84,.92];CIRC.bubblem_dome=[240,232,4,.86,.9];HITFX.bubblem=[240,232,4,.86,.9,'fox',1300,130];FV.bubblem='?v=1';ACQIMG.bubblem=1;SQ7UQ.push('bubblem');
 ACQL.bubblem='뽀글뽀글~ 반짝이는 거품 좋아해요? 제가 다치지 않게 지켜 줄게요!';

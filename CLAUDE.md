@@ -412,3 +412,9 @@
 - 게이지(막대)는 그림의 홈 크기와 똑같이 꽉 차게(사용자 지시): 미터기 홈 x291~1302·y334/463/594/724 높이 51, 원정대 홈 x253~944, 길드 기록 홈 4열 x113/481/849/1217 폭 313·y503/658/814 높이 19.
 - **대머리듀스 101 투표 페이지**(2026-12-28 사용자: 오픈 전 ★4 인기 투표, 결과 보기 / 같은 날 "인당 3표로": 서로 다른 동료에게 한 표씩, 바꾸기 없음, 기존 표 유지, 카드 No는 게임에 들어간 순서·No 오름차순 정렬) `vote/index.html`(게임 빌드와 별개, 주소 /PotatoRPG/vote/, `?demo=1` 예시 화면) + `supabase/022_vote_dumeoriduce.sql`(`vote_cast`·`vote_mine`·`vote_results`, 표는 026부터 (계정,후보) 기본 키 + `vote_cast`가 계정당 3표 제한(`vote_max()`), `vote_mine`은 text[], 결과에 `voters`(참여 인원), 결과는 로그인 없이 공개, 마감은 `vote_meta.closed`). 후보는 ★4 30명(귀여운대머리 023, 한건실 025, 026에도 같은 목록) — 페이지 `CANDS`와 SQL `vote_cands()`를 같이 고칠 것. 귀여운대머리 카드 그림은 원본 양옆 잘린 분홍 빛을 지운 `vote/img/cutie_full.png`. 로그인 세션은 게임과 같은 키(`guild-rpg-auth`). 2026-12-28 "한 번에 3표"(카드 여러 장 골라 `vote_cast_many`로 한 번에) + "표 들어올 때마다 디스코드에 1·2·3등"(SQL 028 `vote_notify`, pg_net 으로 웹후크 전송, 주소는 Supabase Vault `discord_vote_webhook` — 주소를 코드·채팅에 두지 말 것, 한 번에 넣은 표는 메시지 1번). 디스코드 이름표 `vote_names()`도 `CANDS`와 같이 고칠 것.
 - **펫 도감**(2026-12-31 사용자 그림) `28x-petdex.js` + `src/css/23-petdex.css`, 그림 `assets/ui/pdex/`: 춘식이워치 → 🐾 펫(`ACT.pets`)이 이 창(`pdOpen`). 탭 전체·★4·★3·★1·2, 카드 4×3 쪽 넘김(못 얻은 펫은 `card_lock`), 고른 카드 `card_on`, 동행 중이면 하트 `heart`, 별 `star/star0`, 오른쪽 걷는 도트 대기 4칸·버프·함께 끝낸 던전(`S.petClr`)·데리고 가기/쉬게 하기. 수집 게이지는 홈(x840~1382·y202~246) 꽉 차게, 그림의 표시점 4개는 지우고 보상 % 자리에 `mark.webp`를 올림. 보상 `PDRW`(10·30·50·70%, 골드·소환권 **임시**) 기록 `S.pdex.rw`, 선물 단추 → `reward.webp` 창. 원본 첫 장은 체크무늬가 그림에 박혀 있어 `tools/uncheck.py`로 지움.
+
+## ★3 궁극기 점검 반영 (2026-12-31)
+- `src/js/28zy-ult3fix.js`: knight3/lazy/lazy2 이펙트 크기(CIRC cf), HD 그림 바꿔 끼우기(GA_ 캐시 주소 → *_hd.webp), 가장자리 흐림 처리한 시트의 ?v 올림.
+- HD 그림: tools/bosshd.py (Real-ESRGAN 2배). 공통 타격 hit8은 칸 크기를 그림 폭/6으로 계산(12-boss-big.js)하므로 hit8_hd도 그대로 됨.
+- tools/edgefade.py: 칸 끝에서 잘린 장면을 가장자리 쪽으로 투명하게. 새 그림 오기 전 임시 처리.
+- 제네시스(★5 전용) 소리를 ★3이 쓰지 않게 바꿈. 치어 빵빠레 → 별.
