@@ -26,7 +26,7 @@
  /* 34 휴대용티슈 제네시스 발밑 성역 원(2027-01-01 검은 바탕 새 그림) → tissue41 */
  ga(C+'tissue.png?v=5',C+'tissue41.webp?v=1');CIRC.tissue=[384,384,41,.785,.95];CGY.tissue=.785;
  /* 38 뮤디 별하늘 세계수의 노래 발밑 세계수(2027-01-01 검은 바탕 새 그림) → mudi41 */
- ga(C+'mudi.png?v=5',C+'mudi41.webp?v=1');CIRC.mudi=[384,384,41,.765,.95];CGY.mudi=.765;}
+ ga(C+'mudi.png?v=5',C+'mudi41.webp?v=1');CIRC.mudi=[384,384,41,.80,.95];CGY.mudi=.80;}
 const GENPIL={n:21,hit:8,ft:55,t0:900,w:1.9,gy:.913};
 {const _g=genFx;genFx=function(x,cv){_g.apply(this,arguments);try{genPil(x)}catch(_){}}}
 function genPil(x){const f=D&&D.gfx;if(!f)return;const u=D.units.find(z=>z.id===f.uid);if(!u||!CIRC[u.m&&u.m.uq])return;
@@ -37,3 +37,7 @@ function genPil(x){const f=D&&D.gfx;if(!f)return;const u=D.units.find(z=>z.id===
 {const _du=drawUnit;drawUnit=function(x,u,T){const r=_du.apply(this,arguments);try{if(D&&u&&u.side==='e'&&u.hp>0){const nl=D.units.find(z=>z.side==='a'&&z.hp>0&&z.m&&z.m.uq==='noel'&&(z.st.taunt||0)>0&&cheb(z,u)<=4);
   if(nl){const im=GIMG('assets/fx/circ/vow_mark21.webp?v=1');if(im.complete&&im.naturalWidth){const n=21,now=performance.now();u._vmk=u._vmk||now;const q=(now-u._vmk)/55,f=q<8?q:8+((q-8)%12),fi=Math.floor(f),sw=im.naturalWidth/n,[vx,vy]=vpos(u),s=T*.8;
    x.save();fxMix(x,im,n,fi,Math.min(n-1,fi+1),f-fi,vx*T+16-s/2,vy*T+28-T*1.3-s/2,s,s);x.restore()}}else if(u._vmk)u._vmk=0}}catch(_){}return r}}
+/* 2027-01-01 사용자 「뮤디 궁극기 위치가 이상」: 새 세계수(mudi41)는 발밑 바닥 원이라
+   예전 연출(나무 위에 올라 0.42칸 떠서 연주 + 발밑 코드 가지 harpPerch, 4턴 유지)을 끄고 원 가운데 바닥에 서 있게 함 */
+function harpFlat(){return !!(CIRC.mudi&&CIRC.mudi[2]===41)}
+{const _hp=harpPerch;harpPerch=function(){if(harpFlat())return;return _hp.apply(this,arguments)}}

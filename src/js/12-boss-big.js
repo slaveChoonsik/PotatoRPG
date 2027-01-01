@@ -263,7 +263,7 @@ function bigDraw(x,u,T,now){if(u.surf)return;const [vx,vy]=vpos(u),cx=(vx+1)*T,b
  const sts=Object.keys(u.st).filter(k=>STN[k]);if(sts.length)stIcons(x,sts,cx,vy*T-T*(q.sty||.5))}
 
 function drawUnit(x,u,T){
- if(D&&D.ufx&&D.ufx.uid===u.id&&SHEETU[D.ufx.k]&&!window.__um&&performance.now()-D.ufx.at>=UCUT)return;const now=performance.now();if(u.big){bigDraw(x,u,T,now);if(u.hp<u.maxhp&&u.intro){}return}let [vx,vy]=vpos(u);if(D.harp&&D.harp.u===u.id)vy-=.42;if(u.lt&&now-u.lt<160){const k=(now-u.lt)/160,m=k<.5?k*2:(1-k)*2,[dx,dy]=D4[u.ld]||[0,0];vx+=dx*.3*m;vy+=dy*.3*m}
+ if(D&&D.ufx&&D.ufx.uid===u.id&&SHEETU[D.ufx.k]&&!window.__um&&performance.now()-D.ufx.at>=UCUT)return;const now=performance.now();if(u.big){bigDraw(x,u,T,now);if(u.hp<u.maxhp&&u.intro){}return}let [vx,vy]=vpos(u);if(D.harp&&D.harp.u===u.id&&!harpFlat())vy-=.42;if(u.lt&&now-u.lt<160){const k=(now-u.lt)/160,m=k<.5?k*2:(1-k)*2,[dx,dy]=D4[u.ld]||[0,0];vx+=dx*.3*m;vy+=dy*.3*m}
  {const hs=String(u.id).charCodeAt(1)||0;vy+=Math.sin(now/420+hs)*.03;if(u.ax!=null){const e=(now-(u.at||0))/STEP;if(e>=0&&e<1)vy-=Math.sin(e*Math.PI)*.1}if(u.hitAt&&now-u.hitAt<220){const k=(now-u.hitAt)/220;vx+=Math.sin(k*38)*.06*(1-k);if(Math.floor(now/55)%2)x.globalAlpha=.45}}
  const cx=vx*T+16,by=vy*T+T;x.imageSmoothingEnabled=false;
  x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(cx,by-3,u.boss?14:9,3,0,0,7);x.fill();
