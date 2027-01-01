@@ -1,0 +1,11 @@
+/* 로그인 화면 아래 「회원가입」 단추 = 사용자 그림(2027-01-01) assets/ui/sbtn/{n,h,p}.webp (664×119, 보통·올림·누름).
+   auth.js는 건드리지 않고 여기서 덮어씀(html #acct 로 우선순위를 높임). 그림 비율 그대로, 줄 높이 안에서 세로 가운데. */
+html #acct .lsoc{align-items:center;justify-content:center}
+html #acct .lsoc .sbtn:only-child{flex:0 0 66%}/* Google 단추가 숨겨져 혼자일 때 */
+html #acct .lsoc .sbtn{flex:1;height:auto;min-height:0;position:relative;aspect-ratio:664/119;align-self:center;border:0;border-radius:0;box-shadow:none;padding:0;
+ background:url(assets/ui/sbtn/n.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 .25cqw .6cqw #0009);
+ color:#fff3d6;font-size:1.45cqw;font-weight:900;letter-spacing:.12em;text-indent:.12em;text-shadow:0 .14cqw 0 #3a0c52,0 0 .7cqw #ff9af088}
+html #acct .lsoc .sbtn:hover{background-image:url(assets/ui/sbtn/h.webp?v=1);filter:drop-shadow(0 .25cqw .6cqw #0009) brightness(1.1)}
+html #acct .lsoc .sbtn:active{background-image:url(assets/ui/sbtn/p.webp?v=1);filter:drop-shadow(0 .1cqw .3cqw #0009) brightness(.9);transform:translateY(.12cqw)}
+html #acct .lsoc .sbtn:disabled{filter:grayscale(.6)}
+html #acct .lsoc .sbtn::before{content:'';position:absolute;inset:-8px -4px}/* 작은 화면에서도 누르기 쉽게(그림은 비율 그대로) */
