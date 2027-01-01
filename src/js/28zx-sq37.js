@@ -38,7 +38,7 @@ async function sq37a(Q){e4Cut();T2.goal=null;const pv=S.petOn;
  catch(e){console.error('sq37',e)}
  finally{S.petOn=pv}
  await cutFade(1,600);for(const k of ['cc37','gc37','doc'])delete CUT.acts[k];Object.assign(Q,{st:'COMPLETED',done:1,doneDay:S.day});await sqCommit(sv=>sv.sq&&sv.sq.SQ_037&&sv.sq.SQ_037.done);
- epClear();T2.camX=T2.camY=null;sqBgm(undefined);cutEnd();await sqDone('37',SQ37T,'<span>획득 보상</span><p><img src="assets/pet/gdeer_ic.png?v=2" alt="">★4 펫 황금치치</p><p>치치는 그대로 함께</p>','헌 치치도, 새 치치도 우리 치치.');toast('자동 저장 완료 ✔');await cutFade(0,500)}
+ epClear();T2.camX=T2.camY=null;sqBgm(undefined);cutEnd();await sqDone('37',SQ37T,'<span>획득 보상</span><p><img src="assets/pet/gdeer_ic.png?v=2" alt="">★4&nbsp;황금치치</p><p>치치는 그대로 함께</p>','헌 치치도, 새 치치도 우리 치치.');toast('자동 저장 완료 ✔');await cutFade(0,500)}
 QLOG.push({id:'SQ_037',no:'37',t:SQ37T,ic:'assets/npc/pc/f6.png?v=1',im:'assets/npc/pc/f6.png?v=1',fit:1,d:'150번이나 던전을 함께한 치치가 갑자기 말을 하며 맛있는 걸 사 달라고 졸랐다. 의사맨이 황금치치를 선물하고 헌 치치를 달라고 하자, 치치는 보내지 말아 달라고 애원했다.',r:()=>['★4 펫 황금치치']});
 Object.assign(QLH,{SQ_037:[[],'오래 함께한 펫을 데리고 마을광장에 가 보세요']});
 SQTEST[37]=()=>{if(!s37Ok())return toast('치치·황금치치 펫 그림이 아직 없어요');S.pets=S.pets||[];if(!S.pets.includes('deer'))S.pets.push('deer');S.petOn='deer';S.petClr=S.petClr||{};S.petClr.deer=Math.max(SQ37N,S.petClr.deer|0);save();toast('치치를 데리고 광장에 가 보세요')};
