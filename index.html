@@ -572,6 +572,8 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .bgbtn.bgdim{opacity:1;background:rgba(30,10,36,.62)!important;border-radius:1.2cqw;pointer-events:none}
 .fgmet p{white-space:nowrap;letter-spacing:-.02cqw}
 #petacq:not(.eq) .pic{width:min(56%,34vh)} /* 낮은 화면에서 카드 위가 잘리던 것 */
+
+#rwov .rwsn{display:none}
 /* ===== EP.0 컷신 ===== */
 body.cutmode .hudv,body.cutmode .vpad,body.cutmode .t2ex,body.cutmode .gearb,body.cutmode .ghint,body.cutmode #tprompt,body.cutmode .t2nm,body.cutmode #joy,body.cutmode #joyt,body.cutmode .ep0w,body.cutmode .tutor{opacity:0!important;pointer-events:none!important}
 body::before,body::after{content:'';position:fixed;left:0;right:0;height:0;background:#000;z-index:8600;transition:height .5s;pointer-events:none}
@@ -1331,6 +1333,30 @@ html.mob #ledov .awchart>div{gap:0;line-height:1.1}
 /* 휴대폰 잠자기 창: 카드 안 설명 마지막 줄이 카드 테두리에 닿던 것 → 위아래 여백·줄 간격 줄임 */
 html.mob #slpov .slop{gap:.1cqw;padding-top:.4cqw;padding-bottom:.4cqw;line-height:1.15}
 html.mob #slpov .slop span{font-size:3cqw}
+
+/* 휴대폰 던전 완주 보상 창: 칸 밑 이름이 테두리에 잘리던 것 → 이름을 칸 안 맨 아래로 옮기고 그림을 조금 줄임 */
+html.mob #rwov .rwn{display:none}
+html.mob #rwov .rws{gap:0;line-height:1.05;justify-content:center;overflow:hidden}
+html.mob #rwov .rws .ii,html.mob #rwov .rws img{width:2.6cqw;height:2.6cqw}html.mob #rwov .rws img.rwpet{width:3cqw;height:3cqw}
+html.mob #rwov .rws i.wic{width:3cqw!important;height:3cqw!important}html.mob #rwov .rws i{font-size:2.2cqw}
+html.mob #rwov .rwsn{display:block;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe9f6;font-weight:800;text-shadow:0 1px 0 #000;line-height:1.05}
+/* 휴대폰 감자 10연성 고르는 창: 세로로 길어서 「연성하기」 단추가 화면 밑으로 잘리던 것 → 두 칸으로 나눠 한 화면에 */
+html.mob .al10pw .al10p{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center;padding-top:0}
+html.mob .al10pw .al10p>p{display:none}
+html.mob .al10pw .al10n{grid-column:1;grid-row:1}html.mob .al10pw .al10n b{font-size:24px}html.mob .al10pw .al10n .btn{min-width:40px;min-height:36px}
+html.mob .al10pw .al10pr{grid-column:2;grid-row:1;flex-wrap:wrap;gap:4px 10px;font-size:13px}
+html.mob .al10pw input[type=range]{grid-column:1/3;grid-row:2;margin:2px 0}
+html.mob .al10pw .al10q{grid-column:1;grid-row:3}html.mob .al10pw .al10go{grid-column:2;grid-row:3}
+html.mob .al10pw .al10p>small{grid-column:1/3;grid-row:4}
+/* 휴대폰 감자 10연성 결과: 「확인」 단추가 마지막 이름 줄과 겹치던 것 → 카드 판과 이름표를 조금 줄여 한 화면에 */
+html.mob #s10ov{gap:6px;padding:6px}
+html.mob .s10stage{width:min(118vh - 200px,96vw);margin:-8vh 0 -12vh}
+html.mob .s10res{gap:4px;max-width:96vw}
+html.mob .s10res>*{font-size:11px!important;padding:1px 7px 1px 2px!important;line-height:1.3}
+html.mob .s10res img{width:16px!important;height:16px!important}
+html.mob .s10btns .mlbtn{min-height:34px;padding:4px 18px}
+html.mob #rwov .rws b{font-size:max(1.55cqw,10.5px)!important;line-height:1.1}
+html.mob #rwov .rwsn{font-size:9px!important;letter-spacing:-.03em;max-width:98%}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -3897,7 +3923,7 @@ function clearRw(title,flavor,lines){closeModal();const R=window.LASTRUN||{},it=
  st.innerHTML=`<div class="rwt" style="${X(545,282,580,66)}">${esc(title)}</div>
  <div class="rwf" style="${X(380,380,910,98)}">${esc(flavor)}${txt.length?`<small>${txt.map(esc).join(' · ')}</small>`:''}${R.qd?`<small>${esc(R.qd.trim())}</small>`:''}</div>
  <div class="rwl" style="${X(640,512,150,36)}">획득 보상</div><div class="rwl" style="${X(880,512,150,36)}">${R.floor?`지하 ${R.floor}층`:''}</div>
- ${it.slice(0,6).map((o,i)=>`<div class="rws ${o.c?'eq':''}" data-rwi="${i}" style="${X(SX[i],592,121,116)}${o.c?';--gc:'+o.c:''};cursor:pointer">${o.ic}<b>${esc(o.v)}</b></div><div class="rwn" style="${X(SX[i]-10,712,141,30)}">${esc(o.n)}</div>`).join('')}
+ ${it.slice(0,6).map((o,i)=>`<div class="rws ${o.c?'eq':''}" data-rwi="${i}" style="${X(SX[i],592,121,116)}${o.c?';--gc:'+o.c:''};cursor:pointer">${o.ic}<b>${esc(o.v)}</b><small class="rwsn">${esc(o.n)}</small></div><div class="rwn" style="${X(SX[i]-10,712,141,30)}">${esc(o.n)}</div>`).join('')}
  <button class="rwok" style="${X(660,800,350,72)}" data-rw="ok">확인</button>`;
  const t0=Date.now();st.parentElement.onclick=e=>{const sl=e.target.closest('[data-rwi]'),tip=$('#rwtip');if(sl){e.stopPropagation();const o=it[+sl.dataset.rwi];if(tip)tip.remove();const r=sl.getBoundingClientRect(),d=document.createElement('div');d.id='rwtip';d.innerHTML=`<b>${esc(o.n)}</b><span>${esc(o.d||RWD[o.n]||'획득한 보상이에요.')}</span>`;document.body.appendChild(d);const w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top-d.offsetHeight-8)+'px';return}if(tip){tip.remove();return}if(Date.now()-t0>500){const o=$('#rwov');if(o)o.remove()}};st.onclick=null}
 /* ===== 의뢰 게시판 UI (assets/ui/qboard.jpg 1448x1086) ===== */
@@ -21835,7 +21861,11 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
 /* 2027-01-01 휴대폰: 그림 창 글자는 창 폭(cqw)을 따라 줄어서 휴대폰에선 5~7px까지 작아짐 → 읽을 수 있는 최소 크기로 올림 */
 (function(){if(!document.documentElement.classList.contains('mob'))return;
  const MIN=9,MINB=10,SEL='.awst *:not([data-mfs]),.uist *:not([data-mfs]),.uiov *:not([data-mfs])';let t=0,busy=0;
- const fix=()=>{t=0;busy=1;try{const L=[...document.querySelectorAll(SEL)],W=[];
+ let tries=0;
+ const fix=()=>{t=0;
+  /* 2027-01-01 창이 커지며 나타나는 동안(scale 애니메이션) 재면 글자가 실제보다 작게 보여 너무 크게 키웠음 → 애니메이션이 끝난 뒤에 잼 */
+  try{if(tries<20&&document.getAnimations().some(a=>a.playState==='running'&&a.effect&&a.effect.target&&a.effect.target.matches&&a.effect.target.matches('.awst,.uist,.uiov,.csst,.uiov *'))){tries++;t=setTimeout(fix,120);return}}catch(e){}tries=0;
+  busy=1;try{const L=[...document.querySelectorAll(SEL)],W=[];
   for(const e of L){e.dataset.mfs=1;if(e.tagName==='CANVAS'||e.tagName==='IMG'||e.tagName==='svg')continue;
    if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
    const fs=parseFloat(getComputedStyle(e).fontSize),m=e.tagName==='BUTTON'?MINB:MIN,ow=e.offsetWidth,sc=ow?e.getBoundingClientRect().width/ow:1;/* 창을 transform으로 줄인 경우(게시판 등)는 줄인 비율까지 따짐 */
@@ -21844,7 +21874,7 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
   /* 글자를 키운 뒤 칸(가운데 맞춤)보다 길어진 글은 위쪽이 잘려 안 보임 → 위에서부터 놓고 칸 안에서 밀어서 보기 */
   for(const e of L){if(!e.isConnected||e.tagName==='BUTTON'||e.closest('button'))continue;const cs=getComputedStyle(e);if(cs.position!=='absolute'||cs.display.indexOf('flex')<0)continue;
    const rg=document.createRange();rg.selectNodeContents(e);const th=rg.getBoundingClientRect().height/(e.offsetHeight?e.getBoundingClientRect().height/e.offsetHeight:1);
-   if((e.scrollHeight>e.clientHeight+2||th>e.clientHeight+1)&&e.clientHeight>8){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}
+   if((e.scrollHeight>e.clientHeight+2||th>e.clientHeight+1)&&e.clientHeight>40){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}
  }catch(e){}busy=0};
  window.__mfs=fix;
  new MutationObserver(()=>{if(!busy&&!t)t=setTimeout(()=>requestAnimationFrame(fix),60)}).observe(document.body,{childList:true,subtree:true});
