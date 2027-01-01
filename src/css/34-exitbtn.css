@@ -1,0 +1,7 @@
+/* 실내 「밖으로 나가기」 단추(2027-01-01 사용자 「오른쪽 밑 말하기 옆으로」): 말하기 단추(#joyt, 화면 오른쪽 아래) 왼쪽에
+   세로 가운데를 맞춰 둠. 말하기 단추가 안 보일 때(body.joyt 없음)는 예전 자리(아래 가운데) 그대로. 그림 단추가 오면 배경만 바꾸면 됨. */
+body.joyt .townw .t2ex.t2ex-d{position:fixed;left:auto;top:auto;transform:none;zoom:1;
+ --eh:clamp(30px,calc(var(--u)*4),44px);right:calc(var(--u)*11.6);bottom:calc(var(--u)*7.1 - var(--eh)/2);height:var(--eh);min-height:0;padding:0 clamp(10px,calc(var(--u)*1.4),18px);display:flex;align-items:center;justify-content:center;gap:6px;
+ border-radius:calc(var(--eh)/2);font-size:clamp(11px,calc(var(--u)*1.25),14px);font-weight:800;line-height:1;white-space:nowrap;z-index:40;
+ background:linear-gradient(180deg,#7a3aa0,#4a1a6a);border:2px solid #e8b44c;color:#fff3d6;text-shadow:0 1px 0 #3a0c52;box-shadow:0 3px 8px #0008}
+body.joyt .townw .t2ex.t2ex-d:active{transform:translateY(1px);filter:brightness(.92)}
