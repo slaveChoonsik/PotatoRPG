@@ -21912,7 +21912,7 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
    …로 잘리면, 칸 안에 들어올 때까지 글자 크기를 줄임. 줄여도 안 되면 줄바꿈까지 허용. */
 (function(){
  const ROOT='.uiov,#modal,#dlg,.dgn,#battle,#s10ov,#sumov,#acq,#acq5,#cutban,#cutqst,#sqcard,#sqdone,#petacq,#wmenu,.tutor,#heropick,#trui,#rkov,#pkov,#cutsys,.hudv';
- const SKIP='script,style,canvas,option,svg,.dmg,.fxn,.flt,.pop,.cbtx,[data-nofit]';
+ const SKIP='script,style,canvas,option,svg,.dmg,.fxn,.flt,.pop,.cbtx,[data-nofit],#dlg .dn';/* 대화창 이름은 자체 맞춤(가로 줄임)이 있어 건드리면 오히려 넘침 */
  const gcs=e=>getComputedStyle(e);
  const vis=e=>{for(let x=e;x&&x!==document.body;x=x.parentElement){const c=gcs(x);if(c.display==='none'||c.visibility==='hidden')return false}return true};
  const framed=(x,c)=>x.tagName==='BUTTON'||c.position==='absolute'||c.position==='fixed'||c.backgroundImage!=='none'||!/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor)||parseFloat(c.borderTopWidth)>0;
