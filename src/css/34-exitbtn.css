@@ -12,5 +12,6 @@ body.joyt .townw .t2ex.t2ex-d .t2arr{display:none}
 body.joyt .townw .t2ex.t2ex-d:hover{filter:drop-shadow(0 2px 4px #0009) brightness(1.1)}
 body.joyt .townw .t2ex.t2ex-d:active{background-image:url(assets/ui/ebtn/p.webp?v=1);filter:drop-shadow(0 1px 2px #0009);transform:translateY(1px)}
 body.joyt .townw .t2ex.t2ex-d::before{content:'';position:absolute;inset:-6px -4px}
-/* 긴 이름(탄광 「🚇 지하철 타고 돌아가기」)은 두 줄로 줄여서 그림 칸 안에 */
-body.joyt .townw .t2ex.t2ex-d.t2exl{white-space:normal;word-break:keep-all;text-align:center;line-height:1.12;letter-spacing:0;font-size:clamp(9px,calc(var(--u)*1.05),12px)}
+/* 긴 이름(탄광 「🚇 지하철 타고 돌아가기」): 같은 그림의 민무늬 부분만 늘린 넓은 그림 nw/pw(750×174, 보석은 가운데 그대로)로 한 줄. 글자 칸 x 150~720 */
+body.joyt .townw .t2ex.t2ex-d.t2exl{width:calc(var(--eh)*750/174);background-image:url(assets/ui/ebtn/nw.webp?v=1)}
+body.joyt .townw .t2ex.t2ex-d.t2exl:active{background-image:url(assets/ui/ebtn/pw.webp?v=1)}
