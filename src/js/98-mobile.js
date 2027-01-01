@@ -76,3 +76,14 @@
   if(t.closest('button,a,input,select,textarea,label,[role=button],[data-act],#modal:not([hidden]),.uiov,#acq,#acq5,#cutsys,#cutntf,#cutunl,#cutqst,#petacq,#sqdone,#cutban,#cutstart,#cutmono,.tutor,.choice,#wmenu,#rotov,#heropick,#mtip,#testbadge'))return;
   e.preventDefault();e.stopPropagation();const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;d._nx()},true);
 })();
+/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 되는 오류」: 나갔다 오면 눌린 채로 남은 조이스틱·방향 입력·말풍선을 풀고, 잠깐 멈췄던 화면 입력을 처음 상태로 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const reset=()=>{try{window.__joyReset&&__joyReset()}catch(e){}
+  try{for(const o of [window.HELD,window.TKEY,window.RKEY])if(o)Object.keys(o).forEach(k=>delete o[k])}catch(e){}
+  try{if(typeof HELD!=='undefined')Object.keys(HELD).forEach(k=>delete HELD[k]);if(typeof TKEY!=='undefined')Object.keys(TKEY).forEach(k=>delete TKEY[k]);if(typeof RKEY!=='undefined')Object.keys(RKEY).forEach(k=>delete RKEY[k]);if(typeof PADI!=='undefined')clearInterval(PADI)}catch(e){}
+  try{const t=document.getElementById('mtip');if(t)t.remove()}catch(e){}
+  try{if(typeof T2!=='undefined'){T2.mv=0}}catch(e){}
+  try{document.body.style.pointerEvents='none';void document.body.offsetWidth;requestAnimationFrame(()=>{document.body.style.pointerEvents=''})}catch(e){}};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){try{window.__joyReset&&__joyReset()}catch(e){}}else reset()});
+ addEventListener('pageshow',e=>{if(e.persisted)reset()});addEventListener('focus',reset);addEventListener('blur',()=>{try{window.__joyReset&&__joyReset()}catch(e){}});
+})();

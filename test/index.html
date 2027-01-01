@@ -10,7 +10,7 @@
  const go=()=>{const b=document.body||document.documentElement;const f=document.createElement('iframe');f.id='rotfr';f.allow='fullscreen; autoplay; clipboard-write';f.src=u;b.appendChild(f);
   const fit=()=>{const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
    if(W<H){f.style.width=H+'px';f.style.height=W+'px';f.style.transform='translate('+W+'px,0) rotate(90deg)'}else{f.style.width=W+'px';f.style.height=H+'px';f.style.transform='none'}};
-  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  fit();addEventListener('resize',fit);/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 됨」: 돌아오면 틀 크기·돌림을 다시 맞추고 한 번 다시 그리게 */const back=()=>{if(document.hidden)return;fit();const t=f.style.transform;f.style.transform=t+' translateZ(0)';requestAnimationFrame(()=>{f.style.transform=t;fit()})};document.addEventListener('visibilitychange',back);addEventListener('pageshow',back);addEventListener('focus',back);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
   document.title='용병 길드 RPG'};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
  setTimeout(()=>{if(!document.getElementById('rotfr'))go()},400);
@@ -1284,6 +1284,9 @@ html.mob .qbbd{width:16.44%!important;height:13.63%!important;margin:-1.1% 0 0 -
 html.mob .qbbd b{font-size:max(1.25cqw,9px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;flex:none}
 html.mob .qbbd small{font-size:max(1cqw,9px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 html.mob .qbbd .qbpr{height:max(.8cqw,3px);flex:none;margin:1px 8%}
+
+/* 2027-01-01 사용자 「ep0 감자농장에서 춘식이 워치가 너무 크게 나와 평소와 똑같이 줄여」: 창(농장 등)이 열려 있을 때 옆에 뜨는 워치 대사창도 평소 휴대폰 크기와 같게 */
+html.mob #dlg.side.kw{width:min(92vw,600px,96vh)!important}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -5569,6 +5572,7 @@ const JOY={x:0,y:0,on:false};
  j.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e)});
  const end=e=>{if(e.pointerId!==pid)return;pid=null;JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform='';['u','d','l','r'].forEach(k=>delete HELD[k])};
  j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
+ window.__joyReset=()=>{try{if(pid!=null&&j.hasPointerCapture&&j.hasPointerCapture(pid))j.releasePointerCapture(pid)}catch(e){}pid=null;JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');if(knob())knob().style.transform='';['u','d','l','r'].forEach(k=>delete HELD[k])};
  setInterval(()=>{const vis=(SCREEN==='dungeon'||SCREEN==='village')&&$('#modal').hidden&&!$('#acq')&&!$('#dlg')&&!$('.uiov')&&!(typeof B!=='undefined'&&B);document.body.classList.toggle('joyv',vis);document.body.classList.toggle('joyt',vis&&SCREEN==='village');if(!vis&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform=''}},150)})();
 
 /* 전멸 확인(2026-12-23): 보스 예고기처럼 턴이 끝난 뒤에 들어온 피해로 파티가 모두 쓰러지면, 아무 버튼을 누를 때까지 「파티 전멸」 창이 안 뜨던 것 → 잠깐 기다렸다가 바로 전멸 처리 */
@@ -21744,6 +21748,17 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
  document.addEventListener('click',e=>{const d=document.getElementById('dlg');if(!d||!d._nx||d._gone)return;const t=e.target;if(!t||!t.closest||t.closest('#dlg'))return;
   if(t.closest('button,a,input,select,textarea,label,[role=button],[data-act],#modal:not([hidden]),.uiov,#acq,#acq5,#cutsys,#cutntf,#cutunl,#cutqst,#petacq,#sqdone,#cutban,#cutstart,#cutmono,.tutor,.choice,#wmenu,#rotov,#heropick,#mtip,#testbadge'))return;
   e.preventDefault();e.stopPropagation();const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;d._nx()},true);
+})();
+/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 되는 오류」: 나갔다 오면 눌린 채로 남은 조이스틱·방향 입력·말풍선을 풀고, 잠깐 멈췄던 화면 입력을 처음 상태로 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const reset=()=>{try{window.__joyReset&&__joyReset()}catch(e){}
+  try{for(const o of [window.HELD,window.TKEY,window.RKEY])if(o)Object.keys(o).forEach(k=>delete o[k])}catch(e){}
+  try{if(typeof HELD!=='undefined')Object.keys(HELD).forEach(k=>delete HELD[k]);if(typeof TKEY!=='undefined')Object.keys(TKEY).forEach(k=>delete TKEY[k]);if(typeof RKEY!=='undefined')Object.keys(RKEY).forEach(k=>delete RKEY[k]);if(typeof PADI!=='undefined')clearInterval(PADI)}catch(e){}
+  try{const t=document.getElementById('mtip');if(t)t.remove()}catch(e){}
+  try{if(typeof T2!=='undefined'){T2.mv=0}}catch(e){}
+  try{document.body.style.pointerEvents='none';void document.body.offsetWidth;requestAnimationFrame(()=>{document.body.style.pointerEvents=''})}catch(e){}};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){try{window.__joyReset&&__joyReset()}catch(e){}}else reset()});
+ addEventListener('pageshow',e=>{if(e.persisted)reset()});addEventListener('focus',reset);addEventListener('blur',()=>{try{window.__joyReset&&__joyReset()}catch(e){}});
 })();
 /* ===== 2027-01-01 아이폰 사파리: 위 주소창이 게임을 가림 =====
    아이폰 사파리는 웹 페이지가 주소창을 숨길 수 없음(전체 화면 기능 없음). 홈 화면에 추가해서 열면 주소창 없이 뜸

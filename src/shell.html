@@ -9,7 +9,7 @@
  const go=()=>{const b=document.body||document.documentElement;const f=document.createElement('iframe');f.id='rotfr';f.allow='fullscreen; autoplay; clipboard-write';f.src=u;b.appendChild(f);
   const fit=()=>{const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
    if(W<H){f.style.width=H+'px';f.style.height=W+'px';f.style.transform='translate('+W+'px,0) rotate(90deg)'}else{f.style.width=W+'px';f.style.height=H+'px';f.style.transform='none'}};
-  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  fit();addEventListener('resize',fit);/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 됨」: 돌아오면 틀 크기·돌림을 다시 맞추고 한 번 다시 그리게 */const back=()=>{if(document.hidden)return;fit();const t=f.style.transform;f.style.transform=t+' translateZ(0)';requestAnimationFrame(()=>{f.style.transform=t;fit()})};document.addEventListener('visibilitychange',back);addEventListener('pageshow',back);addEventListener('focus',back);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
   document.title='용병 길드 RPG'};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
  setTimeout(()=>{if(!document.getElementById('rotfr'))go()},400);

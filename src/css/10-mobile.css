@@ -135,3 +135,6 @@ html.mob .qbbd{width:16.44%!important;height:13.63%!important;margin:-1.1% 0 0 -
 html.mob .qbbd b{font-size:max(1.25cqw,9px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;flex:none}
 html.mob .qbbd small{font-size:max(1cqw,9px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 html.mob .qbbd .qbpr{height:max(.8cqw,3px);flex:none;margin:1px 8%}
+
+/* 2027-01-01 사용자 「ep0 감자농장에서 춘식이 워치가 너무 크게 나와 평소와 똑같이 줄여」: 창(농장 등)이 열려 있을 때 옆에 뜨는 워치 대사창도 평소 휴대폰 크기와 같게 */
+html.mob #dlg.side.kw{width:min(92vw,600px,96vh)!important}
