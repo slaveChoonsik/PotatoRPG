@@ -138,3 +138,12 @@ html.mob .qbbd .qbpr{height:max(.8cqw,3px);flex:none;margin:1px 8%}
 
 /* 2027-01-01 사용자 「ep0 감자농장에서 춘식이 워치가 너무 크게 나와 평소와 똑같이 줄여」: 창(농장 등)이 열려 있을 때 옆에 뜨는 워치 대사창도 평소 휴대폰 크기와 같게 */
 html.mob #dlg.side.kw{width:min(92vw,600px,96vh)!important}
+
+/* 2027-01-01 사용자 「물을 줬어요도 너무 커서 UI를 뚫고 나와」: 휴대폰 알림 글자는 화면 안에서 줄바꿈, 창 위 알림도 작게 */
+html.mob #toast{max-width:90vw;width:auto;top:auto}
+html.mob #toast>*{white-space:normal!important;max-width:min(86vw,520px);text-align:center;word-break:keep-all;overflow-wrap:break-word;box-sizing:border-box}
+html.mob body:has(.uiov) #toast{top:12%!important}
+html.mob body:has(.uiov) #toast>*{font-size:13px!important;padding:7px 14px!important;border-width:1.5px!important;line-height:1.4}
+/* 2027-01-01 사용자 「모바일에서 오른쪽 아래 말걸기 버튼 1.4배」: 오른쪽·아래 자리는 그대로 두고 크기만, 옆의 밖으로 나가기 단추도 함께 옮김 */
+html.mob #joyt{width:calc(var(--u)*10.5);height:calc(var(--u)*11.48);right:max(calc(var(--u)*3),env(safe-area-inset-right));bottom:max(calc(var(--u)*3),env(safe-area-inset-bottom))}
+html.mob body.joyt .townw .t2ex.t2ex-d{right:calc(var(--u)*14.6 + env(safe-area-inset-right));bottom:calc(var(--u)*8.74 - var(--eh)/2)}

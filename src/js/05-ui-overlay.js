@@ -43,7 +43,8 @@ function t2Inner(o){
  if(o.id==='frack')return toast('반짝이는 무기들이 진열돼 있어요'),true;
  if(o.id==='farm'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['어서 와! 씨앗 심고 물 한 번만 주면 알아서 쑥쑥 자라~','다 자란 작물은 안 시드니까 천천히 와도 돼!','씨앗은 편의점에서 팔아! 비료를 주면 더 많이 나와~'])}]).then(()=>openFarm());return true}
  if(o.id==='fgreen')return toast('유리 온실 안에 새싹들이 자라고 있어요. 곧 열려요!'),true;
- if(o.id==='fmarket')return openPlace('shop'),true;
+ /* 2027-01-01 사용자 「감자 가판대에서 장비 파는 버그」: 가판대가 무기·방어구 상점(장비 사고팔기)을 열고 있었음 → 장비 창은 열지 않고 작물 쓰는 곳 안내 */
+ if(o.id==='fmarket'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['거둔 감자는 요리하고, 납품 의뢰에 내고, 연금 소환에도 써!','가판대엔 오늘 캔 감자를 쌓아 두는 거야. 장비는 마을 무기·방어구 상점에서 사고팔아~','작물은 보글보글 솥에서 요리해 보면 좋아!'])}]);return true}
  if(o.id==='fpot')return openPlace('kitchen'),true;
  if(o.id==='fshed')return toast('감자 포대가 가득 쌓여 있어요'),true;
  if(o.id==='ore')return mineDig(o.i),true;

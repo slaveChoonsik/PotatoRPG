@@ -1287,6 +1287,15 @@ html.mob .qbbd .qbpr{height:max(.8cqw,3px);flex:none;margin:1px 8%}
 
 /* 2027-01-01 사용자 「ep0 감자농장에서 춘식이 워치가 너무 크게 나와 평소와 똑같이 줄여」: 창(농장 등)이 열려 있을 때 옆에 뜨는 워치 대사창도 평소 휴대폰 크기와 같게 */
 html.mob #dlg.side.kw{width:min(92vw,600px,96vh)!important}
+
+/* 2027-01-01 사용자 「물을 줬어요도 너무 커서 UI를 뚫고 나와」: 휴대폰 알림 글자는 화면 안에서 줄바꿈, 창 위 알림도 작게 */
+html.mob #toast{max-width:90vw;width:auto;top:auto}
+html.mob #toast>*{white-space:normal!important;max-width:min(86vw,520px);text-align:center;word-break:keep-all;overflow-wrap:break-word;box-sizing:border-box}
+html.mob body:has(.uiov) #toast{top:12%!important}
+html.mob body:has(.uiov) #toast>*{font-size:13px!important;padding:7px 14px!important;border-width:1.5px!important;line-height:1.4}
+/* 2027-01-01 사용자 「모바일에서 오른쪽 아래 말걸기 버튼 1.4배」: 오른쪽·아래 자리는 그대로 두고 크기만, 옆의 밖으로 나가기 단추도 함께 옮김 */
+html.mob #joyt{width:calc(var(--u)*10.5);height:calc(var(--u)*11.48);right:max(calc(var(--u)*3),env(safe-area-inset-right));bottom:max(calc(var(--u)*3),env(safe-area-inset-bottom))}
+html.mob body.joyt .townw .t2ex.t2ex-d{right:calc(var(--u)*14.6 + env(safe-area-inset-right));bottom:calc(var(--u)*8.74 - var(--eh)/2)}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -3476,7 +3485,8 @@ function t2Inner(o){
  if(o.id==='frack')return toast('반짝이는 무기들이 진열돼 있어요'),true;
  if(o.id==='farm'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['어서 와! 씨앗 심고 물 한 번만 주면 알아서 쑥쑥 자라~','다 자란 작물은 안 시드니까 천천히 와도 돼!','씨앗은 편의점에서 팔아! 비료를 주면 더 많이 나와~'])}]).then(()=>openFarm());return true}
  if(o.id==='fgreen')return toast('유리 온실 안에 새싹들이 자라고 있어요. 곧 열려요!'),true;
- if(o.id==='fmarket')return openPlace('shop'),true;
+ /* 2027-01-01 사용자 「감자 가판대에서 장비 파는 버그」: 가판대가 무기·방어구 상점(장비 사고팔기)을 열고 있었음 → 장비 창은 열지 않고 작물 쓰는 곳 안내 */
+ if(o.id==='fmarket'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['거둔 감자는 요리하고, 납품 의뢰에 내고, 연금 소환에도 써!','가판대엔 오늘 캔 감자를 쌓아 두는 거야. 장비는 마을 무기·방어구 상점에서 사고팔아~','작물은 보글보글 솥에서 요리해 보면 좋아!'])}]);return true}
  if(o.id==='fpot')return openPlace('kitchen'),true;
  if(o.id==='fshed')return toast('감자 포대가 가득 쌓여 있어요'),true;
  if(o.id==='ore')return mineDig(o.i),true;
