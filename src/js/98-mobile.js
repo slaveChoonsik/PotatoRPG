@@ -76,3 +76,26 @@
   if(t.closest('button,a,input,select,textarea,label,[role=button],[data-act],#modal:not([hidden]),.uiov,#acq,#acq5,#cutsys,#cutntf,#cutunl,#cutqst,#petacq,#sqdone,#cutban,#cutstart,#cutmono,.tutor,.choice,#wmenu,#rotov,#heropick,#mtip,#testbadge'))return;
   e.preventDefault();e.stopPropagation();const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;d._nx()},true);
 })();
+/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 되는 오류」: 나갔다 오면 눌린 채로 남은 조이스틱·방향 입력·말풍선을 풀고, 잠깐 멈췄던 화면 입력을 처음 상태로 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const reset=()=>{try{window.__joyReset&&__joyReset()}catch(e){}
+  try{for(const o of [window.HELD,window.TKEY,window.RKEY])if(o)Object.keys(o).forEach(k=>delete o[k])}catch(e){}
+  try{if(typeof HELD!=='undefined')Object.keys(HELD).forEach(k=>delete HELD[k]);if(typeof TKEY!=='undefined')Object.keys(TKEY).forEach(k=>delete TKEY[k]);if(typeof RKEY!=='undefined')Object.keys(RKEY).forEach(k=>delete RKEY[k]);if(typeof PADI!=='undefined')clearInterval(PADI)}catch(e){}
+  try{const t=document.getElementById('mtip');if(t)t.remove()}catch(e){}
+  try{if(typeof T2!=='undefined'){T2.mv=0}}catch(e){}
+  /* 2027-01-01 사용자 「나갔다 들어오면 터치 위치가 꼬여」: 돌아오면서 화면이 주소창 높이만큼 밀려(스크롤) 보이는 곳과 눌리는 곳이 어긋남 → 맨 위로 되돌리고 크기 다시 재기 */
+  const top0=()=>{try{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return;if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;document.documentElement.scrollLeft=0;document.body.scrollLeft=0}catch(e){}};
+  top0();try{dispatchEvent(new Event('resize'))}catch(e){}setTimeout(()=>{top0();try{dispatchEvent(new Event('resize'))}catch(e){}},350);setTimeout(top0,900);
+  try{document.body.style.pointerEvents='none';void document.body.offsetWidth;requestAnimationFrame(()=>{document.body.style.pointerEvents=''})}catch(e){}};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){try{window.__joyReset&&__joyReset()}catch(e){}}else reset()});
+ addEventListener('pageshow',()=>reset());addEventListener('focus',reset);addEventListener('orientationchange',()=>setTimeout(reset,300));
+ /* 입력칸을 쓰는 중이 아니면 화면이 밀려 있지 않게 (주소창이 나타났다 사라질 때 생기는 어긋남) */
+ {let tm=0;const fixV=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return;if(scrollX||scrollY||document.documentElement.scrollTop||document.body.scrollTop){scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}}catch(e){}},120)};
+  if(window.visualViewport){visualViewport.addEventListener('resize',fixV);visualViewport.addEventListener('scroll',fixV)}addEventListener('scroll',fixV,{passive:true})}addEventListener('blur',()=>{try{window.__joyReset&&__joyReset()}catch(e){}});
+})();
+/* 2027-01-01 사용자 「호수 있는 메인맵은 브금이 없는거야?」: 곡(광장 곡 2개)은 정해져 있는데 휴대폰에서 나갔다 오거나 첫 터치 전이면 소리 장치가 멈춘 채로 남던 것 → 화면을 만질 때마다 멈춰 있으면 다시 켬 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const wake=()=>{try{if(window.__sfxSleep||document.hidden)return;const a=SFX.audio();if(a&&a.ac&&a.ac.state!=='running'&&a.ac.state!=='closed'){const p=a.ac.resume();if(p&&p.catch)p.catch(()=>{})}if(typeof BGM!=='undefined'&&BGM.start)BGM.start()}catch(e){}};
+ ['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,wake,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(wake,300)});addEventListener('pageshow',()=>setTimeout(wake,300));
+})();

@@ -10,7 +10,7 @@
  const go=()=>{const b=document.body||document.documentElement;const f=document.createElement('iframe');f.id='rotfr';f.allow='fullscreen; autoplay; clipboard-write';f.src=u;b.appendChild(f);
   const fit=()=>{const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
    if(W<H){f.style.width=H+'px';f.style.height=W+'px';f.style.transform='translate('+W+'px,0) rotate(90deg)'}else{f.style.width=W+'px';f.style.height=H+'px';f.style.transform='none'}};
-  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  fit();addEventListener('resize',fit);/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 됨」: 돌아오면 틀 크기·돌림을 다시 맞추고 한 번 다시 그리게 */const back=()=>{if(document.hidden)return;try{scrollTo(0,0);document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0}catch(e){}fit();setTimeout(fit,300);setTimeout(fit,900);const t=f.style.transform;f.style.transform=t+' translateZ(0)';requestAnimationFrame(()=>{f.style.transform=t;fit()})};document.addEventListener('visibilitychange',back);addEventListener('pageshow',back);addEventListener('focus',back);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
   document.title='용병 길드 RPG'};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
  setTimeout(()=>{if(!document.getElementById('rotfr'))go()},400);
@@ -1284,6 +1284,18 @@ html.mob .qbbd{width:16.44%!important;height:13.63%!important;margin:-1.1% 0 0 -
 html.mob .qbbd b{font-size:max(1.25cqw,9px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;flex:none}
 html.mob .qbbd small{font-size:max(1cqw,9px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 html.mob .qbbd .qbpr{height:max(.8cqw,3px);flex:none;margin:1px 8%}
+
+/* 2027-01-01 사용자 「ep0 감자농장에서 춘식이 워치가 너무 크게 나와 평소와 똑같이 줄여」: 창(농장 등)이 열려 있을 때 옆에 뜨는 워치 대사창도 평소 휴대폰 크기와 같게 */
+html.mob #dlg.side.kw{width:min(92vw,600px,96vh)!important}
+
+/* 2027-01-01 사용자 「물을 줬어요도 너무 커서 UI를 뚫고 나와」: 휴대폰 알림 글자는 화면 안에서 줄바꿈, 창 위 알림도 작게 */
+html.mob #toast{max-width:90vw;width:auto;top:auto}
+html.mob #toast>*{white-space:normal!important;max-width:min(86vw,520px);text-align:center;word-break:keep-all;overflow-wrap:break-word;box-sizing:border-box}
+html.mob body:has(.uiov) #toast{top:12%!important}
+html.mob body:has(.uiov) #toast>*{font-size:13px!important;padding:7px 14px!important;border-width:1.5px!important;line-height:1.4}
+/* 2027-01-01 사용자 「모바일에서 오른쪽 아래 말걸기 버튼 1.4배」: 오른쪽·아래 자리는 그대로 두고 크기만, 옆의 밖으로 나가기 단추도 함께 옮김 */
+html.mob #joyt{width:calc(var(--u)*10.5);height:calc(var(--u)*11.48);right:max(calc(var(--u)*3),env(safe-area-inset-right));bottom:max(calc(var(--u)*3),env(safe-area-inset-bottom))}
+html.mob body.joyt .townw .t2ex.t2ex-d{right:calc(var(--u)*14.6 + env(safe-area-inset-right));bottom:calc(var(--u)*8.74 - var(--eh)/2)}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -1751,7 +1763,7 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .ep0w .ep0fd[hidden]{display:none}
 .ep0w .ep0fd:hover{background:#7a3a7a}
 .ep0w.fold .ep0o{display:none}
-@media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:24px;height:24px;font-size:11px}}
+@media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:28px;height:28px;font-size:12px}}
 .ep0w .ep0o{background:rgba(255,248,236,.96)} /* 뒤 건물 간판 글자가 비쳐 보이던 것 */
 /* 세븐포커 (28j-poker.js) */
 .pkmod .pkwarn{background:#3a2a10;border:1px solid #c9a35a55}
@@ -3473,7 +3485,8 @@ function t2Inner(o){
  if(o.id==='frack')return toast('반짝이는 무기들이 진열돼 있어요'),true;
  if(o.id==='farm'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['어서 와! 씨앗 심고 물 한 번만 주면 알아서 쑥쑥 자라~','다 자란 작물은 안 시드니까 천천히 와도 돼!','씨앗은 편의점에서 팔아! 비료를 주면 더 많이 나와~'])}]).then(()=>openFarm());return true}
  if(o.id==='fgreen')return toast('유리 온실 안에 새싹들이 자라고 있어요. 곧 열려요!'),true;
- if(o.id==='fmarket')return openPlace('shop'),true;
+ /* 2027-01-01 사용자 「감자 가판대에서 장비 파는 버그」: 가판대가 무기·방어구 상점(장비 사고팔기)을 열고 있었음 → 장비 창은 열지 않고 작물 쓰는 곳 안내 */
+ if(o.id==='fmarket'){dlgShow([{n:'감자 농부',f:'assets/npc/pfarmer_f.png?v=1',t:pick(['거둔 감자는 요리하고, 납품 의뢰에 내고, 연금 소환에도 써!','가판대엔 오늘 캔 감자를 쌓아 두는 거야. 장비는 마을 무기·방어구 상점에서 사고팔아~','작물은 보글보글 솥에서 요리해 보면 좋아!'])}]);return true}
  if(o.id==='fpot')return openPlace('kitchen'),true;
  if(o.id==='fshed')return toast('감자 포대가 가득 쌓여 있어요'),true;
  if(o.id==='ore')return mineDig(o.i),true;
@@ -5569,6 +5582,7 @@ const JOY={x:0,y:0,on:false};
  j.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e)});
  const end=e=>{if(e.pointerId!==pid)return;pid=null;JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform='';['u','d','l','r'].forEach(k=>delete HELD[k])};
  j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
+ window.__joyReset=()=>{try{if(pid!=null&&j.hasPointerCapture&&j.hasPointerCapture(pid))j.releasePointerCapture(pid)}catch(e){}pid=null;JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');if(knob())knob().style.transform='';['u','d','l','r'].forEach(k=>delete HELD[k])};
  setInterval(()=>{const vis=(SCREEN==='dungeon'||SCREEN==='village')&&$('#modal').hidden&&!$('#acq')&&!$('#dlg')&&!$('.uiov')&&!(typeof B!=='undefined'&&B);document.body.classList.toggle('joyv',vis);document.body.classList.toggle('joyt',vis&&SCREEN==='village');if(!vis&&JOY.on){JOY.on=false;JOY.x=JOY.y=0;j.classList.remove('on');knob().style.transform=''}},150)})();
 
 /* 전멸 확인(2026-12-23): 보스 예고기처럼 턴이 끝난 뒤에 들어온 피해로 파티가 모두 쓰러지면, 아무 버튼을 누를 때까지 「파티 전멸」 창이 안 뜨던 것 → 잠깐 기다렸다가 바로 전멸 처리 */
@@ -6098,7 +6112,7 @@ document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.clos
 const SFXN={ep0ping:2.4,ep0buzz:1.99,ep0sigh:3.09,ep0train:1.93,ep0tick:0.58,ep0alarm:1.27,ep0bonk:0.47,ep0love:1.37,step:1.46,hit:0.52,crit:0.6,critHurt:0.69,hurt:1.34,die:0.6,slash:0.52,arrow:0.87,magic:1.09,fire:1.12,ice:1.08,bolt:0.44,boom:0.9,genesis:0.9,pyre:0.75,roar:1.15,brk:0.43,harp:1.0,heal:1.1,buff:1.31,song:1.82,shield:0.92,shout:0.78,lvup:0.98,coin:1.05,warn:1.23,event:2.29,ui:2.02,pop:0.9,nu:0.94,nr:0.92,nd:0.95,nl:0.96,miss:1.22,drop3:1.48,drop4:1.6,drop5:0.83,door:1.14,portal:0.88,chest:0.88,eat:1.45,open:1.98,close:2.18,fanfare:1.29,stairs:2.05};
 const SFX=(()=>{let ac=null,master=null,last={},nm=1;
  const on=()=>!(S&&S.opt&&S.opt.mute);
- function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination)}catch(e){return null}}if(ac.state==='suspended'&&!window.__sfxSleep)ac.resume();return ac}
+ function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination)}catch(e){return null}}/* 2027-01-01: 아이폰은 앱을 나갔다 오면 소리 상태가 suspended가 아니라 interrupted 라서 다시 켜지지 않던 것 → running 이 아니면 다시 켬 */if(ac.state!=='running'&&ac.state!=='closed'&&!window.__sfxSleep){try{const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return ac}
  function tone(f,d,type='square',v=.3,slide=0,delay=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);g.gain.setValueAtTime(v*nm*sfxV(),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
  function noise(d,v=.3,hp=800,delay=0,lp=0){const a=ctx();if(!a)return;const t=a.currentTime+delay,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v*nm*sfxV();s.connect(f);let last_=f;if(lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;f.connect(l);last_=l}last_.connect(g);g.connect(master);s.start(t)}
  const P={
@@ -14884,6 +14898,13 @@ const ep0Fold=()=>!!(S&&S.opt&&S.opt.wFold);
 {const _h=epHud;epHud=function(){let h=_h.apply(this,arguments);if(!h)return h;const f=ep0Fold();h=h.replace('class="ep0w ',`class="ep0w ${f?'fold ':''}`).replace('</span></button>',`</span><i class="ep0fd" data-act="ep0fold" role="button" aria-label="${f?'할 일 펴기':'할 일 접기'}" title="${f?'펴기':'접기'}">${f?'▶':'◀'}</i></button>`);return h}}
 {const _u=epHudUpd;epHudUpd=function(){const r=_u.apply(this,arguments);const w=$('.ep0w');if(w){const f=ep0Fold(),o=w.querySelector('.ep0o'),d=w.querySelector('.ep0fd');w.classList.toggle('fold',f);if(d){d.textContent=f?'▶':'◀';d.title=f?'펴기':'접기';d.hidden=!(o&&!o.hidden&&o.textContent)}}return r}}
 queueMicrotask(()=>{ACT.ep0fold=()=>{S.opt=S.opt||{};S.opt.wFold=!S.opt.wFold;save();try{SFX.play('ui')}catch(e){}epHudUpd()}});
+/* 2027-01-01 사용자 「모바일 기준 춘식이 워치 접기가 안돼」: 접기 단추가 워치 단추 안에 있어서 휴대폰에서는 누른 게 워치 단추로 잡히거나, 손가락을 떼기 전에 단추가 다시 그려져 눌림이 사라졌음
+   → 손가락이 닿는 순간(누른 자리가 접기 단추 둘레 10px 안이면) 바로 접기/펴기, 뒤따르는 클릭은 버림(워치가 같이 열리지 않게) */
+{let foldT=0;
+ document.addEventListener('pointerdown',e=>{if(e.button>0)return;const d=document.querySelector('.ep0w .ep0fd:not([hidden])');if(!d)return;const r=d.getBoundingClientRect();if(!r.width)return;const p=10;
+  if(e.clientX<r.left-p||e.clientX>r.right+p||e.clientY<r.top-p||e.clientY>r.bottom+p)return;if(getComputedStyle(d.closest('.ep0w')).visibility==='hidden')return;
+  e.preventDefault();e.stopPropagation();foldT=Date.now();try{ACT.ep0fold()}catch(er){}},true);
+ document.addEventListener('click',e=>{if(Date.now()-foldT<800&&e.target&&e.target.closest&&(e.target.closest('.ep0w')||e.target===document.body)){e.preventDefault();e.stopImmediatePropagation()}},true)}
 /* ===== 마을에 있을 때 밭이 다 자라면 춘식이워치가 알려 줌 (2026-12-25 사용자 「마을에 있을 경우 워치가 감자 수확시간되면 알려주게」) =====
    16b-farmrt.js 의 밭(S.fr.pl, frSt). 다 자란 밭마다 한 번만(p.nt=1, 다시 심으면 새 밭이라 다시 알림). 감자를 먼저 말하고 다른 작물도 같이.
    마을(SCREEN village)·컷신/대사/창 없음(sqFreeB)·농장 안이 아닐 때만. 4초마다 확인. */
@@ -21744,6 +21765,29 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
  document.addEventListener('click',e=>{const d=document.getElementById('dlg');if(!d||!d._nx||d._gone)return;const t=e.target;if(!t||!t.closest||t.closest('#dlg'))return;
   if(t.closest('button,a,input,select,textarea,label,[role=button],[data-act],#modal:not([hidden]),.uiov,#acq,#acq5,#cutsys,#cutntf,#cutunl,#cutqst,#petacq,#sqdone,#cutban,#cutstart,#cutmono,.tutor,.choice,#wmenu,#rotov,#heropick,#mtip,#testbadge'))return;
   e.preventDefault();e.stopPropagation();const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;d._nx()},true);
+})();
+/* 2027-01-01 사용자 「잠깐 사이트 나갔다 들어오면 터치가 안 되는 오류」: 나갔다 오면 눌린 채로 남은 조이스틱·방향 입력·말풍선을 풀고, 잠깐 멈췄던 화면 입력을 처음 상태로 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const reset=()=>{try{window.__joyReset&&__joyReset()}catch(e){}
+  try{for(const o of [window.HELD,window.TKEY,window.RKEY])if(o)Object.keys(o).forEach(k=>delete o[k])}catch(e){}
+  try{if(typeof HELD!=='undefined')Object.keys(HELD).forEach(k=>delete HELD[k]);if(typeof TKEY!=='undefined')Object.keys(TKEY).forEach(k=>delete TKEY[k]);if(typeof RKEY!=='undefined')Object.keys(RKEY).forEach(k=>delete RKEY[k]);if(typeof PADI!=='undefined')clearInterval(PADI)}catch(e){}
+  try{const t=document.getElementById('mtip');if(t)t.remove()}catch(e){}
+  try{if(typeof T2!=='undefined'){T2.mv=0}}catch(e){}
+  /* 2027-01-01 사용자 「나갔다 들어오면 터치 위치가 꼬여」: 돌아오면서 화면이 주소창 높이만큼 밀려(스크롤) 보이는 곳과 눌리는 곳이 어긋남 → 맨 위로 되돌리고 크기 다시 재기 */
+  const top0=()=>{try{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return;if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;document.documentElement.scrollLeft=0;document.body.scrollLeft=0}catch(e){}};
+  top0();try{dispatchEvent(new Event('resize'))}catch(e){}setTimeout(()=>{top0();try{dispatchEvent(new Event('resize'))}catch(e){}},350);setTimeout(top0,900);
+  try{document.body.style.pointerEvents='none';void document.body.offsetWidth;requestAnimationFrame(()=>{document.body.style.pointerEvents=''})}catch(e){}};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){try{window.__joyReset&&__joyReset()}catch(e){}}else reset()});
+ addEventListener('pageshow',()=>reset());addEventListener('focus',reset);addEventListener('orientationchange',()=>setTimeout(reset,300));
+ /* 입력칸을 쓰는 중이 아니면 화면이 밀려 있지 않게 (주소창이 나타났다 사라질 때 생기는 어긋남) */
+ {let tm=0;const fixV=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return;if(scrollX||scrollY||document.documentElement.scrollTop||document.body.scrollTop){scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}}catch(e){}},120)};
+  if(window.visualViewport){visualViewport.addEventListener('resize',fixV);visualViewport.addEventListener('scroll',fixV)}addEventListener('scroll',fixV,{passive:true})}addEventListener('blur',()=>{try{window.__joyReset&&__joyReset()}catch(e){}});
+})();
+/* 2027-01-01 사용자 「호수 있는 메인맵은 브금이 없는거야?」: 곡(광장 곡 2개)은 정해져 있는데 휴대폰에서 나갔다 오거나 첫 터치 전이면 소리 장치가 멈춘 채로 남던 것 → 화면을 만질 때마다 멈춰 있으면 다시 켬 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const wake=()=>{try{if(window.__sfxSleep||document.hidden)return;const a=SFX.audio();if(a&&a.ac&&a.ac.state!=='running'&&a.ac.state!=='closed'){const p=a.ac.resume();if(p&&p.catch)p.catch(()=>{})}if(typeof BGM!=='undefined'&&BGM.start)BGM.start()}catch(e){}};
+ ['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,wake,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(wake,300)});addEventListener('pageshow',()=>setTimeout(wake,300));
 })();
 /* ===== 2027-01-01 아이폰 사파리: 위 주소창이 게임을 가림 =====
    아이폰 사파리는 웹 페이지가 주소창을 숨길 수 없음(전체 화면 기능 없음). 홈 화면에 추가해서 열면 주소창 없이 뜸
