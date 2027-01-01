@@ -87,3 +87,9 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){try{window.__joyReset&&__joyReset()}catch(e){}}else reset()});
  addEventListener('pageshow',e=>{if(e.persisted)reset()});addEventListener('focus',reset);addEventListener('blur',()=>{try{window.__joyReset&&__joyReset()}catch(e){}});
 })();
+/* 2027-01-01 사용자 「호수 있는 메인맵은 브금이 없는거야?」: 곡(광장 곡 2개)은 정해져 있는데 휴대폰에서 나갔다 오거나 첫 터치 전이면 소리 장치가 멈춘 채로 남던 것 → 화면을 만질 때마다 멈춰 있으면 다시 켬 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const wake=()=>{try{if(window.__sfxSleep||document.hidden)return;const a=SFX.audio();if(a&&a.ac&&a.ac.state!=='running'&&a.ac.state!=='closed'){const p=a.ac.resume();if(p&&p.catch)p.catch(()=>{})}if(typeof BGM!=='undefined'&&BGM.start)BGM.start()}catch(e){}};
+ ['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,wake,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(wake,300)});addEventListener('pageshow',()=>setTimeout(wake,300));
+})();
