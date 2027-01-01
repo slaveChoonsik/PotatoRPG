@@ -1754,7 +1754,7 @@ body:has(#dxov) .ep0w{visibility:hidden}body:has(#dxov) #toast{z-index:70}
 .ep0w .ep0fd[hidden]{display:none}
 .ep0w .ep0fd:hover{background:#7a3a7a}
 .ep0w.fold .ep0o{display:none}
-@media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:24px;height:24px;font-size:11px}}
+@media (pointer:coarse){.ep0w{gap:6px}.ep0w img{width:66px}.ep0w .ep0o{font-size:14px;padding:5px 11px;max-width:240px;border-width:2px}.ep0w .ep0fd{width:28px;height:28px;font-size:12px}}
 .ep0w .ep0o{background:rgba(255,248,236,.96)} /* 뒤 건물 간판 글자가 비쳐 보이던 것 */
 /* 세븐포커 (28j-poker.js) */
 .pkmod .pkwarn{background:#3a2a10;border:1px solid #c9a35a55}
@@ -14888,6 +14888,13 @@ const ep0Fold=()=>!!(S&&S.opt&&S.opt.wFold);
 {const _h=epHud;epHud=function(){let h=_h.apply(this,arguments);if(!h)return h;const f=ep0Fold();h=h.replace('class="ep0w ',`class="ep0w ${f?'fold ':''}`).replace('</span></button>',`</span><i class="ep0fd" data-act="ep0fold" role="button" aria-label="${f?'할 일 펴기':'할 일 접기'}" title="${f?'펴기':'접기'}">${f?'▶':'◀'}</i></button>`);return h}}
 {const _u=epHudUpd;epHudUpd=function(){const r=_u.apply(this,arguments);const w=$('.ep0w');if(w){const f=ep0Fold(),o=w.querySelector('.ep0o'),d=w.querySelector('.ep0fd');w.classList.toggle('fold',f);if(d){d.textContent=f?'▶':'◀';d.title=f?'펴기':'접기';d.hidden=!(o&&!o.hidden&&o.textContent)}}return r}}
 queueMicrotask(()=>{ACT.ep0fold=()=>{S.opt=S.opt||{};S.opt.wFold=!S.opt.wFold;save();try{SFX.play('ui')}catch(e){}epHudUpd()}});
+/* 2027-01-01 사용자 「모바일 기준 춘식이 워치 접기가 안돼」: 접기 단추가 워치 단추 안에 있어서 휴대폰에서는 누른 게 워치 단추로 잡히거나, 손가락을 떼기 전에 단추가 다시 그려져 눌림이 사라졌음
+   → 손가락이 닿는 순간(누른 자리가 접기 단추 둘레 10px 안이면) 바로 접기/펴기, 뒤따르는 클릭은 버림(워치가 같이 열리지 않게) */
+{let foldT=0;
+ document.addEventListener('pointerdown',e=>{if(e.button>0)return;const d=document.querySelector('.ep0w .ep0fd:not([hidden])');if(!d)return;const r=d.getBoundingClientRect();if(!r.width)return;const p=10;
+  if(e.clientX<r.left-p||e.clientX>r.right+p||e.clientY<r.top-p||e.clientY>r.bottom+p)return;if(getComputedStyle(d.closest('.ep0w')).visibility==='hidden')return;
+  e.preventDefault();e.stopPropagation();foldT=Date.now();try{ACT.ep0fold()}catch(er){}},true);
+ document.addEventListener('click',e=>{if(Date.now()-foldT<800&&e.target&&e.target.closest&&(e.target.closest('.ep0w')||e.target===document.body)){e.preventDefault();e.stopImmediatePropagation()}},true)}
 /* ===== 마을에 있을 때 밭이 다 자라면 춘식이워치가 알려 줌 (2026-12-25 사용자 「마을에 있을 경우 워치가 감자 수확시간되면 알려주게」) =====
    16b-farmrt.js 의 밭(S.fr.pl, frSt). 다 자란 밭마다 한 번만(p.nt=1, 다시 심으면 새 밭이라 다시 알림). 감자를 먼저 말하고 다른 작물도 같이.
    마을(SCREEN village)·컷신/대사/창 없음(sqFreeB)·농장 안이 아닐 때만. 4초마다 확인. */
