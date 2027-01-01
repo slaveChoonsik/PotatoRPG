@@ -1,0 +1,9 @@
+/* ===== 2027-01-01 창 넘침 전수 점검 (PC·휴대폰) ===== */
+/* 도감: 별이 No. 표와 NEW 딱지에 겹침 → 별을 No. 표 아래로 */
+.dxc .dxst{right:auto;left:7%;top:calc(5% + 30*var(--u))}
+/* 도감 '보상' 단추 글자가 너무 작음(휴대폰) */
+html.mob #dxov .dxrb{font-size:max(calc(25*var(--u)),10px);width:auto;min-width:calc(150*var(--u));padding:0 8px;white-space:nowrap}
+/* 파티 편성: 즐겨찾기 하트가 이름표 위를 덮음 → 칸 오른쪽 위로 */
+#ptov .ptheart{bottom:auto;top:4%}
+/* 던전 파티 카드: 파티장 별(✦)이 Lv 글자를 덮음 → 이름 줄 오른쪽에 별 자리 비움 */
+.pcard .pn{padding-right:calc(var(--u)*.9);box-sizing:border-box}
