@@ -21484,7 +21484,7 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
    원은 궁극기 길이에 맞춰 퍼지므로 장면 수만 바꾸면 되고, 명중은 전체 길이가 같게 장면 시간(c[7])을 줄임.
    도야 원은 18-fx ultCirc의 시간표(16장 기준)를 (n-1)/15배로. */
 {const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im},C='assets/fx/circ/';
- const c46=['tissue','chunsik','kokyo','gumiho','bluff','raphael','doya','mudi'];
+ const c46=['chunsik','kokyo','gumiho','bluff','raphael','doya'];
  c46.forEach(k=>{if(!CIRC[k])return;ga(C+k+'.png?v=5',C+k+'46.webp?v=1');CIRC[k]=[CIRC[k][0],CIRC[k][1],46,CIRC[k][3],CIRC[k][4]]});
  ga(C+'chunsik.png?v=6',C+'chunsik46.webp?v=1');
  const c41=['gungsung','kafne','jeogyeok','shushu','seokju','ai','sonnet'];
@@ -21500,7 +21500,11 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
       원(CIRC)이 있는 티슈는 genFx가 circOnly만 그리고 빛기둥을 안 그렸음 → 주 대상마다 빛기둥, 맞는 장면이 숫자 뜨는 0.9초에
    37 블화 도발 표식: 블화가 도발(st.taunt) 중이면 4칸 안 적 머리 위에 vow_mark21 */
 {const ga=(k,n)=>{const im=new Image();im.src=n;GA_[k]=im},C='assets/fx/circ/';
- ga(C+'noel.png?v=5',C+'noel41.webp?v=1');CIRC.noel=[384,384,41,.782,.95];CGY.noel=.782;}
+ ga(C+'noel.png?v=5',C+'noel41.webp?v=1');CIRC.noel=[384,384,41,.782,.95];CGY.noel=.782;
+ /* 34 휴대용티슈 제네시스 발밑 성역 원(2027-01-01 검은 바탕 새 그림) → tissue41 */
+ ga(C+'tissue.png?v=5',C+'tissue41.webp?v=1');CIRC.tissue=[384,384,41,.785,.95];CGY.tissue=.785;
+ /* 38 뮤디 별하늘 세계수의 노래 발밑 세계수(2027-01-01 검은 바탕 새 그림) → mudi41 */
+ ga(C+'mudi.png?v=5',C+'mudi41.webp?v=1');CIRC.mudi=[384,384,41,.765,.95];CGY.mudi=.765;}
 const GENPIL={n:21,hit:8,ft:55,t0:900,w:1.9,gy:.913};
 {const _g=genFx;genFx=function(x,cv){_g.apply(this,arguments);try{genPil(x)}catch(_){}}}
 function genPil(x){const f=D&&D.gfx;if(!f)return;const u=D.units.find(z=>z.id===f.uid);if(!u||!CIRC[u.m&&u.m.uq])return;
