@@ -33,7 +33,7 @@
      /* 1) 75%까지 줄여 보고 2) 그래도 넘치면 줄바꿈 허용 3) 그다음 절반까지 더 줄임 */
      const shrink=lim=>{while(n++<60&&f>lim&&bad(e,root)){f=Math.max(lim,f-Math.max(.25,f*.05));e.style.setProperty('font-size',f.toFixed(2)+'px','important');e.style.setProperty('letter-spacing','-.02em')}};
      shrink(Math.max(f0*.75,floor));
-     if(bad(e,root)&&gcs(e).whiteSpace!=='normal'){e.style.setProperty('white-space','normal','important');e.style.setProperty('word-break','keep-all');e.style.setProperty('overflow-wrap','anywhere');e.style.setProperty('line-height','1.1')}
+     if(bad(e,root)&&gcs(e).whiteSpace!=='normal'){e.style.setProperty('white-space','normal','important');e.style.setProperty('word-break','keep-all');e.style.setProperty('overflow-wrap','break-word');e.style.setProperty('line-height','1.1')}
      shrink(floor);
      e.classList.add('fitd')}}
   }catch(err){}busy=0};
