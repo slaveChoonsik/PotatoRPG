@@ -99,3 +99,19 @@
  ['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,wake,{capture:true,passive:true}));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(wake,300)});addEventListener('pageshow',()=>setTimeout(wake,300));
 })();
+/* 2027-01-01 휴대폰: 그림 창 글자는 창 폭(cqw)을 따라 줄어서 휴대폰에선 5~7px까지 작아짐 → 읽을 수 있는 최소 크기로 올림 */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ const MIN=9,MINB=10,SEL='.awst *:not([data-mfs]),.uist *:not([data-mfs]),.uiov *:not([data-mfs])';let t=0,busy=0;
+ const fix=()=>{t=0;busy=1;try{const L=[...document.querySelectorAll(SEL)],W=[];
+  for(const e of L){e.dataset.mfs=1;if(e.tagName==='CANVAS'||e.tagName==='IMG'||e.tagName==='svg')continue;
+   if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+   const fs=parseFloat(getComputedStyle(e).fontSize),m=(e.tagName==='BUTTON'||e.closest('button'))?MINB:MIN,ow=e.offsetWidth,sc=ow?e.getBoundingClientRect().width/ow:1;/* 창을 transform으로 줄인 경우(게시판 등)는 줄인 비율까지 따짐 */
+   if(fs&&sc>0&&fs*sc<m-.05)W.push([e,m/sc])}
+  for(const [e,m] of W){e.style.fontSize=m.toFixed(2)+'px';e.classList.add('mfs')}
+  /* 글자를 키운 뒤 칸(가운데 맞춤)보다 길어진 글은 위쪽이 잘려 안 보임 → 위에서부터 놓고 칸 안에서 밀어서 보기 */
+  for(const e of L){if(!e.isConnected||e.tagName==='BUTTON'||e.closest('button'))continue;const cs=getComputedStyle(e);if(cs.position!=='absolute'||cs.display.indexOf('flex')<0)continue;
+   if(e.scrollHeight>e.clientHeight+2&&e.clientHeight>8){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}
+ }catch(e){}busy=0};
+ window.__mfs=fix;
+ new MutationObserver(()=>{if(!busy&&!t)t=setTimeout(()=>requestAnimationFrame(fix),60)}).observe(document.body,{childList:true,subtree:true});
+})();

@@ -3,7 +3,7 @@
    AW(id,img,W,H) = 그림 창 하나(바깥 누르면 닫힘). 글자 크기는 창 폭 기준(cqw) → PC·휴대폰 비율 같음. */
 function AW(id,img,W,H){let d=$('#'+id);if(!d){d=document.createElement('div');d.id=id;d.className='uiov awov';document.body.appendChild(d);
   d.addEventListener('click',e=>{if(e.target===d)d.remove()})}
- d.innerHTML=`<div class="uist awst" style="aspect-ratio:${W}/${H};width:min(96vw,calc(94vh*${W/H}),1400px);background-image:url(${img})"></div>`;return d.querySelector('.awst')}
+ d.innerHTML=`<div class="uist awst" style="aspect-ratio:${W}/${H};width:${document.documentElement.classList.contains('mob')?`min(100vw,calc(100dvh*${W/H}))`:`min(96vw,calc(94vh*${W/H}),1400px)`};background-image:url(${img})"></div>`;return d.querySelector('.awst')}
 const AWP=(W,H)=>(x,y,w,h)=>PX(x,y,w,h,W,H);
 
 /* ---------- 📊 전투 기록 (28h-meter.js 화면만 바꿈, 그림 meter.webp 1672×941) ---------- */
@@ -176,6 +176,9 @@ P.stash=function(){closeModal();const P_=AWP(1602,981),st=AW('stov','assets/ui/w
 
 /* ---------- ⚔️ 무기·방어구 상점 (14 P.shop 화면만, 그림 wshop.webp 1602×981) ---------- */
 let SHSEL=null,SHQ=1;
+/* 2027-01-01 재료·물약 칸이 전부 🧪로 나오던 것 → 물건마다 제 그림 */
+const SHIC={'pot:heal':'p_heal','pot:rage':'p_rage','food:p':'potato','food:s':'sweet','herb:r':'h_r','herb:b':'h_b',key:'key','deco:banner':'fac_guild'};
+const shIc=o=>{const k=o.i||SHIC[o.k]||(String(o.k).startsWith('res:')?o.k.slice(4):null);return k&&ICI[k]!=null?II(k,'big'):'🧪'};
 P.shop=function(){closeModal();const P_=AWP(1602,981),st=AW('shov2','assets/ui/win/wshop.webp?v=1',1602,981);
  const sh=shopStock(),dc=1-.05*(Math.max(1,fl('shop'))-1),pr=o=>Math.round(o.p*dc),cap=o=>!!(o.it&&S.items.length>=storeCap());
  if(SHSEL!=null&&!sh.items[SHSEL])SHSEL=null;
@@ -184,12 +187,12 @@ P.shop=function(){closeModal();const P_=AWP(1602,981),st=AW('shov2','assets/ui/w
  const cx=[118,418,718],cy=[197,435,670];
  sh.items.slice(0,9).forEach((o,i)=>{const c=i%3,r=(i/3)|0,x=cx[c],y=cy[r],no=o.left<1||S.gold<pr(o)||cap(o);
   h+=`<button class="shcard${SHSEL===i?' on':''}" data-sh="sel" data-v="${i}" style="${P_(x+4,y+4,277,215)}"></button>
-  <span class="shic" style="${P_(x+97,y+18,93,90)}">${o.it?(o.it.wt!=null?wIcon(o.it,'big'):ASL[o.it.slot]!=null?aIcon(o.it,'big'):II(o.it.rc,'big')):(o.i?II(o.i,'big'):'🧪')}</span>
+  <span class="shic" style="${P_(x+97,y+18,93,90)}">${o.it?(o.it.wt!=null?wIcon(o.it,'big'):ASL[o.it.slot]!=null?aIcon(o.it,'big'):II(o.it.rc,'big')):shIc(o)}</span>
   <div class="shtx" style="${P_(x+22,y+110,242,58)}"><b>${esc(o.n)}</b><small>남은 수량 ${o.left}</small></div>
   <button class="shbuy" data-sh="buy1" data-v="${i}" style="${P_(x+48,y+170,190,42)}" ${no?'disabled':''}>${numF(pr(o))}골드</button>`});
  const o=SHSEL!=null?sh.items[SHSEL]:null;
  if(o){const mx=Math.max(1,Math.min(o.left,Math.floor(S.gold/Math.max(1,pr(o))),o.it?storeCap()-S.items.length:99));SHQ=Math.max(1,Math.min(SHQ,mx));
-  h+=`<span class="shbig" style="${P_(1180,240,160,160)}">${o.it?(o.it.wt!=null?wIcon(o.it,'big'):ASL[o.it.slot]!=null?aIcon(o.it,'big'):II(o.it.rc,'big')):(o.i?II(o.i,'big'):'🧪')}</span>
+  h+=`<span class="shbig" style="${P_(1180,240,160,160)}">${o.it?(o.it.wt!=null?wIcon(o.it,'big'):ASL[o.it.slot]!=null?aIcon(o.it,'big'):II(o.it.rc,'big')):shIc(o)}</span>
   <div class="shinfo" style="${P_(1080,520,370,135)}"><b>${esc(o.n)}</b>${o.it?`<small>${itStat(o.it)}</small>`:''}<small>남은 수량 ${o.left} · 한 개 ${numF(pr(o))}골드</small></div>
   <button class="shq" data-sh="q" data-v="-1" style="${P_(1112,682,68,66)}">−</button><span class="shqn" style="${P_(1197,682,132,66)}">${SHQ}</span><button class="shq" data-sh="q" data-v="1" style="${P_(1345,682,68,66)}">＋</button>
   <button class="shgo" data-sh="buy" style="${P_(1080,787,360,76)}" ${o.left<1||S.gold<pr(o)||cap(o)?'disabled':''}>${numF(pr(o)*SHQ)}골드 · ${SHQ}개 사기</button>`}
