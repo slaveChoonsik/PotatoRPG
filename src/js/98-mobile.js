@@ -105,9 +105,9 @@
  const fix=()=>{t=0;busy=1;try{const L=[...document.querySelectorAll(SEL)],W=[];
   for(const e of L){e.dataset.mfs=1;if(e.tagName==='CANVAS'||e.tagName==='IMG'||e.tagName==='svg')continue;
    if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
-   const fs=parseFloat(getComputedStyle(e).fontSize),m=(e.tagName==='BUTTON'||e.closest('button'))?MINB:MIN,ow=e.offsetWidth,sc=ow?e.getBoundingClientRect().width/ow:1;/* 창을 transform으로 줄인 경우(게시판 등)는 줄인 비율까지 따짐 */
+   const fs=parseFloat(getComputedStyle(e).fontSize),m=e.tagName==='BUTTON'?MINB:MIN,ow=e.offsetWidth,sc=ow?e.getBoundingClientRect().width/ow:1;/* 창을 transform으로 줄인 경우(게시판 등)는 줄인 비율까지 따짐 */
    if(fs&&sc>0&&fs*sc<m-.05)W.push([e,m/sc])}
-  for(const [e,m] of W){e.style.fontSize=m.toFixed(2)+'px';e.classList.add('mfs')}
+  for(const [e,m] of W){e.style.setProperty('font-size',m.toFixed(2)+'px','important');e.classList.add('mfs')}
   /* 글자를 키운 뒤 칸(가운데 맞춤)보다 길어진 글은 위쪽이 잘려 안 보임 → 위에서부터 놓고 칸 안에서 밀어서 보기 */
   for(const e of L){if(!e.isConnected||e.tagName==='BUTTON'||e.closest('button'))continue;const cs=getComputedStyle(e);if(cs.position!=='absolute'||cs.display.indexOf('flex')<0)continue;
    if(e.scrollHeight>e.clientHeight+2&&e.clientHeight>8){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}

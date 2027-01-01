@@ -1312,6 +1312,10 @@ html.mob .awst .awt{gap:0;line-height:1.08}
 html.mob #giov .gitx{gap:0}
 html.mob #giov .gitx b{line-height:1.15}
 html.mob #giov .gitx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+/* 휴대폰 대장간: ★4 천장 칸은 좁아서 제목은 빼고 설명 두 줄만, 제작 방식 단추 글은 줄 간격 좁게 */
+html.mob .fgpity b{display:none}
+html.mob .fgpity small{line-height:1.05;text-align:center}
+html.mob .fgmode{line-height:1.05}
 /* 서브퀘스트 #10 「여우신의 숲」 */
 #cutcg.sq10eye img{animation:s10eye 3.2s ease-out both}@keyframes s10eye{0%{filter:brightness(.2) saturate(.6);transform:scale(1.14)}60%{filter:brightness(.75)}100%{filter:none;transform:scale(1)}}
 #cutcg.sq10hu img{object-fit:cover;animation:s10hu 1.6s ease-out both}#cutcg.sq10hu{background:radial-gradient(ellipse at 50% 40%,#dfe8ff 0,#7a86b8 35%,#14122a 80%)}@keyframes s10hu{0%{filter:brightness(2.4) blur(6px);transform:scale(1.06)}100%{filter:none;transform:scale(1)}}
@@ -21830,9 +21834,9 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
  const fix=()=>{t=0;busy=1;try{const L=[...document.querySelectorAll(SEL)],W=[];
   for(const e of L){e.dataset.mfs=1;if(e.tagName==='CANVAS'||e.tagName==='IMG'||e.tagName==='svg')continue;
    if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
-   const fs=parseFloat(getComputedStyle(e).fontSize),m=(e.tagName==='BUTTON'||e.closest('button'))?MINB:MIN,ow=e.offsetWidth,sc=ow?e.getBoundingClientRect().width/ow:1;/* 창을 transform으로 줄인 경우(게시판 등)는 줄인 비율까지 따짐 */
+   const fs=parseFloat(getComputedStyle(e).fontSize),m=e.tagName==='BUTTON'?MINB:MIN,ow=e.offsetWidth,sc=ow?e.getBoundingClientRect().width/ow:1;/* 창을 transform으로 줄인 경우(게시판 등)는 줄인 비율까지 따짐 */
    if(fs&&sc>0&&fs*sc<m-.05)W.push([e,m/sc])}
-  for(const [e,m] of W){e.style.fontSize=m.toFixed(2)+'px';e.classList.add('mfs')}
+  for(const [e,m] of W){e.style.setProperty('font-size',m.toFixed(2)+'px','important');e.classList.add('mfs')}
   /* 글자를 키운 뒤 칸(가운데 맞춤)보다 길어진 글은 위쪽이 잘려 안 보임 → 위에서부터 놓고 칸 안에서 밀어서 보기 */
   for(const e of L){if(!e.isConnected||e.tagName==='BUTTON'||e.closest('button'))continue;const cs=getComputedStyle(e);if(cs.position!=='absolute'||cs.display.indexOf('flex')<0)continue;
    if(e.scrollHeight>e.clientHeight+2&&e.clientHeight>8){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}
