@@ -99,6 +99,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  /* 조이스틱: 가만히 있을 때는 조금 비쳐 보여 뒤 건물·입구가 보이게 */
  body.joyv #joy:not(.on){opacity:.82}
  /* 본서버 로그인 화면: 7~10px이던 글자·작은 단추 (모양·위치는 그대로) */
+ html.mob .dgn .tsum{bottom:calc(var(--u)*20.4)!important} /* 2027-01-01: 휴대폰은 소모품 칸 바가 1.22배(zoom)라 그만큼 더 위로 */
+ @supports (height:100dvh){html.mob .dgn canvas#map,html.mob .gin{height:100dvh}html.mob .side-ui{max-height:calc(100dvh - 86px)}} /* 2027-01-01: 사파리 주소창이 보여도 던전 지도 아래가 잘리지 않게 실제 보이는 높이로 */
  html.mob #acct .fi{font-size:max(1.45cqw,13px)}
  html.mob #acct .rem span{font-size:max(1.15cqw,10px)}
  html.mob #acct .xtra .btn.sec{font-size:max(1cqw,10px);position:relative}
