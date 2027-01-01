@@ -282,7 +282,7 @@ function smR(){const W=1672,H=941,st=uiOv('smov','assets/forge/smelt2.jpg?v=1',W
  h+=`<button class="alpm" style="${X(252,828,44,44)}" data-sm="-"></button><input class="alv smq2 smin" style="${X(318,832,80,38)}" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" maxlength="6" value="${SM.n}" aria-label="투입할 광석 수량"><button class="alpm" style="${X(410,828,44,44)}" data-sm="+"></button><div class="alv smq2" id="smout2" style="${X(645,832,64,38)}">${SM.n}</div>`;
  h+=`<div class="sminfo" style="${X(912,793,188,32)}">${O.n} 1개 → ${O.b} 1개</div><div class="sminfo" style="${X(1052,836,110,32)}">${fmtT(O.t)}</div>`;
  h+=`<button class="fggo ${!j&&SM.n>0?'':'off'}" style="${X(1190,752,322,128)}" data-sm="go"></button>`;
- h+=`<button class="small small-all ${!j&&SMO.some(o=>smHave(o)>0)?'':'off'}" style="${X(1196,662,310,52)}" data-sm="all">🔥 가진 광석 전부 한 번에 굽기</button>`;
+ h+=`<button class="small small-all ${!j&&SMO.some(o=>smHave(o)>0)?'':'off'}" style="${X(1196,662,310,52)}" data-sm="all">🔥 가진 광석 전부 굽기</button>`;
  st.innerHTML=h;
  /* 숫자 칸을 눌러 직접 입력: 0~보유량으로 맞추고, 두 입력 칸·예상 결과·시간을 함께 갱신 */
  const sync=(n,skip)=>{st.querySelectorAll('.smin').forEach(i=>{if(i!==skip)i.value=n});const o=st.querySelector('#smout2');if(o)o.textContent=n;if(!j){const tm=st.querySelector('#smtm');if(tm)tm.textContent=fmtT(n*O.t);const g=st.querySelector('.fggo');if(g)g.classList.toggle('off',!(n>0))}};

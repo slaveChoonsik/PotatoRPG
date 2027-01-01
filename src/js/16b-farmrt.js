@@ -46,7 +46,7 @@ function frClose(){FRU.on=0;FRU.pick=null;clearInterval(FRU.iv);const o=$('#fmov
 function frTick(){if(!FRU.on||!$('#fmov')){FRU.on=0;clearInterval(FRU.iv);return}if(FQ)return;const f=frS(),rp=f.pl.filter((p,i)=>frSt(p,i)==='ripe').length;if(rp!==FRU.rp)return frR();
  document.querySelectorAll('#fmov [data-frt]').forEach(el=>{const k=el.dataset.frt;if(k==='n'){el.textContent=frNextTx();return}const p=f.pl[+k];if(!p||!p.w)return;el.textContent=fmtT(frLeft(p))});
  document.querySelectorAll('#fmov [data-frb]').forEach(el=>{const p=f.pl[+el.dataset.frb];if(p&&p.w)el.style.width=Math.min(100,(1-frLeft(p)/frDur(p))*100)+'%'})}
-function frNextTx(){const f=frS(),L=f.pl.filter((p,i)=>frSt(p,i)==='grow');if(f.pl.some((p,i)=>frSt(p,i)==='ripe'))return'지금 수확할 수 있어요!';if(!L.length)return f.pl.some((p,i)=>frSt(p,i)==='dry')?'물을 주면 자라요':'씨앗을 심어 보세요';return fmtT(Math.min(...L.map(frLeft)))}
+function frNextTx(){const f=frS(),L=f.pl.filter((p,i)=>frSt(p,i)==='grow');if(f.pl.some((p,i)=>frSt(p,i)==='ripe'))return'지금 수확 가능!';if(!L.length)return f.pl.some((p,i)=>frSt(p,i)==='dry')?'물을 주면 자라요':'씨앗을 심어 보세요';return fmtT(Math.min(...L.map(frLeft)))}
 function frStatus(){const f=frS(),c={ripe:0,grow:0,dry:0,empty:0};f.pl.forEach((p,i)=>{const s=frSt(p,i);if(s!=='lock')c[s]++});return c.ripe?`작물 ${c.ripe}칸이 다 자랐어요 · 수확 가능`:c.grow?`자라는 중 ${c.grow}칸 · 다음 수확 ${frNextTx()}`:c.dry?`물을 기다리는 밭 ${c.dry}칸`:`빈 밭 ${c.empty}칸 · 씨앗을 심어 보세요`}
 function frR(){const W=1672,H=941,st=uiOv('fmov','assets/farm/ui.jpg?v=3',W,H),X=(x,y,w,h)=>PX(x,y,w,h,W,H),f=frS(),cap=frCap(),ST=f.pl.map((p,i)=>frSt(p,i));
  st.parentElement.classList.add('frmode');FRU.rp=ST.filter(s=>s==='ripe').length;

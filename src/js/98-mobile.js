@@ -110,7 +110,8 @@
   for(const [e,m] of W){e.style.setProperty('font-size',m.toFixed(2)+'px','important');e.classList.add('mfs')}
   /* 글자를 키운 뒤 칸(가운데 맞춤)보다 길어진 글은 위쪽이 잘려 안 보임 → 위에서부터 놓고 칸 안에서 밀어서 보기 */
   for(const e of L){if(!e.isConnected||e.tagName==='BUTTON'||e.closest('button'))continue;const cs=getComputedStyle(e);if(cs.position!=='absolute'||cs.display.indexOf('flex')<0)continue;
-   if(e.scrollHeight>e.clientHeight+2&&e.clientHeight>8){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}
+   const rg=document.createRange();rg.selectNodeContents(e);const th=rg.getBoundingClientRect().height/(e.offsetHeight?e.getBoundingClientRect().height/e.offsetHeight:1);
+   if((e.scrollHeight>e.clientHeight+2||th>e.clientHeight+1)&&e.clientHeight>8){if(cs.flexDirection.indexOf('column')===0)e.style.justifyContent='flex-start';else e.style.alignItems='flex-start';e.style.overflowY='auto';e.style.scrollbarWidth='none';e.style.overscrollBehavior='contain';e.classList.add('mfsc')}}
  }catch(e){}busy=0};
  window.__mfs=fix;
  new MutationObserver(()=>{if(!busy&&!t)t=setTimeout(()=>requestAnimationFrame(fix),60)}).observe(document.body,{childList:true,subtree:true});
