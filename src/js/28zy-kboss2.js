@@ -282,3 +282,9 @@ function kbGhostDraw(x,T,b,gx,gy,a,now,lit,run){const q=EN.kboss,im=GIMG(q.ws);i
  if(lit){const ex=(gx+.5)*T+(Math.cos(a)>0?1:-1)*w*.2,ey=(gy+1)*T-w*.62;x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(ex,ey,1,ex,ey,T*.6);g.addColorStop(0,'rgba(255,230,120,1)');g.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=g;x.beginPath();x.arc(ex,ey,T*.6,0,7);x.fill();x.restore()}}
 {const _b=bossWorld;bossWorld=function(x,T){_b.apply(this,arguments);if(!D||!D.units||!D.units.some(u=>u.type==='kboss'))return;try{kbTop(x,T,performance.now())}catch(e){console.error(e)}}}
 {const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D){D.kbo=[];D.kbfx=[];if(D.units.some(u=>u.type==='kboss'))for(let i=1;i<=9;i++)kbIm(i)}}catch(e){}return r}}
+/* 여우신은 신사 한가운데(9층 연꽃 원판)에서 기다림(2026-12-31 사용자 「보스 나오는 위치를 신사 가운데로」) — 예전엔 왼쪽 위 출구 계단 자리였음 */
+const KBHOME=[28,16];/* 2×2 왼쪽 위 칸 = 연꽃 원판 가운데(그리드 29,17) */
+{const _g=genFloor;genFloor=function(){const r=_g.apply(this,arguments);try{if(D&&D.th==='fox'&&!D.dream&&DT()&&D.floor===DT().F){const b=D.units.find(u=>u.type==='kboss');if(b){
+ const ok=(X,Y)=>[[0,0],[1,0],[0,1],[1,1]].every(([i,j])=>{const o=occAt(X+i,Y+j);return dWalk(X+i,Y+j)&&(!o||o===b)});let P=null;
+ for(let d=0;d<4&&!P;d++)for(let i=-d;i<=d&&!P;i++)for(let j=-d;j<=d&&!P;j++)if(Math.max(Math.abs(i),Math.abs(j))===d&&ok(KBHOME[0]+i,KBHOME[1]+j))P=[KBHOME[0]+i,KBHOME[1]+j];
+ if(P){b.x=P[0];b.y=P[1];b.ax=null;b.ay=null}}}}catch(e){console.error(e)}return r}}
