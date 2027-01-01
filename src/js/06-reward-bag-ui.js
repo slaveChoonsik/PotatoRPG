@@ -28,7 +28,7 @@ function openQb(){closeModal();if(!S.qb||S.qb.day!==S.day)S.qb=genQuests();if(S.
  const CX=[288,597,905],RY=[200,525];
  L.slice(0,6).forEach((q,i)=>{const T=QOf(q),pr=T.prog(q),nd=T.need(q),ok=pr>=nd,x=CX[i%3],y=RY[Math.floor(i/3)];
   h+=`<div class="qbst" style="${X(x+22,y+30,214,40)}">${'★'.repeat(q.stars)}</div>`;
-  h+=`<div class="qbbd ${q.done?'done':''}" style="${X(x+22,y+90,214,120)}"><b>${T.n(q)}</b><small>보상 ${q.rw}골드 · 명성 ${5*q.stars}</small>${q.acc&&!q.done?`<div class="qbpr"><i style="width:${Math.min(100,pr/nd*100)}%"></i></div><small>${T.deliver?'보유':'진행'} ${Math.min(pr,nd)}/${nd}</small>`:''}</div>`;
+  h+=`<div class="qbbd ${q.done?'done':''}" style="${X(x+22,y+90,214,120)}"><b>${T.n(q)}</b><small>${document.documentElement.classList.contains('mob')?`${q.rw}골드 · 명성${5*q.stars}`:`보상 ${q.rw}골드 · 명성 ${5*q.stars}`}</small>${q.acc&&!q.done?`<div class="qbpr"><i style="width:${Math.min(100,pr/nd*100)}%"></i></div><small>${T.deliver?'보유':'진행'} ${Math.min(pr,nd)}/${nd}</small>`:''}</div>`;
   const bt=q.done?['완료','',1]:q.acc?[T.deliver?'납품하기':'보상 받기','qdone',!ok]:['수주하기','qacc',0];
   h+=`<button class="qbbtn ${bt[2]?'off':''}" style="${X(x+42,y+225,174,52)}" data-qb="${bt[1]}" data-v="${i}">${bt[0]}</button>`});
  for(let i=L.length;i<6;i++){const x=CX[i%3],y=RY[Math.floor(i/3)];h+=`<div class="qbbd done" style="${X(x+22,y+90,214,120)}"><small>내일 새 의뢰가 붙어요</small></div><button class="qbbtn off" style="${X(x+42,y+225,174,52)}" data-qb="" disabled>빈 자리</button>`} /* QA #7: 그림에 그려진 분홍 버튼이 글자 없이 비어 보이지 않게 */
