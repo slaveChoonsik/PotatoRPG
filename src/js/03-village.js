@@ -18,7 +18,7 @@ function frame(t){
  {const ldr2=partyM().find(m=>m.hp>0)||partyM()[0],fol=partyM().filter(m=>m!==ldr2&&m.hp>0).slice(0,3),k=Math.min(1,(performance.now()-TP.at)/TSTEP);
   for(let i=fol.length-1;i>=0;i--){const m=fol[i],im=mercSpr(m).im;if(!im.complete)continue;const to=TP.trail[i],fr=TP.prev&&k<1?TP.prev[i]:to,[sx2,sy2]=iso(fr[0]+(to[0]-fr[0])*k+.5,fr[1]+(to[1]-fr[1])*k+.5);c.fillStyle='#00000040';c.fillRect(sx2-4,sy2+3,8,1);c.drawImage(im,sx2-6,sy2-9-(k<1&&f%2?1:0),12,12);DH.push({id:'merc:'+m.id,n:m.name,r:[sx2-6,sy2-10,12,14]})}}
  {const lead=partyM().find(m=>m.hp>0)||partyM()[0];if(lead){const im=mercSpr(lead).im,[px,py]=tPos(),[sx,sy]=iso(px+.5,py+.5),mv=performance.now()-TP.at<TSTEP;if(im.complete){c.fillStyle='#00000050';c.fillRect(sx-4,sy+3,8,1);c.drawImage(im,sx-6,sy-9-(mv&&f%2?1:0),12,12)}
-  const id=tNearest(),tp=$('#tprompt');if(tp){const n=id?(hovName(id)||TNAME[id]||''):'';tp.hidden=!n||!$('#modal').hidden;if(n){tp.textContent='Z  '+n;tp.style.left=(sx/TW*100)+'%';tp.style.top=((sy-14)/TH*100)+'%'}}}}
+  const id=tNearest(),tp=$('#tprompt');if(tp){const n=id?(hovName(id)||TNAME[id]||''):'';tp.hidden=!n||!$('#modal').hidden;if(n){tp.textContent=ZK()+n;tp.style.left=(sx/TW*100)+'%';tp.style.top=((sy-14)/TH*100)+'%'}}}}
  const hr=HOV&&[...DH,...PH].filter(o=>o.id===HOV);if(hr&&hr.length){c.strokeStyle='#ffe9a0';c.lineWidth=1;for(const o of hr){c.fillStyle='rgba(255,240,180,.15)';c.fillRect(o.r[0],o.r[1],o.r[2],o.r[3]);c.strokeRect(Math.round(o.r[0])+.5,Math.round(o.r[1])+.5,Math.round(o.r[2]),Math.round(o.r[3]))}}
  else if(HOV&&HULL[HOV]){const h=HULL[HOV];c.fillStyle='rgba(255,240,180,.10)';poly(c,h,c.fillStyle);c.strokeStyle='#ffe9a0';c.lineWidth=1;c.beginPath();h.forEach((p,i)=>i?c.lineTo(p[0]+.5,p[1]+.5):c.moveTo(p[0]+.5,p[1]+.5));c.closePath();c.stroke()}
  c.fillStyle=eve?'rgba(255,140,50,.13)':'rgba(140,180,255,.06)';c.fillRect(0,0,TW,TH);
@@ -106,8 +106,10 @@ const TYPEW={a:null,play(){if(S&&S.opt&&S.opt.mute)return;try{if(!this.a){this.a
 /* 문장 단위 묶음: 줄 끝에서 문장이 잘리면 그 문장을 통째로 다음 줄로 (한 줄보다 긴 문장은 그 안에서 줄바꿈) */
 function dlgSeg(t){const out=[];const re=/[^\s].*?(?:[.!?…~]+|ㅋ+|ㅎ+|ㄱㄱ|$)(?=\s|$)/gs;let m;while((m=re.exec(t))){out.push([m.index,m.index+m[0].length]);if(!m[0].length)re.lastIndex++}return out.length?out:[[0,t.length]]}
 function dlgBrk(t){return t;/* 문장마다 강제 줄바꿈 하지 않음(자동 줄바꿈은 낱말 단위) */const parts=t.split(/(?<=[.!?…~]|ㅋ|ㅎ|ㄱㄱ)\s+/);let out='',cur='';for(const p of parts){if(!cur){cur=p;continue}if(cur.replace(/\s/g,'').length>=7){out+=(out?'\n':'')+cur;cur=p}else cur+=' '+p}if(cur)out+=(out?'\n':'')+cur;return out}
+/* 2027-01-01 사용자 「앞에 Z. 길드게시판 이런 설명 Z 삭제해」: 휴대폰(터치)에서는 키보드 키 표시 빼기 */
+function ZK(s){return document.documentElement.classList.contains('mob')?'':(s||'Z  ')}
 function dlgShow(lines,o={}){return new Promise(res=>{let i=0;const d=document.createElement('div');d.id='dlg';let at=0;
- const set=()=>{if(typeof lines[i]==='object'&&lines[i]&&typeof lines[i].on==='function')try{lines[i].on()}catch(e){}/* 줄마다 연출(배우 포즈 등) — 27h-ep8 */const L=lines[i],K=(typeof L==='object'&&L.k)||'',nm=(typeof L==='object'&&L.n)||o.name||'',fc=(typeof L==='object'&&L.f)||o.face||'',tx=dlgBrk(typeof L==='object'?L.t:L);d.className=(K?'k'+K:'')+(typeof EP0!=='undefined'&&EP0.dlgTop?' top':'')+(typeof L==='object'&&L.shk?' shk':'')+(typeof EP0!=='undefined'&&EP0.dlgSide?' side':'');
+ const set=()=>{if(typeof lines[i]==='object'&&lines[i]&&typeof lines[i].on==='function')try{lines[i].on()}catch(e){}/* 줄마다 연출(배우 포즈 등) — 27h-ep8 */const L=lines[i],K=(typeof L==='object'&&L.k)||'',nm=(typeof L==='object'&&L.n)||o.name||'',fc=(typeof L==='object'&&L.f)||o.face||'',tx=dlgBrk(window.MOBT?MOBT(typeof L==='object'?L.t:L):(typeof L==='object'?L.t:L));d.className=(K?'k'+K:'')+(typeof EP0!=='undefined'&&EP0.dlgTop?' top':'')+(typeof L==='object'&&L.shk?' shk':'')+(typeof EP0!=='undefined'&&EP0.dlgSide?' side':'');
   if(K==='w')d.innerHTML=`<img class="dfr" src="assets/ep0/watch_e${L.e||0}.png?v=1" alt=""><div class="dt"></div><div class="dk">▼</div>`;
   else d.innerHTML=`<div class="df">${fc?`<img src="${fc}" alt="">`:''}${typeof L==='object'&&L.emo?`<img class="demo" src="assets/emo/${L.emo}.png?v=1" alt="">`:''}</div><img class="dfr" src="assets/ui/dlg.png?v=1" alt=""><div class="dn">${esc(nm)}${K==='in'?'<small> · 속마음</small>':''}</div><div class="dt"></div><div class="dk">▼</div>`;
   /* 이름표: 별 장식 앞까지(.dn 너비)에 맞게 글자 크기를 줄이고, 9px로도 넘치면 가로로만 살짝 좁혀요 */
@@ -119,7 +121,7 @@ function dlgShow(lines,o={}){return new Promise(res=>{let i=0;const d=document.c
   if(!pend.length)start();else{d.style.visibility='hidden';Promise.race([Promise.all(pend.map(im=>new Promise(r=>{if(im.complete)return r();im.addEventListener('load',r,{once:1});im.addEventListener('error',r,{once:1})}))),new Promise(r=>setTimeout(r,1500))]).then(start)}};
  const nx=()=>{if(d.style.visibility==='hidden')return;if(!d._done){d._full();return}clearTimeout(at);i++;if(i>=lines.length){TYPEW.stop();d._gone=1;d.remove();removeEventListener('keydown',kd,true);res()}else set()};
  const kd=e=>{if(['z','Z','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();nx()}};
- d.onclick=nx;addEventListener('keydown',kd,true);set();document.body.appendChild(d)})}
+ d._nx=nx;d.onclick=()=>{const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;nx()};addEventListener('keydown',kd,true);set();document.body.appendChild(d)})}
 
 /* ===== 새 메인 마을: 5개 구역(광장·북·남·동·서) 상하좌우 이동 ===== */
 const T2={pan:'plaza',x:.5,y:.72,face:2,mv:0,at:0,goal:null,lastT:0};

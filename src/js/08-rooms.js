@@ -162,7 +162,7 @@ function rDraw(t=performance.now()){
  c.fillStyle=isDusk()?'rgba(255,150,60,.07)':'rgba(255,220,160,.04)';c.fillRect(0,0,RW*T,RH*T);
  // 말 걸기 안내
  const o=rFacing(),tp=$('#tprompt'),cvr=cv.getBoundingClientRect(),pr=cv.parentElement.getBoundingClientRect();
- if(tp){tp.hidden=!o||!$('#modal').hidden;if(o){tp.textContent='Z  '+o.n;tp.style.left=(cvr.left-pr.left+(RM.x+.5)/RW*cvr.width)+'px';tp.style.top=(cvr.top-pr.top+(RM.y-.4)/RH*cvr.height)+'px'}}
+ if(tp){tp.hidden=!o||!$('#modal').hidden;if(o){tp.textContent=ZK()+o.n;tp.style.left=(cvr.left-pr.left+(RM.x+.5)/RW*cvr.width)+'px';tp.style.top=(cvr.top-pr.top+(RM.y-.4)/RH*cvr.height)+'px'}}
 }
 /* ---------- 화면 방향 패드 (마을·실내 공통, 터치용) ---------- */
 function padHtml(){return`<div class="vpad" aria-label="이동 패드"><span></span><button data-pad="u" aria-label="위">▲</button><span></span><button data-pad="l" aria-label="왼쪽">◀</button><button data-act="vz" aria-label="말 걸기">Z</button><button data-pad="r" aria-label="오른쪽">▶</button><span></span><button data-pad="d" aria-label="아래">▼</button><span></span></div>`}

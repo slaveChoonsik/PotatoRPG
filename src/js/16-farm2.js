@@ -29,7 +29,7 @@ function fQuick(){// 대충 수확: 미니게임 없이 평소의 60% 정도
  const n=Math.round(14*(1+.1*(fl('farm')-1))*.6);F={v2:1,got:{p:0,s:0,w:0,c:0,h:0},perf:0,best:0,raf:0};for(let i=0;i<n;i++)F.got[cropPick()]++;fFinish()}
 function rFarm2(){const W=Math.min(innerWidth-20,760);
  $('#main').innerHTML=`<section class="gate fgate"><div class="mhead"><h2>아침 농장</h2><b id="ft"></b></div><canvas id="fcv" width="${FW*48}" height="${FH*48+20}" style="width:${W}px;max-width:100%;image-rendering:pixelated" aria-label="농장 밭"></canvas>
- <p class="dim" id="fg"></p><p class="dim">방향키로 걷다가 다 자란 작물(반짝이는 것) 앞에서 <b>스페이스</b>(또는 Z) → 위에 뜨는 화살표를 순서대로 누르면 수확! 틀리면 처음부터예요. 빠르고 실수 없이 하면 Perfect(2개), 5콤보마다 보너스.</p>
+ <p class="dim" id="fg"></p><p class="dim">방향키로 걷다가 다 자란 작물(반짝이는 것) 앞에서 <b>스페이스</b>${ZK('(또는 Z)')} → 위에 뜨는 화살표를 순서대로 누르면 수확! 틀리면 처음부터예요. 빠르고 실수 없이 하면 Perfect(2개), 5콤보마다 보너스.</p>
  <div class="fpad"><span></span><button data-fp="u">▲</button><span></span><button data-fp="l">◀</button><button data-fp="z">Z</button><button data-fp="r">▶</button><span></span><button data-fp="d">▼</button><span></span></div></section>`}
 function fDraw(){const cv=$('#fcv');if(!cv||!F)return;const x=cv.getContext('2d'),T=48,now=performance.now();x.imageSmoothingEnabled=false;
  x.fillStyle='#3e7a2e';x.fillRect(0,0,cv.width,cv.height);
