@@ -21715,13 +21715,6 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
  const rep2=[[/지도를 누르거나 방향키로 위치를 고르세요/g,'지도를 눌러 위치를 고르세요'],[/\(또는 숫자키 1~4\)/g,''],[/방향키 누르거나 왼쪽 아래 조이스틱 밀면 됨!/g,'왼쪽 아래 조이스틱 밀면 됨!'],[/조이스틱·방향키로 걸어보기/g,'조이스틱으로 걸어보기']];
  const fixT=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue;let u=t;rep2.forEach(([a,b])=>{u=u.replace(a,b)});if(u!==t)n.nodeValue=u}};
  setInterval(()=>{document.querySelectorAll('.tutor,#bmbar small,#dlg .dt,.ep0w .ep0o,#qlov').forEach(fixT)},400);
- /* 2027-01-01 사용자 「Z. 길드게시판 이런 설명 Z 삭제해」: 대사에 섞인 키 안내도 휴대폰 말로 (대사창이 뜨기 전에 바꿔서 깜빡임 없음) */
- const rep3=[[/게시판 앞에 가서 Z 누르셈!/g,'게시판 앞에 가서 말 걸기 버튼 누르셈!'],[/ ?\(또는 Z\)/g,''],[/Z를 누르거나/g,'말 걸기 버튼을 누르거나'],[/Z 누르/g,'말 걸기 버튼 누르']];
- window.MOBT=t=>{if(typeof t!=='string')return t;let u=t;rep2.forEach(([a,b])=>{u=u.replace(a,b)});rep3.forEach(([a,b])=>{u=u.replace(a,b)});return u};
- /* 2027-01-01 사용자 「모바일 대사창 넘길 때 어디 클릭해도 넘어가게 해줘」: 대사창 밖 아무 데나 눌러도 다음 줄. 단추·창·선택지는 원래대로, 한 번 누름에 한 줄만 */
- document.addEventListener('click',e=>{const d=document.getElementById('dlg');if(!d||!d._nx||d._gone)return;const t=e.target;if(!t||!t.closest||t.closest('#dlg'))return;
-  if(t.closest('button,a,input,select,textarea,label,[role=button],[data-act],#modal:not([hidden]),.uiov,#acq,#acq5,#cutsys,#cutntf,#cutunl,#cutqst,#petacq,#sqdone,#cutban,#cutstart,#cutmono,.tutor,.choice,#wmenu,#rotov,#heropick,#mtip,#testbadge'))return;
-  e.preventDefault();e.stopPropagation();const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;d._nx()},true);
  /* 2026-12-27 마우스를 올려야 보이던 설명(title): 길게 누르면 말풍선으로. 상태이상 아이콘처럼 따로 누르는 동작이 없는 것은 짧게 눌러도 */
  {let tm=0,tip=null,sup=0,sx=0,sy=0,ht=0;const hide=()=>{if(tip){tip.remove();tip=null}clearTimeout(ht)};
   const show=(el,x,y)=>{const t=el.getAttribute('title');if(!t)return;hide();tip=document.createElement('div');tip.id='mtip';tip.textContent=t;document.body.appendChild(tip);const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,x-r.width/2))+'px';tip.style.top=(y-r.height-22<6?y+24:y-r.height-22)+'px';sup=Date.now();ht=setTimeout(hide,2600)};
@@ -21741,6 +21734,16 @@ setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
    const m=document.getElementById('modal');if(m&&!m.hidden){try{closeModal()}catch(e){m.hidden=true}return true}return false};
   addEventListener('popstate',()=>{armed=false;if(busy()){arm();return}if(closeTop()){arm();return}const n=Date.now();if(n-last<2200){history.back();return}last=n;try{toast('뒤로 버튼을 한 번 더 누르면 나가요')}catch(e){}arm()});
   addEventListener('pointerdown',()=>{if(!armed)arm()},{capture:true,once:true})}
+})();
+/* 휴대폰 대사: 키 안내 문구 바꾸기 · 화면 아무 데나 눌러 넘기기 (위 묶음과 따로: 앞에서 오류가 나도 동작) */
+(function(){if(!document.documentElement.classList.contains('mob'))return;
+ /* 2027-01-01 사용자 「Z. 길드게시판 이런 설명 Z 삭제해」: 대사에 섞인 키 안내도 휴대폰 말로 (대사창이 뜨기 전에 바꿔서 깜빡임 없음) */
+ const rep3=[[/지도를 누르거나 방향키로 위치를 고르세요/g,'지도를 눌러 위치를 고르세요'],[/\(또는 숫자키 1~4\)/g,''],[/방향키 누르거나 왼쪽 아래 조이스틱 밀면 됨!/g,'왼쪽 아래 조이스틱 밀면 됨!'],[/조이스틱·방향키로 걸어보기/g,'조이스틱으로 걸어보기'],[/게시판 앞에 가서 Z 누르셈!/g,'게시판 앞에 가서 말 걸기 버튼 누르셈!'],[/ ?\(또는 Z\)/g,''],[/Z를 누르거나/g,'말 걸기 버튼을 누르거나'],[/Z 누르/g,'말 걸기 버튼 누르']];
+ window.MOBT=t=>{if(typeof t!=='string')return t;let u=t;rep3.forEach(([a,b])=>{u=u.replace(a,b)});return u};
+ /* 2027-01-01 사용자 「모바일 대사창 넘길 때 어디 클릭해도 넘어가게 해줘」: 대사창 밖 아무 데나 눌러도 다음 줄. 단추·창·선택지는 원래대로, 한 번 누름에 한 줄만 */
+ document.addEventListener('click',e=>{const d=document.getElementById('dlg');if(!d||!d._nx||d._gone)return;const t=e.target;if(!t||!t.closest||t.closest('#dlg'))return;
+  if(t.closest('button,a,input,select,textarea,label,[role=button],[data-act],#modal:not([hidden]),.uiov,#acq,#acq5,#cutsys,#cutntf,#cutunl,#cutqst,#petacq,#sqdone,#cutban,#cutstart,#cutmono,.tutor,.choice,#wmenu,#rotov,#heropick,#mtip,#testbadge'))return;
+  e.preventDefault();e.stopPropagation();const n=Date.now();if(n-(d._tap||0)<200)return;d._tap=n;d._nx()},true);
 })();
 /* ===== 2027-01-01 아이폰 사파리: 위 주소창이 게임을 가림 =====
    아이폰 사파리는 웹 페이지가 주소창을 숨길 수 없음(전체 화면 기능 없음). 홈 화면에 추가해서 열면 주소창 없이 뜸
