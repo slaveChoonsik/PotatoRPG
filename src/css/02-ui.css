@@ -301,3 +301,5 @@ input.alin{border:0;background:transparent;text-align:center;padding:0;margin:0;
 .bgbtn.bgdim{opacity:1;background:rgba(30,10,36,.62)!important;border-radius:1.2cqw;pointer-events:none}
 .fgmet p{white-space:nowrap;letter-spacing:-.02cqw}
 #petacq:not(.eq) .pic{width:min(56%,34vh)} /* 낮은 화면에서 카드 위가 잘리던 것 */
+
+#rwov .rwsn{display:none}

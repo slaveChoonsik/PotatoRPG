@@ -183,3 +183,10 @@ html.mob #ledov .awchart>div{gap:0;line-height:1.1}
 /* 휴대폰 잠자기 창: 카드 안 설명 마지막 줄이 카드 테두리에 닿던 것 → 위아래 여백·줄 간격 줄임 */
 html.mob #slpov .slop{gap:.1cqw;padding-top:.4cqw;padding-bottom:.4cqw;line-height:1.15}
 html.mob #slpov .slop span{font-size:3cqw}
+
+/* 휴대폰 던전 완주 보상 창: 칸 밑 이름이 테두리에 잘리던 것 → 이름을 칸 안 맨 아래로 옮기고 그림을 조금 줄임 */
+html.mob #rwov .rwn{display:none}
+html.mob #rwov .rws{gap:0;line-height:1.05;justify-content:center;overflow:hidden}
+html.mob #rwov .rws .ii,html.mob #rwov .rws img{width:2.6cqw;height:2.6cqw}html.mob #rwov .rws img.rwpet{width:3cqw;height:3cqw}
+html.mob #rwov .rws i.wic{width:3cqw!important;height:3cqw!important}html.mob #rwov .rws i{font-size:2.2cqw}
+html.mob #rwov .rwsn{display:block;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe9f6;font-weight:800;text-shadow:0 1px 0 #000;line-height:1.05}
