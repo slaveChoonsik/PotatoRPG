@@ -7,3 +7,6 @@ html.mob #dxov .dxrb{font-size:max(calc(25*var(--u)),10px);width:auto;min-width:
 #ptov .ptheart{bottom:auto;top:4%}
 /* 던전 파티 카드: 파티장 별(✦)이 Lv 글자를 덮음 → 이름 줄 오른쪽에 별 자리 비움 */
 .pcard .pn{padding-right:calc(var(--u)*.9);box-sizing:border-box}
+/* 초월 창: 긴 이름이 좌우 화살표 위로 나감 → 화살표 사이 칸 안에서 줄여 맞춤 */
+#trui .hn{width:18.5cqw}
+#trui .hn b{overflow:hidden;white-space:nowrap}
