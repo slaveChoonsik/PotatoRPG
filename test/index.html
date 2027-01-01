@@ -2177,6 +2177,17 @@ body.sggon .tsum{display:none!important}
 body.bwarn #dlg{width:min(58vw,430px);bottom:1.5%}
 body.bwarn #dlg .dt{font-size:clamp(11px,1.6vw,15px);line-height:1.45}
 body.bwarn #dlg .dn{font-size:clamp(10px,1.5vw,14px)}
+/* 로그인 화면 아래 「회원가입」 단추 = 사용자 그림(2027-01-01) assets/ui/sbtn/{n,h,p}.webp (664×119, 보통·올림·누름).
+   auth.js는 건드리지 않고 여기서 덮어씀(html #acct 로 우선순위를 높임). 그림 비율 그대로, 줄 높이 안에서 세로 가운데. */
+html #acct .lsoc{align-items:center;justify-content:center}
+html #acct .lsoc .sbtn:only-child{flex:0 0 66%}/* Google 단추가 숨겨져 혼자일 때 */
+html #acct .lsoc .sbtn{flex:1;height:auto;min-height:0;position:relative;aspect-ratio:664/119;align-self:center;border:0;border-radius:0;box-shadow:none;padding:0;
+ background:url(assets/ui/sbtn/n.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 .25cqw .6cqw #0009);
+ color:#fff3d6;font-size:1.45cqw;font-weight:900;letter-spacing:.12em;text-indent:.12em;text-shadow:0 .14cqw 0 #3a0c52,0 0 .7cqw #ff9af088}
+html #acct .lsoc .sbtn:hover{background-image:url(assets/ui/sbtn/h.webp?v=1);filter:drop-shadow(0 .25cqw .6cqw #0009) brightness(1.1)}
+html #acct .lsoc .sbtn:active{background-image:url(assets/ui/sbtn/p.webp?v=1);filter:drop-shadow(0 .1cqw .3cqw #0009) brightness(.9);transform:translateY(.12cqw)}
+html #acct .lsoc .sbtn:disabled{filter:grayscale(.6)}
+html #acct .lsoc .sbtn::before{content:'';position:absolute;inset:-8px -4px}/* 작은 화면에서도 누르기 쉽게(그림은 비율 그대로) */
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
@@ -21589,6 +21600,19 @@ Object.assign(BMUL,{fmid:[2,1]});
  .jaimTip{position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:61;padding:8px 16px;border-radius:12px;background:rgba(40,10,28,.88);border:1px solid #ff8ab4;color:#ffe6f0;font-weight:700;font-size:14px;white-space:nowrap;text-align:center;pointer-events:none}`;
  document.head.appendChild(st);
 })();
+/* 뮤디 버프 효과(2027-01-01 사용자 그림 6장면 → tween 21장 assets/fx/mudi_buff21.webp, 칸 384)
+   궁극기 「별하늘/은하수 세계수의 노래」로 버프(공격력 증가·지속 회복)를 받는 아군마다 발밑에 백합·음표가 피었다 흩어짐.
+   harpFx(궁극기 화면, D.hfx)를 감싸 그 위에 그림 → 어두워진 화면 위에서도 보임. 반짝(0) → 백합 → 음표 → 꽃잎 흩어짐(20).
+   칸 안 그림 자리: 바닥 원 가운데 = 칸 높이 .825, 바닥 원 폭 ≈ 칸 폭 .26 */
+const MDB={n:21,ft:62,t0:850,gap:110,w:3.7,gy:.825};
+{const _h=harpFx;harpFx=function(x,cv){const f=D&&D.hfx;_h.apply(this,arguments);try{if(f)mdbDraw(x,f)}catch(_){}}}
+function mdbDraw(x,f){const im=GIMG('assets/fx/mudi_buff21.webp?v=1');if(!im.complete||!im.naturalWidth)return;
+ const now=performance.now(),e=now-f.at,T=32,G=MDB,us=D.units.filter(z=>z.side==='a'&&z.hp>0&&z.on!==false);
+ us.sort((a,b)=>(a.id===f.uid?-1:b.id===f.uid?1:0));   // 뮤디 먼저, 나머지 차례로
+ us.forEach((u,i)=>{const q=e-(G.t0+i*G.gap);if(q<0)return;const fr=q/G.ft;if(fr>=G.n+2)return;
+  const fi=Math.min(G.n-1,Math.floor(fr)),k=Math.min(1,fr-fi),[vx,vy]=vpos(u),w=T*G.w,tx=vx*T+16,ty=vy*T+28,a=fr>G.n-3?Math.max(0,(G.n+2-fr)/5):1;
+  x.save();x.globalAlpha=a;fxMix(x,im,G.n,fi,Math.min(G.n-1,fi+1),k,tx-w/2,ty-w*G.gy,w,w);x.restore()})}
+setTimeout(()=>GIMG('assets/fx/mudi_buff21.webp?v=1'),900);
 /* ===== 모바일 가로 화면 ===== */
 (function(){
  const MQ=matchMedia('(pointer:coarse)');if(!MQ.matches)return;
