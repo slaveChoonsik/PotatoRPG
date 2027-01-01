@@ -2216,6 +2216,13 @@ html #acct .lsoc .sbtn:hover{background-image:url(assets/ui/sbtn/h.webp?v=1);fil
 html #acct .lsoc .sbtn:active{background-image:url(assets/ui/sbtn/p.webp?v=1);filter:drop-shadow(0 .1cqw .3cqw #0009) brightness(.9);transform:translateY(.12cqw)}
 html #acct .lsoc .sbtn:disabled{filter:grayscale(.6)}
 html #acct .lsoc .sbtn::before{content:'';position:absolute;inset:-8px -4px}/* 작은 화면에서도 누르기 쉽게(그림은 비율 그대로) */
+/* 실내 「밖으로 나가기」 단추(2027-01-01 사용자 「오른쪽 밑 말하기 옆으로」): 말하기 단추(#joyt, 화면 오른쪽 아래) 왼쪽에
+   세로 가운데를 맞춰 둠. 말하기 단추가 안 보일 때(body.joyt 없음)는 예전 자리(아래 가운데) 그대로. 그림 단추가 오면 배경만 바꾸면 됨. */
+body.joyt .townw .t2ex.t2ex-d{position:fixed;left:auto;top:auto;transform:none;zoom:1;
+ --eh:clamp(30px,calc(var(--u)*4),44px);right:calc(var(--u)*11.6);bottom:calc(var(--u)*7.1 - var(--eh)/2);height:var(--eh);min-height:0;padding:0 clamp(10px,calc(var(--u)*1.4),18px);display:flex;align-items:center;justify-content:center;gap:6px;
+ border-radius:calc(var(--eh)/2);font-size:clamp(11px,calc(var(--u)*1.25),14px);font-weight:800;line-height:1;white-space:nowrap;z-index:40;
+ background:linear-gradient(180deg,#7a3aa0,#4a1a6a);border:2px solid #e8b44c;color:#fff3d6;text-shadow:0 1px 0 #3a0c52;box-shadow:0 3px 8px #0008}
+body.joyt .townw .t2ex.t2ex-d:active{transform:translateY(1px);filter:brightness(.92)}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><script>document.fonts&&document.fonts.ready.then(()=>{try{if(typeof draw==='function'&&SCREEN==='dungeon')draw()}catch(e){}})</script><style id="ui2css">:root{--u:min(1vw,1.7778vh)}
 .u2{position:absolute;pointer-events:auto;font-family:'Nanum Gothic',sans-serif;color:#fff3fb;text-shadow:0 .12em 0 #2a0f2e}
 .u2 button{all:unset;box-sizing:border-box;cursor:pointer;position:relative}
