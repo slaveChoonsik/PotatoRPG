@@ -109,7 +109,7 @@ function ensureUI(){
   }
   d.hidden=false;return d;
 }
-function view(html){ const d=ensureUI(); d.innerHTML=`<div class="stg"><img class="logo" src="assets/ui/logo.webp?v=1" alt="춘식 RPG"><div class="pn">${html}</div></div>`; const f=d.querySelector('input');if(f)setTimeout(()=>f.focus(),50); return d; }
+function view(html){ const d=ensureUI(); d.innerHTML=`<div class="stg"><img class="logo" src="assets/ui/logo.webp?v=1" alt="춘식 RPG"><div class="pn">${html}</div></div>`; const f=d.querySelector('input');if(f&&!acTouch())setTimeout(()=>f.focus(),50); return d; }
 function msg(t,ok){ const m=$q('#acct .msg'); if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok)} }
 function busy(on){ document.querySelectorAll('#acct .btn,#acct .gbtn,#acct .sbtn').forEach(b=>b.disabled=!!on); }
 A.view=view;
@@ -120,9 +120,9 @@ A.fatal=(t,retry)=>{view(`<p class="sub">${esc(t)}</p><button class="btn" id="ac
 const REM='guild-rpg-remember';   // 자동 로그인(체크 해제 시 이 탭을 닫으면 로그아웃)
 function showLogin(note,ok){
   const d=ensureUI();
-  d.innerHTML=`<div class="stg"><img class="logo" src="assets/ui/logo.webp?v=1" alt="춘식 RPG"><form id="acForm" autocomplete="on" style="display:contents">
+  d.innerHTML=`<div class="stg"><img class="logo" src="assets/ui/logo.webp?v=1" alt="춘식 RPG"><form id="acForm" novalidate autocomplete="on" style="display:contents">
   <div class="lt"><p class="msg"></p></div>
-  <input id="acEmail" class="fi" style="${POS(1000,347,428,62)}" type="email" autocomplete="email" placeholder="이메일" aria-label="이메일" required>
+  <input id="acEmail" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" class="fi" style="${POS(1000,347,428,62)}" type="email" autocomplete="email" placeholder="이메일" aria-label="이메일" required>
   <input id="acPw" class="fi" style="${POS(1000,449,428,62)}" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required>
   <label class="rem"><input type="checkbox" id="acRem"${localStorage.getItem(REM)==='0'?'':' checked'}><i>✓</i><span>자동 로그인</span></label>
   <button class="lk2" type="button" id="acToFind">비밀번호 찾기</button>
@@ -130,12 +130,12 @@ function showLogin(note,ok){
   <div class="xtra" id="acExtra"></div>
   <div class="lsoc"><button class="gbtn" type="button" id="acGoogle"><span class="g">G</span>Google로 계속하기</button><button class="sbtn" type="button" id="acToSignup">회원가입</button></div></div>`;
   if(window.SUPA&&SUPA.google===false){const g=$q('#acGoogle');if(g)g.remove()}
-  setTimeout(()=>{const f=$q('#acEmail');if(f)f.focus()},50);
+  if(!acTouch())setTimeout(()=>{const f=$q('#acEmail');if(f)f.focus()},50);
   if(note)msg(note,ok);
   const remSet=()=>{try{localStorage.setItem(REM,$q('#acRem').checked?'1':'0')}catch(e){}};
   $q('#acToSignup').onclick=showSignup; $q('#acToFind').onclick=showFind; if($q('#acGoogle'))$q('#acGoogle').onclick=()=>{remSet();google()};
-  $q('#acForm').onsubmit=async e=>{e.preventDefault();const email=$q('#acEmail').value.trim(),pw=$q('#acPw').value;
-    if(!email||!pw)return msg('이메일과 비밀번호를 입력해 주세요.');
+  $q('#acForm').onsubmit=async e=>{e.preventDefault();const email=acMail($q('#acEmail').value),pw=$q('#acPw').value;
+    if(!email||!pw)return msg('이메일과 비밀번호를 입력해 주세요.');if(!acMailOk(email))return msg('이메일 주소를 다시 확인해 주세요. (예: name@gmail.com)');
     remSet();busy(1);msg('로그인 중…',1);
     const {data,error}=await A.sb.auth.signInWithPassword({email,password:pw});busy(0);
     if(error){msg(korErr(error));if((error.code==='email_not_confirmed')||String(error.message).toLowerCase().includes('not confirmed'))resendBox(email);return}
@@ -157,9 +157,9 @@ function resendBox(email){
 }
 function showSignup(){
   view(`<p class="sub">새 계정 만들기 · 이메일 인증 후 시작할 수 있어요</p>
-  <form id="acForm" autocomplete="on">
+  <form id="acForm" novalidate autocomplete="on">
   <label>닉네임 (2~12자)</label><input id="acNick" maxlength="12" autocomplete="nickname" required>
-  <label>이메일</label><input id="acEmail" type="email" autocomplete="email" required>
+  <label>이메일</label><input id="acEmail" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" type="email" autocomplete="email" required>
   <label>비밀번호 (8자 이상, 영문+숫자)</label><input id="acPw" type="password" autocomplete="new-password" required>
   <label>비밀번호 확인</label><input id="acPw2" type="password" autocomplete="new-password" required>
   <button class="btn" type="submit">가입하기</button></form><div class="or">또는</div><button class="gbtn" type="button" id="acGoogle"><span class="g">G</span>Google로 계속하기</button>
@@ -167,8 +167,8 @@ function showSignup(){
   $q('#acToLogin').onclick=()=>showLogin(); $q('#acGoogle').onclick=google;
   if(window.SUPA&&SUPA.google===false){const g=$q('#acGoogle'),o=$q('#acct .pn .or');if(g)g.remove();if(o)o.remove()}
   $q('#acForm').onsubmit=async e=>{e.preventDefault();
-    const nick=$q('#acNick').value.trim(),email=$q('#acEmail').value.trim(),pw=$q('#acPw').value,pw2=$q('#acPw2').value;
-    if(nick.length<2)return msg('닉네임은 2자 이상으로 해 주세요.');
+    const nick=$q('#acNick').value.trim(),email=acMail($q('#acEmail').value),pw=$q('#acPw').value,pw2=$q('#acPw2').value;
+    if(nick.length<2)return msg('닉네임은 2자 이상으로 해 주세요.');if(!acMailOk(email))return msg('이메일 주소를 다시 확인해 주세요. (예: name@gmail.com)');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return msg('이메일 주소 형식이 올바르지 않아요.');
     if(pw.length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))return msg('비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.');
     if(pw!==pw2)return msg('비밀번호 확인이 일치하지 않아요.');
@@ -188,18 +188,18 @@ function showSignup(){
 }
 function showFind(){
   view(`<p class="sub">비밀번호 찾기</p>
-  <form id="acForm"><label>가입한 이메일</label><input id="acEmail" type="email" autocomplete="email" required>
+  <form id="acForm" novalidate><label>가입한 이메일</label><input id="acEmail" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" type="email" autocomplete="email" required>
   <button class="btn" type="submit">재설정 메일 보내기</button></form>
   <div class="links"><a id="acToLogin">로그인으로 돌아가기</a></div><div class="msg"></div>`);
   $q('#acToLogin').onclick=()=>showLogin();
-  $q('#acForm').onsubmit=async e=>{e.preventDefault();const email=$q('#acEmail').value.trim();if(!email)return;
+  $q('#acForm').onsubmit=async e=>{e.preventDefault();const email=acMail($q('#acEmail').value);if(!email)return;
     busy(1);const {error}=await A.sb.auth.resetPasswordForEmail(email,{redirectTo:SITE()});busy(0);
     msg(error?korErr(error):'재설정 메일을 보냈어요. 메일의 링크를 누르면 새 비밀번호를 정할 수 있어요.',!error)};
 }
 function showReset(){
   A.inRecovery=true;
   view(`<p class="sub">새 비밀번호 정하기</p>
-  <form id="acForm"><label>새 비밀번호 (8자 이상, 영문+숫자)</label><input id="acPw" type="password" autocomplete="new-password" required>
+  <form id="acForm" novalidate><label>새 비밀번호 (8자 이상, 영문+숫자)</label><input id="acPw" type="password" autocomplete="new-password" required>
   <label>새 비밀번호 확인</label><input id="acPw2" type="password" autocomplete="new-password" required>
   <button class="btn" type="submit">비밀번호 바꾸기</button></form><div class="msg"></div>`);
   $q('#acForm').onsubmit=async e=>{e.preventDefault();const pw=$q('#acPw').value,pw2=$q('#acPw2').value;
@@ -299,3 +299,15 @@ A.boot=async()=>{
 };
 if(window.__gameReady)A.boot();
 })();
+/* 2027-01-01 휴대폰 로그인: 창이 뜨자마자 입력칸을 눌러 키보드가 저절로 올라오고(화면이 밀려 올라감),
+   키보드를 닫아도 화면이 위로 밀린 채 남던 것 → 터치 기기에선 자동으로 입력칸을 누르지 않고, 키보드가 닫히면 제자리로. (로그인 동작 자체는 그대로) */
+function acTouch(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+(function(){const inAcct=()=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest('#acct')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+ const back=()=>{if(inAcct())return;const a=document.getElementById('acct');if(!a||a.hidden)return;try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(e){}};
+ document.addEventListener('focusout',e=>{if(e.target&&e.target.closest&&e.target.closest('#acct'))setTimeout(back,120)},true);
+ if(window.visualViewport){let h=visualViewport.height;visualViewport.addEventListener('resize',()=>{const n=visualViewport.height;if(n>h+80)setTimeout(back,60);h=n})}})();
+/* 2027-01-01 휴대폰 로그인: 이메일을 넣어도 「이메일을 입력하라」는 브라우저 기본 검사에 막히던 것(아이폰 키보드의 전각 문자·공백·자동 대문자 등).
+   브라우저 기본 검사는 끄고(novalidate), 앞뒤·중간 공백 제거 · 전각 → 반각(NFKC) · 소문자로 고친 뒤 직접 확인. (로그인·가입 동작 자체는 그대로) */
+function acMail(v){let e=String(v||'');try{e=e.normalize('NFKC')}catch(_){}return e.replace(/[\s\u200b-\u200d\ufeff]/g,'').toLowerCase()}
+function acMailOk(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)}
+

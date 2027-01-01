@@ -38,15 +38,15 @@ function bjClick(e){const t=e.target.closest('[data-bj]');if(!t||t.disabled)retu
  if(a==='deal')return bjDeal();if(a==='hit')return bjHit();if(a==='stand')return bjStand();if(a==='dbl')return bjDbl()}
 function bjSay(t){try{cstSay('cdl',t,2000)}catch(_){}}
 async function bjDeal(){const b=BJ.bet;if(S.coin<b)return toast(`코인이 모자라요 (필요 ${b}) · 카운터에서 감자를 코인으로 바꿔요`);
- S.coin-=b;save();render();BJ.ph='play';BJ.p=[];BJ.d=[];BJ.hole=1;BJ.dbl=0;BJ.busy=1;BJ.msg='카드를 나눠 줘요…';bjR();
+ S.coin-=b;casS().pend={g:'bj',b,dbl:0,p:[],d:[]};save();render();BJ.ph='play';BJ.p=[];BJ.d=[];BJ.hole=1;BJ.dbl=0;BJ.busy=1;BJ.msg='카드를 나눠 줘요…';bjR();
  for(const [who,k] of [['p',0],['d',0],['p',1],['d',1]]){await bjWait(330);const c=bjDraw();c.n=1;BJ[who].push(c);CARDA.play();bjR()}
- BJ.busy=0;
+ BJ.busy=0;bjPend();
  if(bjBJ(BJ.p)||bjBJ(BJ.d))return bjEnd();
  BJ.msg='히트? 스탠드?';bjR()}
-async function bjHit(){if(BJ.ph!=='play')return;BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);CARDA.play();bjR();await bjWait(300);BJ.busy=0;
+async function bjHit(){if(BJ.ph!=='play')return;BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);bjPend();CARDA.play();bjR();await bjWait(300);BJ.busy=0;
  const v=bjVal(BJ.p);if(v>21)return bjEnd();if(v===21)return bjStand();BJ.msg='히트? 스탠드?';bjR()}
 async function bjDbl(){if(BJ.ph!=='play'||BJ.p.length!==2||BJ.dbl)return;if(S.coin<BJ.bet)return toast('코인이 모자라요');S.coin-=BJ.bet;BJ.dbl=1;save();render();
- BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);CARDA.play();try{SFX.play('coin')}catch(_){}bjR();await bjWait(450);BJ.busy=0;if(bjVal(BJ.p)>21)return bjEnd();return bjStand()}
+ BJ.busy=1;const c=bjDraw();c.n=1;BJ.p.push(c);bjPend();CARDA.play();try{SFX.play('coin')}catch(_){}bjR();await bjWait(450);BJ.busy=0;if(bjVal(BJ.p)>21)return bjEnd();return bjStand()}
 async function bjStand(quick){if(BJ.ph!=='play')return;BJ.busy=1;BJ.hole=0;BJ.msg='딜러 차례…';if(!quick){CARDA.play();bjR()}
  while(bjVal(BJ.d)<17){if(!quick){await bjWait(520)}const c=bjDraw();c.n=1;BJ.d.push(c);if(!quick){CARDA.play();bjR()}}
  if(!quick)await bjWait(300);BJ.busy=0;bjEnd(quick)}
@@ -60,7 +60,7 @@ function bjEnd(quick){const b=BJ.bet*(BJ.dbl?2:1),pv=bjVal(BJ.p),dv=bjVal(BJ.d),
  else if(pv>dv){pay=b*2;t=`${pv} 대 ${dv} · 이겼어요! 코인 +${numF(pay)}`}
  else if(pv===dv){pay=b;t=`${pv} 대 ${dv} · 비겼어요 (돌려받음)`}
  else t=`${pv} 대 ${dv} · 졌어요… 코인 −${numF(b)}`;
- S.coin+=pay;const c=casS();if(pay>b)c.won+=pay-b;else if(pay<b)c.lost+=b-pay;
+ S.coin+=pay;const c=casS();delete c.pend;if(pay>b)c.won+=pay-b;else if(pay<b)c.lost+=b-pay;
  casLog(`블랙잭 ${numF(b)} → ${pay>b?'+'+numF(pay):pay===b?'무승부':'꽝'}`);save();render();BJ.msg=t;
  try{SFX.play(pay>b?(pb?'fanfare':'coin'):'ui')}catch(_){}bjSay(pay>b?(pb?'블랙잭이라니! 축하해요!':'이번 판은 손님 승!'):pay===b?'비겼네요~ 한 판 더?':'아쉽네요~ 다음 판 가 볼까요?');
  if(quick){const o=$('#csov');if(o)o.remove();toast('🃏 '+t);return}
@@ -80,7 +80,7 @@ const HL={bet:10,ph:'bet',cur:null,hist:[],mul:1,busy:0,msg:'',step:0};
 const HLMAX=50,HLSTEP=10,hlRk=c=>BJR.indexOf(c.r)+1;
 const hlOdds=(c,up)=>{const r=hlRk(c),n=up?13-r:r-1;return n<=0?0:Math.round(.95*13/n*100)/100};
 function openHL(){if(typeof S==='undefined'||!S)return;casS();if(HL.ph!=='play'){HL.ph='bet';HL.cur=null;HL.hist=[];HL.mul=1;HL.step=0;HL.msg='딜러: 다음 카드가 높을까, 낮을까? 걸 코인을 고르고 「시작」!'}hlR()}
-function hlClose(){if(HL.busy)return;if(HL.ph==='play'&&HL.step>0){hlCash(true);return}if(HL.ph==='play'&&HL.step===0){/* 아직 한 번도 안 골랐으면 그대로 돌려줌 */S.coin+=HL.bet;HL.ph='bet';save();render()}const o=$('#csov');if(o)o.remove()}
+function hlClose(){if(HL.busy)return;if(HL.ph==='play'&&HL.step>0){hlCash(true);return}if(HL.ph==='play'&&HL.step===0){/* 아직 한 번도 안 골랐으면 그대로 돌려줌 */S.coin+=HL.bet;HL.ph='bet';delete casS().pend;save();render()}const o=$('#csov');if(o)o.remove()}
 function hlR(){let o=$('#csov');if(!o){o=document.createElement('div');o.id='csov';o.className='uiov';o.innerHTML='<div class="csst" style="aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9))"></div>';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o&&o.dataset.hl)hlClose()})}
  delete o.dataset.bj;o.dataset.hl=1;const st=o.querySelector('.csst'),c=casS(),play=HL.ph==='play',cur=HL.cur;
  const up=cur?hlOdds(cur,1):0,dn=cur?hlOdds(cur,0):0,win=Math.floor(HL.bet*HL.mul);
@@ -102,15 +102,15 @@ function hlClick(e){const t=e.target.closest('[data-hl]');if(!t||t.disabled)retu
  if(a==='bet'){HL.bet=+v;return hlR()}if(a==='start')return hlStart();if(a==='up')return hlGuess(1);if(a==='dn')return hlGuess(0);if(a==='cash')return hlCash()}
 function hlSay(t){try{cstSay('cdr',t,2000)}catch(_){}}
 async function hlStart(){const b=HL.bet;if(S.coin<b)return toast(`코인이 모자라요 (필요 ${b}) · 카운터에서 감자를 코인으로 바꿔요`);
- S.coin-=b;save();render();HL.ph='play';HL.hist=[];HL.mul=1;HL.step=0;HL.busy=1;HL.cur=null;HL.msg='카드를 펼쳐요…';hlR();await bjWait(300);
- HL.cur=bjDraw();HL.cur.n=1;HL.busy=0;CARDA.play();HL.msg='다음 카드는 높을까요, 낮을까요?';hlR()}
+ S.coin-=b;casS().pend={g:'hl',b,step:0,mul:1};save();render();HL.ph='play';HL.hist=[];HL.mul=1;HL.step=0;HL.busy=1;HL.cur=null;HL.msg='카드를 펼쳐요…';hlR();await bjWait(300);
+ HL.cur=bjDraw();HL.cur.n=1;hlPend();HL.busy=0;CARDA.play();HL.msg='다음 카드는 높을까요, 낮을까요?';hlR()}
 async function hlGuess(up){if(HL.ph!=='play'||!HL.cur)return;const m=hlOdds(HL.cur,up);if(!m)return;HL.busy=1;hlR();await bjWait(250);
  const nx=bjDraw();nx.n=1;const a=hlRk(HL.cur),b=hlRk(nx),ok=up?b>a:b<a;HL.hist.push(HL.cur);HL.cur=nx;HL.busy=0;CARDA.play();if(ok)setTimeout(()=>{try{SFX.play('coin')}catch(_){}},220);
- if(!ok){HL.ph='done';const c=casS();c.lost+=HL.bet;casLog(`하이로우 ${numF(HL.bet)} → 꽝 (${HL.step}번 맞힘)`);save();render();HL.msg=a===b?`같은 숫자(${nx.r})! 코인 −${numF(HL.bet)}`:`${up?'하이':'로우'}… 틀렸어요! 코인 −${numF(HL.bet)}`;hlSay(pick(['아깝다~ 한 판 더?','이번엔 제가 이겼군요.','흠, 다음엔 맞히실 거예요.']));return hlR()}
- HL.mul=Math.min(HLMAX,Math.round(HL.mul*m*100)/100);HL.step++;
+ if(!ok){HL.ph='done';const c=casS();delete c.pend;c.lost+=HL.bet;casLog(`하이로우 ${numF(HL.bet)} → 꽝 (${HL.step}번 맞힘)`);save();render();HL.msg=a===b?`같은 숫자(${nx.r})! 코인 −${numF(HL.bet)}`:`${up?'하이':'로우'}… 틀렸어요! 코인 −${numF(HL.bet)}`;hlSay(pick(['아깝다~ 한 판 더?','이번엔 제가 이겼군요.','흠, 다음엔 맞히실 거예요.']));return hlR()}
+ HL.mul=Math.min(HLMAX,Math.round(HL.mul*m*100)/100);HL.step++;hlPend();
  if(HL.step>=HLSTEP||HL.mul>=HLMAX)return hlCash(false,'끝까지 맞혔어요! ');
  HL.msg=`맞았어요! 배율 ×${HL.mul.toFixed(2)} · 계속할까요, 받을까요?`;hlR()}
-function hlCash(quick,pre=''){if(HL.ph!=='play'||!HL.step)return;const win=Math.floor(HL.bet*HL.mul);S.coin+=win;HL.ph='done';const c=casS();if(win>HL.bet)c.won+=win-HL.bet;else c.lost+=HL.bet-win;
+function hlCash(quick,pre=''){if(HL.ph!=='play'||!HL.step)return;const win=Math.floor(HL.bet*HL.mul);S.coin+=win;HL.ph='done';const c=casS();delete c.pend;if(win>HL.bet)c.won+=win-HL.bet;else c.lost+=HL.bet-win;
  casLog(`하이로우 ${numF(HL.bet)} → +${numF(win)} (×${HL.mul.toFixed(2)})`);save();render();try{SFX.play(HL.mul>=10?'fanfare':'coin')}catch(_){}
  HL.msg=`${pre}코인 +${numF(win)} 받았어요! (×${HL.mul.toFixed(2)})`;hlSay(HL.mul>=10?'이 외알 안경이 놀랄 정도군요!':'좋은 판이었어요.');
  if(quick){const o=$('#csov');if(o)o.remove();toast('🃏 '+HL.msg);return}hlR()}
@@ -119,3 +119,20 @@ function hlCash(quick,pre=''){if(HL.ph!=='play'||!HL.step)return;const win=Math.
 {const _i=t2Inner;t2Inner=function(o){if(o&&o.id==='chl'&&cstOn()&&!CUT.on){hlSay(pick(['하이일까요, 로우일까요?','이 외알 안경 앞에서 운을 시험해 보시죠.','욕심은 적당히… 아니면 끝까지?']));openHL();return true}return _i.apply(this,arguments)}}
 {const _m=casBossMenu;casBossMenu=function(){_m.apply(this,arguments);const b=document.querySelector('.modal [data-act=casgo][data-v=counter]');const mc=b&&b.closest('.mc');if(mc)mc.insertAdjacentHTML('beforebegin',`<div class="mc"><b>🔼🔽 하이로우</b><small>다음 카드가 높을지 낮을지 · 맞힐수록 배율이 쌓여요</small><button class="pri" data-act="casgo" data-v="hl">하이로우 하기</button></div>`)}}
 queueMicrotask(()=>{const _g=ACT.casgo;ACT.casgo=v=>{if(v==='hl'){closeModal();hlSay('하이일까요, 로우일까요?');return openHL()}return _g(v)}});
+
+/* 2027-01-01 가오픈 점검: 블랙잭·하이로우 판 도중 새로고침·앱 종료·튕김이면 건 코인이 사라지던 것.
+   판 상태(건 코인·나온 카드)를 S.cas.pend 에 같이 저장해 두고, 다시 켰을 때 끝나지 않은 판이 있으면
+   창을 닫았을 때와 똑같이 마무리함: 블랙잭 = 남은 카드 채우고 자동 스탠드로 결과, 하이로우 = 맞힌 만큼 받기(한 번도 안 골랐으면 그대로 돌려줌).
+   (건 코인만 돌려주면 나쁜 패에서 새로고침으로 무를 수 있어서, 결과를 내는 쪽으로 함) */
+function bjPend(){const c=casS(),k=x=>({r:x.r,s:x.s});c.pend={g:'bj',b:BJ.bet,dbl:BJ.dbl?1:0,p:BJ.p.map(k),d:BJ.d.map(k)};save()}
+function hlPend(){const c=casS(),k=x=>({r:x.r,s:x.s});c.pend={g:'hl',b:HL.bet,step:HL.step,mul:HL.mul,cur:HL.cur?k(HL.cur):null,hist:HL.hist.map(k)};save()}
+function casResume(){try{if(typeof S==='undefined'||!S||!S.cas||!S.cas.pend)return false;if(BJ.ph==='play'||HL.ph==='play'||BJ.busy||HL.busy)return false;
+ const p=S.cas.pend,b=Math.max(0,Math.floor(+p.b||0)),ok=x=>x&&BJR.includes(x.r)&&BJS.includes(x.s),cl=a=>(Array.isArray(a)?a:[]).filter(ok).map(x=>({r:x.r,s:x.s}));
+ if(!b){delete S.cas.pend;save();return true}
+ if(p.g==='hl'){const st=Math.max(0,Math.floor(+p.step||0)),mu=Math.min(HLMAX,Math.max(1,+p.mul||1));
+  if(!st){S.coin=(+S.coin||0)+b;delete S.cas.pend;casLog(`끝나지 않은 하이로우 ${numF(b)} → 돌려받음`);save();render();toast(`🃏 끝나지 않은 하이로우 판이 있어서 건 코인 ${numF(b)}개를 돌려드렸어요`);return true}
+  HL.bet=b;HL.step=st;HL.mul=mu;HL.hist=cl(p.hist);HL.cur=ok(p.cur)?{r:p.cur.r,s:p.cur.s}:bjDraw();HL.ph='play';hlCash(true,'끝나지 않은 판 · ');return true}
+ BJ.bet=b;BJ.dbl=p.dbl?1:0;BJ.p=cl(p.p);BJ.d=cl(p.d);while(BJ.p.length<2)BJ.p.push(bjDraw());while(BJ.d.length<2)BJ.d.push(bjDraw());BJ.ph='play';BJ.hole=0;BJ.busy=0;
+ if(bjVal(BJ.p)>21||bjBJ(BJ.p)||bjBJ(BJ.d))bjEnd(true);else bjStand(true);return true}catch(e){try{console.warn('casResume',e)}catch(_){}return false}}
+{let n=0;const iv=setInterval(()=>{if(casResume()||++n>600)clearInterval(iv)},1000)}
+{const _b=openBJ;openBJ=function(){casResume();return _b.apply(this,arguments)};const _h=openHL;openHL=function(){casResume();return _h.apply(this,arguments)}}
